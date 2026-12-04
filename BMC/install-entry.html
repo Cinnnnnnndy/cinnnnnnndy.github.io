@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>安装部署引导</title>
+<style>
+/* ═══ 全局深色滚动条约束（design constraint — 禁止默认白底滚动条）═══ */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.16); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.28); }
+* { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.16) transparent; }
+
+/* ═══ 欢迎系页面视觉规范（见 CLAUDE.md）：
+   - 背景复用欢迎页蓝紫渐变
+   - 卡片 #111113 填充分层，禁止 1px 描边框线
+   - 面型（fill）图标；AI/agent 统一 ✦ 四角星 #a78bfa
+   - 主 CTA #0077FF 胶囊（radius 100px） ═══ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(161, 174, 255, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 50% 120%, rgba(53, 80, 244, 0.3) 0%, transparent 70%),
+    #181B20;
+  color: rgba(255,255,255,0.90);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 660px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.heading { text-align: center; }
+
+.heading h1 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: #FFFFFF;
+}
+
+.heading p {
+  margin-top: 8px;
+  font-size: 14px;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.6;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.card {
+  background: #111113;
+  border-radius: 16px;
+  padding: 22px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.18s, transform 0.15s;
+}
+
+.card:hover {
+  background: #17171a;
+  transform: translateY(-1px);
+}
+
+.card.primary {
+  background: linear-gradient(135deg, rgba(167,139,250,0.10) 0%, rgba(53,80,244,0.12) 100%), #111113;
+}
+
+.card.primary:hover {
+  background: linear-gradient(135deg, rgba(167,139,250,0.16) 0%, rgba(53,80,244,0.18) 100%), #111113;
+}
+
+.card-badge {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .05em;
+  padding: 2px 8px;
+  border-radius: 100px;
+  background: rgba(0, 119, 255, 1);
+  color: #FFFFFE;
+  user-select: none;
+}
+
+.card-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.card.primary .card-icon { background: rgba(167,139,250,0.14); color: #a78bfa; }
+.card.secondary .card-icon { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.60); }
+
+.card-icon svg { display: block; }
+
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #FFFFFF;
+  letter-spacing: 0.3px;
+}
+
+.card-desc {
+  font-size: 13px;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.55;
+  flex: 1;
+}
+
+.card-cta {
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  height: 30px;
+  padding: 0 16px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background 0.15s;
+}
+
+.card.primary .card-cta {
+  background: rgba(0, 119, 255, 1);
+  color: #FFFFFE;
+}
+
+.card.primary:hover .card-cta { background: rgba(50, 145, 254, 1); }
+
+.card.secondary .card-cta {
+  background: rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.75);
+}
+
+.card.secondary:hover .card-cta {
+  background: rgba(255,255,255,0.14);
+  color: rgba(255,255,255,0.95);
+}
+
+.card-cta svg {
+  display: block;
+  transition: transform 0.15s;
+}
+
+.card:hover .card-cta svg { transform: translateX(3px); }
+
+.hint {
+  text-align: center;
+  font-size: 12px;
+  color: rgba(255,255,255,0.35);
+  line-height: 1.5;
+}
+
+@media (max-width: 480px) {
+  .cards { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="heading">
+    <h1>安装部署引导</h1>
+    <p>选择安装方式，将 openUBMC Studio 配置到您的开发环境</p>
+  </div>
+
+  <div class="cards">
+    <a class="card primary" href="#" onclick="parent.postMessage({type:'ai-open-scenario',viewId:'aiInstall'},'*');return false;">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+          <path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z"/>
+        </svg>
+      </div>
+      <div class="card-title">AI 引导安装<span class="card-badge">推荐</span></div>
+      <div class="card-desc">由 AI 全程引导，自动检测环境、安装工具，只需回答几个简单问题。</div>
+      <span class="card-cta">
+        开始引导
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </span>
+    </a>
+
+    <a class="card secondary" href="setup-wizard/setup.html">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+          <path d="M4 4h4v4H4V4zm6 1h10v2H10V5zM4 10h4v4H4v-4zm6 1h10v2H10v-2zM4 16h4v4H4v-4zm6 1h10v2H10v-2z"/>
+        </svg>
+      </div>
+      <div class="card-title">手动安装引导</div>
+      <div class="card-desc">按分步向导手动配置依赖环境与插件，每一步自主操作、清晰可控。</div>
+      <span class="card-cta">
+        开始引导
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </span>
+    </a>
+  </div>
+
+  <p class="hint">首次安装推荐使用 AI 引导，可节省大量配置时间</p>
+</div>
+</body>
+</html>
