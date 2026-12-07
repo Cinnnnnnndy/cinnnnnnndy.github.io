@@ -49,3 +49,7 @@ look-and-feel/
 
 仓库 Settings → Pages → Source 选择 `main` 分支根目录，即可通过
 `https://cinnnnnnndy.github.io/look-and-feel/` 打开启动页。
+## 在线展示页（自动同步）
+
+- 公开预览：<https://cinnnnnnndy.github.io/look-and-feel/>
+- 每次推送到 `main` 分支后，GitHub Actions 会自动将静态展示产物同步更新至上述公开展示页。
