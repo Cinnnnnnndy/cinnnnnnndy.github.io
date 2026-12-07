@@ -1,252 +1,760 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex, nofollow" />
-  <title>Cindy · Published Previews</title>
-  <style>
-    :root {
-      color-scheme: light dark;
-      --bg: #f6f7f9;
-      --surface: #ffffff;
-      --border: rgba(15, 23, 42, 0.1);
-      --border-hover: rgba(37, 99, 235, 0.45);
-      --text: #0f172a;
-      --text-muted: #475569;
-      --accent: #2563eb;
-      --tag-bg: rgba(37, 99, 235, 0.08);
-      --tag-text: #1d4ed8;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0d1117;
-        --surface: #161b22;
-        --border: rgba(240, 246, 252, 0.12);
-        --border-hover: rgba(88, 166, 255, 0.55);
-        --text: #f0f6fc;
-        --text-muted: #8b949e;
-        --accent: #58a6ff;
-        --tag-bg: rgba(56, 139, 253, 0.15);
-        --tag-text: #79c0ff;
-      }
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 48px 24px 64px;
-      background: var(--bg);
-      color: var(--text);
-      font: 14px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-    .wrap {
-      max-width: 1040px;
-      margin: 0 auto;
-    }
-    header {
-      margin-bottom: 32px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 16px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 20px;
-    }
-    h1 {
-      margin: 0 0 6px;
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-    .sub {
-      margin: 0;
-      color: var(--text-muted);
-      font-size: 14px;
-    }
-    .profile-link {
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 500;
-      white-space: nowrap;
-    }
-    .profile-link:hover { text-decoration: underline; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 16px;
-    }
-    .card {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 18px 20px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      text-decoration: none;
-      color: inherit;
-      transition: border-color 0.15s ease, transform 0.15s ease;
-    }
-    .card:hover {
-      border-color: var(--border-hover);
-      transform: translateY(-1px);
-    }
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-    .card-title {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--text);
-    }
-    .tag {
-      font-size: 11px;
-      font-weight: 500;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--tag-bg);
-      color: var(--tag-text);
-      white-space: nowrap;
-    }
-    .card-desc {
-      margin: 0 0 12px;
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-    .card-path {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 12px;
-      color: var(--accent);
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%233574F0'/%3E%3Cstop offset='1' stop-color='%23834DF0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Ctext x='16' y='21.5' font-family='Arial,Helvetica,sans-serif' font-size='13' font-weight='700' fill='white' text-anchor='middle'%3ECW%3C/text%3E%3C/svg%3E">
+<title>Cindy · 作品与体验工作台</title>
+<style>
+/* 设计体系对齐 DevEco Studio / IntelliJ Int UI（deveco-intui-kit/src/tokens.css + site/launcher.css） */
+:root{
+  --Gray1:#000000;--Gray2:#27282E;--Gray3:#383A42;--Gray4:#494B57;--Gray5:#5A5D6B;--Gray6:#6C707E;--Gray7:#818594;
+  --Gray8:#A8ADBD;--Gray9:#C9CCD6;--Gray10:#D3D5DB;--Gray11:#DFE1E5;--Gray12:#EBECF0;--Gray13:#F7F8FA;--Gray14:#FFFFFF;
+  --Blue1:#2E55A3;--Blue2:#315FBD;--Blue3:#3369D6;--Blue4:#3574F0;--Blue5:#4682FA;--Blue6:#588CF3;--Blue7:#709CF5;
+  --Blue8:#88ADF7;--Blue9:#A0BDF8;--Blue10:#C2D6FC;--Blue11:#D4E2FF;--Blue12:#EDF3FF;--Blue13:#F5F8FE;
+  --Green4:#208A3C;--Yellow4:#FFAF0F;--Red4:#DB3B4B;--Purple4:#834DF0;
+
+  --ui-bg:var(--Gray13);
+  --ui-editor-bg:var(--Gray14);
+  --ui-border:var(--Gray12);
+  --ui-fg:var(--Gray1);
+  --ui-fg-info:var(--Gray7);
+  --ui-fg-disabled:var(--Gray8);
+  --ui-hover:var(--Gray12);
+  --ui-accent:var(--Blue4);
+  --ui-link:var(--Blue2);
+  --ui-icon:var(--Gray6);
+  --ui-component-border:var(--Gray9);
+  --ui-tag-bg:var(--Gray12);
+  --ui-tag-fg:var(--Gray4);
+  --ui-success:var(--Green4);
+  --ui-warning:var(--Yellow4);
+  --ui-info:var(--Blue4);
+  --ui-code-bg:#0000000A;
+  --ui-code-border:var(--Gray12);
+
+  --font-ui:"HarmonyOS Sans SC","HarmonyOS Sans","PingFang SC","Microsoft YaHei",-apple-system,system-ui,sans-serif;
+  --font-code:"JetBrains Mono","HarmonyOS Sans SC",ui-monospace,Menlo,Consolas,monospace;
+  --fs:13px;--lh:16px;
+  --fs-para:13px;--lh-para:18px;
+  --fs-sm:12px;--lh-sm:16px;
+  --fs-h1:20px;--lh-h1:24px;
+  color-scheme:light;
+}
+
+:root[data-theme="dark"]{
+  --Gray1:#1E1F22;--Gray2:#2B2D30;--Gray3:#393B40;--Gray4:#43454A;--Gray5:#4E5157;--Gray6:#5A5D63;--Gray7:#6F737A;
+  --Gray8:#868A91;--Gray9:#9DA0A8;--Gray10:#B4B8BF;--Gray11:#CED0D6;--Gray12:#DFE1E5;--Gray13:#F0F1F2;--Gray14:#FFFFFF;
+  --Blue1:#25324D;--Blue2:#2E436E;--Blue3:#35538F;--Blue4:#375FAD;--Blue5:#366ACE;--Blue6:#3574F0;--Blue7:#467FF2;
+  --Blue8:#548AF7;--Blue9:#6B9BFA;--Blue10:#83ACFC;--Blue11:#99BBFF;--Blue12:#B5CEFF;--Blue13:#D1E0FF;
+  --Green4:#436946;--Yellow4:#9E814A;--Red4:#7A4343;--Purple4:#583D7A;
+
+  --ui-bg:var(--Gray2);
+  --ui-editor-bg:var(--Gray1);
+  --ui-border:var(--Gray1);
+  --ui-fg:var(--Gray12);
+  --ui-fg-info:var(--Gray7);
+  --ui-fg-disabled:var(--Gray6);
+  --ui-hover:var(--Gray3);
+  --ui-accent:var(--Blue6);
+  --ui-link:var(--Blue9);
+  --ui-icon:var(--Gray11);
+  --ui-component-border:var(--Gray5);
+  --ui-tag-bg:var(--Gray3);
+  --ui-tag-fg:var(--Gray8);
+  --ui-success:#57965C;
+  --ui-warning:#F2C55C;
+  --ui-info:#548AF7;
+  --ui-code-bg:#FFFFFF0A;
+  --ui-code-border:var(--Gray3);
+  color-scheme:dark;
+}
+
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --Gray1:#1E1F22;--Gray2:#2B2D30;--Gray3:#393B40;--Gray4:#43454A;--Gray5:#4E5157;--Gray6:#5A5D63;--Gray7:#6F737A;
+    --Gray8:#868A91;--Gray9:#9DA0A8;--Gray10:#B4B8BF;--Gray11:#CED0D6;--Gray12:#DFE1E5;--Gray13:#F0F1F2;--Gray14:#FFFFFF;
+    --Blue1:#25324D;--Blue2:#2E436E;--Blue3:#35538F;--Blue4:#375FAD;--Blue5:#366ACE;--Blue6:#3574F0;--Blue7:#467FF2;
+    --Blue8:#548AF7;--Blue9:#6B9BFA;--Blue10:#83ACFC;--Blue11:#99BBFF;--Blue12:#B5CEFF;--Blue13:#D1E0FF;
+    --Green4:#436946;--Yellow4:#9E814A;--Red4:#7A4343;--Purple4:#583D7A;
+
+    --ui-bg:var(--Gray2);
+    --ui-editor-bg:var(--Gray1);
+    --ui-border:var(--Gray1);
+    --ui-fg:var(--Gray12);
+    --ui-fg-info:var(--Gray7);
+    --ui-fg-disabled:var(--Gray6);
+    --ui-hover:var(--Gray3);
+    --ui-accent:var(--Blue6);
+    --ui-link:var(--Blue9);
+    --ui-icon:var(--Gray11);
+    --ui-component-border:var(--Gray5);
+    --ui-tag-bg:var(--Gray3);
+    --ui-tag-fg:var(--Gray8);
+    --ui-success:#57965C;
+    --ui-warning:#F2C55C;
+    --ui-info:#548AF7;
+    --ui-code-bg:#FFFFFF0A;
+    --ui-code-border:var(--Gray3);
+    color-scheme:dark;
+  }
+}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{height:100%;scrollbar-gutter:stable}
+body{
+  margin:0;
+  background:var(--ui-bg);
+  color:var(--ui-fg);
+  font-family:var(--font-ui);
+  font-size:var(--fs-para);
+  line-height:20px;
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--ui-link);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--ui-accent);outline-offset:2px}
+.page{max-width:1680px;margin:0 auto;padding:0 24px 80px}
+
+/* ---- 顶部 ---- */
+.mast{display:flex;align-items:center;gap:8px;padding-block:24px 8px}
+.mast .grow{flex:1}
+.mast h1{margin:0;font-size:28px;line-height:36px;font-weight:700;letter-spacing:.02em}
+.tbtn{
+  height:28px;padding:0 10px;border-radius:8px;border:1px solid var(--ui-component-border);
+  background:transparent;color:var(--ui-fg);font:inherit;font-size:var(--fs);display:inline-flex;
+  align-items:center;gap:6px;cursor:pointer;white-space:nowrap;text-decoration:none;
+}
+.tbtn:hover{background:var(--ui-hover);text-decoration:none}
+.tbtn svg{width:14px;height:14px;color:var(--ui-icon);flex:none}
+
+/* ---- 两栏布局 ---- */
+.layout{display:flex;gap:32px;align-items:flex-start;margin-top:24px}
+.sidebar{position:sticky;top:20px;flex:0 0 220px;width:220px;display:flex;flex-direction:column;gap:16px}
+.sd-title{
+  font-size:var(--fs-sm);line-height:var(--lh-sm);font-weight:600;color:var(--ui-fg-info);
+  text-transform:uppercase;letter-spacing:.07em;padding-left:10px;
+}
+.sidebar nav{display:flex;flex-direction:column;gap:2px}
+.cat{
+  display:flex;align-items:center;gap:9px;width:100%;height:34px;padding:0 10px;border-radius:99px;
+  border:0;background:transparent;color:var(--ui-fg);font:inherit;font-size:var(--fs);line-height:var(--lh);
+  cursor:pointer;text-align:left;
+}
+.cat:hover{background:var(--ui-hover)}
+.cat.on{background:var(--ui-fg);color:var(--ui-editor-bg);font-weight:600}
+.cat.on svg,.cat.on .cnt{color:var(--ui-editor-bg)}
+.cat svg{width:16px;height:16px;flex:none;color:var(--ui-icon)}
+.cat .lbl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cat .cnt{font-family:var(--font-code);font-size:11px;color:var(--ui-fg-info);flex:none}
+.cat.sec{height:26px;margin-top:12px;padding:0 10px;font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--ui-fg-info)}
+.cat.sec .cnt{font-size:10px}
+.cat.sec.on{font-weight:700;color:var(--ui-editor-bg)}
+
+.sd-legend{padding:14px 10px 0;border-top:1px solid var(--ui-border);display:flex;flex-direction:column;gap:8px}
+.lg{
+  display:flex;align-items:center;gap:8px;width:100%;background:transparent;border:0;padding:2px 0;
+  cursor:pointer;font:inherit;color:var(--ui-fg-info);font-size:var(--fs-sm);line-height:var(--lh-sm);text-align:left;
+}
+.lg:hover{color:var(--ui-fg)}
+.lg.on{color:var(--ui-fg);font-weight:600}
+.lg .dot{width:7px;height:7px;border-radius:50%;flex:none;background:currentColor}
+.lg.v-ready .dot{color:var(--ui-success)}
+.lg.v-doc .dot{color:var(--ui-info)}
+.lg b{font-weight:inherit;color:var(--ui-fg)}
+.lg small{color:var(--ui-fg-info)}
+
+main{min-width:0;flex:1}
+.mainbar{display:flex;align-items:baseline;gap:10px;margin-bottom:2px}
+.mainbar h2{margin:0;font-size:var(--fs-h1);line-height:var(--lh-h1);font-weight:600}
+.mainbar .grow{flex:1}
+.mainbar .count{font-family:var(--font-code);font-size:12px;color:var(--ui-fg-info)}
+.search-row{margin:14px 0 20px}
+.search{
+  display:flex;align-items:center;gap:7px;height:32px;padding:0 10px;border-radius:99px;max-width:340px;
+  border:1px solid transparent;background:var(--ui-editor-bg);
+}
+.search:focus-within{border-color:var(--ui-accent)}
+.search svg{width:14px;height:14px;color:var(--ui-icon);flex:none}
+.search input{border:0;background:transparent;color:var(--ui-fg);font:inherit;font-size:var(--fs);flex:1;min-width:0;outline:none}
+.search input::placeholder{color:var(--ui-fg-info)}
+
+/* ---- 分组标题与网格 ---- */
+section.grp{scroll-margin-top:20px;--g1:#3A8DFF;--g2:#7B6CF6}
+section.grp + section.grp{margin-top:56px}
+section.grp>.ghead{display:flex;align-items:baseline;justify-content:center;gap:10px;margin-bottom:22px}
+section.grp>.ghead h3{margin:0;font-size:30px;line-height:40px;font-weight:700;letter-spacing:.02em}
+section.grp>.ghead .cnt{font-family:var(--font-code);font-size:11px;color:var(--ui-fg-info)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(460px,1fr));gap:16px}
+
+section.grp[data-g="ide"]{--g1:#2F9BFF;--g2:#1FC3E0}
+section.grp[data-g="hpc"]{--g1:#4F7CFF;--g2:#A06BF5}
+section.grp[data-g="ai"]{--g1:#7B61FF;--g2:#D46BD8}
+section.grp[data-g="gallery"]{--g1:#2E7BF0;--g2:#34C6B8}
+
+/* ---- 卡片：24px 大圆角、渐变颗粒噪点背景 + 内嵌窗口预览 ---- */
+.card{
+  display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:var(--ui-editor-bg);
+  border:0;cursor:pointer;transition:transform .18s,box-shadow .18s;
+}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,.12)}
+
+.hero{
+  position:relative;flex:none;aspect-ratio:2/1;overflow:hidden;padding:5% 5.5% 0;isolation:isolate;
+  background:
+    linear-gradient(180deg,color-mix(in srgb,var(--g1) 55%,#000) 0%,color-mix(in srgb,var(--g1) 88%,#000) 30%,var(--g1) 55%,color-mix(in srgb,var(--g2) 50%,#fff) 100%),
+    var(--g1);
+  box-shadow:inset 0 -1px 0 rgba(255,255,255,.4);
+}
+.hero::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.22;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.hero::after{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    linear-gradient(90deg,transparent 0%,color-mix(in srgb,var(--g2) 55%,transparent) 100%),
+    radial-gradient(90% 60% at 50% 100%,rgba(255,255,255,.35) 0%,rgba(255,255,255,0) 70%);
+  mix-blend-mode:soft-light;
+}
+.hero .thumb{
+  position:relative;height:100%;border-radius:10px 10px 0 0;overflow:hidden;
+  background:var(--ui-editor-bg);
+  box-shadow:0 0 0 1px rgba(255,255,255,.22),0 -4px 28px rgba(0,0,0,.28);
+}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.thumb.svg-ui{display:flex;align-items:stretch;justify-content:stretch;background:var(--ui-editor-bg)}
+.thumb.svg-ui svg{width:100%;height:100%;display:block}
+
+.body{display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px 28px 26px;text-align:center}
+.chips{display:flex;align-items:center;justify-content:center;gap:6px;font-size:11px;line-height:18px;flex-wrap:wrap}
+.chips .no{font-family:var(--font-code);color:var(--ui-fg-info)}
+.chips .keyb{
+  padding:0 7px;border-radius:9px;font-weight:600;
+  background:color-mix(in srgb,var(--ui-accent) 14%,transparent);color:var(--ui-accent);
+}
+.status{padding:0 7px;border-radius:9px;font-weight:600}
+.status.ready{background:color-mix(in srgb,var(--ui-success) 16%,transparent);color:var(--ui-success)}
+.status.doc{background:color-mix(in srgb,var(--ui-info) 16%,transparent);color:var(--ui-info)}
+h4.title{margin:0;font-size:22px;line-height:30px;font-weight:600;text-wrap:balance;letter-spacing:.01em}
+h4.title a{color:inherit}
+h4.title a:hover{text-decoration:none}
+.desc{margin:0;color:var(--ui-fg-info);font-size:13px;line-height:1.5;max-width:46ch}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;font-size:var(--fs-sm);line-height:var(--lh-sm);margin-top:2px}
+
+.empty{padding:40px 0;text-align:center;color:var(--ui-fg-info)}
+
+/* ---- 页脚 ---- */
+footer{
+  margin-top:48px;padding-top:16px;border-top:1px solid var(--ui-border);color:var(--ui-fg-info);
+  font-size:var(--fs-sm);line-height:18px;display:flex;flex-wrap:wrap;gap:6px 24px;
+}
+footer code{
+  font-family:var(--font-code);font-size:11px;padding:0 5px;border-radius:4px;
+  background:var(--ui-code-bg);border:1px solid var(--ui-code-border);
+}
+
+@media (max-width:900px){
+  .layout{flex-direction:column;gap:20px}
+  .sidebar{position:static;width:100%;flex:none;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px 6px}
+  .sd-title{display:none}
+  .sidebar nav{flex-direction:row;flex-wrap:wrap;gap:6px}
+  .cat{width:auto;height:28px;padding:0 10px 0 8px;border:1px solid var(--ui-code-border)}
+  .cat .cnt{font-size:10px}
+  .cat.sec{margin-top:0;border-color:transparent;padding:0 4px 0 10px}
+  .sd-legend{flex-direction:row;flex-wrap:wrap;border-top:0;padding:0;gap:12px;margin-left:auto}
+}
+@media (max-width:600px){
+  .page{padding:0 16px 60px}
+  .mast h1{font-size:21px;line-height:27px}
+  .search{max-width:none}
+  .grid{grid-template-columns:1fr}
+  h4.title{font-size:18px;line-height:26px}
+}
+</style>
 </head>
 <body>
-  <main class="wrap">
-    <header>
-      <div>
-        <h1>Cindy · Published Previews</h1>
-        <p class="sub">Design Systems · Developer Tools · 3D Topology · AI Design Workflows</p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-moon" viewBox="0 0 16 16"><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7Z" stroke="currentColor" stroke-linejoin="round" fill="none"/></symbol>
+<symbol id="i-sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3" stroke="currentColor" fill="none"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4" stroke="currentColor" stroke-linecap="round"/></symbol>
+<symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5" stroke="currentColor" fill="none"/><path d="M13.5 13.5L10.4 10.4" stroke="currentColor" stroke-linecap="round"/></symbol>
+<symbol id="i-ext" viewBox="0 0 16 16"><path d="M6.5 3.5H3.5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V9.5M9.5 2.5h4v4M13.5 2.5 7.5 8.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+<symbol id="i-flag" viewBox="0 0 16 16"><path d="M3.5 14V2.5h9l-2 3 2 3h-9" stroke="currentColor" stroke-linejoin="round" fill="none"/></symbol>
+<symbol id="i-cat-all" viewBox="0 0 16 16"><rect x="2" y="2" width="5" height="5" rx="1" stroke="currentColor" fill="none"/><rect x="9" y="2" width="5" height="5" rx="1" stroke="currentColor" fill="none"/><rect x="2" y="9" width="5" height="5" rx="1" stroke="currentColor" fill="none"/><rect x="9" y="9" width="5" height="5" rx="1" stroke="currentColor" fill="none"/></symbol>
+<symbol id="i-cat-window" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="1.5" stroke="currentColor" fill="none"/><path d="M2 6h12" stroke="currentColor"/><circle cx="4" cy="4.5" r=".55" fill="currentColor"/><circle cx="5.7" cy="4.5" r=".55" fill="currentColor"/></symbol>
+<symbol id="i-cat-chip" viewBox="0 0 16 16"><rect x="3" y="3" width="7" height="7" rx="1.5" stroke="currentColor" fill="none"/><rect x="7.5" y="7.5" width="6" height="6" rx="1.5" stroke="currentColor" fill="none"/></symbol>
+<symbol id="i-cat-ai" viewBox="0 0 16 16"><path d="M8 1.5l1.6 4.4L14 7.5l-4.4 1.6L8 13.5 6.4 9.1 2 7.5l4.4-1.6z" stroke="currentColor" stroke-linejoin="round" fill="none"/></symbol>
+<symbol id="i-cat-book" viewBox="0 0 16 16"><path d="M2.5 3.2c1.6-.6 3.3-.5 5 .5v9.1c-1.7-1-3.4-1.1-5-.5z" stroke="currentColor" stroke-linejoin="round" fill="none"/><path d="M13.5 3.2c-1.6-.6-3.3-.5-5 .5v9.1c1.7-1 3.4-1.1 5-.5z" stroke="currentColor" stroke-linejoin="round" fill="none"/></symbol>
+</defs></svg>
+
+<div class="page">
+  <header class="mast">
+    <h1 id="title">Cindy · 作品与体验工作台</h1>
+    <span class="grow"></span>
+    <a class="tbtn" href="https://github.com/Cinnnnnnndy" target="_blank" rel="noopener"><svg><use href="#i-ext"/></svg><span>GitHub 主页</span></a>
+    <button type="button" class="tbtn" id="theme-btn" title="切换深色 / 浅色"><svg><use href="#i-moon"/></svg><span id="theme-label">深色</span></button>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="分类">
+      <div class="sd-title">分类</div>
+      <nav id="cats"></nav>
+      <div class="sd-legend" id="legend" aria-label="源码状态图例"></div>
+    </aside>
+
+    <main>
+      <div class="mainbar">
+        <h2 id="section-title">全部项目</h2>
+        <span class="grow"></span>
+        <span class="count" id="count"></span>
       </div>
-      <a class="profile-link" href="https://github.com/Cinnnnnnndy" target="_blank" rel="noopener">GitHub Profile →</a>
-    </header>
+      <div class="search-row">
+        <div class="search"><svg class="i"><use href="#i-search"/></svg><input id="search" type="search" placeholder="搜项目名、仓库、标签或说明…" aria-label="搜索条目"></div>
+      </div>
+      <div id="groups"></div>
+    </main>
+  </div>
 
-    <section class="grid">
-      <a class="card" href="./DevEco-Design-System/">
-        <div>
-          <div class="card-top">
-            <span class="card-title">DevEco Design System</span>
-            <span class="tag">Design System</span>
-          </div>
-          <p class="card-desc">HarmonyOS NEXT HDesign 2.0 与 PC/Mac IntelliJ NewUI 双设计系统，含色卡、995 原生图标与 12 套脚手架。</p>
-        </div>
-        <span class="card-path">/DevEco-Design-System/</span>
-      </a>
+  <footer>
+    <span>统一静态预览托管于 <code>Cinnnnnnndy/cinnnnnnndy.github.io</code>，各源仓库推送默认分支后由 GitHub Actions 自动同步。</span>
+    <span>视觉与语义 token 对齐 <code>DevEco / IntelliJ Int UI</code>。</span>
+  </footer>
+</div>
 
-      <a class="card" href="./DevEco/">
-        <div>
-          <div class="card-top">
-            <span class="card-title">DevEco · 鸿蒙开发工具体验</span>
-            <span class="tag">IDE Prototypes</span>
-          </div>
-          <p class="card-desc">面向 DevEco Studio / Code / CLI 的 29 条创新点交互原型、Agent 工作台与生态分析。</p>
-        </div>
-        <span class="card-path">/DevEco/</span>
-      </a>
+<script>
+(function(){
+  'use strict';
 
-      <a class="card" href="./hpc-topology-viewer/launch.html">
-        <div>
-          <div class="card-top">
-            <span class="card-title">HPC Topology Viewer</span>
-            <span class="tag">3D Topology</span>
-          </div>
-          <p class="card-desc">昇腾超节点 SuperPoD 与灵衢拓扑 2D/3D 联动工作台、组合工作台与故障故事线画布。</p>
-        </div>
-        <span class="card-path">/hpc-topology-viewer/launch.html</span>
-      </a>
+  var HUB_CATALOG = {
+    title: 'Cindy · 作品与体验工作台',
+    sections: [
+      { id: 'tools', title: '研发工具与拓扑' },
+      { id: 'methods', title: 'AI 方法与素材' }
+    ],
+    groups: [
+      {
+        id: 'ide',
+        section: 'tools',
+        title: '开发工具与设计系统',
+        icon: 'i-cat-window',
+        items: [
+          {
+            no: 'DevEco-Design-System',
+            key: true,
+            view: 'ready',
+            title: 'DevEco 双设计系统',
+            desc: 'HarmonyOS NEXT HDesign 2.0 与 PC/Mac IntelliJ NewUI 全量色卡、995 原生图标、12 套脚手架与 38 类 Agent 对话元件。',
+            href: './DevEco-Design-System/',
+            thumb: { type: 'image', src: './DevEco-Design-System/design-system/compare/frames/harmony-ide-light.jpg' },
+            links: [
+              { label: '色卡 Token', href: './DevEco-Design-System/#tokens' },
+              { label: '原生图标库', href: './DevEco-Design-System/#icons' },
+              { label: 'Agent 元件', href: './DevEco-Design-System/#agent-units' }
+            ],
+            tags: ['设计系统', 'HDesign 2.0', 'IntelliJ NewUI', 'Token', 'Pixso', '图标']
+          },
+          {
+            no: 'DevEco',
+            key: true,
+            view: 'ready',
+            title: 'DevEco · 鸿蒙开发工具体验',
+            desc: '围绕 DevEco Studio / Code / CLI 的 29 条创新点交互原型、Agent 工作台与生态洞察，开箱即点即分享。',
+            href: './DevEco/',
+            thumb: { type: 'image', src: './DevEco/site/thumbs/31-agent-workspace.jpg' },
+            links: [
+              { label: '布局预设', href: './DevEco/demos/01-layout-presets/index.html' },
+              { label: 'Agent 输入态', href: './DevEco/deveco-code-agent-input-states.html' },
+              { label: '生态舆情', href: './DevEco/deveco-ecosystem-sentiment.html' }
+            ],
+            tags: ['DevEco Studio', 'IDE', 'Agent UX', '鸿蒙', '交互原型']
+          },
+          {
+            no: 'BMC',
+            key: true,
+            view: 'ready',
+            title: 'openUBMC CSR 拓扑编辑器',
+            desc: 'openUBMC 板卡 CSR 图形化拓扑编辑器，支持拖拽操作、事件/传感器配置与 3D 仿真工作台。',
+            href: './BMC/launch.html',
+            thumb: { type: 'image', src: './BMC/images/taishan-vision-dark.png' },
+            links: [
+              { label: 'Web 主应用', href: './BMC/' },
+              { label: 'Vue 拓扑视图', href: './BMC/vue-topo/' },
+              { label: '设计规范', href: './BMC/PTO_Design_System_Guide.html' }
+            ],
+            tags: ['openUBMC', 'CSR', '拓扑编辑器', '软硬协同', 'PTO']
+          },
+          {
+            no: 'DevKit',
+            key: true,
+            view: 'ready',
+            title: 'Kunpeng DevKit AI TUI',
+            desc: '面向鲲鹏迁移、开发、诊断与调优的原生 TUI 工程工作台设计规范与十幕可点击演示。',
+            href: './DevKit/',
+            thumb: { type: 'image', src: './DevKit/kunpeng-devkit-ai-tui/assets/demo-splash.png' },
+            links: [
+              { label: '启动页跳转', href: './DevKit/launch.html' }
+            ],
+            tags: ['Kunpeng', 'DevKit', 'TUI', 'OpenTUI', '终端工作台']
+          }
+        ]
+      },
+      {
+        id: 'hpc',
+        section: 'tools',
+        title: '超节点与 3D 可视化',
+        icon: 'i-cat-chip',
+        items: [
+          {
+            no: 'hpc-topology-viewer',
+            key: true,
+            view: 'ready',
+            title: 'HPC 超节点拓扑工作台',
+            desc: '昇腾超节点 SuperPoD 与灵衢拓扑 2D/3D 联动工作台、组合工作台与故障故事线无限画布。',
+            href: './hpc-topology-viewer/launch.html',
+            thumb: { type: 'image', src: './hpc-topology-viewer/patterns/shard-device-map/journey/cluster.webp' },
+            links: [
+              { label: '组合工作台', href: './hpc-topology-viewer/combo-workbench/' },
+              { label: '故障故事线', href: './hpc-topology-viewer/incident-canvas/' },
+              { label: '魔方拓扑', href: './hpc-topology-viewer/rubik/' },
+              { label: '主工作台', href: './hpc-topology-viewer/' }
+            ],
+            tags: ['HPC', '超节点', 'SuperPoD', '灵衢', '3D 拓扑', 'PTO']
+          },
+          {
+            no: 'hpc-topology-node',
+            key: false,
+            view: 'doc',
+            title: 'HPC 3D 硬件图元库',
+            desc: '面向昇腾超节点的 13 类 Three.js 硬件图元几何构建器与状态下钻淡着色组件规范。',
+            href: './hpc-topology-node/',
+            thumb: { type: 'svg', kind: 'node' },
+            links: [
+              { label: '硬件图元合并库', href: './hpc-topology-node/硬件图元库.dc.html' }
+            ],
+            tags: ['Three.js', '硬件图元', '3D 组件', 'PTO', '公开开源']
+          },
+          {
+            no: 'bus-wiring',
+            key: false,
+            view: 'doc',
+            title: 'Bus Wiring 流动连线 Pattern',
+            desc: '从仿真调试视图抽离的项目无关 React + R3F 彩色流动连线模块，支持分层走线与逐根交互高亮。',
+            href: './bus-wiring/',
+            thumb: { type: 'svg', kind: 'bus' },
+            links: [
+              { label: '连线样式 Pattern', href: './bus-wiring/连线样式-pattern.html' }
+            ],
+            tags: ['R3F', 'Three.js', 'Shader', '流动连线', 'Pattern', '公开开源']
+          }
+        ]
+      },
+      {
+        id: 'ai',
+        section: 'methods',
+        title: 'AI 工作流与规划',
+        icon: 'i-cat-ai',
+        items: [
+          {
+            no: 'ai-coding-workflow-research',
+            key: false,
+            view: 'doc',
+            title: 'AI Coding 工作流协同调研',
+            desc: '从后端代码与规格出发，反向推导产品文档、设计检查并生成工程化前端代码的协同交付研究。',
+            href: './ai-coding-workflow-research/',
+            thumb: { type: 'svg', kind: 'workflow' },
+            links: [
+              { label: '阶段对比', href: './ai-coding-workflow-research/stage-comparison.html' }
+            ],
+            tags: ['AI Coding', '协同交付', 'Backend-to-Design', '工作流', '公开开源']
+          },
+          {
+            no: 'Career',
+            key: false,
+            view: 'doc',
+            title: '工作梳理与方法 Skills',
+            desc: '在手业务全景图及规划汇报写作、Keynote 精修、高老师视角审视、UX 目标与竞品分析 Skills 集合。',
+            href: './Career/',
+            thumb: { type: 'image', src: './Career/site/thumbs/domain-map.jpg' },
+            links: [
+              { label: '在手业务全景图', href: './Career/业务全景图/在手业务全景图.html' }
+            ],
+            tags: ['业务全景图', '规划汇报', 'Skills', 'UX 目标', '竞品分析', '公开开源']
+          }
+        ]
+      },
+      {
+        id: 'gallery',
+        section: 'methods',
+        title: '设计素材库',
+        icon: 'i-cat-book',
+        items: [
+          {
+            no: 'look-and-feel',
+            key: false,
+            view: 'doc',
+            title: 'Look & Feel · 设计素材库',
+            desc: '收集日常看到的好设计，逐条拆解视觉要点与交互设计点，并定期横向归纳沉淀规律。',
+            href: './look-and-feel/',
+            thumb: { type: 'image', src: './look-and-feel/entries/2026/2026-10-26-Cardeva/01.png' },
+            links: [
+              { label: 'GitHub 仓库', href: 'https://github.com/Cinnnnnnndy/look-and-feel', ext: true }
+            ],
+            tags: ['Look & Feel', '设计灵感', '交互拆解', '视觉规范', '公开开源']
+          }
+        ]
+      }
+    ]
+  };
 
-      <a class="card" href="./hpc-topology-node/">
-        <div>
-          <div class="card-top">
-            <span class="card-title">HPC Topology Node</span>
-            <span class="tag">3D Components</span>
-          </div>
-          <p class="card-desc">昇腾超节点 13 类 Three.js 硬件图元库与状态下钻着色组件规范。</p>
-        </div>
-        <span class="card-path">/hpc-topology-node/</span>
-      </a>
+  var SVG_THUMBS = {
+    node: '<svg viewBox="0 0 640 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
+      + '<rect width="640" height="320" fill="#181B22"/>'
+      + '<g opacity=".22" stroke="#588CF3" stroke-width="1">'
+      + '<path d="M0 64H640M0 128H640M0 192H640M0 256H640M128 0V320M256 0V320M384 0V320M512 0V320"/></g>'
+      + '<g transform="translate(86,44)">'
+      + '<rect x="0" y="0" width="136" height="232" rx="10" fill="#232834" stroke="#467FF2" stroke-width="1.5"/>'
+      + '<rect x="14" y="18" width="108" height="22" rx="4" fill="#2F384A"/><circle cx="110" cy="29" r="4" fill="#04D793"/>'
+      + '<rect x="14" y="50" width="108" height="22" rx="4" fill="#2F384A"/><circle cx="110" cy="61" r="4" fill="#04D793"/>'
+      + '<rect x="14" y="82" width="108" height="22" rx="4" fill="#2F384A"/><circle cx="110" cy="93" r="4" fill="#FFAA3B"/>'
+      + '<rect x="14" y="114" width="108" height="22" rx="4" fill="#2F384A"/><circle cx="110" cy="125" r="4" fill="#04D793"/>'
+      + '<rect x="14" y="146" width="108" height="22" rx="4" fill="#2F384A"/><circle cx="110" cy="157" r="4" fill="#548AF7"/>'
+      + '<rect x="14" y="182" width="108" height="32" rx="6" fill="#1A1F29" stroke="#394256"/>'
+      + '<text x="68" y="202" text-anchor="middle" fill="#9DA0A8" font-family="monospace" font-size="11">SuperPoD L4</text>'
+      + '</g>'
+      + '<g transform="translate(274,56)">'
+      + '<rect x="0" y="0" width="280" height="208" rx="12" fill="#202530" stroke="#394256" stroke-width="1.5"/>'
+      + '<text x="20" y="28" fill="#DFE1E5" font-family="sans-serif" font-size="13" font-weight="600">NPU / Die / HBM 硬件图元</text>'
+      + '<rect x="20" y="46" width="112" height="66" rx="8" fill="#2A3140" stroke="#04D793" stroke-width="1.4"/>'
+      + '<rect x="32" y="58" width="40" height="42" rx="4" fill="#3B4559"/><rect x="80" y="58" width="40" height="42" rx="4" fill="#3B4559"/>'
+      + '<rect x="148" y="46" width="112" height="66" rx="8" fill="#2A3140" stroke="#FFAA3B" stroke-width="1.4"/>'
+      + '<rect x="160" y="58" width="88" height="18" rx="3" fill="#3B4559"/><rect x="160" y="82" width="88" height="18" rx="3" fill="#3B4559"/>'
+      + '<rect x="20" y="128" width="240" height="58" rx="8" fill="#171A22" stroke="#353B48"/>'
+      + '<circle cx="42" cy="157" r="6" fill="#04D793"/><circle cx="96" cy="157" r="6" fill="#FFAA3B"/><circle cx="150" cy="157" r="6" fill="#FF4B7B"/><circle cx="204" cy="157" r="6" fill="#9A9A9A"/>'
+      + '</g></svg>',
 
-      <a class="card" href="./BMC/launch.html">
-        <div>
-          <div class="card-top">
-            <span class="card-title">openUBMC CSR 拓扑编辑器</span>
-            <span class="tag">Hardware Tool</span>
-          </div>
-          <p class="card-desc">openUBMC 板卡 CSR 图形化拓扑编辑器、事件与传感器配置及 3D 仿真工作台。</p>
-        </div>
-        <span class="card-path">/BMC/launch.html</span>
-      </a>
+    bus: '<svg viewBox="0 0 640 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
+      + '<rect width="640" height="320" fill="#141821"/>'
+      + '<defs>'
+      + '<linearGradient id="bw1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#3574F0"/><stop offset="65%" stop-color="#2FE6C8"/><stop offset="100%" stop-color="#FFFFFF"/></linearGradient>'
+      + '<linearGradient id="bw2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#834DF0"/><stop offset="70%" stop-color="#D46BD8"/><stop offset="100%" stop-color="#FFE082"/></linearGradient>'
+      + '<linearGradient id="bw3" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#F08A4B"/><stop offset="80%" stop-color="#FF4B7B"/><stop offset="100%" stop-color="#FFFFFF"/></linearGradient>'
+      + '</defs>'
+      + '<g fill="none" stroke-linecap="round">'
+      + '<path d="M90 88 C220 88, 250 148, 360 148 S490 96, 550 96" stroke="url(#bw1)" stroke-width="5"/>'
+      + '<path d="M90 156 C210 156, 260 110, 360 110 S495 162, 550 162" stroke="url(#bw2)" stroke-width="5"/>'
+      + '<path d="M90 226 C225 226, 255 186, 365 186 S495 232, 550 232" stroke="url(#bw3)" stroke-width="5"/>'
+      + '<path d="M90 122 C230 122, 240 218, 355 218 S490 198, 550 198" stroke="#3B4760" stroke-width="2.5" stroke-dasharray="6 6"/>'
+      + '</g>'
+      + '<g fill="#222938" stroke="#588CF3" stroke-width="2">'
+      + '<rect x="44" y="64" width="52" height="184" rx="10"/><rect x="544" y="64" width="52" height="184" rx="10"/></g>'
+      + '<g fill="#588CF3">'
+      + '<circle cx="90" cy="88" r="5"/><circle cx="90" cy="122" r="4"/><circle cx="90" cy="156" r="5" fill="#D46BD8"/><circle cx="90" cy="226" r="5" fill="#FF4B7B"/>'
+      + '<circle cx="550" cy="96" r="5" fill="#2FE6C8"/><circle cx="550" cy="162" r="5" fill="#FFE082"/><circle cx="550" cy="198" r="4"/><circle cx="550" cy="232" r="5" fill="#FFFFFF"/>'
+      + '</g></svg>',
 
-      <a class="card" href="./DevKit/">
-        <div>
-          <div class="card-top">
-            <span class="card-title">Kunpeng DevKit AI TUI</span>
-            <span class="tag">TUI Spec</span>
-          </div>
-          <p class="card-desc">面向鲲鹏开发/诊断/调优的原生 TUI 工作台设计规范与十幕可点击演示。</p>
-        </div>
-        <span class="card-path">/DevKit/</span>
-      </a>
+    workflow: '<svg viewBox="0 0 640 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
+      + '<rect width="640" height="320" fill="#171A24"/>'
+      + '<g transform="translate(52,58)">'
+      + '<rect x="0" y="0" width="152" height="204" rx="12" fill="#212636" stroke="#588CF3" stroke-width="1.5"/>'
+      + '<text x="18" y="30" fill="#79C0FF" font-family="monospace" font-size="11">STAGE 01</text>'
+      + '<text x="18" y="52" fill="#F0F6FC" font-family="sans-serif" font-size="14" font-weight="600">后端代码解析</text>'
+      + '<rect x="18" y="72" width="116" height="10" rx="4" fill="#333C54"/><rect x="18" y="92" width="94" height="10" rx="4" fill="#333C54"/>'
+      + '<rect x="18" y="112" width="108" height="10" rx="4" fill="#333C54"/><rect x="18" y="148" width="84" height="26" rx="13" fill="#25324D" stroke="#548AF7"/>'
+      + '<text x="60" y="165" text-anchor="middle" fill="#A0BDF8" font-family="sans-serif" font-size="11">产品文档</text>'
+      + '<path d="M164 102H186" stroke="#6F737A" stroke-width="2" stroke-linecap="round"/>'
+      + '<rect x="192" y="0" width="152" height="204" rx="12" fill="#212636" stroke="#A06BF5" stroke-width="1.5"/>'
+      + '<text x="210" y="30" fill="#D2A8FF" font-family="monospace" font-size="11">STAGE 02</text>'
+      + '<text x="210" y="52" fill="#F0F6FC" font-family="sans-serif" font-size="14" font-weight="600">设计审查 &amp; Demo</text>'
+      + '<rect x="210" y="72" width="116" height="44" rx="8" fill="#2A2F42"/><rect x="210" y="126" width="116" height="10" rx="4" fill="#333C54"/>'
+      + '<rect x="210" y="148" width="96" height="26" rx="13" fill="#3D2B56" stroke="#A06BF5"/>'
+      + '<text x="258" y="165" text-anchor="middle" fill="#E3C8FF" font-family="sans-serif" font-size="11">交互原型</text>'
+      + '<path d="M356 102H378" stroke="#6F737A" stroke-width="2" stroke-linecap="round"/>'
+      + '<rect x="384" y="0" width="152" height="204" rx="12" fill="#212636" stroke="#57965C" stroke-width="1.5"/>'
+      + '<text x="402" y="30" fill="#A0DBA5" font-family="monospace" font-size="11">STAGE 03</text>'
+      + '<text x="402" y="52" fill="#F0F6FC" font-family="sans-serif" font-size="14" font-weight="600">工程级前端交付</text>'
+      + '<rect x="402" y="72" width="116" height="10" rx="4" fill="#333C54"/><rect x="402" y="92" width="88" height="10" rx="4" fill="#333C54"/>'
+      + '<rect x="402" y="112" width="104" height="10" rx="4" fill="#333C54"/><rect x="402" y="148" width="98" height="26" rx="13" fill="#253627" stroke="#57965C"/>'
+      + '<text x="451" y="165" text-anchor="middle" fill="#A0DBA5" font-family="sans-serif" font-size="11">组件交付</text>'
+      + '</g></svg>'
+  };
 
-      <a class="card" href="./bus-wiring/">
-        <div>
-          <div class="card-top">
-            <span class="card-title">Bus Wiring Pattern</span>
-            <span class="tag">3D Pattern</span>
-          </div>
-          <p class="card-desc">仿真调试视图彩色流动连线、圆管走线与逐根交互高亮 Pattern 演示。</p>
-        </div>
-        <span class="card-path">/bus-wiring/</span>
-      </a>
+  var VIEW = {
+    ready: { label: 'Private 源码', hint: '源码私有 · 仅发布预览' },
+    doc:   { label: 'Public 开源',  hint: '源码公开 · 自动同步' }
+  };
 
-      <a class="card" href="./ai-coding-workflow-research/">
-        <div>
-          <div class="card-top">
-            <span class="card-title">AI Coding Workflow Research</span>
-            <span class="tag">AI Workflow</span>
-          </div>
-          <p class="card-desc">从后端代码到设计分析与工程化前端代码的 AI 协同交付工作流研究。</p>
-        </div>
-        <span class="card-path">/ai-coding-workflow-research/</span>
-      </a>
+  var C = HUB_CATALOG;
+  var $ = function(s, el){ return (el || document).querySelector(s); };
+  var esc = function(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var url = function(h){ return encodeURI(h); };
 
-      <a class="card" href="./look-and-feel/">
-        <div>
-          <div class="card-top">
-            <span class="card-title">Look &amp; Feel · 设计素材库</span>
-            <span class="tag">Design Gallery</span>
-          </div>
-          <p class="card-desc">日常好设计的视觉要点与交互拆解集合。</p>
-        </div>
-        <span class="card-path">/look-and-feel/</span>
-      </a>
+  var all = [];
+  C.groups.forEach(function(g){
+    g.items.forEach(function(it){
+      it._group = g;
+      all.push(it);
+    });
+  });
 
-      <a class="card" href="./Career/">
-        <div>
-          <div class="card-top">
-            <span class="card-title">Career &amp; Skills Hub</span>
-            <span class="tag">Workspace</span>
-          </div>
-          <p class="card-desc">在手业务全景图与规划汇报、Keynote 精修、UX 目标、竞品分析等日常工作 Skills。</p>
-        </div>
-        <span class="card-path">/Career/</span>
-      </a>
-    </section>
-  </main>
+  function thumbHTML(it){
+    var t = it.thumb;
+    if(t && t.type === 'image'){
+      return '<div class="thumb"><img src="' + url(t.src) + '" alt="" loading="lazy"></div>';
+    }
+    if(t && t.type === 'svg' && SVG_THUMBS[t.kind]){
+      return '<div class="thumb svg-ui">' + SVG_THUMBS[t.kind] + '</div>';
+    }
+    return '<div class="thumb"></div>';
+  }
+
+  function card(it){
+    var v = it.view || 'doc', vinfo = VIEW[v] || VIEW.doc;
+    var links = (it.links || []).map(function(l){
+      var attrs = l.ext ? ' target="_blank" rel="noopener"' : '';
+      return '<a href="' + url(l.href) + '"' + attrs + '>' + esc(l.label) + '</a>';
+    }).join('');
+    var text = [
+      it.no || '', it.title, it.desc,
+      (it.tags || []).join(' '),
+      it._group.title,
+      vinfo.label,
+      it.key ? '重点' : ''
+    ].join(' ').toLowerCase();
+    var chips = (it.no ? '<span class="no">' + esc(it.no) + '</span>' : '')
+      + (it.key ? '<span class="keyb" title="核心重点">重点</span>' : '')
+      + '<span class="status ' + v + '">' + vinfo.label + '</span>';
+
+    return '<article class="card ' + v + (it.key ? ' key' : '') + '" data-view="' + v + '" data-key="' + (it.key ? '1' : '') + '" data-cat="' + esc(it._group.id) + '" data-href="' + url(it.href) + '" data-text="' + esc(text) + '">'
+      + '<div class="hero">' + thumbHTML(it) + '</div>'
+      + '<div class="body">'
+      + '<div class="chips">' + chips + '</div>'
+      + '<h4 class="title"><a href="' + url(it.href) + '">' + esc(it.title) + '</a></h4>'
+      + '<p class="desc">' + esc(it.desc) + '</p>'
+      + (links ? '<div class="links">' + links + '</div>' : '')
+      + '</div></article>';
+  }
+
+  var groupsEl = $('#groups');
+  groupsEl.innerHTML = C.groups.map(function(g){
+    return '<section class="grp" id="' + esc(g.id) + '" data-g="' + esc(g.id) + '" data-sec="' + esc(g.section || '') + '">'
+      + '<div class="ghead"><h3>' + esc(g.title) + '</h3><span class="cnt" data-cnt></span></div>'
+      + '<div class="grid">' + g.items.map(card).join('') + '</div></section>';
+  }).join('') + '<div class="empty" id="empty" hidden>没有匹配的项目</div>';
+
+  groupsEl.addEventListener('click', function(e){
+    if(e.target.closest('a')) return;
+    var c = e.target.closest('.card'); if(!c || !c.dataset.href) return;
+    if(window.getSelection && String(window.getSelection())) return;
+    window.location.href = c.dataset.href;
+  });
+
+  /* ---- 左侧分类导航 ---- */
+  var catsEl = $('#cats'), cat = '全部';
+  var catRow = function(id, title, icon, count){
+    return '<button type="button" class="cat' + (id === cat ? ' on' : '') + '" data-cat="' + esc(id) + '">'
+      + '<svg><use href="#' + icon + '"/></svg><span class="lbl">' + esc(title) + '</span><span class="cnt">' + count + '</span></button>';
+  };
+  var keyCount = all.filter(function(i){ return i.key; }).length;
+  var SECTIONS = C.sections || [];
+  var secOf = {}; SECTIONS.forEach(function(s){ secOf[s.id] = s; });
+  var secRow = function(s){
+    var n = C.groups.filter(function(g){ return g.section === s.id; }).reduce(function(a, g){ return a + g.items.length; }, 0);
+    return '<button type="button" class="cat sec' + (s.id === cat ? ' on' : '') + '" data-cat="' + esc(s.id) + '" data-sec="1" title="查看「' + esc(s.title) + '」下的全部项目">'
+      + '<span class="lbl">' + esc(s.title) + '</span><span class="cnt">' + n + '</span></button>';
+  };
+
+  catsEl.innerHTML = catRow('全部', '全部', 'i-cat-all', all.length)
+    + (keyCount ? catRow('key', '核心重点', 'i-flag', keyCount) : '')
+    + C.groups.map(function(g, i){
+        var prev = C.groups[i - 1];
+        var head = (g.section && secOf[g.section] && (!prev || prev.section !== g.section)) ? secRow(secOf[g.section]) : '';
+        return head + catRow(g.id, g.title, g.icon, g.items.length);
+      }).join('');
+
+  catsEl.addEventListener('click', function(e){
+    var b = e.target.closest('.cat'); if(!b) return;
+    cat = b.dataset.cat;
+    catsEl.querySelectorAll('.cat').forEach(function(x){ x.classList.toggle('on', x === b); });
+    apply();
+  });
+
+  /* ---- 状态图例（独立筛选维度） ---- */
+  var legendEl = $('#legend'), viewFilter = null;
+  legendEl.innerHTML = Object.keys(VIEW).map(function(k){
+    var v = VIEW[k];
+    return '<button type="button" class="lg v-' + k + '" data-view="' + k + '"><span class="dot"></span><b>' + v.label + '</b>&nbsp;<small>' + v.hint + '</small></button>';
+  }).join('');
+  legendEl.addEventListener('click', function(e){
+    var b = e.target.closest('.lg'); if(!b) return;
+    var k = b.dataset.view;
+    viewFilter = (viewFilter === k) ? null : k;
+    legendEl.querySelectorAll('.lg').forEach(function(x){ x.classList.toggle('on', x.dataset.view === viewFilter); });
+    apply();
+  });
+
+  /* ---- 搜索 ---- */
+  var q = '';
+  $('#search').addEventListener('input', function(e){
+    q = e.target.value.trim().toLowerCase();
+    apply();
+  });
+
+  function apply(){
+    var visibleTotal = 0;
+    groupsEl.querySelectorAll('section.grp').forEach(function(sec){
+      var secCat = sec.id;
+      var showSection = (cat === '全部' || cat === 'key' || cat === secCat || (secOf[cat] && sec.dataset.sec === cat));
+      var n = 0;
+      sec.querySelectorAll('.card').forEach(function(c){
+        var ok = showSection && (cat !== 'key' || c.dataset.key === '1') && (!viewFilter || c.dataset.view === viewFilter) && (!q || c.dataset.text.indexOf(q) >= 0);
+        c.hidden = !ok;
+        if(ok) n++;
+      });
+      sec.hidden = n === 0;
+      if(showSection) visibleTotal += n;
+      sec.querySelector('[data-cnt]').textContent = n + ' 项';
+    });
+
+    var gMatch = C.groups.filter(function(g){ return g.id === cat; })[0];
+    $('#section-title').textContent = cat === '全部' ? '全部项目'
+      : cat === 'key' ? '核心重点'
+      : secOf[cat] ? secOf[cat].title
+      : gMatch ? gMatch.title : '全部项目';
+
+    var totalForCat = cat === '全部' ? all.length
+      : cat === 'key' ? keyCount
+      : all.filter(function(i){ return secOf[cat] ? i._group.section === cat : i._group.id === cat; }).length;
+
+    $('#count').textContent = visibleTotal + ' / ' + totalForCat;
+    $('#empty').hidden = visibleTotal > 0;
+  }
+  apply();
+
+  var initialCat = Array.from(catsEl.querySelectorAll('.cat')).find(function(b){ return b.dataset.cat === location.hash.slice(1); });
+  if(initialCat) initialCat.click();
+
+  /* ---- 主题切换（与 DevEco 同逻辑） ---- */
+  var root = document.documentElement, KEY = 'cindy-hub-theme';
+  try{ var saved = localStorage.getItem(KEY); if(saved) root.setAttribute('data-theme', saved); }catch(e){}
+  function effective(){
+    return root.getAttribute('data-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  }
+  function paintBtn(){
+    var dark = effective() === 'dark';
+    $('#theme-btn use').setAttribute('href', dark ? '#i-sun' : '#i-moon');
+    $('#theme-label').textContent = dark ? '浅色' : '深色';
+  }
+  $('#theme-btn').addEventListener('click', function(){
+    var next = effective() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try{ localStorage.setItem(KEY, next); }catch(e){}
+    paintBtn();
+  });
+  paintBtn();
+})();
+</script>
 </body>
 </html>
