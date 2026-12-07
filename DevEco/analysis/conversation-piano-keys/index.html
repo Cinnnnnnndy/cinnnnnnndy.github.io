@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>消息锚点导航（对话「钢琴键」）竞品分析</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="对话左侧那排「钢琴键」的专业名称是消息锚点导航：每根刻度锚定一条用户消息，当前位置高亮，悬停预览，点击跳转。对照 Codex、Antigravity、OpenBitfun、WorkBuddy、CodeBuddy、Claude Code，落到 DevEco Code 的规则、可交互 demo 与验收条件。">
+<style>
+:root{
+  --bg:#f5f6f8; --paper:#ffffff; --ink:#15171a; --ink2:#4a4f57; --ink3:#7a808a; --line:#e3e5e9; --line2:#eef0f3;
+  --accent:#3574f0; --accent-bg:#edf3ff;
+  --ok:#1f8a4c; --ok-bg:#e6f5ec; --warn:#b76e00; --warn-bg:#fdf1e3; --bad:#c7000b; --bad-bg:#fdecec; --mute-bg:#eef0f3;
+  --shadow:0 1px 2px rgba(16,24,40,.06),0 4px 16px rgba(16,24,40,.06);
+  --mono:ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#16171a; --paper:#1e2024; --ink:#e6e8eb; --ink2:#b3b8c0; --ink3:#868b94; --line:#30333a; --line2:#272a30;
+    --accent:#6b9bfa; --accent-bg:#233150;
+    --ok:#5fc48a; --ok-bg:#1d3326; --warn:#f0a052; --warn-bg:#3a2d1e; --bad:#ff6b6b; --bad-bg:#3a2224; --mute-bg:#272a30;
+    --shadow:none;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+code{font-family:var(--mono);font-size:.9em;background:var(--line2);padding:1px 5px;border-radius:4px}
+.wrap{max-width:980px;margin:0 auto;padding:40px 32px 80px}
+.back{font-size:13px}
+.eyebrow{font-size:12px;letter-spacing:.08em;color:var(--ink3);margin-top:18px}
+h1{font-size:28px;line-height:1.35;margin:6px 0 12px}
+.lede{color:var(--ink2);margin:0}
+h2{font-size:20px;margin:52px 0 6px;scroll-margin-top:16px;display:flex;align-items:baseline;gap:10px}
+h2 .no{font-size:13px;font-weight:600;color:var(--accent);font-family:var(--mono)}
+h3{font-size:15.5px;margin:0}
+.sub{color:var(--ink2);margin:0 0 14px}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 0}
+nav.toc a{font-size:13px;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:2px 12px;color:var(--ink2)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--ink2);margin:14px 0 0}
+
+/* 证据标签 */
+.ev{display:inline-block;font-size:11px;font-weight:600;border-radius:4px;padding:0 5px;line-height:17px;margin-left:4px;vertical-align:1px;white-space:nowrap}
+.ev.o{background:var(--ok-bg);color:var(--ok)} .ev.s{background:var(--accent-bg);color:var(--accent)} .ev.m{background:var(--mute-bg);color:var(--ink2)} .ev.i{background:var(--warn-bg);color:var(--warn)} .ev.q{background:var(--mute-bg);color:var(--ink3)}
+.f{display:inline-block;font-size:11.5px;font-weight:700;border-radius:5px;padding:0 6px;line-height:19px;white-space:nowrap;margin-right:3px}
+.f.a{background:var(--accent-bg);color:var(--accent)} .f.b{background:var(--ok-bg);color:var(--ok)} .f.c{background:var(--warn-bg);color:var(--warn)} .f.n{background:var(--mute-bg);color:var(--ink3)}
+
+/* 列表 */
+ol.items,ul.items{list-style:none;margin:0;padding:0;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);counter-reset:it}
+.items>li{display:flex;gap:12px;padding:11px 16px;border-bottom:1px solid var(--line2);color:var(--ink2)}
+.items>li:last-child{border-bottom:none}
+ol.items>li::before{counter-increment:it;content:counter(it);flex:none;width:20px;height:20px;border-radius:50%;background:var(--accent-bg);color:var(--accent);font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:3px}
+ul.items>li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--ink3);margin-top:10px}
+.items b{color:var(--ink);font-weight:600}
+
+/* 表 */
+.tw{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:auto;box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:820px}
+th,td{text-align:left;vertical-align:top;padding:9px 11px;border-bottom:1px solid var(--line2)}
+thead th{font-size:12px;color:var(--ink3);background:var(--line2);font-weight:600}
+tbody th{font-weight:600;white-space:nowrap}
+tbody th small{display:block;font-weight:400;color:var(--ink3);font-size:11.5px}
+td.na{color:var(--ink3)}
+tr:last-child td,tr:last-child th{border-bottom:none}
+.tnote{font-size:12.5px;color:var(--ink3);margin:8px 2px 0}
+
+/* 解剖 */
+.anat{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:12px}
+.pane{background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.pane .cap{font-size:12.5px;font-weight:700;padding:8px 12px;border-bottom:1px solid var(--line2)}
+.pane .cap small{display:block;font-weight:400;color:var(--ink3);font-size:12px}
+.am{height:300px;display:flex;position:relative;background:var(--bg)}
+.am .rail{width:60px;flex:none;padding:14px 0 14px 14px;display:flex;flex-direction:column;gap:6px;border-right:1px solid var(--line2);background:var(--paper)}
+.am .tk{height:2px;width:10px;border-radius:1px;background:var(--line);flex:none}
+.am .tk.m{width:16px;background:#c9ccd3} .am .tk.l{width:22px;background:#a8adb8}
+.am .tk.cur{width:32px;height:3px;background:var(--ink)}
+.am .card{position:absolute;left:64px;top:92px;display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;background:var(--paper);
+  border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.12);font-size:12px;line-height:17px;white-space:nowrap;max-width:300px}
+.am .card .tx{overflow:hidden;text-overflow:ellipsis}
+.am .card .bm{flex:none;font-size:13px;color:var(--ink3)}
+.am .body{flex:1;padding:16px 18px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.am .ln{height:8px;border-radius:4px;background:var(--line)}
+.am .usr{align-self:flex-end;width:46%;height:26px;border-radius:9px;background:var(--accent-bg)}
+.am .pin{position:absolute;font:700 11px/16px var(--mono);color:#fff;background:var(--accent);width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+dl.cl{display:grid;grid-template-columns:96px 1fr;margin:0}
+dl.cl dt,dl.cl dd{padding:8px 0;border-bottom:1px solid var(--line2);margin:0;font-size:13.5px}
+dl.cl dt{padding-left:16px;color:var(--ink3);font-size:12.5px;padding-top:9px}
+dl.cl dd{padding-right:16px;color:var(--ink2)}
+dl.cl dt:last-of-type,dl.cl dd:last-of-type{border-bottom:none}
+dl.cl dt .n{display:inline-flex;width:16px;height:16px;border-radius:50%;background:var(--accent);color:#fff;font:700 10.5px/16px var(--mono);align-items:center;justify-content:center;margin-right:6px}
+
+/* 产品卡 */
+.prod{background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden;scroll-margin-top:16px}
+.prod-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:12px 16px 10px;border-bottom:1px solid var(--line2)}
+.prod-h .surf{font-size:12.5px;color:var(--ink3)}
+.prod .take{padding:9px 16px;background:var(--accent-bg);font-size:13.5px;color:var(--ink2)}
+.prod .take b{color:var(--ink)}
+figure.shot{margin:0;padding:12px 16px;border-bottom:1px solid var(--line2);background:var(--bg)}
+figure.shot img{display:block;max-width:100%;max-height:360px;margin:0 auto;border-radius:8px;border:1px solid var(--line)}
+figure.shot .ph{display:none;border:1.5px dashed var(--line);border-radius:8px;padding:18px;text-align:center;color:var(--ink3);font-size:12.5px}
+figure.shot.miss img{display:none} figure.shot.miss .ph{display:block}
+figure.shot figcaption{font-size:12px;color:var(--ink3);margin-top:8px}
+
+/* 决策 */
+.why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.why .w{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}
+.why .w p{margin:6px 0 0;font-size:13.5px;color:var(--ink2)}
+.why .w .ob{font-size:12.5px;color:var(--ink3);margin-top:8px;padding-top:8px;border-top:1px solid var(--line2)}
+.why .w .ob b{color:var(--ink2)}
+.note{background:var(--accent-bg);border-radius:10px;padding:10px 14px;color:var(--ink2);margin:12px 0 0}
+.note b{color:var(--ink)}
+
+/* demo */
+.demo{background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);margin-top:12px;overflow:hidden}
+.demo-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid var(--line2);font-size:12.5px}
+.demo-bar b{font-weight:700}
+.demo-meas{margin:0 0 0 auto;color:var(--ink3)}
+.demo-meas b{font-family:var(--mono);color:var(--ink);font-weight:600}
+.demo-stage{display:flex;position:relative;background:var(--bg);height:360px}
+.demo-rail{position:relative;width:40px;flex:none;background:var(--paper);border-right:1px solid var(--line2);outline:none;cursor:pointer;touch-action:none}
+.demo-rail:focus-visible{box-shadow:inset 0 0 0 2px var(--accent)}
+.demo-rail .tk{position:absolute;left:10px;height:12px;display:flex;align-items:center;pointer-events:none}
+.demo-rail .tk i{display:block;height:1px;border-radius:1px;background:#c9ccd3;transition:width .12s,background .08s}
+.demo-rail .tk.on i{height:2px;background:var(--ink2)}
+.demo-rail .tk.last i{background:var(--accent)}
+.demo-rail .tk.hv i{height:2px;background:var(--ink)}
+.hzband{position:absolute;left:0;width:40px;display:none;background:rgba(53,116,240,.22);pointer-events:none}
+.showhz .demo-rail{background:linear-gradient(90deg,var(--accent-bg) 32px,rgba(53,116,240,.28) 32px)}
+.showhz .hzband{display:block}
+.pcard{position:absolute;left:40px;z-index:8;display:none;width:312px;padding:6px;border-radius:12px;background:#2b2d30;color:#dfe1e5;box-shadow:0 8px 24px rgba(0,0,0,.28);font-size:12.5px;line-height:18px}
+.pcard.show{display:block}
+.demo-rail.fade-top{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 38px);mask-image:linear-gradient(180deg,transparent 0,#000 38px)}
+.demo-rail.fade-bot{-webkit-mask-image:linear-gradient(0deg,transparent 0,#000 38px);mask-image:linear-gradient(0deg,transparent 0,#000 38px)}
+.demo-rail.fade-top.fade-bot{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 38px,#000 calc(100% - 38px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 38px,#000 calc(100% - 38px),transparent 100%)}
+.pcard .row{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;border-radius:8px;cursor:pointer;padding:4px 10px}
+.pcard .row:hover{background:rgba(255,255,255,.06)}
+.pcard .ctx .tx{color:#868a91;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcard .ctx.prev .tx{-webkit-mask-image:linear-gradient(0deg,#000 55%,rgba(0,0,0,.45));mask-image:linear-gradient(0deg,#000 55%,rgba(0,0,0,.45))}
+.pcard .ctx.next .tx{-webkit-mask-image:linear-gradient(180deg,#000 55%,rgba(0,0,0,.45));mask-image:linear-gradient(180deg,#000 55%,rgba(0,0,0,.45))}
+.pcard .ctx.edge{cursor:default}.pcard .ctx.edge:hover{background:none}
+.pcard .ctx.edge .tx{font-style:italic;color:#5a5d63}
+.pcard .cur{margin:4px 0;padding:8px 10px 9px;background:#393b40;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.pcard .cur:hover{background:#3f4247}
+.pc-q{display:block;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-a{color:#a8adbd;margin-top:3px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.seg button{border:0;background:var(--paper);color:var(--ink2);font:inherit;font-size:12px;padding:1px 9px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button.on{background:var(--accent-bg);color:var(--accent);font-weight:700}
+.chk{display:inline-flex;align-items:center;gap:4px;color:var(--ink2);cursor:pointer}
+.peers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.peers .shot{border-bottom:1px solid var(--line2)}
+.hz{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px}
+.plan-shot{background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.plan-shot img{max-height:520px}
+@media (max-width:820px){.hz,.peers{grid-template-columns:1fr}}
+.demo-chat{flex:1;height:360px;overflow-y:auto;padding:12px 16px;display:flex;flex-direction:column;gap:12px}
+.dm{display:flex;flex-direction:column;gap:6px}
+.dm .p{font-size:11.5px;color:var(--ink3)}
+.dm .u{align-self:flex-end;max-width:82%;padding:6px 10px;border-radius:10px;background:var(--accent-bg);color:var(--ink);font-size:13px;line-height:19px}
+.dm .a{max-width:92%;font-size:13px;line-height:20px;color:var(--ink2)}
+.demo-latest{position:absolute;right:14px;bottom:12px;display:none;padding:3px 12px;border-radius:999px;border:0;background:var(--ink);color:var(--paper);font:inherit;font-size:12px;font-weight:600;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.demo-latest.show{display:block}
+.demo-note{font-size:12.5px;color:var(--ink3);padding:8px 12px;border-top:1px solid var(--line2);margin:0}
+
+.src{font-size:12.5px;color:var(--ink2);padding-left:18px;margin:0}
+.src li{margin:3px 0}
+
+@media (max-width:820px){ .anat,.why{grid-template-columns:1fr} }
+@media (max-width:560px){ .wrap{padding:24px 16px 60px} h1{font-size:22px} dl.cl{grid-template-columns:72px 1fr} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../../index.html#analysis">← 返回分析与研究</a>
+  <div class="eyebrow">分析与研究 · 2026-11-18 · 作者：王欣迪</div>
+  <h1>消息锚点导航：对话左侧那排「钢琴键」，各家怎么做</h1>
+  <p class="lede">对话区左侧那排短横线，口头叫「钢琴键」，专业名称是<b>消息锚点导航</b>（message anchor navigation），各家文档里也叫 conversation navigator、conversation timeline、message locator。它是一份以用户消息为锚点的目录：每根刻度对应一条提问，当前位置高亮，悬停浮出这条提问，点击跳过去。本页对照 Codex、Antigravity、OpenBitfun、WorkBuddy、CodeBuddy 和 Claude Code，更正上一版「把刻度当成轮次计数」的误读，再落到 DevEco Code。</p>
+  <div class="legend">
+    <span><span class="ev o">官方</span> 文档、更新日志</span>
+    <span><span class="ev s">截图</span> 用户提供的一手截图</span>
+    <span><span class="ev m">社区</span> GitHub issue、第三方</span>
+    <span><span class="ev i">推断</span> 未找到文字出处</span>
+    <span><span class="ev q">待确认</span> 需实机操作</span>
+  </div>
+  <nav class="toc">
+    <a href="#keys">结论</a><a href="#what">它是什么</a><a href="#matrix">总表</a><a href="#products">各产品</a><a href="#decisions">六个设计决策</a><a href="#fix">上一版更正</a><a href="#plan">DevEco 方案评估</a><a href="#hotzone">热区与悬停时间</a><a href="#longpeers">长对话各家做法</a><a href="#basis">数值依据</a><a href="#deveco">其余规则与 demo</a><a href="#gaps">还没考虑到的点</a><a href="#ac">验收条件</a><a href="#verify">待验证</a><a href="#sources">来源</a>
+  </nav>
+
+  <h2 id="keys"><span class="no">01</span>结论</h2>
+  <ol class="items">
+    <li><span><b>锚点是用户的提问，不是「轮」，也不是内容长度。</b>Codex 的悬停卡显示的就是那条提问的原文开头；Antigravity 官方说明是「每个 turn 一个点，悬停看这一轮的 prompt、回复预览和发送时间」。AI 回复、工具调用都挂在提问下面，不单独占刻度。</span></li>
+    <li><span><b>Antigravity 在长对话上走得最远。</b>2.28.1（2026-10-28）上线 conversation navigator；2.29.0 给长对话的「章节」加了 AI 生成的短标题；2.30.0 修了「对话末尾高亮错位」和「对话宽度设为 Fill 时消失」。长对话按日期分章节、章节可折叠——这正是上一版纠结的「刻度放不下怎么办」的官方答案。</span></li>
+    <li><span><b>Codex 有官方的导航轨，但各端不一致。</b>2026-06-27 OpenAI 官方宣布长线程新增 navigation rail：悬停预览附近轮次、点击跳转。我们的截图里还有带书签的悬停卡；但 GitHub 上同时有人说新版统一桌面端里「时间线不见了」（#35071）、标记在某些侧栏宽度下消失（#32015）、VS Code 插件里没有（#31104）。截图只代表截图那个版本。</span></li>
+    <li><span><b>WorkBuddy 也是刻度导航，而且官方文档写得最完整。</b>对话右侧一条竖向刻度，每条刻度对应一条提问，当前提问刻度更长更深；鼠标移上去会把整条刻度展开成提问列表（只列提问、过长截断），点列表项或刻度都能定位，滚动时同步。它把「刻度省空间」和「列表能扫读」合在了一个控件里。CodeBuddy JetBrains 插件写的是「历史提问分段懒加载与跳转定位」，形态待确认。</span></li>
+    <li><span><b>Claude Code 的 /rewind 不是同类。</b>它解决「退回到某一步」（代码、对话或两者），不是「浏览并跳到某条提问」。放在表里只作对照。</span></li>
+    <li><span><b>DevEco Code 计划采用「刻度 + 三段卡片」，长对话用 Codex 式「窗口跟随」。</b>卡片显示上一条 / 当前条加回复摘要 / 下一条，信息量介于 Codex（一行）和 WorkBuddy（整列表）之间，默认态和悬停态一体。长对话时刻度间距固定 10px 不压缩，轨道超出可视区就只显示视口附近一段，随对话滚动，上下端淡出补足总长感。热区和悬停时间的数值与依据见 08 节。</span></li>
+  </ol>
+
+  <h2 id="what"><span class="no">02</span>它是什么</h2>
+  <p class="sub">按 Codex 截图重画的示意（不是像素复刻）。它和三个相近概念容易混：Minimap 展示内容本身的形状，滚动条按内容长度映射位置，scroll-spy 只是「滚动时高亮当前目录项」这一个行为。消息锚点导航是「目录 + scroll-spy + 悬停预览 + 点击跳转」的组合。</p>
+  <div class="anat">
+    <div class="pane">
+      <div class="cap">解剖示意<small>参照 Codex 截图重画</small></div>
+      <div class="am" aria-label="消息锚点导航示意">
+        <div class="rail">
+          <span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span>
+          <span class="tk"></span><span class="tk m"></span><span class="tk l"></span><span class="tk l"></span>
+          <span class="tk cur"></span><span class="tk l"></span><span class="tk m"></span><span class="tk"></span>
+          <span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span>
+          <span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span>
+          <span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span>
+          <span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span>
+          <span class="tk"></span><span class="tk"></span>
+        </div>
+        <div class="card"><span class="tx">\ **01.【单选题】 您的行业领域是？** - 政务/…</span><svg class="bm" aria-hidden="true" width="11" height="14" viewBox="0 0 11 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 1h9v12L5.5 9.5 1 13z"/></svg></div>
+        <div class="body">
+          <span class="usr"></span>
+          <span class="ln" style="width:92%"></span><span class="ln" style="width:84%"></span><span class="ln" style="width:70%"></span>
+          <span class="ln" style="width:88%;margin-top:30px"></span><span class="ln" style="width:76%"></span>
+          <span class="usr" style="margin-top:12px"></span>
+          <span class="ln" style="width:90%"></span><span class="ln" style="width:60%"></span>
+        </div>
+        <span class="pin" style="left:4px;top:4px">1</span>
+        <span class="pin" style="left:46px;top:70px">2</span>
+        <span class="pin" style="left:24px;top:130px">3</span>
+        <span class="pin" style="left:200px;top:70px">4</span>
+        <span class="pin" style="left:340px;top:70px">5</span>
+      </div>
+    </div>
+    <div class="pane">
+      <div class="cap">五个组成部分</div>
+      <dl class="cl">
+        <dt><span class="n">1</span>刻度轨</dt><dd>贴对话区左缘，每条提问一根短横线，等距排列。常态很淡，只表达「有多少条、分布在哪」。</dd>
+        <dt><span class="n">2</span>当前锚点</dt><dd>视口所在的那条最长最深，相邻几根逐级加长，在细轨上形成一个「鼓包」。</dd>
+        <dt><span class="n">3</span>滚动联动</dt><dd>滚动对话时当前锚点跟着走，不操作也能回答「我在哪」。</dd>
+        <dt><span class="n">4</span>悬停预览</dt><dd>浮层卡片显示提问开头一行，超长截断；不推挤对话内容。</dd>
+        <dt><span class="n">5</span>附加动作</dt><dd>Codex 在卡片右侧放书签。点击刻度或卡片本体则跳转。</dd>
+      </dl>
+    </div>
+  </div>
+
+  <h2 id="matrix"><span class="no">03</span>总表</h2>
+  <p class="sub">形态一列：<span class="f a">刻度</span>刻度轨，<span class="f b">列表</span>提问列表，<span class="f c">回退</span>检查点回退。</p>
+  <div class="tw"><table>
+    <thead><tr><th>产品</th><th>形态</th><th>锚点单位</th><th>悬停预览</th><th>跳转与其他动作</th><th>长对话</th></tr></thead>
+    <tbody>
+      <tr><th>Antigravity<small>2.28.1 起</small></th><td><span class="f a">刻度</span>左缘，一 turn 一个点<span class="ev o">官方</span></td><td>turn</td><td>prompt + 回复预览 + 发送时间<span class="ev o">官方</span></td><td>点选跳转<span class="ev o">官方</span></td><td>按日期分章节、可折叠，章节有 AI 短标题<span class="ev o">官方</span></td></tr>
+      <tr><th>Codex<small>桌面 App</small></th><td><span class="f a">刻度</span>左缘细刻度轨，当前最长<span class="ev o">官方</span><span class="ev s">截图</span></td><td>用户提问</td><td>悬停预览附近轮次<span class="ev o">官方</span>；提问原文一行，Markdown 未清洗<span class="ev s">截图</span></td><td>点击跳转<span class="ev o">官方</span>；书签<span class="ev s">截图</span></td><td class="na">待确认</td></tr>
+      <tr><th>OpenBitfun</th><td><span class="f a">刻度</span>左缘，当前区段加宽变深<span class="ev s">截图</span></td><td>浮卡写「第 N 轮」<span class="ev q">待确认</span></td><td>「第 136 轮」+ 提问首句<span class="ev s">截图</span></td><td>点击跳转（用户确认）</td><td class="na">待确认</td></tr>
+      <tr><th>WorkBuddy<small>主窗口本地任务</small></th><td><span class="f a">刻度</span>右侧竖向刻度，当前更长更深<span class="ev o">官方</span></td><td>用户提问</td><td>悬停把刻度展开成全部提问列表，只列提问、过长截断<span class="ev o">官方</span></td><td>点列表项或刻度定位<span class="ev o">官方</span>；顶部另有「历史提问」按钮、对话内搜索</td><td>达到一定轮数才出现；对话区太窄时自动隐藏<span class="ev o">官方</span></td></tr>
+      <tr><th>CodeBuddy<small>JetBrains 插件</small></th><td><span class="f b">列表</span><span class="ev q">形态待确认</span></td><td>用户提问</td><td class="na">待确认</td><td>跳转定位<span class="ev o">官方</span></td><td>分段懒加载<span class="ev o">官方</span></td></tr>
+      <tr><th>Claude Code</th><td><span class="f c">回退</span><code>/rewind</code> 或连按 Esc<span class="ev o">官方</span></td><td>每次发送一个检查点</td><td>检查点列表</td><td>回退代码、对话或两者</td><td>保留最近检查点</td></tr>
+    </tbody>
+  </table></div>
+  <p class="tnote">读法：做了刻度式锚点导航的是 Antigravity、WorkBuddy、Codex、OpenBitfun 四家；有官方说明的是 Antigravity、WorkBuddy 和 Codex。Antigravity、Codex、OpenBitfun 放左侧，WorkBuddy 放右侧。</p>
+
+  <h2 id="products"><span class="no">04</span>各产品</h2>
+  <p class="sub">每张卡列出做法和依据，截图放在卡片顶部，底部一行是值得借鉴的地方。</p>
+
+  <div class="prod" id="p-antigravity">
+    <div class="prod-h"><h3>Antigravity</h3><span class="surf">Antigravity App 2.x · conversation navigator</span></div>
+    <figure class="shot"><img src="materials/screenshots/antigravity-navigator.png" alt="Antigravity 对话左缘的 conversation navigator 与悬停卡" loading="lazy"><div class="ph">截图待放入 <code>materials/screenshots/antigravity-navigator.png</code></div><figcaption>用户提供截图：12 根刻度，悬停卡「6 of 12」+ 时间 + 消息全文。</figcaption></figure>
+    <dl class="cl">
+      <dt>形态</dt><dd>对话左缘一条轨，每个 turn 一个点；悬停看该轮 prompt、回复预览和发送时间，点选跳转。2.28.1（2026-10-28）上线。<span class="ev o">官方</span></dd>
+      <dt>长对话</dt><dd>按日期分章节、章节可折叠；2.29.0（2026-11-03）起折叠的章节卡显示 AI 生成的短标题，而不只是日期。<span class="ev o">官方</span></dd>
+      <dt>修复</dt><dd>2.30.0（2026-11-09）修复「对话末尾高亮了错误的 turn」和「对话宽度设为 Fill 时导航消失」。<span class="ev o">官方</span></dd>
+      <dt>截图</dt><dd>12 根刻度，第 6 根加高变深，悬停卡「6 of 12」+ 2026年11月17日 19:13 + 消息全文。<span class="ev s">截图</span>官方更新日志没有提「N of M」计数，CLI 仓库的 #1283 是用户提议，可能是后加的。<span class="ev i">推断</span></dd>
+    </dl>
+    <div class="take"><b>看点：</b>长对话不压扁刻度，而是分章节、折叠、给章节起名——密度问题交给信息结构，不交给像素。</div>
+  </div>
+
+  <div class="prod" id="p-codex">
+    <div class="prod-h"><h3>Codex</h3><span class="surf">桌面 App · VS Code 插件</span></div>
+    <figure class="shot"><img src="materials/screenshots/codex-navigation-rail.jpg" alt="Codex 桌面 App 长会话，对话区左缘一列细刻度导航轨" loading="lazy"><div class="ph">截图待放入 <code>materials/screenshots/codex-navigation-rail.jpg</code></div><figcaption>官方截图：OpenAI Developers 2026-06-27 发布「Long Codex threads now have a navigation rail」时所附视频的封面帧，对话区左缘那列细刻度就是导航轨（此帧未展示悬停预览）。</figcaption></figure>
+    <dl class="cl">
+      <dt>官方</dt><dd>2026-06-27 OpenAI Developers 公告：长 Codex 线程新增 navigation rail，悬停在边栏上预览附近的轮次，点击直接跳到那一点，不用滚完整个对话。<span class="ev o">官方</span></dd>
+      <dt>截图</dt><dd>用户截图（2026-11-18）：左缘等距短横线，当前锚点最长最深、前后逐级变短；悬停卡一行，内容是那条提问的原文开头，<code>\ **01.【单选题】…</code> 的 Markdown 符号没有去掉；卡片右侧有书签图标。<span class="ev s">截图</span></dd>
+      <dt>各端差异</dt><dd>OpenAI 社区帖：Windows 统一桌面 App 的 Codex 视图有提问刻度轨，同一 App 的 Chat 视图没有，官方人员回复会转达「各视图统一」的需求。#35071：Windows 新版统一桌面端里「时间线不见了」；#32015：macOS ChatGPT App 26.707 右侧白色小标记在侧栏拖到某些宽度时消失；#31104：VS Code 插件没有。<span class="ev m">社区</span></dd>
+      <dt>用户在要</dt><dd>轮次导航器（#20651）、上一条 / 下一条（#44864）、导航轨（#37243）、可导航的开发历史（#55775）。2026-03 的 26.323 加的是跨会话搜索，不是会话内定位。<span class="ev m">社区</span></dd>
+    </dl>
+    <figure class="shot" style="border-top:1px solid var(--line2)"><img src="materials/screenshots/codex-anchor.png" alt="Codex 对话左缘刻度与带书签的悬停卡，卡片文字是未清洗 Markdown 的提问原文" loading="lazy" style="max-height:420px"><div class="ph">截图待放入 <code>materials/screenshots/codex-anchor.png</code></div><figcaption>用户截图（2026-11-18）：悬停卡显示提问原文，<code>\ **01.【单选题】…**</code> 的 Markdown 符号没有去掉；右侧书签图标。</figcaption></figure>
+    <div class="take"><b>看点：</b>书签是本页唯一见到的第二动作；预览不清洗 Markdown 是反例。</div>
+  </div>
+
+  <div class="prod" id="p-openbitfun">
+    <div class="prod-h"><h3>OpenBitfun</h3><span class="surf">桌面端</span></div>
+    <figure class="shot"><img src="materials/screenshots/openbitfun-session.jpg" alt="OpenBitFun 桌面会话界面，对话区左缘一根刻度" loading="lazy"><div class="ph">截图待放入 <code>materials/screenshots/openbitfun-session.jpg</code></div><figcaption>官方截图：OpenBitFun GitHub README「桌面多 Agent 协作会话」。这个会话只有一条提问，所以对话区左缘只有一根短刻度（会话列表右侧、Agent 卡片左侧那一小横）。长对话下的刻度与「第 136 轮」浮卡见下方用户截图描述。</figcaption></figure>
+    <dl class="cl">
+      <dt>截图</dt><dd>常态刻度约 9×4px、间距 18px，可见约 86 根；当前区段 7 根加宽到 15–20px，中心一根变深；连接线指向浮卡，浮卡写「第 136 轮」和提问首句。<span class="ev s">截图</span></dd>
+      <dt>跳转</dt><dd>点击跳到该条。（用户确认）</dd>
+      <dt>数量差</dt><dd>可见 86 根而浮卡写到 136：更可能是轨道只显示了一部分（可滚动或只显示附近），而不是「合并成段」。静态截图无法判定。<span class="ev q">待确认</span></dd>
+    </dl>
+    <div class="take"><b>看点：</b>浮卡里写序号，长对话里「第几条」本身就是信息。</div>
+  </div>
+
+  <div class="prod" id="p-buddy">
+    <div class="prod-h"><h3>WorkBuddy 与 CodeBuddy</h3><span class="surf">腾讯 · WorkBuddy 桌面端 · CodeBuddy IDE 插件</span></div>
+    <figure class="shot"><img src="materials/screenshots/workbuddy-question-nav.png" alt="WorkBuddy 对话右侧刻度导航，悬停展开为提问列表" loading="lazy"><div class="ph">截图待放入 <code>materials/screenshots/workbuddy-question-nav.png</code></div><figcaption>官方文档截图：鼠标移到对话右侧的刻度导航上，展开提问列表；当前提问加粗、刻度更长。来源：WorkBuddy 文档「任务对话」。</figcaption></figure>
+    <dl class="cl">
+      <dt>刻度导航</dt><dd>对话较长时，对话区右侧出现竖向刻度导航，每条刻度对应一条提问，当前所在的提问刻度更长、颜色更深；作用与顶部「历史提问」按钮相同，但不用点按钮。<span class="ev o">官方</span></dd>
+      <dt>悬停</dt><dd>鼠标移到刻度条上，展开全部提问列表：只显示提问，不显示回复，过长的提问截断。<span class="ev o">官方</span></dd>
+      <dt>跳转</dt><dd>点列表中任一条提问，或直接点刻度，对话区定位到这一条；手动滚动时导航上的当前位置同步变化。<span class="ev o">官方</span></dd>
+      <dt>出现条件</dt><dd>达到一定轮数后才出现，提问很少时不显示；对话区太窄（如打开右侧详情面板）时自动隐藏，收起面板或拉宽窗口后重新出现；仅主窗口的本地任务提供，独立窗口和云端任务不显示。<span class="ev o">官方</span></dd>
+      <dt>回退</dt><dd>回退不挂在导航上：悬停在自己发的消息上，出现复制、回退、编辑三个按钮；回退一定弹确认框，并说明产物是否一起回退。<span class="ev o">官方</span></dd>
+      <dt>CodeBuddy</dt><dd>IDE 侧栏 History 列出历史会话，可回到会话继续、导出、编辑、删除。<span class="ev o">官方</span>JetBrains 插件更新日志：「历史提问分段懒加载与跳转定位」，具体形态<span class="ev q">待确认</span></dd>
+    </dl>
+    <figure class="shot" style="border-top:1px solid var(--line2)"><img src="materials/screenshots/workbuddy-rewind-entry.png" alt="悬停在自己发送的消息上，出现复制、回退、编辑按钮" loading="lazy"><div class="ph">截图待放入 <code>materials/screenshots/workbuddy-rewind-entry.png</code></div><figcaption>官方文档截图：回退入口在消息悬停操作里（圈出的按钮），与刻度导航分开。</figcaption></figure>
+    <div class="take"><b>看点：</b>刻度常态省空间，悬停一次就展开成能扫读的提问列表，不用逐根悬停；出现条件写得清清楚楚（轮数阈值、窄屏隐藏、只在主窗口），回退和导航分在两个入口。</div>
+  </div>
+
+  <div class="prod" id="p-claude">
+    <div class="prod-h"><h3>Claude Code</h3><span class="surf">终端 · IDE · 桌面</span></div>
+    <dl class="cl">
+      <dt>做法</dt><dd>没有会话内目录。<code>/rewind</code>（或空输入框连按两次 Esc）打开检查点列表，可回退代码、对话或两者；每次发送提示建立一个检查点，随会话保存，恢复会话后仍可回退。<span class="ev o">官方</span></dd>
+      <dt>为什么不同类</dt><dd>回退改变状态，导航只改变视口。把两者放在同一个入口，用户会担心「点一下会不会把后面的都丢了」。<span class="ev i">推断</span></dd>
+    </dl>
+    <div class="take"><b>看点：</b>如果 DevEco Code 将来在锚点上加「从这里重来」，要和跳转明显分开，并二次确认。</div>
+  </div>
+
+  <h2 id="decisions"><span class="no">05</span>六个设计决策</h2>
+  <p class="sub">做一个消息锚点导航要定六件事。每张卡写问题、各家的选择和我们的倾向。</p>
+  <div class="why">
+    <div class="w"><h3>① 锚什么</h3><p>一根刻度对应一条提问、一轮问答，还是一段内容？</p><div class="ob"><b>各家：</b>Codex、Antigravity 都是一条提问（turn 以提问开头）。<b>倾向：</b>一条提问一根，AI 回复不占刻度。</div></div>
+    <div class="w"><h3>② 刻度长短表示什么</h3><p>消息长度、重要程度，还是离当前多远？</p><div class="ob"><b>各家：</b>Codex、OpenBitfun 都是离当前多远：当前最长，向两侧递减。<b>倾向：</b>同样；不要用长度表示消息长短，否则会被读成滚动条。</div></div>
+    <div class="w"><h3>③ 预览给什么</h3><p>逐根悬停看一条，还是一次展开全部提问？</p><div class="ob"><b>各家：</b>Codex 一行原文；OpenBitfun 序号 + 首句；Antigravity prompt + 回复预览 + 时间；WorkBuddy 悬停一次就把刻度展开成全部提问列表。<b>倾向（DevEco 方案）：</b>上一条 / 当前条 + 回复摘要 / 下一条三段，介于两者之间；全部去掉 Markdown。</div></div>
+    <div class="w"><h3>④ 放左边还是右边，什么时候出现</h3><p>贴对话左缘还是右缘？短对话要不要显示？</p><div class="ob"><b>各家：</b>Antigravity、Codex、OpenBitfun 在左；WorkBuddy 在右，达到一定轮数才出现，窄屏自动隐藏。<b>倾向（DevEco 方案）：</b>放在对话内容左侧的留白里，不贴面板边缘，左侧会话列表不受影响；设提问数阈值与留白不足时隐藏。点击跳到提问顶部，离开底部后出现「回到最新」。</div></div>
+    <div class="w"><h3>⑤ 长对话怎么放</h3><p>压扁间距、轨道跟随滚动，还是分章节折叠？</p><div class="ob"><b>各家：</b>Codex、OpenBitfun 固定间距、轨道只显示一段（推断）；Antigravity 按日期分章节；WorkBuddy 展开成列表。<b>倾向（DevEco 方案）：</b>参照 Codex 窗口跟随：间距固定 10px 不压缩，上下端淡出，卡片写总数（见 08-b）。</div></div>
+    <div class="w"><h3>⑥ 除了跳转还能做什么</h3><p>书签、复制、从这里重来？</p><div class="ob"><b>各家：</b>Codex 书签；WorkBuddy 和 Claude Code 的回退都走另一个入口（WorkBuddy 在消息悬停操作里，Claude Code 是 /rewind）。<b>倾向：</b>先只做跳转，书签列为候选；回退不挂在导航上。</div></div>
+  </div>
+
+  <h2 id="fix"><span class="no">06</span>上一版更正</h2>
+  <ul class="items">
+    <li><span><b>把刻度当成了「轮次计数器」。</b>上一版以「86 根键对不上第 136 轮」立论，推出「必须按轮合并成段」。实际各家锚的是用户提问；数量对不上更可能是轨道只显示了一部分。长对话的正解参照 Antigravity：分章节，而不是合并刻度。</span></li>
+    <li><span><b>把「回到最新」「目录大纲」当成了并列方案。</b>刻度和列表是同一个目录的两种呈现，「回到最新」是所有跳转方案都要带的兜底；Claude Code 的回退不在这个比较里。</span></li>
+    <li><span><b>漏看了 Codex 的预览内容和书签。</b>上一版把 Codex 刻度旁的浮层当成输入建议。新截图清楚显示悬停卡就是那条提问的原文，右侧有书签。</span></li>
+    <li><span><b>把 WorkBuddy 归成了「没有刻度的列表」。</b>WorkBuddy 官方文档写明对话右侧有竖向刻度导航，悬停才展开成提问列表；上一版只看到展开后的列表。</span></li>
+  </ul>
+
+  <h2 id="plan"><span class="no">07</span>DevEco Code 方案评估</h2>
+  <p class="sub">计划采用的方案：对话内容左侧留白处一列刻度，悬停弹出卡片，卡片里是「上一条提问（淡）/ 当前提问（粗）+ 回复摘要 / 下一条提问（淡）」。下面先逐条核对五个理由，再列需要补的地方。</p>
+  <figure class="shot plan-shot"><img src="materials/screenshots/deveco-proposal.jpg" alt="DevEco Code 消息锚点导航方案：对话左侧刻度，悬停卡片显示上一条、当前条加回复摘要、下一条" loading="lazy"><div class="ph">截图待放入 <code>materials/screenshots/deveco-proposal.jpg</code></div><figcaption>DevEco Code 方案稿（2026-11-19）。按截图测量（以 40px 标题栏换算，约 1.55 截图像素 = 1px）：刻度间距约 9px，常态刻度约 8px 长、1px 粗，当前刻度约 21px；卡片约 327×143px，垂直居中对齐悬停的刻度，左缘离常态刻度约 21px、离当前刻度约 8px。数值为估算，以设计稿标注为准。</figcaption></figure>
+
+  <div class="tw" style="margin-top:12px"><table style="min-width:0">
+    <thead><tr><th style="width:150px">理由</th><th style="width:76px">判断</th><th>依据与需要补的条件</th></tr></thead>
+    <tbody>
+      <tr><th>① 只用悬停，控制热区后改善悬停难</th><td><span class="f b">成立</span><small style="display:block;color:var(--ink3)">有条件</small></td><td>热区放宽（横向整列、纵向无缝）确实是改善的关键，具体数值见 08 节。但「只靠悬停」有两个缺口：鸿蒙电脑和平板有触控、手写笔，没有悬停；键盘用户也用不了。需要补「轻点刻度 = 悬停」「聚焦刻度 = 悬停」两种等价方式。</td></tr>
+      <tr><th>② 信息聚焦：正文 + 上下文各一条</th><td><span class="f b">成立</span></td><td>三条比 WorkBuddy 的整列表更聚焦，比 Codex 的一行更有判断依据。要补的是回复摘要的取法：截图里这一轮回复前面是 Deep Thinking 和 4 个 subagent，直接截回复开头会截到「思考中」「subagent 运行中」之类的过程文字。摘要应取回复里第一段正文，并去掉 Markdown。上一条、下一条也应可点击直接跳转，否则它们只是装饰。</td></tr>
+      <tr><th>③ 无滚动条，不需要滚动加二次悬停</th><td><span class="f b">成立</span><small style="display:block;color:var(--ink3)">按 08-b 窗口跟随</small></td><td>短对话直接成立。长对话如果把全部刻度塞进一屏，136 条时间距只剩约 2.6px，手停不住。改用窗口跟随：间距永远 10px，轨道超出可视区时只显示视口附近一段、随对话滚动，所以在可见范围内仍然「无滚动、一次悬停」。要看窗口外的提问，滚动对话本身即可，或在轨道上用滚轮 / ↑↓ 逐条移动；不需要轨道自己的滚动条。</td></tr>
+      <tr><th>④ 可以显示上下文长度变化</th><td><span class="f c">部分成立</span><small style="display:block;color:var(--ink3)">已定义</small></td><td>定义为：<b>刻度数量和轨道长度随对话增长，看得出对话有多长；不做 token 度量</b>，刻度长短只表达「离当前多远」。在轨道放得下之前（H = 400px 时约 41 条以内）完全成立；超过后轨道长度停在上限，看不到全长——这是窗口跟随的代价。用两样补：轨道上下端淡出，表示「那边还有」；轨道尽量占满对话区高度，让一屏能放下更多条（对话区约 600px 高时一屏 59 条）。截图底部的蓝色刻度需要定义含义（建议：最新一条 / 正在生成）。</td></tr>
+      <tr><th>⑤ 默认态与悬停态是一套体系</th><td><span class="f b">成立</span></td><td>刻度在悬停前后不变形、不换布局，卡片只是在旁边长出来，这一点比 WorkBuddy「刻度整列变列表」更连贯。要注意卡片垂直居中跟随悬停刻度：上下扫动时卡片每次跳 9px，同时内容也在变，眼睛很难读。建议卡片打开后位置固定，只在悬停的刻度超出卡片上下范围时才平移。</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 style="margin:18px 0 8px">还需要补的四点</h3>
+  <ul class="items">
+    <li><span><b>三种状态要分开。</b>「悬停中」「视口所在（滚动联动）」「最新 / 生成中」是三件事。建议：悬停 = 刻度变亮加长；视口所在 = 刻度常亮最长；最新或生成中 = 用强调色（截图里的蓝色），不改长度。</span></li>
+    <li><span><b>卡片会盖住正文。</b>截图里卡片盖住了回复左半部分，这是悬停浮层的正常代价，但要保证移开就收（08 节的离开宽限），并且按 Esc 能关掉，满足 WCAG 1.4.13「悬停内容可关闭、可悬停、持续显示」。</span></li>
+    <li><span><b>对话区变窄时隐藏。</b>刻度放在内容左侧留白里；把工具窗口拖窄或分屏后留白没了，刻度会压到正文上。参照 WorkBuddy 和 Antigravity：留白不足就隐藏，留白恢复再出现。</span></li>
+    <li><span><b>轨道正好在会话列表和正文之间。</b>鼠标从左侧会话列表移到输入框、正文时，经常会顺路扫过这列刻度。如果一碰就弹卡片，会很吵。这正是 08 节要设悬停等待时间的原因。</span></li>
+  </ul>
+
+  <h2 id="hotzone"><span class="no">08</span>热区与悬停时间</h2>
+  <p class="sub">目标是两件事：上下扫动时每一条都停得住、切得顺；路过时不误触发。下面的数值参考了 NN/g 的悬停时间研究和 WCAG 2.2 的目标尺寸规则，标「建议」的需要用原型实测调整。</p>
+
+  <div class="hz">
+    <div class="pane">
+      <div class="cap">热区示意<small>一根刻度看起来只有 8×1px，能命中的区域是整格</small></div>
+      <svg viewBox="0 0 420 250" role="img" aria-label="热区示意：横向整列 32px 加 8px 桥接，纵向每格等于间距，边界在两根刻度中点，切换带 3px 滞后" style="display:block;width:100%;height:auto;background:var(--bg)">
+        <rect x="40" y="20" width="32" height="210" fill="none" stroke="#3574f0" stroke-dasharray="3 3"/>
+        <rect x="72" y="20" width="10" height="210" fill="#3574f0" opacity=".10"/>
+        <g fill="#3574f0" opacity=".14"><rect x="40" y="96" width="32" height="10"/><rect x="40" y="116" width="32" height="10"/></g>
+        <rect x="40" y="106" width="32" height="10" fill="#3574f0" opacity=".32"/>
+        <g stroke="#9aa0aa" stroke-width="1.4"><line x1="48" y1="41" x2="56" y2="41"/><line x1="48" y1="51" x2="56" y2="51"/><line x1="48" y1="61" x2="56" y2="61"/><line x1="48" y1="71" x2="56" y2="71"/><line x1="48" y1="81" x2="56" y2="81"/><line x1="48" y1="91" x2="58" y2="91"/><line x1="48" y1="101" x2="62" y2="101"/></g>
+        <line x1="48" y1="111" x2="69" y2="111" stroke="#15171a" stroke-width="2"/>
+        <g stroke="#9aa0aa" stroke-width="1.4"><line x1="48" y1="121" x2="62" y2="121"/><line x1="48" y1="131" x2="58" y2="131"/><line x1="48" y1="141" x2="56" y2="141"/><line x1="48" y1="151" x2="56" y2="151"/><line x1="48" y1="161" x2="56" y2="161"/><line x1="48" y1="171" x2="56" y2="171"/><line x1="48" y1="181" x2="56" y2="181"/></g>
+        <line x1="36" y1="116" x2="76" y2="116" stroke="#b76e00" stroke-dasharray="2 2"/>
+        <rect x="36" y="113" width="40" height="6" fill="#b76e00" opacity=".18"/>
+        <rect x="90" y="62" width="200" height="98" rx="10" fill="#fff" stroke="#e3e5e9"/>
+        <text x="102" y="84" font-size="10" fill="#9aa0aa">上一条提问</text>
+        <text x="102" y="104" font-size="11" font-weight="700" fill="#15171a">当前提问</text>
+        <text x="102" y="120" font-size="10" fill="#7a808a">回复第一段正文摘要……</text>
+        <text x="102" y="146" font-size="10" fill="#9aa0aa">下一条提问</text>
+        <g font-size="10.5" fill="#4a4f57">
+          <text x="300" y="40">横向热区：整列 32px</text>
+          <text x="300" y="56">（刻度本身只有 8px）</text>
+          <text x="300" y="86">桥接带：8px</text>
+          <text x="300" y="102">轨道到卡片之间不断开</text>
+          <text x="300" y="132">纵向：一格 = 间距</text>
+          <text x="300" y="148">边界在两根刻度中点</text>
+          <text x="300" y="178" fill="#b76e00">滞后带 ±5px</text>
+          <text x="300" y="194" fill="#b76e00">越过中点 5px 才切换</text>
+        </g>
+        <g stroke="#c5c9d0"><line x1="76" y1="36" x2="296" y2="36"/><line x1="82" y1="82" x2="296" y2="82"/><line x1="76" y1="111" x2="88" y2="111"/><line x1="76" y1="128" x2="296" y2="128"/><line x1="78" y1="116" x2="296" y2="174"/></g>
+      </svg>
+    </div>
+    <div class="pane">
+      <div class="cap">为什么是这些数<small>对照方案稿实测与常见规范</small></div>
+      <dl class="cl">
+        <dt>横向 32px</dt><dd>刻度只有 8px 长，按 8px 做热区，扫动时手稍微偏左偏右就会掉出去。整列做热区，横向就不用瞄准，只管上下。</dd>
+        <dt>纵向无缝</dt><dd>每根刻度负责「上下各半个间距」，相邻两格紧挨着，中间没有「什么都不触发」的空隙，扫动时卡片不会闪断。</dd>
+        <dt>滞后 ±5px</dt><dd>手停在两格交界会来回抖。越过中点 5px 才切到下一条，回退同理，停住就不再跳。18px 间距下，格中央离两侧切换线还各有 4px 余量。</dd>
+        <dt>间距 18px</dt><dd>方案稿约 9px、Codex 10px，这里取 18px：在常见 96–110 PPI 屏幕上约 4.2–4.8mm，接近一行正文的高度，停住不费力，滞后也能放宽到 5px。代价是一屏放下的条数约为 10px 时的一半，窗口跟随更早出现（见 08-b）。前提判断：DevEco Code 多数会话在 30 条提问以内，需用数据确认。</dd>
+        <dt>尺寸规范</dt><dd>WCAG 2.2 的 2.5.8 要求指针目标至少 24×24px；18px 高的格子仍放不下 24×24px 方块，且相邻格紧挨，按间距例外也会和邻格重叠，所以照样达不到；但有「等效控件」例外——只要同一功能有达标的入口（键盘 ↑↓、对话内搜索、历史提问列表），就不算违规。所以键盘和搜索入口不是可选项。</dd>
+      </dl>
+    </div>
+  </div>
+
+  <h3 style="margin:18px 0 8px">热区与长对话规则</h3>
+  <ol class="items">
+    <li><span><b>横向：整列 32px 都算热区，再向卡片方向延伸 8px 作桥接。</b>鼠标从刻度滑向卡片（去点上一条 / 下一条）时，经过的空隙仍算在热区内，卡片不会关。</span></li>
+    <li><span><b>纵向：每格高度 = 刻度间距，边界在相邻两根刻度的中点；切换加 ±5px 滞后</b>（取间距的 30% 取整）。轨道最上和最下各多留半格，第一条和最后一条和中间一样好停。</span></li>
+    <li><span><b>长对话：按 08-b 的窗口跟随，间距固定 18px，不压缩。</b>悬停期间轨道不动；在轨道上滚动滚轮，每格一条，到窗口边缘时轨道跟着移一格。</span></li>
+    <li><span><b>卡片位置：打开时对齐悬停的刻度，之后固定。</b>只有当悬停的刻度超出卡片上下边缘时才整体平移，扫动时眼睛不用追着卡片跑。</span></li>
+  </ol>
+
+  <h3 id="longpeers" style="margin:18px 0 8px">08-a 长对话：各家怎么处理</h3>
+  <p class="sub">先回答一个问题：为什么在 Claude、Codex 里很少看到「刻度挤成一片」？主要不是因为会话压缩——压缩改的是交给模型的上下文，界面上你发过的提问通常还在（推断）。真正的原因有两个：编码 Agent 里一条提问后面是几分钟的自主工作，人发的消息本来就少；以及各家在长对话下用了不同策略，都没有把全部刻度压进一屏。</p>
+  <div class="peers">
+    <div class="pane">
+      <div class="cap">Codex · 固定间距，轨道超出可视区<small>截图实测 + 推断</small></div>
+      <figure class="shot"><img src="materials/screenshots/codex-long-rail-annotated.png" alt="Codex 长会话左缘刻度，间距 10px，约 63 根，排到可视区底部之外" loading="lazy" style="max-height:460px"><div class="ph">截图待放入</div><figcaption>用户截图（2026-11-18），标注为本页添加。刻度间距在 2 倍屏截图里是 20 像素，折算 10px；可见约 63 根，一直排到截图底边。</figcaption></figure>
+      <dl class="cl">
+        <dt>做法</dt><dd>间距固定 10px，不压缩。轨道比可视区长时，只看得到一段（推断：跟随对话滚动）。<span class="ev s">截图</span><span class="ev i">推断</span></dd>
+        <dt>预览</dt><dd>官方公告：悬停边栏「预览附近的轮次」（nearby turns），点击跳转。<span class="ev o">官方</span></dd>
+        <dt>代价</dt><dd>看不到全长；一眼读不出「一共多少条、我在全程哪里」。</dd>
+      </dl>
+    </div>
+    <div class="pane">
+      <div class="cap">WorkBuddy · 阈值出现，悬停展开成列表<small>官方文档 + 官方截图</small></div>
+      <figure class="shot"><img src="materials/screenshots/workbuddy-question-nav.png" alt="WorkBuddy 右侧刻度导航悬停后展开成提问列表" loading="lazy" style="max-height:460px"><div class="ph">截图待放入</div><figcaption>官方文档截图：悬停刻度后展开为全部提问列表，当前条加粗、刻度更长。</figcaption></figure>
+      <dl class="cl">
+        <dt>做法</dt><dd>对话达到一定轮数才出现，提问很少时不显示；对话区太窄时自动隐藏。<span class="ev o">官方</span></dd>
+        <dt>长对话</dt><dd>悬停时整列展开成列表，只列提问、过长截断。列表很长时怎么处理，文档没写。<span class="ev q">待确认</span></dd>
+        <dt>代价</dt><dd>展开的列表会盖住较大一片正文；一次给全部，信息不聚焦。</dd>
+      </dl>
+    </div>
+    <div class="pane">
+      <div class="cap">Antigravity · 按日期分章节，折叠成卡片<small>官方更新日志 · 下图为示意</small></div>
+      <figure class="shot"><svg viewBox="0 0 320 220" role="img" aria-label="Antigravity 章节示意：旧章节折叠成卡片，当前章节展开为一列点" style="display:block;width:100%;height:auto;max-height:300px;background:var(--paper);border:1px solid var(--line);border-radius:8px">
+        <g font-size="10.5" fill="#4a4f57">
+          <rect x="16" y="16" width="130" height="34" rx="7" fill="#eef0f3"/><text x="26" y="31" font-weight="700" fill="#15171a">11月10日 · 重构登录</text><text x="26" y="44" fill="#7a808a">23 轮 · 已折叠</text>
+          <rect x="16" y="58" width="130" height="34" rx="7" fill="#eef0f3"/><text x="26" y="73" font-weight="700" fill="#15171a">11月14日 · 修复构建</text><text x="26" y="86" fill="#7a808a">31 轮 · 已折叠</text>
+          <text x="16" y="114" font-weight="700" fill="#15171a">11月17日（当前章节）</text>
+          <g fill="#c6c6ca"><circle cx="26" cy="128" r="3"/><circle cx="26" cy="142" r="3"/><circle cx="26" cy="156" r="3"/><circle cx="26" cy="184" r="3"/><circle cx="26" cy="198" r="3"/></g>
+          <circle cx="26" cy="170" r="4.5" fill="#15171a"/>
+          <rect x="44" y="150" width="200" height="44" rx="8" fill="#fff" stroke="#e3e5e9"/><text x="54" y="167" fill="#7a808a">6 of 12 · 2026年11月17日 19:13</text><text x="54" y="183" font-weight="700" fill="#15171a">提问 + 回复预览</text>
+        </g>
+      </svg><figcaption>示意图，按官方更新日志的文字描述绘制；官方文档和更新日志都没有导航的界面截图。章节名与轮数为假设内容。</figcaption></figure>
+      <dl class="cl">
+        <dt>做法</dt><dd>对话左缘一条轨，每个 turn 一个点；长对话按日期分章节，折叠的章节显示成一张卡片，2.29.0 起卡片标题由 AI 生成。<span class="ev o">官方</span></dd>
+        <dt>代价</dt><dd>折叠后点的数量不再反映对话长度；章节按日期切，和「任务」不一定对得上。</dd>
+      </dl>
+    </div>
+    <div class="pane">
+      <div class="cap">Claude · 没有刻度轨<small>官方文档</small></div>
+      <dl class="cl">
+        <dt>做法</dt><dd>Claude Code 终端和 claude.ai 网页都没有这种刻度轨。回看历史靠滚动；要「回到某一步」用 <code>/rewind</code>（空输入框连按两次 Esc）打开检查点列表，每次发送提示建立一个检查点。<span class="ev o">官方</span></dd>
+        <dt>为什么</dt><dd>终端没有悬停和侧边留白，长任务靠检查点而不是浏览。没有可比的密度问题。<span class="ev i">推断</span></dd>
+      </dl>
+      <div class="take" style="margin:0"><b>OpenBitfun：</b>可见约 86 根、浮卡却写「第 136 轮」，和 Codex 一样像是固定间距、轨道只显示一段（推断）；手头没有它长对话的可用截图，会话截图见 04 节。</div>
+    </div>
+  </div>
+  <div class="tw" style="margin-top:12px"><table style="min-width:0">
+    <thead><tr><th>策略</th><th>谁在用</th><th>看得出总长</th><th>每根都好停</th><th>无滚动、无二次操作</th></tr></thead>
+    <tbody>
+      <tr><th>固定间距 + 轨道只显示一段</th><td>Codex、OpenBitfun（推断）</td><td><span class="f n">否</span></td><td><span class="f b">是</span></td><td><span class="f c">轨道跟滚动走</span></td></tr>
+      <tr><th>阈值出现 + 悬停展开列表</th><td>WorkBuddy</td><td><span class="f n">否</span></td><td><span class="f b">是（列表行）</span></td><td><span class="f c">列表长了要滚</span></td></tr>
+      <tr><th>按日期分章节、折叠</th><td>Antigravity</td><td><span class="f c">部分</span></td><td><span class="f b">是</span></td><td><span class="f c">展开章节要点一下</span></td></tr>
+      <tr><th>本方案：固定间距 + 窗口跟随 + 淡出边缘 + 轨道占满对话区</th><td>DevEco Code（计划）</td><td><span class="f c">靠淡出</span></td><td><span class="f b">是</span></td><td><span class="f b">可见范围内是</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="tnote">读法：本方案采用和 Codex 相同的窗口跟随，好处是永远不糊、手感在任何长度下都一样；它比 Codex 多做两件事来补「看不到全长」：上下端淡出、轨道占满整个对话区高度。</p>
+
+  <h3 id="long" style="margin:18px 0 8px">08-b 长对话：窗口跟随</h3>
+  <p class="sub">参照 Codex 的窗口跟随：刻度间距永远固定 18px（Codex 是 10px），不压缩、不合并。设轨道上限 <code>H</code> = 对话视口高度 − 上下各 12px（轨道占满对话区高度，不只是消息列表那一段），能完整放下的条数 <code>C = ⌊H ÷ 18⌋ + 1</code>（H = 400px 时 C = 23；H = 600px 时 C = 34；H = 700px 时 C = 39）。</p>
+  <div class="tw"><table style="min-width:0">
+    <thead><tr><th style="width:130px">情况</th><th>轨道与刻度</th><th style="width:34%">怎么看出「对话有多长、我在哪」</th></tr></thead>
+    <tbody>
+      <tr><th>n ≤ C · 全部可见</th><td>每条一根，轨道长度 = (n − 1) × 18px，在对话区内垂直居中，随条数向上下两侧延伸。新消息到来时如果正在悬停或卡片打开，冻结布局，关闭后再重排（150ms 过渡），避免手下的刻度跑。</td><td>轨道越长，对话越长。</td></tr>
+      <tr><th>n &gt; C · 窗口跟随</th><td>轨道长度停在 H，只显示其中 C 条。窗口位置跟随对话滚动：<code>偏移 = 滚动进度 × ((n − 1) × 18 − H)</code>，即对话滚到顶看到第一批、滚到底看到最后一批；再加一条约束，视口所在那条始终落在窗口内、距上下边缘不少于 24px。</td><td>窗口外还有提问的一端，24px 淡出；</td></tr>
+      <tr><th>悬停中</th><td>轨道冻结，不随任何东西移动，手下的刻度不会跑。滚轮在轨道上每格移一条；悬停条到窗口边缘时，窗口跟着移一格。</td><td>同上。</td></tr>
+      <tr><th>悬停结束</th><td>窗口回到「跟随对话滚动」的位置；如果刚才点了跳转，对话滚过去，窗口自然跟过去。</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tw" style="margin-top:10px"><table style="min-width:0">
+    <thead><tr><th>H = 400px 时</th><th>11 条</th><th>23 条</th><th>136 条</th><th>300 条</th></tr></thead>
+    <tbody>
+      <tr><th>轨道长度</th><td>180px</td><td>396px</td><td>400px</td><td>400px</td></tr>
+      <tr><th>间距</th><td>18px</td><td>18px</td><td>18px</td><td>18px</td></tr>
+      <tr><th>可见条数</th><td>全部</td><td>全部</td><td>23（约 17%）</td><td>23（约 8%）</td></tr>
+      <tr><th>淡出边缘</th><td>无</td><td>无</td><td>窗口外有内容的一端</td><td>同左</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><b>为什么不再压缩：</b>上一版的「局部放大」能看到全长，但压缩区在截图里糊成一整块，粗调时窗口还会跳；三家竞品都没有这么做。窗口跟随放弃了「一眼看全长」，换来任何长度下手感都一样。<b>补偿全长感的两样东西：</b>淡出边缘（有内容才显示）和卡片总数。如果后续发现用户确实需要全长，可以在淡出边缘外侧加一个很小的数字（如 ↑ 42 / ↓ 53），不改刻度本身。</div>
+
+  <h3 style="margin:18px 0 8px">悬停时间</h3>
+  <div class="tw"><table style="min-width:0">
+    <thead><tr><th style="width:170px">环节</th><th style="width:120px">建议值</th><th>理由</th></tr></thead>
+    <tbody>
+      <tr><th>鼠标进入轨道 · 即时反馈</th><td>≤ 100ms</td><td>悬停的那根刻度立刻变亮加长，让人知道「这里能用」；这一步不弹卡片。NN/g：鼠标进入目标区后 0.1 秒内给视觉反馈。</td></tr>
+      <tr><th>首次弹出卡片 · 停留等待</th><td>300ms</td><td>NN/g 建议鼠标停住 0.3–0.5 秒再展开悬停内容，盖住页面内容的浮层要取偏长。这条轨道夹在会话列表和正文之间、经常被路过，所以不能 0ms；又因为是主动来查的，不必到 500ms。计时期间鼠标仍在快速移动（合速度 &gt; 0.3px/ms）就重新计时，路过不会触发。</td></tr>
+      <tr><th>卡片已打开 · 上下切换</th><td>0ms</td><td>打开之后换条立即更新，不再等，否则扫动时每一条都要停 300ms，非常卡。内容直接替换，不做淡入淡出，或淡入不超过 80ms。</td></tr>
+      <tr><th>离开热区 · 关闭宽限</th><td>300ms</td><td>鼠标离开轨道、桥接带和卡片之后，等 300ms 再关；期间回来就继续显示。NN/g 大菜单建议 0.5 秒，CSS 工作组讨论里也有人认为关闭延迟应短于打开延迟，这里取 300ms。关闭动作本身 ≤ 100ms。</td></tr>
+      <tr><th>刚关又回来 · 免等待</th><td>800ms 内</td><td>关闭后 800ms 内再次进入轨道，直接弹卡片，不再等 300ms（和系统工具提示的「热态」做法一致）。</td></tr>
+      <tr><th>键盘聚焦 / 轻点</th><td>0ms</td><td>Tab 聚焦到轨道、或在触控屏上轻点刻度，立即显示卡片；不需要等待，因为这是明确的意图。</td></tr>
+      <tr><th>点击刻度或卡片</th><td>立即跳转</td><td>点刻度、当前条或上一条 / 下一条都直接跳到那条提问顶部，跳转后卡片关闭。滚动动画不超过 200ms，或直接定位。</td></tr>
+      <tr><th>关闭方式</th><td>—</td><td>移开（宽限后）、按 Esc、点击别处、滚动对话正文，都会关闭卡片。</td></tr>
+    </tbody>
+  </table></div>
+  <p class="tnote">以上时间都应写成可配置参数，用原型找 5–8 位真实用户扫动测试后再定：重点看「路过误弹」次数和「想停停不住」次数。</p>
+
+  <h3 id="basis" style="margin:22px 0 8px">08-d 每个数值的依据与定义逻辑</h3>
+  <p class="sub">数值不是各自拍的，有一条推导链：先由「手能停住多准」定出间距，再由间距推出滞后；由「上下扫动的通道宽度」和留白定出热区宽，由卡片位置定出桥接，两者相加就是隐藏阈值；由轨道高度和间距算出各阶段的切换点。时间同理，从感知阈值和已有研究出发。每一项都标了依据类型，标「判断」的必须用原型实测后再定。</p>
+  <div class="legend" style="margin:0 0 10px">
+    <span><span class="ev o">规范</span> 标准、平台默认值</span>
+    <span><span class="ev s">研究</span> 已发表的研究或 NN/g</span>
+    <span><span class="ev m">实测</span> 竞品截图或方案稿测量</span>
+    <span><span class="ev q">推导</span> 由其他数值算出</span>
+    <span><span class="ev i">判断</span> 起始值，需原型验证</span>
+  </div>
+  <div class="tw"><table class="basis">
+    <thead><tr><th style="width:118px">参数</th><th style="width:70px">取值</th><th style="width:22%">精确定义</th><th>依据与推导</th><th style="width:20%">怎么验证 / 可调范围</th></tr></thead>
+    <tbody>
+      <tr><th>刻度间距 p</th><td>18px</td><td>相邻两根刻度中心的竖直距离（CSS px），任何对话长度下都固定为 p，不压缩。</td><td><span class="ev m">实测</span>Codex 截图：2 倍屏 20 像素 = 10px；方案稿约 9px。这里有意放大到 18px。<br><span class="ev q">推导</span>p = 2h + 8：交界两侧各需滞后 h = 5px，中间再留 8px「无争议区」，手停在格中央时离任何一侧的切换线都有余量。<br><span class="ev s">研究</span>按 Fitts 定律，相邻切换难度 log₂(18/18 + 1) = 1 bit；从轨道一端到另一端（23 条、400px）为 log₂(400/18 + 1) ≈ 4.5 bit，比 10px 时（约 5.4 bit）低，但仍比普通菜单项（约 3.3 bit）难，所以 ↑↓、滚轮等不靠瞄准的方式仍是必需的。<br><span class="ev o">规范</span>WCAG 2.2 · 2.5.8 要求目标能放下 24×24px 方块，18px 达不到；相邻格紧挨，间距例外也不成立，靠「等效控件」例外合规：同一功能必须有键盘、滚轮、搜索入口。<br>物理尺寸：96–110 PPI 屏约 4.2–4.8mm；14 寸 MacBook 默认缩放约 3.6mm。<br><b>取舍：</b>一屏容量约为 10px 时的一半（H = 600 时 34 条 vs 61 条），窗口跟随更早出现；从第 1 条扫到第 30 条约移动 520px（10px 时约 290px）。<span class="ev i">判断</span>多数会话在 30 条以内，所以取 18px。</td><td>按真实会话的提问数分布确认：若常见会话超过 40 条，退到 12–14px。不建议按条数自适应间距：新消息会让所有刻度移动，「长度 = 对话长度」也不再成立。</td></tr>
+      <tr><th>切换滞后 h</th><td>round(0.3p) = 5px</td><td>当前条的判定区上下各外扩 h；光标越过两格中线再多 h，才切到相邻条。</td><td><span class="ev q">推导</span>两个约束：下限——h 要大于手「停住」时光标的抖动幅度（手部微颤 + 鼠标量化，估计 1–2px，<span class="ev i">判断</span>）；上限——h 必须小于 p/2，否则永远切不到邻格。取 0.3p 取整，留 0.4p 余量；p = 18 时 h = 5。</td><td>原型记录停留 300ms 期间光标 y 的标准差 σ，要求 h ≥ 2σ。</td></tr>
+      <tr><th>横向热区宽 W</th><td>32px</td><td>从对话内容区左缘起的整列；列内任意 x，都只按 y 判定是哪一条。</td><td><span class="ev s">研究</span>上下扫动是在一条竖直「通道」里移动，适用 Accot–Zhai 转向定律：T = a + b·A/W，通道越窄越慢、越容易滑出。若只把刻度本身（约 8px）当 W，扫 400px 时 A/W = 50；W = 32 时为 12.5，难度降到 1/4。<br><span class="ev q">推导</span>上限由内容左侧留白决定：W + 桥接 ≤ 留白。</td><td>原型测扫动中「滑出热区导致卡片关闭」的次数；可调 24–40px。</td></tr>
+      <tr><th>桥接 B</th><td>8px</td><td>热区右缘到卡片左缘之间的空隙，整段算入热区。</td><td><span class="ev m">实测</span>方案稿卡片左缘距当前刻度约 8px。<br><span class="ev q">推导</span>B 不是独立设计的数，它<b>等于实际空隙</b>：卡片位置改了，B 跟着改，保证「轨道 → 卡片」路径上没有断点。</td><td>断言：从任一刻度水平移入卡片，卡片不关闭。</td></tr>
+      <tr><th>斜向移入卡片</th><td>三角形规则</td><td>卡片打开时，若新光标点落在「上一光标点、卡片左缘上角、卡片左缘下角」组成的三角形内，视为正在移向卡片，不切换当前条。</td><td><span class="ev s">研究</span>来自 Amazon 大菜单的「瞄准三角形」（Ben Kamens 2013 年拆解）。斜着去点卡片里的上一条 / 下一条时，光标会划过别的刻度；没有这条规则，卡片内容会在半路被换掉。</td><td>断言：从刻度斜向点卡片的上一条、下一条，命中率 ≥ 95%。</td></tr>
+      <tr><th>隐藏阈值</th><td>40px</td><td>对话内容左侧留白小于该值时不显示轨道。</td><td><span class="ev q">推导</span>= W + B = 32 + 8。留白不够放下热区和桥接时，宁可不显示，也不压到正文上（WorkBuddy、Antigravity 同样在窄时隐藏）。</td><td>随 W、B 联动。</td></tr>
+      <tr><th>轨道上限 H、容量 C</th><td>C = ⌊H / p⌋ + 1</td><td>H = 对话视口高度 − 上下各 12px 留白（轨道占满对话区高度）；条数 ≤ C 时全部可见，超过后窗口跟随。</td><td><span class="ev q">推导</span>由 H 和 p 直接算出；H = 400 时 C = 23，H = 600 时 C = 34，H = 700 时 C = 39。<br><span class="ev q">推导</span>轨道越高，一屏放下的条数越多，窗口跟随越晚触发；留白只取半格多一点（12px），保证首尾两根的热区完整。</td><td>随窗口高度实时重算。</td></tr>
+      <tr><th>窗口跟随偏移</th><td>按滚动进度</td><td>偏移 = 滚动进度 × ((n − 1) × p − H)，并保证视口所在条距窗口上下边缘 ≥ 24px。</td><td><span class="ev m">实测</span>Codex 截图：间距固定、刻度排到可视区外。<span class="ev i">推断</span>其窗口随对话滚动。<br><span class="ev q">推导</span>按进度映射，滚到顶 / 底时窗口正好在两端，不会出现「对话到底了、轨道还没到底」；24px 约束防止当前条贴在淡出区里看不清。</td><td>断言：任意滚动位置，视口所在条都可见且不在淡出区内。</td></tr>
+      <tr><th>淡出边缘</th><td>24px</td><td>窗口外还有提问的一端，轨道末端 24px 透明度从 1 渐变到 0；没有更多内容的一端不淡出。</td><td><span class="ev q">推导</span>约等于 2 格多一点：足够看出「在变淡」，又不会把当前条附近的刻度淡掉（与上一行的 24px 约束一致）。<br><span class="ev i">判断</span>具体长度看视觉稿。</td><td>断言：只有窗口外有内容时才出现。</td></tr>
+      <tr><th>即时反馈</th><td>≤ 100ms</td><td>光标进入热区到悬停那根刻度变亮。</td><td><span class="ev s">研究</span>0.1 秒是「感觉是即时」的上限；NN/g：进入目标区后 0.1 秒内给视觉反馈。</td><td>性能断言。</td></tr>
+      <tr><th>首次停留 T<sub>dwell</sub></th><td>300ms</td><td>光标在热区内、合速度持续低于 v<sub>0</sub> 达 300ms 后弹出卡片。</td><td><span class="ev s">研究</span>NN/g：光标停住 0.3–0.5 秒再展开悬停内容；内容会盖住页面时应取偏长。<br><span class="ev o">规范</span>Windows 工具提示默认 InitialDelay = 500ms，可作为上限参照。<br><span class="ev q">推导</span>这条轨道是用户主动来用的区域，且有速度门限过滤路过，所以取下限 300ms，不取 500。</td><td>原型测路过误弹率；可调 250–500ms。</td></tr>
+      <tr><th>速度门限 v<sub>0</sub></th><td>0.3px/ms</td><td>光标合速度（水平 + 竖直）高于此值时，停留计时清零重来。</td><td><span class="ev i">判断</span>0.3px/ms = 300px/s，按 18px 间距约每 60ms 划过一格，明显不是在看某一条。路过时光标通常更快。</td><td>原型分别记录「路过」和「有意停留」两类轨迹的速度分布，取两者之间的分界替换此值。</td></tr>
+      <tr><th>打开后切换</th><td>0ms</td><td>卡片已打开时，换条立即替换内容，不再等待，不做淡入。</td><td><span class="ev o">规范</span>Windows 工具提示在已显示状态下换目标，等待时间降为 InitialDelay 的 1/5（ReshowDelay = 100ms）。<br><span class="ev q">推导</span>这里卡片位置不动、只换文字，没有新弹层出现，所以进一步降到 0。</td><td>断言：切换 ≤ 1 帧。</td></tr>
+      <tr><th>离开宽限 T<sub>close</sub></th><td>300ms</td><td>光标离开轨道、桥接和卡片后，等这么久再关闭；期间回来则继续显示。</td><td><span class="ev s">研究</span>NN/g 大菜单：离开 0.5 秒后再收起；CSS 工作组讨论中有观点认为关闭延迟应短于打开延迟。<br><span class="ev q">推导</span>下限是斜向移动越界后折返所需时间（约 100–200ms，<span class="ev i">判断</span>），上限 500ms；取 300ms。</td><td>原型测「想去点卡片却关了」次数；可调 200–500ms。</td></tr>
+      <tr><th>热态窗口</th><td>800ms</td><td>卡片关闭后这段时间内再进入热区，跳过首次停留，直接弹出。</td><td><span class="ev o">规范</span>系统工具提示的同类机制：刚关闭后再悬停，用缩短后的等待（ReshowDelay）。<br><span class="ev i">判断</span>800ms 大于一次「移开—回来」的往返，小于 1 秒，超过就当作新的意图。</td><td>原型统计关闭后回到轨道的时间分布。</td></tr>
+      <tr><th>跳转滚动</th><td>≤ 200ms 或直接定位</td><td>点击后到目标提问顶部对齐。</td><td><span class="ev i">判断</span>动效常用 150–300ms，取短端；减少动效设置下直接定位。</td><td>断言误差 ≤ 2px。</td></tr>
+    </tbody>
+  </table></div>
+  <p class="tnote">验证方法：做成可配置参数的原型，找 5–8 位真实用户，在 12 / 40 / 136 条三个对话里完成「找到某条并跳过去」「扫一遍看看聊过什么」两类任务；记录误弹、停不住、滑出、跳窗四项次数，再回来调表中标「判断」的数值。</p>
+
+  <h2 id="deveco"><span class="no">09</span>其余规则与可交互 demo</h2>
+  <ol class="items">
+    <li><span><b>一条提问一根刻度。</b>AI 回复、思考、工具调用、subagent 都归在提问下面，不单独占刻度。</span></li>
+    <li><span><b>刻度长度只表达位置。</b>视口所在的那条最长，相邻两三根递减，其余最短最淡；不要再用长度表示别的含义。</span></li>
+    <li><span><b>滚动联动。</b>视口顶部所在的提问就是当前锚点；对话末尾也不能错位（Antigravity 2.30.0 修过的就是这个）。</span></li>
+    <li><span><b>卡片三段式，层级见 09-a。</b>上一条 / 当前提问 + 回复第一段正文摘要（最多 3 行）/ 下一条；全部去掉 Markdown；三段都可点击跳转。</span></li>
+    <li><span><b>出现条件。</b>提问少于 3 条不显示；内容左侧留白不足 40px 时隐藏。</span></li>
+    <li><span><b>离开底部后出现「回到最新」。</b></span></li>
+    <li><span><b>书签作为候选。</b>参照 Codex；回退类动作不挂在导航上，留在消息悬停操作里（参照 WorkBuddy）。</span></li>
+  </ol>
+
+  <h3 id="card" style="margin:18px 0 8px">09-a 卡片：怎么一眼看出「前后文」和「中间正文」</h3>
+  <p class="sub">原稿里三段只靠字重和灰度区分，上下两条看起来像同级的列表项，读不出「这是前后」。下面四个线索叠加使用，demo 已按此实现。卡片左侧不加行号和小刻度：太占横向空间，卡片宽度应留给提问文字。</p>
+  <div class="why">
+    <div class="w"><h3>① 中间是一块「抬起」的面</h3><p>当前条加一层浅一级的底色和细描边，上下两条直接放在卡片底上。区分从「颜色深浅」变成「是不是一块」，比字重更容易感知。</p></div>
+    <div class="w"><h3>② 上下两条向外淡出</h3><p>上一条向上、下一条向下渐隐，像滚轮选择器的上下项，暗示「还有更多，这只是邻居」。</p></div>
+    <div class="w"><h3>③ 结构永远是三行</h3><p>第一条和最新一条时，缺的那一行显示「已是第一条」「已是最新一条」占位，中间条永远在中间，扫动时位置不跳。</p></div>
+    <div class="w"><h3>④ 信息量拉开差距</h3><p>前后只给提问一行；中间给提问 + 回复摘要。层级靠「内容多少」再强化一次，不需要额外加「上一条 / 下一条」文字标签。</p><div class="ob"><b>不建议：</b>写「上一条」「下一条」文字、↑↓ 箭头、行号或小刻度，都占横向宽度；箭头还会被误读成翻页按钮。</div></div>
+  </div>
+
+  <h3 id="gaps" style="margin:18px 0 8px">09-b 还没考虑到的点</h3>
+  <div class="tw"><table style="min-width:0">
+    <thead><tr><th style="width:120px">类别</th><th>场景</th><th style="width:36%">建议</th></tr></thead>
+    <tbody>
+      <tr><th>对话在变</th><td>正在生成时，最新一条的回复摘要还没有；新发一条消息，刻度数增加，如果正在悬停，手下的刻度会动。</td><td>生成中的那条摘要写「生成中…」，刻度用蓝色；卡片打开期间冻结布局，关闭后再重排。轨道垂直居中，悬停期间冻结布局、关闭后再重排（08-b）。</td></tr>
+      <tr><th>对话被改</th><td>回退会删掉后面的提问；编辑会替换某条提问；重新生成不新增提问。</td><td>回退、编辑后刻度立即重算；重新生成不加刻度、只更新摘要。验收时把这三种都测一遍。</td></tr>
+      <tr><th>特殊提问</th><td>只发了图片或文件、斜杠命令（/review）、Goal 模式、超长粘贴的代码或日志、排队还没发出的消息。</td><td>摘要兜底：<code>[图片] 文件名</code>、命令名、Goal 标题；粘贴内容取第一行非代码文本；排队中的消息不生成刻度，发出后才有。</td></tr>
+      <tr><th>跳转之后</th><td>跳过去以后不知道落在哪一条；看完想回到刚才的位置。</td><td>落点那条提问闪一下高亮（约 1 秒）；跳转后在「回到最新」旁加「回到原处」，记最近一次跳转前的位置。</td></tr>
+      <tr><th>历史没加载</th><td>长对话分段懒加载（CodeBuddy 的做法），要跳的那条还没渲染，摘要也拿不到。</td><td>刻度和摘要来自会话索引，不依赖已渲染内容；跳转时先加载、再按锚点校正位置，误差仍 ≤ 2px。</td></tr>
+      <tr><th>和正文冲突</th><td>卡片盖住的位置正好有消息自己的悬停按钮（复制、回退、编辑），或代码块的横向滚动条。</td><td>卡片打开时正文的悬停按钮不响应；卡片宽度不超过内容区左侧 40%。</td></tr>
+      <tr><th>其他入口联动</th><td>对话内搜索命中了哪些条；被收藏（书签）的条。</td><td>搜索时命中的刻度变色，可用 ↑↓ 在命中项间跳；收藏的刻度常显强调色。和蓝色「最新」要用不同颜色。</td></tr>
+      <tr><th>首次发现</th><td>新用户不知道这列细线能用。</td><td>第一次出现轨道（对话首次达到阈值）时给一次轻提示，之后不再出现。</td></tr>
+      <tr><th>无障碍与主题</th><td>读屏、浅色主题、高对比度、减少动效。</td><td>轨道用导航语义，当前条 <code>aria-current</code>，读出「第 87 条，共 136 条：……」；浅色主题单独定刻度和卡片色值；减少动效时去掉放大窗口的过渡。</td></tr>
+      <tr><th>度量</th><td>上线后怎么判断这套设计有效。</td><td>埋点：轨道悬停次数、误弹（打开后 1 秒内无移动即关闭）、跳转次数、跳转后 5 秒内又跳的比例（找不到）、各阶段（一 / 二 / 三）的使用占比。</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="note" style="margin:12px 0 0"><b>设计系统样张：</b><a href="deveco-demo.html">DevEco Code 消息锚点导航 · 方案样式 demo</a>——按 design-system 的 .de-* 组件搭建，可切换鸿蒙 / PC·Mac、深 / 浅色。</div>
+  <div class="demo" id="demo">
+    <div class="demo-bar"><b>可交互 demo</b><span style="color:var(--ink3)">按上面的热区和时间实现，可以直接感受</span>
+      <span class="seg" role="group" aria-label="提问数"><button type="button" data-n="12" class="on">12 条</button><button type="button" data-n="30">30 条</button><button type="button" data-n="136">136 条</button><button type="button" data-n="300">300 条</button></span>
+      <label class="chk"><input type="checkbox" id="d-hz"> 显示热区</label>
+      <p class="demo-meas">间距 <b id="d-pitch">—</b> · 状态 <b id="d-state">关闭</b> · 当前 <b id="d-cur">—</b></p></div>
+    <div class="demo-stage" id="d-stage">
+      <div class="demo-rail" id="d-rail" tabindex="0" aria-label="消息锚点，按上下方向键切换，回车跳转"><div class="hzband" id="d-band"></div></div>
+      <div class="pcard" id="d-card" role="tooltip">
+        <div class="row ctx prev" id="d-prev"><span class="tx"></span></div>
+        <div class="row cur pc-cur"><span><span class="pc-q" id="d-q"></span><span class="pc-a" id="d-a"></span></span></div>
+        <div class="row ctx next" id="d-next"><span class="tx"></span></div>
+      </div>
+      <div class="demo-chat" id="d-chat"></div>
+      <button class="demo-latest" id="d-latest" type="button">回到最新</button>
+    </div>
+    <p class="demo-note">切换 12 / 30 / 136 / 300 条：12 条全部可见，轨道随条数变长；30、136、300 条间距仍是 18px，只显示视口附近一段，滚动右侧对话时轨道跟着走，窗口外有内容的一端淡出。悬停期间轨道不动；在轨道上滚滚轮逐条移动，到边缘时窗口跟一格。首次悬停需停 300ms（快速划过不会触发），打开后上下切换不再等待；离开 300ms 后关闭，800ms 内回来直接打开。键盘：Tab 聚焦轨道，↑↓ 切换，Enter 跳转，Esc 关闭。</p>
+  </div>
+
+  <h2 id="ac"><span class="no">10</span>验收条件</h2>
+  <ol class="items">
+    <li><span><b>每条用户提问对应且仅对应一根刻度。</b>断言：刻度数 = 用户消息数；AI 回复、subagent 不产生刻度。</span></li>
+    <li><span><b>热区：整列 32px + 桥接 8px，纵向无缝。</b>断言：在轨道列内任意 x 位置上下移动，每个 y 都对应且只对应一条；从刻度水平移入卡片，卡片不关闭。</span></li>
+    <li><span><b>切换不抖。</b>断言：鼠标停在两格交界 ±2px 内抖动，当前条不变化（滞后 ±5px）。</span></li>
+    <li><span><b>悬停时间。</b>断言：以 &gt; 0.3px/ms 的速度划过轨道不弹卡片；停留 300ms 弹出；打开后切换 ≤ 1 帧；离开 300ms 后关闭；关闭后 800ms 内再进入立即弹出。</span></li>
+    <li><span><b>轨道长度随对话增长，长对话间距不变。</b>断言：条数 ≤ C 时轨道长度 = (n − 1) × 18px、全部可见；条数 &gt; C 时轨道长度 = H、间距仍 = 18px、视口所在条始终可见；窗口外有内容的一端出现淡出；悬停期间轨道位置不变；刻度长度、颜色不随 token 变化。</span></li>
+    <li><span><b>点击跳到提问顶部，误差不超过 2px。</b>断言：点刻度、当前条、上一条、下一条都能跳；下一帧 <code>scrollTop</code> 与目标之差 ≤ 2px。</span></li>
+    <li><span><b>滚动时当前锚点与视口顶部的提问一致。</b>断言：偏差 ≤ 1 条；对话末尾也不错位。</span></li>
+    <li><span><b>卡片内容为纯文本，回复摘要取第一段正文。</b>断言：不含 <code>**</code> <code>#</code> <code>`</code>；回复前有思考、工具调用、subagent 时，摘要不出现这些过程文字。</span></li>
+    <li><span><b>非悬停等价方式。</b>断言：键盘 Tab / ↑↓ / Enter / Esc 可完成预览和跳转；触控屏上轻点刻度显示卡片、轻点卡片跳转。</span></li>
+    <li><span><b>对话区变窄时隐藏，离开底部后出现「回到最新」。</b>断言：内容左侧留白 &lt; 40px 时轨道不显示；在底部时「回到最新」不显示。</span></li>
+  </ol>
+
+  <h2 id="verify"><span class="no">11</span>待验证</h2>
+  <ul class="items">
+    <li><span><b>Codex：</b>书签标记后在哪里看；Chat、Work、Codex 各视图和 VS Code 插件之间是否会统一。</span></li>
+    <li><span><b>Antigravity：</b>「6 of 12」计数是哪个版本加的；章节切分规则除了日期还有没有别的；官方文档和更新日志都没有导航的界面截图，需要实机截图。</span></li>
+    <li><span><b>OpenBitfun：</b>「第 136 轮」的计数单位；可见 86 根是否因为轨道可滚动。</span></li>
+    <li><span><b>CodeBuddy：</b>「跳转定位」在 IDE 里具体长什么样，需实机截图。</span></li>
+    <li><span><b>DevEco Code：</b>对话流里「一条提问」的边界（追问、补充附件算不算新提问）；「显示上下文长度变化」具体指什么；蓝色刻度的含义；热区与悬停时间用原型找 5–8 位用户实测。</span></li>
+  </ul>
+
+  <h2 id="sources"><span class="no">12</span>来源</h2>
+  <ul class="src">
+    <li><a href="https://antigravity.google/docs/changelog">Antigravity 更新日志</a>（2.28.1 conversation navigator、2.29.0 章节 AI 标题、2.30.0 修复，2026-10-28 至 11-09）</li>
+    <li><a href="https://github.com/google-antigravity/antigravity-cli/issues/1283">google-antigravity/antigravity-cli#1283</a> 轮次导航与「Turn N of M」提议</li>
+    <li><a href="https://x.com/OpenAIDevs/status/2070922791529091376">OpenAI Developers on X（2026-06-27）</a>：Long Codex threads now have a navigation rail（Codex 截图取自所附视频封面）</li>
+    <li><a href="https://community.openai.com/t/feature-request-user-message-navigation-markers/1390022">OpenAI 社区：User Message Navigation Markers</a></li>
+    <li><a href="https://github.com/GCWing/OpenBitFun/blob/main/README.zh-CN.md">OpenBitFun README</a>（会话截图 openbitfun-desktop-session.png）</li>
+    <li><a href="https://github.com/openai/codex/issues/35071">openai/codex#35071</a> 恢复会话时间线 / 消息定位器</li>
+    <li><a href="https://github.com/openai/codex/issues/32015">openai/codex#32015</a> 导航标记在某些侧栏宽度下消失</li>
+    <li><a href="https://github.com/openai/codex/issues/31104">openai/codex#31104</a> 对话内轮次缩略导航（VS Code 缺失）</li>
+    <li><a href="https://github.com/openai/codex/issues/37243">openai/codex#37243</a> 消息导航轨</li>
+    <li><a href="https://github.com/openai/codex/issues/20651">openai/codex#20651</a> 轮次导航器 · <a href="https://github.com/openai/codex/issues/44864">#44864</a> 上一条 / 下一条 · <a href="https://github.com/openai/codex/issues/55775">#55775</a> 可导航的开发历史</li>
+    <li><a href="https://www.yet-another-changelog.ai/changelog/codex-app-thread-search-sidebar-keyboard-navigation">Codex App 26.323：跨会话搜索与键盘导航</a></li>
+    <li><a href="https://code.claude.com/docs/en/checkpointing">Claude Code 文档：Checkpointing</a></li>
+    <li><a href="https://www.codebuddy.cn/docs/workbuddy/Conversation">WorkBuddy 文档：任务对话</a>（刻度导航、历史提问、回退；两张截图取自此页，2026-11-19 下载）· <a href="https://www.codebuddy.ai/docs/zh/ide/User-guide/History">CodeBuddy 文档：History</a> · <a href="https://plugins.jetbrains.com/plugin/24379-tencent-cloud-codebuddy">CodeBuddy JetBrains 插件更新日志</a></li>
+    <li><a href="https://research.cs.vt.edu/ns/cs5724papers/2.humanperf.fitts.accot.beyondfitts.pdf">Accot &amp; Zhai 1997：Beyond Fitts' Law（转向定律）</a> · <a href="https://www.nngroup.com/articles/steering-law/">NN/g：Steering Law</a></li>
+    <li><a href="https://bjk5.com/post/44698559168/breaking-down-amazons-mega-dropdown">Ben Kamens：Breaking down Amazon's mega dropdown</a>（瞄准三角形）</li>
+    <li><a href="https://learn.microsoft.com/en-us/dotnet/api/system.windows.forms.tooltip.automaticdelay">Microsoft Learn：ToolTip.AutomaticDelay</a>（InitialDelay 500ms、ReshowDelay 100ms）</li>
+    <li><a href="https://www.nngroup.com/articles/timing-exposing-content/">NN/g：Timing Guidelines for Exposing Hidden Content</a>（悬停 0.3–0.5 秒、反馈 0.1 秒、离开宽限） · <a href="https://www.nngroup.com/articles/mega-menus-work-well/">NN/g：Mega Menus Work Well</a>（0.5 秒停留与关闭）</li>
+    <li><a href="https://lists.w3.org/Archives/Public/public-css-archive/2025Apr/0702.html">CSS 工作组讨论：interest-target 延迟</a>（关闭延迟应短于打开延迟）</li>
+    <li><a href="https://www.w3.org/TR/WCAG22/#target-size-minimum">WCAG 2.2 · 2.5.8 Target Size (Minimum)</a> · <a href="https://www.w3.org/TR/WCAG22/#content-on-hover-or-focus">1.4.13 Content on Hover or Focus</a></li>
+    <li>Codex（2026-11-18）、OpenBitfun、Antigravity 截图与 DevEco Code 方案稿（2026-11-19）：用户提供</li>
+    <li><a href="../agent-conversation-units/REPORT-会话单元显示竞品分析.html">会话单元显示竞品分析</a></li>
+  </ul>
+</div>
+
+<script>
+document.querySelectorAll('figure.shot img').forEach(function (img) {
+  function miss() { img.closest('figure').classList.add('miss'); }
+  if (img.complete && img.naturalWidth === 0) miss();
+  img.addEventListener('error', miss);
+});
+(function () {
+  /* 参数：与 08 节一致 */
+  var RAIL_W = 32, BRIDGE = 8, PAD = 14, PITCH = 18, MAXP = 18, WIN = 3,
+      HYST = 5, MERGE = 2, DWELL = 300, CLOSE = 300, WARM = 800, FAST = 0.3;
+  var base = [
+    { u: '\\ **01.【单选题】 您的行业领域是？** - 政务/金融/…', a: '已按行业拆分筛选条件，政务与金融单独成组，其余归入「其他」。' },
+    { u: '把 Q05–Q07 锁定为整场访谈的主线', a: '已调整题序，Q05–Q07 放到第二段，主持人提示同步更新。' },
+    { u: '## Q08 要不要做跨平台对照？', a: 'Q08 决定是否追问跨平台经验，分两条分支：做过 Android 的走对照，没做过的跳过。' },
+    { u: '写一个鸿蒙的防抖函数（ArkTS 实现）。', a: '给出 debounce 的 ArkTS 实现，支持 leading / trailing 两种模式，并附调用示例。' },
+    { u: '写一个仿微信的聊天输入框，要求：带表情面板、键盘自适应、图文并排', a: '这是一个基于 HarmonyOS（ArkUI / ArkTS）实现的仿微信聊天输入框组件，包含表情面板、键盘自适应、图文并排三大功能，可以直接作为自定义组件使用。' },
+    { u: '在鸿蒙中进行性能优化，避免长列表渲染卡顿的策略有哪些？', a: '优先用 LazyForEach 配合 cachedCount，列表项用 @Reusable 复用，图片按需解码。' },
+    { u: '筛选规则里 `常规样本` 的条件再写清楚', a: '常规样本必须同时满足：外部开发者、近半年有上架记录。' },
+    { u: '为什么只有直板机调整？', a: '直板机窗口固定 1000×800，字号随缩放溢出；折叠屏宽高比不同，不触发。' },
+    { u: '改完怎么验证？', a: '三档尺寸各跑 5 次，掉帧从 8 次降到 2 次。' },
+    { u: '帮我实现一个完整的堆排序算法项目', a: '已实现堆排序核心（HeapSort.ets）、可视化页面（HeapSortPage.ets）和单元测试，时间复杂度 O(n log n)。' },
+    { u: '**还有别的问题吗？**', a: '还有一处状态栏重叠，已列进待办。' },
+    { u: '好，继续查折叠屏', a: '收到，切到折叠屏任务，先做基线再跑旅程。' }
+  ];
+  var more = ['页面跳转时白屏怎么排查', '给 Index.ets 补单元测试', '把网络请求封装成 Hook', '状态管理用 @Observed 还是 AppStorage', 'hdc 装机失败提示签名不匹配', '一多适配的断点怎么定', '帮我看下这段 Crash 日志', '把这段代码迁移到 API 20'];
+  function clean(s) { return s.replace(/\\/g, '').replace(/[*_`#>]+/g, '').replace(/\s+/g, ' ').trim(); }
+  function $(id) { return document.getElementById(id); }
+
+  var stage = $('d-stage'), rail = $('d-rail'), chat = $('d-chat'), card = $('d-card'), band = $('d-band');
+  var cPrev = $('d-prev'), cQ = $('d-q'), cA = $('d-a'), cNext = $('d-next'), cCur = card.querySelector('.pc-cur');
+  var pitchEl = $('d-pitch'), stateEl = $('d-state'), curEl = $('d-cur'), latest = $('d-latest');
+  var N = 0, msgs = [], ticks = [], blocks = [], ys = [], gaps = [], fish = false, lo = 0, hi = 0;
+  var active = 0, hov = -1, center = 0, state = 'closed', dwellT = 0, closeT = 0, lastClose = -1e9, last = null, cardTop = 0, overCard = false;
+  var H = 0, compressed = 0;
+  var STATE_TXT = { closed: '关闭', pending: '等待 300ms', open: '打开', closing: '离开宽限 300ms' };
+
+  function setState(s) { state = s; stateEl.textContent = STATE_TXT[s]; }
+
+  function build(n) {
+    N = n; msgs = [];
+    for (var i = 0; i < n; i++) {
+      if (i < base.length) msgs.push(base[i]);
+      else { var t = more[(i - base.length) % more.length]; msgs.push({ u: t + '（第 ' + (i + 1) + ' 条）', a: '已处理：' + t + '。给出原因、改法和验证步骤。' }); }
+    }
+    chat.innerHTML = ''; blocks = [];
+    msgs.forEach(function (m, i) {
+      var b = document.createElement('div'); b.className = 'dm';
+      b.innerHTML = '<div class="u"></div><div class="p">Deep Thinking（已思考 ' + (8 + i % 20) + ' 秒）· ' + (i % 3 + 1) + ' 个 subagent 已完成</div><div class="a"></div>';
+      b.querySelector('.u').textContent = m.u; b.querySelector('.a').textContent = m.a + ' ' + m.a;
+      chat.appendChild(b); blocks.push(b);
+    });
+    ticks.forEach(function (t) { t.remove(); }); ticks = [];
+    for (var j = 0; j < n; j++) { var t = document.createElement('span'); t.className = 'tk'; t.appendChild(document.createElement('i')); rail.appendChild(t); ticks.push(t); }
+    active = 0; hov = -1; center = 0; close(true);
+    chat.scrollTop = 0; layout(); paint();
+  }
+
+  var off = 0, C = 0, TOTAL = 0, EDGE = 24;
+  /* 窗口跟随：间距固定 PITCH，不压缩；轨道超出 H 时只显示一段，偏移按对话滚动进度 */
+  function layout() {
+    H = (rail.clientHeight || 360) - PAD * 2;
+    C = Math.floor(H / PITCH) + 1; TOTAL = (N - 1) * PITCH;
+    if (N <= C) off = -(H - TOTAL) / 2;
+    else if (hov < 0) {
+      var range = Math.max(1, chat.scrollHeight - chat.clientHeight);
+      off = (chat.scrollTop / range) * (TOTAL - H);
+      var ya = active * PITCH - off;
+      if (ya < EDGE) off = active * PITCH - EDGE;
+      if (ya > H - EDGE) off = active * PITCH - (H - EDGE);
+      off = Math.max(0, Math.min(TOTAL - H, off));
+    }
+    place2();
+  }
+  function ensureVisible(i) {
+    if (N <= C) return;
+    var y = i * PITCH - off;
+    if (y < EDGE) off = i * PITCH - EDGE;
+    if (y > H - EDGE) off = i * PITCH - (H - EDGE);
+    off = Math.max(0, Math.min(TOTAL - H, off));
+    place2();
+  }
+  function place2() {
+    ys = []; gaps = [];
+    for (var i = 0; i < N; i++) { ys.push(i * PITCH - off); gaps.push(PITCH); }
+    ticks.forEach(function (t, i) {
+      t.style.top = (PAD + ys[i] - 6) + 'px';
+      t.style.visibility = (ys[i] < -4 || ys[i] > H + 4) ? 'hidden' : '';
+    });
+    var win = N > C;
+    rail.classList.toggle('fade-top', win && off > 0.5);
+    rail.classList.toggle('fade-bot', win && off < TOTAL - H - 0.5);
+    pitchEl.textContent = win ? ('窗口跟随 · 间距 ' + PITCH + 'px · 可见 ' + C + ' / ' + N + ' 条')
+                              : ('全部可见 · 轨道 ' + Math.round(TOTAL) + 'px · 间距 ' + PITCH + 'px');
+  }
+
+  function bandOf(i) {
+    var top = i === 0 ? ys[0] - gaps[0] / 2 : (ys[i - 1] + ys[i]) / 2;
+    var bot = i === N - 1 ? ys[i] + gaps[i - 1 < 0 ? 0 : i - 1] / 2 : (ys[i] + ys[i + 1]) / 2;
+    return [top, bot];
+  }
+  function indexAt(y) {
+    var first = Math.max(0, Math.ceil((off - 4) / PITCH)), lastV = Math.min(N - 1, Math.floor((off + H + 4) / PITCH));
+    var r = indexAt0(y); return Math.max(first, Math.min(lastV, r));
+  }
+  function indexAt0(y) {
+    if (hov >= 0) {
+      var b = bandOf(hov), h = Math.min(HYST, 0.3 * Math.min(gaps[Math.max(0, hov - 1)], gaps[hov]));
+      if (y >= b[0] - h && y <= b[1] + h) return hov;
+    }
+    for (var i = 0; i < N; i++) { var bb = bandOf(i); if (y < bb[1] || i === N - 1) return i; }
+    return N - 1;
+  }
+
+  function paint() {
+    ticks.forEach(function (t, i) {
+      var d = Math.abs(i - active), w = d === 0 ? 21 : d === 1 ? 15 : d === 2 ? 11 : 8;
+      t.firstChild.style.width = w + 'px';
+      t.classList.toggle('on', d === 0);
+      t.classList.toggle('hv', i === hov);
+      t.classList.toggle('last', i === N - 1 && d !== 0);
+    });
+    curEl.textContent = '第 ' + ((hov >= 0 ? hov : active) + 1) + ' / ' + N + ' 条';
+    if (hov >= 0) { var b = bandOf(hov); band.style.top = (PAD + b[0]) + 'px'; band.style.height = Math.max(1, b[1] - b[0]) + 'px'; }
+    else band.style.height = '0';
+  }
+
+  function fill() {
+    function ctx(el, i, edgeTxt) {
+      var ok = i >= 0 && i < N;
+      el.classList.toggle('edge', !ok);
+      el.querySelector('.tx').textContent = ok ? clean(msgs[i].u) : edgeTxt;
+    }
+    ctx(cPrev, hov - 1, '已是第一条');
+    ctx(cNext, hov + 1, '已是最新一条');
+    cQ.textContent = clean(msgs[hov].u);
+    cA.textContent = clean(msgs[hov].a);
+    cPrev.dataset.i = hov - 1; cCur.dataset.i = hov; cNext.dataset.i = hov + 1;
+  }
+  function place(force) {
+    var ty = PAD + ys[hov], ch = card.offsetHeight, sh = stage.clientHeight;
+    if (force || ty < cardTop + 14 || ty > cardTop + ch - 14) {
+      cardTop = Math.max(4, Math.min(sh - ch - 4, ty - ch / 2));
+      card.style.top = cardTop + 'px';
+    }
+  }
+  function open() {
+    clearTimeout(dwellT); clearTimeout(closeT);
+    if (hov < 0) return;
+    var was = state === 'open' || state === 'closing';
+    fill(); card.classList.add('show'); place(!was); setState('open');
+  }
+  function close(silent) {
+    clearTimeout(dwellT); clearTimeout(closeT);
+    if (!silent && card.classList.contains('show')) lastClose = performance.now();
+    card.classList.remove('show'); setState('closed'); hov = -1; overCard = false; layout(); paint();
+  }
+
+  function setHov(i) {
+    if (i === hov) return;
+    hov = i;
+    ensureVisible(hov);
+    paint();
+    if (state === 'open' || state === 'closing') { fill(); place(false); }
+  }
+
+  function inTri(px, py, ax, ay, bx, by, cx, cy) {
+    function sg(x1, y1, x2, y2, x3, y3) { return (x1 - x3) * (y2 - y3) - (x2 - x3) * (y1 - y3); }
+    var d1 = sg(px, py, ax, ay, bx, by), d2 = sg(px, py, bx, by, cx, cy), d3 = sg(px, py, cx, cy, ax, ay);
+    return !((d1 < 0 || d2 < 0 || d3 < 0) && (d1 > 0 || d2 > 0 || d3 > 0));
+  }
+  /* 指针：轨道 32px + 桥接 8px 都算热区；在卡片上时不改当前条 */
+  stage.addEventListener('pointermove', function (e) {
+    if (e.pointerType === 'touch') return;
+    var r = stage.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    var cr = card.getBoundingClientRect();
+    overCard = card.classList.contains('show') && e.clientX >= cr.left && e.clientX <= cr.right && e.clientY >= cr.top && e.clientY <= cr.bottom;
+    var inZone = x <= RAIL_W + BRIDGE;
+    var now = performance.now(), v = 0;
+    var aiming = false;
+    if (last) {
+      var dt = now - last.t; if (dt > 0) v = Math.hypot(e.clientX - last.x, e.clientY - last.y) / dt;
+      /* 指向卡片：上一点与卡片左缘上下两角构成的三角形内（Amazon 菜单的做法），不切换当前条 */
+      if (state === 'open' && e.clientX > last.x) aiming = inTri(e.clientX, e.clientY, last.x, last.y, cr.left, cr.top - 4, cr.left, cr.bottom + 4);
+    }
+    last = { t: now, x: e.clientX, y: e.clientY };
+
+    if (inZone) {
+      if (state === 'closing') { clearTimeout(closeT); setState('open'); }
+      if (!aiming) setHov(indexAt(y - PAD));
+      if (state === 'closed') {
+        if (now - lastClose < WARM) open();
+        else { setState('pending'); dwellT = setTimeout(open, DWELL); }
+      } else if (state === 'pending' && v > FAST) {
+        clearTimeout(dwellT); dwellT = setTimeout(open, DWELL);
+      }
+    } else if (overCard) {
+      if (state === 'closing') { clearTimeout(closeT); setState('open'); }
+    } else leave();
+  });
+  stage.addEventListener('pointerleave', leave);
+  function leave() {
+    if (state === 'pending') close(true);
+    else if (state === 'open') { setState('closing'); closeT = setTimeout(function () { close(false); }, CLOSE); }
+  }
+
+  /* 触控：轻点 = 悬停，再点 = 跳转 */
+  rail.addEventListener('pointerdown', function (e) {
+    var r = rail.getBoundingClientRect(), i = indexAt(e.clientY - r.top - PAD);
+    if (e.pointerType === 'touch') {
+      e.preventDefault();
+      if (state === 'open' && i === hov) jump(i); else { setHov(i); open(); }
+    }
+  });
+  rail.addEventListener('click', function (e) {
+    var r = rail.getBoundingClientRect(); jump(indexAt(e.clientY - r.top - PAD));
+  });
+  card.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-i]'); if (!el) return;
+    var i = +el.dataset.i; if (i >= 0 && i < N) jump(i);
+  });
+
+  /* 滚轮：在轨道上每格一条，不用瞄准 */
+  rail.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    var i = (hov < 0 ? active : hov) + (e.deltaY > 0 ? 1 : -1);
+    setHov(Math.max(0, Math.min(N - 1, i))); open();
+  }, { passive: false });
+
+  /* 键盘：聚焦 = 悬停，立即打开 */
+  rail.addEventListener('focus', function () { if (hov < 0) setHov(active); open(); });
+  rail.addEventListener('blur', function () { close(false); });
+  rail.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault(); var i = (hov < 0 ? active : hov) + (e.key === 'ArrowDown' ? 1 : -1);
+      setHov(Math.max(0, Math.min(N - 1, i))); open();
+    } else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (hov >= 0) jump(hov); }
+    else if (e.key === 'Escape') close(false);
+  });
+
+  function jump(i) {
+    var target = chat.scrollTop + (blocks[i].getBoundingClientRect().top - chat.getBoundingClientRect().top) - 8;
+    chat.scrollTop = Math.max(0, Math.min(chat.scrollHeight - chat.clientHeight, target));
+    active = i; close(false); paint();
+  }
+  chat.addEventListener('wheel', function () { if (state !== 'closed') close(false); }, { passive: true });
+  chat.addEventListener('scroll', function () {
+    var top = chat.getBoundingClientRect().top, best = 0, bd = Infinity;
+    blocks.forEach(function (b, i) { var d = Math.abs(b.getBoundingClientRect().top - top - 8); if (d < bd) { bd = d; best = i; } });
+    if (chat.scrollTop + chat.clientHeight >= chat.scrollHeight - 2) best = N - 1;
+    if (best !== active) { active = best; paint(); }
+    if (hov < 0) layout();
+    latest.classList.toggle('show', chat.scrollTop + chat.clientHeight < chat.scrollHeight - 40);
+  });
+  latest.addEventListener('click', function () { chat.scrollTop = chat.scrollHeight; });
+
+  document.querySelectorAll('.seg button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.seg button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      build(+b.dataset.n);
+    });
+  });
+  $('d-hz').addEventListener('change', function (e) { stage.classList.toggle('showhz', e.target.checked); });
+  window.addEventListener('resize', function () { layout(); paint(); });
+
+  build(12);
+})();
+</script>
+</body>
+</html>

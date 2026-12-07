@@ -1,0 +1,88 @@
+/* =====================================================================
+   demos/_shared/guide.css —— 页面内跟随指引：不是弹窗向导，是直接贴在
+   界面元素旁边的标注："这里点" / "这里会变"，跟着目标元素走。
+   前缀 gd-，和 dm-/frame 的类名不冲突。
+   ===================================================================== */
+.gd-layer{position:fixed;inset:0;z-index:65;pointer-events:none}
+.gd-layer.hidden{display:none}
+
+.gd-mark{position:fixed;left:var(--rx,0);top:var(--ry,0);width:var(--rw,0);height:var(--rh,0);pointer-events:none}
+.gd-click{--gd-color:var(--ui-accent)}
+.gd-change{--gd-color:var(--ui-success)}
+
+.gd-ring{position:absolute;inset:-5px;border-radius:10px;border:2px solid var(--gd-color);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--gd-color) 22%,transparent)}
+.gd-change .gd-ring{border-style:dashed}
+.gd-click .gd-ring::after{content:"";position:absolute;top:-4px;right:-4px;width:9px;height:9px;
+  border-radius:50%;background:var(--gd-color);box-shadow:0 0 0 2px var(--ui-editor-bg);animation:gdpulse 1.4s ease-in-out infinite}
+
+.gd-tag{position:absolute;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+  font-size:11px;line-height:18px;padding:1px 8px 1px 3px;border-radius:99px;
+  background:var(--gd-color);color:#fff;box-shadow:0 3px 10px rgba(0,0,0,.28);max-width:min(60vw,360px)}
+.gd-tag span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gd-tag b{display:inline-flex;flex:none;align-items:center;justify-content:center;width:15px;height:15px;
+  border-radius:50%;background:rgba(255,255,255,.3);font-size:10px;font-weight:700}
+.gd-pos-top .gd-tag{left:0;bottom:calc(100% + 9px)}
+.gd-pos-top .gd-tag::after{content:"";position:absolute;top:100%;left:12px;border:5px solid transparent;border-top-color:var(--gd-color)}
+.gd-pos-bottom .gd-tag{left:0;top:calc(100% + 9px)}
+.gd-pos-bottom .gd-tag::after{content:"";position:absolute;bottom:100%;left:12px;border:5px solid transparent;border-bottom-color:var(--gd-color)}
+.gd-pos-left .gd-tag{right:calc(100% + 9px);top:0}
+.gd-pos-left .gd-tag::after{content:"";position:absolute;left:100%;top:6px;border:5px solid transparent;border-left-color:var(--gd-color)}
+.gd-pos-right .gd-tag{left:calc(100% + 9px);top:0}
+.gd-pos-right .gd-tag::after{content:"";position:absolute;right:100%;top:6px;border:5px solid transparent;border-right-color:var(--gd-color)}
+
+@keyframes gdpulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--gd-color) 55%,transparent)}60%{box-shadow:0 0 0 5px transparent}}
+@media (prefers-reduced-motion:reduce){.gd-click .gd-ring::after{animation:none}}
+
+/* 开关按钮：左下角，让开左侧工具栏条（40px）与状态栏（24px），不挡 IDE 自己的按钮 */
+.gd-toggle{position:fixed;left:52px;bottom:36px;z-index:66;display:inline-flex;align-items:center;gap:6px;
+  height:30px;padding:0 12px 0 10px;border-radius:99px;border:1px solid var(--ui-component-border);
+  background:var(--ui-popup-bg);color:var(--ui-fg);font:inherit;font-size:12px;cursor:pointer;
+  box-shadow:var(--ui-shadow)}
+.gd-toggle svg{width:15px;height:15px;color:var(--ui-fg-info)}
+.gd-toggle.on{background:var(--ui-accent);border-color:var(--ui-accent);color:#fff}
+.gd-toggle.on svg{color:#fff}
+.gd-toggle:hover{filter:brightness(1.05)}
+
+/* 图例：跟开关按钮并排，说明两种颜色分别是什么 */
+.gd-legend{position:fixed;left:52px;bottom:72px;z-index:66;display:flex;flex-direction:column;gap:4px;
+  padding:8px 10px;border-radius:10px;background:var(--ui-popup-bg);border:1px solid var(--ui-popup-border);
+  box-shadow:var(--ui-shadow);font-size:11px;line-height:16px;color:var(--ui-fg-info)}
+.gd-legend.hidden{display:none}
+.gd-legend .hd{display:flex;align-items:center;gap:6px;margin:-2px -4px 2px 0;color:var(--ui-fg);font-size:11px}
+.gd-legend .hd b{flex:1;font-weight:600}
+.gd-legend .x{width:18px;height:18px;display:grid;place-items:center;padding:0;border:0;border-radius:4px;background:transparent;color:var(--ui-fg-info);cursor:pointer}
+.gd-legend .x:hover{background:var(--ui-hover);color:var(--ui-fg)}
+.gd-legend .x svg{width:12px;height:12px}
+.gd-legend .row{display:flex;align-items:center;gap:6px}
+.gd-legend i{width:9px;height:9px;border-radius:50%;flex:none}
+.gd-legend .row:nth-child(1) i{background:var(--ui-accent)}
+.gd-legend .row:nth-child(2) i{background:var(--ui-success)}
+
+/* 场景卡：替代颜色图例，从开发者的任务出发说清这一页解决什么；填充不描边，可折叠成一行 */
+.gd-legend.gd-scene{width:300px;gap:0;padding:6px 8px 8px;border:0;background:var(--ui-popup-bg);
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--ui-fg) 8%,transparent),var(--ui-shadow);font-size:12px;line-height:18px}
+.gd-scene .hd{margin:0 -2px 2px 0}
+.gd-scene .fold{flex:1;min-width:0;display:flex;align-items:center;gap:6px;padding:2px 4px 2px 0;border:0;border-radius:6px;
+  background:transparent;color:var(--ui-fg);font:inherit;font-size:12px;cursor:pointer;text-align:left}
+.gd-scene .fold:hover{background:var(--ui-hover)}
+.gd-scene .fold svg{width:14px;height:14px;flex:none;color:var(--ui-fg-info);transition:transform .15s}
+.gd-scene .fold b{flex:none;font-weight:600}
+.gd-scene .brief{display:none;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ui-fg-info)}
+.gd-scene.folded{width:auto;max-width:360px;padding:4px 6px 4px 8px;bottom:36px;left:158px;height:30px;justify-content:center;border-radius:99px}
+.gd-scene.folded .hd{margin:0}
+.gd-scene.folded .fold svg{transform:rotate(-90deg)}
+.gd-scene.folded .fold b{display:none}
+.gd-scene.folded .brief{display:block}
+.gd-scene.folded .bd{display:none}
+.gd-scene .bd{display:flex;flex-direction:column;gap:5px;padding:2px 2px 0 4px}
+.gd-scene .sc{display:grid;grid-template-columns:40px 1fr;gap:6px;color:var(--ui-fg)}
+.gd-scene .sc em{font-style:normal;color:var(--ui-fg-info);font-size:11px}
+.gd-scene .sc.fix span{font-weight:500}
+.gd-scene .sc em{white-space:nowrap}
+/* Agent 行：用智能色的纯色小字（ai.css 的 --ai-ink，没引 ai.css 时退回紫色） */
+.gd-scene .sc.agent em{color:var(--ai-ink,#8F7CFF);font-weight:600}
+.gd-scene .keys{display:flex;gap:12px;margin-top:3px;padding-top:6px;font-size:11px;color:var(--ui-fg-info);
+  border-top:1px solid color-mix(in srgb,var(--ui-fg) 7%,transparent)}
+.gd-scene .keys .row:nth-child(1) i{background:var(--ui-accent)}
+.gd-scene .keys .row:nth-child(2) i{background:var(--ui-success)}

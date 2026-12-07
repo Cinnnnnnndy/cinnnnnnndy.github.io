@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent 输入框 · 已并入</title>
+<meta name="description" content="《DevEco Code Agent 输入框 · 场景与状态说明》已并入「DevEco 智能 · 视觉与交互」规范页的「输入框」一章。">
+<meta http-equiv="refresh" content="0; url=deveco-intui-kit/docs/ai-system.html#input">
+<link rel="stylesheet" href="deveco-intui-kit/src/tokens.css">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--ui-bg);color:var(--ui-fg);font-family:var(--font-ui);font-size:14px;line-height:22px;padding:24px 16px;box-sizing:border-box}
+p{margin:0;max-width:36em;text-align:center}
+a{color:var(--ui-link)}
+</style>
+<script>
+/* 旧锚点 #s1…#s9（九个场景）、#foot（来源与已知局限）→ 新页对应位置 */
+(function(){
+  var h=location.hash.replace('#',''),m=/^s([1-9])$/.exec(h);
+  var to=m?'in-'+m[1]:(h==='foot'?'input-refs':'input');
+  location.replace('deveco-intui-kit/docs/ai-system.html#'+to);
+})();
+</script>
+</head>
+<body>
+<p>《DevEco Code Agent 输入框 · 场景与状态说明》已并入 <a href="deveco-intui-kit/docs/ai-system.html#input">DevEco 智能 · 视觉与交互 → 输入框</a>。九个场景、设计依据与已知局限都在那一章。</p>
+</body>
+</html>
