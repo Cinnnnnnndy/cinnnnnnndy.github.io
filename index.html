@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Cindy · Published Previews</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --border: rgba(15, 23, 42, 0.1);
+      --border-hover: rgba(37, 99, 235, 0.45);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent: #2563eb;
+      --tag-bg: rgba(37, 99, 235, 0.08);
+      --tag-text: #1d4ed8;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1117;
+        --surface: #161b22;
+        --border: rgba(240, 246, 252, 0.12);
+        --border-hover: rgba(88, 166, 255, 0.55);
+        --text: #f0f6fc;
+        --text-muted: #8b949e;
+        --accent: #58a6ff;
+        --tag-bg: rgba(56, 139, 253, 0.15);
+        --tag-text: #79c0ff;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 48px 24px 64px;
+      background: var(--bg);
+      color: var(--text);
+      font: 14px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+    header {
+      margin-bottom: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+    .profile-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .profile-link:hover { text-decoration: underline; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .tag {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      white-space: nowrap;
+    }
+    .card-desc {
+      margin: 0 0 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .card-path {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div>
+        <h1>Cindy · Published Previews</h1>
+        <p class="sub">3D Visualization Components · AI Design Workflows · Design Gallery · Skills</p>
+      </div>
+      <a class="profile-link" href="https://github.com/Cinnnnnnndy" target="_blank" rel="noopener">GitHub Profile →</a>
+    </header>
+
+    <section class="grid">
+      <a class="card" href="./hpc-topology-node/">
+        <div>
+          <div class="card-top">
+            <span class="card-title">HPC Topology Node</span>
+            <span class="tag">3D Components</span>
+          </div>
+          <p class="card-desc">13 类 Three.js 硬件图元库与状态下钻着色组件规范。</p>
+        </div>
+        <span class="card-path">/hpc-topology-node/</span>
+      </a>
+
+      <a class="card" href="./bus-wiring/">
+        <div>
+          <div class="card-top">
+            <span class="card-title">Bus Wiring Pattern</span>
+            <span class="tag">3D Pattern</span>
+          </div>
+          <p class="card-desc">仿真调试视图彩色流动连线、圆管走线与逐根交互高亮 Pattern 演示。</p>
+        </div>
+        <span class="card-path">/bus-wiring/</span>
+      </a>
+
+      <a class="card" href="./ai-coding-workflow-research/">
+        <div>
+          <div class="card-top">
+            <span class="card-title">AI Coding Workflow Research</span>
+            <span class="tag">AI Workflow</span>
+          </div>
+          <p class="card-desc">从后端代码到设计分析与工程化前端代码的 AI 协同交付工作流研究。</p>
+        </div>
+        <span class="card-path">/ai-coding-workflow-research/</span>
+      </a>
+
+      <a class="card" href="./look-and-feel/">
+        <div>
+          <div class="card-top">
+            <span class="card-title">Look &amp; Feel · 设计素材库</span>
+            <span class="tag">Design Gallery</span>
+          </div>
+          <p class="card-desc">日常好设计的视觉要点与交互拆解集合。</p>
+        </div>
+        <span class="card-path">/look-and-feel/</span>
+      </a>
+
+      <a class="card" href="./Career/">
+        <div>
+          <div class="card-top">
+            <span class="card-title">Career &amp; Skills Hub</span>
+            <span class="tag">Workspace</span>
+          </div>
+          <p class="card-desc">在手业务全景图与规划汇报、Keynote 精修、UX 目标、竞品分析等日常工作 Skills。</p>
+        </div>
+        <span class="card-path">/Career/</span>
+      </a>
+    </section>
+  </main>
+</body>
+</html>
