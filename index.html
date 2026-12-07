@@ -117,7 +117,7 @@ body{
 a{color:var(--ui-link);text-decoration:none}
 a:hover{text-decoration:underline}
 :focus-visible{outline:2px solid var(--ui-accent);outline-offset:2px}
-.page{max-width:1680px;margin:0 auto;padding:0 24px 80px}
+.page{max-width:1680px;margin:0 auto;padding:0 24px 80px;overflow-x:clip}
 
 /* ---- 顶部 ---- */
 .mast{display:flex;align-items:center;gap:8px;padding-block:24px 8px}
@@ -188,7 +188,7 @@ section.grp + section.grp{margin-top:56px}
 section.grp>.ghead{display:flex;align-items:baseline;justify-content:center;gap:10px;margin-bottom:22px}
 section.grp>.ghead h3{margin:0;font-size:30px;line-height:40px;font-weight:700;letter-spacing:.02em}
 section.grp>.ghead .cnt{font-family:var(--font-code);font-size:11px;color:var(--ui-fg-info)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(460px,1fr));gap:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(440px,100%),1fr));gap:16px}
 
 section.grp[data-g="ide"]{--g1:#2F9BFF;--g2:#1FC3E0}
 section.grp[data-g="hpc"]{--g1:#4F7CFF;--g2:#A06BF5}
@@ -202,6 +202,8 @@ section.grp[data-g="gallery"]{--g1:#2E7BF0;--g2:#34C6B8}
 }
 .card:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,.12)}
 
+a.hero{display:block;color:inherit;text-decoration:none}
+a.hero:hover{text-decoration:none}
 .hero{
   position:relative;flex:none;aspect-ratio:2/1;overflow:hidden;padding:5% 5.5% 0;isolation:isolate;
   background:
@@ -348,8 +350,9 @@ footer code{
             title: 'DevEco 双设计系统',
             desc: 'HarmonyOS NEXT HDesign 2.0 与 PC/Mac IntelliJ NewUI 全量色卡、995 原生图标、12 套脚手架与 38 类 Agent 对话元件。',
             href: './DevEco-Design-System/',
-            thumb: { type: 'image', src: './DevEco-Design-System/design-system/compare/frames/harmony-ide-light.jpg' },
+            thumb: { type: 'image', src: './thumbs/deveco-ds.jpg' },
             links: [
+              { label: '打开总览页 →', href: './DevEco-Design-System/' },
               { label: '色卡 Token', href: './DevEco-Design-System/#tokens' },
               { label: '原生图标库', href: './DevEco-Design-System/#icons' },
               { label: 'Agent 元件', href: './DevEco-Design-System/#agent-units' }
@@ -363,11 +366,9 @@ footer code{
             title: 'DevEco · 鸿蒙开发工具体验',
             desc: '围绕 DevEco Studio / Code / CLI 的 29 条创新点交互原型、Agent 工作台与生态洞察，开箱即点即分享。',
             href: './DevEco/',
-            thumb: { type: 'image', src: './DevEco/site/thumbs/31-agent-workspace.jpg' },
+            thumb: { type: 'image', src: './thumbs/deveco.jpg' },
             links: [
-              { label: '布局预设', href: './DevEco/demos/01-layout-presets/index.html' },
-              { label: 'Agent 输入态', href: './DevEco/deveco-code-agent-input-states.html' },
-              { label: '生态舆情', href: './DevEco/deveco-ecosystem-sentiment.html' }
+              { label: '打开启动页 →', href: './DevEco/' }
             ],
             tags: ['DevEco Studio', 'IDE', 'Agent UX', '鸿蒙', '交互原型']
           },
@@ -378,8 +379,9 @@ footer code{
             title: 'openUBMC CSR 拓扑编辑器',
             desc: 'openUBMC 板卡 CSR 图形化拓扑编辑器，支持拖拽操作、事件/传感器配置与 3D 仿真工作台。',
             href: './BMC/launch.html',
-            thumb: { type: 'image', src: './BMC/images/taishan-vision-dark.png' },
+            thumb: { type: 'image', src: './thumbs/bmc.jpg' },
             links: [
+              { label: '打开启动页 →', href: './BMC/launch.html' },
               { label: 'Web 主应用', href: './BMC/' },
               { label: 'Vue 拓扑视图', href: './BMC/vue-topo/' },
               { label: '设计规范', href: './BMC/PTO_Design_System_Guide.html' }
@@ -393,9 +395,9 @@ footer code{
             title: 'Kunpeng DevKit AI TUI',
             desc: '面向鲲鹏迁移、开发、诊断与调优的原生 TUI 工程工作台设计规范与十幕可点击演示。',
             href: './DevKit/',
-            thumb: { type: 'image', src: './DevKit/kunpeng-devkit-ai-tui/assets/demo-splash.png' },
+            thumb: { type: 'image', src: './thumbs/devkit.jpg' },
             links: [
-              { label: '启动页跳转', href: './DevKit/launch.html' }
+              { label: '打开启动页 →', href: './DevKit/' }
             ],
             tags: ['Kunpeng', 'DevKit', 'TUI', 'OpenTUI', '终端工作台']
           }
@@ -416,6 +418,7 @@ footer code{
             href: './hpc-topology-viewer/launch.html',
             thumb: { type: 'image', src: './hpc-topology-viewer/patterns/shard-device-map/journey/cluster.webp' },
             links: [
+              { label: '打开启动页 →', href: './hpc-topology-viewer/launch.html' },
               { label: '组合工作台', href: './hpc-topology-viewer/combo-workbench/' },
               { label: '故障故事线', href: './hpc-topology-viewer/incident-canvas/' },
               { label: '魔方拓扑', href: './hpc-topology-viewer/rubik/' },
@@ -432,6 +435,7 @@ footer code{
             href: './hpc-topology-node/',
             thumb: { type: 'svg', kind: 'node' },
             links: [
+              { label: '打开启动页 →', href: './hpc-topology-node/' },
               { label: '硬件图元合并库', href: './hpc-topology-node/硬件图元库.dc.html' }
             ],
             tags: ['Three.js', '硬件图元', '3D 组件', 'PTO', '公开开源']
@@ -445,6 +449,7 @@ footer code{
             href: './bus-wiring/',
             thumb: { type: 'svg', kind: 'bus' },
             links: [
+              { label: '打开启动页 →', href: './bus-wiring/' },
               { label: '连线样式 Pattern', href: './bus-wiring/连线样式-pattern.html' }
             ],
             tags: ['R3F', 'Three.js', 'Shader', '流动连线', 'Pattern', '公开开源']
@@ -466,6 +471,7 @@ footer code{
             href: './ai-coding-workflow-research/',
             thumb: { type: 'svg', kind: 'workflow' },
             links: [
+              { label: '打开启动页 →', href: './ai-coding-workflow-research/' },
               { label: '阶段对比', href: './ai-coding-workflow-research/stage-comparison.html' }
             ],
             tags: ['AI Coding', '协同交付', 'Backend-to-Design', '工作流', '公开开源']
@@ -477,8 +483,9 @@ footer code{
             title: '工作梳理与方法 Skills',
             desc: '在手业务全景图及规划汇报写作、Keynote 精修、高老师视角审视、UX 目标与竞品分析 Skills 集合。',
             href: './Career/',
-            thumb: { type: 'image', src: './Career/site/thumbs/domain-map.jpg' },
+            thumb: { type: 'image', src: './thumbs/career.jpg' },
             links: [
+              { label: '打开启动页 →', href: './Career/' },
               { label: '在手业务全景图', href: './Career/业务全景图/在手业务全景图.html' }
             ],
             tags: ['业务全景图', '规划汇报', 'Skills', 'UX 目标', '竞品分析', '公开开源']
@@ -498,8 +505,9 @@ footer code{
             title: 'Look & Feel · 设计素材库',
             desc: '收集日常看到的好设计，逐条拆解视觉要点与交互设计点，并定期横向归纳沉淀规律。',
             href: './look-and-feel/',
-            thumb: { type: 'image', src: './look-and-feel/entries/2026/2026-10-26-Cardeva/01.png' },
+            thumb: { type: 'image', src: './thumbs/look-and-feel.jpg' },
             links: [
+              { label: '打开启动页 →', href: './look-and-feel/' },
               { label: 'GitHub 仓库', href: 'https://github.com/Cinnnnnnndy/look-and-feel', ext: true }
             ],
             tags: ['Look & Feel', '设计灵感', '交互拆解', '视觉规范', '公开开源']
@@ -599,10 +607,11 @@ footer code{
     });
   });
 
-  function thumbHTML(it){
+  function thumbHTML(it, idx){
     var t = it.thumb;
     if(t && t.type === 'image'){
-      return '<div class="thumb"><img src="' + url(t.src) + '" alt="" loading="lazy"></div>';
+      var attrs = idx < 2 ? 'fetchpriority="high"' : 'loading="lazy"';
+      return '<div class="thumb"><img src="' + url(t.src) + '" alt="" width="960" height="480" decoding="async" ' + attrs + '></div>';
     }
     if(t && t.type === 'svg' && SVG_THUMBS[t.kind]){
       return '<div class="thumb svg-ui">' + SVG_THUMBS[t.kind] + '</div>';
@@ -610,7 +619,7 @@ footer code{
     return '<div class="thumb"></div>';
   }
 
-  function card(it){
+  function card(it, idx){
     var v = it.view || 'doc', vinfo = VIEW[v] || VIEW.doc;
     var links = (it.links || []).map(function(l){
       var attrs = l.ext ? ' target="_blank" rel="noopener"' : '';
@@ -628,7 +637,7 @@ footer code{
       + '<span class="status ' + v + '">' + vinfo.label + '</span>';
 
     return '<article class="card ' + v + (it.key ? ' key' : '') + '" data-view="' + v + '" data-key="' + (it.key ? '1' : '') + '" data-cat="' + esc(it._group.id) + '" data-href="' + url(it.href) + '" data-text="' + esc(text) + '">'
-      + '<div class="hero">' + thumbHTML(it) + '</div>'
+      + '<a class="hero" href="' + url(it.href) + '">' + thumbHTML(it, idx) + '</a>'
       + '<div class="body">'
       + '<div class="chips">' + chips + '</div>'
       + '<h4 class="title"><a href="' + url(it.href) + '">' + esc(it.title) + '</a></h4>'
@@ -638,10 +647,11 @@ footer code{
   }
 
   var groupsEl = $('#groups');
+  var cardIdx = 0;
   groupsEl.innerHTML = C.groups.map(function(g){
     return '<section class="grp" id="' + esc(g.id) + '" data-g="' + esc(g.id) + '" data-sec="' + esc(g.section || '') + '">'
       + '<div class="ghead"><h3>' + esc(g.title) + '</h3><span class="cnt" data-cnt></span></div>'
-      + '<div class="grid">' + g.items.map(card).join('') + '</div></section>';
+      + '<div class="grid">' + g.items.map(function(it){ return card(it, cardIdx++); }).join('') + '</div></section>';
   }).join('') + '<div class="empty" id="empty" hidden>没有匹配的项目</div>';
 
   groupsEl.addEventListener('click', function(e){
