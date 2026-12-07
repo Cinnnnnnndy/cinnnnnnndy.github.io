@@ -1,0 +1,72 @@
+{
+  "id": "model-parallel-rank-deck",
+  "name": "Model Parallel Rank Three.js Deck",
+  "type": "hybrid",
+  "description": "Partitions the canonical openPangu architecture by PP, TP, EP, and EDP and compiles every original Layer Node, Cluster, and Edge into GPU batches inside 128 transparent Three.js Rank volumes. The payload atom is the shard: TP/EP-sharded operators render at 1/count geometry at their slice offset (with a faint full-extent footprint), so each Rank shows the intersection of its per-axis intervals — layer segment × tensor shard × expert bucket × replica — never a miniature whole network.",
+  "typography": {
+    "bodyMinimumPx": 14,
+    "uiMinimumPx": 12,
+    "microLabelMinimumPx": 11,
+    "dataVizMinimumPx": 7,
+    "dataVizExceptionReason": "Rank labels and TP/EP ownership marks are geometry-bound annotations inside a zoomable Three.js scene and are mirrored by the fixed Inspector.",
+    "dataVizFallback": "The fixed Inspector exposes the same Rank coordinates, Layer ranges, Expert ranges, source levels, payload signatures, groups, and selected ownership at 11px or larger."
+  },
+  "source": {
+    "spec": "patterns/model-parallel-rank-deck/THREEJS_RANK_PACKING_SPEC.md",
+    "basePattern": "patterns/model-architecture-3d-deck",
+    "patternHtml": "patterns/model-parallel-rank-deck/pattern.html",
+    "patternCss": "patterns/model-parallel-rank-deck/pattern.css",
+    "renderScript": "patterns/model-parallel-rank-deck/pattern.js",
+    "classification": "hybrid-pattern",
+    "topologySourceLevel": "demo",
+    "modelSourceLevel": "official",
+    "modelEvidence": "source-checked"
+  },
+  "globalApi": "window.PtoModelParallelRankDeck",
+  "requiredApis": [
+    "render(root, options)",
+    "controller.setSceneMode(mode)",
+    "controller.setTopologyMode(mode)",
+    "controller.setGroupingAxes(axes)",
+    "controller.resetGrouping()",
+    "controller.setTheme(theme)",
+    "controller.setPose(pose)",
+    "controller.fit()",
+    "controller.selectRank(rank)",
+    "controller.enterRank(rank)",
+    "controller.leaveRank()",
+    "controller.selectLayer(layer, rank)",
+    "controller.selectNode(nodeId, layer, rank)",
+    "controller.selectExpert(expertId)",
+    "controller.selectGroup(groupId)",
+    "controller.getRankManifest(rank)",
+    "controller.getState()",
+    "controller.destroy()"
+  ],
+  "defaultTopology": {
+    "dimensions": {"tp": 2, "pp": 4, "cp": 1, "ep": 8, "edp": 2},
+    "worldSize": 128,
+    "sourceLevel": "demo"
+  },
+  "allowedOverrides": [
+    "options.model or options.config",
+    "options.topology with explicit sourceLevel",
+    "options.partitionRules.stageRanges",
+    "options.initialState",
+    "options.batchSize",
+    "options.syncUrl",
+    "callbacks and externally supplied state"
+  ],
+  "forbiddenOverrides": [
+    "Do not replace Rank payloads with glyphs, screenshots, textures, or representative Layers.",
+    "Do not create rankLayerHtml or another model renderer.",
+    "Do not remove source Node, Cluster, or Edge records from ModelSceneSpec or SceneIndex as an LOD optimization.",
+    "Do not restyle or rearrange canonical Layer internals from a consuming page.",
+    "Do not describe the 128-rank demo mapping as the official openPangu training topology.",
+    "Do not conflate EP groups with MoGE route groups or EDP with a generic display REP axis.",
+    "Do not create one Three.js Group or one DOM subtree per Rank.",
+    "Do not create one canvas texture per duplicated operator label.",
+    "Do not render TP/EP-sharded operators at full source width — the payload atom is the shard/bucket intersection (参照系 §02/§03/§15), not a miniature whole network per Rank."
+  ],
+  "agentReuseRule": "Load model-graphviz, model-architecture-3d-deck, then model-parallel-rank-deck and a pinned local Three.js module. Call PtoModelParallelRankDeck.render with THREE and model/topology data. ModelSceneSpec must be compiled from PtoModelArchitecture3dDeck.renderLayerScene/renderStaticScene and retain every original node, cluster, edge, label, geometry, and state."
+}
