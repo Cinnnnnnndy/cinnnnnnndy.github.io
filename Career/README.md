@@ -13,3 +13,7 @@
 | 更新日志（每日对话整理） | [更新日志/](更新日志/README.md) | — |
 
 新增内容：放进对应子目录，截图存 `site/thumbs/`，再在 `site/catalog.js` 里加一条。
+## 在线展示页（自动同步）
+
+- 公开预览：<https://cinnnnnnndy.github.io/Career/>
+- 每次推送到 `main` 分支后，GitHub Actions 会自动将静态展示产物同步更新至上述公开展示页。
