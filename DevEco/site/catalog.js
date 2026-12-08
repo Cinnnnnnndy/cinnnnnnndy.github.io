@@ -308,26 +308,19 @@ window.DEVECO_CATALOG = {
       note: '不是创新方向 deck 里的假设点，是对着已有真机报告 / 已知问题提出的具体版本需求，直接对应一次迭代能排的活。',
       items: [
         {
-          title: 'DevEco Next-Gen IDE · 双卡浮岛框架（V2 激进版）', subtitle: 'Dual-Card Floating Shell · Outer Frame + Code Card + IDE Card',
-          desc: '三层卡片视觉重构：外层整体 IDE 大框架托底，内部并置独立 Code 卡片与右侧 IDE 卡片；面包屑与后台自验证 / LSP 状态栏全部收归 IDE 卡片底部；左栏保留轻量入口并取消内嵌配置下拉抽屉（后续改为弹窗配置）。',
-          view: 'ready', date: '2026-12-08', href: 'demos/36-next-ide-cards/standalone.html',
+          title: 'DevEco Next-Gen IDE · 鸿蒙原生框架三版本探索（四栏 / 双卡 / 面性）',
+          subtitle: 'HarmonyOS NEXT HDesign 2.0 · V1 Four-Column / V2 Dual-Card / V3 Surface-Driven',
+          desc: '围绕 DevEco Code 与 IDE 深度融合的三版连续演进：V1 经典四栏平铺（可拖拽 Sessions + 单行 Tab + 五档响应 + 非秒级时间）；V2 激进双卡浮岛（外层框架大卡 + 左 Code 卡 + 右 IDE 卡，底栏收归 IDE 卡、左栏去下拉配置）；V3 面性弱线版（以四阶色面明度差代线，全面弱化硬分割线）。',
+          view: 'ready', date: '2026-12-08', href: 'demos/37-next-ide-surface/standalone.html',
           links: [
-            { label: '源文件', href: 'demos/36-next-ide-cards/index.html' },
-            { label: 'V1 经典四栏版', href: 'demos/35-next-ide-harmony/index.html' },
+            { label: 'V3 · 面性弱线版', href: 'demos/37-next-ide-surface/standalone.html' },
+            { label: 'V2 · 双卡浮岛版', href: 'demos/36-next-ide-cards/standalone.html' },
+            { label: 'V1 · 经典四栏版', href: 'demos/35-next-ide-harmony/standalone.html' },
             { label: '布局响应规范', href: 'design-system/references/layout-responsive-rules.md' },
           ],
-          tags: ['双卡浮岛', 'HDesign 2.0', 'DevEco Code'], note: 'V2 迭代版：整体大卡片 + 左 Code 卡 / 右 IDE 卡', thumb: { type: 'image', src: 'site/thumbs/36-next-ide-cards.jpg' },
-        },
-        {
-          title: 'DevEco Next-Gen IDE · 鸿蒙原生四栏框架（V1 保留版）', subtitle: 'Next-Gen IDE Four-Column HarmonyOS Shell · Code-First Flow',
-          desc: '以 Code 为核心的四栏工程框架：可拖拽 Sessions 侧栏（180–340px，<216px 隐藏时间）+ Let\'s build 启动页与单行 Composer + 单行 Code 页签（+N ▾ 溢出隐藏）+ 五档多屏响应与去读秒相对时间规范。',
-          view: 'ready', date: '2026-12-08', href: 'demos/35-next-ide-harmony/standalone.html',
-          links: [
-            { label: '源文件', href: 'demos/35-next-ide-harmony/index.html' },
-            { label: 'V2 双卡浮岛版', href: 'demos/36-next-ide-cards/index.html' },
-            { label: '布局响应规范', href: 'design-system/references/layout-responsive-rules.md' },
-          ],
-          tags: ['四栏框架', 'HDesign 2.0', '响应式规范'], note: 'V1 保留版：经典四栏联动 + 五档视口自适应', thumb: { type: 'image', src: 'site/thumbs/35-next-ide-harmony.jpg' },
+          tags: ['HDesign 2.0', '面性弱线', '双卡浮岛', '三版本对比'],
+          note: '默认打开 V3 面性弱线版，底部链接一键切换 V1 / V2 / V3 三个版本',
+          thumb: { type: 'image', src: 'site/thumbs/37-next-ide-surface.jpg' },
         },
         {
           title: '子 Agent 并行协作与 AI 结构化输出', subtitle: 'Subagent Orchestration & Structured AI Output · DevEco Code',
