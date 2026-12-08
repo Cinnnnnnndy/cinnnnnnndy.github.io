@@ -228,6 +228,12 @@
   user-select: none;
 }
 
+.de-button__label {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
+
 .de-button--m {
   height: var(--size-button-h);
   min-width: 72px;
@@ -535,7 +541,11 @@
   -webkit-appearance: none !important;
   -moz-appearance: none !important;
   background-image: none !important;
+  line-height: calc(var(--size-input-h) - 2px);
+  padding-top: 0;
+  padding-bottom: 0;
   padding-right: 22px;
+  margin: 0;
   cursor: pointer;
 }
 
@@ -1060,6 +1070,20 @@
   height: 28px;
 }
 
+.de-segmented--full {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  width: 100%;
+  flex: none;
+}
+
+.de-segmented--full .de-segmented__item {
+  padding: 0 6px;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 /* ── 9. 项目树与列表 (5.3列表(树结构) 438x28 r=4 / 5.4带行号树 / NewUI Tree 200x24 r=4) ── */
 .de-tree {
   margin: 0;
@@ -1082,6 +1106,17 @@
   list-style: none;
   color: var(--text-primary);
   font-size: var(--font-size-ui);
+}
+
+button.de-tree__row {
+  appearance: none;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  font: inherit;
+  font-size: var(--font-size-ui);
+  color: var(--text-primary);
 }
 
 .de-tree__row::-webkit-details-marker {
@@ -1329,6 +1364,29 @@
   color: var(--text-secondary);
   font-size: 12px;
   font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  flex: none;
+}
+
+.de-tag--brand {
+  background: var(--surface-banner-info);
+  color: var(--text-link);
+}
+
+.de-tag--success {
+  background: var(--surface-banner-success);
+  color: var(--color-success);
+}
+
+.de-tag--warning {
+  background: var(--surface-banner-warn);
+  color: var(--color-warning);
+}
+
+.de-tag--danger {
+  background: var(--surface-banner-error);
+  color: var(--color-error);
 }
 
 /* ── 12. 弹窗 Dialog / 通知 Notification / 横幅 Banner (6.1 / 6.3 / 6.6) ── */
@@ -1473,7 +1531,8 @@
   font-size: var(--font-size-sm);
 }
 
-.de-banner > :first-child {
+.de-banner > :first-child,
+.de-banner__body {
   flex: 1 1 240px;
   min-width: 0;
   line-height: 1.45;
@@ -1657,6 +1716,22 @@
   align-items: center;
   gap: 4px;
   padding: 6px 0;
+}
+
+.de-stripe__group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+}
+
+.de-stripe__sep {
+  width: 20px;
+  height: 1px;
+  background: var(--line);
+  margin: 4px 0;
+  flex: none;
 }
 
 /* .de-studio 仅用于无顶栏的纯横向工具窗（StudioToolWindow）；若误与 .de-titlebar 混用，强制保底纵向排列防炸版 */
@@ -2330,20 +2405,36 @@
 }
 
 .de-splitter {
-  width: 4px;
+  width: 1px;
   flex: none;
+  position: relative;
+  z-index: 2;
   background: var(--line);
   cursor: col-resize;
-  transition: background var(--motion-fast) var(--ease-standard);
+  transition: background var(--motion-fast) var(--ease-standard), box-shadow var(--motion-fast) var(--ease-standard);
 }
 
-.de-splitter:hover {
+.de-splitter::after {
+  content: "";
+  position: absolute;
+  inset: 0 -3px;
+  cursor: col-resize;
+}
+
+.de-splitter:hover,
+.de-splitter.is-dragging {
   background: var(--surface-primary);
+  box-shadow: 0 0 0 0.5px var(--surface-primary);
 }
 
 .de-splitter--h {
   width: 100%;
-  height: 4px;
+  height: 1px;
+  cursor: row-resize;
+}
+
+.de-splitter--h::after {
+  inset: -3px 0;
   cursor: row-resize;
 }
 
@@ -3086,6 +3177,12 @@
   resize: none;
 }
 
+.de-composer__input:focus,
+.de-composer__input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
 .de-composer__bar {
   display: flex;
   align-items: center;
@@ -3265,6 +3362,22 @@
   text-decoration: none;
   cursor: pointer;
   vertical-align: baseline;
+}
+
+[data-system="harmony"] .de-file-link {
+  background: var(--surface-banner-info);
+  color: var(--text-link);
+}
+
+[data-system="harmony"] .de-composer,
+[data-system="harmony"] .de-next-action,
+[data-system="harmony"] .de-scroll-bottom,
+[data-system="harmony"] .de-queued {
+  border-color: var(--line);
+}
+
+[data-system="harmony"] .de-composer:focus-within {
+  border-color: var(--border-focus);
 }
 
 .de-file-link:hover {
@@ -3447,6 +3560,18 @@
   justify-content: space-between;
   gap: 8px;
   cursor: pointer;
+  flex: none;
+}
+
+[data-system="harmony"] .de-session-sidebar__new {
+  border-color: var(--line);
+}
+
+.de-session-sidebar__new > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .de-session-sidebar__new:hover {

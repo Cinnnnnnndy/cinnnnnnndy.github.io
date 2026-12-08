@@ -33,7 +33,7 @@
    `python3 site/tools/thumb.py <slug>` 出缩略图；然后在这里把对应条目的 view 改成 'ready'、补 href 与 thumb。
    ===================================================================== */
 window.DEVECO_CATALOG = {
-  updated: '2026-11-30',
+  updated: '2026-12-08',
   title: '鸿蒙开发工具体验',
   lede: '围绕 DevEco Studio / DevEco Code / DevEco CLI 的体验设计：29 条创新点各一个可点的界面稿 demo（其中 9 条是新一轮规划重点），全部按鸿蒙电脑版蓝本与 AI Coding / 多 Agent 场景重做；加上设计系统、分析与汇报材料。全部是本地静态文件，双击即开。',
 
@@ -307,6 +307,28 @@ window.DEVECO_CATALOG = {
       icon: 'i-cat-version',
       note: '不是创新方向 deck 里的假设点，是对着已有真机报告 / 已知问题提出的具体版本需求，直接对应一次迭代能排的活。',
       items: [
+        {
+          title: 'DevEco Next-Gen IDE · 双卡浮岛框架（V2 激进版）', subtitle: 'Dual-Card Floating Shell · Outer Frame + Code Card + IDE Card',
+          desc: '三层卡片视觉重构：外层整体 IDE 大框架托底，内部并置独立 Code 卡片与右侧 IDE 卡片；面包屑与后台自验证 / LSP 状态栏全部收归 IDE 卡片底部；左栏保留轻量入口并取消内嵌配置下拉抽屉（后续改为弹窗配置）。',
+          view: 'ready', date: '2026-12-08', href: 'demos/36-next-ide-cards/standalone.html',
+          links: [
+            { label: '源文件', href: 'demos/36-next-ide-cards/index.html' },
+            { label: 'V1 经典四栏版', href: 'demos/35-next-ide-harmony/index.html' },
+            { label: '布局响应规范', href: 'design-system/references/layout-responsive-rules.md' },
+          ],
+          tags: ['双卡浮岛', 'HDesign 2.0', 'DevEco Code'], note: 'V2 迭代版：整体大卡片 + 左 Code 卡 / 右 IDE 卡', thumb: { type: 'image', src: 'site/thumbs/36-next-ide-cards.jpg' },
+        },
+        {
+          title: 'DevEco Next-Gen IDE · 鸿蒙原生四栏框架（V1 保留版）', subtitle: 'Next-Gen IDE Four-Column HarmonyOS Shell · Code-First Flow',
+          desc: '以 Code 为核心的四栏工程框架：可拖拽 Sessions 侧栏（180–340px，<216px 隐藏时间）+ Let\'s build 启动页与单行 Composer + 单行 Code 页签（+N ▾ 溢出隐藏）+ 五档多屏响应与去读秒相对时间规范。',
+          view: 'ready', date: '2026-12-08', href: 'demos/35-next-ide-harmony/standalone.html',
+          links: [
+            { label: '源文件', href: 'demos/35-next-ide-harmony/index.html' },
+            { label: 'V2 双卡浮岛版', href: 'demos/36-next-ide-cards/index.html' },
+            { label: '布局响应规范', href: 'design-system/references/layout-responsive-rules.md' },
+          ],
+          tags: ['四栏框架', 'HDesign 2.0', '响应式规范'], note: 'V1 保留版：经典四栏联动 + 五档视口自适应', thumb: { type: 'image', src: 'site/thumbs/35-next-ide-harmony.jpg' },
+        },
         {
           title: '子 Agent 并行协作与 AI 结构化输出', subtitle: 'Subagent Orchestration & Structured AI Output · DevEco Code',
           desc: '基于 DevEco 设计系统（#agent-orchestration）与 Codex / Claude 简洁中性范式，按 L1 计数入口 / L2 对话流行 / L3 侧面板三层重构子 Agent 展示，覆盖 5 场景 × 6 状态与停止边界，并将 AI 正文优化为无卡片轻量化结构排版，附区域标注与交互说明。',
