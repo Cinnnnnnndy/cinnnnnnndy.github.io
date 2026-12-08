@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 240 240" fill="none">
+  <defs>
+    <!-- Silky continuous translucent-matte white gradients (matching uploaded soft-ribbon gradient reference, zero jagged shadow polygons) -->
+    <!-- Segment 1: Left rounded vertical spine -->
+    <linearGradient id="sr-left" x1="72" y1="36" x2="72" y2="202" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+      <stop offset="35%" stop-color="#F1F4F8" stop-opacity="0.82"/>
+      <stop offset="78%" stop-color="#CFD5DF" stop-opacity="0.54"/>
+      <stop offset="100%" stop-color="#E4E8EF" stop-opacity="0.72"/>
+    </linearGradient>
+
+    <!-- Segment 2: Bottom folded ribbon rising smoothly to the right turn -->
+    <linearGradient id="sr-bottom" x1="74" y1="194" x2="196" y2="114" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92"/>
+      <stop offset="32%" stop-color="#E6EAF0" stop-opacity="0.68"/>
+      <stop offset="72%" stop-color="#C5CCD8" stop-opacity="0.46"/>
+      <stop offset="100%" stop-color="#F7F9FC" stop-opacity="0.88"/>
+    </linearGradient>
+
+    <!-- Segment 3: Top hero ribbon sweeping cleanly from top-left to right apex -->
+    <linearGradient id="sr-top" x1="62" y1="40" x2="198" y2="124" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="58%" stop-color="#F7F9FC" stop-opacity="0.94"/>
+      <stop offset="88%" stop-color="#DCE1EA" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+    </linearGradient>
+
+    <!-- Soft luminous leading fold edge (characteristic highlight ridge of the silky reference) -->
+    <linearGradient id="sr-crest-top" x1="60" y1="42" x2="196" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="72%" stop-color="#FFFFFF" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.25"/>
+    </linearGradient>
+
+    <linearGradient id="sr-crest-bot" x1="186" y1="126" x2="78" y2="190" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.92"/>
+    </linearGradient>
+
+    <!-- Soft ambient drop shadow to separate folds smoothly without hard edges -->
+    <filter id="sr-soft" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#090A0F" flood-opacity="0.24"/>
+    </filter>
+  </defs>
+
+  <!-- Base Shape: Exact 3-segment continuous folded rounded D-ribbon from uploaded reference -->
+  <g id="Fold-Left-Spine">
+    <path d="M 74 58 L 74 178"
+          stroke="url(#sr-left)" stroke-width="38" stroke-linecap="round"/>
+  </g>
+
+  <g id="Fold-Bottom-Wing" filter="url(#sr-soft)">
+    <path d="M 84 184 L 180 128"
+          stroke="url(#sr-bottom)" stroke-width="36" stroke-linecap="round"/>
+    <!-- Smooth silk highlight ridge along bottom fold outer curve -->
+    <path d="M 88 192 L 182 136"
+          stroke="url(#sr-crest-bot)" stroke-width="5" stroke-linecap="round" opacity="0.72"/>
+  </g>
+
+  <g id="Fold-Top-Hero" filter="url(#sr-soft)">
+    <path d="M 74 58 L 180 112"
+          stroke="url(#sr-top)" stroke-width="38" stroke-linecap="round"/>
+    <!-- Smooth silk highlight ridge along top fold upper edge -->
+    <path d="M 76 45 L 182 99"
+          stroke="url(#sr-crest-top)" stroke-width="6.5" stroke-linecap="round"/>
+  </g>
+</svg>

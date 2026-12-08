@@ -705,6 +705,16 @@ window.DEVECO_CATALOG = {
       note: '所有 demo 背后的同一套 token 与组件，色值逐 key 取自 DevEco Studio 6.0.2 安装包的主题文件。',
       items: [
         {
+          title: 'DevEco Code · LOGO 评审方案（4 选 1）', subtitle: 'Brand Logo Review · Luminous Flow / Neural Glass C / Liquid Mercury / Top-Layer Particles',
+          desc: 'DevEco Code 图标深化四选一评审页：流光叠片、神经玻璃 C、去色液态水银、最上层交互粒子动态；支持 2×2 / 4 列同框、原版对照、深浅双模、96–16px 多尺寸横向对比与 50px Dock 实景对比。',
+          view: 'ready', date: '2026-12-08', href: 'demos/deveco-code-logo/index.html',
+          links: [
+            { label: '完整探索页', href: 'demos/deveco-code-logo/explore.html' },
+          ],
+          tags: ['LOGO 评审', '4 选 1', '多尺寸对比', '粒子动态'],
+          thumb: { type: 'image', src: 'site/thumbs/deveco-code-logo-review.jpg' },
+        },
+        {
           title: 'DevEco 设计系统（Pixso）', subtitle: 'HarmonyOS NEXT HDesign 2.0 & PC/Mac NewUI · 21 Components · 48 AI Agent Units',
           desc: '直接从本地 Pixso 矢量源码提取的双系统设计体系（已独立托管至 DevEco-Design-System）：含双端 Token、1007 矢量图标与 42 槽位速查、21 个核心组件文档、12 套页面脚手架、48 类 AI Agent 对话流与结构化输出规范、8 枚 3D Subagent 形象及 Pixso 原稿对照。',
           view: 'ready', date: '2026-12-01', href: 'https://cinnnnnnndy.github.io/DevEco-Design-System/',

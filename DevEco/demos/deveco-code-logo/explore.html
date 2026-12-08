@@ -1,0 +1,1156 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DevEco Code · LOGO 深化探索</title>
+  <style>
+    /* ============================================================
+       直接沿用 DevEco-repo 启动页（launcher.css + deveco-intui-kit tokens.css）视觉体系
+       ============================================================ */
+    :root,
+    :root[data-theme="light"] {
+      --Gray1:#000000;--Gray2:#27282E;--Gray3:#383A42;--Gray4:#494B57;--Gray5:#5A5D6B;--Gray6:#6C707E;--Gray7:#818594;
+      --Gray8:#A8ADBD;--Gray9:#C9CCD6;--Gray10:#D3D5DB;--Gray11:#DFE1E5;--Gray12:#EBECF0;--Gray13:#F7F8FA;--Gray14:#FFFFFF;
+      --Blue4:#3574F0;--Blue6:#588CF3;
+      --ui-bg:var(--Gray13);
+      --ui-editor-bg:var(--Gray14);
+      --ui-surface-sub:#F1F3F7;
+      --ui-stage-bg:#F4F6FA;
+      --ui-border:var(--Gray12);
+      --ui-component-border:var(--Gray9);
+      --ui-fg:var(--Gray1);
+      --ui-fg-info:var(--Gray7);
+      --ui-hover:var(--Gray12);
+      --ui-accent:var(--Blue4);
+      --ui-tag-bg:var(--Gray12);
+      --ui-tag-fg:var(--Gray4);
+      --ui-shadow:0 10px 28px rgba(0,0,0,.07);
+      --font-ui:"HarmonyOS Sans SC","HarmonyOS Sans","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+      --font-code:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+      color-scheme:light;
+    }
+
+    :root[data-theme="dark"] {
+      --Gray1:#1E1F22;--Gray2:#2B2D30;--Gray3:#393B40;--Gray4:#43454A;--Gray5:#4E5157;--Gray6:#5A5D63;--Gray7:#6F737A;
+      --Gray8:#868A91;--Gray9:#9DA0A8;--Gray10:#B4B8BF;--Gray11:#CED0D6;--Gray12:#DFE1E5;--Gray13:#F0F1F2;--Gray14:#FFFFFF;
+      --Blue6:#3574F0;--Blue9:#6B9BFA;
+      --ui-bg:var(--Gray2);
+      --ui-editor-bg:var(--Gray1);
+      --ui-surface-sub:#25272B;
+      --ui-stage-bg:#141518;
+      --ui-border:#35373C;
+      --ui-component-border:var(--Gray5);
+      --ui-fg:var(--Gray12);
+      --ui-fg-info:var(--Gray8);
+      --ui-hover:var(--Gray3);
+      --ui-accent:var(--Blue6);
+      --ui-tag-bg:var(--Gray3);
+      --ui-tag-fg:var(--Gray10);
+      --ui-shadow:0 14px 36px rgba(0,0,0,.32);
+      color-scheme:dark;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { height: 100%; scroll-behavior: smooth; scrollbar-gutter: stable; }
+    body {
+      background: var(--ui-bg);
+      color: var(--ui-fg);
+      font-family: var(--font-ui);
+      font-size: 13px;
+      line-height: 20px;
+      -webkit-font-smoothing: antialiased;
+      transition: background .2s, color .2s;
+    }
+
+    .page { max-width: 1520px; margin: 0 auto; padding: 0 28px 80px; }
+
+    /* ---- 顶部 Masthead（与启动页一致） ---- */
+    .mast {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 24px 0 12px;
+      border-bottom: 1px solid var(--ui-border);
+    }
+    .mast h1 { font-size: 26px; line-height: 34px; font-weight: 700; letter-spacing: .01em; }
+    .mast .sub { font-size: 13px; color: var(--ui-fg-info); margin-left: 6px; }
+    .mast .grow { flex: 1; }
+
+    .tbtn {
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--ui-component-border);
+      background: transparent;
+      color: var(--ui-fg);
+      font: inherit;
+      font-size: 12.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background .15s, border-color .15s;
+    }
+    .tbtn:hover { background: var(--ui-hover); }
+    .tbtn.on {
+      background: var(--ui-fg);
+      color: var(--ui-editor-bg);
+      border-color: transparent;
+      font-weight: 600;
+    }
+
+    /* ---- 两栏布局（与启动页一致：左侧 220px 胶囊导航 + 右侧 24px 无描边大圆角卡片） ---- */
+    .layout { display: flex; gap: 32px; align-items: flex-start; margin-top: 24px; }
+    .sidebar {
+      position: sticky;
+      top: 20px;
+      flex: 0 0 216px;
+      width: 216px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .sd-title {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ui-fg-info);
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      padding-left: 12px;
+    }
+    .sidebar nav { display: flex; flex-direction: column; gap: 3px; }
+    .cat {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 99px;
+      color: var(--ui-fg);
+      font-size: 13px;
+      text-decoration: none;
+      transition: background .15s;
+    }
+    .cat:hover { background: var(--ui-hover); }
+    .cat.on { background: var(--ui-fg); color: var(--ui-editor-bg); font-weight: 600; }
+    .cat .no { font-family: var(--font-code); font-size: 11px; opacity: .65; }
+
+    .sd-note {
+      padding: 14px 12px 0;
+      border-top: 1px solid var(--ui-border);
+      font-size: 12px;
+      color: var(--ui-fg-info);
+      line-height: 18px;
+    }
+
+    main { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 28px; }
+
+    /* ---- 卡片容器（参照启动页 24px 大圆角、无描边） ---- */
+    .card {
+      border-radius: 24px;
+      overflow: hidden;
+      background: var(--ui-editor-bg);
+      box-shadow: var(--ui-shadow);
+      scroll-margin-top: 20px;
+    }
+
+    /* Section 00 原版基准 */
+    .base-card {
+      padding: 22px 26px;
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .base-thumb {
+      border-radius: 16px;
+      overflow: hidden;
+      background: #0b0c10;
+      aspect-ratio: 4/3;
+    }
+    .base-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .base-copy h2 { font-size: 20px; line-height: 28px; font-weight: 700; margin-bottom: 6px; }
+    .base-copy p { color: var(--ui-fg-info); margin-bottom: 12px; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      font-size: 11.5px;
+      padding: 2px 10px;
+      border-radius: 99px;
+      background: var(--ui-tag-bg);
+      color: var(--ui-tag-fg);
+      font-weight: 500;
+    }
+    .tag.accent {
+      background: color-mix(in srgb, var(--ui-accent) 16%, transparent);
+      color: var(--ui-accent);
+      font-weight: 600;
+    }
+
+    /* 方向卡片头部 */
+    .card-head {
+      padding: 22px 26px 16px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--ui-border);
+    }
+    .card-head h2 { font-size: 19px; line-height: 26px; font-weight: 700; margin-top: 6px; }
+    .card-head .sub { font-size: 12.5px; color: var(--ui-fg-info); margin-top: 2px; }
+    .dl-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    /* 视觉舞台（深浅模式均跟随主题！浅色不再黑底） */
+    .stage-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      border-bottom: 1px solid var(--ui-border);
+    }
+    .hero-stage {
+      position: relative;
+      min-height: 390px;
+      padding: 58px 24px 28px;
+      background: var(--ui-stage-bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      border-right: 1px solid var(--ui-border);
+    }
+    .stage-bar {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .seg {
+      display: inline-flex;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 99px;
+      background: var(--ui-surface-sub);
+      border: 1px solid var(--ui-border);
+    }
+    .seg button {
+      border: 0;
+      background: transparent;
+      color: var(--ui-fg-info);
+      font: inherit;
+      font-size: 11.5px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      cursor: pointer;
+    }
+    .seg button.on {
+      background: var(--ui-fg);
+      color: var(--ui-editor-bg);
+      font-weight: 600;
+    }
+
+    /* 图标承载框：浅色模式下，暗底位图自动收进精致圆角容器，不显黑块 */
+    .icon-box {
+      width: 248px;
+      height: 248px;
+      border-radius: 44px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: transform .22s ease, box-shadow .22s ease;
+    }
+    .icon-box.dark-raster {
+      background: #050609;
+      box-shadow: 0 18px 40px rgba(0,0,0,.22);
+    }
+    :root[data-theme="light"] .icon-box.dark-raster {
+      width: 216px;
+      height: 216px;
+      border-radius: 48px;
+      box-shadow: 0 18px 36px rgba(15,23,42,.18), 0 2px 6px rgba(15,23,42,.08);
+    }
+    .icon-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .icon-box canvas { width: 100%; height: 100%; display: block; }
+
+    /* 浅色下柔雾白丝带自动压深，保证高对比 */
+    :root[data-theme="light"] .silk-adaptive {
+      filter: brightness(0.36) contrast(1.22);
+    }
+
+    .wordmark {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      font-size: 20px;
+      letter-spacing: -.02em;
+    }
+    .wordmark b { font-weight: 700; color: var(--ui-fg); }
+    .wordmark span { font-weight: 400; color: var(--ui-fg-info); }
+
+    /* 右侧精简验证栏 */
+    .val-col {
+      padding: 22px 24px;
+      background: var(--ui-surface-sub);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .val-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ui-fg-info);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: 10px;
+    }
+    .sq-row { display: flex; align-items: center; gap: 14px; }
+    .sq {
+      width: 88px;
+      height: 88px;
+      border-radius: 21px;
+      overflow: hidden;
+      background: #08090e;
+      box-shadow: 0 8px 20px rgba(0,0,0,.18);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sq img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .sq.light-bg { background: #F1F4F8; border: 1px solid var(--ui-border); }
+
+    .scales {
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--ui-editor-bg);
+    }
+    .sc { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+    .sc .b { overflow: hidden; background: #08090e; display: flex; align-items: center; justify-content: center; }
+    .sc .b img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .sc .b.s56 { width: 52px; height: 52px; border-radius: 12px; }
+    .sc .b.s32 { width: 30px; height: 30px; border-radius: 7px; }
+    .sc .b.s16 { width: 18px; height: 18px; border-radius: 4px; }
+    .sc span { font-size: 10.5px; color: var(--ui-fg-info); font-family: var(--font-code); }
+
+    .ref-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--ui-editor-bg);
+    }
+    .ref-row img {
+      width: 42px; height: 42px; border-radius: 8px; object-fit: cover; flex-shrink: 0;
+    }
+    .ref-row p { font-size: 12px; color: var(--ui-fg-info); }
+
+    /* 底部极简理念三栏 */
+    .rat-grid {
+      padding: 20px 26px 24px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .rat {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--ui-surface-sub);
+    }
+    .rat h3 { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+    .rat p { font-size: 12.5px; color: var(--ui-fg-info); line-height: 19px; }
+
+    .swatches { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .sw {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 10.5px; font-family: var(--font-code);
+      color: var(--ui-fg-info);
+      background: var(--ui-editor-bg);
+      padding: 2px 8px 2px 4px; border-radius: 99px;
+    }
+    .sw i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+    /* 苹果路径 + Dock 对比 */
+    .pad-card { padding: 22px 26px 26px; display: flex; flex-direction: column; gap: 18px; }
+    .steps-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+    .step { padding: 14px; border-radius: 14px; background: var(--ui-surface-sub); }
+    .step b { display: block; font-size: 12.5px; margin-bottom: 4px; }
+    .step span { font-size: 12px; color: var(--ui-fg-info); line-height: 18px; display: block; }
+
+    .dock-wrap {
+      padding: 22px 16px;
+      border-radius: 18px;
+      background: var(--ui-surface-sub);
+      display: flex; justify-content: center;
+    }
+    .dock {
+      display: flex; align-items: flex-end; gap: 14px;
+      padding: 10px 16px; border-radius: 20px;
+      background: var(--ui-editor-bg);
+      box-shadow: var(--ui-shadow);
+      flex-wrap: wrap; justify-content: center;
+    }
+    .di {
+      display: flex; flex-direction: column; align-items: center; gap: 5px;
+      text-decoration: none; color: var(--ui-fg-info); font-size: 11px;
+      transition: transform .2s ease;
+    }
+    .di:hover { transform: translateY(-6px) scale(1.14); color: var(--ui-fg); }
+    .di .ic {
+      width: 52px; height: 52px; border-radius: 13px; overflow: hidden;
+      background: #08090e; display: flex; align-items: center; justify-content: center;
+    }
+    .di .ic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .di .ic.sys { background: var(--ui-surface-sub); color: var(--ui-fg); font-size: 17px; font-weight: 600; }
+
+    @media (max-width: 1020px) {
+      .layout { flex-direction: column; }
+      .sidebar { position: static; width: 100%; }
+      .sidebar nav { flex-direction: row; flex-wrap: wrap; }
+      .cat { width: auto; }
+      .base-card, .stage-grid, .rat-grid { grid-template-columns: 1fr; }
+      .hero-stage { border-right: 0; border-bottom: 1px solid var(--ui-border); }
+      .steps-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+  <!-- 顶部：严格对齐 DevEco-repo 启动页风格 -->
+  <header class="mast">
+    <h1>DevEco Code · LOGO 深化探索</h1>
+    <span class="sub">4 Directions · 视觉精修版</span>
+    <span class="grow"></span>
+    <button type="button" class="tbtn" id="theme-btn">浅色模式</button>
+  </header>
+
+  <div class="layout">
+    <!-- 左侧胶囊导航（与启动页一致） -->
+    <aside class="sidebar">
+      <div class="sd-title">方案目录</div>
+      <nav>
+        <a class="cat on" href="#sec-00"><span class="no">00</span>原版基准</a>
+        <a class="cat" href="#sec-01"><span class="no">01</span>智流叠境</a>
+        <a class="cat" href="#sec-02"><span class="no">02</span>柔美液态水银</a>
+        <a class="cat" href="#sec-03"><span class="no">03</span>柔雾折带</a>
+        <a class="cat" href="#sec-04"><span class="no">04</span>顶层粒子动态</a>
+        <a class="cat" href="#sec-05"><span class="no">05</span>苹果路径 &amp; Dock</a>
+      </nav>
+      <div class="sd-note">
+        与仓库启动页共用 <code>deveco-intui-kit</code> 深浅配色；点击右上角可随时切换深/浅模式验收。
+      </div>
+    </aside>
+
+    <main>
+      <!-- 00 原版基准 -->
+      <section id="sec-00" class="card base-card">
+        <div class="base-thumb"><img src="assets/original-logo.png" alt="原版 Logo"/></div>
+        <div class="base-copy">
+          <h2>原版基准 · 20° 斜切三层 D + C</h2>
+          <p>保留原版 20° 斜切比例与紫/靛/青基因，解决像素糊化与底部发灰，展开 4 个深化方向。</p>
+          <div class="tag-row">
+            <span class="tag accent">20° 比例还原</span>
+            <span class="tag">去像素噪点</span>
+            <span class="tag">剪影优先</span>
+            <span class="tag">苹果级质感</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 01 智流叠境 -->
+      <section id="sec-01" class="card">
+        <div class="card-head">
+          <div>
+            <div class="tag-row">
+              <span class="tag accent">01 · 已保留主方案</span>
+              <span class="tag">20° 原版还原</span>
+            </div>
+            <h2>智流叠境 · Luminous Flow</h2>
+            <p class="sub">1A 保留流光叠片，1B 还原 20° 斜角 + 神经玻璃 C</p>
+          </div>
+          <div class="dl-row">
+            <a class="tbtn" href="assets/dir01-user-flow.jpg" download="DevEco-Code-01A.jpg">↓ 1A 图</a>
+            <a class="tbtn" href="assets/dir01-neural-glass-c.jpg" download="DevEco-Code-01B.jpg">↓ 1B 图</a>
+          </div>
+        </div>
+
+        <div class="stage-grid">
+          <div class="hero-stage">
+            <div class="stage-bar">
+              <div class="seg">
+                <button class="on" data-img="d1-img" data-src="assets/dir01-user-flow.jpg">1A 流光叠片</button>
+                <button data-img="d1-img" data-src="assets/dir01-neural-glass-c.jpg">1B 神经玻璃 C</button>
+              </div>
+            </div>
+            <div class="icon-box dark-raster">
+              <img id="d1-img" src="assets/dir01-user-flow.jpg" alt="方向一 智流叠境"/>
+            </div>
+            <div class="wordmark"><b>DevEco</b><span>Code</span></div>
+          </div>
+
+          <div class="val-col">
+            <div>
+              <div class="val-label">App 容器对照</div>
+              <div class="sq-row">
+                <div class="sq"><img src="assets/dir01-user-flow.jpg" alt="1A"/></div>
+                <div class="sq"><img src="assets/dir01-neural-glass-c.jpg" alt="1B"/></div>
+              </div>
+            </div>
+            <div>
+              <div class="val-label">小尺寸验收</div>
+              <div class="scales">
+                <div class="sc"><div class="b s56"><img src="assets/dir01-user-flow.jpg" alt="56px"/></div><span>56</span></div>
+                <div class="sc"><div class="b s32"><img src="assets/dir01-user-flow.jpg" alt="32px"/></div><span>32</span></div>
+                <div class="sc"><div class="b s16"><img src="assets/dir01-user-flow.jpg" alt="18px"/></div><span>18</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rat-grid">
+          <div class="rat">
+            <h3>设计理念</h3>
+            <p>保留 20° 三层叠片 D，用连续流动光浪替代复古像素，传递 AI 智能流动。</p>
+          </div>
+          <div class="rat">
+            <h3>风格阐述</h3>
+            <p>Apple Liquid Glass 通透玻璃，去除底部灰浊，单一右上主光。</p>
+            <div class="swatches">
+              <span class="sw"><i style="background:#A855F7"></i>#A855F7</span>
+              <span class="sw"><i style="background:#4F46E5"></i>#4F46E5</span>
+              <span class="sw"><i style="background:#38BDF8"></i>#38BDF8</span>
+            </div>
+          </div>
+          <div class="rat">
+            <h3>落地建议</h3>
+            <p>原版延续度最高，适合作为桌面端主 App 图标直接升级。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 柔美液态水银 -->
+      <section id="sec-02" class="card">
+        <div class="card-head">
+          <div>
+            <div class="tag-row">
+              <span class="tag accent">02 · 去色柔美液态</span>
+              <span class="tag">零中间描边</span>
+            </div>
+            <h2>柔美液态水银 · Soft Liquid Pearl</h2>
+            <p class="sub">2A 柔美丝滑液态水银（实时微光动态），2B 雕塑感去色水银对照</p>
+          </div>
+          <div class="dl-row">
+            <a class="tbtn" href="assets/dir02-achromatic-mercury.jpg" download="DevEco-Code-02B.jpg">↓ 2B 图</a>
+          </div>
+        </div>
+
+        <div class="stage-grid">
+          <div class="hero-stage">
+            <div class="stage-bar">
+              <div class="seg">
+                <button class="on" data-d2="soft">2A 柔美液态（动态）</button>
+                <button data-d2="hard">2B 雕塑水银（对照）</button>
+              </div>
+            </div>
+            <div class="icon-box" id="d2-box">
+              <canvas id="soft-mercury-canvas" width="496" height="496" aria-label="柔美液态水银动态"></canvas>
+              <img id="d2-hard-img" src="assets/dir02-achromatic-mercury.jpg" alt="雕塑水银" style="display:none; border-radius:44px;"/>
+            </div>
+            <div class="wordmark"><b>DevEco</b><span>Code</span></div>
+          </div>
+
+          <div class="val-col">
+            <div>
+              <div class="val-label">刚柔质感对照</div>
+              <div class="sq-row">
+                <div class="sq"><img src="assets/dir02-achromatic-mercury.jpg" alt="2B 雕塑"/></div>
+                <div class="sq"><img src="assets/dir02-liquid-chrome-dc.jpg" alt="实体 D+C"/></div>
+              </div>
+            </div>
+            <div class="ref-row">
+              <img src="assets/ref-liquid-metal.jpg" alt="参考"/>
+              <p>2A 柔化折角与高光过渡，呈丝绒珍珠银流动感；去掉硬折边与中间描边。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="rat-grid">
+          <div class="rat">
+            <h3>设计理念</h3>
+            <p>软化硬朗金属棱角，以柔美圆润的液态银环构成 20° 斜切 D 与负空间 C。</p>
+          </div>
+          <div class="rat">
+            <h3>风格阐述</h3>
+            <p>去色珍珠银 + 丝滑漫反射高光，高光带沿曲面柔和呼吸游走，温润不刚硬。</p>
+            <div class="swatches">
+              <span class="sw"><i style="background:#FFFFFF"></i>#FFFFFF</span>
+              <span class="sw"><i style="background:#B4BAC6"></i>#B4BAC6</span>
+              <span class="sw"><i style="background:#1A1C22"></i>#1A1C22</span>
+            </div>
+          </div>
+          <div class="rat">
+            <h3>落地建议</h3>
+            <p>深浅双底均柔和高级，适合作为品牌动态主标与 Pro 视觉。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 柔雾折带 -->
+      <section id="sec-03" class="card">
+        <div class="card-head">
+          <div>
+            <div class="tag-row">
+              <span class="tag accent">03 · 扁平去色 · 柔雾渐变</span>
+              <span class="tag">纯矢量 SVG</span>
+            </div>
+            <h2>柔雾折带 · Silky Ribbon Fold</h2>
+            <p class="sub">沿用连续三段折带形态，改为参考图般的半透明柔白丝带渐变，去掉生硬灰块</p>
+          </div>
+          <div class="dl-row">
+            <a class="tbtn" href="vectors/03-monochrome-shadow-fold.svg" download="DevEco-Code-03-Silky-Fold.svg">↓ 纯矢量 SVG</a>
+          </div>
+        </div>
+
+        <div class="stage-grid">
+          <div class="hero-stage">
+            <div class="icon-box" style="background:transparent;">
+              <img class="silk-adaptive" src="vectors/03-monochrome-shadow-fold.svg" alt="方向三 柔雾折带" style="object-fit:contain; padding:12px;"/>
+            </div>
+            <div class="wordmark"><b>DevEco</b><span>Code</span></div>
+          </div>
+
+          <div class="val-col">
+            <div>
+              <div class="val-label">深 / 浅双底纯矢量</div>
+              <div class="sq-row">
+                <div class="sq" style="padding:10px;"><img src="vectors/03-monochrome-shadow-fold.svg" alt="深底" style="object-fit:contain;"/></div>
+                <div class="sq light-bg" style="padding:10px;"><img src="vectors/03-monochrome-shadow-fold.svg" alt="浅底" style="object-fit:contain; filter:brightness(0.36) contrast(1.22);"/></div>
+              </div>
+            </div>
+            <div class="ref-row">
+              <img src="assets/ref-silky-ribbon.jpg" alt="柔雾渐变参考"/>
+              <p>保留三段折带造型，渐变完全参考半透明柔雾丝带：亮白脊线 + 柔和透灰过渡。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="rat-grid">
+          <div class="rat">
+            <h3>设计理念</h3>
+            <p>一笔连续圆角折带闭合为简洁几何 D，去除所有锐利切块，极简耐看。</p>
+          </div>
+          <div class="rat">
+            <h3>风格阐述</h3>
+            <p>扁平去色 + 柔雾半透明梯度 + 顶部亮白折脊，仅靠丝滑明度差呈现叠压空间。</p>
+            <div class="swatches">
+              <span class="sw"><i style="background:#FFFFFF"></i>#FFFFFF</span>
+              <span class="sw"><i style="background:#E6EAF0"></i>#E6EAF0</span>
+              <span class="sw"><i style="background:#C5CCD8"></i>#C5CCD8</span>
+            </div>
+          </div>
+          <div class="rat">
+            <h3>落地建议</h3>
+            <p>纯矢量 SVG 可直接拖入 Pixso 微调，16px 与单色场景全场最锐利。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 顶层粒子动态 -->
+      <section id="sec-04" class="card">
+        <div class="card-head">
+          <div>
+            <div class="tag-row">
+              <span class="tag accent">04 · 最上层粒子 · C 为实体</span>
+              <span class="tag">60fps 实时交互</span>
+            </div>
+            <h2>顶层智粒 · Top-Layer Kinetic Field</h2>
+            <p class="sub">后两层 D 为平滑渐变玻璃，最上层天青 D 化作谷歌风粒子，前景 C 保持清晰实体</p>
+          </div>
+          <div class="dl-row">
+            <button type="button" class="tbtn" id="btn-burst">✦ 重构粒子</button>
+          </div>
+        </div>
+
+        <div class="stage-grid">
+          <div class="hero-stage">
+            <div class="stage-bar">
+              <div class="seg" aria-label="粒子层切换">
+                <button class="on" data-p-layer="top">最上层粒子（推荐）</button>
+                <button data-p-layer="mid">中层粒子（对照）</button>
+              </div>
+              <div class="seg" aria-label="粒子动态模式">
+                <button class="on" data-p-state="idle">静息</button>
+                <button data-p-state="thinking">推演</button>
+                <button data-p-state="coding">流光</button>
+              </div>
+            </div>
+            <div class="icon-box" style="width:300px; height:300px;">
+              <canvas id="particle-canvas" width="600" height="600" aria-label="最上层粒子动态 Logo"></canvas>
+            </div>
+            <div class="wordmark"><b>DevEco</b><span>Code</span></div>
+          </div>
+
+          <div class="val-col">
+            <div>
+              <div class="val-label">层级分工</div>
+              <div class="rat" style="margin-bottom:8px;">
+                <h3>后两层（紫 / 靛渐变）</h3>
+                <p>平滑渐变玻璃实体，稳住 20° 品牌剪影。</p>
+              </div>
+              <div class="rat" style="margin-bottom:8px;">
+                <h3>最上层（天青粒子）</h3>
+                <p>谷歌风微粒精准排布于最前层 D，鼠标滑过可拨动。</p>
+              </div>
+              <div class="rat">
+                <h3>前景 C（实体柔光）</h3>
+                <p>实心连续斜切 C，保证任何动态下字母始终锐利可读。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rat-grid">
+          <div class="rat">
+            <h3>设计理念</h3>
+            <p>让最上层承载 AI 活体粒子，实体渐变底座与实体 C 牢牢稳住品牌辨识度。</p>
+          </div>
+          <div class="rat">
+            <h3>风格阐述</h3>
+            <p>延续紫→靛→青原色；静息 / 推演 / 流光三种状态仅在方向四内部独立控制。</p>
+            <div class="swatches">
+              <span class="sw"><i style="background:#D946EF"></i>#D946EF</span>
+              <span class="sw"><i style="background:#6366F1"></i>#6366F1</span>
+              <span class="sw"><i style="background:#38BDF8"></i>#38BDF8</span>
+              <span class="sw"><i style="background:#FFFFFF"></i>#FFFFFF</span>
+            </div>
+          </div>
+          <div class="rat">
+            <h3>落地建议</h3>
+            <p>适合 IDE 启动页、AI 推理态与官网首屏；静态小图标可衔接方向一。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 苹果品质路径 & Dock -->
+      <section id="sec-05" class="card pad-card">
+        <div>
+          <h2 style="font-size:18px; font-weight:700; margin-bottom:12px;">苹果图标品质感五步路径</h2>
+          <div class="steps-5">
+            <div class="step"><b>01 连续曲率</b><span>超椭圆容器 + 光学居中</span></div>
+            <div class="step"><b>02 剪影减法</b><span>24px 纯黑轮廓一眼可辨</span></div>
+            <div class="step"><b>03 单一光源</b><span>统一顶光，拒绝生硬描边</span></div>
+            <div class="step"><b>04 尺寸降维</b><span>16–32px 专用简版加粗负空间</span></div>
+            <div class="step"><b>05 深浅多态</b><span>深色 / 浅色 / 单色同步适配</span></div>
+          </div>
+        </div>
+
+        <div>
+          <h2 style="font-size:18px; font-weight:700; margin-bottom:12px;">52px 桌面 Dock 实景对比</h2>
+          <div class="dock-wrap">
+            <div class="dock">
+              <div class="di"><div class="ic sys">⌘</div><span>Finder</span></div>
+              <div class="di"><div class="ic sys">&gt;_</div><span>Terminal</span></div>
+              <a class="di" href="#sec-00"><div class="ic"><img src="assets/original-logo.png" alt="原版" style="transform:scale(1.42) translateY(8%);"/></div><span>原版</span></a>
+              <a class="di" href="#sec-01"><div class="ic"><img src="assets/dir01-user-flow.jpg" alt="01A"/></div><span>01A 流光</span></a>
+              <a class="di" href="#sec-01"><div class="ic"><img src="assets/dir01-neural-glass-c.jpg" alt="01B"/></div><span>01B 玻璃C</span></a>
+              <a class="di" href="#sec-02"><div class="ic"><img src="assets/dir02-achromatic-mercury.jpg" alt="02"/></div><span>02 水银</span></a>
+              <a class="di" href="#sec-03"><div class="ic" style="padding:7px;"><img src="vectors/03-monochrome-shadow-fold.svg" alt="03" style="object-fit:contain;"/></div><span>03 柔雾</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('theme-btn');
+    let isLight = false;
+
+    const urlTheme = new URLSearchParams(location.search).get('theme');
+    if (urlTheme === 'light') {
+      isLight = true;
+      root.setAttribute('data-theme', 'light');
+      themeBtn.textContent = '深色模式';
+    }
+
+    themeBtn.addEventListener('click', () => {
+      isLight = !isLight;
+      root.setAttribute('data-theme', isLight ? 'light' : 'dark');
+      themeBtn.textContent = isLight ? '深色模式' : '浅色模式';
+    });
+
+    // Sidebar active highlight on click
+    document.querySelectorAll('.sidebar .cat').forEach((a) => {
+      a.addEventListener('click', () => {
+        document.querySelectorAll('.sidebar .cat').forEach((x) => x.classList.remove('on'));
+        a.classList.add('on');
+      });
+    });
+
+    // Direction 01 image switcher
+    document.querySelectorAll('[data-img]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const img = document.getElementById(btn.getAttribute('data-img'));
+        if (img) img.src = btn.getAttribute('data-src');
+        btn.parentElement.querySelectorAll('button').forEach((b) => b.classList.remove('on'));
+        btn.classList.add('on');
+      });
+    });
+
+    // Direction 02 soft vs hard switcher
+    document.querySelectorAll('[data-d2]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.getAttribute('data-d2');
+        btn.parentElement.querySelectorAll('button').forEach((b) => b.classList.remove('on'));
+        btn.classList.add('on');
+        const box = document.getElementById('d2-box');
+        document.getElementById('soft-mercury-canvas').style.display = mode === 'soft' ? 'block' : 'none';
+        document.getElementById('d2-hard-img').style.display = mode === 'hard' ? 'block' : 'none';
+        box.classList.toggle('dark-raster', mode === 'hard');
+      });
+    });
+
+    // ================================================================
+    // Direction 02A: Soft, Silky, Feminine-Fluid Pearl Liquid Mercury (Live 60fps)
+    // ================================================================
+    const sCanvas = document.getElementById('soft-mercury-canvas');
+    const sCtx = sCanvas.getContext('2d');
+    const SW = 176, SH = 176;
+    const sOff = document.createElement('canvas');
+    sOff.width = SW; sOff.height = SH;
+    const sOctx = sOff.getContext('2d');
+    const sImg = sOctx.createImageData(SW, SH);
+    const sData = sImg.data;
+
+    function smin(a, b, k) {
+      const h = Math.max(0, Math.min(1, 0.5 + 0.5 * (b - a) / k));
+      return b * (1 - h) + a * h - k * h * (1 - h);
+    }
+    function sdSeg(px, py, ax, ay, bx, by) {
+      const pax = px - ax, pay = py - ay, bax = bx - ax, bay = by - ay;
+      const h = Math.max(0, Math.min(1, (pax * bax + pay * bay) / (bax * bax + bay * bay)));
+      return Math.hypot(pax - bax * h, pay - bay * h);
+    }
+
+    // Soft organic tilted rounded-D pearl loop (large smooth radii, zero sharp corners)
+    function evalSoftPearl(px, py, t) {
+      // Apply gentle 18-degree oblique shear
+      const qx = px;
+      const qy = py + px * 0.28;
+      // Soft pillowy loop: organic C-curved fluid ribbon forming a soft rounded D
+      const xL = -0.36, cx = 0.04, R = 0.44;
+      const dSpine = sdSeg(qx, qy, xL, -0.26, xL, 0.26);
+      const dTop = sdSeg(qx, qy, xL, 0.34, cx, R);
+      const dBot = sdSeg(qx, qy, xL, -0.34, cx, -R);
+      const dArc = qx >= cx
+        ? Math.abs(Math.hypot(qx - cx, qy) - R)
+        : Math.hypot(qx - cx, qy - (qy >= 0 ? R : -R));
+      // Smoothly blend all segments with large k=0.14 so corners melt into silky organic curves
+      let d = smin(dSpine, dTop, 0.16);
+      d = smin(d, dBot, 0.16);
+      d = smin(d, dArc, 0.14);
+      const breathe = 0.014 * Math.sin(qx * 4.5 + t * 1.4) * Math.cos(qy * 4.0 - t * 1.1);
+      // Plump soft pearl thickness
+      return d - (0.145 + breathe);
+    }
+
+    let softT = 0, lastSoft = performance.now();
+    function tickSoftMercury(ts) {
+      const dt = Math.min(0.05, (ts - lastSoft) / 1000);
+      lastSoft = ts;
+      softT += dt;
+
+      if (sCanvas.style.display !== 'none') {
+        const shift = Math.sin(softT * 0.7) * 0.35;
+        for (let y = 0; y < SH; y++) {
+          const py = -((y / SH) * 2 - 1) * 0.80;
+          for (let x = 0; x < SW; x++) {
+            const px = ((x / SW) * 2 - 1) * 0.80;
+            const idx = (y * SW + x) * 4;
+            const d = evalSoftPearl(px, py, softT);
+            if (d > 0.016) {
+              sData[idx + 3] = 0;
+              continue;
+            }
+            const eps = 0.01;
+            const gx = evalSoftPearl(px + eps, py, softT) - evalSoftPearl(px - eps, py, softT);
+            const gy = evalSoftPearl(px, py + eps, softT) - evalSoftPearl(px, py - eps, softT);
+            const depth = Math.max(0, Math.min(1, -d / 0.14));
+            const nz = Math.sqrt(Math.max(0.06, 1 - (1 - depth) * (1 - depth)));
+            const len = Math.hypot(gx, gy, eps * 2 * nz) || 1;
+            const ux = gx / len, uy = gy / len, uz = nz / Math.hypot(ux, uy, nz);
+
+            // Soft satin pearl lighting (broad creamy highlights, gentle mid-grey shadows — NOT harsh jet-black chrome)
+            const key = Math.max(0, ux * -0.35 + uy * 0.78 + uz * 0.55);
+            const silkBand = Math.exp(-Math.pow((uy - 0.15 + shift * 0.45) * 2.8, 2));
+            const rim = Math.pow(1 - Math.max(0, uz), 2.4);
+
+            let lum = (isLight ? 95 : 58) + Math.pow(key, 1.55) * 165 + silkBand * 72 + rim * (isLight ? -32 : 55);
+            lum = Math.max(18, Math.min(252, lum));
+            const aa = Math.max(0, Math.min(1, (0.016 - d) / 0.016));
+            sData[idx] = lum * 0.98 | 0;
+            sData[idx + 1] = lum * 0.99 | 0;
+            sData[idx + 2] = Math.min(255, lum * 1.02) | 0;
+            sData[idx + 3] = (aa * 255) | 0;
+          }
+        }
+        sOctx.putImageData(sImg, 0, 0);
+        sCtx.clearRect(0, 0, sCanvas.width, sCanvas.height);
+        sCtx.imageSmoothingEnabled = true;
+        sCtx.drawImage(sOff, 0, 0, sCanvas.width, sCanvas.height);
+      }
+      requestAnimationFrame(tickSoftMercury);
+    }
+    requestAnimationFrame(tickSoftMercury);
+
+    // ================================================================
+    // Direction 04: Back + Mid Solid Gradient Glass D, TOP Layer = Particles, C = Solid Luminous White!
+    // ================================================================
+    let pLayer = 'top';
+    let pState = 'idle';
+
+    document.querySelectorAll('[data-p-layer]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        pLayer = btn.getAttribute('data-p-layer');
+        btn.parentElement.querySelectorAll('button').forEach((b) => b.classList.remove('on'));
+        btn.classList.add('on');
+      });
+    });
+
+    document.querySelectorAll('[data-p-state]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        pState = btn.getAttribute('data-p-state');
+        btn.parentElement.querySelectorAll('button').forEach((b) => b.classList.remove('on'));
+        btn.classList.add('on');
+      });
+    });
+
+    const pCanvas = document.getElementById('particle-canvas');
+    const pCtx = pCanvas.getContext('2d');
+    const PW = pCanvas.width, PH = pCanvas.height, PCX = PW / 2, PCY = PH / 2;
+    const SHEAR = -0.32;
+
+    function obl(x, y, ox, oy) {
+      return { x: PCX + x + ox, y: PCY + y + x * SHEAR + oy };
+    }
+
+    function traceObliqueD(c, ox, oy, w, h, rL) {
+      c.save();
+      c.translate(PCX + ox, PCY + oy);
+      c.transform(1, SHEAR, 0, 1, 0, 0);
+      const xL = -w * 0.5, xM = w * 0.02, yT = -h * 0.5, yB = h * 0.5, R = h * 0.5;
+      c.beginPath();
+      c.moveTo(xL + rL, yT);
+      c.lineTo(xM, yT);
+      c.arc(xM, 0, R, -Math.PI * 0.5, Math.PI * 0.5, false);
+      c.lineTo(xL + rL, yB);
+      c.quadraticCurveTo(xL, yB, xL, yB - rL);
+      c.lineTo(xL, yT + rL);
+      c.quadraticCurveTo(xL, yT, xL + rL, yT);
+      c.closePath();
+      c.restore();
+    }
+
+    function sampleDParticles(count, w, h, ox, oy, palette) {
+      const pts = [];
+      for (let i = 0; i < count; i++) {
+        let lx, ly;
+        const isEdge = i < count * 0.42;
+        if (isEdge) {
+          const u = Math.random();
+          if (u < 0.28) { lx = -w * 0.5 + (Math.random() - 0.5) * 6; ly = (Math.random() * 2 - 1) * h * 0.44; }
+          else if (u < 0.44) { lx = -w * 0.44 + Math.random() * (w * 0.46); ly = -h * 0.5 + (Math.random() - 0.5) * 6; }
+          else if (u < 0.60) { lx = -w * 0.44 + Math.random() * (w * 0.46); ly = h * 0.5 + (Math.random() - 0.5) * 6; }
+          else {
+            const a = -Math.PI * 0.5 + Math.random() * Math.PI;
+            lx = w * 0.02 + Math.cos(a) * (h * 0.5) + (Math.random() - 0.5) * 6;
+            ly = Math.sin(a) * (h * 0.5) + (Math.random() - 0.5) * 6;
+          }
+        } else {
+          let tries = 0;
+          do {
+            lx = -w * 0.5 + Math.random() * (w * 0.52 + h * 0.5);
+            ly = (Math.random() * 2 - 1) * h * 0.5;
+            tries++;
+          } while (lx > w * 0.02 && ((lx - w * 0.02) ** 2 + ly * ly) > (h * 0.5) ** 2 && tries < 16);
+        }
+        const p = obl(lx, ly, ox, oy);
+        pts.push({
+          tx: p.x, ty: p.y,
+          x: p.x + (Math.random() - 0.5) * 6,
+          y: p.y + (Math.random() - 0.5) * 6,
+          vx: 0, vy: 0,
+          size: isEdge ? 1.5 + Math.random() * 1.7 : 1.3 + Math.random() * 2.0,
+          alpha: isEdge ? 0.72 + Math.random() * 0.28 : 0.42 + Math.random() * 0.44,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.75 + Math.random() * 1.0,
+        });
+      }
+      return pts;
+    }
+
+    const topParticles = sampleDParticles(760, 224, 244, 42, 26, ['#38BDF8', '#22D3EE', '#7DD3FC', '#BAE6FD', '#0EA5E9', '#FFFFFF']);
+    const midParticles = sampleDParticles(680, 222, 242, -6, 2, ['#A855F7', '#8B5CF6', '#6366F1', '#818CF8', '#38BDF8', '#FFFFFF']);
+
+    let ptr = { x: -9999, y: -9999, active: false };
+    pCanvas.addEventListener('mousemove', (e) => {
+      const r = pCanvas.getBoundingClientRect();
+      ptr.x = ((e.clientX - r.left) / r.width) * PW;
+      ptr.y = ((e.clientY - r.top) / r.height) * PH;
+      ptr.active = true;
+    });
+    pCanvas.addEventListener('mouseleave', () => { ptr.active = false; });
+
+    document.getElementById('btn-burst').addEventListener('click', () => {
+      const list = pLayer === 'top' ? topParticles : midParticles;
+      list.forEach((p) => {
+        const a = Math.atan2(p.y - PCY, p.x - PCX) + (Math.random() - 0.5) * 0.8;
+        const f = 10 + Math.random() * 15;
+        p.vx += Math.cos(a) * f;
+        p.vy += Math.sin(a) * f;
+      });
+    });
+
+    function drawParticleSet(list, tNow) {
+      const isThinking = pState === 'thinking';
+      const isCoding = pState === 'coding';
+      const swirl = isThinking ? 9.5 : isCoding ? 5.5 : 2.2;
+      const spd = isCoding ? 2.6 : isThinking ? 1.7 : 0.85;
+      const spring = isCoding ? 0.13 : isThinking ? 0.085 : 0.11;
+      const damp = 0.84;
+
+      pCtx.save();
+      pCtx.globalCompositeOperation = isLight ? 'source-over' : 'lighter';
+      for (let i = 0; i < list.length; i++) {
+        const p = list[i];
+        const t = tNow * p.speed * spd + p.phase;
+        const tx = p.tx + Math.cos(t) * swirl;
+        const ty = p.ty + Math.sin(t * 1.12) * swirl;
+        p.vx += (tx - p.x) * spring;
+        p.vy += (ty - p.y) * spring;
+
+        if (ptr.active) {
+          const dx = p.x - ptr.x, dy = p.y - ptr.y, d2 = dx * dx + dy * dy;
+          if (d2 < 11500 && d2 > 1) {
+            const dist = Math.sqrt(d2), push = (108 - dist) / 108;
+            p.vx += (dx / dist) * push * 4.2 - (dy / dist) * push * 1.6;
+            p.vy += (dy / dist) * push * 4.2 + (dx / dist) * push * 1.6;
+          }
+        }
+        p.vx *= damp; p.vy *= damp; p.x += p.vx; p.y += p.vy;
+
+        let pulse = 0.86 + 0.18 * Math.sin(t * 1.3);
+        if (isCoding) pulse = 0.68 + 0.52 * (0.5 + 0.5 * Math.sin((p.x + p.y) * 0.03 - tNow * 8));
+        pCtx.globalAlpha = Math.min(1, p.alpha * pulse);
+        pCtx.fillStyle = isLight && p.color === '#FFFFFF' ? '#0284C7' : p.color;
+        pCtx.beginPath();
+        pCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        pCtx.fill();
+      }
+      pCtx.restore();
+    }
+
+    // Sleek balanced solid geometric C (NOT particles!) on the 20-degree front oblique plane
+    function drawSolidObliqueC() {
+      pCtx.save();
+      pCtx.translate(PCX + 46, PCY + 26);
+      pCtx.transform(1, SHEAR, 0, 1, 0, 0);
+      pCtx.shadowColor = isLight ? 'rgba(2, 132, 199, 0.35)' : 'rgba(56, 189, 248, 0.85)';
+      pCtx.shadowBlur = 16;
+      pCtx.strokeStyle = '#FFFFFF';
+      pCtx.lineWidth = 18;
+      pCtx.lineCap = 'round';
+      pCtx.lineJoin = 'round';
+      // Refined oblong geometric C (balanced spine + smooth top/bottom arcs)
+      pCtx.beginPath();
+      pCtx.moveTo(42, -36);
+      pCtx.bezierCurveTo(26, -56, -10, -58, -32, -40);
+      pCtx.bezierCurveTo(-50, -24, -50, 24, -32, 40);
+      pCtx.bezierCurveTo(-10, 58, 26, 56, 42, 36);
+      pCtx.stroke();
+      pCtx.restore();
+    }
+
+    let pTime = 0, lastP = performance.now();
+    function tickP(ts) {
+      const dt = Math.min(0.05, (ts - lastP) / 1000);
+      lastP = ts;
+      pTime += dt;
+      pCtx.clearRect(0, 0, PW, PH);
+
+      // 1. Back Layer: Solid Magenta-Purple Gradient Glass D
+      traceObliqueD(pCtx, -54, -22, 220, 238, 36);
+      const g1 = pCtx.createLinearGradient(PCX - 165, PCY - 155, PCX + 90, PCY + 135);
+      g1.addColorStop(0, 'rgba(217, 70, 239, 0.92)');
+      g1.addColorStop(0.58, 'rgba(126, 34, 206, 0.78)');
+      g1.addColorStop(1, 'rgba(59, 7, 100, 0.60)');
+      pCtx.fillStyle = g1;
+      pCtx.fill();
+
+      // 2. Middle Layer: Solid Electric-Indigo Gradient D (in top-particle mode) OR Particles (in mid-particle mode)
+      if (pLayer === 'top') {
+        traceObliqueD(pCtx, -6, 2, 222, 242, 36);
+        const g2 = pCtx.createLinearGradient(PCX - 115, PCY - 135, PCX + 140, PCY + 155);
+        g2.addColorStop(0, 'rgba(139, 92, 246, 0.90)');
+        g2.addColorStop(0.55, 'rgba(79, 70, 229, 0.78)');
+        g2.addColorStop(1, 'rgba(30, 27, 75, 0.62)');
+        pCtx.fillStyle = g2;
+        pCtx.fill();
+        pCtx.strokeStyle = 'rgba(221, 214, 254, 0.45)';
+        pCtx.lineWidth = 1.5;
+        pCtx.stroke();
+
+        // 3. TOP LAYER = Subtle cyan glass veil + LIVING KINETIC PARTICLES D
+        traceObliqueD(pCtx, 42, 26, 224, 244, 36);
+        const gTopVeil = pCtx.createLinearGradient(PCX - 60, PCY - 110, PCX + 200, PCY + 165);
+        gTopVeil.addColorStop(0, 'rgba(56, 189, 248, 0.24)');
+        gTopVeil.addColorStop(1, 'rgba(14, 116, 144, 0.20)');
+        pCtx.fillStyle = gTopVeil;
+        pCtx.fill();
+
+        drawParticleSet(topParticles, pTime);
+      } else {
+        traceObliqueD(pCtx, -6, 2, 222, 242, 36);
+        pCtx.fillStyle = 'rgba(30, 27, 75, 0.28)';
+        pCtx.fill();
+        drawParticleSet(midParticles, pTime);
+
+        traceObliqueD(pCtx, 42, 26, 224, 244, 36);
+        const g3 = pCtx.createLinearGradient(PCX - 60, PCY - 115, PCX + 200, PCY + 165);
+        g3.addColorStop(0, 'rgba(96, 165, 250, 0.56)');
+        g3.addColorStop(1, 'rgba(12, 74, 110, 0.46)');
+        pCtx.fillStyle = g3;
+        pCtx.fill();
+        pCtx.strokeStyle = 'rgba(224, 242, 254, 0.80)';
+        pCtx.lineWidth = 1.8;
+        pCtx.stroke();
+      }
+
+      // 4. Foreground C: ALWAYS CRISP SOLID WHITE (NOT particles!)
+      drawSolidObliqueC();
+
+      requestAnimationFrame(tickP);
+    }
+    requestAnimationFrame(tickP);
+  })();
+</script>
+</body>
+</html>

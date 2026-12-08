@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DevEco Code · LOGO 评审方案（4 选 1）</title>
+  <style>
+    /* 沿用 DevEco-repo 启动页（deveco-intui-kit tokens.css）深浅配色体系 */
+    :root,
+    :root[data-theme="light"] {
+      --ui-bg:#F7F8FA;
+      --ui-editor-bg:#FFFFFF;
+      --ui-surface-sub:#F1F3F7;
+      --ui-stage-bg:#F4F6FA;
+      --ui-border:#EBECF0;
+      --ui-component-border:#C9CCD6;
+      --ui-fg:#000000;
+      --ui-fg-info:#818594;
+      --ui-hover:#EBECF0;
+      --ui-accent:#3574F0;
+      --ui-tag-bg:#EBECF0;
+      --ui-tag-fg:#494B57;
+      --ui-shadow:0 10px 28px rgba(0,0,0,.06);
+      --font-ui:"HarmonyOS Sans SC","HarmonyOS Sans","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+      --font-code:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+      color-scheme:light;
+    }
+
+    :root[data-theme="dark"] {
+      --ui-bg:#2B2D30;
+      --ui-editor-bg:#1E1F22;
+      --ui-surface-sub:#25272B;
+      --ui-stage-bg:#131417;
+      --ui-border:#35373C;
+      --ui-component-border:#4E5157;
+      --ui-fg:#DFE1E5;
+      --ui-fg-info:#868A91;
+      --ui-hover:#393B40;
+      --ui-accent:#3574F0;
+      --ui-tag-bg:#393B40;
+      --ui-tag-fg:#B4B8BF;
+      --ui-shadow:0 14px 36px rgba(0,0,0,.32);
+      color-scheme:dark;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { height: 100%; scrollbar-gutter: stable; }
+    body {
+      background: var(--ui-bg);
+      color: var(--ui-fg);
+      font-family: var(--font-ui);
+      font-size: 13px;
+      line-height: 20px;
+      -webkit-font-smoothing: antialiased;
+      transition: background .2s, color .2s;
+    }
+
+    .page { max-width: 1520px; margin: 0 auto; padding: 0 28px 64px; }
+
+    /* 顶部 Masthead */
+    .mast {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 22px 0 14px;
+      border-bottom: 1px solid var(--ui-border);
+      flex-wrap: wrap;
+    }
+    .mast h1 { font-size: 24px; line-height: 32px; font-weight: 700; letter-spacing: .01em; }
+    .mast .badge {
+      font-size: 11.5px; font-weight: 600; padding: 2px 10px; border-radius: 99px;
+      background: color-mix(in srgb, var(--ui-accent) 16%, transparent);
+      color: var(--ui-accent);
+    }
+    .mast .grow { flex: 1; }
+
+    .seg {
+      display: inline-flex; gap: 2px; padding: 3px; border-radius: 99px;
+      background: var(--ui-editor-bg); border: 1px solid var(--ui-border);
+    }
+    .seg button {
+      border: 0; background: transparent; color: var(--ui-fg-info);
+      font: inherit; font-size: 12px; padding: 4px 11px; border-radius: 99px; cursor: pointer;
+    }
+    .seg button.on { background: var(--ui-fg); color: var(--ui-editor-bg); font-weight: 600; }
+
+    .tbtn {
+      height: 30px; padding: 0 12px; border-radius: 8px;
+      border: 1px solid var(--ui-component-border);
+      background: transparent; color: var(--ui-fg);
+      font: inherit; font-size: 12.5px;
+      display: inline-flex; align-items: center; gap: 6px;
+      cursor: pointer; text-decoration: none; white-space: nowrap;
+    }
+    .tbtn:hover { background: var(--ui-hover); }
+
+    /* 可折叠原版对照条 */
+    .orig-strip {
+      margin-top: 18px;
+      padding: 14px 20px;
+      border-radius: 18px;
+      background: var(--ui-editor-bg);
+      display: none;
+      align-items: center;
+      gap: 16px;
+    }
+    .orig-strip.show { display: flex; }
+    .orig-strip img { width: 76px; height: 56px; border-radius: 10px; object-fit: cover; background: #000; }
+    .orig-strip b { font-size: 13.5px; display: block; }
+    .orig-strip span { font-size: 12px; color: var(--ui-fg-info); }
+
+    /* 核心评审网格：默认 2x2 精看，可一键切换 4 列一屏同框 */
+    .review-grid {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .review-grid.cols-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .cand {
+      border-radius: 24px;
+      overflow: hidden;
+      background: var(--ui-editor-bg);
+      box-shadow: var(--ui-shadow);
+      border: 2px solid transparent;
+      display: flex;
+      flex-direction: column;
+      transition: transform .18s ease, border-color .18s ease;
+    }
+    .cand.picked {
+      border-color: var(--ui-accent);
+    }
+
+    .cand-head {
+      padding: 18px 22px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .cand-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .cand-letter {
+      font-family: var(--font-code);
+      font-size: 12px; font-weight: 700;
+      padding: 2px 9px; border-radius: 99px;
+      background: var(--ui-fg); color: var(--ui-editor-bg);
+    }
+    .cand-title h2 { font-size: 16.5px; font-weight: 700; }
+    .cand-tag {
+      font-size: 11px; padding: 2px 8px; border-radius: 99px;
+      background: var(--ui-tag-bg); color: var(--ui-tag-fg);
+    }
+
+    .pick-btn {
+      height: 28px; padding: 0 11px; border-radius: 99px;
+      border: 1px solid var(--ui-component-border);
+      background: transparent; color: var(--ui-fg);
+      font: inherit; font-size: 12px; font-weight: 500;
+      cursor: pointer; white-space: nowrap;
+      transition: all .15s;
+    }
+    .pick-btn:hover { background: var(--ui-hover); }
+    .cand.picked .pick-btn {
+      background: var(--ui-accent); border-color: var(--ui-accent); color: #ffffff; font-weight: 600;
+    }
+
+    /* 舞台区 */
+    .stage {
+      position: relative;
+      padding: 28px 20px 22px;
+      background: var(--ui-stage-bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      min-height: 300px;
+    }
+    .cols-4 .stage { min-height: 250px; padding: 24px 12px 18px; }
+
+    .squircle {
+      width: 210px;
+      height: 210px;
+      border-radius: 48px;
+      overflow: hidden;
+      background: #06070a;
+      box-shadow: 0 18px 40px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .cols-4 .squircle { width: 176px; height: 176px; border-radius: 40px; }
+    .squircle img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .squircle.canvas-host { background: #0c0d12; }
+    :root[data-theme="light"] .squircle.canvas-host {
+      background: #FFFFFF;
+      box-shadow: 0 14px 30px rgba(15,23,42,.10), 0 0 0 1px rgba(15,23,42,.06);
+    }
+    .squircle canvas { width: 100%; height: 100%; display: block; cursor: crosshair; }
+
+    .mini-ctrl {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+    }
+    .mini-ctrl .seg button { font-size: 11px; padding: 3px 8px; }
+
+    .wm { font-size: 18px; letter-spacing: -.02em; display: flex; gap: 5px; }
+    .wm b { font-weight: 700; color: var(--ui-fg); }
+    .wm span { font-weight: 400; color: var(--ui-fg-info); }
+
+    /* 底部极简评审信息 */
+    .cand-foot {
+      padding: 16px 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+      justify-content: space-between;
+    }
+    .cols-4 .cand-foot { padding: 14px 16px 16px; }
+    .desc { font-size: 12.5px; color: var(--ui-fg-info); line-height: 19px; }
+    .desc b { color: var(--ui-fg); font-weight: 600; }
+
+    .foot-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--ui-border);
+    }
+    .mini-scales { display: flex; align-items: flex-end; gap: 8px; }
+    .ms-box {
+      overflow: hidden; background: #06070a;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .ms-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .ms-box.s40 { width: 40px; height: 40px; border-radius: 10px; }
+    .ms-box.s24 { width: 24px; height: 24px; border-radius: 6px; }
+    .ms-box.s16 { width: 16px; height: 16px; border-radius: 4px; }
+    .scale-hint { font-family: var(--font-code); font-size: 10.5px; color: var(--ui-fg-info); }
+
+    /* 不同尺寸横向对比矩阵 */
+    .size-card {
+      margin-top: 22px;
+      border-radius: 24px;
+      background: var(--ui-editor-bg);
+      box-shadow: var(--ui-shadow);
+      padding: 20px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .size-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .size-head h3 { font-size: 15px; font-weight: 700; }
+    .size-head span { font-size: 12px; color: var(--ui-fg-info); }
+
+    .size-table-wrap { overflow-x: auto; }
+    .size-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .size-table th, .size-table td {
+      padding: 12px 14px;
+      text-align: center;
+      border-bottom: 1px solid var(--ui-border);
+      vertical-align: middle;
+    }
+    .size-table th {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ui-fg-info);
+      background: var(--ui-surface-sub);
+    }
+    .size-table th:first-child, .size-table td:first-child {
+      text-align: left;
+      width: 150px;
+      font-weight: 600;
+      color: var(--ui-fg);
+    }
+    .size-table tr:last-child td { border-bottom: 0; }
+    .sz-ic {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #06070a;
+      box-shadow: 0 4px 12px rgba(0,0,0,.22);
+      vertical-align: middle;
+    }
+    .sz-ic img, .sz-ic canvas { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .sz-128 { width: 96px; height: 96px; border-radius: 22px; }
+    .sz-64  { width: 64px; height: 64px; border-radius: 15px; }
+    .sz-32  { width: 32px; height: 32px; border-radius: 8px; }
+    .sz-24  { width: 24px; height: 24px; border-radius: 6px; }
+    .sz-16  { width: 16px; height: 16px; border-radius: 4px; }
+
+    /* 底部 Dock 实景对比条 */
+    .dock-card {
+      margin-top: 22px;
+      border-radius: 24px;
+      background: var(--ui-editor-bg);
+      box-shadow: var(--ui-shadow);
+      padding: 18px 24px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .dock-meta h3 { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+    .dock-meta p { font-size: 12px; color: var(--ui-fg-info); }
+
+    .dock {
+      display: flex; align-items: flex-end; gap: 14px;
+      padding: 10px 18px; border-radius: 20px;
+      background: var(--ui-surface-sub);
+      flex-wrap: wrap; justify-content: center;
+    }
+    .di {
+      display: flex; flex-direction: column; align-items: center; gap: 5px;
+      font-size: 11px; color: var(--ui-fg-info);
+      transition: transform .18s ease;
+    }
+    .di:hover { transform: translateY(-5px) scale(1.14); color: var(--ui-fg); }
+    .di .ic {
+      width: 50px; height: 50px; border-radius: 12px; overflow: hidden;
+      background: #06070a; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 14px rgba(0,0,0,.22);
+    }
+    .di .ic img, .di .ic canvas { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .di .ic.sys { background: var(--ui-editor-bg); color: var(--ui-fg); font-size: 16px; font-weight: 600; box-shadow: none; border: 1px solid var(--ui-border); }
+
+    @media (max-width: 1120px) {
+      .review-grid.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 720px) {
+      .review-grid, .review-grid.cols-4 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+  <header class="mast">
+    <h1>DevEco Code · LOGO 评审方案</h1>
+    <span class="badge">4 选 1 终选</span>
+    <span class="grow"></span>
+    <div class="seg" aria-label="视图布局">
+      <button class="on" data-layout="cols-2">2×2 精看</button>
+      <button data-layout="cols-4">4 列同框</button>
+    </div>
+    <button type="button" class="tbtn" id="orig-btn">原版对照</button>
+    <button type="button" class="tbtn" id="theme-btn">浅色模式</button>
+    <a class="tbtn" href="explore.html">← 完整探索页</a>
+  </header>
+
+  <div class="orig-strip" id="orig-strip">
+    <img src="assets/original-logo.png" alt="原版基准"/>
+    <div>
+      <b>原版基准（20° 斜切三层 D + 像素点阵 C）</b>
+      <span>本次评审聚焦：去除点阵小尺寸糊化与底部发灰，对比「流光叠片 / 神经玻璃 C / 去色液态水银 / 顶层粒子动态」四个终选方向。</span>
+    </div>
+  </div>
+
+  <!-- 4 个终选方案评审区 -->
+  <section class="review-grid" id="review-grid">
+    <!-- 方案 A -->
+    <article class="cand" data-id="A">
+      <div class="cand-head">
+        <div class="cand-title">
+          <span class="cand-letter">方案 A</span>
+          <h2>流光叠片</h2>
+          <span class="cand-tag">原版演进 · 去字母</span>
+        </div>
+        <button type="button" class="pick-btn" data-pick="A">☆ 意向</button>
+      </div>
+      <div class="stage">
+        <div class="squircle"><img src="assets/dir01-user-flow.jpg" alt="方案 A 流光叠片"/></div>
+        <div class="wm"><b>DevEco</b><span>Code</span></div>
+      </div>
+      <div class="cand-foot">
+        <p class="desc"><b>理念：</b>1:1 延续 20° 三层叠片 D 与紫/靛/青原色，用内部流体光浪取代像素 C，最纯净、最贴近苹果 Liquid Glass 质感。</p>
+        <div class="foot-bottom">
+          <div class="mini-scales">
+            <div class="ms-box s40"><img src="assets/dir01-user-flow.jpg" alt="40px"/></div>
+            <div class="ms-box s24"><img src="assets/dir01-user-flow.jpg" alt="24px"/></div>
+            <div class="ms-box s16"><img src="assets/dir01-user-flow.jpg" alt="16px"/></div>
+          </div>
+          <span class="scale-hint">40 / 24 / 16px</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- 方案 B -->
+    <article class="cand" data-id="B">
+      <div class="cand-head">
+        <div class="cand-title">
+          <span class="cand-letter">方案 B</span>
+          <h2>神经玻璃 C</h2>
+          <span class="cand-tag">原版演进 · 保留 C</span>
+        </div>
+        <button type="button" class="pick-btn" data-pick="B">☆ 意向</button>
+      </div>
+      <div class="stage">
+        <div class="squircle"><img src="assets/dir01-neural-glass-c.jpg" alt="方案 B 神经玻璃 C"/></div>
+        <div class="wm"><b>DevEco</b><span>Code</span></div>
+      </div>
+      <div class="cand-foot">
+        <p class="desc"><b>理念：</b>保留原版 20° 斜切三层玻璃与显性 C 语义，以连续柔光流线替代点阵颗粒，清除底部暗灰，老用户零认知成本。</p>
+        <div class="foot-bottom">
+          <div class="mini-scales">
+            <div class="ms-box s40"><img src="assets/dir01-neural-glass-c.jpg" alt="40px"/></div>
+            <div class="ms-box s24"><img src="assets/dir01-neural-glass-c.jpg" alt="24px"/></div>
+            <div class="ms-box s16"><img src="assets/dir01-neural-glass-c.jpg" alt="16px"/></div>
+          </div>
+          <span class="scale-hint">40 / 24 / 16px</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- 方案 C -->
+    <article class="cand" data-id="C">
+      <div class="cand-head">
+        <div class="cand-title">
+          <span class="cand-letter">方案 C</span>
+          <h2>去色液态水银</h2>
+          <span class="cand-tag">Pro 雕塑 · 无描边</span>
+        </div>
+        <button type="button" class="pick-btn" data-pick="C">☆ 意向</button>
+      </div>
+      <div class="stage">
+        <div class="squircle"><img src="assets/dir02-achromatic-mercury.jpg" alt="方案 C 去色液态水银"/></div>
+        <div class="wm"><b>DevEco</b><span>Code</span></div>
+      </div>
+      <div class="cand-foot">
+        <p class="desc"><b>理念：</b>彻底去色回归黑白水银雕塑，20° 闭合流体环隐喻 AI 自主重塑；在满屏彩色渐变 AI 图标中辨识度与 Pro 气质最高。</p>
+        <div class="foot-bottom">
+          <div class="mini-scales">
+            <div class="ms-box s40"><img src="assets/dir02-achromatic-mercury.jpg" alt="40px"/></div>
+            <div class="ms-box s24"><img src="assets/dir02-achromatic-mercury.jpg" alt="24px"/></div>
+            <div class="ms-box s16"><img src="assets/dir02-achromatic-mercury.jpg" alt="16px"/></div>
+          </div>
+          <span class="scale-hint">40 / 24 / 16px</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- 方案 D -->
+    <article class="cand" data-id="D">
+      <div class="cand-head">
+        <div class="cand-title">
+          <span class="cand-letter">方案 D</span>
+          <h2>顶层智粒动态</h2>
+          <span class="cand-tag">最上层粒子 · 实体 C</span>
+        </div>
+        <button type="button" class="pick-btn" data-pick="D">☆ 意向</button>
+      </div>
+      <div class="stage">
+        <div class="mini-ctrl">
+          <div class="seg" aria-label="粒子态">
+            <button class="on" data-p-state="idle">静息</button>
+            <button data-p-state="thinking">推演</button>
+            <button data-p-state="coding">流光</button>
+          </div>
+        </div>
+        <div class="squircle canvas-host">
+          <canvas id="review-particle-canvas" width="420" height="420" aria-label="方案 D 顶层粒子动态"></canvas>
+        </div>
+        <div class="wm"><b>DevEco</b><span>Code</span></div>
+      </div>
+      <div class="cand-foot">
+        <p class="desc"><b>理念：</b>后两层平滑渐变玻璃与前景实心 C 稳住具象轮廓，仅最上层天青 D 化作谷歌风交互粒子，鼠标可拨动，适合动态识别与启动态。</p>
+        <div class="foot-bottom">
+          <div class="mini-scales">
+            <div class="ms-box s40"><canvas id="mini-d-40" width="80" height="80"></canvas></div>
+            <div class="ms-box s24"><canvas id="mini-d-24" width="48" height="48"></canvas></div>
+            <div class="ms-box s16"><canvas id="mini-d-16" width="32" height="32"></canvas></div>
+          </div>
+          <span class="scale-hint">40 / 24 / 16px</span>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- 不同尺寸横向对比（96 / 64 / 32 / 24 / 16px） -->
+  <section class="size-card">
+    <div class="size-head">
+      <h3>不同尺寸横向对比（96 / 64 / 32 / 24 / 16px）</h3>
+      <span>同列对比各方案在 App 图标、Dock、工具栏与 Favicon 尺度下的清晰度与识别度</span>
+    </div>
+    <div class="size-table-wrap">
+      <table class="size-table">
+        <thead>
+          <tr>
+            <th>方案</th>
+            <th>96px · 应用商店 / 启动器</th>
+            <th>64px · 桌面 Dock</th>
+            <th>32px · 任务栏</th>
+            <th>24px · 标题栏</th>
+            <th>16px · Favicon</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>原版基准</td>
+            <td><span class="sz-ic sz-128"><img src="assets/original-logo.png" alt="原版 96" style="transform:scale(1.42) translateY(8%);"/></span></td>
+            <td><span class="sz-ic sz-64"><img src="assets/original-logo.png" alt="原版 64" style="transform:scale(1.42) translateY(8%);"/></span></td>
+            <td><span class="sz-ic sz-32"><img src="assets/original-logo.png" alt="原版 32" style="transform:scale(1.42) translateY(8%);"/></span></td>
+            <td><span class="sz-ic sz-24"><img src="assets/original-logo.png" alt="原版 24" style="transform:scale(1.42) translateY(8%);"/></span></td>
+            <td><span class="sz-ic sz-16"><img src="assets/original-logo.png" alt="原版 16" style="transform:scale(1.42) translateY(8%);"/></span></td>
+          </tr>
+          <tr>
+            <td>方案 A · 流光叠片</td>
+            <td><span class="sz-ic sz-128"><img src="assets/dir01-user-flow.jpg" alt="A 96"/></span></td>
+            <td><span class="sz-ic sz-64"><img src="assets/dir01-user-flow.jpg" alt="A 64"/></span></td>
+            <td><span class="sz-ic sz-32"><img src="assets/dir01-user-flow.jpg" alt="A 32"/></span></td>
+            <td><span class="sz-ic sz-24"><img src="assets/dir01-user-flow.jpg" alt="A 24"/></span></td>
+            <td><span class="sz-ic sz-16"><img src="assets/dir01-user-flow.jpg" alt="A 16"/></span></td>
+          </tr>
+          <tr>
+            <td>方案 B · 神经玻璃 C</td>
+            <td><span class="sz-ic sz-128"><img src="assets/dir01-neural-glass-c.jpg" alt="B 96"/></span></td>
+            <td><span class="sz-ic sz-64"><img src="assets/dir01-neural-glass-c.jpg" alt="B 64"/></span></td>
+            <td><span class="sz-ic sz-32"><img src="assets/dir01-neural-glass-c.jpg" alt="B 32"/></span></td>
+            <td><span class="sz-ic sz-24"><img src="assets/dir01-neural-glass-c.jpg" alt="B 24"/></span></td>
+            <td><span class="sz-ic sz-16"><img src="assets/dir01-neural-glass-c.jpg" alt="B 16"/></span></td>
+          </tr>
+          <tr>
+            <td>方案 C · 去色水银</td>
+            <td><span class="sz-ic sz-128"><img src="assets/dir02-achromatic-mercury.jpg" alt="C 96"/></span></td>
+            <td><span class="sz-ic sz-64"><img src="assets/dir02-achromatic-mercury.jpg" alt="C 64"/></span></td>
+            <td><span class="sz-ic sz-32"><img src="assets/dir02-achromatic-mercury.jpg" alt="C 32"/></span></td>
+            <td><span class="sz-ic sz-24"><img src="assets/dir02-achromatic-mercury.jpg" alt="C 24"/></span></td>
+            <td><span class="sz-ic sz-16"><img src="assets/dir02-achromatic-mercury.jpg" alt="C 16"/></span></td>
+          </tr>
+          <tr>
+            <td>方案 D · 顶层智粒</td>
+            <td><span class="sz-ic sz-128"><canvas class="d-mirror" width="192" height="192"></canvas></span></td>
+            <td><span class="sz-ic sz-64"><canvas class="d-mirror" width="128" height="128"></canvas></span></td>
+            <td><span class="sz-ic sz-32"><canvas class="d-mirror" width="64" height="64"></canvas></span></td>
+            <td><span class="sz-ic sz-24"><canvas class="d-mirror" width="48" height="48"></canvas></span></td>
+            <td><span class="sz-ic sz-16"><canvas class="d-mirror" width="32" height="32"></canvas></span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 50px 桌面 Dock 实景对比 -->
+  <section class="dock-card">
+    <div class="dock-meta">
+      <h3>桌面 Dock 实景同框（50px）</h3>
+      <p>与系统图标并排对比真实桌面体量与辨识度</p>
+    </div>
+    <div class="dock">
+      <div class="di"><div class="ic sys">⌘</div><span>Finder</span></div>
+      <div class="di"><div class="ic sys">&gt;_</div><span>Terminal</span></div>
+      <div class="di"><div class="ic"><img src="assets/original-logo.png" alt="原版" style="transform:scale(1.42) translateY(8%);"/></div><span>原版</span></div>
+      <div class="di"><div class="ic"><img src="assets/dir01-user-flow.jpg" alt="方案 A"/></div><span>方案 A</span></div>
+      <div class="di"><div class="ic"><img src="assets/dir01-neural-glass-c.jpg" alt="方案 B"/></div><span>方案 B</span></div>
+      <div class="di"><div class="ic"><img src="assets/dir02-achromatic-mercury.jpg" alt="方案 C"/></div><span>方案 C</span></div>
+      <div class="di"><div class="ic"><canvas id="dock-d-canvas" width="100" height="100"></canvas></div><span>方案 D</span></div>
+    </div>
+  </section>
+</div>
+
+<script>
+  (function () {
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('theme-btn');
+    let isLight = false;
+
+    if (new URLSearchParams(location.search).get('theme') === 'light') {
+      isLight = true;
+      root.setAttribute('data-theme', 'light');
+      themeBtn.textContent = '深色模式';
+    }
+    themeBtn.addEventListener('click', () => {
+      isLight = !isLight;
+      root.setAttribute('data-theme', isLight ? 'light' : 'dark');
+      themeBtn.textContent = isLight ? '深色模式' : '浅色模式';
+    });
+
+    // Layout toggle (2x2 vs 4-up)
+    const grid = document.getElementById('review-grid');
+    document.querySelectorAll('[data-layout]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-layout]').forEach((b) => b.classList.remove('on'));
+        btn.classList.add('on');
+        grid.classList.toggle('cols-4', btn.getAttribute('data-layout') === 'cols-4');
+      });
+    });
+
+    // Original baseline strip toggle
+    const origBtn = document.getElementById('orig-btn');
+    const origStrip = document.getElementById('orig-strip');
+    origBtn.addEventListener('click', () => {
+      const open = origStrip.classList.toggle('show');
+      origBtn.textContent = open ? '收起原版' : '原版对照';
+    });
+
+    // Candidate vote / pick persistence
+    const savedPicks = new Set(JSON.parse(localStorage.getItem('deveco_logo_picks') || '[]'));
+    function syncPicks() {
+      document.querySelectorAll('.cand').forEach((card) => {
+        const id = card.getAttribute('data-id');
+        const picked = savedPicks.has(id);
+        card.classList.toggle('picked', picked);
+        const btn = card.querySelector('.pick-btn');
+        if (btn) btn.textContent = picked ? '★ 已选意向' : '☆ 意向';
+      });
+    }
+    document.querySelectorAll('[data-pick]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-pick');
+        if (savedPicks.has(id)) savedPicks.delete(id);
+        else savedPicks.add(id);
+        localStorage.setItem('deveco_logo_picks', JSON.stringify([...savedPicks]));
+        syncPicks();
+      });
+    });
+    syncPicks();
+
+    // ================================================================
+    // 方案 D: Top-Layer Kinetic Particles + Solid Gradient Back/Mid + Solid C
+    // ================================================================
+    let pState = 'idle';
+    document.querySelectorAll('[data-p-state]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        pState = btn.getAttribute('data-p-state');
+        btn.parentElement.querySelectorAll('button').forEach((b) => b.classList.remove('on'));
+        btn.classList.add('on');
+      });
+    });
+
+    const canvas = document.getElementById('review-particle-canvas');
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width, H = canvas.height, CX = W / 2, CY = H / 2;
+    const SHEAR = -0.32;
+
+    function obl(x, y, ox, oy) {
+      return { x: CX + x + ox, y: CY + y + x * SHEAR + oy };
+    }
+
+    function traceObliqueD(c, ox, oy, w, h, rL) {
+      c.save();
+      c.translate(CX + ox, CY + oy);
+      c.transform(1, SHEAR, 0, 1, 0, 0);
+      const xL = -w * 0.5, xM = w * 0.02, yT = -h * 0.5, yB = h * 0.5, R = h * 0.5;
+      c.beginPath();
+      c.moveTo(xL + rL, yT);
+      c.lineTo(xM, yT);
+      c.arc(xM, 0, R, -Math.PI * 0.5, Math.PI * 0.5, false);
+      c.lineTo(xL + rL, yB);
+      c.quadraticCurveTo(xL, yB, xL, yB - rL);
+      c.lineTo(xL, yT + rL);
+      c.quadraticCurveTo(xL, yT, xL + rL, yT);
+      c.closePath();
+      c.restore();
+    }
+
+    const palette = ['#38BDF8', '#22D3EE', '#7DD3FC', '#BAE6FD', '#0EA5E9', '#FFFFFF'];
+    const particles = [];
+    const wD = 166, hD = 182, oxTop = 30, oyTop = 20;
+    for (let i = 0; i < 640; i++) {
+      let lx, ly;
+      const isEdge = i < 270;
+      if (isEdge) {
+        const u = Math.random();
+        if (u < 0.28) { lx = -wD * 0.5 + (Math.random() - 0.5) * 5; ly = (Math.random() * 2 - 1) * hD * 0.44; }
+        else if (u < 0.44) { lx = -wD * 0.44 + Math.random() * (wD * 0.46); ly = -hD * 0.5 + (Math.random() - 0.5) * 5; }
+        else if (u < 0.60) { lx = -wD * 0.44 + Math.random() * (wD * 0.46); ly = hD * 0.5 + (Math.random() - 0.5) * 5; }
+        else {
+          const a = -Math.PI * 0.5 + Math.random() * Math.PI;
+          lx = wD * 0.02 + Math.cos(a) * (hD * 0.5) + (Math.random() - 0.5) * 5;
+          ly = Math.sin(a) * (hD * 0.5) + (Math.random() - 0.5) * 5;
+        }
+      } else {
+        let tries = 0;
+        do {
+          lx = -wD * 0.5 + Math.random() * (wD * 0.52 + hD * 0.5);
+          ly = (Math.random() * 2 - 1) * hD * 0.5;
+          tries++;
+        } while (lx > wD * 0.02 && ((lx - wD * 0.02) ** 2 + ly * ly) > (hD * 0.5) ** 2 && tries < 16);
+      }
+      const p = obl(lx, ly, oxTop, oyTop);
+      particles.push({
+        tx: p.x, ty: p.y,
+        x: p.x + (Math.random() - 0.5) * 5,
+        y: p.y + (Math.random() - 0.5) * 5,
+        vx: 0, vy: 0,
+        size: isEdge ? 1.2 + Math.random() * 1.4 : 1.1 + Math.random() * 1.6,
+        alpha: isEdge ? 0.75 + Math.random() * 0.25 : 0.44 + Math.random() * 0.42,
+        color: palette[Math.floor(Math.random() * palette.length)],
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.75 + Math.random() * 1.0,
+      });
+    }
+
+    let ptr = { x: -9999, y: -9999, active: false };
+    canvas.addEventListener('mousemove', (e) => {
+      const r = canvas.getBoundingClientRect();
+      ptr.x = ((e.clientX - r.left) / r.width) * W;
+      ptr.y = ((e.clientY - r.top) / r.height) * H;
+      ptr.active = true;
+    });
+    canvas.addEventListener('mouseleave', () => { ptr.active = false; });
+
+    const miniMirrors = [
+      document.getElementById('mini-d-40'),
+      document.getElementById('mini-d-24'),
+      document.getElementById('mini-d-16'),
+      document.getElementById('dock-d-canvas'),
+      ...document.querySelectorAll('.d-mirror'),
+    ].map((el) => ({ el, c: el.getContext('2d') }));
+
+    let pTime = 0, lastTs = performance.now(), frameCount = 0;
+
+    function tick(ts) {
+      const dt = Math.min(0.05, (ts - lastTs) / 1000);
+      lastTs = ts;
+      pTime += dt;
+      frameCount++;
+
+      ctx.clearRect(0, 0, W, H);
+
+      // Back Layer: Magenta-Purple Gradient D
+      traceObliqueD(ctx, -40, -16, 162, 178, 28);
+      const g1 = ctx.createLinearGradient(CX - 125, CY - 115, CX + 70, CY + 100);
+      g1.addColorStop(0, 'rgba(217, 70, 239, 0.94)');
+      g1.addColorStop(0.58, 'rgba(126, 34, 206, 0.78)');
+      g1.addColorStop(1, 'rgba(59, 7, 100, 0.60)');
+      ctx.fillStyle = g1;
+      ctx.fill();
+
+      // Middle Layer: Electric-Indigo Gradient D
+      traceObliqueD(ctx, -5, 2, 164, 180, 28);
+      const g2 = ctx.createLinearGradient(CX - 90, CY - 105, CX + 105, CY + 120);
+      g2.addColorStop(0, 'rgba(139, 92, 246, 0.90)');
+      g2.addColorStop(0.55, 'rgba(79, 70, 229, 0.78)');
+      g2.addColorStop(1, 'rgba(30, 27, 75, 0.62)');
+      ctx.fillStyle = g2;
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(221, 214, 254, 0.45)';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      // Top Layer Veil + Living Kinetic Particles D
+      traceObliqueD(ctx, oxTop, oyTop, wD, hD, 28);
+      const gVeil = ctx.createLinearGradient(CX - 40, CY - 85, CX + 150, CY + 125);
+      gVeil.addColorStop(0, 'rgba(56, 189, 248, 0.24)');
+      gVeil.addColorStop(1, 'rgba(14, 116, 144, 0.20)');
+      ctx.fillStyle = gVeil;
+      ctx.fill();
+
+      const isThinking = pState === 'thinking';
+      const isCoding = pState === 'coding';
+      const swirl = isThinking ? 7.5 : isCoding ? 4.2 : 1.7;
+      const spd = isCoding ? 2.6 : isThinking ? 1.7 : 0.85;
+      const spring = isCoding ? 0.13 : isThinking ? 0.085 : 0.11;
+
+      ctx.save();
+      ctx.globalCompositeOperation = isLight ? 'source-over' : 'lighter';
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        const t = pTime * p.speed * spd + p.phase;
+        const tx = p.tx + Math.cos(t) * swirl;
+        const ty = p.ty + Math.sin(t * 1.12) * swirl;
+        p.vx += (tx - p.x) * spring;
+        p.vy += (ty - p.y) * spring;
+
+        if (ptr.active) {
+          const dx = p.x - ptr.x, dy = p.y - ptr.y, d2 = dx * dx + dy * dy;
+          if (d2 < 7500 && d2 > 1) {
+            const dist = Math.sqrt(d2), push = (86 - dist) / 86;
+            p.vx += (dx / dist) * push * 3.6 - (dy / dist) * push * 1.4;
+            p.vy += (dy / dist) * push * 3.6 + (dx / dist) * push * 1.4;
+          }
+        }
+        p.vx *= 0.84; p.vy *= 0.84; p.x += p.vx; p.y += p.vy;
+
+        let pulse = 0.86 + 0.18 * Math.sin(t * 1.3);
+        if (isCoding) pulse = 0.68 + 0.52 * (0.5 + 0.5 * Math.sin((p.x + p.y) * 0.04 - pTime * 8));
+        ctx.globalAlpha = Math.min(1, p.alpha * pulse);
+        ctx.fillStyle = isLight && p.color === '#FFFFFF' ? '#0284C7' : p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // Crisp Solid Luminous White C (NOT particles)
+      ctx.save();
+      ctx.translate(CX + 33, CY + 20);
+      ctx.transform(1, SHEAR, 0, 1, 0, 0);
+      ctx.shadowColor = isLight ? 'rgba(2, 132, 199, 0.35)' : 'rgba(56, 189, 248, 0.85)';
+      ctx.shadowBlur = 14;
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 14;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(31, -27);
+      ctx.bezierCurveTo(19, -42, -8, -43, -24, -30);
+      ctx.bezierCurveTo(-37, -18, -37, 18, -24, 30);
+      ctx.bezierCurveTo(-8, 43, 19, 42, 31, 27);
+      ctx.stroke();
+      ctx.restore();
+
+      // Mirror into mini 40/24/16px & Dock thumbnails every 4 frames
+      if (frameCount % 4 === 1) {
+        for (const m of miniMirrors) {
+          m.c.fillStyle = '#06070a';
+          m.c.fillRect(0, 0, m.el.width, m.el.height);
+          m.c.drawImage(canvas, 0, 0, m.el.width, m.el.height);
+        }
+      }
+
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  })();
+</script>
+</body>
+</html>
