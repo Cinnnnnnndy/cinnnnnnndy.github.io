@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN" data-system="harmony" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DevEco Studio 8.0 · 布局响应、时间格式与交互红线规范</title>
+<link rel="stylesheet" href="../tokens/index.css?v=20261208b">
+<style>
+:root {
+  --bg: #111317;
+  --panel: #1b1d22;
+  --card: #22252b;
+  --field: rgba(255,255,255,0.06);
+  --line: rgba(255,255,255,0.10);
+  --fg: #f0f2f5;
+  --fg-muted: #9da4b2;
+  --fg-dim: #737a87;
+  --accent: #3b82f6;
+  --accent-soft: rgba(59,130,246,0.14);
+  --ok: #34d399;
+  --warn: #f59e0b;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: "HarmonyOS Sans SC", "HarmonyOS Sans", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+html[data-theme="light"] {
+  --bg: #eef1f5;
+  --panel: #ffffff;
+  --card: #f5f7fa;
+  --field: rgba(0,0,0,0.045);
+  --line: rgba(0,0,0,0.09);
+  --fg: #181b20;
+  --fg-muted: #4b5563;
+  --fg-dim: #6b7280;
+  --accent: #0a59f7;
+  --accent-soft: rgba(10,89,247,0.10);
+  --ok: #15803d;
+  --warn: #b45309;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 14px; line-height: 1.65; }
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--panel); border-bottom: 1px solid var(--line);
+  padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+.topbar__title { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+.badge { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.navlinks { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.navbtn {
+  display: inline-flex; align-items: center; height: 28px; padding: 0 11px; border-radius: 7px;
+  background: var(--field); color: var(--fg); text-decoration: none; font-size: 12.5px; font-weight: 500;
+  border: 1px solid var(--line); cursor: pointer; font-family: inherit;
+}
+.navbtn:hover { border-color: var(--accent); color: var(--accent); }
+.navbtn--primary { background: var(--accent); border-color: transparent; color: #fff; }
+.navbtn--primary:hover { color: #fff; filter: brightness(1.08); }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 28px 24px 72px; }
+.hero {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; margin-bottom: 24px;
+}
+.hero h1 { margin: 0 0 8px; font-size: 22px; line-height: 1.3; }
+.hero p { margin: 0; color: var(--fg-muted); }
+.section {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; margin-bottom: 20px;
+}
+.section h2 { margin: 0 0 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line); font-size: 17px; }
+.section h3 { margin: 18px 0 8px; font-size: 14.5px; color: var(--fg); }
+table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 13px; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--fg-muted); font-weight: 600; background: var(--field); }
+tr:last-child td { border-bottom: 0; }
+code {
+  font-family: var(--mono); font-size: 12px; padding: 1px 6px; border-radius: 5px;
+  background: var(--field); color: var(--fg);
+}
+pre {
+  background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
+  padding: 12px 14px; overflow-x: auto; font-family: var(--mono); font-size: 12.5px; line-height: 1.5; margin: 10px 0;
+}
+ul { margin: 8px 0; padding-left: 20px; }
+li { margin-bottom: 6px; color: var(--fg-muted); }
+li strong { color: var(--fg); }
+.callout {
+  background: var(--card); border-radius: 10px; padding: 12px 14px; margin: 12px 0; color: var(--fg-muted); font-size: 13px;
+}
+.callout strong { color: var(--fg); }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar__title">
+    <span>DevEco Studio 8.0 · 布局响应、时间格式与交互红线规范</span>
+    <span class="badge">HDesign 2.0</span>
+  </div>
+  <nav class="navlinks">
+    <a class="navbtn navbtn--primary" href="../../demos/37-next-ide-surface/standalone.html">V3 · 面性弱线版</a>
+    <a class="navbtn" href="../../demos/36-next-ide-cards/standalone.html">V2 · 双卡浮岛版</a>
+    <a class="navbtn" href="../../demos/35-next-ide-harmony/standalone.html">V1 · 经典四栏版</a>
+    <a class="navbtn" href="../../index.html#framework-8">返回启动页</a>
+    <button type="button" class="navbtn" id="theme-toggle">切换浅色</button>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>DevEco Studio 8.0 · 布局响应、时间格式与交互红线规范</h1>
+    <p>适用范围：基于 HDesign 2.0（<code>data-system="harmony"</code>）的 Next IDE 架构（V1 经典四栏、V2 双卡浮岛、V3 面性弱线双卡），涵盖左栏最小宽度与竞品对比、五档视口响应矩阵、单行 Tab 动态隐藏、相对时间去读秒梯级与焦点/图标硬门禁。</p>
+  </section>
+
+  <section class="section">
+    <h2>一、左侧 Sessions 栏宽度规范与竞品基准</h2>
+    <table>
+      <thead>
+        <tr><th>产品 / 场景</th><th>默认左栏宽</th><th>最小可拖拽宽</th><th>收起 / 紧凑降级行为</th><th>对 DevEco 8.0 的参考结论</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Claude Desktop</strong></td><td><code>260px</code></td><td><code>200px</code></td><td>单行标题截断，无多行 meta</td><td>极简列表可读底线在 <code>180px–200px</code></td></tr>
+        <tr><td><strong>ChatGPT Desktop</strong></td><td><code>260px</code></td><td><code>220px</code></td><td>窄屏切换 overlay drawer</td><td><code>≤1199px</code> 必须由推挤改为浮层覆盖</td></tr>
+        <tr><td><strong>Codex App</strong></td><td><code>240px–280px</code></td><td><code>200px</code></td><td>窄态优先保障右区代码/Diff</td><td>AI 主区必须保底 <code>≥340px</code></td></tr>
+        <tr><td><strong>Cursor IDE (Agent Sidebar)</strong></td><td><code>240px–260px</code></td><td><code>180px–200px</code></td><td><code>&lt;160px</code> 触发磁吸折叠</td><td>拖拽小于 <code>150px</code> 自动收起最自然</td></tr>
+        <tr><td><strong>VS Code Explorer</strong></td><td><code>240px</code></td><td><code>170px</code></td><td>单行缩进树，极紧凑</td><td>纯单行行高 <code>32px</code> 在 <code>180px</code> 仍清晰</td></tr>
+        <tr><td><strong>IntelliJ NewUI</strong></td><td><code>250px</code></td><td><code>200px</code></td><td>右侧操作图标按宽度降级</td><td>窄态优先隐藏次要信息（时间戳）</td></tr>
+        <tr><td><strong>Linear Sidebar</strong></td><td><code>220px–244px</code></td><td><code>180px</code></td><td><code>&lt;210px</code> 隐藏计数徽标</td><td>为 <code>&lt;216px</code> 隐藏时间戳提供依据</td></tr>
+        <tr><td><strong>DevEco 8.0 (本规范)</strong></td><td><code>248px</code></td><td><code>180px</code></td><td><code>&lt;216px</code> 隐藏时间；<code>&lt;150px</code> 磁吸收起</td><td>兼顾三栏同开余量与双系统 Token 对齐</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li><strong>拖拽下限（Hard Min）</strong>：<code>180px</code>（<code>min-width: 180px</code>），可稳定容纳 8–9 个中文字符；含 <code>.de-segmented--full</code> 筛选条的经典侧栏仍维持 <code>280px</code> 下限。</li>
+      <li><strong>磁吸收起阈值</strong>：鼠标拖拽宽度 <code>&lt; 150px</code> 自动折叠左栏；拖拽上限 <code>340px</code>。</li>
+      <li><strong>自动隐藏时间阈值</strong>：借助容器查询（<code>container-type: inline-size</code>），当侧栏宽度 <code>≤ 215px</code>（即 <code>&lt; 216px</code>）时自动隐藏 <code>.nx-sess-row__time</code>：</li>
+    </ul>
+    <pre>@container (max-width: 215px) {
+  .nx-sess-row__time { display: none; }
+}</pre>
+  </section>
+
+  <section class="section">
+    <h2>二、五档视口响应式矩阵与三栏展开容器降级</h2>
+    <table>
+      <thead>
+        <tr><th>视口宽度区间</th><th>设备典型态</th><th>左 Sessions 栏</th><th>中 AI 主对话区</th><th>右多态工作区（IDE 卡 / 画布）</th><th>工具条</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>≥ 1680px</code></td><td>27 寸 / 超宽屏</td><td>常驻 <code>260px</code></td><td><code>flex: 1 1 auto</code>（<code>min 400px</code>）</td><td><code>min-width: 420px</code> 并排常驻</td><td><code>44px</code></td></tr>
+        <tr><td><code>1400px–1679px</code></td><td>标准桌面 / 16 寸</td><td>常驻 <code>248px</code></td><td><code>flex: 1 1 auto</code>（<code>min 390px</code>）</td><td><code>flex: 0.96</code>（<code>min 380px</code> / 双卡 <code>384px</code>）</td><td><code>44px</code></td></tr>
+        <tr><td><code>1200px–1399px</code></td><td>13–14 寸笔记本</td><td>常驻 <code>224px</code></td><td><code>flex: 1 1 auto</code>（<code>min 340px</code>）</td><td><code>min-width: 340px</code>（双卡 <code>384px</code>）并排</td><td><code>44px</code></td></tr>
+        <tr><td><code>960px–1199px</code></td><td>半屏 / 三栏降级</td><td>右栏展开时切为<strong>浮层抽屉</strong>（点选会话自动收起）</td><td><code>flex: 1 1 auto</code>（<code>min 320px</code>）</td><td>与中主区并排</td><td><code>44px</code></td></tr>
+        <tr><td><code>&lt; 960px</code>（底线 <code>700–720px</code>）</td><td>极窄分屏</td><td><strong>互斥浮层抽屉</strong>（开启时自动收起右区）</td><td><strong>独占 100% 剩余宽</strong></td><td><strong>互斥浮层抽屉</strong>（<code>right</code> 侧浮层，打开时收起左栏）</td><td><code>44px</code></td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li><strong>AI Welcome 模式卡容器降级</strong>：当主对话区宽 <code>≤ 470px</code> 时，<code>Goal Mode</code> / <code>Vibe mode</code> 进入紧凑态并隐藏右侧 <code>.nx-mode-art</code> 线框插画。</li>
+      <li><strong>Code 顶栏状态徽标降级</strong>：当工作区宽 <code>≤ 480px</code> 时，<code>LSP 实时检查 · 0 错误</code> 自动收紧为 <code>LSP · 0</code>，避免挤压单行文件页签。</li>
+      <li><strong>右栏收起铁律</strong>：拖拽主分割柄时只设置右侧面板或 IDE 卡片的 <code>flex-basis</code>，严禁锁死主对话区（或左 Code 卡片）的内联 <code>flex</code>；收起时必须重置内联 <code>flex</code> 并配合右工具条居中/靠右停靠，杜绝半屏空白。</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>三、代码编辑区单行 Tab 栏与动态溢出收起规则</h2>
+    <ul>
+      <li><strong>单行铁律</strong>：代码文件页签栏（<code>.nx-tabbar</code> / <code>.nx-code-tabs</code>）严禁折成多行；固定 <code>height: 30px; flex-wrap: nowrap; overflow: hidden;</code>。</li>
+      <li><strong>动态隐藏与 <code>+N ▾</code> 浮层</strong>：通过 <code>ResizeObserver</code>（带重入锁与 <code>requestAnimationFrame</code> 防抖）测量可用宽度，优先保留激活页签，从右侧依次隐藏溢出页签，显示 <code>#btn-tabs-overflow</code>（<code>+N ▾</code>）并在点击后于 <code>#code-tabs-popover</code> 切换隐藏页签。</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>四、Sessions 相对时间展示规则（严禁读秒）</h2>
+    <div class="callout"><strong>门禁要求（Rule 25）</strong>：<code>.nx-sess-row__time</code> 与 <code>.de-nav__meta</code> 中严禁出现 <code>\d+s</code> 或 <code>\d+m\d+s</code> 秒级跳动。</div>
+    <table>
+      <thead>
+        <tr><th>时间范围</th><th>极简行尾版</th><th>Hover Tooltip（<code>title</code>）</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1 分钟内（<code>Δ &lt; 60s</code>）</td><td><code>now</code></td><td><code>YYYY-MM-DD HH:mm</code></td></tr>
+        <tr><td>1–59 分钟（<code>1m ≤ Δ &lt; 60m</code>）</td><td><code>Xm</code>（如 <code>8m</code>、<code>25m</code>）</td><td><code>YYYY-MM-DD HH:mm</code></td></tr>
+        <tr><td>1–23 小时（<code>1h ≤ Δ &lt; 24h</code>）</td><td><code>Xh</code>（如 <code>1h</code>、<code>3h</code>）</td><td><code>YYYY-MM-DD HH:mm</code></td></tr>
+        <tr><td>1–29 天（<code>1d ≤ Δ &lt; 30d</code>）</td><td><code>Xd</code>（如 <code>1d</code>、<code>8d</code>、<code>17d</code>）</td><td><code>YYYY-MM-DD HH:mm</code></td></tr>
+        <tr><td>30 天及以上 · 同年</td><td><code>MM/DD</code>（如 <code>10/15</code>）</td><td><code>YYYY-MM-DD HH:mm</code></td></tr>
+        <tr><td>30 天及以上 · 跨年</td><td><code>YYYY/MM</code>（如 <code>2025/07</code>）</td><td><code>YYYY-MM-DD HH:mm</code></td></tr>
+        <tr><td>异常 / 未来时间（<code>Δ &lt; 0</code>）</td><td><code>now</code></td><td>原始 <code>YYYY-MM-DD HH:mm</code></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section">
+    <h2>五、Composer 单层焦点框与图标槽位红线</h2>
+    <ul>
+      <li><strong>Composer 单层焦点框</strong>：外框 <code>.de-composer:focus-within</code> 承担 <code>1px solid var(--border-focus)</code>，内部 <code>.de-composer__input:focus-visible</code> 必须声明 <code>outline: none; box-shadow: none;</code>，避免双层蓝框叠影。</li>
+      <li><strong>模型入口图标红线</strong>：左侧栏「模型」固定映射 <code>sidebar.models</code>（Harmony 用 <code>#hm-ic-ide-ai填充</code> / NewUI 用 <code>#nu-toolwindow-spark</code>），严禁误用字面带 3D 的 <code>#hm-ic-ide-3d</code>。</li>
+    </ul>
+  </section>
+</main>
+
+<script>
+(function(){
+  var btn = document.getElementById('theme-toggle');
+  var root = document.documentElement;
+  btn.addEventListener('click', function(){
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    btn.textContent = next === 'dark' ? '切换浅色' : '切换深色';
+  });
+})();
+</script>
+</body>
+</html>

@@ -316,7 +316,7 @@ window.DEVECO_CATALOG = {
             { label: 'V3 · 面性弱线版', href: 'demos/37-next-ide-surface/standalone.html' },
             { label: 'V2 · 双卡浮岛版', href: 'demos/36-next-ide-cards/standalone.html' },
             { label: 'V1 · 经典四栏版', href: 'demos/35-next-ide-harmony/standalone.html' },
-            { label: '布局响应规范', href: 'design-system/references/layout-responsive-rules.md' },
+            { label: '布局响应规范', href: 'design-system/references/layout-responsive-rules.html' },
           ],
           tags: ['8.0 框架', 'HDesign 2.0', '面性弱线', '双卡浮岛'],
           note: '默认打开 V3 面性弱线版，底部链接一键切换 V1 / V2 / V3 三个版本',

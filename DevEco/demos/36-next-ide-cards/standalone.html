@@ -7241,52 +7241,60 @@ html, body {
     btnTabsOverflow.setAttribute('aria-expanded', open ? 'true' : 'false');
   }
 
+  var isLayingOutTabs = false;
+  var layoutTabsRaf = 0;
+
   function layoutCodeTabs() {
-    if (!codeTablist || !rightExpanded || lastRightPane !== 'pane-code') return;
-    var items = Array.prototype.slice.call(codeTablist.querySelectorAll('.de-tab'));
-    items.forEach(function(item){ item.hidden = false; });
-    btnTabsOverflow.hidden = true;
-    var availW = codeTablist.clientWidth;
-    if (availW <= 0) return;
-
-    function visibleWidth() {
-      var sum = 0;
-      items.forEach(function(item){
-        if (!item.hidden) sum += item.offsetWidth + 2;
-      });
-      return sum;
-    }
-
-    if (visibleWidth() <= availW) {
-      setTabsPopover(false);
-      return;
-    }
-
-    btnTabsOverflow.hidden = false;
-    btnTabsOverflow.textContent = '+9 ▾';
-    var nextAvailW = codeTablist.clientWidth;
-    var hiddenItems = [];
-    for (var i = items.length - 1; i >= 0; i--) {
-      var item = items[i];
-      if (item.getAttribute('data-selected') === 'true') continue;
-      if (visibleWidth() <= nextAvailW) break;
-      item.hidden = true;
-      hiddenItems.unshift(item);
-    }
-
-    if (hiddenItems.length > 0) {
-      btnTabsOverflow.textContent = '+' + hiddenItems.length + ' ▾';
-      codeTabsPopover.innerHTML = hiddenItems.map(function(item){
-        var fname = item.getAttribute('data-tab-item');
-        var isSel = fname === activeCodeFile;
-        var useEl = item.querySelector('use');
-        var iconId = (useEl && useEl.getAttribute('href') ? useEl.getAttribute('href').split('#')[1] : '') || 'hm-文件类型-树结构-arkts';
-        return '<button type="button" class="nx-tabs-popover__item" role="menuitem" data-pick-tab="' + fname + '" aria-selected="' + (isSel ? 'true' : 'false') + '">' +
-          svgIcon(iconId) + '<span>' + fname + '</span></button>';
-      }).join('');
-    } else {
+    if (isLayingOutTabs || !codeTablist || !rightExpanded || lastRightPane !== 'pane-code') return;
+    isLayingOutTabs = true;
+    try {
+      var items = Array.prototype.slice.call(codeTablist.querySelectorAll('.de-tab'));
+      items.forEach(function(item){ item.hidden = false; });
       btnTabsOverflow.hidden = true;
-      setTabsPopover(false);
+      var availW = codeTablist.clientWidth;
+      if (availW <= 0) return;
+
+      function visibleWidth() {
+        var sum = 0;
+        items.forEach(function(item){
+          if (!item.hidden) sum += item.offsetWidth + 2;
+        });
+        return sum;
+      }
+
+      if (visibleWidth() <= availW) {
+        setTabsPopover(false);
+        return;
+      }
+
+      btnTabsOverflow.hidden = false;
+      btnTabsOverflow.textContent = '+9 ▾';
+      var nextAvailW = codeTablist.clientWidth;
+      var hiddenItems = [];
+      for (var i = items.length - 1; i >= 0; i--) {
+        var item = items[i];
+        if (item.getAttribute('data-selected') === 'true') continue;
+        if (visibleWidth() <= nextAvailW) break;
+        item.hidden = true;
+        hiddenItems.unshift(item);
+      }
+
+      if (hiddenItems.length > 0) {
+        btnTabsOverflow.textContent = '+' + hiddenItems.length + ' ▾';
+        codeTabsPopover.innerHTML = hiddenItems.map(function(item){
+          var fname = item.getAttribute('data-tab-item');
+          var isSel = fname === activeCodeFile;
+          var useEl = item.querySelector('use');
+          var iconId = (useEl && useEl.getAttribute('href') ? useEl.getAttribute('href').split('#')[1] : '') || 'hm-文件类型-树结构-arkts';
+          return '<button type="button" class="nx-tabs-popover__item" role="menuitem" data-pick-tab="' + fname + '" aria-selected="' + (isSel ? 'true' : 'false') + '">' +
+            svgIcon(iconId) + '<span>' + fname + '</span></button>';
+        }).join('');
+      } else {
+        btnTabsOverflow.hidden = true;
+        setTabsPopover(false);
+      }
+    } finally {
+      isLayingOutTabs = false;
     }
   }
 
@@ -7606,7 +7614,11 @@ html, body {
     }
   });
   if (typeof ResizeObserver === 'function' && codeTablist) {
-    var codeTabsRo = new ResizeObserver(function(){ layoutCodeTabs(); });
+    var codeTabsRo = new ResizeObserver(function(){
+      if (isLayingOutTabs) return;
+      cancelAnimationFrame(layoutTabsRaf);
+      layoutTabsRaf = requestAnimationFrame(layoutCodeTabs);
+    });
     codeTabsRo.observe(codeTablist);
   }
 
