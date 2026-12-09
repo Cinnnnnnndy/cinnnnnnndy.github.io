@@ -25,7 +25,7 @@ window.WORK_CATALOG = {
           view: 'ready',
           date: '2026-10-28',
           href: '业务全景图/在手业务全景图.html',
-          links: [{ label: '在线版（Claude）', href: 'https://claude.ai/artifact/RZBitR8MXpEjfHrHpQ5Gnq' }, { label: '原生形状 PPTX', href: '业务全景图/在手业务全景图-原生形状.pptx' }],
+          links: [{ label: '在线版（Claude）', href: 'https://claude.ai/artifact/RZBitR8MXpEjfHrHpQ5Gnq' }],
           tags: ['全景图', 'DevEco Studio', 'Kunpeng DevKit', 'openUBMC Studio', '毕方 IDE', '云空间', '昇腾', '协作人'],
           thumb: { type: 'image', src: 'site/thumbs/domain-map.jpg' }
         }
