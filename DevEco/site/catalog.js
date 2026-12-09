@@ -33,7 +33,7 @@
    `python3 site/tools/thumb.py <slug>` 出缩略图；然后在这里把对应条目的 view 改成 'ready'、补 href 与 thumb。
    ===================================================================== */
 window.DEVECO_CATALOG = {
-  updated: '2026-12-08',
+  updated: '2026-12-09',
   title: '鸿蒙开发工具体验',
   lede: '围绕 DevEco Studio / DevEco Code / DevEco CLI 的体验设计：29 条创新点各一个可点的界面稿 demo（其中 9 条是新一轮规划重点），全部按鸿蒙电脑版蓝本与 AI Coding / 多 Agent 场景重做；加上设计系统、分析与汇报材料。全部是本地静态文件，双击即开。',
 
@@ -299,13 +299,13 @@ window.DEVECO_CATALOG = {
       ],
     },
 
-    /* ================= 版本需求 ================= */
+    /* ================= 8.0 框架 ================= */
     {
-      id: 'requirements',
+      id: 'framework-8',
       section: 'release',
-      title: '版本需求',
-      icon: 'i-cat-version',
-      note: '不是创新方向 deck 里的假设点，是对着已有真机报告 / 已知问题提出的具体版本需求，直接对应一次迭代能排的活。',
+      title: '8.0 框架',
+      icon: 'i-cat-window',
+      note: '面向 DevEco 8.0 的鸿蒙原生（HDesign 2.0）下一代 IDE 框架探索：涵盖经典四栏、双卡浮岛与面性弱线三版演进及布局响应规范。',
       items: [
         {
           title: 'DevEco Next-Gen IDE · 鸿蒙原生框架三版本探索（四栏 / 双卡 / 面性）',
@@ -318,10 +318,21 @@ window.DEVECO_CATALOG = {
             { label: 'V1 · 经典四栏版', href: 'demos/35-next-ide-harmony/standalone.html' },
             { label: '布局响应规范', href: 'design-system/references/layout-responsive-rules.md' },
           ],
-          tags: ['HDesign 2.0', '面性弱线', '双卡浮岛', '三版本对比'],
+          tags: ['8.0 框架', 'HDesign 2.0', '面性弱线', '双卡浮岛'],
           note: '默认打开 V3 面性弱线版，底部链接一键切换 V1 / V2 / V3 三个版本',
           thumb: { type: 'image', src: 'site/thumbs/37-next-ide-surface.jpg' },
         },
+      ],
+    },
+
+    /* ================= 版本需求 ================= */
+    {
+      id: 'requirements',
+      section: 'release',
+      title: '版本需求',
+      icon: 'i-cat-version',
+      note: '不是创新方向 deck 里的假设点，是对着已有真机报告 / 已知问题提出的具体版本需求，直接对应一次迭代能排的活。',
+      items: [
         {
           title: '子 Agent 并行协作与 AI 结构化输出', subtitle: 'Subagent Orchestration & Structured AI Output · DevEco Code',
           desc: '基于 DevEco 设计系统（#agent-orchestration）与 Codex / Claude 简洁中性范式，按 L1 计数入口 / L2 对话流行 / L3 侧面板三层重构子 Agent 展示，覆盖 5 场景 × 6 状态与停止边界，并将 AI 正文优化为无卡片轻量化结构排版，附区域标注与交互说明。',
