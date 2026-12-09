@@ -1,0 +1,2426 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>昇腾 950 算子开发者报告</title>
+  <link rel="stylesheet" href="../vendor/pto-design-system/css/style.css?v=2412220">
+  <link rel="stylesheet" href="../vendor/pto-design-system/patterns/workbench-shell/pattern.css?v=2412220">
+  <link rel="stylesheet" href="../vendor/pto-design-system/patterns/hardware-architecture-viewport/pattern.css?v=2412220">
+  <link rel="stylesheet" href="../vendor/pto-design-system/patterns/floating-playback-control/pattern.css?v=2412220">
+  <style>
+    * { box-sizing: border-box; }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: var(--background);
+      color: var(--foreground);
+      font-family: var(--font-sans);
+    }
+
+    body {
+      --report-pane-radius: 16px;
+      --report-page-max: 1040px;
+      display: grid;
+      grid-template-rows: 56px 1fr;
+    }
+
+    .topbar {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      padding: 0 20px;
+      border-bottom: 0;
+      background: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+
+    .brand {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      color: var(--foreground);
+      font: var(--text-title-2);
+      letter-spacing: 0;
+    }
+
+    .home-btn {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background: var(--surface-2);
+      color: var(--foreground-secondary);
+      text-decoration: none;
+    }
+
+    .home-btn:hover {
+      border-color: var(--border-default);
+      background: var(--state-hover);
+      color: var(--foreground);
+    }
+
+    .brand-title {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .title-sub {
+      color: var(--foreground-muted);
+      font: var(--text-body-sm);
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .report-shell {
+      min-width: 0;
+      min-height: 0;
+      height: 100%;
+      padding: 0 var(--space-3) var(--space-3);
+      gap: 0;
+      background: var(--background);
+    }
+
+    .report-pane {
+      min-width: 0;
+      min-height: 0;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--report-pane-radius);
+      background: var(--surface-1);
+      overflow: hidden;
+    }
+
+    .report-nav {
+      width: 280px;
+      min-width: 280px;
+      max-width: 280px;
+      flex: 0 0 280px !important;
+      padding: 16px 12px;
+      overflow-y: auto;
+      background: var(--surface-1);
+    }
+
+    .report-nav h2 {
+      margin: 4px 8px 12px;
+      color: var(--foreground-muted);
+      font: var(--text-body-sm);
+      letter-spacing: var(--letter-spacing-label);
+      text-transform: uppercase;
+    }
+
+    .report-nav-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .report-nav-group {
+      display: grid;
+      gap: 4px;
+    }
+
+    .report-nav-item {
+      width: 100%;
+      min-height: 60px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-md);
+      background: transparent;
+      color: var(--foreground);
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      appearance: none;
+      transition: background 120ms ease, border-color 120ms ease;
+    }
+
+    .report-nav-item:hover {
+      background: var(--state-hover);
+    }
+
+    .report-nav-item.is-active {
+      background: var(--state-selected);
+      border-color: color-mix(in srgb, var(--primary) 34%, transparent);
+    }
+
+    .report-nav-num {
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 24px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-3);
+      color: var(--foreground-secondary);
+      font: var(--text-mono);
+      font-weight: 700;
+    }
+
+    .report-nav-item.is-active .report-nav-num {
+      background: var(--primary);
+      color: var(--primary-foreground);
+    }
+
+    .report-nav-meta {
+      min-width: 0;
+      display: grid;
+      gap: 2px;
+    }
+
+    .report-nav-label {
+      color: var(--foreground);
+      font: var(--text-body-sm);
+      font-weight: var(--font-weight-semibold);
+      line-height: 1.35;
+    }
+
+    .report-nav-sub {
+      color: var(--foreground-muted);
+      font: var(--text-body-sm);
+      letter-spacing: 0;
+      line-height: 1.3;
+    }
+
+    .report-nav-sublist {
+      display: grid;
+      gap: 2px;
+      padding-left: 44px;
+    }
+
+    .report-nav-subitem {
+      min-height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 8px;
+      border: 0;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--foreground-muted);
+      font: var(--text-body-sm);
+      letter-spacing: 0;
+      text-align: left;
+      cursor: pointer;
+      appearance: none;
+    }
+
+    .report-nav-subitem::after {
+      content: '↗';
+      color: var(--foreground-disabled);
+      font: var(--text-body-sm);
+      letter-spacing: 0;
+    }
+
+    .report-nav-subitem:hover,
+    .report-nav-subitem.is-active {
+      background: var(--state-hover);
+      color: var(--foreground);
+    }
+
+    .report-doc {
+      flex: 1 1 auto;
+      overflow: auto;
+      scroll-behavior: smooth;
+      background: var(--surface-1);
+    }
+
+    .report-doc-inner {
+      width: min(var(--report-page-max), calc(100% - 56px));
+      margin: 0 auto;
+      padding: 28px 0 104px;
+    }
+
+    .hero {
+      margin-bottom: var(--space-5);
+      padding: 0;
+      background: transparent;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: var(--tag-height);
+      margin-bottom: var(--space-3);
+      padding: 0 var(--space-2);
+      border: 1px solid color-mix(in srgb, var(--primary) 24%, var(--border-subtle));
+      border-radius: var(--tag-radius);
+      background: color-mix(in srgb, var(--primary) 8%, var(--surface-1));
+      color: var(--primary);
+      font: var(--text-body-sm);
+      letter-spacing: 0;
+    }
+
+    .hero h1 {
+      margin: 0;
+      color: var(--foreground);
+      font: var(--text-display);
+      letter-spacing: 0;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero p {
+      max-width: 860px;
+      margin: var(--space-3) 0 0;
+      color: var(--foreground-secondary);
+      font: var(--text-body);
+      line-height: 1.7;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-top: var(--space-4);
+    }
+
+    .hero-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--foreground-muted);
+      font: var(--text-body-sm);
+      letter-spacing: 0;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--primary);
+    }
+
+    .section {
+      margin-bottom: 48px;
+      scroll-margin-top: 18px;
+    }
+
+    .section-title {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 var(--space-4);
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-subtle);
+      background: color-mix(in srgb, var(--surface-1) 94%, transparent);
+      color: var(--foreground);
+      font: var(--text-title-2);
+      letter-spacing: 0;
+      backdrop-filter: blur(10px);
+    }
+
+    .section-num {
+      width: 28px;
+      height: 28px;
+      display: inline-grid;
+      place-items: center;
+      flex: 0 0 auto;
+      border: 1px solid color-mix(in srgb, var(--primary) 24%, var(--border-subtle));
+      border-radius: var(--radius-sm);
+      background: color-mix(in srgb, var(--primary) 8%, var(--surface-1));
+      color: var(--primary);
+      font: var(--text-mono);
+      font-weight: 700;
+    }
+
+    h3 {
+      margin: var(--space-5) 0 var(--space-2);
+      color: var(--foreground);
+      font: var(--text-title-2);
+      letter-spacing: 0;
+    }
+
+    p,
+    li,
+    td {
+      color: var(--foreground-secondary);
+      font: var(--text-body);
+      line-height: 1.65;
+    }
+
+    p {
+      margin: 0 0 var(--space-3);
+    }
+
+    strong {
+      color: var(--foreground);
+      font-weight: var(--font-weight-semibold);
+    }
+
+    code {
+      padding: 1px 5px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-3);
+      color: var(--foreground);
+      font: var(--text-mono);
+    }
+
+    .card,
+    .callout,
+    .pain-hook,
+    .src-ref,
+    .step-card,
+    .code-case {
+      border-radius: var(--radius-md);
+      background: var(--surface-2);
+    }
+
+    .card,
+    .callout,
+    .pain-hook,
+    .step-card,
+    .code-case {
+      padding: var(--space-4);
+    }
+
+    .card-title,
+    .step-title,
+    .code-case-title {
+      margin: 0 0 var(--space-2);
+      color: var(--foreground);
+      font: var(--text-title-2);
+      letter-spacing: 0;
+    }
+
+    .card p:last-child,
+    .callout p:last-child,
+    .pain-hook p:last-child,
+    .step-card p:last-child,
+    .code-case p:last-child {
+      margin-bottom: 0;
+    }
+
+    .callout {
+      margin: var(--space-4) 0;
+      background: color-mix(in srgb, var(--primary) 8%, var(--surface-1));
+    }
+
+    .pain-hook {
+      margin-bottom: var(--space-4);
+      background: color-mix(in srgb, var(--warning) 10%, var(--surface-1));
+    }
+
+    .pain-hook-q {
+      margin-bottom: 4px;
+      color: var(--warning);
+      font: var(--text-body-sm);
+      font-weight: var(--font-weight-semibold);
+    }
+
+    .pain-hook-sub {
+      color: var(--foreground-secondary);
+      font: var(--text-body-sm);
+      line-height: 1.7;
+    }
+
+    .cards {
+      display: grid;
+      gap: var(--space-3);
+      margin: var(--space-4) 0;
+    }
+
+    .cards-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cards-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .cards-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .chip-row,
+    .path-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-top: var(--space-3);
+    }
+
+    .chip,
+    .annotation-link,
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: var(--tag-height);
+      padding: 0 var(--space-2);
+      border-radius: var(--tag-radius);
+      color: var(--foreground-secondary);
+      font: var(--text-body-sm);
+      letter-spacing: 0;
+    }
+
+    .chip,
+    .tag {
+      min-height: auto;
+      padding: 0;
+      border-radius: 0;
+      background: transparent;
+    }
+
+    .annotation-link {
+      cursor: pointer;
+      color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 8%, var(--surface-1));
+      border: 0;
+    }
+
+    .annotation-link:hover {
+      background: color-mix(in srgb, var(--primary) 13%, var(--surface-1));
+    }
+
+    .jump-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: var(--tag-height);
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      color: var(--foreground-secondary);
+      font: var(--text-body-sm);
+      letter-spacing: 0;
+      cursor: pointer;
+    }
+
+    .jump-link::after {
+      content: '↗';
+      color: var(--foreground-muted);
+      font: var(--text-body-sm);
+      letter-spacing: 0;
+    }
+
+    .jump-link:hover {
+      color: var(--foreground);
+      background: transparent;
+    }
+
+    .tag-green {
+      color: var(--foreground-secondary);
+    }
+
+    .tag-orange {
+      color: var(--foreground-secondary);
+    }
+
+    .tag-red {
+      color: var(--foreground-secondary);
+    }
+
+    .report-table {
+      width: 100%;
+      margin: var(--space-4) 0 var(--space-5);
+      border-collapse: separate;
+      border-spacing: 0 6px;
+      background: transparent;
+      font: var(--text-body-sm);
+    }
+
+    .report-table th,
+    .report-table td {
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .report-table th {
+      color: var(--foreground);
+      background: var(--surface-3);
+      font-weight: var(--font-weight-semibold);
+    }
+
+    .report-table td {
+      background: var(--surface-2);
+    }
+
+    .report-table th:first-child,
+    .report-table td:first-child {
+      border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+    }
+
+    .report-table th:last-child,
+    .report-table td:last-child {
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+
+    .report-table tr:hover td {
+      background: var(--surface-1);
+    }
+
+    .workflow {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-3);
+      margin: var(--space-4) 0;
+    }
+
+    .step-card {
+      background: color-mix(in srgb, var(--primary) 7%, var(--surface-1));
+    }
+
+    .method-map,
+    .scenario-matrix {
+      display: grid;
+      gap: var(--space-3);
+      margin: var(--space-4) 0;
+    }
+
+    .method-layer {
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--space-3);
+      padding: var(--space-3);
+      border-radius: var(--radius-md);
+      background: var(--surface-2);
+    }
+
+    .method-num {
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border-radius: var(--radius-sm);
+      background: color-mix(in srgb, var(--foreground) 8%, transparent);
+      color: var(--foreground);
+      font: var(--text-mono);
+      font-weight: 700;
+    }
+
+    .method-title,
+    .scenario-title,
+    .pitfall-title {
+      color: var(--foreground);
+      font: var(--text-title-2);
+      letter-spacing: 0;
+    }
+
+    .method-detail,
+    .scenario-detail,
+    .pitfall-desc,
+    .pitfall-fix {
+      color: var(--foreground-secondary);
+      font: var(--text-body-sm);
+      line-height: 1.65;
+    }
+
+    .method-target {
+      color: var(--foreground-muted);
+      font: var(--text-body-sm);
+      white-space: nowrap;
+    }
+
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-3);
+      margin: var(--space-4) 0;
+    }
+
+    .scenario-card {
+      display: grid;
+      gap: var(--space-2);
+      padding: var(--space-4);
+      border-radius: var(--radius-md);
+      background: var(--surface-2);
+    }
+
+    .scenario-card--vector { background: color-mix(in srgb, var(--success) 7%, var(--surface-1)); }
+    .scenario-card--cube { background: color-mix(in srgb, var(--warning) 8%, var(--surface-1)); }
+    .scenario-card--fusion { background: color-mix(in srgb, var(--primary) 8%, var(--surface-1)); }
+
+    .scenario-kicker {
+      color: var(--foreground-muted);
+      font: var(--text-body-sm);
+    }
+
+    .pitfall-fix {
+      width: fit-content;
+      margin-top: var(--space-2);
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      background: color-mix(in srgb, var(--success) 8%, var(--surface-1));
+      color: color-mix(in srgb, var(--success) 78%, var(--foreground));
+    }
+
+    .pitfall-case-list {
+      display: grid;
+      gap: var(--space-4);
+      margin: var(--space-4) 0;
+    }
+
+    .pitfall-case {
+      display: grid;
+      grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.2fr);
+      gap: var(--space-4);
+      padding: var(--space-4);
+      border-radius: var(--radius-md);
+      background: var(--surface-2);
+    }
+
+    .pitfall-case__issue,
+    .pitfall-case__practice {
+      min-width: 0;
+    }
+
+    .pitfall-case__label {
+      margin-bottom: var(--space-2);
+      color: var(--foreground-muted);
+      font: var(--text-body-sm);
+      letter-spacing: 0;
+    }
+
+    .pitfall-case .pitfall-title {
+      margin-bottom: var(--space-2);
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      margin-bottom: var(--space-2);
+      border-radius: var(--radius-sm);
+      background: color-mix(in srgb, var(--primary) 10%, var(--surface-1));
+      color: var(--primary);
+      font: var(--text-mono);
+      font-weight: 700;
+    }
+
+    .code-case {
+      margin: var(--space-4) 0;
+      background: color-mix(in srgb, var(--surface-2) 88%, var(--surface-1));
+    }
+
+    pre {
+      margin: var(--space-3) 0;
+      padding: var(--space-4);
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      background: #101114;
+      color: rgba(255, 255, 255, 0.88);
+      font: 500 12px / 1.65 var(--font-mono);
+      line-height: 1.7;
+    }
+
+    pre .kw { color: #7aa2ff; }
+    pre .cm { color: rgba(255, 255, 255, 0.48); }
+    pre .fn { color: #7ee0b2; }
+    pre .warn { color: #ffbd70; }
+
+    .is-reading-target {
+      position: relative;
+      z-index: 1;
+      isolation: isolate;
+      background: color-mix(in srgb, var(--primary) 14%, var(--surface-1)) !important;
+      box-shadow:
+        0 0 0 8px color-mix(in srgb, var(--primary) 13%, transparent),
+        0 16px 34px color-mix(in srgb, var(--primary) 16%, transparent);
+      transition: background 160ms ease, box-shadow 160ms ease;
+    }
+
+    .is-reading-target::before {
+      content: '';
+      position: absolute;
+      inset: -8px;
+      z-index: -1;
+      border-radius: inherit;
+      background: color-mix(in srgb, var(--primary) 8%, transparent);
+      pointer-events: none;
+    }
+
+    .is-reading-target::after {
+      content: '';
+      position: absolute;
+      left: -8px;
+      top: 8px;
+      bottom: 8px;
+      width: 4px;
+      border-radius: 999px;
+      background: var(--primary);
+      box-shadow: 0 0 18px color-mix(in srgb, var(--primary) 42%, transparent);
+      pointer-events: none;
+    }
+
+    pre.is-reading-target {
+      background: #101114 !important;
+    }
+
+    .cards.is-reading-target .card,
+    .method-map.is-reading-target .method-layer,
+    .scenario-grid.is-reading-target .scenario-card,
+    .pitfall-case-list.is-reading-target .pitfall-case,
+    .pitfall-case.is-reading-target .pitfall-case__issue,
+    .pitfall-case.is-reading-target .pitfall-case__practice,
+    .report-table.is-reading-target tbody td {
+      background: color-mix(in srgb, var(--primary) 9%, var(--surface-1)) !important;
+    }
+
+    .src-ref {
+      overflow: hidden;
+      margin-top: var(--space-4);
+    }
+
+    .src-ref summary {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      cursor: pointer;
+      background: var(--surface-2);
+      color: var(--foreground-muted);
+      font: var(--text-body-sm);
+      letter-spacing: 0;
+      list-style: none;
+    }
+
+    .src-ref summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .src-ref summary::before {
+      content: '>';
+      font-size: 12px;
+      opacity: 0.65;
+      transition: transform 120ms ease;
+    }
+
+    .src-ref[open] summary::before {
+      transform: rotate(90deg);
+    }
+
+    .src-ref-body {
+      display: grid;
+      gap: 6px;
+      padding: var(--space-3);
+      border-top: 1px solid var(--border-subtle);
+      background: var(--surface-1);
+    }
+
+    .src-ref-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      color: var(--foreground-secondary);
+      font: var(--text-body-sm);
+    }
+
+    .src-ref-pdf {
+      color: var(--foreground);
+      font-weight: var(--font-weight-semibold);
+    }
+
+    .footer-note {
+      margin-top: var(--space-6);
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--border-subtle);
+      color: var(--foreground-muted);
+      font: var(--text-body-sm);
+      letter-spacing: 0;
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    .arch-pane {
+      --pto-hw-viewport-bg: var(--surface-1);
+      --pto-hw-viewport-top-glow: transparent;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .arch-pane[hidden] {
+      display: none !important;
+    }
+
+    .arch-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      min-width: 0;
+    }
+
+    .arch-toolbar__title {
+      min-width: 0;
+      display: block;
+    }
+
+    .arch-toolbar__title strong {
+      display: block;
+      color: var(--foreground);
+      font: var(--text-title-2);
+      letter-spacing: 0;
+    }
+
+    .arch-toolbar__title span {
+      display: block;
+      margin-top: 2px;
+      color: var(--foreground-muted);
+      font: var(--text-body-sm);
+      letter-spacing: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .arch-chip-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 2px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background: var(--surface-2);
+    }
+
+    .arch-chip-switch .btn.is-selected {
+      border-color: color-mix(in srgb, var(--primary) 28%, var(--border-subtle));
+      background: color-mix(in srgb, var(--primary) 12%, var(--surface-1));
+      color: var(--primary);
+    }
+
+    .arch-frame {
+      position: relative;
+      min-height: 0;
+      flex: 1 1 auto;
+    }
+
+    .arch-frame iframe {
+      border: 0;
+      display: block;
+    }
+
+    .pto-hw-viewport--interactive-frame .pto-hw-viewport__frame {
+      pointer-events: auto;
+    }
+
+    .pto-floating-playback--report {
+      --floating-playback-expanded-width: 980px;
+      z-index: var(--z-overlay);
+    }
+
+    .pto-floating-playback--report .pto-floating-playback__group--timeline {
+      min-width: 0;
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .pto-floating-playback--report .pto-floating-playback__meta {
+      width: 100%;
+    }
+
+    .pto-floating-playback--report .pto-floating-playback__opname {
+      max-width: none;
+    }
+
+    .pto-floating-playback--report .pto-floating-playback__scrubber-wrap {
+      display: none;
+    }
+
+    .annotation-player-text {
+      width: 100%;
+      min-width: 0;
+      display: grid;
+      gap: 2px;
+    }
+
+    .annotation-player-summary {
+      min-width: 0;
+      overflow: hidden;
+      color: var(--foreground-secondary);
+      font: var(--text-body-sm);
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .annotation-player-targets {
+      min-width: 0;
+      overflow: hidden;
+      color: var(--foreground-muted);
+      font: var(--text-body-sm);
+      letter-spacing: 0;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 1100px) {
+      body {
+        overflow: auto;
+      }
+
+      .report-shell {
+        height: auto;
+        min-height: 100vh;
+        flex-direction: column;
+      }
+
+      .report-nav {
+        width: 100%;
+        max-width: none;
+        flex-basis: auto !important;
+      }
+
+      .report-doc-inner {
+        width: min(100%, calc(100% - 28px));
+      }
+
+      .cards-2,
+      .cards-3,
+      .cards-4,
+      .workflow,
+      .scenario-grid,
+      .pitfall-case {
+        grid-template-columns: 1fr;
+      }
+
+      .arch-pane {
+        min-height: 760px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="layout-header layout-header-filled workbench-shell-header topbar">
+    <div class="brand">
+      <span class="brand-title">昇腾 950 算子开发者报告</span>
+      <span class="title-sub">1347 章节重组版</span>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-sm btn-ghost" type="button" id="archPaneToggle" aria-expanded="false" aria-controls="archPane">展开架构图</button>
+    </div>
+  </header>
+
+  <main class="workbench-frame-split report-shell" id="reportShell">
+    <nav class="workbench-pane report-pane report-nav left-nav" id="reportNavPane" aria-label="报告目录">
+      <h2>报告目录</h2>
+      <div class="report-nav-list" id="reportNav">
+        <div class="report-nav-group">
+          <button class="report-nav-item is-active" type="button" data-section-id="part1">
+            <span class="report-nav-num">1</span>
+            <span class="report-nav-meta"><span class="report-nav-label">Part 1 架构认知</span><span class="report-nav-sub">AIC/AIV/SIU、片上通路、低比特、RegBase/SIMT</span></span>
+          </button>
+          <div class="report-nav-sublist">
+            <button class="report-nav-subitem" type="button" data-anchor-id="part1-subsystem">AI Core 子系统</button>
+            <button class="report-nav-subitem" type="button" data-anchor-id="part1-paths">数据通路地图</button>
+            <button class="report-nav-subitem" type="button" data-anchor-id="part1-lowbit">低比特主路径</button>
+            <button class="report-nav-subitem" type="button" data-anchor-id="part1-dtypes">低比特数据类型</button>
+            <button class="report-nav-subitem" type="button" data-anchor-id="part1-memory">片上存储层次</button>
+            <button class="report-nav-subitem" type="button" data-anchor-id="part1-generation-diff">代际差异速查</button>
+          </div>
+        </div>
+        <div class="report-nav-group">
+          <button class="report-nav-item" type="button" data-section-id="part21">
+            <span class="report-nav-num">2.1</span>
+            <span class="report-nav-meta"><span class="report-nav-label">Part 2.1 从 0-1 开发</span><span class="report-nav-sub">开发流程、优化分层、Vector(SIMD/SIMT)/Cube/融合</span></span>
+          </button>
+          <div class="report-nav-sublist">
+            <button class="report-nav-subitem" type="button" data-anchor-id="part21-method-map">优化分层图</button>
+            <button class="report-nav-subitem" type="button" data-anchor-id="part21-scenario-matrix">场景判断矩阵</button>
+            <button class="report-nav-subitem" type="button" data-anchor-id="part21-vector">Vector 场景</button>
+            <button class="report-nav-subitem" type="button" data-anchor-id="part21-cube">Cube 场景</button>
+            <button class="report-nav-subitem" type="button" data-anchor-id="part21-fusion">融合场景</button>
+            <button class="report-nav-subitem" type="button" data-anchor-id="part21-simt">Vector SIMT 范式</button>
+          </div>
+        </div>
+        <div class="report-nav-group">
+          <button class="report-nav-item" type="button" data-section-id="part22">
+            <span class="report-nav-num">2.2</span>
+            <span class="report-nav-meta"><span class="report-nav-label">Part 2.2 910 迁移到 950</span><span class="report-nav-sub">旧 GM 中转、RegBase、低比特 scale、API 差异</span></span>
+          </button>
+          <div class="report-nav-sublist">
+            <button class="report-nav-subitem" type="button" data-anchor-id="part22-l0c-ub">旧 GM 中转</button>
+            <button class="report-nav-subitem" type="button" data-anchor-id="part22-regbase">Vector RegBase</button>
+            <button class="report-nav-subitem" type="button" data-anchor-id="part22-lowbit">低比特 scale</button>
+          </div>
+        </div>
+        <div class="report-nav-group">
+          <button class="report-nav-item" type="button" data-section-id="part3">
+            <span class="report-nav-num">3</span>
+            <span class="report-nav-meta"><span class="report-nav-label">Part 3 代码化注意事项</span><span class="report-nav-sub">第 7 章风险清单、迁移伪代码、debug preset</span></span>
+          </button>
+          <div class="report-nav-sublist">
+            <button class="report-nav-subitem" type="button" data-anchor-id="part3-pitfalls">迁移风险清单</button>
+            <button class="report-nav-subitem" type="button" data-anchor-id="part3-l0c-ub">融合旧路径</button>
+            <button class="report-nav-subitem" type="button" data-anchor-id="part3-scale">低比特 scale</button>
+            <button class="report-nav-subitem" type="button" data-anchor-id="part3-simt-simd">Vector 范式</button>
+            <button class="report-nav-subitem" type="button" data-anchor-id="part3-api-scan">API / Profiler</button>
+            <button class="report-nav-subitem" type="button" data-anchor-id="part3-pipeline-tail">Pipeline / 尾块</button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <section class="workbench-pane report-pane report-doc" id="docPane" aria-label="报告正文">
+      <article class="report-doc-inner report-source">
+        <div class="hero">
+          <div class="hero-badge">Operator Developer Guide</div>
+          <h1>昇腾 <span>950</span> 算子开发者速成指南</h1>
+          <p>昇腾 950 的算子开发重点不只是“换一代芯片重编译”，而是重新判断数据停留的位置、执行单元的分工、低比特 scale 的生命周期，以及 Cube 与 Vector 是否可以在片上直接交接。</p>
+          <div class="hero-meta">
+            <div class="hero-meta-item"><span class="dot"></span>Part 1 先补架构心智</div>
+            <div class="hero-meta-item"><span class="dot"></span>Part 2.1 从数据流写到 Tiling</div>
+            <div class="hero-meta-item"><span class="dot"></span>Part 2.2 重画 910 旧路径</div>
+            <div class="hero-meta-item"><span class="dot"></span>Part 3 用代码固化检查项</div>
+          </div>
+        </div>
+
+        <div class="section" id="part1" data-section-id="part1">
+          <div class="section-title"><div class="section-num">1</div>Part 1：认知层面，950 架构有什么更新</div>
+
+          <div class="pain-hook">
+            <div class="pain-hook-q">新手最容易犯的错：把 950 当成 910B 的算力增强版。</div>
+            <div class="pain-hook-sub">950 的关键变化在数据通路、低比特、RegBase、SIMT/SIMD、C-V 直连和通信硬化资源。写算子前，要先知道数据到底停在哪一层、被哪类执行单元消费。</div>
+          </div>
+
+          <div class="cards cards-3">
+            <div class="card" id="part1-subsystem">
+              <div class="card-title">AI Core 子系统升级</div>
+              <p>学习 950 时先把 AIC、AIV、SIU 分开：AIC 负责 Cube 主计算，AIV 负责 Vector/SIMD/SIMT，SIU 和片上互联影响多单元协同。调优时不要只问“哪个核忙”，要问“数据从哪里来、到哪里去”。</p>
+              <div class="chip-row">
+                <span class="chip">AIC</span>
+                <span class="chip">AIV</span>
+                <span class="chip">SIU</span>
+                <span class="chip">CCU</span>
+              </div>
+            </div>
+            <div class="card" id="part1-paths">
+              <div class="card-title">数据通路升级</div>
+              <p>950 学习重点是减少 GM 往返，提高片上复用。最需要记住的路径是 GM、L2、L1、L0A/B/C、UB、Vector Reg File、SIMT Reg File 之间的关系。</p>
+              <div class="path-links">
+                <button class="annotation-link" type="button" data-annotation-jump="hardware-overview">查看总图</button>
+                <button class="annotation-link" type="button" data-annotation-jump="scene-fusion">查看 C-V 直连</button>
+              </div>
+            </div>
+            <div class="card" id="part1-lowbit">
+              <div class="card-title">低比特成为主路径</div>
+              <p>低比特不是把 dtype 改小。MXFP8/MXFP4 需要关心 scale 张量、scale 缓存、layout、LoadData 类接口、量化/反量化融合和精度验证。</p>
+              <div class="chip-row">
+                <span class="chip">HiF8</span>
+                <span class="chip">FP8</span>
+                <span class="chip">MXFP8</span>
+                <span class="chip">MXFP4</span>
+              </div>
+            </div>
+          </div>
+
+          <table class="report-table">
+            <thead>
+              <tr><th>能力</th><th>开发者要建立的判断</th><th>优先联动的硬件对象</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>RegBase / SIMD</td><td>连续规则表达式、规整向量融合，优先减少 UB 中间结果反复读写。</td><td>GM - UB - Vector Reg File</td></tr>
+              <tr><td>SIMT</td><td>离散索引、Gather/Scatter、Hash/Atomic、复杂分支，优先按 Thread Block / Warp / Lane 建模。</td><td>GM - UB - SIMT Reg File；GM - SIMT Reg File</td></tr>
+              <tr><td>Cube 低比特</td><td>MatMul、GEMM、qbmm、MoE 主计算要同时设计 scale、layout 和 L0A/B 组织。</td><td>GM - L0A/B - Cube - L0C</td></tr>
+              <tr><td>C-V 融合</td><td>MatMul 后处理、FIA、MatMul+Add、RmsNormQuant 等场景优先检查是否能少走 GM。</td><td>L0C - UB；UB - L1；SSBuf</td></tr>
+            </tbody>
+          </table>
+
+          <h3 id="part1-dtypes">低比特数据类型速览</h3>
+          <table class="report-table">
+            <thead>
+              <tr><th>类型</th><th>950 上的关注点</th><th>写算子时先检查什么</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>HiF8 / FP8</td><td>进入 MatMul、量化、反量化和端到端精度验证路径。</td><td>确认输入输出 dtype、round / saturate 策略、与上游模型导出格式是否一致。</td></tr>
+              <tr><td>MXFP8</td><td>主数据变窄后，scale 张量的搬运和复用会直接影响收益。</td><td>把 scale 的 GM、UB、L1 生命周期写进 Tiling，而不是只改 LoadData 类型。</td></tr>
+              <tr><td>MXFP4</td><td>压缩收益更明显，但 scale / layout / 伪量化误差也更敏感。</td><td>先做 Golden 对齐和极值样本验证，再决定 scale 预取粒度与 tile group。</td></tr>
+              <tr><td>混合类型</td><td>Cube 主计算、Vector 后处理和 Store 阶段可能使用不同精度。</td><td>明确 cast、anti-quant、quant、activation 是否能融合，避免多次 GM 往返。</td></tr>
+            </tbody>
+          </table>
+
+          <h3 id="part1-memory">片上存储层次速查</h3>
+          <table class="report-table">
+            <thead>
+              <tr><th>层级</th><th>开发者心智</th><th>容易踩坑</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>GM / L2</td><td>外层数据入口和跨核共享视角；不是所有中间结果都应该回到这里。</td><td>把 workspace 当默认中转，导致 C-V 融合收益消失。</td></tr>
+              <tr><td>L1 / L0A / L0B</td><td>Cube 主计算前的数据组织，低比特 layout 和 Bank 访问会影响吞吐。</td><td>沿用 910 Tiling 时忽略 L1 bank conflict、尾块和低比特 scale 对齐。</td></tr>
+              <tr><td>L0C</td><td>Cube 结果停留点；融合场景优先检查能否直接给 AIV。</td><td>仍按 L0C - GM - UB 写旧路径，增加一次大块 GM 往返。</td></tr>
+              <tr><td>UB / Vector Reg File</td><td>AIV 侧 staging 与 SIMD Reg 计算路径；连续规则表达式尽量减少 UB 反复读写。</td><td>RegBase 临时变量过多导致 spill，把寄存器优化变成 stall 来源。</td></tr>
+              <tr><td>SIMT Reg File</td><td>离散索引、分支、Gather/Scatter 和线程式表达的寄存器路径。</td><td>把离散数据硬套 SIMD，导致访存合并差、同步和边界问题难排查。</td></tr>
+            </tbody>
+          </table>
+
+          <h3 id="part1-generation-diff">代际差异速查</h3>
+          <table class="report-table">
+            <thead>
+              <tr><th>主题</th><th>910 / A3 代码里常见的隐含假设</th><th>950 上要补的判断</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Vector</td><td>多按 Memory-based 路径理解，核心是 GM、UB、LocalTensor 和流水隐藏。</td><td>连续规则数据看 SIMD Reg / RegBase；离散索引数据看 SIMT Reg File。</td></tr>
+              <tr><td>Cube + Vector</td><td>Cube 主循环和 Vector 后处理容易拆成多个算子，靠 GM 或 workspace 过渡。</td><td>先检查 L0C2UB、UB2L1、DualDest、SSBuf，判断能否减少 GM 往返。</td></tr>
+              <tr><td>低比特</td><td>常被当成 dtype 替换，scale、layout、搬运接口放到后面考虑。</td><td>把 HiF8、FP8、MXFP8、MXFP4 当作主路径能力，提前设计 scale cache。</td></tr>
+              <tr><td>线程模型</td><td>离散访存、分支和线程模型不是大多数 Ascend C 新手的第一关注点。</td><td>SIMT 场景按 Thread Block / Warp / Lane 设计，并把 sanitizer 放进调试预设。</td></tr>
+            </tbody>
+          </table>
+
+          <details class="src-ref">
+            <summary>信息来源</summary>
+            <div class="src-ref-body">
+              <div class="src-ref-row"><span class="src-ref-pdf">950-operator-developer-guide.md</span><span>原第 1 章：硬件认知升级；原第 3 / 4 章：优化方法与算子场景。</span></div>
+              <div class="src-ref-row"><span class="src-ref-pdf">本地校对重点</span><span>PR/DT、低比特、C-V 直连、RegBase、SIMT/SIMD、NDDMA、CCU。</span></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="section" id="part21" data-section-id="part21">
+          <div class="section-title"><div class="section-num">2.1</div>Part 2.1：如何基于 950 芯片从 0-1 开发算子</div>
+
+          <div class="pain-hook">
+            <div class="pain-hook-q">从 0-1 不是先选语法，而是先选算子场景。</div>
+            <div class="pain-hook-sub">新手可以按三类编程场景启动：Vector 算子、Cube 算子、融合算子。每类先画数据流，再写 Tiling，再写 Copy / Compute / Store，最后用 profiling 验证。</div>
+          </div>
+
+          <div class="workflow">
+            <div class="step-card">
+              <div class="step-num">01</div>
+              <div class="step-title">画数据流</div>
+              <p>标出 GM、L2、L1、L0A/B/C、UB、Reg。先判断是否存在 GM 中间往返。</p>
+            </div>
+            <div class="step-card">
+              <div class="step-num">02</div>
+              <div class="step-title">定范式</div>
+              <p>连续规则数据优先 SIMD/RegBase；离散索引数据优先 SIMT；矩阵主计算优先 Cube。</p>
+            </div>
+            <div class="step-card">
+              <div class="step-num">03</div>
+              <div class="step-title">定片上复用</div>
+              <p>决定 UB、L1、L0 和 Reg 的生命周期，低比特场景同步决定 scale 何时加载。</p>
+            </div>
+            <div class="step-card">
+              <div class="step-num">04</div>
+              <div class="step-title">验证瓶颈</div>
+              <p>看 pipe bubble、片上带宽、PC stall、寄存器压力和尾块负载，而不是只看总耗时。</p>
+            </div>
+          </div>
+
+          <h3 id="part21-method-map">优化分层图：从功能跑通到系统级融合</h3>
+          <div class="method-map">
+            <div class="method-layer">
+              <div class="method-num">5</div>
+              <div>
+                <div class="method-title">系统优化</div>
+                <div class="method-detail">减少 Kernel Launch 次数，把可融合的 Cube 主计算与 Vector 后处理收进一个更短的数据路径。</div>
+              </div>
+              <div class="method-target">Fusion / Stream</div>
+            </div>
+            <div class="method-layer">
+              <div class="method-num">4</div>
+              <div>
+                <div class="method-title">指令调优</div>
+                <div class="method-detail">控制 GPR 占用、防止 spill；合并 SIMD VF / SIMT VF 指令；减少重复 scalar 控制。</div>
+              </div>
+              <div class="method-target">Reg / VF</div>
+            </div>
+            <div class="method-layer">
+              <div class="method-num">3</div>
+              <div>
+                <div class="method-title">访存优化</div>
+                <div class="method-detail">合并小粒度访存，复用 UB/L1/L0 数据；低比特场景同步规划 scale 缓存与 NDDMA 搬运。</div>
+              </div>
+              <div class="method-target">GM / UB / L1</div>
+            </div>
+            <div class="method-layer">
+              <div class="method-num">2</div>
+              <div>
+                <div class="method-title">资源利用</div>
+                <div class="method-detail">用 Tiling、Block 切分、Double Buffer 和尾块均衡，让 AIC/AIV 的计算和搬运稳定重叠。</div>
+              </div>
+              <div class="method-target">Block / Pipe</div>
+            </div>
+            <div class="method-layer">
+              <div class="method-num">1</div>
+              <div>
+                <div class="method-title">功能基线</div>
+                <div class="method-detail">先对齐 Golden 输出和边界 shape，再做性能假设；任何低比特路径都要先过精度校验。</div>
+              </div>
+              <div class="method-target">Correctness</div>
+            </div>
+          </div>
+
+          <h3 id="part21-scenario-matrix">三类算子场景 × 编程判断矩阵</h3>
+          <div class="scenario-grid">
+            <div class="scenario-card scenario-card--vector">
+              <div class="scenario-kicker">AIV 侧数据处理</div>
+              <div class="scenario-title">Vector / SIMD + SIMT</div>
+              <div class="scenario-detail">连续规则数据走 SIMD Reg / Vector Reg File；离散索引、分支、Gather/Scatter 走 SIMT Reg File 和 Thread Block。</div>
+            </div>
+            <div class="scenario-card scenario-card--cube">
+              <div class="scenario-kicker">矩阵主计算</div>
+              <div class="scenario-title">Cube / 低比特</div>
+              <div class="scenario-detail">MatMul、GEMM、GMM、qbmm、MoE。除了 MMAD，还要设计 scale、layout、L0A/B、L0C 和尾块。</div>
+            </div>
+            <div class="scenario-card scenario-card--fusion">
+              <div class="scenario-kicker">Cube + Vector</div>
+              <div class="scenario-title">融合 / C-V 直连</div>
+              <div class="scenario-detail">MatMul+Add、RmsNormQuant、FIA、Attention 后处理。先判断 L0C→UB、DualDest、UB2L1 是否能减少 GM 中转。</div>
+            </div>
+          </div>
+
+          <table class="report-table">
+            <thead>
+              <tr><th>场景</th><th>数据形态</th><th>910 典型实现</th><th>950 关键变化</th><th>优先联动路径</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Vector</td><td>连续规则表达式；离散索引、分支、Gather/Scatter</td><td>UB / LocalTensor 上反复读写；离散逻辑容易退化成低效循环</td><td>SIMD Reg、RegBase、SIMT Thread Block、SIMD/SIMT VF 指令</td><td>GM - UB - Vector Reg File；GM - UB - SIMT Reg File；GM - SIMT Reg File</td></tr>
+              <tr><td>Cube</td><td>矩阵乘、低比特矩阵计算</td><td>L0A/L0B/L0C + MMAD 主循环</td><td>HiF8 / FP8 / MXFP8 / MXFP4、scale cache、低比特 layout</td><td>GM - L0A/B - Cube - L0C</td></tr>
+              <tr><td>融合</td><td>Cube 主计算 + Vector 后处理</td><td>Cube 写 GM/workspace，Vector 再读回</td><td>MIX、AIC+AIV 协同、L0C→UB、UB2L1、DualDest</td><td>L0C - UB；UB - L1；SSBuf</td></tr>
+            </tbody>
+          </table>
+
+          <h3 id="part21-vector">Vector 算子：连续规则数据走 SIMD Reg</h3>
+          <div class="cards cards-2">
+            <div class="card">
+              <div class="card-title">适合场景</div>
+              <p>Add、RMSNorm、Quant、激活函数、规则表达式融合。950 上的收益来自 RegBase / VF 融合减少 UB 中间结果往返，但寄存器变量过多会引发 spill。</p>
+              <div class="chip-row">
+                <span class="chip">RegTensor</span>
+                <span class="chip">MaskReg</span>
+                <span class="chip">AddrReg</span>
+                <span class="chip">SIMD VF</span>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-title">硬件路径</div>
+              <p>主路径是 <strong>GM - UB - Vector Reg File</strong>，结果再从 Reg 写回 UB / GM。若数据离散，优先不要硬套 SIMD。</p>
+              <div class="path-links">
+                <button class="annotation-link" type="button" data-annotation-jump="scene-vector">联动 Vector 路径</button>
+                <button class="annotation-link" type="button" data-annotation-jump="scene-simt">对比 SIMT 路径</button>
+              </div>
+            </div>
+          </div>
+
+          <pre><span class="cm">// 伪代码骨架：规则向量表达式，先 GM-&gt;UB，再 UB-&gt;Vector Reg File</span>
+<span class="kw">__global__</span> <span class="kw">__aicore__</span> <span class="kw">void</span> <span class="fn">VectorAdd950</span>(GM_ADDR x, GM_ADDR y, GM_ADDR out) {
+  <span class="cm">// 1. Tiling 决定每个 block 的 GM offset 和 UB tile 大小</span>
+  CopyIn(x, y);                  <span class="cm">// GM -&gt; UB</span>
+  LoadToVectorReg();             <span class="cm">// UB -&gt; Vector Reg File</span>
+  SimdVfAddOrFuse();             <span class="cm">// SIMD VF / RegBase 计算</span>
+  StoreFromVectorReg();          <span class="cm">// Vector Reg File -&gt; UB</span>
+  CopyOut(out);                  <span class="cm">// UB -&gt; GM</span>
+}</pre>
+
+          <h3 id="part21-cube">Cube 算子：低比特进入主计算路径</h3>
+          <div class="cards cards-2">
+            <div class="card">
+              <div class="card-title">适合场景</div>
+              <p>MatMul、GEMM、GMM、qbmm、MoE。950 不只看 Cube busy，还要把低比特 scale、layout、伪量化、尾块和 L2/L1 复用一起纳入 Tiling。</p>
+              <div class="chip-row">
+                <span class="chip">L0A</span>
+                <span class="chip">L0B</span>
+                <span class="chip">L0C</span>
+                <span class="chip">Scale Cache</span>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-title">硬件路径</div>
+              <p>主路径看 <strong>GM - L0A/B</strong> 到 Cube 主计算，结果进入 L0C；如果后面接 Vector epilogue，要继续检查 L0C 到 UB 的直连。</p>
+              <div class="path-links">
+                <button class="annotation-link" type="button" data-annotation-jump="scene-cube">联动 Cube 路径</button>
+                <button class="annotation-link" type="button" data-annotation-jump="lowbit-scale">联动低比特 scale</button>
+              </div>
+            </div>
+          </div>
+
+          <pre><span class="cm">// 伪代码骨架：低比特 MatMul 先把数据与 scale 的生命周期一起设计</span>
+<span class="kw">__global__</span> <span class="kw">__aicore__</span> <span class="kw">void</span> <span class="fn">LowBitMatmul950</span>(GM_ADDR a, GM_ADDR b, GM_ADDR scale, GM_ADDR c) {
+  LoadScaleToUB(scale);          <span class="cm">// scale 不要每个 inner loop 反复从 GM 取</span>
+  LoadAtoL0A(a);                 <span class="cm">// GM -&gt; L0A</span>
+  LoadBtoL0B(b);                 <span class="cm">// GM -&gt; L0B</span>
+  MmadLowBit();                  <span class="cm">// Cube 计算，结果在 L0C</span>
+  FixPipeOrEpilogue(c);          <span class="cm">// 视场景写 GM 或接 C-V 直连</span>
+}</pre>
+
+          <h3 id="part21-fusion">融合算子：Cube 结果尽量少走 GM</h3>
+          <div class="cards cards-2">
+            <div class="card">
+              <div class="card-title">适合场景</div>
+              <p>MatMul+Add、MatMul+Activation、RmsNormQuant、FIA、Attention 后处理。先判断 Cube 结果能否通过 L0C2UB、DualDest 或 UB2L1 给 Vector 侧使用。</p>
+              <div class="chip-row">
+                <span class="chip">__mix__(aic_aiv)</span>
+                <span class="chip">L0C2UB</span>
+                <span class="chip">UB2L1</span>
+                <span class="chip">DualDest</span>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-title">硬件路径</div>
+              <p>关注 <strong>L0C - UB</strong> 和 <strong>UB - L1</strong> 的双向复用，以及 SSBuf / 指令序列如何让 AIC 与 AIV 协作。</p>
+              <div class="path-links">
+                <button class="annotation-link" type="button" data-annotation-jump="scene-fusion">联动融合路径</button>
+                <button class="annotation-link" type="button" data-annotation-jump="instruction-flow">联动指令序列</button>
+              </div>
+            </div>
+          </div>
+
+          <h3 id="part21-simt">Vector 算子补充：SIMT 处理离散数据</h3>
+          <div class="cards cards-2">
+            <div class="card">
+              <div class="card-title">适合场景</div>
+              <p>索引、分支、Gather/Scatter、Hash/Atomic、稀疏或不规则访存。SIMT 是单指令多线程模型，Warp 内有 Lane，调试时要额外关注同步、越界和 GPR 压力。</p>
+              <div class="chip-row">
+                <span class="chip">Thread Block</span>
+                <span class="chip">Warp</span>
+                <span class="chip">Lane</span>
+                <span class="chip">SIMT VF</span>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-title">硬件路径</div>
+              <p>对离散数据，要表达 <strong>GM - UB - SIMT Reg File</strong> 与 <strong>GM - SIMT Reg File</strong> 两类路径，避免把 SIMT 密集算子误写成纯 SIMD。</p>
+              <div class="path-links">
+                <button class="annotation-link" type="button" data-annotation-jump="scene-simt">联动 SIMT 路径</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" id="part22" data-section-id="part22">
+          <div class="section-title"><div class="section-num">2.2</div>Part 2.2：如何把 910 算子迁移到 950</div>
+
+          <div class="pain-hook">
+            <div class="pain-hook-q">迁移不是改 CMake 版本号后重编译。</div>
+            <div class="pain-hook-sub">先扫描旧算子里的硬件假设：数据是否绕 GM、中间结果是否用 workspace、Vector 是否反复读写 UB、是否把低比特当普通 dtype、是否存在跨代不兼容 API。</div>
+          </div>
+
+          <table class="report-table">
+            <thead>
+              <tr><th>旧写法 / 旧假设</th><th>950 迁移检查</th><th>建议动作</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>L0C 结果先写 GM，AIV 再从 GM 读</td><td>是否属于 MatMul 后处理、FIA、RmsNormQuant 等融合场景</td><td>优先评估 L0C2UB、DualDest、UB2L1，减少 workspace</td></tr>
+              <tr><td>Vector 中间结果全部在 UB / LocalTensor 之间流转</td><td>是否是规则表达式或可融合的连续向量计算</td><td>评估 RegBase / SIMD VF，减少 UB 往返</td></tr>
+              <tr><td>离散索引逻辑写成 SIMD 循环</td><td>是否存在 Gather/Scatter、Hash/Atomic、分支发散</td><td>评估 SIMT，按 Thread Block / Warp 建模</td></tr>
+              <tr><td>低比特只替换 dtype</td><td>scale 是否从 GM 反复读取，layout 是否适配 MatMul</td><td>把 scale 缓存、cast、round、saturate 和精度校验纳入设计</td></tr>
+              <tr><td>旧 Tiling 隐含 910 容量与核数</td><td>L1 / L0 / UB / Reg / L2 命中假设是否仍成立</td><td>重新做 Tiling baseline，再逐步启用 950 新通路</td></tr>
+            </tbody>
+          </table>
+
+          <div class="cards cards-3">
+            <div class="card" id="part22-l0c-ub">
+              <div class="card-title">迁移重点 1：旧 GM 中转</div>
+              <p>看到 <code>L0C -&gt; GM -&gt; UB</code>，先不要急着照搬。950 的学习目标是判断能否让 Cube 结果更近地交给 Vector 侧。</p>
+              <button class="annotation-link" type="button" data-annotation-jump="migration-l0c-ub">联动旧路径替换</button>
+            </div>
+            <div class="card" id="part22-regbase">
+              <div class="card-title">迁移重点 2：Vector RegBase</div>
+              <p>Memory-based Vector 迁移时，先找表达式融合和临时变量；再判断哪些中间结果值得进 Vector Reg File。</p>
+              <button class="annotation-link" type="button" data-annotation-jump="migration-regbase">联动 RegBase</button>
+            </div>
+            <div class="card" id="part22-lowbit">
+              <div class="card-title">迁移重点 3：低比特 scale</div>
+              <p>MXFP8/MXFP4 的 scale 生命周期要和主计算一起设计；否则低比特节省的带宽会被 scale 搬运吃掉。</p>
+              <button class="annotation-link" type="button" data-annotation-jump="lowbit-scale">联动 scale 缓存</button>
+            </div>
+          </div>
+
+          <pre><span class="cm">// 迁移检查顺序：先标硬件假设，再改路径</span>
+scan_910_kernel() {
+  find_data_path("L0C -&gt; GM -&gt; UB");
+  find_memory_based_vector_temporaries();
+  find_lowbit_without_scale_cache();
+  find_isasi_or_generation_sensitive_api();
+}
+
+migrate_to_950() {
+  enable_l0c_to_ub_when_fusion_is_valid();
+  move_regular_vector_expr_to_regbase_when_profitable();
+  use_simt_for_irregular_access_when_supported();
+  rebuild_tiling_for_950_memory_and_block_shape();
+}</pre>
+        </div>
+
+        <div class="section" id="part3" data-section-id="part3">
+          <div class="section-title"><div class="section-num">3</div>Part 3：迁移注意事项，用代码块实例化</div>
+
+          <div class="pain-hook">
+            <div class="pain-hook-q">第 7 章不再只列坑点，而是改成可复制的检查模板。</div>
+            <div class="pain-hook-sub">下面代码块是迁移示意和 review checklist，不直接替代具体 CANN API 调用。真实接口名、参数、产品支持边界以安装的 CANN Toolkit、SoC 和头文件为准。</div>
+          </div>
+
+          <div class="pitfall-case-list" id="part3-pitfalls">
+            <div class="pitfall-case" id="part3-l0c-ub">
+              <div class="pitfall-case__issue">
+                <div class="pitfall-case__label">坑点 01 / 融合路径</div>
+                <div class="pitfall-title">仍按 L0C→GM→UB 旧路径实现融合</div>
+                <div class="pitfall-desc">910/A3 代码常把 AIC 输出写到 GM 或 workspace，再由 AIV 读回。950 上 MatMul 后处理、RmsNormQuant、FIA 等融合场景要优先评估 L0C→UB、DualDest、UB2L1 和 SSBuf。</div>
+                <div class="pitfall-fix">对应动作：先画 C-V 数据流，再判断 Cube 输出布局和 DualDest M/N 对齐约束。</div>
+                <button class="annotation-link" type="button" data-annotation-jump="code-l0c-ub">联动 L0C2UB</button>
+              </div>
+              <div class="pitfall-case__practice">
+                <div class="pitfall-case__label">代码模板</div>
+                <pre><span class="cm">// 910 / A3 常见路径：中间结果绕 GM 或 workspace</span>
+AIC: Mmad(a_l0a, b_l0b, c_l0c);
+AIC: Copy(c_l0c, workspace_gm);      <span class="cm">// L0C -&gt; GM</span>
+AIV: Copy(workspace_gm, x_ub);       <span class="cm">// GM -&gt; UB</span>
+AIV: VectorEpilogue(x_ub, out_gm);
+
+<span class="cm">// 950 迁移方向：优先评估 C-V 直连</span>
+AIC: Mmad(a_l0a, b_l0b, c_l0c);
+AIC: CopyL0CToUB(c_l0c, x_ub);       <span class="cm">// L0C -&gt; UB，或使用 DualDest</span>
+AIV: VectorEpilogue(x_ub, out_gm);   <span class="cm">// UB -&gt; Vector Reg / GM</span></pre>
+              </div>
+            </div>
+
+            <div class="pitfall-case" id="part3-scale">
+              <div class="pitfall-case__issue">
+                <div class="pitfall-case__label">坑点 02 / 低比特</div>
+                <div class="pitfall-title">MXFP4 / MXFP8 scale 没有预存到 UB</div>
+                <div class="pitfall-desc">低比特节省的是主数据带宽，但 scale 如果在 inner loop 中反复从 GM 读取，会把收益抵消掉。矩阵步长还要同步检查 L1 bank conflict。</div>
+                <div class="pitfall-fix">对应动作：把 scale 生命周期写进 Tiling；优先在 prologue 加载到 UB，并对 layout、padding、swizzle 做 review。</div>
+                <button class="annotation-link" type="button" data-annotation-jump="code-scale">联动 scale 缓存</button>
+              </div>
+              <div class="pitfall-case__practice">
+                <div class="pitfall-case__label">代码模板</div>
+                <pre><span class="cm">// 风险写法：scale 随每个 tile 重复从 GM 读取</span>
+for (tile in k_tiles) {
+  LoadA(tile);
+  LoadB(tile);
+  LoadScaleFromGM(tile);             <span class="warn">// 容易成为额外 GM 搬运瓶颈</span>
+  MmadLowBitWithScale();
+}
+
+<span class="cm">// 950 迁移方向：按 tile group 预加载并复用 scale</span>
+PreloadScaleToUB(scale_gm, scale_ub);
+for (tile in k_tiles) {
+  LoadA(tile);
+  LoadB(tile);
+  UseScaleFromUB(scale_ub);
+  MmadLowBitWithScale();
+}</pre>
+              </div>
+            </div>
+
+            <div class="pitfall-case" id="part3-simt-simd">
+              <div class="pitfall-case__issue">
+                <div class="pitfall-case__label">坑点 03 / Vector 范式</div>
+                <div class="pitfall-title">SIMD / SIMT 范式选错</div>
+                <div class="pitfall-desc">连续规则表达式适合 SIMD Reg；Gather/Scatter、Hash/Atomic、复杂分支更适合 SIMT。两者都属于 AIV/Vector 侧编程，但寄存器组织和调试方式不同。</div>
+                <div class="pitfall-fix">对应动作：先按数据形态选范式，再决定是否用 MIX 组合 AIC/AIV。</div>
+                <button class="annotation-link" type="button" data-annotation-jump="code-simt-simd">联动 SIMD/SIMT</button>
+              </div>
+              <div class="pitfall-case__practice">
+                <div class="pitfall-case__label">判断模板</div>
+                <pre><span class="cm">// 规则连续数据：SIMD / RegBase</span>
+if (access_pattern == contiguous &amp;&amp; expression_is_regular) {
+  CopyGMToUB();
+  LoadUBToVectorReg();
+  RunSimdVf();
+  StoreVectorRegToUB();
+}
+
+<span class="cm">// 离散索引数据：SIMT</span>
+if (access_pattern == gather_scatter || has_branch_divergence) {
+  MapThreadBlockAndWarp();
+  LoadOrAccessSimtRegFile();
+  RunSimtVf();
+  CheckSyncAndBounds();
+}</pre>
+              </div>
+            </div>
+
+            <div class="pitfall-case" id="part3-api-scan">
+              <div class="pitfall-case__issue">
+                <div class="pitfall-case__label">坑点 04 / 跨代接口</div>
+                <div class="pitfall-title">跨代 API / layout 敏感点没有扫描</div>
+                <div class="pitfall-desc">L1Buffer、L0A/B/C、DataCopy、LoadData、DumpTensor、低比特类型和 cube-only 模式都可能绑定旧硬件假设；Profiling 脚本也不能沿用旧 SoC 参数。</div>
+                <div class="pitfall-fix">对应动作：迁移前先做关键字扫描，再逐项回到当前 CANN 头文件和工具链参数确认。</div>
+              </div>
+              <div class="pitfall-case__practice">
+                <div class="pitfall-case__label">扫描模板</div>
+                <pre><span class="cm"># 示例：先找高风险关键字，再逐项查当前 CANN 文档和头文件</span>
+rg "L1Buffer|L0A|L0B|L0C|int4b_t|cube_only|LoadData|DataCopy|DumpTensor" ./operator_src
+rg "GM.*UB|workspace|LocalTensor|RegTensor|MaskReg|AddrReg" ./operator_src
+rg "MXFP|HiF8|FP8|scale|AntiQuant|Quant" ./operator_src</pre>
+              </div>
+            </div>
+
+            <div class="pitfall-case" id="part3-pipeline-tail">
+              <div class="pitfall-case__issue">
+                <div class="pitfall-case__label">坑点 05 / 调优闭环</div>
+                <div class="pitfall-title">Pipeline stage、寄存器压力和尾块只凭经验调</div>
+                <div class="pitfall-desc">Double Buffer、Pipeline stage、cross interval、GPR spill 和尾块均衡都会影响 bubble；只看总耗时很难定位是哪一级失效。</div>
+                <div class="pitfall-fix">对应动作：用 Pipe 流水图、核间负载图、PC stall 和 register pressure 一起闭环。</div>
+              </div>
+              <div class="pitfall-case__practice">
+                <div class="pitfall-case__label">检查模板</div>
+                <pre><span class="cm"># 迁移 review 里固定这几个观测点</span>
+profile_pipeline() {
+  collect_pipe_view();              <span class="cm"># 看 MTE / Cube / Vector 是否存在长 bubble</span>
+  collect_core_load();              <span class="cm"># 看尾块或 block 切分是否让少数核拖尾</span>
+  collect_pc_sampling();            <span class="cm"># 看 stall 来自访存、取指还是寄存器压力</span>
+}
+
+retile_for_950(shape) {
+  choose_block_shape(shape);
+  enable_double_buffer_when_memory_allows();
+  balance_tail_block_or_pad();
+  recheck_l1_bank_and_register_pressure();
+}</pre>
+              </div>
+            </div>
+
+            <div class="pitfall-case" id="part3-sanitizer">
+              <div class="pitfall-case__issue">
+                <div class="pitfall-case__label">坑点 06 / SIMT 调试</div>
+                <div class="pitfall-title">SIMT 调试没有启用 sanitizer</div>
+                <div class="pitfall-desc">SIMT 引入 Thread Block / Warp 后，越界、未初始化访问和同步遗漏更难靠日志定位。</div>
+                <div class="pitfall-fix">对应动作：Debug preset 固化 sanitizer 与调试符号，先跑 memcheck / synccheck 再看性能。</div>
+              </div>
+              <div class="pitfall-case__practice">
+                <div class="pitfall-case__label">Debug preset</div>
+                <pre><span class="cm"># 具体参数以当前 CANN 版本为准；这里表达的是检查项</span>
+ascendc_compile \
+  --npu-arch=dav-3510 \
+  --sanitizer \
+  -g \
+  -o simt_kernel.o
+
+<span class="cm"># 迁移验收：先功能，再内存，再同步，再性能</span>
+run_memcheck();
+run_synccheck();
+run_tracecheck();
+profile_pipe_and_gpr();</pre>
+              </div>
+            </div>
+          </div>
+
+          <details class="src-ref">
+            <summary>信息来源</summary>
+            <div class="src-ref-body">
+              <div class="src-ref-row"><span class="src-ref-pdf">950-operator-developer-guide.md</span><span>原第 7 章：迁移注意事项；原第 4 章：三类算子场景。</span></div>
+              <div class="src-ref-row"><span class="src-ref-pdf">边界说明</span><span>代码块为迁移示意和 review 模板，实际 API 名称与支持列表需回到 CANN Toolkit、SoC 与头文件确认。</span></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="footer-note">
+          校对基准：/Users/yin/CANNvisual/950 ppt/导出md/950-operator-developer-guide.md<br>
+          具体 API、SoC 支持边界与工具链参数以当前 CANN Toolkit、芯片规格和头文件为准。
+        </div>
+      </article>
+    </section>
+
+    <aside class="workbench-pane report-pane arch-pane pto-hw-viewport pto-hw-viewport--interactive-frame" id="archPane" aria-label="架构可视化" hidden>
+      <div class="arch-toolbar pto-hw-viewport__toolbar">
+        <div class="arch-toolbar__title pto-hw-viewport__title">
+          <strong>芯片架构图</strong>
+          <span id="activeAnnotationTitle">使用底部播放器逐步查看硬件路径</span>
+        </div>
+        <div class="pto-hw-viewport__controls">
+          <div class="pto-hw-viewport__tools" aria-label="架构图缩放与细节控制">
+            <div class="arch-chip-switch" role="group" aria-label="芯片架构切换">
+              <button class="btn btn-sm btn-ghost pto-hw-viewport__tool is-selected" type="button" data-arch-preset="ascend950b" aria-pressed="true">950</button>
+              <button class="btn btn-sm btn-ghost pto-hw-viewport__tool" type="button" data-arch-preset="ascend910b" aria-pressed="false">910B</button>
+            </div>
+            <button class="btn btn-sm btn-ghost pto-hw-viewport__tool" type="button" id="archDetailToggle" aria-pressed="true" title="隐藏细节数据">细节开</button>
+            <button class="btn btn-sm btn-ghost pto-hw-viewport__tool" type="button" id="archFoldAivToggle" aria-pressed="true" title="折叠为 AIC / AIV×2">AIV展开</button>
+            <button class="btn btn-sm btn-ghost pto-hw-viewport__tool" type="button" id="archZoomOut" aria-label="缩小">-</button>
+            <span class="pto-hw-viewport__readout" id="archZoomReadout">100%</span>
+            <button class="btn btn-sm btn-ghost pto-hw-viewport__tool" type="button" id="archZoomIn" aria-label="放大">+</button>
+            <button class="btn btn-sm btn-ghost pto-hw-viewport__tool" type="button" id="clearFocusBtn">清除</button>
+            <button class="btn btn-sm btn-ghost pto-hw-viewport__tool" type="button" id="archCloseBtn">收起</button>
+          </div>
+        </div>
+      </div>
+      <div class="arch-frame pto-hw-viewport__stage" id="hardwareViewport">
+        <div class="pto-hw-viewport__scale" id="hardwareScale">
+          <iframe class="pto-hw-viewport__frame" id="hardwareFrame" src="about:blank" data-frame-src="hardware-frame.html?preset=ascend950b&theme=light&v=2412220" title="Ascend 950 hardware architecture"></iframe>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <div id="annotationPlayerMount"></div>
+
+  <script src="../vendor/pto-design-system/patterns/workbench-shell/pattern.js?v=2412220"></script>
+  <script src="../vendor/pto-design-system/patterns/hardware-architecture-viewport/pattern.js?v=2412220"></script>
+  <script src="../vendor/pto-design-system/patterns/floating-playback-control/pattern.js?v=2412220"></script>
+  <script>
+    const ASSET_VERSION = '2412220';
+
+    const ANNOTATIONS = [
+      {
+        id: 'hardware-overview',
+        sectionId: 'part1',
+        anchorId: 'part1-subsystem',
+        tag: '总图',
+        title: 'AI Core 子系统升级总图',
+        summary: '先把 GM、L2、AIC、AIV、Cube、SIMD/SIMT 和寄存器文件放到同一张图里。',
+        targets: 'GM / L2 / AIC / AIV / Cube / SIMD / SIMT',
+        focus: {
+          selectors: [
+            '[data-mem950-node="rail:GM"]',
+            '[data-mem950-node="rail:L2"]',
+            '[data-mem950-node="core:AIC"]',
+            '[data-mem950-node="core:AIV1"]',
+            '[data-mem950-node="core:AIV2"]',
+            '#mem950-aic [data-aic-node="cube:CUBE"]',
+            '#mem950-aiv1 [data-aiv-node="exec:SIMD"]',
+            '#mem950-aiv1 [data-aiv-node="exec:SIMT"]',
+          ],
+          routes: ['gm-to-aic-l0a', 'gm-to-aic-l0b', 'gm-to-aiv1-ub', 'gm-to-aiv2-ub'],
+        },
+      },
+      {
+        id: 'lowbit-scale',
+        sectionId: 'part1',
+        anchorId: 'part1-lowbit',
+        tag: '低比特',
+        title: '低比特：scale 和矩阵搬运一起设计',
+        summary: 'MXFP8 / MXFP4 不只是 dtype，scale 缓存和 layout 会影响 Cube 主路径。',
+        targets: 'GM / L0A / L0B / Cube / UB',
+        focus: {
+          selectors: [
+            '[data-mem950-node="rail:GM"]',
+            '#mem950-aic [data-aic-node="buffer:L0A"]',
+            '#mem950-aic [data-aic-node="buffer:L0B"]',
+            '#mem950-aic [data-aic-node="cube:CUBE"]',
+            '#mem950-aiv1 [data-aiv-node="buffer:UB"]',
+          ],
+          routes: ['gm-to-aic-l0a', 'gm-to-aic-l0b', 'gm-to-aiv1-ub'],
+          instructionTags: ['Cube', 'MTE1', 'MTE2'],
+        },
+      },
+      {
+        id: 'scene-vector',
+        sectionId: 'part21',
+        anchorId: 'part21-vector',
+        tag: 'Vector',
+        title: 'Vector：GM - UB - Vector Reg File',
+        summary: '连续规则表达式用 SIMD Reg / VF 融合减少 UB 中间结果往返。',
+        targets: 'GM / UB / SIMD / Vector Reg File',
+        focus: {
+          selectors: [
+            '[data-mem950-node="rail:GM"]',
+            '#mem950-aiv1 [data-aiv-node="buffer:UB"]',
+            '#mem950-aiv1 [data-aiv-node="exec:SIMD"]',
+            '#mem950-aiv1 [data-aiv-node="vector:Vector"]',
+            '#mem950-aiv2 [data-aiv-node="buffer:UB"]',
+            '#mem950-aiv2 [data-aiv-node="exec:SIMD"]',
+            '#mem950-aiv2 [data-aiv-node="vector:Vector"]',
+          ],
+          routes: ['gm-to-aiv1-ub', 'aiv1-ub-to-gm', 'gm-to-aiv2-ub', 'aiv2-ub-to-gm'],
+          instructionTags: ['MTE2', 'MTE3', 'SIMD VF'],
+        },
+      },
+      {
+        id: 'scene-cube',
+        sectionId: 'part21',
+        anchorId: 'part21-cube',
+        tag: 'Cube',
+        title: 'Cube：GM - L0A/B 低比特主计算路径',
+        summary: '矩阵算子先看 GM 到 L0A/B、Cube 和 L0C，再决定 epilogue 是否接 AIV。',
+        targets: 'GM / L0A / L0B / Cube / L0C',
+        focus: {
+          selectors: [
+            '[data-mem950-node="rail:GM"]',
+            '#mem950-aic [data-aic-node="buffer:L0A"]',
+            '#mem950-aic [data-aic-node="buffer:L0B"]',
+            '#mem950-aic [data-aic-node="cube:CUBE"]',
+            '#mem950-aic [data-aic-node="buffer:L0C"]',
+          ],
+          routes: ['gm-to-aic-l0a', 'gm-to-aic-l0b'],
+          instructionTags: ['Cube', 'FixPipe', 'MTE1', 'MTE2'],
+        },
+      },
+      {
+        id: 'scene-fusion',
+        sectionId: 'part21',
+        anchorId: 'part21-fusion',
+        tag: '融合',
+        title: '融合：L0C - UB / UB - L1',
+        summary: 'Cube 结果尽量不绕 GM，优先判断 L0C2UB、DualDest、UB2L1 是否可用。',
+        targets: 'L0C / UB / L1 / SSBuf',
+        focus: {
+          selectors: [
+            '#mem950-aic [data-aic-node="buffer:L0C"]',
+            '#mem950-aiv1 [data-aiv-node="buffer:UB"]',
+            '#mem950-aiv1 [data-aiv-node="vector:Vector"]',
+            '#mem950-aiv2 [data-aiv-node="buffer:UB"]',
+            '#mem950-aiv2 [data-aiv-node="vector:Vector"]',
+          ],
+          routes: ['aic-to-aiv1', 'aiv2-to-aic'],
+          instructionTags: ['Cube', 'FixPipe', 'MTE2', 'MTE3', 'SIMD VF'],
+        },
+      },
+      {
+        id: 'scene-simt',
+        sectionId: 'part21',
+        anchorId: 'part21-simt',
+        tag: 'SIMT',
+        title: 'SIMT：GM - UB - SIMT Reg File / GM - SIMT Reg File',
+        summary: '离散索引、分支、Gather/Scatter、Hash/Atomic 优先用线程式心智建模。',
+        targets: 'GM / UB / SIMT Register File',
+        focus: {
+          selectors: [
+            '[data-mem950-node="rail:GM"]',
+            '#mem950-aiv1 [data-aiv-node="buffer:UB"]',
+            '#mem950-aiv1 [data-aiv-node="exec:SIMT"]',
+            '#mem950-aiv2 [data-aiv-node="buffer:UB"]',
+            '#mem950-aiv2 [data-aiv-node="exec:SIMT"]',
+          ],
+          routes: ['gm-to-aiv1-ub', 'gm-to-aiv1-simt', 'gm-to-aiv2-ub', 'gm-to-aiv2-simt'],
+          instructionTags: ['MTE2', 'MTE3', 'SIMT VF'],
+        },
+      },
+      {
+        id: 'instruction-flow',
+        sectionId: 'part21',
+        anchorId: 'part21-fusion',
+        tag: '指令',
+        title: 'AIC / AIV 指令序列协同',
+        summary: 'AIC 侧看 Cube、FixPipe、MTE1、MTE2；AIV 侧看 MTE2、MTE3、SIMD VF、SIMT VF。',
+        targets: 'Scalar / SSBuf / 指令序列',
+        focus: {
+          selectors: [
+            '#mem950-aic [data-aic-node="scalar:Scalar"]',
+            '#mem950-aiv1 [data-aiv-node="scalar:AuxScalar"]',
+            '#mem950-aiv2 [data-aiv-node="scalar:AuxScalar"]',
+          ],
+          routes: ['aic-aiv2-ssbuffer'],
+          instructionTags: ['Cube', 'FixPipe', 'MTE1', 'MTE2', 'MTE3', 'SIMD VF', 'SIMT VF'],
+        },
+      },
+      {
+        id: 'migration-l0c-ub',
+        sectionId: 'part22',
+        anchorId: 'part22-l0c-ub',
+        tag: '迁移',
+        title: '迁移：旧 GM 中转改为 C-V 直连',
+        summary: '910 旧路径 L0C - GM - UB 要优先检查是否能换成 L0C - UB。',
+        targets: 'L0C / GM / UB',
+        focus: {
+          selectors: [
+            '[data-mem950-node="rail:GM"]',
+            '#mem950-aic [data-aic-node="buffer:L0C"]',
+            '#mem950-aiv1 [data-aiv-node="buffer:UB"]',
+          ],
+          routes: ['aic-to-aiv1', 'gm-to-aiv1-ub'],
+          instructionTags: ['FixPipe', 'MTE2', 'MTE3'],
+        },
+      },
+      {
+        id: 'migration-regbase',
+        sectionId: 'part22',
+        anchorId: 'part22-regbase',
+        tag: '迁移',
+        title: '迁移：Memory-based Vector 到 RegBase',
+        summary: '规则表达式先评估 Vector Reg File 中间结果复用，再检查寄存器压力。',
+        targets: 'UB / SIMD / Vector Reg File',
+        focus: {
+          selectors: [
+            '#mem950-aiv1 [data-aiv-node="buffer:UB"]',
+            '#mem950-aiv1 [data-aiv-node="exec:SIMD"]',
+            '#mem950-aiv1 [data-aiv-node="vector:Vector"]',
+          ],
+          routes: ['gm-to-aiv1-ub', 'aiv1-ub-to-gm'],
+          instructionTags: ['SIMD VF'],
+        },
+      },
+      {
+        id: 'code-l0c-ub',
+        sectionId: 'part3',
+        anchorId: 'part3-l0c-ub',
+        tag: '代码',
+        title: '代码案例：L0C - UB',
+        summary: '用伪代码对比旧 GM 中转和 950 C-V 直连写法。',
+        targets: 'L0C / UB',
+        focus: {
+          selectors: [
+            '#mem950-aic [data-aic-node="buffer:L0C"]',
+            '#mem950-aiv1 [data-aiv-node="buffer:UB"]',
+          ],
+          routes: ['aic-to-aiv1'],
+          instructionTags: ['FixPipe', 'MTE3'],
+        },
+      },
+      {
+        id: 'code-scale',
+        sectionId: 'part3',
+        anchorId: 'part3-scale',
+        tag: '代码',
+        title: '代码案例：scale 预加载到 UB',
+        summary: '低比特 scale 不要在 inner loop 里反复从 GM 读取。',
+        targets: 'GM / UB / L0A / L0B',
+        focus: {
+          selectors: [
+            '[data-mem950-node="rail:GM"]',
+            '#mem950-aiv1 [data-aiv-node="buffer:UB"]',
+            '#mem950-aic [data-aic-node="buffer:L0A"]',
+            '#mem950-aic [data-aic-node="buffer:L0B"]',
+          ],
+          routes: ['gm-to-aiv1-ub', 'gm-to-aic-l0a', 'gm-to-aic-l0b'],
+          instructionTags: ['MTE1', 'MTE2'],
+        },
+      },
+      {
+        id: 'code-simt-simd',
+        sectionId: 'part3',
+        anchorId: 'part3-simt-simd',
+        tag: '代码',
+        title: '代码案例：SIMD / SIMT 范式选择',
+        summary: '连续规则表达式走 SIMD Reg，离散索引和分支走 SIMT Reg File。',
+        targets: 'SIMD / SIMT / UB',
+        focus: {
+          selectors: [
+            '#mem950-aiv1 [data-aiv-node="buffer:UB"]',
+            '#mem950-aiv1 [data-aiv-node="exec:SIMD"]',
+            '#mem950-aiv1 [data-aiv-node="exec:SIMT"]',
+          ],
+          routes: ['gm-to-aiv1-ub', 'gm-to-aiv1-simt'],
+          instructionTags: ['SIMD VF', 'SIMT VF'],
+        },
+      },
+    ];
+
+    const SECTION_DEFAULT = {
+      part1: 'hardware-overview',
+      part21: 'scene-vector',
+      part22: 'migration-l0c-ub',
+      part3: 'code-l0c-ub',
+    };
+
+    const state = {
+      activeSectionId: 'part1',
+      activeAnnotationId: 'hardware-overview',
+      archPreset: 'ascend950b',
+      archOpen: false,
+      iframeReady: false,
+      playing: false,
+      playbackIndex: 0,
+      aivFolded: false,
+      activeAnchorId: '',
+    };
+
+    const reportShell = document.getElementById('reportShell');
+    const archPane = document.getElementById('archPane');
+    const archPaneToggle = document.getElementById('archPaneToggle');
+    const archCloseBtn = document.getElementById('archCloseBtn');
+    const hardwareFrame = document.getElementById('hardwareFrame');
+    const reportNav = document.getElementById('reportNav');
+    const docPane = document.getElementById('docPane');
+    const annotationPlayerMount = document.getElementById('annotationPlayerMount');
+    const archFoldAivToggle = document.getElementById('archFoldAivToggle');
+    const archPresetButtons = Array.from(document.querySelectorAll('[data-arch-preset]'));
+    const activeAnnotationTitle = document.getElementById('activeAnnotationTitle');
+    const reportSections = Array.from(document.querySelectorAll('.report-source [data-section-id]'));
+    let hardwareViewportController = null;
+    let splitController = null;
+    let pendingNavSync = 0;
+    let floatingControl = null;
+    let playbackElements = null;
+    let playbackTimer = 0;
+    let activeReadingElements = [];
+    const PLAYBACK_INTERVAL_MS = 3600;
+
+    function renderNav() {
+      reportNav.querySelectorAll('.report-nav-item').forEach((item) => {
+        item.classList.toggle('is-active', item.dataset.sectionId === state.activeSectionId);
+      });
+      reportNav.querySelectorAll('.report-nav-subitem').forEach((item) => {
+        item.classList.toggle('is-active', item.dataset.anchorId === state.activeAnchorId);
+      });
+    }
+
+    function playableAnnotations() {
+      return ANNOTATIONS;
+    }
+
+    function annotationIndexById(annotationId) {
+      return playableAnnotations().findIndex((item) => item.id === annotationId);
+    }
+
+    function currentPlaybackAnnotation() {
+      const list = playableAnnotations();
+      return list[Math.min(state.playbackIndex, Math.max(0, list.length - 1))] || list[0];
+    }
+
+    function readingAnchorLabel(anchorId) {
+      const anchor = anchorId ? document.getElementById(anchorId) : null;
+      if (!anchor) return '';
+      if (anchor.matches('h3, .section-title')) return anchor.textContent.trim();
+      const title = anchor.querySelector?.('.card-title, .code-case-title, .pitfall-title, .step-title, .section-title, h3');
+      if (title) return title.textContent.trim();
+      return anchor.getAttribute('aria-label') || anchor.textContent.trim().split(/\s+/).slice(0, 12).join(' ');
+    }
+
+    function readingTargetFor(anchorId) {
+      const anchor = anchorId ? document.getElementById(anchorId) : null;
+      if (!anchor) return null;
+      if (anchor.matches('h3')) {
+        const nextBlock = anchor.nextElementSibling;
+        if (nextBlock?.matches('.cards, .code-case, .pitfall-case-list, .pitfall-case, .report-table, .method-map, .scenario-grid, .pitfall-list, pre')) return nextBlock;
+      }
+      if (anchor.matches('.section')) {
+        return anchor.querySelector('.pain-hook, .cards, .report-table') || anchor;
+      }
+      return anchor.closest('.card, .cards, .code-case, .pitfall-case, .pitfall-case-list, .step-card, .pain-hook, .callout, .report-table, .method-map, .scenario-grid, .pitfall-list, .src-ref') || anchor;
+    }
+
+    function isReadableSibling(element) {
+      return element.matches('.cards, .card, .code-case, .pitfall-case-list, .pitfall-case, .report-table, .method-map, .scenario-grid, .pitfall-list, pre, .callout');
+    }
+
+    function readingTargetsFor(anchorId) {
+      const anchor = anchorId ? document.getElementById(anchorId) : null;
+      const primary = readingTargetFor(anchorId);
+      if (!anchor || !primary) return [];
+
+      const targets = new Set([primary]);
+      if (anchor.matches('h3')) {
+        targets.add(anchor);
+        let sibling = anchor.nextElementSibling;
+        while (sibling && !sibling.matches('h3, .section-title, details.src-ref')) {
+          if (isReadableSibling(sibling)) targets.add(sibling);
+          sibling = sibling.nextElementSibling;
+        }
+      }
+
+      return Array.from(targets);
+    }
+
+    function clearReadingHighlight() {
+      activeReadingElements.forEach((element) => element.classList.remove('is-reading-target'));
+      activeReadingElements = [];
+      state.activeAnchorId = '';
+    }
+
+    function highlightReadingTarget(anchorId) {
+      clearReadingHighlight();
+      const targets = readingTargetsFor(anchorId);
+      if (!targets.length) return;
+      targets.forEach((target) => target.classList.add('is-reading-target'));
+      activeReadingElements = targets;
+      state.activeAnchorId = anchorId || '';
+      renderNav();
+    }
+
+    function syncPlaybackUi() {
+      if (!playbackElements) return;
+      const helper = window.PtoFloatingPlaybackControl;
+      const list = playableAnnotations();
+      const current = currentPlaybackAnnotation();
+      const visibleIndex = list.length > 0 ? Math.min(state.playbackIndex + 1, list.length) : 0;
+
+      playbackElements.label.textContent = `${visibleIndex} / ${list.length}`;
+      playbackElements.opname.textContent = current?.title || '未选择联动步骤';
+      playbackElements.summary.textContent = current?.summary || '点击播放后逐步联动正文与硬件路径。';
+      const readingLabel = current ? readingAnchorLabel(current.anchorId || current.sectionId) : '';
+      playbackElements.targets.textContent = readingLabel
+        ? `正文定位：${readingLabel} ↗`
+        : '正文定位：-';
+      playbackElements.playBtn.innerHTML = state.playing
+        ? `${helper.icons.pause}<span>暂停</span>`
+        : `${helper.icons.play}<span>播放</span>`;
+      floatingControl?.sync({ playing: state.playing });
+    }
+
+    function setupAnnotationPlayer() {
+      const helper = window.PtoFloatingPlaybackControl;
+      if (!helper?.createControl || !annotationPlayerMount) return;
+      const ids = {
+        shell: 'report-floating-shell',
+        toggle: 'report-floating-toggle',
+        collapsedButton: 'report-floating-collapsed-btn',
+        collapsedIcon: 'report-floating-collapsed-icon',
+        controls: 'report-controls-row',
+        stepBack: 'report-step-back-btn',
+        play: 'report-play-btn',
+        stepForward: 'report-step-fwd-btn',
+        replay: 'report-replay-btn',
+        scrubber: 'report-scrubber',
+        scrubberLabel: 'report-scrubber-label',
+        scrubberOpname: 'report-scrubber-opname',
+        scrubberHover: 'report-scrubber-hover',
+      };
+      const control = helper.createControl({ ids, className: 'pto-floating-playback--report' });
+      annotationPlayerMount.appendChild(control);
+      floatingControl = helper.init({ root: control, isPlaying: () => state.playing });
+
+      const timelineLabel = control.querySelector('.pto-floating-playback__label');
+      if (timelineLabel) timelineLabel.textContent = '联动步骤';
+      control.querySelector('.pto-floating-playback__scrubber-wrap')?.remove();
+
+      const description = document.createElement('div');
+      description.className = 'annotation-player-text';
+      description.innerHTML = `
+        <div class="annotation-player-summary" id="report-step-summary"></div>
+        <div class="annotation-player-targets" id="report-step-targets"></div>
+      `;
+      control.querySelector('.pto-floating-playback__group--timeline')?.appendChild(description);
+
+      const playBtn = document.getElementById(ids.play);
+      const stepBackBtn = document.getElementById(ids.stepBack);
+      const stepForwardBtn = document.getElementById(ids.stepForward);
+      const replayBtn = document.getElementById(ids.replay);
+      const label = document.getElementById(ids.scrubberLabel);
+      const opname = document.getElementById(ids.scrubberOpname);
+      const summary = document.getElementById('report-step-summary');
+      const targets = document.getElementById('report-step-targets');
+
+      stepBackBtn.title = '上一步';
+      stepForwardBtn.title = '下一步';
+      replayBtn.title = '回到第一步';
+      replayBtn.innerHTML = `${helper.icons.replay}<span>重播</span>`;
+
+      playBtn.addEventListener('click', () => {
+        if (state.playing) stopPlayback();
+        else startPlayback();
+      });
+      stepBackBtn.addEventListener('click', () => {
+        stopPlayback();
+        stepPlayback(-1);
+      });
+      stepForwardBtn.addEventListener('click', () => {
+        stopPlayback();
+        stepPlayback(1);
+      });
+      replayBtn.addEventListener('click', () => {
+        stopPlayback();
+        state.playbackIndex = 0;
+        applyPlaybackStep();
+      });
+
+      playbackElements = { playBtn, label, opname, summary, targets };
+      syncPlaybackUi();
+    }
+
+    function scrollDocTo(targetId) {
+      const target = targetId ? document.getElementById(targetId) : null;
+      if (!target) return;
+      const targetRect = target.getBoundingClientRect();
+      const paneRect = docPane.getBoundingClientRect();
+      const top = targetRect.top - paneRect.top + docPane.scrollTop - 12;
+      docPane.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    }
+
+    function applyPlaybackStep() {
+      const annotation = currentPlaybackAnnotation();
+      if (annotation) applyAnnotation(annotation, { scrollContent: true });
+    }
+
+    function stepPlayback(delta) {
+      const list = playableAnnotations();
+      if (list.length === 0) return;
+      state.playbackIndex = (state.playbackIndex + delta + list.length) % list.length;
+      applyPlaybackStep();
+    }
+
+    function startPlayback() {
+      if (state.playing) return;
+      state.playing = true;
+      applyPlaybackStep();
+      playbackTimer = window.setInterval(() => stepPlayback(1), PLAYBACK_INTERVAL_MS);
+      syncPlaybackUi();
+    }
+
+    function stopPlayback() {
+      if (playbackTimer) {
+        window.clearInterval(playbackTimer);
+        playbackTimer = 0;
+      }
+      if (!state.playing) return;
+      state.playing = false;
+      syncPlaybackUi();
+    }
+
+    function renderAivFoldToggle() {
+      const supportsFold = state.archPreset === 'ascend950b';
+      const isExpanded = !state.aivFolded;
+      archFoldAivToggle.textContent = isExpanded ? 'AIV展开' : 'AIV折叠';
+      archFoldAivToggle.setAttribute('aria-pressed', isExpanded ? 'true' : 'false');
+      archFoldAivToggle.title = isExpanded ? '折叠为 AIC / AIV×2' : '展开双 AIV';
+      archFoldAivToggle.disabled = !supportsFold;
+    }
+
+    function renderArchPresetButtons() {
+      archPresetButtons.forEach((button) => {
+        const isActive = button.dataset.archPreset === state.archPreset;
+        button.classList.toggle('is-selected', isActive);
+        button.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      });
+    }
+
+    function sendHardwareMessage(payload) {
+      if (!state.archOpen) return;
+      if (hardwareViewportController?.postToFrame?.(payload)) return;
+      if (!state.iframeReady || !hardwareFrame.contentWindow) return;
+      hardwareFrame.contentWindow.postMessage(payload, '*');
+    }
+
+    function currentFrameSrc() {
+      return `hardware-frame.html?preset=${state.archPreset}&theme=light&v=${ASSET_VERSION}`;
+    }
+
+    function syncHardwareFramePreset() {
+      const nextSrc = currentFrameSrc();
+      if (hardwareFrame.getAttribute('src') === nextSrc) return;
+      state.iframeReady = false;
+      hardwareFrame.setAttribute('src', nextSrc);
+    }
+
+    function ensureHardwareMounted() {
+      syncHardwareFramePreset();
+      if (hardwareViewportController) {
+        hardwareViewportController.fit?.();
+        return;
+      }
+      hardwareViewportController = window.PtoHardwareArchitectureViewport?.mount?.('#archPane', {
+        viewport: '#hardwareViewport',
+        scaleEl: '#hardwareScale',
+        frame: '#hardwareFrame',
+        detailToggle: '#archDetailToggle',
+        zoomOut: '#archZoomOut',
+        zoomIn: '#archZoomIn',
+        readout: '#archZoomReadout',
+        detailsVisible: true,
+        scale: 0.6,
+        zoomLevels: [0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2],
+        fitOnMount: true,
+        frameSize: { width: 1200, height: 820 },
+        fitPaddingX: 28,
+        fitPaddingY: 44,
+        onReady: markHardwareReady,
+      });
+    }
+
+    function openArchPane() {
+      if (state.archOpen) return;
+      state.archOpen = true;
+      archPane.hidden = false;
+      reportShell.classList.add('has-arch');
+      archPaneToggle.textContent = '收起架构图';
+      archPaneToggle.setAttribute('aria-expanded', 'true');
+      ensureHardwareMounted();
+      if (!splitController && window.PtoWorkbenchShell?.initResizablePanes) {
+        splitController = window.PtoWorkbenchShell.initResizablePanes({
+          panes: ['#docPane', '#archPane'],
+          direction: 'horizontal',
+          sizes: [58, 42],
+          minSize: [520, 400],
+          gutterSize: 10,
+          storageKey: 'ascend950-operator-report-split-v1',
+          gutterLabel: '调整相邻栏宽度',
+        });
+      }
+      window.setTimeout(() => {
+        hardwareViewportController?.fit?.();
+        const annotation = ANNOTATIONS.find((item) => item.id === state.activeAnnotationId) || ANNOTATIONS[0];
+        applyAnnotation(annotation, { scrollContent: false });
+      }, 120);
+    }
+
+    function closeArchPane() {
+      if (!state.archOpen) return;
+      state.archOpen = false;
+      splitController?.destroy?.();
+      splitController = null;
+      archPane.hidden = true;
+      reportShell.classList.remove('has-arch');
+      archPaneToggle.textContent = '展开架构图';
+      archPaneToggle.setAttribute('aria-expanded', 'false');
+    }
+
+    function applyAnnotation(annotation, options = {}) {
+      if (!annotation) return;
+      state.activeAnnotationId = annotation.id;
+      state.activeSectionId = annotation.sectionId;
+      if (options.scrollContent) state.activeAnchorId = annotation.anchorId || annotation.sectionId;
+      const nextIndex = annotationIndexById(annotation.id);
+      if (nextIndex >= 0) state.playbackIndex = nextIndex;
+      if (activeAnnotationTitle) activeAnnotationTitle.textContent = annotation.title;
+      sendHardwareMessage({
+        type: 'hardware-focus',
+        selectors: annotation.focus.selectors || [],
+        routes: annotation.focus.routes || [],
+        instructionTags: annotation.focus.instructionTags || [],
+        foldAiv: annotation.foldAiv ?? state.aivFolded,
+      });
+      if (options.scrollContent) {
+        const anchorId = annotation.anchorId || annotation.sectionId;
+        scrollDocTo(anchorId);
+        highlightReadingTarget(anchorId);
+      }
+      renderNav();
+      syncPlaybackUi();
+    }
+
+    function jumpToSection(sectionId) {
+      state.activeSectionId = sectionId;
+      state.activeAnchorId = '';
+      renderNav();
+      scrollDocTo(sectionId);
+      const annotation = ANNOTATIONS.find((item) => item.id === SECTION_DEFAULT[sectionId]);
+      if (annotation) applyAnnotation(annotation, { scrollContent: false });
+    }
+
+    function jumpToAnchor(anchorId) {
+      const target = anchorId ? document.getElementById(anchorId) : null;
+      if (!target) return;
+      const section = target.closest('.section[data-section-id]');
+      state.activeSectionId = section?.dataset.sectionId || state.activeSectionId;
+      scrollDocTo(anchorId);
+      highlightReadingTarget(anchorId);
+      renderNav();
+    }
+
+    function clearFocus() {
+      stopPlayback();
+      state.activeAnnotationId = '';
+      if (activeAnnotationTitle) activeAnnotationTitle.textContent = '使用底部播放器逐步查看硬件路径';
+      sendHardwareMessage({ type: 'hardware-focus', selectors: [], routes: [], instructionTags: [], foldAiv: state.aivFolded });
+      clearReadingHighlight();
+      renderNav();
+      syncPlaybackUi();
+    }
+
+    function syncNavToScroll() {
+      const paneTop = docPane.getBoundingClientRect().top;
+      const activationLine = paneTop + 72;
+      let current = reportSections[0];
+
+      reportSections.forEach((section) => {
+        if (section.getBoundingClientRect().top <= activationLine) {
+          current = section;
+        }
+      });
+
+      if (current && state.activeSectionId !== current.dataset.sectionId) {
+        state.activeSectionId = current.dataset.sectionId;
+        renderNav();
+      }
+    }
+
+    function scheduleNavSync() {
+      if (pendingNavSync) return;
+      pendingNavSync = window.requestAnimationFrame(() => {
+        pendingNavSync = 0;
+        syncNavToScroll();
+      });
+    }
+
+    reportNav.addEventListener('click', (event) => {
+      const subitem = event.target.closest('[data-anchor-id]');
+      if (subitem) {
+        stopPlayback();
+        jumpToAnchor(subitem.dataset.anchorId);
+        return;
+      }
+      const item = event.target.closest('[data-section-id]');
+      if (!item) return;
+      stopPlayback();
+      jumpToSection(item.dataset.sectionId);
+    });
+
+    docPane.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-annotation-jump]');
+      if (!button) return;
+      stopPlayback();
+      const annotation = ANNOTATIONS.find((item) => item.id === button.dataset.annotationJump);
+      openArchPane();
+      applyAnnotation(annotation, { scrollContent: false });
+    });
+
+    archPaneToggle.addEventListener('click', () => {
+      if (state.archOpen) closeArchPane();
+      else openArchPane();
+    });
+
+    archCloseBtn.addEventListener('click', closeArchPane);
+    document.getElementById('clearFocusBtn').addEventListener('click', clearFocus);
+
+    archPresetButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const nextPreset = button.dataset.archPreset;
+        if (!nextPreset || nextPreset === state.archPreset) return;
+        state.archPreset = nextPreset;
+        if (state.archPreset !== 'ascend950b') state.aivFolded = false;
+        renderArchPresetButtons();
+        renderAivFoldToggle();
+        syncHardwareFramePreset();
+        sendHardwareMessage({ type: 'hardware-arch-change', preset: state.archPreset });
+        sendHardwareMessage({ type: 'hardware-details', visible: true });
+        const annotation = ANNOTATIONS.find((item) => item.id === state.activeAnnotationId) || ANNOTATIONS[0];
+        sendHardwareMessage({
+          type: 'hardware-focus',
+          selectors: annotation?.focus.selectors || [],
+          routes: annotation?.focus.routes || [],
+          instructionTags: annotation?.focus.instructionTags || [],
+          foldAiv: state.aivFolded,
+        });
+      });
+    });
+
+    archFoldAivToggle.addEventListener('click', () => {
+      state.aivFolded = !state.aivFolded;
+      renderAivFoldToggle();
+      sendHardwareMessage({ type: 'hardware-aiv-fold', folded: state.aivFolded });
+      const annotation = ANNOTATIONS.find((item) => item.id === state.activeAnnotationId);
+      sendHardwareMessage({
+        type: 'hardware-focus',
+        selectors: annotation?.focus.selectors || [],
+        routes: annotation?.focus.routes || [],
+        instructionTags: annotation?.focus.instructionTags || [],
+        foldAiv: state.aivFolded,
+      });
+    });
+
+    function initScrollSync() {
+      docPane.addEventListener('scroll', scheduleNavSync, { passive: true });
+      window.addEventListener('resize', scheduleNavSync);
+      scheduleNavSync();
+    }
+
+    function markHardwareReady() {
+      state.iframeReady = true;
+      sendHardwareMessage({ type: 'hardware-arch-change', preset: state.archPreset });
+      sendHardwareMessage({ type: 'hardware-details', visible: true });
+      const annotation = ANNOTATIONS.find((item) => item.id === state.activeAnnotationId) || ANNOTATIONS[0];
+      applyAnnotation(annotation, { scrollContent: false });
+    }
+
+    window.addEventListener('message', (event) => {
+      if (event.data?.type === 'hardware-ready') markHardwareReady();
+    });
+
+    hardwareFrame.addEventListener('load', () => {
+      if (hardwareFrame.getAttribute('src') !== 'about:blank') {
+        window.setTimeout(markHardwareReady, 180);
+      }
+    });
+
+    window.addEventListener('beforeunload', stopPlayback);
+
+    renderNav();
+    setupAnnotationPlayer();
+    renderAivFoldToggle();
+    renderArchPresetButtons();
+    initScrollSync();
+    syncPlaybackUi();
+  </script>
+</body>
+</html>

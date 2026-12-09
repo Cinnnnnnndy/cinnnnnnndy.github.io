@@ -1,0 +1,162 @@
+.pto-hbm-snapshot {
+  --hbm-activation: #d97706;
+  --hbm-parameters: #3478d4;
+  --hbm-gradients: #159c58;
+  --hbm-optimizer: #8b5cc7;
+  --hbm-workspace: #738095;
+  /* 「其他已占用」：原先是 135° 斜纹，看上去像"这里没东西"——正好读反了，它其实
+     是整条总览里占比最大的一块已占用。改成半透明黄：和「空闲碎片」那个中性灰
+     （--surface-3）拉开的是**色相**而不只是明度，眯着眼也分得出哪块是占着的。
+     色相取 49° 而不是激活那档的 33°，免得和 --hbm-activation 的橙撞车；32% 透明度
+     让它退到底色的位置，不跟上面五个类别的实心块抢眼。 */
+  --hbm-other: color-mix(in srgb, #e6c229 32%, transparent);
+  height: auto;
+  min-height: 480px;
+  display: grid;
+  grid-template-rows: auto auto;
+  color: var(--foreground);
+  background: var(--surface-1);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.pto-hbm-snapshot__evidence {
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px;
+  padding:10px 12px; background:var(--surface-1); border-bottom:1px solid var(--border-subtle);
+}
+.pto-hbm-snapshot__fact { padding:15px 16px 14px; background:var(--surface-2); border-radius:var(--radius-lg); display:flex; flex-direction:column; gap:8px; box-sizing:border-box; }
+.pto-hbm-snapshot__fact span { display:block; color:var(--foreground-muted); font-size:10px; }
+.pto-hbm-snapshot__fact strong { display:block; font:600 30px var(--font-mono); }
+.pto-hbm-snapshot__fact-aux { font:400 12px var(--font-mono); font-style:normal; color:var(--foreground-muted); }
+.pto-hbm-snapshot__fact.is-danger strong { color:var(--danger); }
+.pto-hbm-snapshot__verdict {
+  padding:9px 12px; display:flex; align-items:center; gap:8px; margin:12px 0 14px;
+  background:color-mix(in srgb,var(--danger) 9%,var(--surface-1));
+  border:1px solid color-mix(in srgb,var(--danger) 24%,transparent);
+  border-radius:var(--radius-md);
+  font-size:11px; color:var(--foreground-secondary);
+}
+.pto-hbm-snapshot__verdict b { color:var(--danger); }
+.pto-hbm-snapshot__body { min-height:0; display:grid; grid-template-columns:minmax(0,1fr); }
+.pto-hbm-snapshot__body.has-detail { grid-template-columns:minmax(0,1fr) 280px; }
+.pto-hbm-snapshot__plots { min-width:0; overflow:auto; padding:24px 14px 14px; }
+.pto-hbm-snapshot__section + .pto-hbm-snapshot__section { margin-top:18px; }
+.pto-hbm-snapshot__title { margin-bottom:8px; display:flex; align-items:center; justify-content:space-between; font-size:11px; font-weight:600; }
+.pto-hbm-snapshot__hint { color:var(--foreground-muted); font-weight:400; font-size:10px; }
+.pto-hbm-snapshot__address-wrap { position:relative; }
+/* 高度压到 31px（原 62）：这条总览只负责交代「放大的是整卡地址里的哪一段」，
+   重点在下面那幅立体图，它不该占掉同等的视觉分量。 */
+.pto-hbm-snapshot__address {
+  position:relative; height:31px; border-radius:var(--radius-md); overflow:hidden;
+  background:var(--hbm-other);
+  border:1px solid var(--border-default);
+}
+.pto-hbm-snapshot__zoom-source {
+  position:absolute; inset-block:0; min-width:8px; z-index:4; pointer-events:none; display:flex;
+  border:2px solid var(--foreground-secondary); box-sizing:border-box;
+  background:var(--surface-3);
+}
+.pto-hbm-snapshot__zoom-source i { display:block; height:100%; min-width:1px; }
+.pto-hbm-snapshot__zoom-source .is-free { background:var(--surface-3); }
+.pto-hbm-snapshot__zoom-source .is-occupied[data-kind="activation"] { background:var(--hbm-activation); }
+.pto-hbm-snapshot__zoom-source .is-occupied[data-kind="workspace"] { background:var(--hbm-workspace); }
+.pto-hbm-snapshot__address-block { position:absolute; top:0; height:100%; min-width:2px; border:0; padding:0; opacity:.88; cursor:pointer; }
+.pto-hbm-snapshot__address-block:hover,.pto-hbm-snapshot__address-block.is-selected { opacity:1; outline:2px solid var(--foreground); outline-offset:-2px; z-index:2; }
+.pto-hbm-snapshot__address-block[data-kind="activation"] { background:var(--hbm-activation); }
+.pto-hbm-snapshot__address-block[data-kind="parameters"],.pto-hbm-snapshot__address-block[data-kind="resident"] { background:var(--hbm-parameters); }
+.pto-hbm-snapshot__address-block[data-kind="gradients"] { background:var(--hbm-gradients); }
+.pto-hbm-snapshot__address-block[data-kind="optimizer"] { background:var(--hbm-optimizer); }
+.pto-hbm-snapshot__address-block[data-kind="workspace"],.pto-hbm-snapshot__address-block[data-kind="temp"] { background:var(--hbm-workspace); }
+.pto-hbm-snapshot__axis { display:flex; justify-content:space-between; margin-top:4px; color:var(--foreground-muted); font:10px var(--font-mono); }
+.pto-hbm-snapshot__address-axis { margin:7px 0 4px; }
+/* 图例 + 放大引线共用的一块区域：引线绝对定位铺满它（从总览条下沿画到立体图上沿），
+   图例走正常流排在顶部并压在引线之上。min-height 给引线留出扇形的纵深。
+
+   图例与顶部的间距**必须写成这里的 padding-top，不能写成图例自己的 margin-top**：
+   本元素只有 position:relative，不构成 BFC，子元素的上外边距会直接穿透出去
+   （margin collapsing）把整个 region 连同贴在它身上的引线一起往下推，起笔点就
+   离开总览条下沿、放大关系断掉。padding 既挡住了塌陷，又不影响引线 —— 绝对定位
+   的包含块是 padding box，inset:0 量的是含 padding 在内的整块。 */
+.pto-hbm-snapshot__zoom-region {
+  position:relative; box-sizing:border-box; min-height:104px; padding-top:9px;
+}
+/* 紧跟总览条（见 pattern.js 的插入位置）：色卡要挨着第一次用到这些颜色的那幅图。
+   max-width 让它避开右侧 —— 引线的起笔点在 90% 附近，图例铺满整行就会压在上面。 */
+.pto-hbm-snapshot__legend {
+  position:relative; z-index:2; max-width:72%;
+  display:flex; flex-wrap:wrap; gap:10px; margin:0;
+  color:var(--foreground-secondary); font-size:10px;
+}
+.pto-hbm-snapshot__legend span { cursor:help; }
+.pto-hbm-snapshot__legend i { display:inline-block; width:7px; height:7px; margin-right:4px; border-radius:2px; vertical-align:1px; }
+.pto-hbm-snapshot__legend .is-gap { background:var(--surface-3); box-shadow:inset 0 0 0 1px var(--border-default); }
+.pto-hbm-snapshot__legend .is-other { background:var(--hbm-other); }
+/* 铺满 __zoom-region：上沿贴着总览条、下沿贴着立体图外框，两条引线才连得起来。 */
+.pto-hbm-snapshot__zoom-bridge {
+  position:absolute; inset:0; z-index:0; color:var(--foreground-secondary); pointer-events:none;
+}
+.pto-hbm-snapshot__zoom-bridge svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+/* 两条放大引线：连总览白框的左右边与下方立体图白框的左右边。preserveAspectRatio
+   是 none（x 走百分比、y 走 120 格），线宽必须靠 non-scaling-stroke 才不会被拉扁。 */
+.pto-hbm-snapshot__zoom-bridge line {
+  stroke:var(--foreground-secondary); stroke-width:1.5; vector-effect:non-scaling-stroke; opacity:.55;
+}
+.pto-hbm-snapshot__zoom-bridge > span {
+  position:absolute; top:67%; left:66%; z-index:2; transform:translate(-50%,-50%);
+  color:var(--foreground); font:600 14px var(--font-mono); white-space:nowrap;
+  text-shadow:0 1px 3px var(--surface-1);
+}
+/* ── 碎片区立体容器（斜投影侧视图）──
+   外框与 __zoom-bridge 两条直线的落点（66.667% 居中）严格对齐：上面总览里那个
+   同款白框被放大成的，就是这一框。两个框同色同粗，放大关系才连得起来。 */
+.pto-hbm-snapshot__iso {
+  width:66.6667%; box-sizing:border-box; margin:0 auto 26px; padding:12px 10px 8px;
+  /* 不加圆角：两条放大引线要落在这个框的左上角与右上角，圆角会把角切掉，
+     线就悬在框外接不上了。 */
+  border:2px solid var(--foreground-secondary);
+  background:var(--surface-2);
+}
+/* viewBox 由内容包围盒反推、height:auto 跟着走，面板多宽都不用重算 ——
+   与 config-relation-capacity.js 的 .cro-capacity__scene 同一套缩放语法。 */
+.pto-hbm-snapshot__iso-scene { width:100%; }
+.pto-hbm-snapshot__iso-scene svg { display:block; width:100%; height:auto; overflow:visible; }
+.pto-hbm-snapshot__iso-block { cursor:pointer; }
+.pto-hbm-snapshot__iso-block:hover polygon,
+.pto-hbm-snapshot__iso-block.is-selected polygon {
+  stroke:var(--foreground); stroke-width:.14; stroke-dasharray:none;
+}
+/* 待分配块与越界投影都不是"一次分配"，不可选中；但保留指针事件 —— 原生 <title>
+   靠它出提示。 */
+.pto-hbm-snapshot__iso-request,
+.pto-hbm-snapshot__iso-overflow { cursor:default; }
+.pto-hbm-snapshot__detail { display:none; min-width:0; padding:14px; border-left:1px solid var(--border-subtle); background:var(--surface-2); overflow:auto; }
+.pto-hbm-snapshot__body.has-detail .pto-hbm-snapshot__detail { display:block; }
+.pto-hbm-snapshot__detail-head { display:flex; align-items:flex-start; justify-content:space-between; gap:8px; }
+.pto-hbm-snapshot__detail h3 { margin:0 0 3px; font-size:12px; word-break:break-word; }
+.pto-hbm-snapshot__detail-close {
+  flex:none; width:20px; height:20px; padding:0; border:0; border-radius:var(--radius-sm);
+  background:transparent; color:var(--foreground-muted); font-size:14px; line-height:1; cursor:pointer;
+}
+.pto-hbm-snapshot__detail-close:hover { background:var(--surface-3); color:var(--foreground); }
+.pto-hbm-snapshot__detail-kind { color:var(--foreground-muted); font-size:10px; }
+.pto-hbm-snapshot__detail-life { margin-top:14px; }
+.pto-hbm-snapshot__detail-life > div:first-child { display:flex; justify-content:space-between; gap:8px; margin-bottom:6px; font-size:10px; }
+.pto-hbm-snapshot__detail-life span { color:var(--foreground-muted); }
+.pto-hbm-snapshot__detail-life b { color:var(--foreground); font-family:var(--font-mono); }
+.pto-hbm-snapshot__detail-life-track { position:relative; height:18px; border-radius:4px; overflow:hidden; background:var(--surface-1); }
+.pto-hbm-snapshot__detail-life-track i { position:absolute; inset-block:2px; min-width:3px; border-radius:3px; }
+.pto-hbm-snapshot__detail-life-track i[data-kind="activation"] { background:var(--hbm-activation); }
+.pto-hbm-snapshot__detail-life-track i[data-kind="parameters"] { background:var(--hbm-parameters); }
+.pto-hbm-snapshot__detail-life-track i[data-kind="gradients"] { background:var(--hbm-gradients); }
+.pto-hbm-snapshot__detail-life-track i[data-kind="optimizer"] { background:var(--hbm-optimizer); }
+.pto-hbm-snapshot__detail-life-track i[data-kind="workspace"] { background:var(--hbm-workspace); }
+.pto-hbm-snapshot__detail-life-axis { display:flex; justify-content:space-between; margin-top:4px; font:9px var(--font-mono); }
+.pto-hbm-snapshot__kv { margin-top:14px; display:grid; gap:8px; }
+.pto-hbm-snapshot__kv div { display:flex; justify-content:space-between; gap:8px; padding-bottom:6px; border-bottom:1px solid var(--border-subtle); font-size:10px; }
+.pto-hbm-snapshot__kv span { color:var(--foreground-muted); }
+.pto-hbm-snapshot__kv b { color:var(--foreground); font-family:var(--font-mono); text-align:right; }
+.pto-hbm-snapshot__stack { margin-top:14px; padding:9px; border-radius:var(--radius-md); background:var(--surface-1); color:var(--foreground-secondary); font:10px/1.6 var(--font-mono); word-break:break-word; }
+.pto-hbm-snapshot__actions { display:flex; gap:6px; margin-top:14px; }
+@media (max-width:900px) {
+  .pto-hbm-snapshot__body { grid-template-columns:1fr; }
+  .pto-hbm-snapshot__detail { border-left:0; border-top:1px solid var(--border-subtle); }
+}

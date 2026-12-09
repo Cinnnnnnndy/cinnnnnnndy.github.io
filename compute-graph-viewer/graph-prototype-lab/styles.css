@@ -1,0 +1,702 @@
+@import "../vendor/pto-design-system/tokens/foundation.css";
+@import "../vendor/pto-design-system/tokens/semantic.css";
+@import "../vendor/pto-design-system/tokens/components.css";
+@import "../vendor/pto-design-system/css/style.css";
+
+:root {
+  /* Surfaces */
+  --bg:           var(--background);
+  --panel:        var(--background-elevated);
+  --panel-strong: var(--surface-1);
+
+  /* Borders */
+  --line:        var(--border-default);
+  --line-strong: var(--border-strong);
+  --line-subtle: var(--border-subtle);
+
+  /* Foreground */
+  --ink:   var(--foreground);
+  --muted: var(--foreground-muted);
+  --accent: var(--accent);
+
+  /* Brand */
+  /* Graph-specific */
+  --edge:       var(--border-strong);
+  --edge-strong: var(--foreground-secondary);
+  --edge-faint:  var(--border-default);
+  --node-fill:      var(--surface-2);
+  --group-fill:     var(--surface-1);
+  --boundary-fill:  var(--state-selected);
+  --annotation-fill: var(--surface-3);
+  --selected: var(--primary);
+
+  /* Typography */
+  --sans: 'Inter', 'Source Han Sans SC', 'PingFang SC', 'Noto Sans SC', sans-serif;
+  --mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+}
+
+body {
+  min-height: 100vh;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+  background: var(--background);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(14px);
+}
+
+.toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.toolbar-title {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.toolbar-subtitle {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.toolbar-controls {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.toolbar-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.toolbar-field > span {
+  white-space: nowrap;
+}
+
+.toolbar select {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  border-radius: 8px;
+  height: var(--button-height-compact);
+  padding: 0 12px;
+  font-size: 12px;
+  font-family: var(--sans);
+}
+
+.toolbar select {
+  min-width: 170px;
+}
+
+#sampleSelect {
+  min-width: 154px;
+}
+
+.toolbar-home {
+  flex: 0 0 auto;
+}
+
+.toolbar-graph-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+}
+
+.toolbar select:hover {
+  border-color: var(--line-strong);
+}
+
+.segmented-btn {
+  min-width: var(--button-height-compact);
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  min-height: 0;
+  flex: 1;
+}
+
+.workspace.inspector-open {
+  grid-template-columns: minmax(0, 1fr) 320px;
+}
+
+.canvas-panel {
+  min-width: 0;
+  position: relative;
+  border-right: 1px solid var(--line);
+}
+
+.canvas-meta {
+  position: absolute;
+  top: 10px;
+  left: 14px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  pointer-events: none;
+}
+
+.meta-primary {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.meta-secondary {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.canvas-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.graph-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+}
+
+.graph-svg.is-panning {
+  cursor: grabbing;
+}
+
+.empty-state {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: var(--muted);
+  background: var(--background);
+}
+
+.empty-state[hidden] {
+  display: none !important;
+}
+
+.empty-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.empty-copy {
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+.detail-panel {
+  display: none;
+  flex-direction: column;
+  min-width: 0;
+  border-left: 1px solid var(--line);
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  box-shadow: none;
+}
+
+.detail-panel.is-open {
+  display: flex;
+}
+
+.detail-head {
+  border-bottom-color: var(--line);
+}
+
+.detail-head-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.detail-title {
+  font: var(--text-title-2);
+}
+
+.detail-kind {
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.detail-close {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1;
+}
+
+.detail-close:hover {
+  color: var(--ink);
+}
+
+.detail-summary {
+  padding: 14px 16px 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.detail-body {
+  flex: 1;
+  margin: 0;
+  padding: 10px 0 18px;
+  overflow: auto;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink);
+  font-family: var(--sans);
+}
+
+.insp-section {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line-subtle);
+}
+
+.insp-section:last-child {
+  border-bottom: none;
+}
+
+.insp-section-title {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+  margin-bottom: 7px;
+}
+
+.insp-section-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.insp-code {
+  margin: 0 0 6px;
+  padding: 8px 10px;
+  background: var(--panel-strong);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  line-height: 1.6;
+  color: var(--ink);
+  white-space: pre-wrap;
+  word-break: break-all;
+  overflow-x: auto;
+}
+
+.insp-src-ref {
+  font-size: 10px;
+  color: var(--muted);
+  font-family: var(--mono);
+}
+
+.insp-parse-badge {
+  font-size: 11px;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.insp-parse-badge code {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  background: var(--panel-strong);
+  border: 1px solid var(--line);
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+.insp-parse-note {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.insp-row {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  font-size: 12px;
+}
+
+.insp-row-label {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 11px;
+  min-width: 44px;
+}
+
+.insp-row-value {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink);
+  word-break: break-all;
+}
+
+.insp-flow-item {
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.insp-flow-item strong {
+  font-family: var(--mono);
+  font-weight: 600;
+}
+
+.insp-meta {
+  color: var(--muted);
+  font-size: 10.5px;
+}
+
+.edge-label {
+  font-size: 8px;
+  fill: var(--muted);
+  font-family: var(--mono);
+  pointer-events: none;
+}
+
+.node-label {
+  font-size: 12px;
+  fill: var(--ink);
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+.node-subtitle {
+  font-size: 10px;
+  fill: var(--muted);
+  text-anchor: middle;
+}
+
+.group-label {
+  font-size: 12px;
+  fill: var(--ink);
+  font-weight: 700;
+}
+
+.group-subtitle {
+  font-size: 10px;
+  fill: var(--muted);
+}
+
+.graph-title-label {
+  font-size: 18px;
+  font-weight: 700;
+  fill: var(--foreground);
+}
+
+.annotation-label {
+  font-size: 10px;
+  fill: var(--muted);
+}
+
+.annotation-chip {
+  fill: var(--annotation-fill);
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.annotation-chip.is-highlighted,
+.edge-hit.is-selected + .edge-path,
+.node-surface.is-selected,
+.group-surface.is-selected {
+  stroke: var(--selected);
+  stroke-width: 2;
+}
+
+.edge-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 14;
+  cursor: pointer;
+}
+
+.edge-path {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.60);
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  opacity: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.edge-path.is-faint {
+  stroke: rgba(255, 255, 255, 0.46);
+  opacity: 1;
+}
+
+.node-surface,
+.group-surface,
+.toggle-surface {
+  fill: var(--node-fill);
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.group-surface {
+  fill: var(--group-fill);
+  stroke: var(--line-subtle);
+  stroke-width: 1;
+}
+
+.group-surface.stage-attention,
+.node-surface.stage-attention {
+  fill: color-mix(in srgb, var(--success) 20%, var(--surface-2));
+  stroke: color-mix(in srgb, var(--success) 42%, var(--border-default));
+}
+
+.group-surface.stage-csa,
+.node-surface.stage-csa {
+  fill: color-mix(in srgb, var(--warning) 22%, var(--surface-2));
+  stroke: color-mix(in srgb, var(--warning) 44%, var(--border-default));
+}
+
+.group-surface.stage-indexer,
+.node-surface.stage-indexer,
+.group-surface.stage-mlp,
+.node-surface.stage-mlp {
+  fill: color-mix(in srgb, var(--highlight-ub-green-source) 28%, var(--surface-2));
+  stroke: color-mix(in srgb, var(--highlight-ub-green-source) 50%, var(--border-default));
+}
+
+.group-surface.stage-core,
+.node-surface.stage-core,
+.group-surface.stage-compressor,
+.node-surface.stage-compressor {
+  fill: color-mix(in srgb, var(--primary) 28%, var(--surface-2));
+  stroke: color-mix(in srgb, var(--primary) 48%, var(--border-default));
+}
+
+.group-surface.stage-cache,
+.node-surface.stage-cache {
+  fill: color-mix(in srgb, var(--danger) 32%, var(--surface-2));
+  stroke: color-mix(in srgb, var(--danger) 60%, var(--border-default));
+}
+
+.group-surface.stage-state,
+.node-surface.stage-state {
+  fill: color-mix(in srgb, var(--highlight-l0a-violet-source) 26%, var(--surface-2));
+  stroke: color-mix(in srgb, var(--highlight-l0a-violet-source) 52%, var(--border-default));
+}
+
+.group-surface.parent-color-0,
+.node-surface.parent-color-0 {
+  fill: color-mix(in srgb, #3fb7ff 24%, var(--surface-2));
+  stroke: color-mix(in srgb, #3fb7ff 55%, var(--border-default));
+}
+
+.group-surface.parent-color-1,
+.node-surface.parent-color-1 {
+  fill: color-mix(in srgb, #72d56c 24%, var(--surface-2));
+  stroke: color-mix(in srgb, #72d56c 55%, var(--border-default));
+}
+
+.group-surface.parent-color-2,
+.node-surface.parent-color-2 {
+  fill: color-mix(in srgb, #f0b44c 26%, var(--surface-2));
+  stroke: color-mix(in srgb, #f0b44c 58%, var(--border-default));
+}
+
+.group-surface.parent-color-3,
+.node-surface.parent-color-3 {
+  fill: color-mix(in srgb, #b58cff 24%, var(--surface-2));
+  stroke: color-mix(in srgb, #b58cff 56%, var(--border-default));
+}
+
+.group-surface.parent-color-4,
+.node-surface.parent-color-4 {
+  fill: color-mix(in srgb, #48d6c7 24%, var(--surface-2));
+  stroke: color-mix(in srgb, #48d6c7 56%, var(--border-default));
+}
+
+.group-surface.parent-color-5,
+.node-surface.parent-color-5 {
+  fill: color-mix(in srgb, #ff7aa8 22%, var(--surface-2));
+  stroke: color-mix(in srgb, #ff7aa8 54%, var(--border-default));
+}
+
+.group-surface.parent-color-6,
+.node-surface.parent-color-6 {
+  fill: color-mix(in srgb, #95c95a 24%, var(--surface-2));
+  stroke: color-mix(in srgb, #95c95a 55%, var(--border-default));
+}
+
+.group-surface.parent-color-7,
+.node-surface.parent-color-7 {
+  fill: color-mix(in srgb, #ff8d4a 23%, var(--surface-2));
+  stroke: color-mix(in srgb, #ff8d4a 55%, var(--border-default));
+}
+
+.group-surface.parent-color-8,
+.node-surface.parent-color-8 {
+  fill: color-mix(in srgb, #6fa8ff 24%, var(--surface-2));
+  stroke: color-mix(in srgb, #6fa8ff 56%, var(--border-default));
+}
+
+.group-surface.parent-color-9,
+.node-surface.parent-color-9 {
+  fill: color-mix(in srgb, #d1c35a 24%, var(--surface-2));
+  stroke: color-mix(in srgb, #d1c35a 56%, var(--border-default));
+}
+
+.group-surface.parent-color-default,
+.node-surface.parent-color-default {
+  fill: var(--surface-2);
+  stroke: var(--border-default);
+}
+
+.group-frame > .group-surface[class*="parent-color-"] {
+  fill-opacity: 0.3;
+}
+
+.kind-op.stage-csa .group-label,
+.kind-op.stage-attention .group-label,
+.kind-op.stage-indexer .group-label,
+.kind-op.stage-mlp .group-label,
+.kind-op.stage-core .group-label,
+.kind-op.stage-compressor .group-label,
+.kind-op.stage-cache .group-label,
+.kind-op.stage-state .group-label,
+.node-surface.stage-cache + .node-label {
+  fill: var(--foreground);
+}
+
+.toggle-surface {
+  fill: var(--surface-3);
+  cursor: pointer;
+}
+
+.toggle-mark {
+  stroke: var(--muted);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.group-header-band {
+  fill: var(--surface-disabled);
+  pointer-events: none;
+}
+
+.legend-chip {
+  fill: var(--background-elevated);
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.minimap-panel {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 4;
+  width: 220px;
+  padding: 8px;
+  border: 1px solid var(--panel-shell-border);
+  border-radius: var(--panel-shell-radius);
+  background: color-mix(in srgb, var(--panel-shell-bg) 88%, transparent);
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.minimap-svg {
+  width: 204px;
+  height: 132px;
+  display: block;
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--background) 92%, white 3%);
+}
+
+.minimap-node {
+  fill: color-mix(in srgb, var(--foreground) 22%, transparent);
+  stroke: none;
+}
+
+.minimap-group {
+  fill: color-mix(in srgb, var(--primary) 20%, transparent);
+}
+
+.minimap-op {
+  fill: color-mix(in srgb, var(--foreground) 32%, transparent);
+}
+
+.minimap-viewport {
+  fill: color-mix(in srgb, var(--primary) 12%, transparent);
+  stroke: var(--primary);
+  stroke-width: 10;
+  vector-effect: non-scaling-stroke;
+}
+
+.minimap-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.minimap-controls .btn {
+  width: 30px;
+  min-width: 30px;
+  height: 30px;
+  min-height: 30px;
+  padding: 0;
+  font-size: 15px;
+}
+
+@media (max-width: 1100px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-panel {
+    min-height: 220px;
+    border-top: 1px solid var(--line);
+    border-left: 0;
+    border-radius: 0;
+  }
+}
