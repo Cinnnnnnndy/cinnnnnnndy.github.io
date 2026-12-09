@@ -427,9 +427,23 @@ footer code{
             tags: ['HPC', '超节点', 'SuperPoD', '灵衢', '3D 拓扑', 'PTO']
           },
           {
+            no: 'compute-graph-viewer',
+            key: true,
+            view: 'ready',
+            title: 'Compute Graph · 算子与编译可视化工作台',
+            desc: '面向昇腾算子开发、Pass IR 计算图、内存优化与训练/执行泳道的静态可视化工作台集合。',
+            href: './compute-graph-viewer/',
+            thumb: { type: 'svg', kind: 'cgv' },
+            links: [
+              { label: '打开启动页 →', href: './compute-graph-viewer/' },
+              { label: 'Design System', href: './compute-graph-viewer/design-system-preview.html' }
+            ],
+            tags: ['Compute Graph', 'Pass IR', '算子开发', 'Profiling', 'PTO', 'Swimlane']
+          },
+          {
             no: 'hpc-topology-node',
             key: false,
-            view: 'doc',
+            view: 'ready',
             title: 'HPC 3D 硬件图元库',
             desc: '面向昇腾超节点的 13 类 Three.js 硬件图元几何构建器与状态下钻淡着色组件规范。',
             href: './hpc-topology-node/',
@@ -438,12 +452,12 @@ footer code{
               { label: '打开启动页 →', href: './hpc-topology-node/' },
               { label: '硬件图元合并库', href: './hpc-topology-node/硬件图元库.dc.html' }
             ],
-            tags: ['Three.js', '硬件图元', '3D 组件', 'PTO', '公开开源']
+            tags: ['Three.js', '硬件图元', '3D 组件', 'PTO']
           },
           {
             no: 'bus-wiring',
             key: false,
-            view: 'doc',
+            view: 'ready',
             title: 'Bus Wiring 流动连线 Pattern',
             desc: '从仿真调试视图抽离的项目无关 React + R3F 彩色流动连线模块，支持分层走线与逐根交互高亮。',
             href: './bus-wiring/',
@@ -452,7 +466,7 @@ footer code{
               { label: '打开启动页 →', href: './bus-wiring/' },
               { label: '连线样式 Pattern', href: './bus-wiring/连线样式-pattern.html' }
             ],
-            tags: ['R3F', 'Three.js', 'Shader', '流动连线', 'Pattern', '公开开源']
+            tags: ['R3F', 'Three.js', 'Shader', '流动连线', 'Pattern']
           }
         ]
       },
@@ -465,7 +479,7 @@ footer code{
           {
             no: 'ai-coding-workflow-research',
             key: false,
-            view: 'doc',
+            view: 'ready',
             title: 'AI Coding 工作流协同调研',
             desc: '从后端代码与规格出发，反向推导产品文档、设计检查并生成工程化前端代码的协同交付研究。',
             href: './ai-coding-workflow-research/',
@@ -474,12 +488,12 @@ footer code{
               { label: '打开启动页 →', href: './ai-coding-workflow-research/' },
               { label: '阶段对比', href: './ai-coding-workflow-research/stage-comparison.html' }
             ],
-            tags: ['AI Coding', '协同交付', 'Backend-to-Design', '工作流', '公开开源']
+            tags: ['AI Coding', '协同交付', 'Backend-to-Design', '工作流']
           },
           {
             no: 'Career',
             key: false,
-            view: 'doc',
+            view: 'ready',
             title: '工作梳理与方法 Skills',
             desc: '在手业务全景图及规划汇报写作、Keynote 精修、高老师视角审视、UX 目标与竞品分析 Skills 集合。',
             href: './Career/',
@@ -488,7 +502,7 @@ footer code{
               { label: '打开启动页 →', href: './Career/' },
               { label: '在手业务全景图', href: './Career/业务全景图/在手业务全景图.html' }
             ],
-            tags: ['业务全景图', '规划汇报', 'Skills', 'UX 目标', '竞品分析', '公开开源']
+            tags: ['业务全景图', '规划汇报', 'Skills', 'UX 目标', '竞品分析']
           }
         ]
       },
@@ -501,16 +515,15 @@ footer code{
           {
             no: 'look-and-feel',
             key: false,
-            view: 'doc',
+            view: 'ready',
             title: 'Look & Feel · 设计素材库',
             desc: '收集日常看到的好设计，逐条拆解视觉要点与交互设计点，并定期横向归纳沉淀规律。',
             href: './look-and-feel/',
             thumb: { type: 'image', src: './thumbs/look-and-feel.jpg' },
             links: [
-              { label: '打开启动页 →', href: './look-and-feel/' },
-              { label: 'GitHub 仓库', href: 'https://github.com/Cinnnnnnndy/look-and-feel', ext: true }
+              { label: '打开启动页 →', href: './look-and-feel/' }
             ],
-            tags: ['Look & Feel', '设计灵感', '交互拆解', '视觉规范', '公开开源']
+            tags: ['Look & Feel', '设计灵感', '交互拆解', '视觉规范']
           }
         ]
       }
@@ -518,6 +531,25 @@ footer code{
   };
 
   var SVG_THUMBS = {
+    cgv: '<svg viewBox="0 0 640 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
+      + '<rect width="640" height="320" fill="#151821"/>'
+      + '<g opacity=".18" stroke="#7F55D4" stroke-width="1"><path d="M0 80H640M0 160H640M0 240H640M160 0V320M320 0V320M480 0V320"/></g>'
+      + '<g fill="none" stroke-width="2" stroke-linecap="round">'
+      + '<path d="M180 96 C230 96,240 160,292 160" stroke="#7F55D4"/>'
+      + '<path d="M180 224 C230 224,240 160,292 160" stroke="#5D7CC6"/>'
+      + '<path d="M404 160 C446 160,454 104,492 104" stroke="#2FE6C8"/>'
+      + '<path d="M404 160 C446 160,454 216,492 216" stroke="#FFAA3B"/></g>'
+      + '<g fill="#202534" stroke-width="1.5">'
+      + '<rect x="64" y="68" width="116" height="56" rx="10" stroke="#7F55D4"/>'
+      + '<rect x="64" y="196" width="116" height="56" rx="10" stroke="#5D7CC6"/>'
+      + '<rect x="292" y="122" width="112" height="76" rx="12" stroke="#A06BF5"/>'
+      + '<rect x="492" y="76" width="96" height="56" rx="10" stroke="#2FE6C8"/>'
+      + '<rect x="492" y="188" width="96" height="56" rx="10" stroke="#FFAA3B"/></g>'
+      + '<g fill="#DFE1E5" font-family="monospace" font-size="11" text-anchor="middle">'
+      + '<text x="122" y="100">Pass IR</text><text x="122" y="228">Tensor / Mem</text>'
+      + '<text x="348" y="156" font-weight="700">Compute</text><text x="348" y="174" fill="#9DA0A8">Graph Fusion</text>'
+      + '<text x="540" y="108">Swimlane</text><text x="540" y="220">PMU / Tiling</text></g></svg>',
+
     node: '<svg viewBox="0 0 640 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
       + '<rect width="640" height="320" fill="#181B22"/>'
       + '<g opacity=".22" stroke="#588CF3" stroke-width="1">'
