@@ -1610,24 +1610,44 @@ html, body, .nx-viewport { background: var(--nx-stage); }
 }
 .nx-cards-stage { padding: 0 10px 10px; }
 .nx-card {
-  background: var(--nx-slab);
-  backdrop-filter: var(--nx-blur);
-  -webkit-backdrop-filter: var(--nx-blur);
+  position: relative;
+  background: transparent;
   border: 0;
   border-radius: var(--radius-inner);
-  box-shadow: var(--nx-slab-shadow);
+  box-shadow: var(--nx-slab-drop);
+}
+.nx-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: var(--nx-slab-rim);
+  pointer-events: none;
+  z-index: 6;
+}
+.nx-app #left-splitter,
+.nx-app #left-splitter:hover,
+.nx-app #left-splitter.is-dragging {
+  width: 0;
+  background: transparent;
+  box-shadow: none;
 }
 .nx-card-ide.is-collapsed { background: var(--nx-fog-solid); backdrop-filter: none; }
 .nx-sidebar,
 .nx-right-stripe,
 .nx-card-ide__foot {
   background: var(--nx-fog);
+  backdrop-filter: var(--nx-blur);
+  -webkit-backdrop-filter: var(--nx-blur);
   border: 0;
 }
 .nx-center,
 .nx-center__head,
 .nx-right,
-.nx-right .de-code-editor,
+.nx-right .de-code-editor {
+  background: var(--nx-slab);
+  border: 0;
+}
 .nx-tabbar,
 .nx-pane__bar,
 .nx-subagent-head {
@@ -1701,10 +1721,13 @@ html, body, .nx-viewport { background: var(--nx-stage); }
   .nx-sidebar { background: var(--nx-fog); }
 }
 @supports not (backdrop-filter: blur(1px)) {
-  .nx-card { background: var(--nx-slab-solid); }
+  .nx-center,
+  .nx-center__head,
+  .nx-right,
+  .nx-right .de-code-editor { background: var(--nx-slab-solid); }
   .nx-sidebar,
   .nx-right-stripe,
-  .nx-card-ide__foot { background: var(--nx-fog-solid); }
+  .nx-card-ide__foot { background: var(--nx-fog-solid); backdrop-filter: none; }
   .nx-device-combo,
   .de-titlebar__pill,
   .nx-composer-wrap .de-composer,
@@ -1712,10 +1735,13 @@ html, body, .nx-viewport { background: var(--nx-stage); }
   .nx-tabs-popover { background: var(--nx-liquid-solid); }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .nx-card { background: var(--nx-slab-solid); backdrop-filter: none; }
+  .nx-center,
+  .nx-center__head,
+  .nx-right,
+  .nx-right .de-code-editor { background: var(--nx-slab-solid); }
   .nx-sidebar,
   .nx-right-stripe,
-  .nx-card-ide__foot { background: var(--nx-fog-solid); }
+  .nx-card-ide__foot { background: var(--nx-fog-solid); backdrop-filter: none; }
   .nx-device-combo,
   .de-titlebar__pill,
   .nx-composer-wrap .de-composer,
@@ -1948,7 +1974,7 @@ html, body, .nx-viewport { background: var(--nx-stage); }
 </style>
 </head>
 <body>
-<div class="nx-viewport" id="ide-root" data-system="harmony" data-theme="dark" data-visual-dir="liquid-spatial">
+<div class="nx-viewport" id="ide-root" data-system="harmony" data-theme="light" data-visual-dir="liquid-spatial">
 <section class="de-window nx-app nx-shell-frame" id="shell-frame">
 
   <!-- 1. 外层框架大卡片顶栏 -->
@@ -2035,7 +2061,7 @@ html, body, .nx-viewport { background: var(--nx-stage); }
         <span class="de-dot-status" data-tone="warn"></span>
         <span>2 待确认</span>
       </button>
-      <button type="button" class="de-button de-button--secondary de-button--s" id="btn-toggle-theme">浅色</button>
+      <button type="button" class="de-button de-button--secondary de-button--s" id="btn-toggle-theme">深色</button>
     </div>
 
     <div class="de-window__controls" aria-hidden="true">

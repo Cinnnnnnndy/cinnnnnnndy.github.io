@@ -337,7 +337,7 @@ window.DEVECO_CATALOG = {
           ],
           tags: ['8.0', '精密仪表', '温润静默', '冷静双岛', '空间光感', '任务主浮岛'],
           note: '默认打开任务主浮岛。底部链接进入另外四个方向和色阶规范',
-          thumb: { type: 'image', src: 'site/thumbs/39-next-ide-task-island.jpg?v=20261210h' },
+          thumb: { type: 'image', src: 'site/thumbs/39-next-ide-task-island.jpg?v=20261210i' },
         },
       ],
     },

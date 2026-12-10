@@ -1538,7 +1538,13 @@ html, body, .nx-viewport { background: var(--nx-stage); }
 .nx-viewport { padding: 12px; }
 .nx-shell-frame { background: var(--nx-s0); }
 .nx-shell-titlebar,
-.nx-shell-frame > .de-titlebar,
+.nx-shell-frame > .de-titlebar {
+  background: var(--nx-s0);
+  border-bottom: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
 .nx-center__head,
 .nx-tabbar,
 .nx-pane__bar,
@@ -1546,7 +1552,6 @@ html, body, .nx-viewport { background: var(--nx-stage); }
   background: var(--nx-glass);
   backdrop-filter: var(--nx-glass-blur);
   -webkit-backdrop-filter: var(--nx-glass-blur);
-  box-shadow: var(--nx-glass-edge);
   border-bottom: 1px solid var(--nx-line);
 }
 .nx-shell-frame.nx-app {
@@ -1555,15 +1560,32 @@ html, body, .nx-viewport { background: var(--nx-stage); }
   box-shadow: var(--nx-device-shadow);
 }
 .nx-card {
+  position: relative;
   background: var(--nx-s2);
   border: 1px solid var(--nx-line-strong);
   border-radius: var(--radius-inner);
+  box-shadow: none;
+}
+.nx-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
   box-shadow: var(--nx-rim-top);
+  pointer-events: none;
+  z-index: 6;
 }
 .nx-card-ide.is-collapsed { background: var(--nx-s1); }
 .nx-sidebar {
   background: var(--nx-s1);
-  border-right: 0;
+  border-right: 1px solid var(--nx-line);
+}
+.nx-app #left-splitter,
+.nx-app #left-splitter:hover,
+.nx-app #left-splitter.is-dragging {
+  width: 0;
+  background: transparent;
+  box-shadow: none;
 }
 .nx-center { background: var(--nx-s2); }
 .nx-right,
@@ -1571,11 +1593,11 @@ html, body, .nx-viewport { background: var(--nx-stage); }
 .nx-code-tabs .de-tab[data-selected="true"] { background: var(--nx-s2); }
 .nx-right-stripe {
   background: var(--nx-s1);
-  border-left: 0;
+  border-left: 1px solid var(--nx-line);
 }
 .nx-card-ide__foot {
   background: var(--nx-s1);
-  border-top: 0;
+  border-top: 1px solid var(--nx-line);
 }
 .nx-mode-card,
 .nx-template-card,
@@ -1642,8 +1664,6 @@ html, body, .nx-viewport { background: var(--nx-stage); }
   .nx-sidebar { background: var(--nx-s1); }
 }
 @supports not (backdrop-filter: blur(1px)) {
-  .nx-shell-titlebar,
-  .nx-shell-frame > .de-titlebar,
   .nx-center__head,
   .nx-tabbar,
   .nx-pane__bar,
@@ -1652,8 +1672,6 @@ html, body, .nx-viewport { background: var(--nx-stage); }
   .nx-tabs-popover { background: var(--nx-s1); }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .nx-shell-titlebar,
-  .nx-shell-frame > .de-titlebar,
   .nx-center__head,
   .nx-tabbar,
   .nx-pane__bar,
@@ -1886,7 +1904,7 @@ html, body, .nx-viewport { background: var(--nx-stage); }
 </style>
 </head>
 <body>
-<div class="nx-viewport" id="ide-root" data-system="harmony" data-theme="dark" data-visual-dir="smoked-console">
+<div class="nx-viewport" id="ide-root" data-system="harmony" data-theme="light" data-visual-dir="smoked-console">
 <section class="de-window nx-app nx-shell-frame" id="shell-frame">
 
   <!-- 1. 外层框架大卡片顶栏 -->
@@ -1973,7 +1991,7 @@ html, body, .nx-viewport { background: var(--nx-stage); }
         <span class="de-dot-status" data-tone="warn"></span>
         <span>2 待确认</span>
       </button>
-      <button type="button" class="de-button de-button--secondary de-button--s" id="btn-toggle-theme">浅色</button>
+      <button type="button" class="de-button de-button--secondary de-button--s" id="btn-toggle-theme">深色</button>
     </div>
 
     <div class="de-window__controls" aria-hidden="true">

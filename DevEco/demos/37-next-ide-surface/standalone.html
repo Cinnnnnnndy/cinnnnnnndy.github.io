@@ -1097,7 +1097,11 @@
   --radius-outer: 16px;
   --nx-inset: 0px;
   --radius-inner: calc(var(--radius-outer) - var(--nx-inset));
+  --nx-line: rgb(255 255 255 / 12%);
   --nx-glass-blur: blur(20px) saturate(140%);
+}
+[data-visual-dir="precision-dark"][data-theme="light"] {
+  --nx-line: rgb(15 23 42 / 12%);
 }
 [data-visual-dir="tactile-minimal"] {
   --radius-outer: 16px;
@@ -1151,13 +1155,15 @@
   --radius-outer: 22px;
   --nx-inset: 10px;
   --radius-inner: calc(var(--radius-outer) - var(--nx-inset));
-  --nx-slab: rgb(24 28 37 / 66%);
-  --nx-slab-solid: #181c25;
-  --nx-fog: rgb(10 13 20 / 42%);
+  --nx-slab: rgb(23 25 32 / 94%);
+  --nx-slab-solid: #171920;
+  --nx-fog: rgb(18 22 32 / 46%);
   --nx-fog-solid: #12151e;
-  --nx-liquid: rgb(36 42 56 / 64%);
-  --nx-liquid-solid: #242a38;
-  --nx-slab-shadow: inset 0 1px 0 rgb(255 255 255 / 26%), inset 0 0 0 1px rgb(255 255 255 / 11%), 0 16px 40px rgb(0 0 0 / 48%);
+  --nx-liquid: rgb(35 39 49 / 86%);
+  --nx-liquid-solid: #232731;
+  --nx-slab-drop: 0 16px 40px rgb(0 0 0 / 48%);
+  --nx-slab-rim: inset 0 1px 0 rgb(255 255 255 / 24%), inset 0 0 0 1px rgb(255 255 255 / 11%);
+  --nx-slab-shadow: var(--nx-slab-rim), var(--nx-slab-drop);
   --nx-blur: blur(32px) saturate(180%);
   --nx-liquid-blur: blur(24px) saturate(170%);
   --nx-glass: var(--nx-liquid);
@@ -1167,13 +1173,15 @@
   --nx-drawer-bg: rgb(18 22 30 / 96%);
 }
 [data-visual-dir="liquid-spatial"][data-theme="light"] {
-  --nx-slab: rgb(255 255 255 / 66%);
+  --nx-slab: rgb(255 255 255 / 95%);
   --nx-slab-solid: #ffffff;
-  --nx-fog: rgb(228 235 245 / 50%);
+  --nx-fog: rgb(238 244 252 / 52%);
   --nx-fog-solid: #e4ebf5;
-  --nx-liquid: rgb(255 255 255 / 80%);
-  --nx-liquid-solid: #ffffff;
-  --nx-slab-shadow: inset 0 1px 0 rgb(255 255 255 / 98%), inset 0 0 0 1px rgb(255 255 255 / 68%), 0 14px 36px rgb(15 23 42 / 9%);
+  --nx-liquid: rgb(244 247 252 / 92%);
+  --nx-liquid-solid: #f4f7fc;
+  --nx-slab-drop: 0 14px 36px rgb(15 23 42 / 9%);
+  --nx-slab-rim: inset 0 1px 0 rgb(255 255 255 / 96%), inset 0 0 0 1px rgb(255 255 255 / 68%);
+  --nx-slab-shadow: var(--nx-slab-rim), var(--nx-slab-drop);
   --nx-glass: var(--nx-liquid);
   --nx-card-shadow: var(--nx-slab-shadow);
   --nx-elev-shadow: var(--nx-slab-shadow);
@@ -1192,7 +1200,9 @@
   --nx-sink: #15171c;
   --nx-fog: #15171c;
   --nx-glass-blur: blur(24px) saturate(140%);
-  --nx-island-shadow: inset 0 1px 0 rgb(255 255 255 / 16%), 0 18px 44px rgb(0 0 0 / 54%);
+  --nx-island-drop: 0 18px 44px rgb(0 0 0 / 54%);
+  --nx-island-rim: inset 0 1px 0 rgb(255 255 255 / 16%);
+  --nx-island-shadow: var(--nx-island-rim), var(--nx-island-drop);
 }
 [data-visual-dir="task-island"][data-theme="light"] {
   --nx-s0: #dde2ec;
@@ -1203,7 +1213,9 @@
   --nx-island-solid: #ffffff;
   --nx-sink: #f6f8fb;
   --nx-fog: #edf1f7;
-  --nx-island-shadow: inset 0 1px 0 rgb(255 255 255 / 96%), 0 14px 38px rgb(15 23 42 / 10%);
+  --nx-island-drop: 0 14px 38px rgb(15 23 42 / 10%);
+  --nx-island-rim: inset 0 1px 0 rgb(255 255 255 / 96%);
+  --nx-island-shadow: var(--nx-island-rim), var(--nx-island-drop);
 }
 [data-system="harmony"][data-visual-dir] {
   --surface-level-0: var(--nx-s0);
@@ -6618,24 +6630,44 @@ html, body, .nx-viewport { background: var(--nx-stage); }
 }
 .nx-cards-stage { padding: 0 10px 10px; }
 .nx-card {
-  background: var(--nx-slab);
-  backdrop-filter: var(--nx-blur);
-  -webkit-backdrop-filter: var(--nx-blur);
+  position: relative;
+  background: transparent;
   border: 0;
   border-radius: var(--radius-inner);
-  box-shadow: var(--nx-slab-shadow);
+  box-shadow: var(--nx-slab-drop);
+}
+.nx-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: var(--nx-slab-rim);
+  pointer-events: none;
+  z-index: 6;
+}
+.nx-app #left-splitter,
+.nx-app #left-splitter:hover,
+.nx-app #left-splitter.is-dragging {
+  width: 0;
+  background: transparent;
+  box-shadow: none;
 }
 .nx-card-ide.is-collapsed { background: var(--nx-fog-solid); backdrop-filter: none; }
 .nx-sidebar,
 .nx-right-stripe,
 .nx-card-ide__foot {
   background: var(--nx-fog);
+  backdrop-filter: var(--nx-blur);
+  -webkit-backdrop-filter: var(--nx-blur);
   border: 0;
 }
 .nx-center,
 .nx-center__head,
 .nx-right,
-.nx-right .de-code-editor,
+.nx-right .de-code-editor {
+  background: var(--nx-slab);
+  border: 0;
+}
 .nx-tabbar,
 .nx-pane__bar,
 .nx-subagent-head {
@@ -6709,10 +6741,13 @@ html, body, .nx-viewport { background: var(--nx-stage); }
   .nx-sidebar { background: var(--nx-fog); }
 }
 @supports not (backdrop-filter: blur(1px)) {
-  .nx-card { background: var(--nx-slab-solid); }
+  .nx-center,
+  .nx-center__head,
+  .nx-right,
+  .nx-right .de-code-editor { background: var(--nx-slab-solid); }
   .nx-sidebar,
   .nx-right-stripe,
-  .nx-card-ide__foot { background: var(--nx-fog-solid); }
+  .nx-card-ide__foot { background: var(--nx-fog-solid); backdrop-filter: none; }
   .nx-device-combo,
   .de-titlebar__pill,
   .nx-composer-wrap .de-composer,
@@ -6720,10 +6755,13 @@ html, body, .nx-viewport { background: var(--nx-stage); }
   .nx-tabs-popover { background: var(--nx-liquid-solid); }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .nx-card { background: var(--nx-slab-solid); backdrop-filter: none; }
+  .nx-center,
+  .nx-center__head,
+  .nx-right,
+  .nx-right .de-code-editor { background: var(--nx-slab-solid); }
   .nx-sidebar,
   .nx-right-stripe,
-  .nx-card-ide__foot { background: var(--nx-fog-solid); }
+  .nx-card-ide__foot { background: var(--nx-fog-solid); backdrop-filter: none; }
   .nx-device-combo,
   .de-titlebar__pill,
   .nx-composer-wrap .de-composer,
@@ -7013,7 +7051,7 @@ html, body, .nx-viewport { background: var(--nx-stage); }
 <symbol id="sa-grad-6" viewBox="0 0 24 24"><g transform="translate(0.6,1.2)" opacity=".13"><circle cx="12" cy="12" r="7.2" fill="none" stroke="#10B981" stroke-width="3.6" stroke-dasharray="7.5 3.8"/><rect x="9.1" y="9.1" width="5.8" height="5.8" rx="1.6" transform="rotate(45 12 12)" fill="#10B981"/></g><g filter="url(#sa-bevel)"><circle cx="12" cy="12" r="7.2" fill="none" stroke="url(#sa-r6)" stroke-width="3.6" stroke-dasharray="7.5 3.8"/><rect x="9.1" y="9.1" width="5.8" height="5.8" rx="1.6" transform="rotate(45 12 12)" fill="url(#sa-r6)"/></g><circle cx="11.2" cy="10.8" r="1.2" fill="#ECFDF5" opacity=".75"/></symbol>
 <symbol id="sa-grad-8" viewBox="0 0 24 24"><path d="M7.2 15.7 14.9 8a3.8 3.8 0 1 1 5.4 5.4l-7.7 7.7a5 5 0 0 1-5.4-5.4Z" fill="#8B5CF6" opacity=".13"/><g filter="url(#sa-bevel)"><path d="M6.5 14.5 14.2 6.8a3.8 3.8 0 1 1 5.4 5.4l-7.7 7.7a5 5 0 0 1-5.4-5.4Z" fill="url(#sa-r8)" opacity=".72"/><circle cx="15.8" cy="9.2" r="4" fill="url(#sa-r8)"/></g><ellipse cx="14.6" cy="7.9" rx="1.6" ry="1" transform="rotate(-35 14.6 7.9)" fill="url(#sa-shine)"/></symbol>
 </defs></svg>
-<div class="nx-viewport" id="ide-root" data-system="harmony" data-theme="dark" data-visual-dir="liquid-spatial">
+<div class="nx-viewport" id="ide-root" data-system="harmony" data-theme="light" data-visual-dir="liquid-spatial">
 <section class="de-window nx-app nx-shell-frame" id="shell-frame">
 
   <!-- 1. 外层框架大卡片顶栏 -->
@@ -7100,7 +7138,7 @@ html, body, .nx-viewport { background: var(--nx-stage); }
         <span class="de-dot-status" data-tone="warn"></span>
         <span>2 待确认</span>
       </button>
-      <button type="button" class="de-button de-button--secondary de-button--s" id="btn-toggle-theme">浅色</button>
+      <button type="button" class="de-button de-button--secondary de-button--s" id="btn-toggle-theme">深色</button>
     </div>
 
     <div class="de-window__controls" aria-hidden="true">
