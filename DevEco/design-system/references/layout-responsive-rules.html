@@ -206,18 +206,18 @@ li strong { color: var(--fg); }
   <section class="section" id="tonal-surface">
     <h2>七、五视觉方向：色阶与玻璃材质策略</h2>
     <p>五个 8.0 框架都坐在带边框的设备大卡片里。视口展示底 Dark <code>#050608</code>、Light <code>#D6DBE3</code>，和设备壳分开。Dark 阶：S0 <code>#0A0B0E</code>，S1 <code>#121418</code>，S2 <code>#1B1D23</code>，S3 <code>#252830</code>，S4 <code>#313540</code>。Light：S0 <code>#E5E8EE</code>，S1 <code>#F0F2F6</code>，S2 <code>#FFFFFF</code>，S3 <code>#F6F8FB</code>，S4 <code>#E7EBF0</code>。顶栏在 S0，不画通栏底边。工具顶栏单行 40px；&lt; 1200px 初始化自动收起左栏。同心圆角 <code>--radius-inner: calc(var(--radius-outer) - var(--nx-inset))</code>。</p>
-    <h3>精密仪表 · V1 <code>precision-dark</code></h3>
-    <p>设备外圆角 16px。卡内四栏用 1px 发丝线分开。顶栏 S0，导航 S1，主画布 S2，工具子卡 S3。玻璃只在浮层。</p>
-    <h3>温润静默 · V1-Surface <code>tactile-minimal</code></h3>
-    <p>同样的设备边框，卡内没有割线。微暖色阶 Dark S0 <code>#12100E</code> 到 S4 <code>#3A342D</code>，Light S0 <code>#E8E2D7</code>、主画布 <code>#FAF7F0</code>、子卡白。柔雾 <code>blur(14px)</code>。</p>
-    <h3>冷静双岛 · V2 <code>smoked-console</code></h3>
-    <p>设备壳 S0（Dark <code>#07080B</code> / Light <code>#DCE1EA</code>），圆角 20px。左 Code 卡和右 IDE 卡圆角 10px，沟槽 10px，描边带顶光。顶栏和页签是烟熏玻璃 <code>blur(20px)</code> + 1px 底线。</p>
-    <h3>空间光感 · V3 <code>liquid-spatial</code></h3>
-    <p>设备壳 22px，三点冷银/微青/柔紫光域渐变，给磨砂卡做真实背光。双卡不画实线，沟槽 10px，圆角 12px。Dark 主卡 <code>rgb(24 28 37 / 66%)</code>，<code>blur(32px) saturate(180%)</code>，顶缘亮边 26%。</p>
-    <h3>任务主浮岛 · V4 <code>task-island</code></h3>
-    <p>设备壳是调度底，左侧 Sessions 和最右工具条留在壳上左右托举。前景主浮岛圆角 16px，收拢对话、右侧工具画布（<code>#15171C</code> / <code>#F6F8FB</code> + 1px 细线）和内置底栏。</p>
-    <h3>右侧 6 视角</h3>
-    <p>工具按钮固定 32×32。常态、在线和可优化项不显示状态点。失败和后台运行各留一颗 6px 圆点，贴在按钮右下角，不压住 16px 图标。顶栏只保留「待确认」这一处需要人处理的提示。</p>
+    <h3>经纬 · V1 <code>precision-dark</code></h3>
+    <p>设备外圆角 16px，默认浅色。顶栏底边与卡内四栏统一以 1px 发丝线（<code>12%</code>）贯通分隔。顶栏 S0，导航 S1，主画布 S2，工具子卡 S3。</p>
+    <h3>素笺 · V1-Surface <code>tactile-minimal</code></h3>
+    <p>复古人文无界四栏，去除了刺目暖黄。Light 采用素纸浅石（S0 <code>#EDEBE6</code>、主画布 <code>#FAF9F6</code>、子卡纯白）；Dark 为温和微暖石墨（S0 <code>#141413</code> 到 S4 <code>#393732</code>），主标题配人文衬线字体。</p>
+    <h3>棱境 · V2 <code>smoked-console</code></h3>
+    <p>设备壳 S0（Dark <code>#07080B</code> / Light <code>#DCE1EA</code>），圆角 20px，顶栏不加通栏底线。左 Code 卡与右 IDE 卡圆角 10px，沟槽 10px，卡内侧栏、Stripe 与底栏保持 1px 分割线。</p>
+    <h3>光域 · V3 <code>liquid-spatial</code></h3>
+    <p>设备壳 22px，三点冷银/微青/柔紫光域背光。侧栏、44px Stripe 与底栏采用半透毛玻璃（<code>blur(32px) saturate(180%)</code>），对话主区与右侧工作区保持高不透明实心面（Dark 94% / Light 95%），连续 <code>::after</code> 顶光边无断续感。</p>
+    <h3>聚屿 · V4 <code>task-island</code></h3>
+    <p>设备壳与左侧 Sessions 同归 S0 调度底，外层顶栏保留完整设备、运行与 DevEco 右上角工具条；前景任务主浮岛圆角 16px，右侧内嵌圆角 12px 独立 IDE 卡片（包入 6 视角工作画布、44px 工具条与专属底栏）。</p>
+    <h3>顶栏工具链、设置弹窗与右侧 6 视角</h3>
+    <p>5 套方案均以浅色为默认态。顶栏右侧与真实 DevEco Studio 对齐（右栏开关、同步工程、项目结构、账号、全局搜索、铃铛通知与设置）；主题切换及模型 / MCP / 技能 / 智能体均收纳于设置弹窗，左栏仅保留「新建对话」与会话列表。</p>
   </section>
 </main>
 

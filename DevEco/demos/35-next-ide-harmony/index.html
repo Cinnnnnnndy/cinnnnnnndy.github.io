@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DevEco Next-Gen · 鸿蒙原生设计系统（HDesign 2.0）框架 Demo</title>
-<meta name="description" content="精密仪表（Precision Instrument）。关键词：克制、精密栅格、高信噪比、零干扰。工具隐身于秩序之中，把 100% 的视觉带宽还给代码与决策。全铺贴边四栏，冷炭黑，1px 发丝线，玻璃只出现在浮层。">
+<title>DevEco Next-Gen V1 · 经纬（HDesign 2.0）</title>
+<meta name="description" content="经纬（Precision Grid）。关键词：理性栅格、发丝线秩序、高信噪比、零干扰。工具隐身于秩序之中，把视觉带宽还给代码与决策。">
 <link rel="stylesheet" href="../../design-system/tokens/index.css?v=20261210f">
 <style>
-/* V1 · 精密仪表 Precision Instrument
-   克制 · 精密栅格 · 高信噪比 · 零干扰
-   工具隐身于秩序之中，把 100% 的视觉带宽还给代码与决策。 */
+/* V1 · 经纬 Precision Grid
+   理性栅格 · 发丝线秩序 · 高信噪比 · 零干扰
+   工具隐身于秩序之中，把视觉带宽还给代码与决策。 */
 html, body {
   margin: 0;
   padding: 0;
@@ -689,17 +689,6 @@ html, body {
   gap: 18px;
   padding: 28px 24px;
   text-align: center;
-}
-
-.nx-center__welcome::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(var(--text-tertiary) 1px, transparent 1px);
-  background-size: 16px 16px;
-  -webkit-mask-image: radial-gradient(ellipse 64% 66% at 50% 48%, rgb(0 0 0 / 45%) 10%, transparent 78%);
-  mask-image: radial-gradient(ellipse 64% 66% at 50% 48%, rgb(0 0 0 / 45%) 10%, transparent 78%);
-  pointer-events: none;
 }
 
 .nx-center__welcome > * {
@@ -1704,6 +1693,7 @@ html, body, .nx-viewport { background: var(--nx-stage); }
 }
 .nx-config-mask[hidden] { display: none; }
 .nx-side-drawer:not([hidden]),
+.nx-config-dialog:not([hidden]),
 .nx-device-manager:not([hidden]) {
   position: fixed;
   z-index: 80;
@@ -1778,6 +1768,132 @@ html, body, .nx-viewport { background: var(--nx-stage); }
     border-right: 1px solid var(--nx-line-strong);
     box-shadow: 14px 0 40px rgb(0 0 0 / 50%);
   }
+}
+
+
+.nx-tb-notif { position: relative; }
+.nx-tb-dot {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--status-warn, #e5a00d);
+  pointer-events: none;
+}
+.nx-config-dialog[hidden] { display: none; }
+.nx-settings-tabs { width: 100%; margin-bottom: 12px; }
+.nx-settings-tabs .de-segmented__item { flex: 1; text-align: center; }
+.nx-settings-pane[hidden] { display: none; }
+.nx-settings-pane { display: flex; flex-direction: column; gap: 8px; }
+.nx-settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-item, 8px);
+  background: var(--nx-s2, var(--surface-window));
+  border: 1px solid var(--nx-line, var(--line));
+  font-size: 13px;
+  color: var(--text-primary);
+}
+.nx-center { position: relative; }
+.nx-center > :not(.nx-dot-letters) { position: relative; z-index: 1; }
+.nx-dot-letters {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  color: rgb(255 255 255 / 17%);
+  transition: opacity 200ms ease;
+}
+[data-theme="light"] .nx-dot-letters { color: rgb(15 23 42 / 14%); }
+.nx-center.is-welcome .nx-dot-letters { opacity: 1; }
+.nx-center.is-welcome { justify-content: center; }
+.nx-center.is-welcome::before { display: none; }
+.nx-center.is-welcome .nx-center__welcome {
+  flex: 0 0 auto;
+  padding: 0 24px 36px;
+}
+.nx-center.is-welcome .nx-composer-wrap {
+  padding: 0 24px 20px;
+}
+.nx-welcome-title {
+  font-family: "Iowan Old Style", "New York", Georgia, "Times New Roman", serif;
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+.nx-welcome-sub {
+  font-size: 13.5px;
+  letter-spacing: 0.01em;
+}
+.nx-hero-chips {
+  display: none;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.nx-center.is-welcome .nx-hero-chips { display: flex; }
+.nx-hero-chips .de-chip {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  background: var(--nx-s3, var(--surface-field));
+  border: 1px solid var(--nx-line, var(--line));
+  color: var(--text-primary);
+}
+.nx-composer-wrap .de-composer {
+  border-radius: 12px;
+  min-height: 112px;
+  padding: 12px 14px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.nx-composer-wrap .de-composer__input {
+  min-height: 48px;
+  line-height: 1.5;
+}
+.nx-composer-wrap .de-composer__bar-left { gap: 10px; }
+.nx-token-ring { width: 15px; height: 15px; }
+.nx-send-round {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  border-radius: 50%;
+}
+.nx-app .nx-send-round[data-empty="true"] {
+  background: var(--nx-s4, var(--surface-field));
+  color: var(--text-tertiary);
+}
+.nx-composer-wrap .de-composer__disclaimer {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  padding: 10px 0 4px;
+}
+.de-composer__ctx[hidden] { display: none; }
+.nx-composer-wrap .de-context-pill {
+  background: transparent;
+  border: 0;
+  padding: 0 4px;
+}
+.nx-center.is-welcome #token-pct { display: none; }
+.nx-disc-link {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
 }
 
 </style>
@@ -1866,11 +1982,25 @@ html, body, .nx-viewport { background: var(--nx-stage); }
       <button type="button" class="de-icon-button de-icon-button--s" id="btn-toggle-right" aria-pressed="true" title="收起 / 展开右侧工作画布" aria-label="切换右侧工作画布">
         <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-调优-ic-ide-layout-right"/></svg>
       </button>
-      <button type="button" class="de-titlebar__pill" id="btn-notif-center">
-        <span class="de-dot-status" data-tone="warn"></span>
-        <span>2 待确认</span>
+      <button type="button" class="de-icon-button de-icon-button--s" id="btn-tb-sync" title="同步工程" aria-label="同步工程">
+        <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-sync"/></svg>
       </button>
-      <button type="button" class="de-button de-button--secondary de-button--s" id="btn-toggle-theme">深色</button>
+      <button type="button" class="de-icon-button de-icon-button--s" id="btn-tb-project-struct" title="项目结构" aria-label="项目结构">
+        <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-projectstructure"/></svg>
+      </button>
+      <button type="button" class="de-icon-button de-icon-button--s" id="btn-tb-account" title="华为开发者账号" aria-label="华为开发者账号">
+        <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-contacts"/></svg>
+      </button>
+      <button type="button" class="de-icon-button de-icon-button--s" id="btn-tb-search" title="全局搜索" aria-label="全局搜索">
+        <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-search"/></svg>
+      </button>
+      <button type="button" class="de-icon-button de-icon-button--s nx-tb-notif" id="btn-notif-center" title="通知中心 · 2 待确认" aria-label="通知中心">
+        <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-ring"/></svg>
+        <span class="nx-tb-dot"></span>
+      </button>
+      <button type="button" class="de-icon-button de-icon-button--s" id="btn-tb-settings" title="设置（外观主题 / 模型 / MCP / 技能 / 智能体）" aria-label="设置">
+        <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-set"/></svg>
+      </button>
     </div>
 
     <div class="de-window__controls" aria-hidden="true">
@@ -1903,68 +2033,6 @@ html, body, .nx-viewport { background: var(--nx-stage); }
           <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-chat"/></svg>
           <span>新建对话</span>
         </button>
-
-        <button type="button" class="nx-side-entry" data-drawer="model" aria-expanded="false">
-          <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-ai填充"/></svg>
-          <span>模型</span>
-        </button>
-        <div class="nx-side-drawer" id="side-drawer-model" hidden>
-          <button type="button" class="nx-model-opt" data-pick-model="GLM 5.1" aria-pressed="true"><span>GLM 5.1</span><span class="de-tag de-tag--brand">默认</span></button>
-          <button type="button" class="nx-model-opt" data-pick-model="Harmony-Coder" aria-pressed="false"><span>Harmony-Coder</span><span class="de-tag">代码专精</span></button>
-          <button type="button" class="nx-model-opt" data-pick-model="DeepSeek-R1" aria-pressed="false"><span>DeepSeek-R1</span><span class="de-tag">推理</span></button>
-        </div>
-
-        <button type="button" class="nx-side-entry" data-drawer="mcp" aria-expanded="false">
-          <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-插件"/></svg>
-          <span>MCP</span>
-          <span class="de-dot-status" data-tone="success"></span>
-        </button>
-        <div class="nx-side-drawer" id="side-drawer-mcp" hidden>
-          <div class="nx-skill-row">
-            <span>Hvigor 构建画像 CLI</span>
-            <input type="checkbox" role="switch" class="de-switch" checked aria-label="启用 Hvigor CLI">
-          </div>
-          <div class="nx-skill-row">
-            <span>Profiler 独立录制 CLI</span>
-            <input type="checkbox" role="switch" class="de-switch" checked aria-label="启用 Profiler CLI">
-          </div>
-          <div class="nx-skill-row">
-            <span>AGC 签名发布接口</span>
-            <input type="checkbox" role="switch" class="de-switch" aria-label="启用 AGC 签名发布接口">
-          </div>
-        </div>
-
-        <button type="button" class="nx-side-entry" data-drawer="skill" aria-expanded="false">
-          <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-skill"/></svg>
-          <span>技能</span>
-          <span class="nx-side-entry__meta">12</span>
-        </button>
-        <div class="nx-side-drawer" id="side-drawer-skill" hidden>
-          <div class="nx-skill-row">
-            <span>HarmonyOS API 22 约束</span>
-            <input type="checkbox" role="switch" class="de-switch" checked aria-label="启用 API 22 约束">
-          </div>
-          <div class="nx-skill-row">
-            <span>HDesign 2.0 Token 门禁</span>
-            <input type="checkbox" role="switch" class="de-switch" checked aria-label="启用 HDesign 2.0 门禁">
-          </div>
-        </div>
-
-        <button type="button" class="nx-side-entry" data-drawer="agent" aria-expanded="false">
-          <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-contacts"/></svg>
-          <span>智能体</span>
-          <span class="nx-side-entry__meta">7</span>
-        </button>
-        <div class="nx-side-drawer" id="side-drawer-agent" hidden>
-          <div class="nx-skill-row">
-            <span>代码重构主控 Agent</span>
-            <input type="checkbox" role="switch" class="de-switch" checked aria-label="启用代码重构主控 Agent">
-          </div>
-          <div class="nx-skill-row">
-            <span>多形态验证与调优 Subagent</span>
-            <input type="checkbox" role="switch" class="de-switch" checked aria-label="启用多形态验证与调优 Subagent">
-          </div>
-        </div>
       </div>
 
       <div class="nx-sessions-heading">Sessions</div>
@@ -2012,7 +2080,29 @@ html, body, .nx-viewport { background: var(--nx-stage); }
     <div class="de-splitter" id="left-splitter" role="separator" aria-orientation="vertical" aria-label="调整左侧边栏宽度"></div>
 
     <!-- 中间主工作区（默认呈现 Pixso 5055.png 新建对话页面，发送或点示例后切入对话流） -->
-    <main class="nx-center" aria-label="DevEco Code 核心工作流">
+    <main class="nx-center is-welcome" aria-label="DevEco Code 核心工作流">
+      <svg class="nx-dot-letters" viewBox="0 0 960 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <pattern id="nx-dot-pat" width="9" height="9" patternUnits="userSpaceOnUse">
+            <circle cx="4.5" cy="4.5" r="1.25" fill="currentColor"/>
+          </pattern>
+          <radialGradient id="nx-dot-fade" cx="50%" cy="50%" r="54%">
+            <stop offset="0%" stop-color="#fff" stop-opacity="0.95"/>
+            <stop offset="68%" stop-color="#fff" stop-opacity="0.55"/>
+            <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+          </radialGradient>
+          <mask id="nx-dot-mask">
+            <rect width="960" height="720" fill="url(#nx-dot-fade)"/>
+          </mask>
+        </defs>
+        <g mask="url(#nx-dot-mask)" fill="url(#nx-dot-pat)" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif" font-weight="900">
+          <g transform="rotate(-8 480 360)">
+            <text x="72" y="255" font-size="250" letter-spacing="-10">DEV</text>
+            <text x="190" y="455" font-size="250" letter-spacing="-10">ECO</text>
+            <text x="84" y="645" font-size="228" letter-spacing="-8">CODE</text>
+          </g>
+        </g>
+      </svg>
       <div class="nx-center__head" id="center-head" hidden>
         <div class="nx-center__title-row">
           <span class="nx-center__title" id="center-session-title">购物车结算重构 · 批注与 UI 局部修改</span>
@@ -2030,15 +2120,8 @@ html, body, .nx-viewport { background: var(--nx-stage); }
       <!-- 新建对话默认画布：全画布微弱点阵 + 居中标题 -->
       <div class="nx-center__welcome" id="center-welcome">
         <div class="nx-welcome-hero">
-          <h2 class="nx-welcome-title">Let's build.</h2>
-          <p class="nx-welcome-sub">CodeGenie AI copilot for HarmonyOS application development.</p>
-        </div>
-        <p class="nx-powered">Powered by BitFun platform</p>
-        <div class="nx-quick-row">
-          <button type="button" class="de-chip" data-quick-session="s1">批注重构</button>
-          <button type="button" class="de-chip" data-quick-session="s2">构建优化</button>
-          <button type="button" class="de-chip" data-quick-session="s3">三形态验证</button>
-          <button type="button" class="de-chip" data-quick-session="s4">冷启动调优</button>
+          <h1 class="nx-welcome-title">Let’s build.</h1>
+          <p class="nx-welcome-sub">一站式鸿蒙应用开发AI Agent</p>
         </div>
       </div>
 
@@ -2062,6 +2145,11 @@ html, body, .nx-viewport { background: var(--nx-stage); }
             <button type="button" class="de-chip" data-pick-ctx="@Button#CheckoutBtn">@Button#CheckoutBtn</button>
             <button type="button" class="de-chip" data-pick-ctx="@hvigorfile.ts">@hvigorfile.ts</button>
           </div>
+          <div class="nx-hero-chips" aria-label="推荐快捷起点">
+            <button type="button" class="de-chip" data-quick-session="s1"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-skill"/></svg><span>Goal模式</span></button>
+            <button type="button" class="de-chip" data-quick-session="s2"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-gallery"/></svg><span>设计稿转ArkTS</span></button>
+            <button type="button" class="de-chip" data-quick-session="s4"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-codelineter"/></svg><span>问题分析定位</span></button>
+          </div>
           <div class="de-composer">
             <div class="de-composer__ctx" id="ctx-bar">
               <button type="button" class="nx-ctx-trigger" id="btn-ctx-trigger">@ Add Contexts</button>
@@ -2078,6 +2166,9 @@ html, body, .nx-viewport { background: var(--nx-stage); }
                 </span>
                 <span class="de-select de-select--ghost">
                   <select aria-label="模型选择" id="sel-model"><option selected>GLM 5.1</option><option>Harmony-Coder</option><option>DeepSeek-R1</option></select>
+                </span>
+                <span class="de-select de-select--ghost">
+                  <select aria-label="审批策略" id="sel-approval"><option selected>默认审批</option><option>自动执行</option><option>仅规划</option></select>
                 </span>
                 <span class="de-context-pill" id="token-pill" title="上下文 Token 占用 0%">
                   <span class="nx-token-ring" id="token-ring" style="--pct:0%"></span>
@@ -2097,8 +2188,8 @@ html, body, .nx-viewport { background: var(--nx-stage); }
           <div class="de-composer__disclaimer">
             <span>Content generated by AI is for reference only.</span>
             <span>|</span>
-            <span>Terms of Use</span>
-            <span>Privacy Policy</span>
+            <span class="nx-disc-link">Terms of Use</span>
+            <span class="nx-disc-link">Privacy Policy</span>
           </div>
         </div>
       </div>
@@ -2547,7 +2638,6 @@ I  Ability: foldStatus expanded</pre>
   </footer>
 
 </section>
-</div>
 
 <!-- 轻提示 Toast -->
 <div class="nx-config-mask" id="config-mask" hidden></div>
@@ -2569,8 +2659,56 @@ I  Ability: foldStatus expanded</pre>
     <span style="font-size:12.5px;color:var(--text-secondary)">模拟器在线 · 可热切换</span>
   </div>
 </div>
+<div class="nx-config-dialog" id="settings-dialog" role="dialog" aria-label="设置" hidden>
+  <div class="nx-modal-title">
+    <strong>工作台设置</strong>
+    <button type="button" class="de-button de-button--secondary de-button--s" id="btn-settings-close">关闭</button>
+  </div>
+  <div class="de-segmented nx-settings-tabs" role="tablist" aria-label="设置分类">
+    <button type="button" class="de-segmented__item" data-set-tab="theme" aria-selected="true">外观</button>
+    <button type="button" class="de-segmented__item" data-set-tab="model" aria-selected="false">模型</button>
+    <button type="button" class="de-segmented__item" data-set-tab="mcp" aria-selected="false">MCP</button>
+    <button type="button" class="de-segmented__item" data-set-tab="skill" aria-selected="false">技能 12</button>
+    <button type="button" class="de-segmented__item" data-set-tab="agent" aria-selected="false">智能体 7</button>
+  </div>
+  <div class="nx-settings-pane" id="set-pane-theme">
+    <div class="nx-settings-row">
+      <div>
+        <strong>外观主题</strong>
+        <div style="font-size:12px;color:var(--text-secondary)">默认浅色，支持切换深色模式</div>
+      </div>
+      <div class="de-segmented" role="group" aria-label="主题切换">
+        <button type="button" class="de-segmented__item" data-set-theme="light" aria-selected="true">浅色</button>
+        <button type="button" class="de-segmented__item" data-set-theme="dark" aria-selected="false">深色</button>
+      </div>
+    </div>
+  </div>
+  <div class="nx-settings-pane" id="set-pane-model" hidden>
+    <div style="display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--text-secondary);padding:0 2px">
+      <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-ai填充"/></svg>
+      <span>默认推理与编码模型</span>
+    </div>
+    <button type="button" class="nx-model-opt" data-pick-model="GLM 5.1" aria-pressed="true"><span>GLM 5.1</span><span class="de-tag de-tag--brand">默认</span></button>
+    <button type="button" class="nx-model-opt" data-pick-model="Harmony-Coder" aria-pressed="false"><span>Harmony-Coder</span><span class="de-tag">代码专精</span></button>
+    <button type="button" class="nx-model-opt" data-pick-model="DeepSeek-R1" aria-pressed="false"><span>DeepSeek-R1</span><span class="de-tag">推理</span></button>
+  </div>
+  <div class="nx-settings-pane" id="set-pane-mcp" hidden>
+    <div class="nx-skill-row"><span>Hvigor 构建画像 CLI</span><input type="checkbox" role="switch" class="de-switch" checked aria-label="启用 Hvigor CLI"></div>
+    <div class="nx-skill-row"><span>Profiler 独立录制 CLI</span><input type="checkbox" role="switch" class="de-switch" checked aria-label="启用 Profiler CLI"></div>
+    <div class="nx-skill-row"><span>AGC 签名发布接口</span><input type="checkbox" role="switch" class="de-switch" aria-label="启用 AGC 签名发布接口"></div>
+  </div>
+  <div class="nx-settings-pane" id="set-pane-skill" hidden>
+    <div class="nx-skill-row"><span>HarmonyOS API 22 约束</span><input type="checkbox" role="switch" class="de-switch" checked aria-label="启用 API 22 约束"></div>
+    <div class="nx-skill-row"><span>HDesign 2.0 Token 门禁</span><input type="checkbox" role="switch" class="de-switch" checked aria-label="启用 HDesign 2.0 门禁"></div>
+  </div>
+  <div class="nx-settings-pane" id="set-pane-agent" hidden>
+    <div class="nx-skill-row"><span>代码重构主控 Agent</span><input type="checkbox" role="switch" class="de-switch" checked aria-label="启用代码重构主控 Agent"></div>
+    <div class="nx-skill-row"><span>多形态验证与调优 Subagent</span><input type="checkbox" role="switch" class="de-switch" checked aria-label="启用多形态验证与调优 Subagent"></div>
+  </div>
+</div>
 <div class="nx-toast-wrap" id="toast-wrap" hidden>
   <div class="de-toast-inline" id="toast-msg">已更新</div>
+</div>
 </div>
 
 <script>
@@ -2627,6 +2765,7 @@ I  Ability: foldStatus expanded</pre>
     ctxChips.innerHTML = contexts.map(function(c){
       return '<span class="nx-ctx-chip" title="' + c.label + '"><span class="nx-ctx-chip__dot"></span><span class="nx-ctx-chip__label">' + c.label + '</span><button type="button" data-del-ctx="' + c.id + '" aria-label="移除上下文">×</button></span>';
     }).join('');
+    if (ctxBar) ctxBar.hidden = contexts.length === 0;
   }
   renderContexts();
 
@@ -3016,6 +3155,7 @@ I  Ability: foldStatus expanded</pre>
       centerHead.hidden = true;
       feed.hidden = true;
       centerWelcome.hidden = false;
+      if (centerPanel) centerPanel.classList.add('is-welcome');
       statusCrumb.innerHTML = 'Healthy_life › DevEco Code › <strong>New Session</strong>';
       return;
     }
@@ -3029,6 +3169,7 @@ I  Ability: foldStatus expanded</pre>
     centerHead.hidden = false;
     feed.hidden = false;
     centerWelcome.hidden = true;
+    if (centerPanel) centerPanel.classList.remove('is-welcome');
     centerTitle.textContent = s.title;
     statusCrumb.innerHTML = s.crumb;
     feed.innerHTML = s.html;
@@ -3045,16 +3186,21 @@ I  Ability: foldStatus expanded</pre>
     setRightVisible(!rightExpanded);
   });
 
-  var btnTheme = document.getElementById('btn-toggle-theme');
-  function syncThemeButton() {
-    btnTheme.textContent = root.getAttribute('data-theme') === 'light' ? '深色' : '浅色';
+  var settingsDialog = document.getElementById('settings-dialog');
+  function syncThemeControls() {
+    var cur = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    document.querySelectorAll('[data-set-theme]').forEach(function(b){
+      b.setAttribute('aria-selected', b.getAttribute('data-set-theme') === cur ? 'true' : 'false');
+    });
   }
-  syncThemeButton();
-  btnTheme.addEventListener('click', function(){
-    var cur = root.getAttribute('data-theme');
-    var next = cur === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    syncThemeButton();
+  syncThemeControls();
+  document.querySelectorAll('[data-set-theme]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var next = b.getAttribute('data-set-theme');
+      root.setAttribute('data-theme', next);
+      syncThemeControls();
+      showToast('已切换为' + (next === 'dark' ? '深色' : '浅色') + '模式');
+    });
   });
 
   // 顶栏 Device Box 设备池浮层
@@ -3080,8 +3226,9 @@ I  Ability: foldStatus expanded</pre>
   });
 
   document.addEventListener('keydown', function(e){
-    if (e.key === 'Escape' && !devicePopover.hidden) {
-      setDevicePopover(false);
+    if (e.key === 'Escape') {
+      if (!devicePopover.hidden) setDevicePopover(false);
+      closeConfigModals();
     }
   });
 
@@ -3163,6 +3310,7 @@ I  Ability: foldStatus expanded</pre>
     var mgr = document.getElementById('device-manager');
     if (mask) mask.hidden = true;
     if (mgr) mgr.hidden = true;
+    if (settingsDialog) settingsDialog.hidden = true;
   }
   document.querySelectorAll('[data-drawer]').forEach(function(btn){
     btn.addEventListener('click', function(){
@@ -3294,15 +3442,46 @@ I  Ability: foldStatus expanded</pre>
       }
     });
   });
-  document.getElementById('btn-stripe-settings').addEventListener('click', function(){
+  function openSettingsDialog(tabKey) {
+    closeConfigModals();
+    var tab = tabKey || 'theme';
+    document.querySelectorAll('[data-set-tab]').forEach(function(b){
+      b.setAttribute('aria-selected', b.getAttribute('data-set-tab') === tab ? 'true' : 'false');
+    });
+    document.querySelectorAll('.nx-settings-pane').forEach(function(pn){
+      pn.hidden = pn.id !== ('set-pane-' + tab);
+    });
+    if (settingsDialog) settingsDialog.hidden = false;
+    var mask = document.getElementById('config-mask');
+    if (mask) mask.hidden = false;
+  }
+  document.querySelectorAll('[data-set-tab]').forEach(function(b){
+    b.addEventListener('click', function(){ openSettingsDialog(b.getAttribute('data-set-tab')); });
+  });
+  var btnSettingsClose = document.getElementById('btn-settings-close');
+  if (btnSettingsClose) btnSettingsClose.addEventListener('click', closeConfigModals);
+  var btnTbSettings = document.getElementById('btn-tb-settings');
+  if (btnTbSettings) btnTbSettings.addEventListener('click', function(){ openSettingsDialog('theme'); });
+  document.getElementById('btn-stripe-settings').addEventListener('click', function(){ openSettingsDialog('theme'); });
+  var btnTbSync = document.getElementById('btn-tb-sync');
+  if (btnTbSync) btnTbSync.addEventListener('click', function(){ showToast('已完成 Hvigor 工程同步'); });
+  var btnTbProjStruct = document.getElementById('btn-tb-project-struct');
+  if (btnTbProjStruct) btnTbProjStruct.addEventListener('click', function(){
+    switchRightTab('pane-code');
+    var tree = document.getElementById('proj-tree');
+    var treeBtn = document.getElementById('btn-tree-toggle');
+    if (tree) tree.hidden = false;
+    if (treeBtn) treeBtn.setAttribute('aria-pressed', 'true');
+    showToast('已打开项目结构目录树');
+  });
+  var btnTbAccount = document.getElementById('btn-tb-account');
+  if (btnTbAccount) btnTbAccount.addEventListener('click', function(){ showToast('华为开发者账号 · 已登录'); });
+  var btnTbSearch = document.getElementById('btn-tb-search');
+  if (btnTbSearch) btnTbSearch.addEventListener('click', function(){
     setLeftVisible(true);
-    var skillPanel = document.getElementById('side-drawer-skill');
-    var skillBtn = document.querySelector('[data-drawer="skill"]');
-    if (skillPanel && skillBtn) {
-      skillPanel.hidden = false;
-      skillBtn.setAttribute('aria-expanded', 'true');
-    }
-    showToast('已展开左侧 Skill 与规则偏好配置');
+    if (sideSearchBox) sideSearchBox.hidden = false;
+    if (btnSideSearch) btnSideSearch.setAttribute('aria-expanded', 'true');
+    if (sideSearchInput) sideSearchInput.focus();
   });
 
   // Subagent 执行轨迹面板按钮联动
@@ -3359,6 +3538,7 @@ I  Ability: foldStatus expanded</pre>
     if (!centerWelcome.hidden) {
       centerHead.hidden = false;
       centerWelcome.hidden = true;
+      if (centerPanel) centerPanel.classList.remove('is-welcome');
       feed.hidden = false;
       feed.innerHTML = '';
       centerTitle.textContent = val || '新对话任务';
@@ -3389,11 +3569,17 @@ I  Ability: foldStatus expanded</pre>
     composerInput.value = '';
     feed.scrollTop = feed.scrollHeight;
   }
-  document.getElementById('btn-send').addEventListener('click', sendPrompt);
+  var btnSend = document.getElementById('btn-send');
+  function syncSendEmpty() {
+    if (btnSend) btnSend.setAttribute('data-empty', (composerInput.value || '').trim() === '' ? 'true' : 'false');
+  }
+  syncSendEmpty();
+  btnSend.addEventListener('click', function(){ sendPrompt(); syncSendEmpty(); });
   composerInput.addEventListener('keydown', function(e){
-    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendPrompt(); }
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendPrompt(); syncSendEmpty(); }
   });
   composerInput.addEventListener('input', function(){
+    syncSendEmpty();
     var v = composerInput.value || '';
     if (v.trimStart().indexOf('/') === 0) {
       slashBar.hidden = false;
