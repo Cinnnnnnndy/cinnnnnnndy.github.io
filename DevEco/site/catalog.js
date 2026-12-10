@@ -299,6 +299,32 @@ window.DEVECO_CATALOG = {
       ],
     },
 
+    /* ================= 8.0 规划 ================= */
+    {
+      id: 'plan-8',
+      section: 'release',
+      title: '8.0 规划',
+      icon: 'i-flag',
+      note: '面向 DevEco 8.0 的体验策略规划、主流 AI 产品视觉与材质研究、工具端字体与工作台版式骨架及设计系统门户方法论。',
+      items: [
+        {
+          title: 'AI 产品整体体验策略、视觉材质风格与设计系统门户',
+          subtitle: 'Experience Strategy, Materiality, Typography, Workbench Layouts & Design System Hub',
+          desc: '系统梳理 2025–2026 年 6 大视觉材质流派与前沿科技品牌审美，实拍拆解 Claude、Codex、Antigravity、Grok Build、DeepSeek Harness 与 WorkBuddy 的情绪板、背景框景、品牌哲学、端内工具字体阶梯及 6 大工作台版式骨架优劣，附 Canvas 动效实验室、6 篇 HCI 情感化论文原句、Craft Bar 1/6–6/6 微距标尺与 L0–L4 体验中枢落地路线。',
+          view: 'doc', date: '2026-12-09', href: 'analysis/ai-experience-system-report/index.html',
+          links: [
+            { label: '竞品情绪板', href: 'analysis/ai-experience-system-report/index.html#competitors' },
+            { label: '字体与工作台骨架', href: 'analysis/ai-experience-system-report/index.html#typography' },
+            { label: '动效实验室', href: 'analysis/ai-experience-system-report/index.html#motion-lab' },
+            { label: 'Craft 标尺 1/6–6/6', href: 'analysis/ai-experience-system-report/index.html#craft' },
+          ],
+          tags: ['8.0 规划', '视觉材质', '工作台骨架', '字体排布', 'Craft Bar', '设计系统'],
+          note: '含 13 张官网/前沿科技实拍、18 张端内/符号切片、交互字阶标尺与 3 组 Canvas 实验',
+          thumb: { type: 'image', src: 'site/thumbs/ai-experience-system-report.jpg' },
+        },
+      ],
+    },
+
     /* ================= 8.0 框架 ================= */
     {
       id: 'framework-8',

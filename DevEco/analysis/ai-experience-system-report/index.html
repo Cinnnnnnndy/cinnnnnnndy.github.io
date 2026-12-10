@@ -1,0 +1,3311 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI 产品整体体验策略、视觉材质风格与设计系统门户 · DevEco</title>
+  <meta name="description" content="产品整体体验 Owner 方法论与 6 款头部 AI 产品（Claude、Codex、Antigravity、Grok Build、DeepSeek Harness、WorkBuddy）官网实拍与端内实证白皮书。">
+  <link rel="stylesheet" href="./shared.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-moon" viewBox="0 0 16 16"><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7Z" stroke="currentColor" stroke-linejoin="round" fill="none"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3" stroke="currentColor" fill="none"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4" stroke="currentColor" stroke-linecap="round"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="page">
+    <header class="mast">
+      <a href="../../index.html#plan-8">← 鸿蒙开发工具体验 · 8.0 规划</a>
+      <span class="grow"></span>
+      <button type="button" class="tbtn" id="theme-btn" title="切换深色 / 浅色（与仓库启动页同步）">
+        <svg><use href="#i-moon"/></svg>
+        <span id="theme-label">深色</span>
+      </button>
+    </header>
+
+    <div class="hero-report" id="overview">
+      <div class="eyebrow">DEVECO EXPERIENCE / STRATEGY, MATERIALITY &amp; DESIGN SYSTEM HUB</div>
+      <h1>AI 产品整体体验策略、视觉材质风格与设计系统门户</h1>
+      <p class="intro">
+        作为产品的整体体验 Owner，最容易陷入的割裂是把「体验策略」讲成务虚愿景、把「设计系统」写成组件字典、再把「视觉走查」孤立成像素挑刺。本报告综合 2025–2026 年 HCI 视觉演进与 6 款头部 AI 产品官网/端内实证，建立从 <b>L0 感官定调</b> 穿透到 <b>L4 工程与 AI 规则底座</b> 的长期可复用体验中枢。
+      </p>
+      <div class="meta">
+        <span>研究日期 · 2026-12-04</span>
+        <span>实拍来源 · 13 官网/前沿品牌截屏 + 18 端内/符号切片</span>
+        <span>学术实证 · 6 篇 HCI 经典与 CHI/CUI 文献原文引述</span>
+      </div>
+      <div class="numbers">
+        <div><b>6 + 6</b><span>AI 竞品 + 前沿科技美学标杆</span></div>
+        <div><b>12 章</b><span>风格→排版→符号→动效→门户</span></div>
+        <div><b>2 实验室</b><span>字号阶梯标尺 + Canvas 动效</span></div>
+        <div><b>6 文献</b><span>HCI 情感化与微交互原句考据</span></div>
+      </div>
+    </div>
+
+    <div class="layout">
+      <aside class="sidebar" aria-label="阅读导航">
+        <div class="sd-title">阅读导航</div>
+        <nav id="sideNav">
+          <a class="cat on" href="#sec-map">01　导览总图</a>
+          <a class="cat" href="#styles">02　流派与前沿科技美学</a>
+          <a class="cat" href="#competitors">03　竞品情绪板与背景框景</a>
+          <a class="cat" href="#brand-summary">04　品牌哲学与受众总表</a>
+          <a class="cat" href="#spectrum">05　气质光谱与翻译</a>
+          <a class="cat" href="#typography">06　字体字号与版式排布</a>
+          <a class="cat" href="#icons">07　图标符号与插画基因</a>
+          <a class="cat" href="#motion-lab">08　Logo 趋势与动效实验室</a>
+          <a class="cat" href="#emotional-design">09　情绪设计、惊喜与论文</a>
+          <a class="cat" href="#craft">10　Craft 标尺实证</a>
+          <a class="cat" href="#hub">11　体验中枢与落地路线</a>
+          <a class="cat" href="#terms">12　术语表</a>
+        </nav>
+        <p class="small">先看 L0 风格定调、6 家官网/中页实景与实时测量的字体排版标尺，再下钻到符号基因、Canvas 动效实验、HCI 论文原句与 Craft 微距对比卡。点击任意图片可放大检验。</p>
+      </aside>
+
+      <main>
+        <div class="note-box">
+          <p><b>核心命题</b>　不要用一种形态承载所有受众。把「产品整体气质（Look &amp; Feel）」「带取舍的体验策略」「架构与交互范式」「微距 Craft 解剖标尺」「同仓单源设计系统与 AI 规则」拧成同一条因果链，让设计系统成为体验策略的工程化载体与唯一真相源。</p>
+        </div>
+
+        <!-- ================= 01 OVERVIEW & MAP ================= -->
+        <section class="grp" id="sec-map">
+          <div class="section-head"><span>01</span><h2>报告导览与 L0→L4 体验中枢全景图</h2></div>
+          <p class="lede2">本报告按「宏观感官定调 → 竞品实证对标 → 微观图标与 Craft 标尺 → 长期可复用门户落地」递进，可直接作为体验 Owner 搭建团队 Experience Hub 的结构母本。</p>
+
+          <div class="journey-map">
+            <div class="jm-head">维度</div>
+            <div class="jm-head">02–03 流派与情绪板</div>
+            <div class="jm-head">04–05 哲学与光谱</div>
+            <div class="jm-head">06–07 字体排布与符号</div>
+            <div class="jm-head">08–09 动效与情感论文</div>
+            <div class="jm-head">10 Craft 标尺</div>
+            <div class="jm-head">11–12 中枢与术语</div>
+
+            <div class="jm-label">回答问题</div>
+            <div class="jm-cell">前沿科技与 AI 官网如何用材质、插画与背景框景定调？</div>
+            <div class="jm-cell hot">品牌哲学、受众心理、官方语气及 Feel-to-Token 如何映射？</div>
+            <div class="jm-cell hot">各家字体字号阶梯、版式骨架与符号基因有何实测差异？</div>
+            <div class="jm-cell">液态金属 Logo、宏观/微动效与 HCI 学术论文如何支撑情感连接？</div>
+            <div class="jm-cell">如何用微距解剖卡把主观审美变成全员对齐的客观标尺？</div>
+            <div class="jm-cell">体验 Owner 如何搭建长期不烂尾的体验/设计系统门户？</div>
+
+            <div class="jm-label">本页内容</div>
+            <div class="jm-cell">6 材质流派 + SpaceX/TE/Nothing/Stripe/Raycast + 6 竞品三联图情绪板</div>
+            <div class="jm-cell">6 品牌哲学深度总表 + 原文依据 + 5 轴气质光谱与降噪映射</div>
+            <div class="jm-cell">8 家字体实测表 + 交互字号标尺 + 6 套端内工具工作台 SVG 排布蓝图 + 10 组符号标本</div>
+            <div class="jm-cell">3 个可交互 Canvas 动效实验 + 7 大开源库 + 6 篇 HCI 论文原句</div>
+            <div class="jm-cell">1/6–6/6 交互式实证对比轮播 + 正交层级根治映射</div>
+            <div class="jm-cell">6 频道门户 IA + 一源三视图 + MVP 路线 + 20 个核心术语</div>
+
+            <div class="jm-label">输出结果</div>
+            <div class="jm-cell low">流派与框景策略选型基准</div>
+            <div class="jm-cell low">品牌哲学依据与 Token 翻译表</div>
+            <div class="jm-cell hot">DevEco 字体排布压紧比与符号硬规范</div>
+            <div class="jm-cell">Logo/动效/惊喜时刻设计弹药库</div>
+            <div class="jm-cell low">Craft Bar 评审准绳与根治项</div>
+            <div class="jm-cell">Phase 1–3 门户 MVP 与团队词汇表</div>
+          </div>
+
+          <div class="frame-box">
+            <div class="frame-head">
+              <span>L0–L4 五层体验门户与策略穿透全景图 · experience-hub-map.svg</span>
+              <span>点击图片放大</span>
+            </div>
+            <div class="svg-canvas-light">
+              <img class="full-svg-map" src="./experience-hub-map.svg" alt="L0 到 L4 五层体验门户与策略穿透全景图">
+            </div>
+            <div class="frame-cap">阅读路径：沿中轴自上而下，L0「整体气质」约束 L1「体验策略」，L1 翻译为 L2「架构与交互范式」，再通过 L3「Craft 微距标尺」锁死品质下限，最终在 L4「设计系统与 AI Rules」实现规模化复用与一次根治。</div>
+          </div>
+        </section>
+
+        <!-- ================= 02 STYLES ================= -->
+        <section class="grp" id="styles">
+          <div class="section-head"><span>02</span><h2>简约材质与当代 6 大 UI 视觉风格谱系</h2></div>
+          <p class="lede2">结合 HCI 文献对视觉可供性（Affordance）的研究，以及 Apple（WWDC 2025 Liquid Glass）与 Google（Material 3 Expressive，覆盖 46 项实证研究、18,000+ 参与者）的官方报告，数字界面已进入「克制材质 + 强品牌气质分化」的新周期。</p>
+
+          <div class="verdict">
+            <b>2025–2026 三大行业拐点：</b>
+            ① <b>纯扁平与新拟态双双退场</b>——纯扁平制造“可点击性模糊（Click Uncertainty）”，新拟态依赖低对比双阴影普遍违背 WCAG 无障碍标准；
+            ② <b>物理材质以“克制形式”回归</b>——Google M3E 实证表明，带有明确形状区分与弹簧触感反馈的设计使用户识别核心元素速度提升最高 <b>4 倍</b>；
+            ③ <b>静态 Hex 色值过时</b>——Apple 实时折射材质与 Google 动态色阶（HCT）倒逼设计系统必须以语义角色 Token 驱动环境自适应。
+          </div>
+
+          <div class="grid-3">
+            <div class="mood-card">
+              <div class="mood-collage">
+                <div class="mood-media">
+                  <img src="./assets/real/site-claude.png" alt="官网实拍 · anthropic.com/claude：暖羊皮纸米白基底、衬线大标题、真实人物摄影与陶土红视觉卡片">
+                  <span class="mood-tag">官网实拍 · anthropic.com/claude</span>
+                  <span class="mood-zoom-hint">点击放大</span>
+                </div>
+                <div class="mood-palette-strip">
+                  <span>纸感底色 + 衬线编辑排版</span>
+                  <span class="mood-palette-dots"><i style="background:#FAF9F5"></i><i style="background:#141413"></i><i style="background:#C96442"></i></span>
+                </div>
+              </div>
+              <div class="mood-body">
+                <h3>1. 简约材质 / 触感极简</h3>
+                <p><b>Minimalist Materiality：</b>拒绝冰冷软件感，将纸张色温、微颗粒质感、沉稳弥散阴影与物理按压反馈注入克制版式，呈现“策展级实体器物”温度。</p>
+                <div class="pill-row">
+                  <span class="tag good">暖米白 / 暖炭黑</span>
+                  <span class="tag">极细 1px 描边</span>
+                  <span class="tag blue">代表：Claude</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mood-card">
+              <div class="mood-collage">
+                <div class="mood-media">
+                  <img src="./assets/real/site-apple-macos.png" alt="官网实拍 · apple.com/macos：Liquid Glass 实时材质与多层半透明桌面卡片">
+                  <span class="mood-tag">官网实拍 · apple.com/macos</span>
+                  <span class="mood-zoom-hint">点击放大</span>
+                </div>
+                <div class="mood-palette-strip">
+                  <span>实时折射透光 + 烟熏玻璃层级</span>
+                  <span class="mood-palette-dots"><i style="background:#0B0D12"></i><i style="background:#E5E7EB"></i><i style="background:#3B82F6"></i></span>
+                </div>
+              </div>
+              <div class="mood-body">
+                <h3>2. 液态玻璃 / 克制磨砂</h3>
+                <p><b>Liquid Glass / Smoked Glass：</b>脱离早期花哨半透明，转向实时光学折射、边缘高光或“烟熏石英”深色磨砂（低透明暗底 + 高模糊 + 1px 亮内边）以确立 Z 轴层级。</p>
+                <div class="pill-row">
+                  <span class="tag warn">需严控背景对比度</span>
+                  <span class="tag">动态透光适配</span>
+                  <span class="tag blue">代表：Apple macOS</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mood-card">
+              <div class="mood-collage">
+                <div class="mood-media">
+                  <img src="./assets/real/site-m3.png" alt="官网实拍 · m3.material.io：Material 3 Expressive 大圆角胶囊、高表现力形状反差与情感色彩">
+                  <span class="mood-tag">官网实拍 · m3.material.io</span>
+                  <span class="mood-zoom-hint">点击放大</span>
+                </div>
+                <div class="mood-palette-strip">
+                  <span>情感色阶 + 大形态反差胶囊</span>
+                  <span class="mood-palette-dots"><i style="background:#FEF7FF"></i><i style="background:#6750A4"></i><i style="background:#E8F060"></i></span>
+                </div>
+              </div>
+              <div class="mood-body">
+                <h3>3. 表现力材质 / 有机数字感</h3>
+                <p><b>M3 Expressive / Organic Digitalism：</b>打破单调几何均质化，引入大对比胶囊形态、物理弹簧阻尼、情感色彩与刻意保留的“人文微瑕”，主动降低 AI 冰冷距离感。</p>
+                <div class="pill-row">
+                  <span class="tag good">识别提速高达 4×</span>
+                  <span class="tag">Spring 物理动效</span>
+                  <span class="tag blue">代表：Google M3E</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mood-card">
+              <div class="mood-collage">
+                <div class="mood-media">
+                  <img src="./assets/real/site-antigravity.png?v=2" alt="官网实拍 · antigravity.google：纯白失重画布与多色动态悬停粒子场，配单一可变字体与黑白高对比胶囊 CTA">
+                  <span class="mood-tag">官网实拍 · antigravity.google</span>
+                  <span class="mood-zoom-hint">点击放大</span>
+                </div>
+                <div class="mood-palette-strip">
+                  <span>零重力纯白空间 + 墨黑高对比锚点</span>
+                  <span class="mood-palette-dots"><i style="background:#FFFFFF"></i><i style="background:#111315"></i><i style="background:#3186FF"></i></span>
+                </div>
+              </div>
+              <div class="mood-body">
+                <h3>4. 失重空间极简</h3>
+                <p><b>Weightless Spatial Minimalism：</b>用大面积白光画布、极细边界与低饱和飘浮微粒表达后台计算能量，通过“零重力呼吸感”抵消多 Agent 并行带来的认知压迫。</p>
+                <div class="pill-row">
+                  <span class="tag">纯白光感基底</span>
+                  <span class="tag">环境计算粒子</span>
+                  <span class="tag blue">代表：Antigravity</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mood-card">
+              <div class="mood-collage">
+                <div class="mood-media">
+                  <img src="./assets/real/site-linear.png" alt="官网实拍 · linear.app：深黑精密暗黑界面、1px 细描边与多层工作台控制台">
+                  <span class="mood-tag">官网实拍 · linear.app</span>
+                  <span class="mood-zoom-hint">点击放大</span>
+                </div>
+                <div class="mood-palette-strip">
+                  <span>极简深黑 + 1px 细线精密秩序</span>
+                  <span class="mood-palette-dots"><i style="background:#08090A"></i><i style="background:#16181D"></i><i style="background:#F7F8F8"></i></span>
+                </div>
+              </div>
+              <div class="mood-body">
+                <h3>5. 精密工程暗黑 / 宇宙仪器</h3>
+                <p><b>Precision Dark Craft：</b>把软件当作航空控制台或暗房精密仪器。几乎零装饰插画，靠严苛同心圆角、隐形栅格对齐与高对比等宽字体建立权威感。</p>
+                <div class="pill-row">
+                  <span class="tag good">高频长时低疲劳</span>
+                  <span class="tag">同心圆角与栅格</span>
+                  <span class="tag blue">代表：Linear / Grok</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mood-card">
+              <div class="mood-collage">
+                <div class="mood-media">
+                  <img src="./assets/real/site-deepseek.png" alt="官网实拍 · deepseek.com：雾感灰蓝方格基底、极简对话与去营销化实验入口">
+                  <span class="mood-tag">官网实拍 · deepseek.com</span>
+                  <span class="mood-zoom-hint">点击放大</span>
+                </div>
+                <div class="mood-palette-strip">
+                  <span>雾感灰蓝留白 + 理性技术蓝</span>
+                  <span class="mood-palette-dots"><i style="background:#C2D4F4"></i><i style="background:#F9F8F8"></i><i style="background:#4D6BFE"></i></span>
+                </div>
+              </div>
+              <div class="mood-body">
+                <h3>6. 科研实验室实用主义</h3>
+                <p><b>Lab Restraint / Modular Utility：</b>反商业营销包装（无夸张 Hero 推销与高转化弹窗），依靠大面积雾感留白、窄字号阶梯与插件化可换肤工作台赢得极客信任。</p>
+                <div class="pill-row">
+                  <span class="tag">雾感灰蓝渐变</span>
+                  <span class="tag">Token 驱动多皮肤</span>
+                  <span class="tag blue">代表：DeepSeek</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <h3 style="margin-top:26px;">HCI 经典与当代 UI 视觉范式演进对照表</h3>
+          <div class="tw">
+            <table>
+              <thead>
+                <tr>
+                  <th>视觉风格范式</th>
+                  <th>核心活跃期</th>
+                  <th>深度与层级机制</th>
+                  <th>可供性（Affordance）策略</th>
+                  <th>核心 HCI / 无障碍隐患</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>极简主义 / 瑞士平面</b><br><span class="small-txt">Minimalism &amp; Swiss Style</span></td>
+                  <td>1950s 至今</td>
+                  <td>严格二维平面，靠排版尺幅与栅格划分区域</td>
+                  <td>排版层级、高对比与留白节奏</td>
+                  <td>推向极致后易显冷漠，缺少可交互线索</td>
+                </tr>
+                <tr>
+                  <td><b>拟物化</b><br><span class="small-txt">Skeuomorphism</span></td>
+                  <td>1980s–2012</td>
+                  <td>高光、厚重投影、木纹/皮革/金属真实纹理</td>
+                  <td>直接复用现实世界物理心智模型</td>
+                  <td>视觉噪点高、渲染与多分辨率适配成本高</td>
+                </tr>
+                <tr>
+                  <td><b>纯扁平设计</b><br><span class="small-txt">Flat Design</span></td>
+                  <td>2013–2024</td>
+                  <td>零阴影二维色块（Material 1 用物理阴影折中）</td>
+                  <td>色彩分区与显式文字/边界提示</td>
+                  <td>引发“点击不确定性（Click Uncertainty）”</td>
+                </tr>
+                <tr>
+                  <td><b>新拟态 / 软 UI</b><br><span class="small-txt">Neumorphism</span></td>
+                  <td>~2020</td>
+                  <td>同底色配合明暗双阴影模拟塑料挤压凹凸</td>
+                  <td>局部浮雕拓扑起伏</td>
+                  <td><span class="tag hot">严重 WCAG 对比度不达标</span></td>
+                </tr>
+                <tr>
+                  <td><b>玻璃拟态 → 液态玻璃</b><br><span class="small-txt">Glassmorphism / Liquid Glass</span></td>
+                  <td>2020–2026+</td>
+                  <td>背景模糊（blur）+ 2025 实时折射与高光边</td>
+                  <td>悬浮层级的空间前后关系（Z-index）</td>
+                  <td>强光/复杂底图下文字可读性易崩塌，需透明度兜底</td>
+                </tr>
+                <tr>
+                  <td><b>简约材质 / 触感极简</b><br><span class="small-txt">Minimalist Materiality</span></td>
+                  <td>2024–2026+</td>
+                  <td>微噪点/纸感/烟熏磨砂 + 1px 边缘高光 + 极柔弥散阴影</td>
+                  <td>平面微移、缩放与物理阻尼反馈</td>
+                  <td>需严控纹理颗粒度与暗底对比度，防止变脏</td>
+                </tr>
+                <tr>
+                  <td><b>新粗野主义</b><br><span class="small-txt">Neo-Brutalism</span></td>
+                  <td>2017 至今</td>
+                  <td>扁平高对比配粗黑描边与硬切块投影</td>
+                  <td>原始网格线框与强撞色</td>
+                  <td>长时间高频工具场景易造成视觉疲劳</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 style="margin-top:28px;">前沿科技品牌审美风向标：超越 AI 行业的底层设计原力</h3>
+          <p class="lede2" style="margin-top:4px;">头部 AI 产品的视觉审美并非孤立演化，Grok Build、Linear 与 Antigravity 的语言源头分别可追溯至 SpaceX 航天遥测 UI、Teenage Engineering 精密工业图纸、Nothing 点阵工业硬件与 Stripe 着色器流体美学。</p>
+
+          <div class="tech-grid">
+            <div class="tech-card">
+              <div class="tech-media">
+                <img src="./assets/real/tech-spacex.png" alt="SpaceX 官网实拍：轨道纯黑基底、D-DIN 大字距全大写导航、Starship 实景高清渲染与 1px 透明幽灵线框按钮">
+                <span class="tech-tag">实拍 · spacex.com</span>
+              </div>
+              <div class="tech-body">
+                <h4>SpaceX · 航天遥测 HUD 美学</h4>
+                <span class="tech-sub">#000000 · D-DIN Uppercase · 1px Ghost</span>
+                <p>纯黑（#000000）宇宙底布承载实拍级火箭流体遥测，大字距全大写工业字体（<code>VEHICLES / STARLINK</code>）配合 <code>1px rgba(255,255,255,0.2)</code> 幽灵线框，直接奠定了 xAI / Grok 暗黑仪器风的母体审美。</p>
+              </div>
+            </div>
+
+            <div class="tech-card">
+              <div class="tech-media">
+                <img src="./assets/real/tech-te.png" alt="Teenage Engineering 官网实拍：顶栏精密工程线框矢量导航配白底浮雕合成器硬件矩阵卡片">
+                <span class="tech-tag">实拍 · teenage.engineering</span>
+              </div>
+              <div class="tech-body">
+                <h4>Teenage Engineering · 包豪斯精密工业</h4>
+                <span class="tech-sub">Engineering Blueprints · Tactile Relief</span>
+                <p>顶栏采用建筑蓝图式的 <code>1px</code> 细线机械结构手绘（stores/finder 剖面图）配紧凑日英说明；下方网格以纯粹灰度实体浮雕展现音序器旋钮触感，是当代硬件与软件极简主义的灵感源头。</p>
+              </div>
+            </div>
+
+            <div class="tech-card">
+              <div class="tech-media">
+                <img src="./assets/real/tech-nothing.png" alt="Nothing 官网实拍：Ndot 点阵字体标志、CNC 铝合金精密纹理与极简工业红点指示">
+                <span class="tech-tag">实拍 · nothing.tech</span>
+              </div>
+              <div class="tech-body">
+                <h4>Nothing · 透明结构与点阵机能</h4>
+                <span class="tech-sub">Ndot Dot-Matrix · Exposed Mechanics</span>
+                <p>将电路主板与金属腔体微距裸露作首屏全画幅底纹，叠加专属点阵像素字（<code>NOTHING (R)</code>）与高克制工业警示色点缀，打造出“看得见算力机制”的极客科技透明感。</p>
+              </div>
+            </div>
+
+            <div class="tech-card">
+              <div class="tech-media">
+                <img src="./assets/real/tech-stripe.png" alt="Stripe 官网实拍：WebGL 流动虹彩斜切渐变带与混合字色排版，衬托高密度金融开发能力">
+                <span class="tech-tag">实拍 · stripe.com</span>
+              </div>
+              <div class="tech-body">
+                <h4>Stripe · WebGL 着色器金融权威</h4>
+                <span class="tech-sub">GLSL Iridescent Mesh · Color Blend</span>
+                <p>用 GPU 实时渲染的低频虹彩流体网格作为视觉斜切主轴，并与正文的半透明字体产生光学混色（mix-blend），确立了“高级 WebGL 渐变 + 高密交互演示”的开发基础设施黄金范式。</p>
+              </div>
+            </div>
+
+            <div class="tech-card">
+              <div class="tech-media">
+                <img src="./assets/real/tech-raycast.png" alt="Raycast 官网实拍：纯黑虚空、居中高对比大标题、悬浮胶囊导航栏与唯一红点斜切品牌锚点">
+                <span class="tech-tag">实拍 · raycast.com</span>
+              </div>
+              <div class="tech-body">
+                <h4>Raycast · 命令面板暗黑人机学</h4>
+                <span class="tech-sub">Command-First · #FF6363 Red Spark</span>
+                <p>悬浮半透明胶囊顶栏 + 极高对比度居中陈述，将“快、键盘优先、无冗余面板”的桌面效率哲学术语化，几乎所有现代 AI IDE 的 Cmd+K 交互流均受其影响。</p>
+              </div>
+            </div>
+
+            <div class="tech-card">
+              <div class="tech-media">
+                <img src="./assets/real/deep-linear-mid.png" alt="Linear 官网实拍：3D 线框等轴测组件结构插画配高雅暗黑对比字阶">
+                <span class="tech-tag">实拍 · linear.app（中页）</span>
+              </div>
+              <div class="tech-body">
+                <h4>Linear · 精准研发工艺学标尺</h4>
+                <span class="tech-sub">Isometric Wireframe · Craft-Obsessed</span>
+                <p>用高精密 3D 等轴测线框图示（<code>FIG 0.1–0.3</code>）抽象团队与 Agent 协作，证明暗黑软件无需赛博霓虹，仅凭黑白灰明度阶与极细描边即可建立顶级设计信誉。</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 03 COMPETITORS ================= -->
+        <section class="grp" id="competitors">
+          <div class="section-head"><span>03</span><h2>六大竞品全景：官网理念与真实组合情绪板</h2></div>
+          <p class="lede2">围绕体验 Owner 最关注的「官网整体调性 → 端内界面落地」，横向拆解 Claude、Codex（OpenAI）、Antigravity（Google）、Grok Build（xAI）、DeepSeek Harness 与 WorkBuddy（腾讯），并全部采用真实官网截屏或端内产品实拍拼装情绪板。</p>
+
+          <div class="tw">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:12%;">产品</th>
+                  <th style="width:16%;">整体风格归类</th>
+                  <th style="width:22%;">最新设计理念</th>
+                  <th style="width:20%;">中性色温与核心色板</th>
+                  <th style="width:16%;">字体人格与几何</th>
+                  <th style="width:14%;">官网→端内一致性</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><div class="ph-name">Claude</div><div class="ph-sub">Anthropic</div></td>
+                  <td>人文编辑纸感 + 简约材质</td>
+                  <td>“有温度的思想沙龙”：反科技蓝，像人文纸质期刊一样传达沉思、安全与陪伴感</td>
+                  <td>
+                    暖米白纸底与暖炭黑，克制陶土橙点缀
+                    <div class="swatch-row">
+                      <span class="swatch"><i class="swatch-dot" style="background:#FAF9F5"></i>#FAF9F5</span>
+                      <span class="swatch"><i class="swatch-dot" style="background:#141413"></i>#141413</span>
+                      <span class="swatch"><i class="swatch-dot" style="background:#C96442"></i>#C96442</span>
+                    </div>
+                  </td>
+                  <td><b>Anthropic Serif</b> 标题 + Sans/Mono；温和中圆角，色块交替节奏</td>
+                  <td>
+                    <b>5 / 5（极高）</b>
+                    <div class="score s5"><span></span><span></span><span></span><span></span><span></span></div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><div class="ph-name">Codex</div><div class="ph-sub">OpenAI (2026 App)</div></td>
+                  <td>官网：天蓝氛围托底<br>端内：黑白灰极简 macOS 工作台</td>
+                  <td>“克制且聚焦的协作指挥中心”：摒弃霓虹炫光，以纯白浅灰（Light）与哑光炭灰（Dark）原生控制台托底开发者心流</td>
+                  <td>
+                    黑白灰单色为主，外层展示常衬柔和天蓝氛围背景
+                    <div class="swatch-row">
+                      <span class="swatch"><i class="swatch-dot" style="background:#FFFFFF"></i>#FFFFFF</span>
+                      <span class="swatch"><i class="swatch-dot" style="background:#212121"></i>#212121</span>
+                      <span class="swatch"><i class="swatch-dot" style="background:#5B7FF0"></i>#5B7FF0</span>
+                    </div>
+                  </td>
+                  <td><b>OpenAI Sans</b> + 原生系统等宽体；极简 1px 描边与胶囊控件</td>
+                  <td>
+                    <b>3 / 5（端内几何待收敛）</b>
+                    <div class="score s3"><span></span><span></span><span></span><span></span><span></span></div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><div class="ph-name">Antigravity</div><div class="ph-sub">Google</div></td>
+                  <td>官网：失重空间极简<br>端内：暗黑 IDE 工作台</td>
+                  <td>“失重与流动智能”：以纯白空间与飘浮微粒将多 Agent 后台计算转译为轻盈可控体验</td>
+                  <td>
+                    官网：纯白光感 + 墨黑胶囊；端内：深炭 IDE + Google 四色脉冲
+                    <div class="swatch-row">
+                      <span class="swatch"><i class="swatch-dot" style="background:#FFFFFF"></i>#FFFFFF</span>
+                      <span class="swatch"><i class="swatch-dot" style="background:#111315"></i>#111315</span>
+                      <span class="swatch"><i class="swatch-dot" style="background:#3186FF"></i>#3186FF</span>
+                    </div>
+                  </td>
+                  <td>单一可变字体 <b>Google Sans Flex</b>（负字距大标题）+ 细边框</td>
+                  <td>
+                    <b>4 / 5（有意反差）</b>
+                    <div class="score s4"><span></span><span></span><span></span><span></span><span></span></div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><div class="ph-name">Grok Build</div><div class="ph-sub">xAI</div></td>
+                  <td>精密工程暗黑 / 宇宙仪器风</td>
+                  <td>“克制即奢华（Absence as Luxury）”：航天控制室 + 宇宙奇点美学，绝对功能主义</td>
+                  <td>
+                    深黑/深炭基底 + 纯白高对比 + 极克制电光蓝/暗暮渐变
+                    <div class="swatch-row">
+                      <span class="swatch"><i class="swatch-dot" style="background:#050505"></i>#050505</span>
+                      <span class="swatch"><i class="swatch-dot" style="background:#1F2228"></i>#1F2228</span>
+                      <span class="swatch"><i class="swatch-dot" style="background:#0890FF"></i>#0890FF</span>
+                    </div>
+                  </td>
+                  <td><b>Universal Sans</b> + 大写 <b>GeistMono</b>；严苛同心圆角与三列栅格</td>
+                  <td>
+                    <b>5 / 5（极高）</b>
+                    <div class="score s5"><span></span><span></span><span></span><span></span><span></span></div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><div class="ph-name">DeepSeek Harness</div><div class="ph-sub">DeepSeek AI</div></td>
+                  <td>科研实验室克制风 + 插件化工作台</td>
+                  <td>“去营销、重实质”：主站大负空间建立科研信任，端内贯彻 Cordis“万物皆插件”架构</td>
+                  <td>
+                    主站：雾感灰蓝；专题/端内：深夜蓝光晕与 <code>--dsw-*</code> 换肤
+                    <div class="swatch-row">
+                      <span class="swatch"><i class="swatch-dot" style="background:#C2D4F4"></i>#C2D4F4</span>
+                      <span class="swatch"><i class="swatch-dot" style="background:#1E232C"></i>#1E232C</span>
+                      <span class="swatch"><i class="swatch-dot" style="background:#4D6BFE"></i>#4D6BFE</span>
+                    </div>
+                  </td>
+                  <td><b>Inter</b>（严格 400/700 字重、13–30px 阶梯）；微蓝透明胶囊边框</td>
+                  <td>
+                    <b>4 / 5（气质统一）</b>
+                    <div class="score s4"><span></span><span></span><span></span><span></span><span></span></div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><div class="ph-name">WorkBuddy</div><div class="ph-sub">腾讯 (workbuddy.cn)</div></td>
+                  <td>现代轻量科技 + 薄荷青绿 AI 办公</td>
+                  <td>“免部署数字同事”：官网以纯白极简留白 + 薄荷青绿渐变光晕降低门槛，内嵌端内实景直达</td>
+                  <td>
+                    官网实景：纯白主画布 + <b>薄荷青绿渐变光晕</b> + 墨黑高对比按钮
+                    <div class="swatch-row">
+                      <span class="swatch"><i class="swatch-dot" style="background:#FFFFFF"></i>#FFFFFF</span>
+                      <span class="swatch"><i class="swatch-dot" style="background:#2EE5B5"></i>薄荷青光晕</span>
+                      <span class="swatch"><i class="swatch-dot" style="background:#141414"></i>#141414</span>
+                    </div>
+                  </td>
+                  <td>现代中文无衬线体系；适度圆角胶囊标签 + 轻薄浅灰侧栏工作台</td>
+                  <td>
+                    <b>5 / 5（官网即产品）</b>
+                    <div class="score s5"><span></span><span></span><span></span><span></span><span></span></div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="grid-2" style="margin-top:20px;">
+            <div class="mood-card">
+              <div class="mood-collage">
+                <div class="mood-media">
+                  <img src="./assets/real/site-claude.png" alt="Claude 官网实拍（anthropic.com/claude）：暖米白纸底、衬线大标题与陶土橙徽标">
+                  <span class="mood-tag">首屏实拍 · anthropic.com/claude</span>
+                  <span class="mood-zoom-hint">点击放大</span>
+                </div>
+                <div class="mood-subgrid">
+                  <div class="mood-subtile">
+                    <img src="./assets/real/deep-claude-illus.png" alt="Claude 中页散落卡片插画：暖米白底上的手绘绕线卡片与胶片质感人像">
+                    <span class="sub-cap">中页场景卡片：胶片低饱和人像 + 手绘绕线纸卡</span>
+                  </div>
+                  <div class="mood-subtile">
+                    <img src="./assets/real/deep-claude-mid.png" alt="Claude Duet 卡片实拍：手绘黑线绕环叠加陶土红不规则圆斑">
+                    <span class="sub-cap">插画基因：手绘涂鸦环 + 有机色斑（Claude Duet）</span>
+                  </div>
+                </div>
+                <div class="mood-palette-strip">
+                  <span>提取自官网实景：暖纸底色 + 陶土红 + 暖炭黑</span>
+                  <span class="mood-palette-dots"><i style="background:#FAF9F5"></i><i style="background:#E8E6DC"></i><i style="background:#C96442"></i><i style="background:#141413"></i></span>
+                </div>
+              </div>
+              <div class="mood-body">
+                <h3>Claude（Anthropic）· 情绪板与插画批注</h3>
+                <p>用 <code>#FAF9F5</code> 暖纸底色与错落浮卡矩阵消解工具感：任务卡片交替出现“暗调电影感人像”与“极细铅笔手绘绕线卡”，配合右下角 Claude Duet 陶土涂鸦贴纸，建立浓郁的出版物手工感。</p>
+                <div class="pill-row">
+                  <span class="tag good">可借鉴：胶片情绪摄影 + 手绘线条卡片的温柔节奏</span>
+                  <span class="tag warn">需警惕：高密度多栏 IDE 场景直接套衬线与大留白会降低扫描效率</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mood-card">
+              <div class="mood-collage">
+                <div class="mood-media">
+                  <img src="./assets/real/prod-codex-light.webp" alt="OpenAI 官方端内浅色实拍：柔和天蓝氛围底上的纯白/浅灰极简工作台与设置浮层">
+                  <span class="mood-tag">产品实拍 · OpenAI 官方端图（openai.com 受 Cloudflare 防护）</span>
+                  <span class="mood-zoom-hint">点击放大</span>
+                </div>
+                <div class="mood-tri-grid">
+                  <div class="mood-subtile">
+                    <img src="./assets/real/prod-codex-settings.webp" alt="OpenAI 官方浅色设置页实拍">
+                    <span class="sub-cap">浅色设置浮层（天蓝云雾框景）</span>
+                  </div>
+                  <div class="mood-subtile">
+                    <img src="./assets/real/prod-codex-mobile.webp" alt="OpenAI 钴蓝晴空纹理底板框景双移动端卡片">
+                    <span class="sub-cap">钴蓝天空纹理背景框景</span>
+                  </div>
+                  <div class="mood-subtile">
+                    <img src="./assets/real/prod-codex-dark-icons.jpg" alt="Codex macOS 暗色端内顶部与设置局部实拍">
+                    <span class="sub-cap">暗色端内图标实测切片</span>
+                  </div>
+                </div>
+                <div class="mood-palette-strip">
+                  <span>实拍组合情绪板：晴空大气框景 + 原生单色工作台</span>
+                  <span class="mood-palette-dots"><i style="background:#FFFFFF"></i><i style="background:#F7F7F8"></i><i style="background:#1E1E1E"></i><i style="background:#5B7FF0"></i></span>
+                </div>
+              </div>
+              <div class="mood-body">
+                <h3>Codex / OpenAI · 情绪板与框景批注</h3>
+                <p>对外展示绝不直接裸放白屏 UI，而是用<b>柔雾晴空/水彩氛围画布</b>（<code>sign-in.webp</code> / <code>prod-codex-light.webp</code>）作为外层衬底，把极度克制的黑白灰原生工作台装入「窗框」之中（端内细节详见 <a href="#craft">10 Craft 实拍解剖 →</a>）。</p>
+                <div class="pill-row">
+                  <span class="tag good">可借鉴：外景自然大气背景托起纯素工程界面</span>
+                  <span class="tag hot">需警惕：多团队拼接导致端内圆角/槽位 Craft 约束失控</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mood-card">
+              <div class="mood-collage">
+                <div class="mood-media">
+                  <img src="./assets/real/site-antigravity.png?v=2" alt="Google Antigravity 官网实拍（antigravity.google）：纯白失重画布上的彩色旋涡粒子场、四色标志与墨黑胶囊">
+                  <span class="mood-tag">官网实拍 · antigravity.google</span>
+                  <span class="mood-zoom-hint">点击放大</span>
+                </div>
+                <div class="mood-subgrid">
+                  <div class="mood-subtile">
+                    <img src="./assets/real/deep-antigravity-mid.png?v=2" alt="Google Antigravity 官网中页实拍：纯黑大圆角展台上漂浮的蓝金色三维流线粒子浪潮">
+                    <span class="sub-cap">官网中页暗色展台：蓝金色三维粒子流浪潮</span>
+                  </div>
+                  <div class="mood-subtile">
+                    <img src="./assets/real/site-m3.png" alt="Google Material 3 Expressive 官方视觉基因母本实拍">
+                    <span class="sub-cap">Google M3 Expressive 动态有机容器与色盘母本</span>
+                  </div>
+                </div>
+                <div class="mood-palette-strip">
+                  <span>提取自官网实景：纯白空间 + 墨黑胶囊 + 四色脉冲</span>
+                  <span class="mood-palette-dots"><i style="background:#FFFFFF"></i><i style="background:#F3F4F6"></i><i style="background:#111315"></i><i style="background:#3186FF"></i></span>
+                </div>
+              </div>
+              <div class="mood-body">
+                <h3>Antigravity（Google）· 情绪板与排版批注</h3>
+                <p>官网刻意放大纯白留白比例（负空间占比超 70%），将视觉焦点全部压在 <code>Google Sans Flex</code> 负字距大字与黑白对比胶囊按钮上；底层表达活力则由同门 <b>Material 3 Expressive</b> 的有机胶囊和动态声波形状提供支撑。</p>
+                <div class="pill-row">
+                  <span class="tag good">可借鉴：官网轻量降焦虑 + 端内深色高专注的双态映射</span>
+                  <span class="tag warn">需警惕：浅色官网与深色端内跨度大，需靠字体与品牌标识强绑定</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mood-card">
+              <div class="mood-collage">
+                <div class="mood-tri-grid" style="margin-top:0;">
+                  <div class="mood-subtile">
+                    <img src="./assets/real/prod-grok-workspace.jpg" alt="Grok Build 桌面端暗黑主工作台实拍：同心圆角、三列对齐与单色线性图标">
+                    <span class="sub-cap">端内主工作台：同心圆角与对齐</span>
+                  </div>
+                  <div class="mood-subtile">
+                    <img src="./assets/real/prod-grok-settings.jpg" alt="Grok Build 桌面端独立设置侧栏实拍：← 返回显性退出路径">
+                    <span class="sub-cap">独立设置栏：显性 ← 返回路径</span>
+                  </div>
+                  <div class="mood-subtile">
+                    <img src="./assets/real/prod-grok-icons.jpg" alt="Grok Build 单色精密线性图标方形光学画布实拍">
+                    <span class="sub-cap">精密线性图标方形光学网格</span>
+                  </div>
+                </div>
+                <div class="mood-palette-strip">
+                  <span>Grok Build 端内实拍拼接（x.ai 官网受 Cloudflare 防护）</span>
+                  <span class="mood-palette-dots"><i style="background:#0C0C0F"></i><i style="background:#1D1A22"></i><i style="background:#2A2A2E"></i><i style="background:#E4E4E7"></i></span>
+                </div>
+              </div>
+              <div class="mood-body">
+                <h3>Grok Build（xAI）· 情绪板与工艺批注</h3>
+                <p>完全放弃表层装饰，通过三张端内微距切片即可看到其“宇宙仪器”工艺：暗炭紫极低对比分级面、严苛锁死的图标方形光学画布与 <code>← 返回</code> 子模式退路，营造极高密度的冷峻可靠感（完整解剖见 <a href="#craft">10 Craft Bar →</a>）。</p>
+                <div class="pill-row">
+                  <span class="tag good">可借鉴：桌面客户端微距 Craft 精度（同心圆角、隐形栅格、独立设置栏）</span>
+                  <span class="tag warn">需警惕：整体气场偏冷硬，非技术/大众用户初次上手有疏离感</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mood-card">
+              <div class="mood-collage">
+                <div class="mood-media">
+                  <img src="./assets/real/site-deepseek-harness.png" alt="DeepSeek Harness 官网实拍（deepseek.com/harness/）：深夜蓝光晕背景与内置 Cordis 暗黑端内界面">
+                  <span class="mood-tag">首屏实拍 · deepseek.com/harness/</span>
+                  <span class="mood-zoom-hint">点击放大</span>
+                </div>
+                <div class="mood-subgrid">
+                  <div class="mood-subtile">
+                    <img src="./assets/real/deep-deepseek-mid.png" alt="DeepSeek Harness 官网中页 4 格 Bento 功能模块实拍：一切皆插件、代码 Diff 与时间轴 Trace">
+                    <span class="sub-cap">中页 2×2 模块 Bento：创造模式、代码 Diff 与 Trace 轨</span>
+                  </div>
+                  <div class="mood-subtile">
+                    <img src="./assets/real/site-deepseek.png" alt="DeepSeek 主官网实拍（deepseek.com）：雾感灰蓝细格纸">
+                    <span class="sub-cap">主站背景语言：极浅雾感灰蓝方格实验室衬底</span>
+                  </div>
+                </div>
+                <div class="mood-palette-strip">
+                  <span>官网 + 中页 Bento 实拍拼接：暗夜蓝光晕 &amp; 工程模块图解</span>
+                  <span class="mood-palette-dots"><i style="background:#0B1220"></i><i style="background:#20232A"></i><i style="background:#C2D4F4"></i><i style="background:#4D6BFE"></i></span>
+                </div>
+              </div>
+              <div class="mood-body">
+                <h3>DeepSeek Harness · 情绪板与中页批注</h3>
+                <p><code>/harness/</code> 专题页以深夜星云蓝径向光晕从背后打亮 macOS 实景框；往下滚进入 2×2 暗黑 Bento，直接把真实的代码 Diff（<code>+2 -1</code>）和运行时 Timeline Trace 做成微缩插画卡片，极度直白实用。</p>
+                <div class="pill-row">
+                  <span class="tag good">可借鉴：直接以“微缩真实代码 Diff / 轨迹 UI”充当插画</span>
+                  <span class="tag warn">需警惕：纯极客实用主义在品牌情绪记忆点上较克制</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mood-card">
+              <div class="mood-collage">
+                <div class="mood-media">
+                  <img src="./assets/real/site-workbuddy.png" alt="WorkBuddy 官网实拍（workbuddy.cn）：极白背景、薄荷青绿光晕、墨黑主按钮与桌面客户端实景">
+                  <span class="mood-tag">首屏实拍 · workbuddy.cn</span>
+                  <span class="mood-zoom-hint">点击放大</span>
+                </div>
+                <div class="mood-subgrid">
+                  <div class="mood-subtile">
+                    <img src="./assets/real/deep-workbuddy-mid.png" alt="WorkBuddy 官网中页生态集成与隐私安全绿色极简图标卡片">
+                    <span class="sub-cap">中页双区：腾讯生态白卡带 + 浅薄荷网格安全盾牌插画</span>
+                  </div>
+                  <div class="mood-subtile">
+                    <img src="./assets/real/prod-workbuddy-icons.png" alt="WorkBuddy 端内浅色工作台与猫耳机器人实景特写">
+                    <span class="sub-cap">端内界面切片：细线性菜单配拟人化猫耳视觉锚点</span>
+                  </div>
+                </div>
+                <div class="mood-palette-strip">
+                  <span>官网 + 中页 + 端内全链路：薄荷青晕 + 轻办公白底</span>
+                  <span class="mood-palette-dots"><i style="background:#FFFFFF"></i><i style="background:#2EE5B5"></i><i style="background:#5CE1E6"></i><i style="background:#141414"></i></span>
+                </div>
+              </div>
+              <div class="mood-body">
+                <h3>WorkBuddy（腾讯）· 情绪板与中页批注</h3>
+                <p>首屏通过客户端背部淡淡散发的<b>薄荷青绿光晕</b>营造轻量 AI 魔法；中页改用微浅灰放射线与极浅薄荷方格底纹（<code>安全合规</code>卡片配合细绿双线安全图标），让“企业级可靠”与“萌宠同事温度”自然共生。</p>
+                <div class="pill-row">
+                  <span class="tag good">可借鉴：微底纹方格/放射线 + 局部青绿微光的轻量层次</span>
+                  <span class="tag warn">需警惕：高频工作区中角色形象与图标线宽需严守比例边界</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <h3 style="margin-top:26px;">核心发现：背景图与产品「框景展示方式（Background Atmosphere &amp; Product Framing）」</h3>
+          <p class="lede2" style="margin-top:4px;">同样展示一个简洁的白色或黑色工作台窗口，顶级官网真正的“情绪差异”往往来自窗口<strong>背后与四周的背景场域（Stage）如何框住产品</strong>：</p>
+
+          <div class="framing-grid">
+            <div class="framing-card">
+              <span class="framing-badge">FRAMING 01 · Claude</span>
+              <h4>出版物悬浮浮卡阵列（Floating Editorial Collage）</h4>
+              <p>不急着甩出软件窗口，而是在 <code>#FAF9F5</code> 暖米白纸面上让实拍人物与手绘风任务纸卡呈圆周缓速环绕核心动词“Give Claude more”，创造安静思考后的“任务委派仪式感”。</p>
+            </div>
+            <div class="framing-card">
+              <span class="framing-badge">FRAMING 02 · OpenAI / Codex</span>
+              <h4>自然晴空水彩氛围背板（Atmospheric Sky Backdrop）</h4>
+              <p>刻意选用天空蓝渐变与印象派柔和云雾（如 <code>sign-in.webp</code>）作为外层衬底，将冷峻锐利的纯素白/黑 macOS 窗口悬浮其中——既保住端内零干扰，又对外传递“OpenAI Organic Digitalism”人文温度。</p>
+            </div>
+            <div class="framing-card">
+              <span class="framing-badge">FRAMING 03 · DeepSeek Harness</span>
+              <h4>深空极夜背光托举（Dark Nebula Rim Glow）</h4>
+              <p><code>deepseek.com/harness/</code> 在深墨黑窗口背部铺设一圈微弱的深夜星云蓝径向柔光，使深灰窗体从纯黑背景中优雅浮出（Rim Lighting），主站则换用极淡蓝方格建立科研论文质感。</p>
+            </div>
+            <div class="framing-card">
+              <span class="framing-badge">FRAMING 04 · WorkBuddy</span>
+              <h4>浅调环绕青光漫射（Soft Mint Halo Framing）</h4>
+              <p>白底官网用一圈低饱和薄荷青绿径向扩散光包住白色桌面客户端窗口（搭配底部 2px 淡灰边框收口），在白色背景下不用厚重脏阴影也能突出窗体层次，并一眼锁定 AI“灵动助手”属性。</p>
+            </div>
+            <div class="framing-card">
+              <span class="framing-badge">FRAMING 05 · Antigravity &amp; Linear</span>
+              <h4>失重巨幕留白 vs 暗房精密俯视</h4>
+              <p>Antigravity 靠超过 70% 的纯白失重空间配短小高密墨黑胶囊消除畏难；Linear 则将黑底软件窗口微倾透视配细线反光边，再用 <code>FIG 0.1–0.3</code> 等轴测线框图示托住架构信任。</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 04 BRAND PHILOSOPHY SUMMARY ================= -->
+        <section class="grp" id="brand-summary">
+          <div class="section-head"><span>04</span><h2>六大品牌哲学、受众心理、官方语气与文献依据总表</h2></div>
+          <p class="lede2">设计风格只是表皮，底层由「品牌哲学关键词 → 目标受众心理诉求 → 品牌语气（Tone of Voice）→ 代表性旗舰体验」决定。下表完整对齐 6 家官网一手发布文章与设计团队公开访谈实证。</p>
+
+          <div class="tw">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:11%;">品牌名称</th>
+                  <th style="width:14%;">品牌哲学关键词</th>
+                  <th style="width:13%;">设计基调</th>
+                  <th style="width:18%;">目标受众与核心心理</th>
+                  <th style="width:13%;">品牌语气</th>
+                  <th style="width:16%;">代表性旗舰体验</th>
+                  <th style="width:15%;">权威哲学文章/公开依据</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>Claude</b><br><span class="small-txt">Anthropic</span></td>
+                  <td>善良、思想诚实、无修饰陪伴<br><span class="small-txt">Warm, Unvarnished, Virtuous</span></td>
+                  <td>暖纸期刊质感 + 手工插画节奏</td>
+                  <td><b>知识工作者 / 创作者 / 高要求工程团队</b><br>心理诉求：被认真倾听、不讨好、值得托付长文与推理的“智识伙伴”。</td>
+                  <td>温和、克制、诚实、带轻微文学与思辨感</td>
+                  <td><b>Claude Code / Artifacts：</b>CLI 中多达 180+ 幽默思考动词 + 与文档并排生长的实时创作画布。</td>
+                  <td>《Claude's Constitution》&amp;《Claude's Character》(2024–2026)</td>
+                </tr>
+                <tr>
+                  <td><b>Codex / ChatGPT</b><br><span class="small-txt">OpenAI</span></td>
+                  <td>有机数字主义<br><span class="small-txt">Organic Digitalism</span></td>
+                  <td>自然晴空衬底 + 端内原生单色控制台</td>
+                  <td><b>泛大众开发者 / 跨平台全栈团队</b><br>心理诉求：希望强大 AI 既能无缝融入系统日常，又不丧失技术控制感。</td>
+                  <td>清晰、平等、包容、具系统工程感</td>
+                  <td><b>Codex Mac App + Emotive Point：</b>外层天空视觉过渡到极简黑白灰并发工作台，端内状态点随语音/推理呼吸脉动。</td>
+                  <td>Wallpaper* OpenAI 2025 Rebrand 专访（Veit Moeller &amp; ABC Dinamo）</td>
+                </tr>
+                <tr>
+                  <td><b>Antigravity</b><br><span class="small-txt">Google</span></td>
+                  <td>表达力与失重协作<br><span class="small-txt">Expressive Flow &amp; Weightlessness</span></td>
+                  <td>官网纯白失重留白 + 端内深炭 IDE</td>
+                  <td><b>全行业软件研发与 AI Native Builder</b><br>心理诉求：对抗多 Agent 并行带来的复杂恐惧，渴望明确状态反馈与可预测接管。</td>
+                  <td>轻盈、鼓励探索、高信号反馈、结构化</td>
+                  <td><b>Agent Workbench + M3E 情感反馈：</b>异步 Agent 任务与 Artifacts 预览并置，结合 46 项实证研究的自适应动效与形状。</td>
+                  <td>Google Material 3 Expressive 发布报告（May 2025, 46 项研究/18,000 受试者）</td>
+                </tr>
+                <tr>
+                  <td><b>Grok Build</b><br><span class="small-txt">xAI</span></td>
+                  <td>极致求真、克制奢华<br><span class="small-txt">Maximally Truth-Seeking &amp; Rigor</span></td>
+                  <td>宇宙航天精密仪器暗黑风</td>
+                  <td><b>硬核极客 / 一线系统工程师</b><br>心理诉求：厌恶矫饰与“AI 糖衣”，追求零浪费屏幕密度与毫秒级精确响应。</td>
+                  <td>直率、犀利、机能主义、带硬科幻冷幽默</td>
+                  <td><b>Desktop Instrument UI：</b>同心圆角、三列对齐工具栏与统一平方光学图标，呈现航空座舱般确定感。</td>
+                  <td>xAI Mission &amp; SpaceX/Tesla 第一性原理精密工程设计传承</td>
+                </tr>
+                <tr>
+                  <td><b>DeepSeek Harness</b><br><span class="small-txt">DeepSeek AI</span></td>
+                  <td>开源实用、万物皆插件<br><span class="small-txt">Lab Restraint &amp; Modular Utility</span></td>
+                  <td>极简学术白蓝 + Cordis 极客可扩展暗黑</td>
+                  <td><b>科研工程师 / 效率开发者 / 开源社区</b><br>心理诉求：拒绝花哨营销与厂商锁定，看重代码透明度、本地可控与高度可定制。</td>
+                  <td>理性、平实、极客去修辞、坦诚直接</td>
+                  <td><b>Cordis 插件工作台：</b>对话直接生成前端插件，内置 Trace 时间轴与 <code>--dsw-*</code> Token 自由换肤体系。</td>
+                  <td>DeepSeek Harness 技术开放声明 &amp; Cordis 开源插件体系</td>
+                </tr>
+                <tr>
+                  <td><b>WorkBuddy</b><br><span class="small-txt">腾讯</span></td>
+                  <td>开箱即用数字同事<br><span class="small-txt">Effortless Co-Worker</span></td>
+                  <td>明净纯白 + 薄荷青光 + 轻萌拟人锚点</td>
+                  <td><b>国内高频办公白领 / 产研运营协同团队</b><br>心理诉求：无需配置命令行，期待像微信沟通同事一样自然交办文档/表格/PPT 全包任务。</td>
+                  <td>贴心、轻快、零门槛协作、具亲近感</td>
+                  <td><b>生态打通 + 猫耳助手入口：</b>直连企业微信/腾讯文档，极简任务框右下角配备猫耳机器人情感锚点。</td>
+                  <td>workbuddy.cn 官网场景体系与腾讯轻量化智能办公实践</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="quote-grid" style="margin-top:16px;">
+            <div class="quote-card">
+              <blockquote class="orig-quote">“Powerful AI models will be a new kind of force in the world, and people creating them have a chance to help them embody the best in humanity.”</blockquote>
+              <div class="quote-zh"><b>Anthropic · 善良美德驱动的产品哲学：</b>在《Claude's Constitution》与《Claude's Character》中提出四大品格支柱（<b>Intelligent, Warm, Unvarnished, Collaborative</b>），让产品始终以“深思熟虑的真实人类会如何对待朋友”作为语言与视觉调性的第一原则。</div>
+              <div class="quote-cite">出处：Anthropic — Claude's Constitution &amp; Claude's Character (2024–2026)</div>
+            </div>
+
+            <div class="quote-card">
+              <blockquote class="orig-quote">“OpenAI's 2025 rebrand pursues ‘organic digitalism’ — balancing technical precision with ‘beautiful and detailed imperfections’ inside geometric forms to feel more organic and human.”</blockquote>
+              <div class="quote-zh"><b>OpenAI · 有机数字主义重塑（2025.02）：</b>OpenAI 设计主管 Veit Moeller 与设计总监 Shannon Jager 联合字体厂 ABC Dinamo 打造 <code>OpenAI Sans</code>（几何外轮廓配人性化内部微瑕），并联手 Studio Dumbar 引入会呼吸的动态“Emotive Point”光点。</div>
+              <div class="quote-cite">出处：Wallpaper* Exclusive Interview — Inside OpenAI's Feb 2025 Rebrand</div>
+            </div>
+
+            <div class="quote-card">
+              <blockquote class="orig-quote">“Material 3 Expressive was born out of research — through 46 separate research studies with hundreds of designs, and more than 18,000 participants from around the world... Design is a search, not a pipeline.”</blockquote>
+              <div class="quote-zh"><b>Google M3E + Linear 工艺共识（2025）：</b>前段引用 Google 2025.05 实证研究声明（用可变形微件与弹簧动效大幅降低界面犹豫）；后段引自 Linear 创始人 Karri Saarinen 随笔《Quality &amp; Craft》——设计不是流水线搬运，而是持续寻找共鸣与质感的高标准探索。</div>
+              <div class="quote-cite">出处：Google Design — Material 3 Expressive (May 2025) &amp; Karri Saarinen (Linear) Essays</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 05 SPECTRUM ================= -->
+        <section class="grp" id="spectrum">
+          <div class="section-head"><span>05</span><h2>五轴气质光谱与「官网 → 产品内」感官翻译矩阵</h2></div>
+          <p class="lede2">不要用“简洁、科技、高级”等空洞形容词定调，而是用五组二元光谱坐标钉死产品的精确落点，再将感官语言翻译为底层设计系统参数。</p>
+
+          <div class="spectrum-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+              <h3 style="margin:0;">6 大竞品五轴气质光谱（点击下方产品标签可高亮轨迹）</h3>
+              <span class="small-txt">数据源：第 03 章官网实拍与端内实测归因</span>
+            </div>
+            <div class="spectrum-controls" id="spectrumControls">
+              <button class="spec-btn active" data-target="all" type="button">全部显示</button>
+              <button class="spec-btn" data-target="claude" type="button"><i class="spec-dot-legend" style="background:#C96442"></i>Claude</button>
+              <button class="spec-btn" data-target="codex" type="button"><i class="spec-dot-legend" style="background:#10B981"></i>Codex (OpenAI)</button>
+              <button class="spec-btn" data-target="antigravity" type="button"><i class="spec-dot-legend" style="background:#2563EB"></i>Antigravity</button>
+              <button class="spec-btn" data-target="workbuddy" type="button"><i class="spec-dot-legend" style="background:#0D9488"></i>WorkBuddy</button>
+              <button class="spec-btn" data-target="deepseek" type="button"><i class="spec-dot-legend" style="background:#0EA5E9"></i>DeepSeek Harness</button>
+              <button class="spec-btn" data-target="grok" type="button"><i class="spec-dot-legend" style="background:#334155"></i>Grok Build</button>
+            </div>
+
+            <div class="spectrum-wrap" id="spectrumWrap">
+              <div class="spectrum-row">
+                <div class="spectrum-pole-left">人文温暖</div>
+                <div class="spectrum-track">
+                  <span class="spectrum-marker" data-brand="claude" style="left:12%;background:#C96442">Claude</span>
+                  <span class="spectrum-marker" data-brand="workbuddy" style="left:36%;background:#0D9488">WorkBuddy</span>
+                  <span class="spectrum-marker" data-brand="codex" style="left:50%;background:#10B981">Codex</span>
+                  <span class="spectrum-marker" data-brand="antigravity" style="left:62%;background:#2563EB">Antigravity</span>
+                  <span class="spectrum-marker" data-brand="deepseek" style="left:78%;background:#0EA5E9">DeepSeek</span>
+                  <span class="spectrum-marker" data-brand="grok" style="left:90%;background:#334155">Grok Build</span>
+                </div>
+                <div class="spectrum-pole-right">精密冷静</div>
+              </div>
+
+              <div class="spectrum-row">
+                <div class="spectrum-pole-left">呼吸叙事</div>
+                <div class="spectrum-track">
+                  <span class="spectrum-marker" data-brand="antigravity" style="left:16%;background:#2563EB">Antigravity 官网</span>
+                  <span class="spectrum-marker" data-brand="claude" style="left:28%;background:#C96442">Claude</span>
+                  <span class="spectrum-marker" data-brand="workbuddy" style="left:45%;background:#0D9488">WorkBuddy</span>
+                  <span class="spectrum-marker" data-brand="codex" style="left:65%;background:#10B981">Codex 端内</span>
+                  <span class="spectrum-marker" data-brand="deepseek" style="left:80%;background:#0EA5E9">DeepSeek</span>
+                  <span class="spectrum-marker" data-brand="grok" style="left:90%;background:#334155">Grok Build</span>
+                </div>
+                <div class="spectrum-pole-right">高密效率</div>
+              </div>
+
+              <div class="spectrum-row">
+                <div class="spectrum-pole-left">圆润亲和</div>
+                <div class="spectrum-track">
+                  <span class="spectrum-marker" data-brand="workbuddy" style="left:22%;background:#0D9488">WorkBuddy</span>
+                  <span class="spectrum-marker" data-brand="codex" style="left:36%;background:#10B981">Codex</span>
+                  <span class="spectrum-marker" data-brand="claude" style="left:48%;background:#C96442">Claude</span>
+                  <span class="spectrum-marker" data-brand="antigravity" style="left:62%;background:#2563EB">Antigravity</span>
+                  <span class="spectrum-marker" data-brand="deepseek" style="left:78%;background:#0EA5E9">DeepSeek</span>
+                  <span class="spectrum-marker" data-brand="grok" style="left:90%;background:#334155">Grok Build</span>
+                </div>
+                <div class="spectrum-pole-right">锐利克制</div>
+              </div>
+
+              <div class="spectrum-row">
+                <div class="spectrum-pole-left">材质光影（光晕/磨砂）</div>
+                <div class="spectrum-track">
+                  <span class="spectrum-marker" data-brand="workbuddy" style="left:22%;background:#0D9488">WorkBuddy</span>
+                  <span class="spectrum-marker" data-brand="antigravity" style="left:38%;background:#2563EB">Antigravity</span>
+                  <span class="spectrum-marker" data-brand="claude" style="left:52%;background:#C96442">Claude 纸感</span>
+                  <span class="spectrum-marker" data-brand="codex" style="left:68%;background:#10B981">Codex</span>
+                  <span class="spectrum-marker" data-brand="deepseek" style="left:80%;background:#0EA5E9">DeepSeek</span>
+                  <span class="spectrum-marker" data-brand="grok" style="left:90%;background:#334155">Grok Build</span>
+                </div>
+                <div class="spectrum-pole-right">极简线框（1px 描边）</div>
+              </div>
+
+              <div class="spectrum-row">
+                <div class="spectrum-pole-left">强品牌个性表达</div>
+                <div class="spectrum-track">
+                  <span class="spectrum-marker" data-brand="claude" style="left:16%;background:#C96442">Claude</span>
+                  <span class="spectrum-marker" data-brand="workbuddy" style="left:36%;background:#0D9488">WorkBuddy</span>
+                  <span class="spectrum-marker" data-brand="antigravity" style="left:54%;background:#2563EB">Antigravity</span>
+                  <span class="spectrum-marker" data-brand="codex" style="left:68%;background:#10B981">Codex</span>
+                  <span class="spectrum-marker" data-brand="grok" style="left:80%;background:#334155">Grok Build</span>
+                  <span class="spectrum-marker" data-brand="deepseek" style="left:90%;background:#0EA5E9">DeepSeek</span>
+                </div>
+                <div class="spectrum-pole-right">工具隐形退后</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top:18px;">
+            <div class="panel-box">
+              <h3>官网 ↔ 产品内「感官降噪映射（Brand-to-Product Bridge）」</h3>
+              <p class="muted">官网是品牌气质浓度 100% 的展示场，直接搬进高频工具界面会形成视觉噪音。体验 Owner 必须在门户中明确规定<strong>继承什么、收敛什么</strong>：</p>
+              <p class="muted">• <b>人文复古 / 纸感型：</b>继承暖中性色板与温和文案；收敛大面积衬线体，仅用于欢迎页/空态/报告标题，高频操作区回退无衬线/等宽体。</p>
+              <p class="muted">• <b>科技亲和 / 失重光感型：</b>继承通透留白、柔和圆角与 AI 触发微光；收敛常驻全屏粒子与大面积光晕，避免长时使用疲劳。</p>
+              <p class="muted" style="margin-bottom:0;">• <b>精密极客 / 仪器型：</b>继承严苛同心圆角、1px 描边与等宽数字；端内需补足可点击态对比与焦点环，防止冷硬过头。</p>
+            </div>
+
+            <div class="panel-box">
+              <h3>「感觉 → 设计系统参数」翻译表（Feel-to-Token）</h3>
+              <div class="tw" style="margin:10px 0 0;background:var(--ui-bg);">
+                <table style="min-width:0;">
+                  <thead>
+                    <tr>
+                      <th>感官维度</th>
+                      <th>偏人文复古</th>
+                      <th>偏科技亲和</th>
+                      <th>偏精密极客</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>中性色温</td><td>暖灰 / 羊皮纸米白</td><td>纯白 / 浅冷灰通透</td><td>深黑 / 炭灰高对比</td></tr>
+                    <tr><td>字体人格</td><td>衬线标题 + 人文无衬线</td><td>几何/圆润可变无衬线</td><td>紧凑无衬线 + 等宽主导</td></tr>
+                    <tr><td>几何圆角</td><td>温和中圆角，少尖锐角</td><td>大圆角、胶囊形、软边界</td><td>锐利小圆角 + 同心嵌套</td></tr>
+                    <tr><td>层次材质</td><td>纸面色差、微颗粒边线</td><td>柔光弥散影、局部磨砂</td><td>1px 描边、高光内边、强栅格</td></tr>
+                    <tr><td>动效性格</td><td>柔和缓动，不急促</td><td>物理弹簧（Spring）跟手</td><td>极速干脆（120–150ms）</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 06 TYPOGRAPHY & LAYOUT ARCHITECTURE ================= -->
+        <section class="grp" id="typography">
+          <div class="section-head"><span>06</span><h2>字体、字号阶梯、字距与版式排布实测解剖</h2></div>
+          <p class="lede2">字体（Typeface）、字号放大倍率（Scale Ratio）、字距反转规律（Tracking）与页面栅格排布，共同决定了用户进入产品前 0.5 秒感知到的“情绪节奏”与进入工具后的“信息密度效率”。下表数据全部采集自 1440×900 实时 DOM <code>getComputedStyle</code> 探测、官方 CSS Token 源码或标注的公开设计审计。</p>
+
+          <h3 style="margin-top:16px;">1A. 端内工具工作台：字体家族、字号阶梯与行高密实度对比（核心关注）</h3>
+          <div class="tw">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:13%;">工具工作台</th>
+                  <th style="width:18%;">UI / 代码字体栈</th>
+                  <th style="width:15%;">面板标题 (H1/H2)</th>
+                  <th style="width:22%;">高频正文 / 树列表 / 行高</th>
+                  <th style="width:14%;">代码 / 标签 / 状态栏</th>
+                  <th style="width:9%;">压缩比</th>
+                  <th style="width:9%;">依据来源</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="background:var(--ui-selection-inactive);">
+                  <td><b>DevEco Studio</b><br><span class="small-txt">Int UI 工具窗基线</span></td>
+                  <td><code>HarmonyOS Sans SC</code><br><code>JetBrains Mono</code></td>
+                  <td>H1: <b><code>20/24px</code></b> (Semibold)<br>H2: <b><code>16/20px</code></b></td>
+                  <td>UI 默认 <b><code>13/16px</code></b> · 段落 <code>13/18px</code><br>文件树 <b>Row <code>24px</code></b> 紧凑高密</td>
+                  <td>代码: <b><code>13/22px</code></b> · <code>12/22px</code><br>Small/状态: <code>12/16px</code></td>
+                  <td><b>1.54×</b><br><span class="small-txt">20÷13</span></td>
+                  <td><span class="tag blue">官方 Tokens</span></td>
+                </tr>
+                <tr>
+                  <td><b>VS Code / Cursor / Antigravity</b><br><span class="small-txt">Electron / Monaco</span></td>
+                  <td>System Sans (UI)<br><code>Menlo / JetBrains Mono</code></td>
+                  <td>面板/设置标题:<br><code>18–22px</code> (Medium/Bold)</td>
+                  <td>工作台 Chrome: <b><code>13px</code></b><br>文件树 <b>Row <code>22px</code></b>（更致密）</td>
+                  <td>编辑器默认: <b><code>14px</code></b><br>状态栏/Badge: <code>11–12px</code></td>
+                  <td><b>~1.5–1.7×</b><br><span class="small-txt">视缩放定</span></td>
+                  <td><span class="tag">公开架构规范</span></td>
+                </tr>
+                <tr>
+                  <td><b>Codex / OpenAI App</b><br><span class="small-txt">Desktop &amp; Docs CSS</span></td>
+                  <td><code>OpenAI Sans</code><br><code>SF Mono</code> / <code>ui-monospace</code></td>
+                  <td><code>2xl 30px</code> · <code>xl 26/39</code> (-0.6px)<br><code>lg 20/26</code> (-0.16px) · <code>md 18/24</code></td>
+                  <td>文本 <code>md 16/24px</code> (1.50)<br>设置/侧栏列表: <b><code>14/20px</code></b></td>
+                  <td>Small/标签: <code>12/18px</code> (+wide)<br>微标 <code>2xs 10/14px</code></td>
+                  <td><b>1.86×</b><br><span class="small-txt">26÷14</span></td>
+                  <td><span class="tag blue">官方 CSS</span></td>
+                </tr>
+                <tr>
+                  <td><b>Claude Desktop</b><br><span class="small-txt">对话 + Artifacts 端</span></td>
+                  <td><code>Anthropic Sans</code> (UI)<br>对话可选 <code>Serif/Sans/Dyslexic</code></td>
+                  <td>工作区/Artifact 标题:<br><code>20–24px</code>（温和清晰）</td>
+                  <td>聊天正文: <b><code>15–16px</code></b> (1.55–1.60)<br>侧栏与控件标签: <code>13–14px</code></td>
+                  <td><code>Anthropic Mono</code> 代码块<br>辅助角标 Meta: <code>12px</code></td>
+                  <td><b>~1.50×</b><br><span class="small-txt">24÷16</span></td>
+                  <td><span class="tag">官方外观+审计</span></td>
+                </tr>
+                <tr>
+                  <td><b>Grok Build Desktop</b><br><span class="small-txt">xAI 精密控制台</span></td>
+                  <td><code>Universal Sans</code><br><code>Geist Mono</code></td>
+                  <td>整端上限锁死 <b><code>24px</code></b><br>二级面板标题 <code>15–16px</code></td>
+                  <td>导航列表/消息正文: <b><code>13–14px</code></b><br>紧缩 <b><code>2px</code></b> 基础节奏</td>
+                  <td>全大写 Mono CTA: <code>14px</code> (+1.4px)<br>注释标签: <code>12px</code></td>
+                  <td><b>1.71×</b><br><span class="small-txt">24÷14</span></td>
+                  <td><span class="tag good">公开审计+实拍</span></td>
+                </tr>
+                <tr>
+                  <td><b>DeepSeek Harness</b><br><span class="small-txt">嵌入式客户端实测</span></td>
+                  <td><code>-apple-system / PingFang SC</code><br>系统等宽 Mono</td>
+                  <td>会话顶栏标题:<br><code>16–18px</code></td>
+                  <td>端内消息实测: <b><code>13.16/22.56px</code></b> (1.71)<br>工作区树列表: <code>13px</code></td>
+                  <td>内联 Diff <code>+2 -1</code> 与 Trace<br>状态胶囊: <code>12px</code></td>
+                  <td><b>~1.37×</b><br><span class="small-txt">18÷13.16</span></td>
+                  <td><span class="tag good">端内实测</span></td>
+                </tr>
+                <tr>
+                  <td><b>Linear App</b><br><span class="small-txt">高密研发协作台</span></td>
+                  <td><code>Inter</code>（高 x-height 小字优化）<br>等宽 ID 编号</td>
+                  <td>Issue 详情主标:<br><code>20–24px</code> (Medium/Semi)</td>
+                  <td>列表条目标题: <b><code>13–14px</code></b><br>用 <code>wt 500</code> 补偿小字扫读性（18–20lh）</td>
+                  <td>状态标签/元数据: <code>12–13px</code><br>高对比灰阶层级</td>
+                  <td><b>~1.71×</b><br><span class="small-txt">24÷14</span></td>
+                  <td><span class="tag">公开设计审计</span></td>
+                </tr>
+                <tr>
+                  <td><b>WorkBuddy Desktop</b><br><span class="small-txt">轻量中文办公端实拍</span></td>
+                  <td><code>PingFang SC</code> / 系统无衬线</td>
+                  <td>启动画布迎宾标:<br><code>22–26px</code> (Medium)</td>
+                  <td>左任务/空间栏: <b><code>13–14px</code></b><br>保留 <code>1.60–1.75</code> 轻办公中文行距</td>
+                  <td>技能/模式胶囊标签: <code>12–13px</code><br>计数器角标: <code>11–12px</code></td>
+                  <td><b>~1.85×</b><br><span class="small-txt">24÷13</span></td>
+                  <td><span class="tag good">端内实拍+官网</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 style="margin-top:24px;">1B. 官网展示态参考（与端内压缩比对照）</h3>
+          <div class="tw">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:13%;">品牌 / 系统</th>
+                  <th style="width:20%;">核心字体家族栈</th>
+                  <th style="width:17%;">H1 / Display 实测</th>
+                  <th style="width:15%;">H2 / H3 次级</th>
+                  <th style="width:15%;">正文 / 控件 / 注释</th>
+                  <th style="width:10%;">Scale 倍率</th>
+                  <th style="width:10%;">数据来源</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>Claude</b><br><span class="small-txt">anthropic.com/claude</span></td>
+                  <td><code>anthropicSerif</code> (Display)<br><code>anthropicSans</code> (UI)</td>
+                  <td><code>72px / 79.2px</code> (1.10)<br>wt 500 · center</td>
+                  <td>H2: <code>52px / 62.4px</code><br>H3: <code>36px / 46.8px</code></td>
+                  <td>Body: <code>15px / 22.5px</code> (1.50)<br>Meta: <code>12px / 18–19.2px</code> (+0.12px)</td>
+                  <td><b>4.8×</b><br><span class="small-txt">72 ÷ 15</span></td>
+                  <td><span class="tag good">官网实测</span></td>
+                </tr>
+                <tr>
+                  <td><b>Codex / OpenAI</b><br><span class="small-txt">OpenAI Web &amp; App</span></td>
+                  <td><code>OpenAI Sans</code><br><code>SF Mono</code> / <code>ui-monospace</code></td>
+                  <td>官网: <code>48–72px</code> (1.00)<br>文档/端内: <code>26–30px</code> (-0.6px)</td>
+                  <td><code>lg: 20–24px</code> (-0.16px)<br><code>md: 18–20px</code> (wt 600)</td>
+                  <td>Body: <code>16px / 24px</code> (1.50)<br>Small: <code>14px/20</code> · xs <code>12px</code> (+wide)</td>
+                  <td><b>4.5× → 1.9×</b><br><span class="small-txt">官网 → 端内</span></td>
+                  <td><span class="tag blue">官方 CSS</span></td>
+                </tr>
+                <tr>
+                  <td><b>Antigravity</b><br><span class="small-txt">antigravity.google</span></td>
+                  <td>单一可变字体<br><code>Google Sans Flex</code></td>
+                  <td><code>80px / 88px</code> (1.10)<br><b>wt 450 可变中等轴</b> · center</td>
+                  <td>H2: <code>42px / 43.68px</code> (1.04)<br><b>tracking -0.73px</b> · wt 450</td>
+                  <td>Feature: <code>17.5px / 25.38px</code> (+0.18px)<br>Nav: <code>14.5px</code> (+0.11px)</td>
+                  <td><b>5.0×</b><br><span class="small-txt">80 ÷ 16</span></td>
+                  <td><span class="tag good">官网实测</span></td>
+                </tr>
+                <tr>
+                  <td><b>Grok Build</b><br><span class="small-txt">xAI / Desktop</span></td>
+                  <td><code>Universal Sans</code> (正文)<br><code>Geist Mono</code> (CTA/标尺)</td>
+                  <td>紧缩实用阶梯上限 <code>24px</code><br><span class="small-txt">无巨大营销 Display</span></td>
+                  <td>功能层级：<code>16px / 15px</code><br><span class="small-txt">高频面板零冗余跳跃</span></td>
+                  <td>UI: <code>14 / 13 / 12px</code><br>CTA 大写 Mono: <code>14px</code> (+1.4px)</td>
+                  <td><b>1.7×</b><br><span class="small-txt">24 ÷ 14</span></td>
+                  <td><span class="tag">公开审计</span></td>
+                </tr>
+                <tr>
+                  <td><b>DeepSeek Harness</b><br><span class="small-txt">deepseek.com/harness/</span></td>
+                  <td><code>Montserrat</code> (展示标题)<br><code>DM Sans</code> + <code>PingFang SC</code></td>
+                  <td><code>40px / 60px</code> (1.50)<br>wt 400 · tracking <code>-0.8px</code></td>
+                  <td>H2: <code>36px / 54px</code> (-0.72px)<br>Bento H3: <code>20px / 30px</code> (-0.2px)</td>
+                  <td>Web正文: <code>16px / 25.6px</code> (1.60)<br>端内消息框: <code>13.16px / 22.56px</code></td>
+                  <td><b>2.5×</b><br><span class="small-txt">40 ÷ 16</span></td>
+                  <td><span class="tag good">官网实测</span></td>
+                </tr>
+                <tr>
+                  <td><b>WorkBuddy</b><br><span class="small-txt">workbuddy.cn</span></td>
+                  <td><code>PingFang SC</code> / <code>Microsoft YaHei</code><br><code>Alimama FangYuanTi VF</code></td>
+                  <td>生态主标: <code>52px / 62.4px</code> (1.20)<br>wt 400 · center</td>
+                  <td>场景 H3: <code>28px / 43.4px</code> (wt 300)<br>卡片小标: <code>19px / 26.6px</code></td>
+                  <td>Lead: <code>16px / 28px</code> (1.75 轻细300)<br>小卡: <code>14px / 26.6px</code> (1.90)</td>
+                  <td><b>3.25×</b><br><span class="small-txt">52 ÷ 16</span></td>
+                  <td><span class="tag good">官网实测</span></td>
+                </tr>
+                <tr>
+                  <td><b>Raycast</b><br><span class="small-txt">raycast.com</span></td>
+                  <td><code>Inter</code> / <code>Inter Fallback</code></td>
+                  <td><code>64px / 64px</code> (1.00 紧贴)<br>wt 600 · tracking <code>-1.28px</code></td>
+                  <td>H3: <code>24px / 29px</code><br>H2: <code>20px / 24px</code> (+0.2px)</td>
+                  <td>Sub: <code>18px</code> (+0.2px)<br>CTA: <code>14px / 16px</code> (wt 500)</td>
+                  <td><b>4.0×</b><br><span class="small-txt">64 ÷ 16</span></td>
+                  <td><span class="tag good">官网实测</span></td>
+                </tr>
+                <tr>
+                  <td><b>SpaceX</b><br><span class="small-txt">spacex.com</span></td>
+                  <td><code>D-DIN</code> / Arial / Verdana<br><span class="small-txt">全大写航天遥测风格</span></td>
+                  <td>左下角 HUD 全大写无衬线<br><span class="small-txt">实拍视觉比 ≈3.5×+，配线框CTA</span></td>
+                  <td>—</td>
+                  <td>Body: <code>16px / 24px</code><br>Nav 大写遥测: <code>13px / 12.2px</code> wt 700 · <b>+1.17px</b></td>
+                  <td><b>≈3.5×+</b><br><span class="small-txt">全大写遥测</span></td>
+                  <td><span class="tag good">官网实测</span></td>
+                </tr>
+                <tr style="background:var(--ui-selection-inactive);">
+                  <td><b>DevEco Studio</b><br><span class="small-txt">Int UI Token 基线</span></td>
+                  <td><code>HarmonyOS Sans SC</code><br><code>JetBrains Mono</code></td>
+                  <td>IDE H1: <b><code>20px / 24px</code></b> (1.20)<br>Semibold · 工具内最高级标题</td>
+                  <td>H2: <b><code>16px / 20px</code></b> (1.25)<br>Semibold</td>
+                  <td>UI 默认: <b><code>13px / 16px</code></b> · 段落 <code>13/18</code><br>Small: <code>12/16</code> · Code: <code>13/22px</code></td>
+                  <td><b>1.54×</b><br><span class="small-txt">20 ÷ 13 极致聚焦</span></td>
+                  <td><span class="tag blue">官方 Tokens</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 style="margin-top:24px;">2. 交互式「字号阶梯标尺 &amp; 排版气质实时标本」（支持切换工具工作台 vs. 官网对比）</h3>
+          <div class="type-lab">
+            <div class="type-mode-bar" id="typeModeBar" role="tablist" aria-label="字阶对比场景切换">
+              <button class="type-mode-btn active" data-mode="tool" type="button">端内工具工作台字阶（0–32px 高密标尺）</button>
+              <button class="type-mode-btn" data-mode="web" type="button">官网首屏展示字阶（0–80px 叙事标尺）</button>
+            </div>
+            <div class="type-tabs" id="typeTabs">
+              <button class="type-tab active" data-brand="deveco" type="button">DevEco Int UI (1.54× 工具基线)</button>
+              <button class="type-tab" data-brand="vscode" type="button">VS Code / Cursor / Antigravity (13px+22px行)</button>
+              <button class="type-tab" data-brand="codex" type="button">Codex / OpenAI App (1.86× 官方CSS)</button>
+              <button class="type-tab" data-brand="claude" type="button">Claude Desktop (15–16px 对话)</button>
+              <button class="type-tab" data-brand="grok" type="button">Grok Build (24px 上限+Mono)</button>
+              <button class="type-tab" data-brand="deepseek" type="button">DeepSeek Harness (13.16px 端内实测)</button>
+              <button class="type-tab" data-brand="linear" type="button">Linear App (13–14px wt 500)</button>
+              <button class="type-tab" data-brand="workbuddy" type="button">WorkBuddy Desktop (轻办公中文)</button>
+            </div>
+
+            <div class="type-lab-grid">
+              <div class="type-ruler" id="typeRuler">
+                <div class="type-bar-row">
+                  <div class="type-spec-meta"><span><b id="lblH1">面板 H1 标题</b></span><span id="specH1Meta">20px / 24px (1.20) · Semibold</span></div>
+                  <div class="type-bar-track"><div class="type-bar-fill" id="barH1" style="width:63%"></div></div>
+                </div>
+                <div class="type-bar-row">
+                  <div class="type-spec-meta"><span><b id="lblH2">次级标题 / 编辑器代码</b></span><span id="specH2Meta">16px / 20px · Code 13/22px</span></div>
+                  <div class="type-bar-track"><div class="type-bar-fill" id="barH2" style="width:50%"></div></div>
+                </div>
+                <div class="type-bar-row">
+                  <div class="type-spec-meta"><span><b id="lblBody">默认 UI / 树列表 / 正文</b></span><span id="specBodyMeta">13px / 16px · 段落 13/18px · Row 24px</span></div>
+                  <div class="type-bar-track"><div class="type-bar-fill" id="barBody" style="width:41%"></div></div>
+                </div>
+                <div class="type-bar-row">
+                  <div class="type-spec-meta"><span><b id="lblSmall">标签 / 状态栏 / Mono</b></span><span id="specSmallMeta">12px / 16px · tabular-nums</span></div>
+                  <div class="type-bar-track"><div class="type-bar-fill" id="barSmall" style="width:38%"></div></div>
+                </div>
+                <div class="type-ratio-bar">
+                  <span id="specRatioText">端内压缩比：<b>1.54×</b>（最大化编辑区与 Agent 视口）</span>
+                  <span id="specGridText">槽位节奏：<b>Header 40px · Row 24px · --arc 8px</b></span>
+                </div>
+              </div>
+
+              <div class="type-specimen-box" id="typeSpecimen">
+                <div class="type-spec-head" id="specFontTag">TOOL · HarmonyOS Sans SC + JetBrains Mono (DevEco Int UI)</div>
+                <p class="type-spec-hero" id="specHeroPreview" style="font-size:20px;line-height:1.2;font-weight:600;text-align:left;">DevEco Studio 工具窗口标题（20/24px）</p>
+                <p class="type-spec-sub" id="specBodyPreview" style="font-size:13px;line-height:1.38;">工具内每一像素垂直标题都在跟代码/Diff 抢视口。UI 默认 13/16px 与 24px 树行距锁死扫读密度，代码区单独放到 13/22px 保证长期阅读不串行。</p>
+                <div class="tool-mini-ui" id="specToolMini">
+                  <div class="tm-row"><span>▸ src/tokens.css · 树行 24px</span><span>13/16px</span></div>
+                  <div class="tm-row"><span>const scaleRatio = 20 / 13; // 1.54×</span><span>13/22px Mono</span></div>
+                </div>
+                <div class="type-spec-cta-row">
+                  <span class="type-spec-cta" id="specCtaPreview" style="font-family:var(--font-code);">Row 24px · Header 40px</span>
+                  <span class="small-txt" id="specTrackPreview">Proj clamp(240,20vw,320) · AI clamp(320,27vw,420)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <h3 style="margin-top:26px;">3. 端内工具页面：六大工作台版式骨架（Tool Workbench Blueprints）与空间排布法则</h3>
+          <p class="lede2" style="margin-top:4px;">不同于官网靠巨幕留白造势，端内工具页面的核心矛盾是「有限视口内同时承载对话意图、文件树/任务队列与可编辑产物（代码/Diff/文档）」。以下用同比例 SVG 结构蓝图解剖 6 类典型工具工作台及 DevEco Int UI 基线：</p>
+
+          <div class="bp-grid">
+            <div class="bp-card">
+              <div class="bp-svg-stage">
+                <svg viewBox="0 0 280 140" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Claude Desktop 双栏对话与按需侧滑 Artifacts 画布骨架">
+                  <rect x="8" y="8" width="264" height="124" rx="6" fill="var(--ui-editor-bg)" stroke="var(--ui-border)"/>
+                  <rect x="14" y="14" width="38" height="112" rx="3" fill="var(--ui-tag-bg)"/>
+                  <rect x="18" y="20" width="30" height="7" rx="2" fill="#C96442" fill-opacity="0.45"/>
+                  <rect x="18" y="33" width="26" height="5" rx="2" fill="var(--ui-fg-info)" fill-opacity="0.28"/>
+                  <rect x="18" y="42" width="22" height="5" rx="2" fill="var(--ui-fg-info)" fill-opacity="0.22"/>
+                  <rect x="58" y="14" width="96" height="112" rx="3" fill="var(--ui-bg)" stroke="var(--ui-border)"/>
+                  <rect x="68" y="24" width="76" height="16" rx="3" fill="var(--ui-tag-bg)"/>
+                  <rect x="68" y="46" width="66" height="10" rx="2" fill="var(--ui-fg)" fill-opacity="0.16"/>
+                  <rect x="68" y="62" width="74" height="16" rx="3" fill="#C96442" fill-opacity="0.22" stroke="#C96442" stroke-opacity="0.5"/>
+                  <rect x="64" y="96" width="84" height="22" rx="5" fill="var(--ui-editor-bg)" stroke="var(--ui-border)"/>
+                  <rect x="160" y="14" width="106" height="112" rx="4" fill="var(--ui-bg)" stroke="#C96442" stroke-opacity="0.6"/>
+                  <rect x="166" y="20" width="54" height="8" rx="2" fill="var(--ui-tag-bg)"/>
+                  <rect x="244" y="20" width="16" height="8" rx="2" fill="var(--ui-fg)" fill-opacity="0.18"/>
+                  <rect x="166" y="34" width="94" height="84" rx="3" fill="var(--ui-editor-bg)" stroke="var(--ui-border)" stroke-dasharray="2 2"/>
+                </svg>
+              </div>
+              <div class="bp-body">
+                <h4>① 双栏对话 + 按需侧滑画布 · Claude Desktop</h4>
+                <span class="bp-metrics">~220px Rail + 680px Reading + 50/50 Slide-over Artifacts</span>
+                <p>默认收敛侧栏并把对话行宽锁在舒适阅读带（<code>680–720px</code>）；一旦生成代码或文档即从右侧按 <code>50/50</code> 滑出 <b>Artifacts 画布</b>，关闭画布即恢复专注单聊。</p>
+                <div class="bp-procon">
+                  <div class="bp-pro"><b>优势：</b>单产物阅读/预览心流极稳，低频用户零工具栏压迫感。</div>
+                  <div class="bp-con"><b>劣势：</b>多文件并发修改时无法同时展开项目树与 Terminal，单画布来回切文件繁琐。</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bp-card">
+              <div class="bp-svg-stage">
+                <svg viewBox="0 0 280 140" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="WorkBuddy 桌面端左侧任务树与居中意图台加猫耳助手锚点骨架">
+                  <rect x="8" y="8" width="264" height="124" rx="6" fill="var(--ui-editor-bg)" stroke="var(--ui-border)"/>
+                  <rect x="14" y="14" width="54" height="112" rx="3" fill="var(--ui-tag-bg)"/>
+                  <circle cx="21" cy="21" r="2.5" fill="#EF4444"/><circle cx="28" cy="21" r="2.5" fill="#F59E0B"/><circle cx="35" cy="21" r="2.5" fill="#10B981"/>
+                  <rect x="19" y="31" width="44" height="9" rx="3" fill="var(--ui-editor-bg)" stroke="var(--ui-border)"/>
+                  <rect x="19" y="45" width="38" height="5" rx="2" fill="var(--ui-fg-info)" fill-opacity="0.26"/>
+                  <rect x="19" y="54" width="34" height="5" rx="2" fill="var(--ui-fg-info)" fill-opacity="0.22"/>
+                  <rect x="19" y="63" width="40" height="5" rx="2" fill="var(--ui-fg-info)" fill-opacity="0.2"/>
+                  <rect x="122" y="32" width="96" height="12" rx="3" fill="var(--ui-fg)" fill-opacity="0.22"/>
+                  <rect x="116" y="49" width="108" height="11" rx="5.5" fill="var(--ui-tag-bg)" stroke="var(--ui-border)"/>
+                  <rect x="92" y="67" width="34" height="9" rx="4.5" fill="var(--ui-bg)" stroke="var(--ui-border)"/>
+                  <rect x="130" y="67" width="34" height="9" rx="4.5" fill="var(--ui-bg)" stroke="var(--ui-border)"/>
+                  <rect x="168" y="67" width="34" height="9" rx="4.5" fill="var(--ui-bg)" stroke="var(--ui-border)"/>
+                  <rect x="206" y="67" width="34" height="9" rx="4.5" fill="var(--ui-bg)" stroke="var(--ui-border)"/>
+                  <rect x="92" y="84" width="156" height="34" rx="6" fill="var(--ui-bg)" stroke="var(--ui-border)"/>
+                  <circle cx="235" cy="83" r="8" fill="#2EE5B5" fill-opacity="0.32" stroke="#2EE5B5"/>
+                </svg>
+              </div>
+              <div class="bp-body">
+                <h4>② 轻办公任务树 + 居中意图台 · WorkBuddy</h4>
+                <span class="bp-metrics">~220px Flat Rail + Centered Launchpad + Floating Composer</span>
+                <p>实景对齐 <code>prod-workbuddy-icons.png</code>：左栏收纳“新建任务/助理/空间”，右区大面积留白居中排布「模式分栏 + 技能胶囊 + 悬浮输入盒」，右下角贴合猫耳助手情感锚点。</p>
+                <div class="bp-procon">
+                  <div class="bp-pro"><b>优势：</b>冷启动“白纸焦虑”最低，技能胶囊引导非技术用户一秒明确任务入口。</div>
+                  <div class="bp-con"><b>劣势：</b>信息密度低，进入多步骤文档/代码精调时启动台留白退场与结果面板衔接要求高。</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bp-card">
+              <div class="bp-svg-stage">
+                <svg viewBox="0 0 280 140" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grok Build 桌面端三列对齐工作台与设置独立子模式骨架">
+                  <rect x="8" y="8" width="264" height="124" rx="6" fill="var(--ui-editor-bg)" stroke="var(--ui-border)"/>
+                  <rect x="14" y="14" width="66" height="112" rx="4" fill="var(--ui-bg)" stroke="var(--ui-border)"/>
+                  <rect x="19" y="20" width="56" height="8" rx="2" fill="var(--ui-fg)" fill-opacity="0.16"/>
+                  <rect x="19" y="34" width="26" height="6" rx="1.5" fill="var(--ui-fg-info)" fill-opacity="0.28"/>
+                  <rect x="52" y="34" width="7" height="6" rx="1" fill="var(--ui-fg-info)" fill-opacity="0.35"/>
+                  <rect x="61" y="34" width="7" height="6" rx="1" fill="var(--ui-fg-info)" fill-opacity="0.35"/>
+                  <rect x="70" y="34" width="5" height="6" rx="1" fill="var(--ui-fg-info)" fill-opacity="0.35"/>
+                  <rect x="19" y="45" width="28" height="6" rx="1.5" fill="var(--ui-fg-info)" fill-opacity="0.24"/>
+                  <rect x="52" y="45" width="7" height="6" rx="1" fill="var(--ui-fg-info)" fill-opacity="0.35"/>
+                  <rect x="61" y="45" width="7" height="6" rx="1" fill="var(--ui-fg-info)" fill-opacity="0.35"/>
+                  <rect x="70" y="45" width="5" height="6" rx="1" fill="var(--ui-fg-info)" fill-opacity="0.35"/>
+                  <rect x="18" y="82" width="58" height="38" rx="5" fill="var(--ui-editor-bg)" stroke="var(--ui-accent)" stroke-opacity="0.7"/>
+                  <rect x="86" y="14" width="180" height="112" rx="4" fill="var(--ui-bg)" stroke="var(--ui-border)"/>
+                  <rect x="96" y="24" width="72" height="10" rx="2" fill="var(--ui-tag-bg)"/>
+                  <line x1="86" y1="42" x2="266" y2="42" stroke="var(--ui-border)"/>
+                  <rect x="100" y="54" width="144" height="44" rx="4" fill="var(--ui-editor-bg)" stroke="var(--ui-border)"/>
+                  <rect x="100" y="104" width="44" height="12" rx="3" fill="var(--ui-fg)" fill-opacity="0.16"/>
+                </svg>
+              </div>
+              <div class="bp-body">
+                <h4>③ 三列严格对齐 + 独立子模式 · Grok Build</h4>
+                <span class="bp-metrics">Action Col Grid · Concentric Popover · Full Swap ← Back</span>
+                <p>实景对齐 <code>prod-grok-workspace.jpg</code>：左栏操作图标沿三列垂直隐形轴对齐，弹窗严格收束于侧栏同心圆角内；进入设置时整栏切换并给足显性 <code>← 返回</code>。</p>
+                <div class="bp-procon">
+                  <div class="bp-pro"><b>优势：</b>视觉秩序与微距工艺天花板；独立设置栏彻底消灭半透明弹层叠压乱象。</div>
+                  <div class="bp-con"><b>劣势：</b>偏暗冷硬与紧凑像素留白对大众/新用户较疏离，缺乏可视化富媒体画布。</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bp-card">
+              <div class="bp-svg-stage">
+                <svg viewBox="0 0 280 140" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DeepSeek Harness 多工作区树与内联代码 Diff 加 Trace 卡片骨架">
+                  <rect x="8" y="8" width="264" height="124" rx="6" fill="var(--ui-editor-bg)" stroke="var(--ui-border)"/>
+                  <rect x="14" y="14" width="52" height="112" rx="3" fill="var(--ui-bg)" stroke="var(--ui-border)"/>
+                  <rect x="19" y="20" width="42" height="9" rx="3" fill="#4D6BFE" fill-opacity="0.28"/>
+                  <rect x="19" y="34" width="42" height="10" rx="2" fill="#4D6BFE" fill-opacity="0.15"/>
+                  <rect x="19" y="48" width="34" height="5" rx="1.5" fill="var(--ui-fg-info)" fill-opacity="0.24"/>
+                  <rect x="19" y="57" width="38" height="5" rx="1.5" fill="var(--ui-fg-info)" fill-opacity="0.22"/>
+                  <rect x="72" y="14" width="194" height="112" rx="3" fill="var(--ui-bg)" stroke="var(--ui-border)"/>
+                  <rect x="80" y="20" width="46" height="7" rx="2" fill="var(--ui-tag-bg)"/>
+                  <rect x="80" y="31" width="130" height="14" rx="2.5" fill="var(--ui-fg)" fill-opacity="0.1"/>
+                  <rect x="80" y="49" width="174" height="24" rx="3" fill="var(--ui-editor-bg)" stroke="#10B981" stroke-opacity="0.5"/>
+                  <rect x="80" y="77" width="174" height="14" rx="3" fill="var(--ui-editor-bg)" stroke="var(--ui-border)"/>
+                  <rect x="80" y="96" width="174" height="24" rx="5" fill="var(--ui-editor-bg)" stroke="#4D6BFE" stroke-opacity="0.55"/>
+                </svg>
+              </div>
+              <div class="bp-body">
+                <h4>④ 多工作区树 + 内联 Diff/Trace · DeepSeek Harness</h4>
+                <span class="bp-metrics">Workspace Tree + Collapsible CoT + Inline Diff + Trace Bar</span>
+                <p>实景对齐 <code>site-deepseek-harness.png</code>：左栏多工作区分组配细线插件入口；主流水线集成“已思考折叠栏 + 内联代码 Diff 卡 + 底部可展开运行 Trace”，零弹窗打断心流。</p>
+                <div class="bp-procon">
+                  <div class="bp-pro"><b>优势：</b>“对话即流水线”，Diff 与 Trace 在同一上下文闭环查看，省去双屏跳转迷失。</div>
+                  <div class="bp-con"><b>劣势：</b>长任务重度运行后纵向消息流极长，回看全项目文件跨目录结构仍不如真文件树直观。</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bp-card">
+              <div class="bp-svg-stage">
+                <svg viewBox="0 0 280 140" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Codex App 与 Antigravity 多 Agent 异步队列加双态审阅台骨架">
+                  <rect x="8" y="8" width="264" height="124" rx="6" fill="var(--ui-editor-bg)" stroke="var(--ui-border)"/>
+                  <rect x="14" y="14" width="54" height="112" rx="3" fill="var(--ui-bg)" stroke="var(--ui-border)"/>
+                  <circle cx="21" cy="24" r="2.5" fill="#10B981"/><rect x="27" y="21" width="34" height="6" rx="1.5" fill="var(--ui-fg)" fill-opacity="0.22"/>
+                  <circle cx="21" cy="36" r="2.5" fill="#3186FF"/><rect x="27" y="33" width="36" height="6" rx="1.5" fill="var(--ui-tag-bg)"/>
+                  <circle cx="21" cy="48" r="2.5" fill="#F59E0B"/><rect x="27" y="45" width="30" height="6" rx="1.5" fill="var(--ui-fg-info)" fill-opacity="0.24"/>
+                  <rect x="74" y="14" width="122" height="112" rx="3" fill="var(--ui-bg)" stroke="var(--ui-border)"/>
+                  <rect x="80" y="20" width="110" height="10" rx="2" fill="var(--ui-tag-bg)"/>
+                  <rect x="80" y="35" width="53" height="62" rx="2" fill="#EF4444" fill-opacity="0.1" stroke="var(--ui-border)"/>
+                  <rect x="137" y="35" width="53" height="62" rx="2" fill="#10B981" fill-opacity="0.12" stroke="var(--ui-border)"/>
+                  <rect x="80" y="102" width="110" height="18" rx="4" fill="var(--ui-editor-bg)" stroke="var(--ui-border)"/>
+                  <rect x="202" y="14" width="64" height="112" rx="3" fill="var(--ui-bg)" stroke="var(--ui-accent)" stroke-opacity="0.55"/>
+                  <rect x="208" y="22" width="52" height="14" rx="2.5" fill="var(--ui-tag-bg)"/>
+                  <rect x="208" y="42" width="52" height="44" rx="2.5" fill="var(--ui-editor-bg)" stroke="var(--ui-border)"/>
+                  <rect x="208" y="96" width="52" height="22" rx="4" fill="var(--ui-editor-bg)" stroke="var(--ui-accent)" stroke-opacity="0.5"/>
+                </svg>
+              </div>
+              <div class="bp-body">
+                <h4>⑤ 多 Agent 异步队列 + 审阅台 · Codex / Antigravity</h4>
+                <span class="bp-metrics">Thread Queue + Split Diff/Code + Manager/Editor Toggle</span>
+                <p>左栏用状态圆点追踪多条并发线程进度，中央独占代码与双栏 Diff 审阅视图，右侧固定 Agent 编排面板；支持在全局队列管理器与单文件深度编辑器间一键切态。</p>
+                <div class="bp-procon">
+                  <div class="bp-pro"><b>优势：</b>真正为多 Agent 并行督工（Review + Diff）设计，兼顾后台吞吐与代码验收把关。</div>
+                  <div class="bp-con"><b>劣势：</b>状态多、面板深，若导航与设置页缺乏 Craft 约束（实测 Codex 6/6）极易显乱、上手陡峭。</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bp-card">
+              <div class="bp-svg-stage">
+                <svg viewBox="0 0 280 140" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DevEco Studio 五区刚性工具窗与弹性 clamp 布局骨架">
+                  <rect x="8" y="8" width="264" height="124" rx="6" fill="var(--ui-editor-bg)" stroke="var(--ui-border)"/>
+                  <rect x="14" y="14" width="252" height="13" rx="2" fill="var(--ui-tag-bg)"/>
+                  <rect x="14" y="30" width="12" height="84" rx="2" fill="var(--ui-tag-bg)"/>
+                  <rect x="29" y="30" width="46" height="84" rx="2" fill="var(--ui-bg)" stroke="var(--ui-border)"/>
+                  <rect x="33" y="35" width="38" height="4" rx="1" fill="var(--ui-fg-info)" fill-opacity="0.32"/>
+                  <rect x="36" y="43" width="32" height="4" rx="1" fill="var(--ui-fg-info)" fill-opacity="0.22"/>
+                  <rect x="36" y="51" width="28" height="4" rx="1" fill="var(--ui-fg-info)" fill-opacity="0.22"/>
+                  <rect x="78" y="30" width="118" height="58" rx="2" fill="var(--ui-bg)" stroke="var(--ui-accent)" stroke-opacity="0.65"/>
+                  <rect x="78" y="91" width="118" height="23" rx="2" fill="var(--ui-bg)" stroke="var(--ui-border)"/>
+                  <rect x="199" y="30" width="52" height="84" rx="2" fill="var(--ui-bg)" stroke="var(--ui-border)"/>
+                  <rect x="254" y="30" width="12" height="84" rx="2" fill="var(--ui-tag-bg)"/>
+                  <rect x="14" y="117" width="252" height="8" rx="1" fill="var(--ui-tag-bg)"/>
+                </svg>
+              </div>
+              <div class="bp-body">
+                <h4>⑥ 五区刚性工具窗 IDE · DevEco Int UI 基线</h4>
+                <span class="bp-metrics">Hdr 40 · Stripe 40 · Row 24 · clamp(240/320) Sidebars</span>
+                <p>由 <code>tokens.css</code> 精确锁死五区边界：顶/底 <code>40px</code> 与 <code>24px</code> 状态栏、左右 <code>40px</code> 工具条轨，左工程树 <code>clamp(240px,20vw,320px)</code>、右 AI 面板 <code>clamp(320px,27vw,420px)</code>，全面捍卫中央代码视口。</p>
+                <div class="bp-procon">
+                  <div class="bp-pro"><b>优势：</b>大型工程全局导航、调试、构建与 AI 侧栏永久同屏可达，专业编码上限最高。</div>
+                  <div class="bp-con"><b>劣势：</b>四边“相框”固定占用大；笔记本小屏或纯对话式探索时易显压迫，需强折叠策略兜底。</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <h3 style="margin-top:24px;">六大工作台核心区别：4 个结构分歧轴</h3>
+          <div class="diff-axes-grid">
+            <div class="diff-axis-card">
+              <span class="axis-kicker">AXIS 01 · 中央视口主权</span>
+              <h4>对话流中心 vs. 代码/Diff 中心</h4>
+              <p>Claude、WorkBuddy、DeepSeek 把中央让给“消息流/启动台”；Codex/Antigravity 居中审阅 Diff；DevEco 与 VS Code 则死守“编辑器永远占主权”。</p>
+            </div>
+            <div class="diff-axis-card">
+              <span class="axis-kicker">AXIS 02 · 并发任务组织</span>
+              <h4>单对话树 vs. 异步状态队列</h4>
+              <p>轻量端把会话当时间列表；Grok 与 DeepSeek 按工作区+文件夹分组；多 Agent 工具（Codex/Antigravity）必须引入运行圆点/Badge 做状态聚合。</p>
+            </div>
+            <div class="diff-axis-card">
+              <span class="axis-kicker">AXIS 03 · 产物呈现机制</span>
+              <h4>侧滑画布 vs. 内联卡片 vs. 分栏</h4>
+              <p>单文件轻产出适合 Claude 侧滑 `50/50`；工具调用密集场景适合 DeepSeek 内联 Diff/Trace；全仓重构则必须落进跨文件编辑器 Diff 栏。</p>
+            </div>
+            <div class="diff-axis-card">
+              <span class="axis-kicker">AXIS 04 · 视口保护与子模式</span>
+              <h4>按需展开 vs. `clamp()` 刚性锁</h4>
+              <p>桌面聊天工具靠折叠左轨保阅读；五区 IDE 必须靠 `clamp()` 上下限 + 底部 Terminal/AI 折叠开关及 Grok 式独立设置栏，防止小屏崩塌。</p>
+            </div>
+          </div>
+
+          <h3 style="margin-top:18px;">六大工作台骨架：核心区别与优劣势全景对比表</h3>
+          <div class="tw">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:14%;">骨架范式与代表</th>
+                  <th style="width:18%;">核心结构区别</th>
+                  <th style="width:19%;">核心优势（Pros）</th>
+                  <th style="width:19%;">核心劣势 / 代价（Cons）</th>
+                  <th style="width:14%;">最佳适用场景</th>
+                  <th style="width:16%;">对 DevEco 的取舍建议</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>① 对话 + 侧滑画布</b><br><span class="small-txt">Claude Desktop</span></td>
+                  <td>单聊限宽居中，产物触发右滑 <code>50/50</code> 画布</td>
+                  <td>沉浸聚焦、零工具栏疲劳；单页实时预览质感极佳</td>
+                  <td>无全局工程树与并行调试台；跨多文件修改切换碎裂</td>
+                  <td>长文写作、单页原型、数据分析与轻创作</td>
+                  <td>可借鉴：方案规划阶段允许 AI 面板暂代“画布模式”折叠编辑区</td>
+                </tr>
+                <tr>
+                  <td><b>② 任务树 + 意图台</b><br><span class="small-txt">WorkBuddy</span></td>
+                  <td>扁平任务左栏 + 居中模式 Tabs/胶囊启动台</td>
+                  <td>新人零上手门槛，技能胶囊直给清晰任务入口</td>
+                  <td>长期高频编码时启动台留白冗余，深度文件树支撑弱</td>
+                  <td>通用办公白领、跨文档/PPT 交付自动化</td>
+                  <td>可借鉴：新建向导/空状态用意图胶囊降焦虑，进入项目后切回高密树</td>
+                </tr>
+                <tr>
+                  <td><b>③ 三列对齐仪器台</b><br><span class="small-txt">Grok Build</span></td>
+                  <td>三列动作栅格 + 同心圆角弹层 + 设置整栏替换</td>
+                  <td>对齐精度最高、导航退出明确、暗色长期视感极稳</td>
+                  <td>亲和力与可视化探索能力弱，无富文档交互画布</td>
+                  <td>命令行辅助、系统工程高频微调桌面端</td>
+                  <td><b>直接复用：</b>设置页整栏切换 <code>← 返回</code> 与侧栏三列操作槽位契约</td>
+                </tr>
+                <tr>
+                  <td><b>④ 工作区 + 内联流</b><br><span class="small-txt">DeepSeek Harness</span></td>
+                  <td>工作区/插件合并树 + 内联 Diff 卡 + 底部 Trace</td>
+                  <td>CoT/代码改/Trace 全在一个上下文卡片内闭环完成</td>
+                  <td>长轮对话纵向滚动偏长，全仓重构全局感仍弱于 IDE</td>
+                  <td>轻量编码插件平台、工具链路调试台</td>
+                  <td><b>强烈借鉴：</b>DevEco AI 面板内的步进执行卡应学此内联 Diff + Trace</td>
+                </tr>
+                <tr>
+                  <td><b>⑤ 多 Agent 审阅台</b><br><span class="small-txt">Codex / Antigravity</span></td>
+                  <td>左异步队列 + 中 Diff 审阅 + 右编排双态切换</td>
+                  <td>天然支撑并发 Agent 督工、异步状态聚合与验收</td>
+                  <td>状态密度与学习门槛高；混拼组件易失 Craft 统一</td>
+                  <td>多 Agent 后台改码、PR/Diff 审核与编排中心</td>
+                  <td>可借鉴：在 DevEco 中以“Manager 概览 / Editor 精修”双态承接并发 Agent</td>
+                </tr>
+                <tr style="background:var(--ui-selection-inactive);">
+                  <td><b>⑥ 五区刚性工具窗</b><br><span class="small-txt">DevEco Studio Int UI</span></td>
+                  <td>顶底控制条 + 40px 轨 + <code>clamp()</code> 树/编辑器/AI</td>
+                  <td>全仓代码/编译/模拟器/AI 全域协同能力天花板最高</td>
+                  <td>四框占用高，小屏压抑，且易引发“纯对话场景过重”感</td>
+                  <td>大型鸿蒙端到端工程开发、真机调试与调优</td>
+                  <td><b>自身底盘铁律：</b>守住 <code>13/16</code> 密度，同时提供一键禅模式折叠侧/底栏</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="type-rule-grid">
+            <div class="panel-box">
+              <h3>铁律 01 · 字号压缩比（Website → Product）</h3>
+              <p class="muted" style="margin-bottom:0;">官网靠 <b>3.5×–5.0×</b> 的巨幅 H1 建立情绪张力；进入桌面工作台/IDE 后必须压缩到 <b>1.5×–1.9×</b>（如 DevEco <code>20px ÷ 13px = 1.54×</code>，OpenAI App 最高 <code>26–30px</code>），把垂直首屏空间留给文档、代码与 Agent 输出。</p>
+            </div>
+            <div class="panel-box">
+              <h3>铁律 02 · 字距反转规律（Tracking Inversion）</h3>
+              <p class="muted" style="margin-bottom:0;">实测全行业通用铁律：<b>大字收紧（Negative Tracking）</b>（如 Raycast H1 <code>-1.28px</code>、Antigravity H2 <code>-0.73px</code>、OpenAI xl <code>-0.6px</code>），<b>极小字/大写标签拉宽（Positive Tracking）</b>（SpaceX Nav <code>+1.17px</code>、Grok Mono CTA <code>+1.4px</code>）。</p>
+            </div>
+            <div class="panel-box">
+              <h3>铁律 03 · 中英文混排行高与等宽数字</h3>
+              <p class="muted" style="margin-bottom:0;">纯英文标题可用 <code>1.00–1.10</code> 紧贴行高（Raycast <code>64/64px</code>、Claude <code>72/79.2px</code>）；中文字体无上下升降部留白，实测 DeepSeek/WorkBuddy 网页正文需拔高至 <b><code>1.50–1.75</code></b>，IDE 表格/进度数字强制开启 <code>tabular-nums</code> 防止跳动。</p>
+            </div>
+            <div class="panel-box">
+              <h3>铁律 04 · 最佳行长（Measure）与容器保护</h3>
+              <p class="muted" style="margin-bottom:0;">叙事说明文限宽 <code>45ch–72ch</code>（如 Claude 浮卡 439px、DeepSeek 副标题 720px）；多栏协同工具区则靠 CSS <code>clamp()</code> 为左右侧栏设上下限，确保小屏不崩、大屏不空散。</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 07 ICONS & SYMBOLS ================= -->
+        <section class="grp" id="icons">
+          <div class="section-head"><span>07</span><h2>图标风格、品牌符号与插画基因实景标本</h2></div>
+          <p class="lede2">图像、符号与功能图标是产品气质的第一微观承载层。品牌符号与插画基因负责在官网、启动页和空态传递独特识别与情绪温度；功能图标则必须严格收束到统一光学画布，避免抢走交互控制权。</p>
+
+          <h3 style="margin-top:16px;">品牌符号、插画基因与吉祥物实景标本墙（10 组真实裁剪）</h3>
+          <div class="symbol-wall">
+            <div class="symbol-card">
+              <div class="symbol-stage">
+                <img src="./assets/real/sym-claude.png" alt="Claude 陶土星芒花瓣徽标与 Anthropic Serif 标志实拍裁剪">
+              </div>
+              <div class="symbol-meta">
+                <h4>Claude · 陶土星芒徽标</h4>
+                <p>不规则放射星芒搭配人文衬线字标，刻意避开机械几何对称，强化纸本与思考感。</p>
+              </div>
+            </div>
+
+            <div class="symbol-card">
+              <div class="symbol-stage">
+                <img src="./assets/real/sym-claude-duet.png" alt="Claude Duet 卡片手绘双环绕线叠加陶土圆斑插画实拍">
+              </div>
+              <div class="symbol-meta">
+                <h4>Claude Duet · 手绘有机色斑</h4>
+                <p>有机椭圆陶土底块叠粗笔刷手绘双环，代表「手写笔记感」的新一代对话视觉基因。</p>
+              </div>
+            </div>
+
+            <div class="symbol-card">
+              <div class="symbol-stage">
+                <img src="./assets/real/deep-claude-illus.png" alt="Claude 官网中页暖纸绕线卡片与暗调胶片摄影混排实拍">
+              </div>
+              <div class="symbol-meta">
+                <h4>Claude · 胶片人像与铅笔绕线卡</h4>
+                <p>用真实工作瞬间的胶片人像交替无文字手绘绕线浅纸卡，替代千篇一律的 3D 渲染插画。</p>
+              </div>
+            </div>
+
+            <div class="symbol-card">
+              <div class="symbol-stage dark-stage">
+                <img src="./assets/real/sym-codex.webp" alt="OpenAI / ChatGPT 2025 精炼交织花瓣圆环实拍">
+              </div>
+              <div class="symbol-meta">
+                <h4>OpenAI / Codex · 2025 花瓣结</h4>
+                <p>扩大中心负空间与交织比例，配合 <code>OpenAI Sans</code> 形成开放呼吸的“有机数字结”。</p>
+              </div>
+            </div>
+
+            <div class="symbol-card">
+              <div class="symbol-stage">
+                <img src="./assets/real/sym-antigravity.png" alt="Google Antigravity 彩虹流体三角徽标实拍">
+              </div>
+              <div class="symbol-meta">
+                <h4>Antigravity · 四色流动三角</h4>
+                <p>把 Google 经典四色软化为失重拱弧（Delta），纯白官网与深色 IDE 共享同一动态脉冲锚点。</p>
+              </div>
+            </div>
+
+            <div class="symbol-card">
+              <div class="symbol-stage dark-stage">
+                <img src="./assets/real/sym-grok-ring.svg" alt="Grok 土星黑洞奇点环极简矢量符号">
+              </div>
+              <div class="symbol-meta">
+                <h4>Grok · 黑洞奇点环</h4>
+                <p>单一 2D 高速斜切吸积盘穿透圆环，零色差、无表情符号，直指航天精密仪器理性。</p>
+              </div>
+            </div>
+
+            <div class="symbol-card">
+              <div class="symbol-stage dark-stage">
+                <img src="./assets/real/deep-linear-mid.png" alt="Linear 中页 3D 等轴测极细线框插画实拍">
+              </div>
+              <div class="symbol-meta">
+                <h4>Linear · 精密线框等轴插画</h4>
+                <p>摒弃彩色吉祥物，用极细灰白单色线框立体结构图（<code>FIG 0.1–0.3</code>）抽象协同引擎架构。</p>
+              </div>
+            </div>
+
+            <div class="symbol-card">
+              <div class="symbol-stage">
+                <img src="./assets/real/sym-deepseek.png" alt="DeepSeek 极简科研蓝鲸徽标实拍">
+              </div>
+              <div class="symbol-meta">
+                <h4>DeepSeek · 极简科研蓝鲸</h4>
+                <p>扁平双弧鲸尾配合科技蓝单色字标，无渐变光晕或炫技质感，保持纯粹开源科研理性。</p>
+              </div>
+            </div>
+
+            <div class="symbol-card">
+              <div class="symbol-stage">
+                <img src="./assets/real/sym-workbuddy.png" alt="WorkBuddy 官网无限符号（∞）薄荷青绿胶囊徽标实拍">
+              </div>
+              <div class="symbol-meta">
+                <h4>WorkBuddy · 薄荷无限胶囊</h4>
+                <p>把品牌名字母“o”直接替换为薄荷青渐变的无限协同徽章（∞），暗示持续自动办公闭环。</p>
+              </div>
+            </div>
+
+            <div class="symbol-card">
+              <div class="symbol-stage">
+                <img src="./assets/real/sym-workbuddy-mascot.png" alt="WorkBuddy 桌面端右下角拟人化猫耳机器人助手实拍">
+              </div>
+              <div class="symbol-meta">
+                <h4>WorkBuddy · 猫耳拟人吉祥物</h4>
+                <p>探出输入框顶缘的灰白猫耳机器人，用青光不对称电子眼（竖杠+星芒）建立日常陪伴亲近感。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="frame-box">
+            <div class="frame-head">
+              <span>真实产品图标局部实拍情绪板（5 款产品端内实景裁剪 · 点击图片可放大细节）</span>
+              <span>REAL UI CROPS</span>
+            </div>
+            <div class="icon-real-grid">
+              <div class="icon-real-card">
+                <div class="icon-real-shot">
+                  <img src="./assets/real/prod-codex-light-icons.png" alt="Codex / ChatGPT 浅色端内图标实拍：1.5px 轻细圆角线性图标，左侧导航与设置列表风格温和">
+                  <span class="mood-tag">浅色实拍</span>
+                </div>
+                <div class="icon-real-meta">
+                  <b>Codex（浅色态）</b>
+                  <span>圆角细线性，1.5px 均匀描边，整体偏轻柔和。</span>
+                </div>
+              </div>
+
+              <div class="icon-real-card">
+                <div class="icon-real-shot">
+                  <img src="./assets/real/prod-codex-dark-icons.jpg" alt="Codex 暗色端内图标实拍：顶栏导航箭头偏小且部分外链图标视觉轻重不一">
+                  <span class="mood-tag">暗色实拍</span>
+                </div>
+                <div class="icon-real-meta">
+                  <b>Codex（暗色态）</b>
+                  <span>顶栏箭头偏小，混用图标导致轻重不一。</span>
+                </div>
+              </div>
+
+              <div class="icon-real-card">
+                <div class="icon-real-shot">
+                  <img src="./assets/real/prod-grok-icons.jpg" alt="Grok Build 暗色端内图标实拍：窗口按钮、导航箭头与侧栏图标严格统一在方形光学画布内">
+                  <span class="mood-tag">光学标杆</span>
+                </div>
+                <div class="icon-real-meta">
+                  <b>Grok Build</b>
+                  <span>单色精密线性，线宽与方形光学画布高度统一。</span>
+                </div>
+              </div>
+
+              <div class="icon-real-card">
+                <div class="icon-real-shot">
+                  <img src="./assets/real/prod-deepseek-icons.png" alt="DeepSeek Harness 暗色端内图标实拍：Lucide 风格均匀线性，默认工作区文件夹微蓝高亮">
+                  <span class="mood-tag">端内实拍</span>
+                </div>
+                <div class="icon-real-meta">
+                  <b>DeepSeek Harness</b>
+                  <span>Lucide 纯净线性 Sprite + <code>currentColor</code> 换肤。</span>
+                </div>
+              </div>
+
+              <div class="icon-real-card">
+                <div class="icon-real-shot">
+                  <img src="./assets/real/prod-workbuddy-icons.png" alt="WorkBuddy 浅色客户端实拍：极细功能线性图标搭配拟人化猫耳机器人视觉锚点">
+                  <span class="mood-tag">端内实拍</span>
+                </div>
+                <div class="icon-real-meta">
+                  <b>WorkBuddy</b>
+                  <span>浅灰极细功能图标 + 拟人化 AI 助手视觉锚点。</span>
+                </div>
+              </div>
+            </div>
+            <div class="frame-cap">以上 5 组切片均直接裁剪自产品桌面端或官网嵌图实景，直观展示「线性线宽、光学画布一致性与主题适应度」的真实差异。</div>
+          </div>
+
+          <div class="icon-demo-grid">
+            <div class="icon-demo-card">
+              <b>1. 形态分层：Stroke / Filled / Duotone</b>
+              <div class="icon-demo-stage">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 12h6"/></svg>
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="var(--ui-accent)"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 12h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="4" fill="var(--ui-accent)" fill-opacity="0.2" stroke="var(--ui-accent)" stroke-width="1.8"/><path d="M9 12h6" stroke="var(--ui-accent)" stroke-width="2" stroke-linecap="round"/></svg>
+              </div>
+              <span class="small-txt">默认态用纯线性降噪，选中态切 Filled，品牌/AI 重点模块慎用 Duotone。</span>
+            </div>
+
+            <div class="icon-demo-card">
+              <b>2. 光学平衡：几何等宽 ≠ 视觉等重</b>
+              <div class="icon-demo-stage">
+                <svg width="72" height="40" viewBox="0 0 72 40" fill="none">
+                  <rect x="6" y="8" width="22" height="22" rx="3" stroke="currentColor" stroke-width="1.8"/>
+                  <rect x="4" y="6" width="26" height="26" stroke="var(--ui-accent)" stroke-dasharray="2 2" stroke-opacity="0.6"/>
+                  <circle cx="53" cy="19" r="13" stroke="currentColor" stroke-width="1.8"/>
+                  <rect x="40" y="6" width="26" height="26" stroke="var(--ui-accent)" stroke-dasharray="2 2" stroke-opacity="0.6"/>
+                </svg>
+              </div>
+              <span class="small-txt">圆形与三角需略微溢出标准方框安全区，才能与方形图标视觉等重。</span>
+            </div>
+
+            <div class="icon-demo-card">
+              <b>3. 端帽性格：亲和圆润 vs 精密利落</b>
+              <div class="icon-demo-stage">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="miter"><path d="M12 5v14M5 12h14"/></svg>
+              </div>
+              <span class="small-txt"><code>round</code> 端帽契合人文/亲和产品；<code>butt/miter</code> 传递 Grok Build 式硬核精密。</span>
+            </div>
+
+            <div class="icon-demo-card">
+              <b>4. AI 语义图标克制规范</b>
+              <div class="icon-demo-stage">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--ui-accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l5 5L8 21H3v-5L15 4z"/><path d="M18 14l1 2 2 1-2 1-1 2-1-2-2-1 2-1z" stroke="var(--ui-accent)"/></svg>
+              </div>
+              <span class="small-txt">高频内联控件（输入框、工具栏）中的星芒符号必须与宿主线宽、画布严格拉平。</span>
+            </div>
+          </div>
+
+          <div class="tw">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:14%;">产品</th>
+                  <th style="width:20%;">品牌符号与插画基因</th>
+                  <th style="width:18%;">UI 功能图标形态</th>
+                  <th style="width:24%;">线宽、端帽与光学表现</th>
+                  <th style="width:24%;">底层工程体系与评价</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>Claude</b></td>
+                  <td><img class="brand-sym-thumb" src="./assets/real/sym-claude.png" alt="Claude 品牌符号">星芒花瓣 + 手绘涂鸦（Claude Duet）+ 胶片摄影</td>
+                  <td>极克制的轻量线性图标（Stroke），极少彩色填充</td>
+                  <td>线条偏细、圆润柔和端帽，弱化机械锐角，与 Serif 标题气质统一</td>
+                  <td><span class="tag good">强动静分层</span> 功能图标退居二线，品牌表达全交给手工感插画</td>
+                </tr>
+                <tr>
+                  <td><b>Codex (OpenAI)</b></td>
+                  <td><img class="brand-sym-thumb" src="./assets/real/sym-codex.webp" alt="OpenAI 2025 花瓣结">2025 精炼交织花瓣（扩大中心负空间）+ 呼吸光点</td>
+                  <td>浅态轻细圆角线性；暗态桌面端向低对比单色收敛</td>
+                  <td>浅态柔和统一，但暗黑桌面端实测光学失控（见 10 导航箭头偏小、轻重不一）</td>
+                  <td><span class="tag hot">光学网格脱节</span> 桌面端图标未对齐 native tint 规范，多模块混用轮廓与尺寸</td>
+                </tr>
+                <tr>
+                  <td><b>Antigravity (Google)</b></td>
+                  <td><img class="brand-sym-thumb" src="./assets/real/sym-antigravity.png" alt="Google Antigravity 标志">Google 四色（蓝/黄/红/绿）流动三角弧 + 多场景变体</td>
+                  <td>极简线性矢量 + 丰富的多 Agent 后台运行/Diff 状态标识</td>
+                  <td>继承 <b>Material Symbols</b> 可变字体轴（字重/光学尺寸/Grade）动态调平</td>
+                  <td><span class="tag good">工程化标杆</span> CSS 变量即可统一不同字号下的视觉粗细</td>
+                </tr>
+                <tr>
+                  <td><b>Grok Build (xAI)</b></td>
+                  <td><img class="brand-sym-thumb" src="./assets/real/sym-grok-ring.svg" alt="Grok 黑洞奇点环">「土星-G」黑洞奇点环（《星际穿越》吸积盘意象）</td>
+                  <td>纯粹单色精细线性图标，零渐变、零拟物、零装饰插画</td>
+                  <td><b>光学一致性极高</b>（见 10：顶栏、箭头、侧栏锁死同一方形光学画布与线宽）</td>
+                  <td><span class="tag good">Craft 标杆</span> 把图标当作精密仪器刻度来做，极度适配高密度暗黑工作台</td>
+                </tr>
+                <tr>
+                  <td><b>DeepSeek Harness</b></td>
+                  <td><img class="brand-sym-thumb" src="./assets/real/sym-deepseek.png" alt="DeepSeek 蓝鲸标志">极简科研蓝鲸符号 + 微缩 Code Diff 示意卡</td>
+                  <td>高度对齐 <b>Lucide</b> 风格的纯净统一线性图标</td>
+                  <td>标准均匀描边、干净几何路径，无多余情绪装饰</td>
+                  <td><span class="tag blue">架构亮点</span> 根节点注入 SVG Sprite（<code>ICON_SYMBOLS</code>）配合 <code>currentColor</code> 与 <code>--dsw-*</code> 无缝换肤</td>
+                </tr>
+                <tr>
+                  <td><b>WorkBuddy (腾讯)</b></td>
+                  <td><img class="brand-sym-thumb" src="./assets/real/sym-workbuddy-mascot.png" alt="WorkBuddy 猫耳吉祥物">薄荷 ∞ 胶囊徽标 + 拟人化猫耳机器人形象</td>
+                  <td><b>极细线性功能图标（Stroke）</b> + 局部胶囊标签，保持轻量低噪音</td>
+                  <td>圆润亲和端帽，高频侧栏与动作条线条克制统一，依靠品牌萌宠形象承担情绪温度</td>
+                  <td><span class="tag good">轻办公友好</span> 功能图标克制不抢戏，但需注意角色插画与极简工具区的比例边界</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="verdict">
+            <b>经验沉淀 · 写进门户 Foundations 的 4 条图标硬约束：</b>
+            ① <b>形态分工</b>（默认态纯线性、激活态切面性/主色，禁止无序混用）；
+            ② <b>端帽锁死</b>（依 L0 气质二选一：<code>round</code> 亲和 vs <code>square/butt</code> 精密，不可混搭）；
+            ③ <b>光学拉平</b>（强制 16×16 / 24×24 光学安全框校对，如 Grok Build 般消除“视觉轻重不一”）；
+            ④ <b>语义注入</b>（采用 <code>currentColor</code> 或 Material 可变轴，确保深浅主题零成本自适应）。
+          </div>
+        </section>
+
+        <!-- ================= 08 MOTION & LOGO LAB ================= -->
+        <section class="grp" id="motion-lab">
+          <div class="section-head"><span>08</span><h2>Logo 设计新趋势、算法动效实验室与开源技术底座</h2></div>
+          <p class="lede2">2025–2026 年的 AI 品牌标志正在告别静态单一矢量，进入「实时光学材质（液态金属/玻璃）+ 程序化算法生成（Procedural Shaders）」时代；端内交互则严格区隔宏观空间编排与微观 tactile 弹性。</p>
+
+          <h3 style="margin-top:14px;">前沿 Logo 设计 4 大材质与结构演进趋势</h3>
+          <div class="grid-2" style="margin-top:10px;">
+            <div class="panel-box">
+              <h3>1. 液态金属与实时色散（Liquid Metal Chrome）</h3>
+              <p class="muted" style="margin-bottom:0;">以 <b>Paper Shaders</b>（<code>@paper-design/shaders</code>）为代表，基于有符号距离场（SDF）或泊松距离场驱动金属镜面高光与 RGB 边缘色散（<code>shiftRed / shiftBlue</code>），常见于 AI Agent 身份锚点与科技发布主视觉。</p>
+            </div>
+            <div class="panel-box">
+              <h3>2. 程序化生成标识（Procedural / Dynamic Marks）</h3>
+              <p class="muted" style="margin-bottom:0;">如 OpenAI 2025 <b>Emotive Point</b> 与 Stripe 流体网格：标志不再是固定 PNG，而是根据音频音量、模型思考态或光标距离实时变形的状态函数，成为可沟通的情绪界面。</p>
+            </div>
+            <div class="panel-box">
+              <h3>3. 可变单字母系统（Variable Expressive Monograms）</h3>
+              <p class="muted" style="margin-bottom:0;">Google Material 3 Expressive 与 WorkBuddy 的胶囊无限标代表了“几何+字轴融合”——品牌图标直接响应可变字轴的字重、圆角张力与渐变呼吸。</p>
+            </div>
+            <div class="panel-box">
+              <h3>4. 空间隐喻极限降噪（Minimalist Cosmic Rings）</h3>
+              <p class="muted" style="margin-bottom:0;">以 Grok 黑洞奇点环与 Raycast 锐利红点切角为代表：只保留极少笔触或一个极简三维切片，用高反差几何记忆对抗当前满屏泛滥的紫色渐变四角星（✨）。</p>
+            </div>
+          </div>
+
+          <h3 style="margin-top:24px;">实时交互动效实验室（HTML5 Canvas 原生运行 · 自动检测 <code>prefers-reduced-motion</code>）</h3>
+          <div class="lab-grid">
+            <div class="lab-card">
+              <div class="lab-stage"><canvas id="canvasLiquid"></canvas></div>
+              <div class="lab-controls">
+                <span>色散扰动强度（Distortion）</span>
+                <input id="ctrlLiquid" type="range" min="10" max="100" value="48" aria-label="调整液态金属扰动强度">
+              </div>
+              <div class="lab-info">
+                <h4>实验 01 · 液态金属高光球（Liquid Metal）</h4>
+                <p>双层融球（Metaball）边界耦合 RGB 色相高光反光模拟，参考 Paper Shaders 液态金属与 Apple 折射边缘设计。</p>
+              </div>
+            </div>
+
+            <div class="lab-card">
+              <div class="lab-stage"><canvas id="canvasParticles"></canvas></div>
+              <div class="lab-controls">
+                <span>斥力场半径（Repulsion）</span>
+                <input id="ctrlParticles" type="range" min="20" max="120" value="65" aria-label="调整粒子场斥力半径">
+              </div>
+              <div class="lab-info">
+                <h4>实验 02 · 失重粒子排斥场（Antigravity Field）</h4>
+                <p>在画布上移动鼠标即可感受柔和微粒弹斥与四色语义阻尼回归，低干扰传递多 Agent 并行秩序。</p>
+              </div>
+            </div>
+
+            <div class="lab-card">
+              <div class="lab-stage"><canvas id="canvasOrb"></canvas></div>
+              <div class="lab-controls">
+                <span>思维脉动频率（Thinking Pulse）</span>
+                <input id="ctrlOrb" type="range" min="15" max="100" value="42" aria-label="调整情感呼吸球频率">
+              </div>
+              <div class="lab-info">
+                <h4>实验 03 · 有机情感呼吸点（Emotive Point）</h4>
+                <p>多谐波叠加不规则边界（Organic Imperfection），将 AI 模型“聆听 → 思考 → 输出”转化为可读的生命节奏。</p>
+              </div>
+            </div>
+          </div>
+
+          <h3 style="margin-top:24px;">全局宏观动效（Macro）与微动效（Micro）设计体系分工</h3>
+          <div class="tw">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:16%;">动效层级</th>
+                  <th style="width:20%;">核心职责</th>
+                  <th style="width:24%;">物理曲线与时长标准</th>
+                  <th style="width:40%;">头部产品落地手法与禁用红线</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>全局宏观动效</b><br><span class="small-txt">Macro Choreography</span></td>
+                  <td>空间拓扑引导、多栏模式切换、跨屏视觉延续</td>
+                  <td><code>300–520ms</code><br>Spring（stiffness 260, damping 28）或 View Transitions Shared Element</td>
+                  <td><b>标杆手法：</b>Antigravity 文档与预览分栏协同展开；Linear 子视图共享元素丝滑进入。<br><b>禁用红线：</b>高频代码流与多轮对话场景禁播长耗时“飞入/翻转”过渡动画。</td>
+                </tr>
+                <tr>
+                  <td><b>局部微动效</b><br><span class="small-txt">Micro-Interactions</span></td>
+                  <td>操作确认感、状态切换提示、极低认知负担愉悦感</td>
+                  <td><code>100–220ms</code><br>阻尼弹簧或干脆缓出（<code>cubic-bezier(0.2,0.8,0.2,1)</code>）</td>
+                  <td><b>标杆手法：</b>WorkBuddy/Raycast 磁吸胶囊按键弹性缩放；Claude 模型推理时状态光点温和脉动；代码 Diff 逐行平滑展开，不跳闪。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 style="margin-top:22px;">主流开源算法动效与 Shader 引擎速查表</h3>
+          <div class="tw">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:20%;">开源项目 / 包名</th>
+                  <th style="width:12%;">开源协议</th>
+                  <th style="width:18%;">核心技术栈</th>
+                  <th style="width:50%;">最佳适用场景与工程特性</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>@paper-design/shaders</code><br><span class="small-txt">paper-design/shaders</span></td>
+                  <td>Apache-2.0</td>
+                  <td>GLSL / React</td>
+                  <td>提供开箱即用的 <code>&lt;LiquidMetal /&gt;</code>、MeshGradient、NeuroNoise；通过泊松距离场和色差实现真·液态金属图标与官网动态卡片。</td>
+                </tr>
+                <tr>
+                  <td><code>shadergradient</code><br><span class="small-txt">ruucm/shadergradient</span></td>
+                  <td>MIT</td>
+                  <td>Three.js / R3F</td>
+                  <td>面向 Figma + React 设计师的 3D 流体渐变引擎，支持一键调参并复制现成着色器参数。</td>
+                </tr>
+                <tr>
+                  <td><code>rive-runtime</code><br><span class="small-txt">rive-app/rive-runtime</span></td>
+                  <td>MIT</td>
+                  <td>WASM / State Machine</td>
+                  <td>将吉祥物表情、加载图标与状态机直接绑定代码布尔值，体积远小于 Lottie 且可响应用户悬停视角追踪。</td>
+                </tr>
+                <tr>
+                  <td><code>cobe</code><br><span class="small-txt">shuding/cobe</span></td>
+                  <td>MIT</td>
+                  <td>WebGL (~5KB)</td>
+                  <td>极轻量 3D 点阵地球渲染器（Vercel / Linear 类全球算力节点展示首选），无沉重 Three.js 依赖包负担。</td>
+                </tr>
+                <tr>
+                  <td><code>motion</code><br><span class="small-txt">motiondivision/motion</span></td>
+                  <td>MIT</td>
+                  <td>WAAPI + Spring</td>
+                  <td>跨框架物理弹簧布局引擎（LayoutGroup 共享元素过渡），撑起 M3E 与精密极客端内的微交互质感。</td>
+                </tr>
+                <tr>
+                  <td><code>react-three-fiber</code> + <code>drei</code></td>
+                  <td>MIT</td>
+                  <td>Three.js / WebGPU</td>
+                  <td>声明式构建 3D 透明玻璃材质（MeshTransmissionMaterial）与空间粒子场的行业事实标准。</td>
+                </tr>
+                <tr>
+                  <td><code>ogl</code> / <code>p5.js</code></td>
+                  <td>MIT / LGPL</td>
+                  <td>Minimal WebGL / Canvas</td>
+                  <td>Zero-dependency 极小 WebGL 封装（~10KB），适合直接把背景光晕与粒子场嵌入本地轻量客户端而不拖慢内存。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="code-panel">
+            <div class="code-panel-head">
+              <span>工程示范 · 使用开源 @paper-design/shaders-react 渲染液态金属 Logo 底板</span>
+              <span>Apache-2.0 · Zero Handmade GLSL</span>
+            </div>
+            <pre><code>import { LiquidMetal } from '@paper-design/shaders-react';
+
+export function BrandLiquidMark() {
+  return (
+    &lt;LiquidMetal
+      shape="circle"          // 支持传入自定义品牌 SVG 路径边界
+      colorBack="#0b0c10"     // 遵循 --ui-bg 深色基底
+      colorTint="#9cc4ff"     // 品牌高光冷金属反光倾向
+      distortion={0.45}       // 表面液态流动张力
+      shiftRed={0.32}         // 光学色散边缘红移
+      shiftBlue={0.32}        // 光学色散边缘蓝移
+      speed={0.85}
+    /&gt;
+  );
+}</code></pre>
+          </div>
+        </section>
+
+        <!-- ================= 09 EMOTIONAL DESIGN & HCI PAPERS ================= -->
+        <section class="grp" id="emotional-design">
+          <div class="section-head"><span>09</span><h2>情绪化设计、惊喜时刻与 HCI 经典学术实证</h2></div>
+          <p class="lede2">好产品的冷酷高效只能换来“工具依赖”，真正建立品牌护城河的是克制而精准的情感共鸣。以下从当前头部 AI 产品中提炼 5 类可复用的「惊喜时刻（Moments of Delight）」，并给出 6 篇权威 HCI 学术文献原句与中文解读作为设计论证弹药。</p>
+
+          <h3 style="margin-top:14px;">当代 AI 产品中可带来情感连接的 5 大「惊喜时刻」</h3>
+          <div class="delight-strip">
+            <div class="delight-node">
+              <span class="delight-pill">语言微幽默</span>
+              <h4>Claude 180+ 思维动词</h4>
+              <p>CLI 等待态随机轮播 <em>Pondering, Percolating, Caramelizing, Vibing</em> 等上百个非机械动词，搭配 8-bit 小蟹 <b>Clawd</b>，让漫长编译等待瞬间具备人文性格。</p>
+            </div>
+            <div class="delight-node">
+              <span class="delight-pill">轻萌陪伴锚点</span>
+              <h4>WorkBuddy 猫耳电子眼</h4>
+              <p>浅灰输入区边角探出的猫耳机器人（星芒不对称电子眼），无需占用核心阅读区，却让人在开启任务时产生类似伙伴探头的心理暖意。</p>
+            </div>
+            <div class="delight-node">
+              <span class="delight-pill">生命节律光点</span>
+              <h4>OpenAI Emotive Point</h4>
+              <p>会随语音/思考呼吸脉动且带有“有机微瑕”的光点与微触觉脉冲，用无文字状态流消解用户对黑盒算力的等待焦虑。</p>
+            </div>
+            <div class="delight-node">
+              <span class="delight-pill">失重探索感</span>
+              <h4>Antigravity 粒子与手势</h4>
+              <p>微粒对光标的物理温和排斥与大胶囊弹簧形变，将冰冷的自动化后台编排转译成“随指尖轻浮协同”的可控手感。</p>
+            </div>
+            <div class="delight-node">
+              <span class="delight-pill">极客归属彩蛋</span>
+              <h4>DeepSeek 换肤与捷径</h4>
+              <p>保留 <code>--dsw-*</code> 全变量扩展自由度、Raycast 式键盘极速直达与快捷键回弹确认，给硬核开发者“这件兵器属于我”的情感所有权。</p>
+            </div>
+          </div>
+
+          <h3 style="margin-top:24px;">情感化设计与微交互核心 HCI 学术文献原句实证（可直接在汇报中引用）</h3>
+          <div class="quote-grid">
+            <div class="quote-card">
+              <blockquote class="orig-quote">“Aesthetics matter: attractive things work better... The visceral level is fast: it makes rapid judgments of what is good or bad... The behavioral level is the site of most human behavior... The highest layer is that of reflective thought.”</blockquote>
+              <div class="quote-zh"><b>观点提炼 · 审美即效能 &amp; 三层情绪架构：</b>Don Norman 提出情感设计三层次——<b>本能层</b>（视觉初见决定信任安全）、<b>行为层</b>（流畅交互带来的掌控快感）、<b>反思层</b>（用完后留下的品牌价值认同），明确指出美观愉悦触发积极情绪，能拓宽人脑面对工具卡点时的容错与创造力。</div>
+              <div class="quote-cite">Norman, D. A. (2002/2004). Emotion &amp; Design: Attractive things work better. Interactions, 9(4), 36–42 &amp; Emotional Design.</div>
+            </div>
+
+            <div class="quote-card">
+              <blockquote class="orig-quote">“What is beautiful is usable... Perceptions of interface aesthetic appeal were strongly correlated with perceived usability both before and even after hands-on system use.”</blockquote>
+              <div class="quote-zh"><b>观点提炼 · 审美-可用性效应实证（Aesthetic-Usability Effect）：</b>即便后台底层功能逻辑完全相同，高视觉美感与和谐材质的界面在用户交互前后仍会稳定获得显著更高的“主观易用性评分”。视觉品质从首屏开始就决定了用户给不给你继续试用的耐心。</div>
+              <div class="quote-cite">Tractinsky, N., Katz, A., &amp; Ikar, D. (2000). What is beautiful is usable. Interacting with Computers, 13(2), 127–145.</div>
+            </div>
+
+            <div class="quote-card">
+              <blockquote class="orig-quote">“Hedonic quality means the product's perceived ability to support the achievement of be-goals (e.g., being related to others).”</blockquote>
+              <div class="quote-zh"><b>观点提炼 · 实用目标（Do-goals）vs 存在目标（Be-goals）：</b>Hassenzahl 的体验模型证明软件不能只追求“把事做完”（Pragmatic / Do-goals），高粘性软件同时满足“成为怎样的探索者/创造者”（Hedonic / Be-goals）——Claude、Linear 与 WorkBuddy 的差异全在于对 Be-goals 的情绪塑造。</div>
+              <div class="quote-cite">Hassenzahl, M. (2004). The interplay of beauty, goodness, and usability in interactive products. Human–Computer Interaction, 19(4), 319–349.</div>
+            </div>
+
+            <div class="quote-card">
+              <blockquote class="orig-quote">“Individuals mindlessly apply social rules and expectations to computers.”</blockquote>
+              <div class="quote-zh"><b>观点提炼 · 计算机即社会行动者（CASA 范式）：</b>一旦交互界面呈现轻微的社会线索（自然对话节奏、吉祥物眼神注视、幽默思考状态动词），人类大脑会自动将其视作社交伙伴处理——解释了为何 WorkBuddy 猫耳锚点与 Claude 幽默词库能以极低成本触发强情感连接。</div>
+              <div class="quote-cite">Nass, C., &amp; Moon, Y. (2000). Machines and mindlessness: Social responses to computers. Journal of Social Issues, 56(1), 81–103.</div>
+            </div>
+
+            <div class="quote-card">
+              <blockquote class="orig-quote">“Are microinteractions details? Damn right: the magic is all in the details.” / “Mies van der Rohe's mantra of ‘less is more’ should be the microinteraction designer's mantra as well.”</blockquote>
+              <div class="quote-zh"><b>观点提炼 · 微交互四件套法则：</b>Dan Saffer 与 Norman 定义了微交互的黄金闭环 <code>触发器（Trigger）→ 规则（Rules）→ 反馈（Feedback）→ 循环与模式（Loops &amp; Modes）</code>。越是高频使用的生产力工具，微交互越应恪守“少即是多”，把惊喜藏进状态反馈而非多余弹窗里。</div>
+              <div class="quote-cite">Saffer, D. (2013). Microinteractions: Designing with Details (with Foreword by Don Norman). O'Reilly Media.</div>
+            </div>
+
+            <div class="quote-card">
+              <blockquote class="orig-quote">“Why do we settle for usable when we can make interfaces both usable and pleasurable?”</blockquote>
+              <div class="quote-zh"><b>观点提炼 · 愉悦金字塔与 CHI 拟人化安全边界警示：</b>Aarron Walter 提出“先功能可用、再性格可亲”；而 2024–2026 年 <b>ACM CHI / CUI</b> 对话 AI 伴侣研究进一步警示：当工具犯错（如幻觉、代码删库）时，过度讨好（Sycophancy）或高频卖萌会引发比纯冷工具更剧烈的“信任反噬”，故高频专业区须保持克制透明。</div>
+              <div class="quote-cite">Walter, A. (2011/2020). Designing for Emotion; &amp; ACM CHI / CUI (2024–2026) Conversational AI Trust &amp; Anthropomorphism Studies.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 10 CRAFT BAR ================= -->
+        <section class="grp" id="craft">
+          <div class="section-head"><span>10</span><h2>Craft Bar：微距解剖对比卡实证（1/6 – 6/6）</h2></div>
+          <p class="lede2">传统走查常陷入“看着别扭”的主观拉扯。通过「黑底实景反例 + 灰卡标杆正例 + 虚线几何标尺 + 一句话结论 + 系统根治项」，这 6 张卡片恰好完整覆盖设计系统从底层基因到上层导航的 6 个正交层。</p>
+
+          <div class="craft-carousel" id="craftCarousel">
+            <div class="craft-topbar">
+              <div class="craft-tabs" id="craftTabs">
+                <button class="craft-tab active" data-slide="0" type="button">1/6 头像菜单弹层</button>
+                <button class="craft-tab" data-slide="1" type="button">2/6 列表高亮圆角</button>
+                <button class="craft-tab" data-slide="2" type="button">3/6 按钮高亮形状</button>
+                <button class="craft-tab" data-slide="3" type="button">4/6 侧栏按钮对齐</button>
+                <button class="craft-tab" data-slide="4" type="button">5/6 设置导航</button>
+                <button class="craft-tab" data-slide="5" type="button">6/6 图标尺寸与线条</button>
+              </div>
+              <div class="craft-nav-btns">
+                <button class="tbtn" id="craftPrev" type="button">← 上一张</button>
+                <span class="small-txt" id="craftCounter" style="font-family:var(--font-code);font-weight:700;">1 / 6</span>
+                <button class="tbtn" id="craftNext" type="button">下一张 →</button>
+              </div>
+            </div>
+
+            <div class="craft-viewer">
+              <div class="craft-media">
+                <img class="craft-img" id="craftImg" src="./assets/craft-01.jpg" alt="1/6 头像菜单弹层实景对比图">
+              </div>
+              <div class="craft-side">
+                <div>
+                  <span class="tag blue" id="craftLayer">L3-4 容器几何 · Spatial &amp; Containment</span>
+                  <h3 id="craftTitle">1/6 头像菜单弹层：空间归属、同心圆角与槽位对齐</h3>
+                  <p id="craftBad"><b>反例痛点（ChatGPT）：</b>弹层左边界跨过侧栏分界线；头像底板圆角与窗口左下角圆角不协调；右侧快捷键与二级箭头边距不齐。</p>
+                  <p id="craftGood"><b>标杆做法（Grok Build）：</b>弹层严格收束在侧栏容器内，外/内圆角保持同心弧度；所有右侧快捷键与后缀控件沿同一垂直虚线对齐。</p>
+                </div>
+                <div class="craft-fix-box" id="craftFix">
+                  <b>体验 Owner 系统根治项：</b><br>
+                  1. 制定同心圆角公式：<code>--radius-inner: calc(var(--radius-outer) - var(--inset))</code>；<br>
+                  2. Popover 默认继承父容器边界约束（Boundary Containment）；<br>
+                  3. <code>MenuItem</code> 强制锁定统一右侧后缀槽位宽度（Trailing Slot）。
+                </div>
+              </div>
+            </div>
+
+            <div class="craft-dots" id="craftDots">
+              <button class="craft-dot active" data-slide="0" type="button" aria-label="第 1 张"></button>
+              <button class="craft-dot" data-slide="1" type="button" aria-label="第 2 张"></button>
+              <button class="craft-dot" data-slide="2" type="button" aria-label="第 3 张"></button>
+              <button class="craft-dot" data-slide="3" type="button" aria-label="第 4 张"></button>
+              <button class="craft-dot" data-slide="4" type="button" aria-label="第 5 张"></button>
+              <button class="craft-dot" data-slide="5" type="button" aria-label="第 6 张"></button>
+            </div>
+          </div>
+
+          <h3 style="margin-top:24px;">6 张 Craft 对比卡与设计系统正交层映射总表</h3>
+          <div class="tw">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:10%;">编号</th>
+                  <th style="width:18%;">卡片主题</th>
+                  <th style="width:20%;">对应设计系统层级</th>
+                  <th style="width:26%;">去主观化几何标尺</th>
+                  <th style="width:26%;">系统底座一次根治方案</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>6/6</b></td>
+                  <td>图标尺寸与线条</td>
+                  <td>L3-1 基础基因（Foundation）</td>
+                  <td>虚线方框检视光学画布大小与线宽轻重</td>
+                  <td>统一 24×24 / 16×16 光学网格与单套描边规范</td>
+                </tr>
+                <tr>
+                  <td><b>2/6</b></td>
+                  <td>列表高亮圆角</td>
+                  <td>L3-2 语义变量（Semantic Tokens）</td>
+                  <td>跨区域同屏框选（侧栏、Tab、图标、菜单行）</td>
+                  <td>引入全站唯一语义变量 <code>--radius-item</code></td>
+                </tr>
+                <tr>
+                  <td><b>3/6</b></td>
+                  <td>按钮高亮形状</td>
+                  <td>L3-3 基础原语（Primitives）</td>
+                  <td>2×2 微距切片矩阵暴露圆形 vs 圆角方形混用</td>
+                  <td>全站收口至唯一原语 <code>&lt;IconButton /&gt;</code>（<code>48×48</code>）</td>
+                </tr>
+                <tr>
+                  <td><b>1/6</b></td>
+                  <td>头像菜单弹层</td>
+                  <td>L3-4 容器几何（Containment）</td>
+                  <td>同心圆角切线、父容器边界穿透线、右侧基线</td>
+                  <td>同心圆角计算式 + Popover 边界防溢出规则</td>
+                </tr>
+                <tr>
+                  <td><b>4/6</b></td>
+                  <td>侧栏按钮对齐</td>
+                  <td>L3-5 布局槽位（Layout Slots）</td>
+                  <td>跨层级（分组头 + 列表行）三列垂直中轴虚线</td>
+                  <td>分组头与列表项强制共享右侧操作列等宽栅格</td>
+                </tr>
+                <tr>
+                  <td><b>5/6</b></td>
+                  <td>设置导航</td>
+                  <td>L2 信息架构与范式（IA &amp; Patterns）</td>
+                  <td>双屏滚动并置对比双栏拥挤与退出路径清晰度</td>
+                  <td>子模式切换规范：独立侧栏 + 显性文字 <code>← 返回</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ================= 11 EXPERIENCE HUB & ROADMAP ================= -->
+        <section class="grp" id="hub">
+          <div class="section-head"><span>11</span><h2>搭建团队长期复用的「产品体验中枢」与落地路线</h2></div>
+          <p class="lede2">90% 的设计系统门户半年后烂尾，只因两个原因：要么做成“纯组件字典”导致业务与 PM 不看，要么做成“静态文档”很快与代码脱节。体验 Owner 应按 6 个穿透频道组织门户，并用「一源三视图」与 Phase 1–3 MVP 推进落地。</p>
+
+          <div class="arch-stack">
+            <div class="arch-row">
+              <div class="arch-label">00 品牌定调</div>
+              <div class="arch-boxes">
+                <div class="arch-box">L0 五轴气质光谱坐标</div>
+                <div class="arch-box">官网↔端内降噪映射表</div>
+                <div class="arch-box">Feel-to-Token 参数表</div>
+                <div class="arch-box">竞品实拍情绪板取舍墙</div>
+              </div>
+            </div>
+            <div class="arch-row">
+              <div class="arch-label">01 体验策略</div>
+              <div class="arch-boxes">
+                <div class="arch-box">业务瓶颈与体验北极星</div>
+                <div class="arch-box">可裁决分歧的 3–4 条取舍原则</div>
+                <div class="arch-box">Freeze / Evolve / Explore 三区治理</div>
+              </div>
+            </div>
+            <div class="arch-row">
+              <div class="arch-label">02 架构范式</div>
+              <div class="arch-boxes">
+                <div class="arch-box">全局工作台与子模式骨架</div>
+                <div class="arch-box">弹层/抽屉/AI 介入决策树</div>
+                <div class="arch-box">标杆场景可交互 Recipes</div>
+              </div>
+            </div>
+            <div class="arch-row">
+              <div class="arch-label">03 品质标尺</div>
+              <div class="arch-boxes">
+                <div class="arch-box">Craft Bar 解剖轮播（1/6–6/6）</div>
+                <div class="arch-box">线上反模式 vs 根治正例</div>
+                <div class="arch-box">版本 Design Review 走查清单</div>
+              </div>
+            </div>
+            <div class="arch-row">
+              <div class="arch-label">04 系统底座</div>
+              <div class="arch-boxes">
+                <div class="arch-box">Foundations &amp; 语义 Tokens（深浅对照）</div>
+                <div class="arch-box">活体原语组件 Live Playground</div>
+                <div class="arch-box">布局槽位（Layout Slots）与模板</div>
+              </div>
+            </div>
+            <div class="arch-row">
+              <div class="arch-label">05 接入与 AI</div>
+              <div class="arch-boxes">
+                <div class="arch-box">组件覆盖率与硬编码审计看板</div>
+                <div class="arch-box">一键导出 DESIGN.md / tokens.json / Skills</div>
+                <div class="arch-box">Changelog 与新范式 RFC 提案</div>
+              </div>
+            </div>
+          </div>
+
+          <h3 style="margin-top:24px;">同一套内核，「一源三视图」按受众交付</h3>
+          <div class="tw">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:18%;">呈现形态</th>
+                  <th style="width:20%;">核心受众</th>
+                  <th style="width:22%;">核心诉求</th>
+                  <th style="width:40%;">组织重点与篇幅配比</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>1. 战略叙事版</b><br><span class="small-txt">汇报 Deck / 白皮书</span></td>
+                  <td>高层、产品负责人、跨团队 Lead</td>
+                  <td>拿共识、要研发资源、定优先级</td>
+                  <td>业务痛点 → L0/L1 策略支柱 → 黄金路径 Demo 对比 → <b>2–3 张 Craft 切片举证</b> → 底座杠杆与 ROI（设计系统占比控制在 15%–20%）。</td>
+                </tr>
+                <tr>
+                  <td><b>2. 活体门户</b><br><span class="small-txt">Experience Hub / Design Lab</span></td>
+                  <td>设计师、前端研发、Coding Agent</td>
+                  <td>日常查用、设计开发同源、直接复用</td>
+                  <td>首页放气质定调 + 交互范式 + Craft Bar，向下直连 Tokens 实时对照与可交互组件源码，支持「Copy for AI」。</td>
+                </tr>
+                <tr>
+                  <td><b>3. 策略-系统映射矩阵</b><br><span class="small-txt">季度排期表</span></td>
+                  <td>业务线团队、PMO、Owner 自用</td>
+                  <td>防空转、管季度交付落地</td>
+                  <td>横向矩阵：行 = 重点业务需求；列 = 对应体验原则、需沉淀的范式/组件、责任人、验收指标。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="grid-2" style="margin-top:16px;">
+            <div class="panel-box">
+              <h3>机制 01 · 与代码同仓，单源渲染（Single Source of Truth）</h3>
+              <p class="muted" style="margin-bottom:0;">门户直接挂在组件库 Monorepo 内，Tokens 从 JSON/CSS 自动生成对照表，组件演示直接运行真实线上包，绝不手抄双份，从根源消灭文档过时。</p>
+            </div>
+            <div class="panel-box">
+              <h3>机制 02 · 策略 ↔ Craft ↔ 代码双向锚点</h3>
+              <p class="muted" style="margin-bottom:0;">每一条体验原则必须链接到对应的范式和 Craft 卡；每一张 Craft 卡底角必须挂上「系统根治 Token / 组件源码链接」，形成网状可跳转闭环。</p>
+            </div>
+            <div class="panel-box">
+              <h3>机制 03 · 把 AI-Ready 做成一级消费入口</h3>
+              <p class="muted" style="margin-bottom:0;">在每个范式与组件页提供「Copy for AI」，并导出 <code>DESIGN.md</code>、<code>tokens.json</code> 与项目 Agent Skills，让前端与 Coding Agent 默认写出符合 Craft 标准的代码。</p>
+            </div>
+            <div class="panel-box">
+              <h3>机制 04 · 三区治理与状态徽章随版本滚动</h3>
+              <p class="muted" style="margin-bottom:0;">词条强制标注 <code>Stable（强约束）</code> / <code>Beta</code> / <code>Explore（创新破格区）</code> / <code>Deprecated</code>；不搞大百科突击，每次版本走查后顺手合入 1 个范式 + 2 张 Craft 卡。</p>
+            </div>
+          </div>
+
+          <h3 style="margin-top:26px;">核心张力、落地路线与体验 Owner 选型铁律</h3>
+          <div class="triplet">
+            <div>
+              <h4>CORE TENSION · 核心张力</h4>
+              <p>顶层体验策略往往太虚、团队无感；底层组件规范太碎、高层不看；若管控过死（无探索区），业务线必然绕开系统自行硬编码。</p>
+            </div>
+            <div>
+              <h4>DIRECTION · 破局方向</h4>
+              <p>用 L0 气质光谱定调子、L2 范式管架构、L3 Craft 对比卡做可视化铁律、L4 AI-Ready 规则降低正确实现的边际成本。</p>
+            </div>
+            <div>
+              <h4>CONSTRAINT · 现实约束</h4>
+              <p>组件库与业务仓若未实现同源构建、或缺少版本 Design Review 准入门禁，任何门户最终都会沦为无人维护的静态展示站。</p>
+            </div>
+          </div>
+
+          <div class="action-grid">
+            <div class="action-col">
+              <div class="action">
+                <b>STEP 01</b>
+                <div>
+                  <h4>Phase 1 · MVP 建骨架 + 立质感（2–3 周）</h4>
+                  <p>先上线 <code>00 气质定调</code> + <code>01 一页纸战略地图</code> + <code>03 Craft Bar（6–8 张本产品实景对比卡）</code> + 核心深浅 Tokens 与 5–10 个高频原语，先拿高层与研发共识。</p>
+                </div>
+              </div>
+              <div class="action">
+                <b>STEP 02</b>
+                <div>
+                  <h4>Phase 2 · 填中坚架构与范式层（4–6 周）</h4>
+                  <p>补齐团队日常最常扯皮的 3–5 个高频 L2 范式（工作台导航、弹层/抽屉边界、AI 交互流、标杆页面切片），并将 Craft 清单嵌入版本评审门禁。</p>
+                </div>
+              </div>
+              <div class="action">
+                <b>STEP 03</b>
+                <div>
+                  <h4>Phase 3 · 同仓工程与 AI 消费闭环（持续演进）</h4>
+                  <p>打通组件库同仓渲染、上线硬编码/复用率覆盖看板，并固化 <code>DESIGN.md / tokens.json / Skills</code> 输出供研发与 Agent 自动读取。</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="action-col">
+              <div class="action">
+                <b>RULE A</b>
+                <div>
+                  <h4>先选象限，再定材质，拒绝缝合怪</h4>
+                  <p>做人文思考与陪伴工具，参考 <b>Claude</b>（暖纸感 + 动静分离插画）；做高密工程与 IDE 工具，参考 <b>Grok Build / DeepSeek Harness</b>（光学画布 + 同心圆角 + 变量换肤）；做大众办公 AI，参考 <b>Antigravity 官网 + WorkBuddy</b>（极简浅白降焦虑 + 薄荷轻光晕）。</p>
+                </div>
+              </div>
+              <div class="action">
+                <b>RULE B</b>
+                <div>
+                  <h4>用“取反测试”检验体验原则</h4>
+                  <p>写不出反面也有理的原则（如“简洁、一致”）一律删掉；必须写成“优先保障高频路径信息密度与键盘流，而非过度留白”这类可裁决分歧的原则。</p>
+                </div>
+              </div>
+              <div class="action">
+                <b>RULE C</b>
+                <div>
+                  <h4>Craft 对比卡必须落脚到“系统根治”</h4>
+                  <p>面向高层汇报时，每展示一组微距对比卡，最后一句必须收束到“升级 1 个底层 Token / 原语即可一次性根治全站同类问题”，把审美细节转化为工程 ROI。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 12 GLOSSARY ================= -->
+        <section class="grp" id="terms">
+          <div class="section-head"><span>12</span><h2>术语表与定义口径</h2></div>
+          <p class="lede2">统一产品、设计与研发在建设 Experience Hub 过程中的核心概念口径。</p>
+
+          <div class="tw">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:24%;">术语 / 英文原名</th>
+                  <th style="width:16%;">所属层级</th>
+                  <th style="width:60%;">核心定义与工程/体验含义</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>简约材质 / 触感极简</b><br><span class="small-txt">Minimalist Materiality / Tactile Minimalism</span></td>
+                  <td>L0 风格谱系</td>
+                  <td>在克制极简的版式内引入微妙物理质感（纸张色温、微颗粒、内边高光、沉稳阴影与平面反馈），兼具信息效率与器物温度。</td>
+                </tr>
+                <tr>
+                  <td><b>液态玻璃</b><br><span class="small-txt">Liquid Glass</span></td>
+                  <td>L0 风格谱系</td>
+                  <td>Apple 2025 推出的动态材质语言，利用实时光学折射、镜面高光与背景色彩自适应建立悬浮空间层级，同时需配合对比度兜底策略。</td>
+                </tr>
+                <tr>
+                  <td><b>表现力材质</b><br><span class="small-txt">Material 3 Expressive (M3E)</span></td>
+                  <td>L0 风格谱系</td>
+                  <td>Google 基于 46 项实证研究推出的演进体系，通过多变胶囊形状、HCT 动态情感色彩与弹簧物理动效解决扁平界面“点击不确定性”。</td>
+                </tr>
+                <tr>
+                  <td><b>有机数字感</b><br><span class="small-txt">Organic Digitalism</span></td>
+                  <td>L0 风格谱系</td>
+                  <td>强调“人文微瑕”，以定制几何字体、柔和天空/光晕氛围底与真实摄影消解强技术产品的机械冷漠感。</td>
+                </tr>
+                <tr>
+                  <td><b>官网-端内降噪映射</b><br><span class="small-txt">Brand-to-Product Bridge</span></td>
+                  <td>L0 跨触点规范</td>
+                  <td>明确官网 100% 浓度品牌基因进入高频工作台时哪些要继承（如色温、核心字体）、哪些需收敛（如常驻粒子、大面积光晕）。</td>
+                </tr>
+                <tr>
+                  <td><b>光学平衡</b><br><span class="small-txt">Optical Balance</span></td>
+                  <td>L3-1 / 图标规范</td>
+                  <td>遵循人眼感知而非纯数学像素居中对齐；圆形与三角形图标通常需略微突破方框边界，以在工具栏中获得与方形一致的视觉重量。</td>
+                </tr>
+                <tr>
+                  <td><b>可变字体轴</b><br><span class="small-txt">Variable Font Axes</span></td>
+                  <td>L3-1 / L4 工程</td>
+                  <td>如 Google Sans Flex 与 Material Symbols 支持通过 CSS 动态连续调节字重、光学尺寸与填充度，避免多字号下粗细失衡。</td>
+                </tr>
+                <tr>
+                  <td><b>语义变量</b><br><span class="small-txt">Semantic Token</span></td>
+                  <td>L3-2 / L4 底座</td>
+                  <td>按交互意图而非色值/像素命名的变量（如 <code>--radius-item</code>、<code>--ui-bg</code>、<code>--dsw-*</code>），用于跨区域统一同类元素并在深浅模式下自动切换。</td>
+                </tr>
+                <tr>
+                  <td><b>同心圆角</b><br><span class="small-txt">Concentric Radius</span></td>
+                  <td>L3-4 容器几何</td>
+                  <td>嵌套容器间保持弧度同心，即外圆角等于内圆角加上两者间距（R<sub>外</sub> = R<sub>内</sub> + 间距），避免弹层贴近边角时产生挤压冲突。</td>
+                </tr>
+                <tr>
+                  <td><b>布局槽位 / 操作列栅格</b><br><span class="small-txt">Layout Slots / Action Column Grid</span></td>
+                  <td>L3-5 布局规范</td>
+                  <td>跨不同结构层级（如侧栏分组头与会话列表行）强制共享同一套固定列宽与垂直中轴契约，根治图标横向微错位。</td>
+                </tr>
+                <tr>
+                  <td><b>品质标尺对比卡</b><br><span class="small-txt">Craft Bar Anatomy Card</span></td>
+                  <td>L3 质量准绳</td>
+                  <td>以真实暗色/亮色切片、虚线几何标尺、正反对照与一句话系统根治项构成的微距审计卡组，用于把主观审美转为客观标准。</td>
+                </tr>
+                <tr>
+                  <td><b>同仓单源渲染</b><br><span class="small-txt">Single Source of Truth</span></td>
+                  <td>L4 门户治理</td>
+                  <td>体验门户直接与组件源码同仓库构建，Tokens 与活体组件直接从真实代码渲染，彻底杜绝文档与线上实现脱节。</td>
+                </tr>
+                <tr>
+                  <td><b>AI-Ready 设计规则</b><br><span class="small-txt">Machine-Readable Rules</span></td>
+                  <td>L4 / 05 AI 消费层</td>
+                  <td>将体验规范与 Craft 约束结构化沉淀为 <code>tokens.json</code>、<code>DESIGN.md</code> 与 Agent Skills，使 Coding Agent 默认产出合规界面。</td>
+                </tr>
+                <tr>
+                  <td><b>背景框景场域</b><br><span class="small-txt">Background Atmosphere &amp; Framing</span></td>
+                  <td>L0 跨端情绪承载</td>
+                  <td>指产品窗口之外的背景垫层手法（Claude 悬浮手绘浮卡、OpenAI 晴空画布、DeepSeek 星云边缘光、WorkBuddy 薄荷微光），决定“软件未点击前的第一情绪”。</td>
+                </tr>
+                <tr>
+                  <td><b>液态金属 / 算法着色器</b><br><span class="small-txt">Liquid Metal / Procedural Shaders</span></td>
+                  <td>08 品牌与动效</td>
+                  <td>基于 SDF 或泊松距离场实时计算高光折射与 RGB 边缘色散（代表库 <code>@paper-design/shaders</code>），用少量声明式参数替代离线重视频。</td>
+                </tr>
+                <tr>
+                  <td><b>宏观与微动效分层</b><br><span class="small-txt">Macro Choreography vs. Micro-Interactions</span></td>
+                  <td>08 动效架构</td>
+                  <td>宏观动效管理 300–520ms 全局分栏与页面连续转场；微动效聚焦 100–220ms 按钮回弹、状态脉动与 Diff 展开，遵守 Saffer“触发-规则-反馈-循环”。</td>
+                </tr>
+                <tr>
+                  <td><b>存在目标 / 审美即效能</b><br><span class="small-txt">Be-Goals &amp; Aesthetic-Usability</span></td>
+                  <td>09 学术实证</td>
+                  <td>结合 Hassenzahl“Be-goals（自我身份认同）”与 Tractinsky/Norman 实证定理：高美感与触感精细度直接提升主观可用性与问题解决弹性。</td>
+                </tr>
+                <tr>
+                  <td><b>计算机即社会行动者</b><br><span class="small-txt">CASA Paradigm (Nass &amp; Moon)</span></td>
+                  <td>09 学术实证</td>
+                  <td>用户会下意识对呈现温和拟人线索（如幽默思考词、猫耳吉祥物、呼吸光点）的软件投射社交信任与好感，但也需严防幻觉后的“信任反噬”。</td>
+                </tr>
+                <tr>
+                  <td><b>惊喜时刻</b><br><span class="small-txt">Moments of Delight</span></td>
+                  <td>09 情感设计</td>
+                  <td>不干扰高频主路径的克制彩蛋与生命节律馈赠（如 Claude Code 180+ 思考动词、Clawd 小蟹、微触觉完成反馈）。</td>
+                </tr>
+                <tr>
+                  <td><b>字号压缩比与字距反转</b><br><span class="small-txt">Type Scale Ratio &amp; Tracking Inversion</span></td>
+                  <td>06 字体与排版</td>
+                  <td>官网 H1/正文倍率常达 <code>3.5×–5.0×</code> 并对大标题做负字距收紧；高频工作台则压缩至 <code>1.5×–1.9×</code>，极小大写标签反转拉宽（<code>+0.06~0.12em</code>）。</td>
+                </tr>
+                <tr>
+                  <td><b>中英混排与容器 clamp() 保护</b><br><span class="small-txt">CJK Measure &amp; Tabular Nums</span></td>
+                  <td>06 版式排布</td>
+                  <td>中文正文行高取 <code>1.50–1.75</code>、数字加 <code>tabular-nums</code> 防止抖动；通过 CSS <code>clamp(min, vw, max)</code> 锁死双侧栏上下限保护中央工作区。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer>
+      <span>视觉与色阶遵循 DevEco <code>deveco-intui-kit/src/tokens.css</code>（Int UI Light / Dark）。</span>
+      <span>情绪板图片均来自真实官网截屏与产品实拍切片，支持点击放大检验。</span>
+    </footer>
+  </div>
+
+  <!-- Native <dialog> Zoom Modal matching DevEco repo reports -->
+  <dialog id="zoomDialog" aria-label="图片放大预览">
+    <div class="dlg-head">
+      <b id="dlgTitle">图片预览</b>
+      <button class="tbtn" id="dlgClose" type="button">关闭 (ESC)</button>
+    </div>
+    <div class="dlg-img-wrap">
+      <img id="dlgImg" src="" alt="">
+    </div>
+    <p class="dlg-cap" id="dlgCap"></p>
+  </dialog>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // 1. Theme toggle synced with DevEco-repo launcher (deveco-launcher-theme)
+      var root = document.documentElement;
+      var KEY = 'deveco-launcher-theme';
+      try {
+        var saved = localStorage.getItem(KEY);
+        if (saved === 'dark' || saved === 'light') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+
+      function effectiveTheme() {
+        return root.getAttribute('data-theme') ||
+          (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      }
+
+      var themeBtn = document.getElementById('theme-btn');
+      var themeLabel = document.getElementById('theme-label');
+      function paintThemeBtn() {
+        var dark = effectiveTheme() === 'dark';
+        themeBtn.querySelector('use').setAttribute('href', dark ? '#i-sun' : '#i-moon');
+        themeLabel.textContent = dark ? '浅色' : '深色';
+      }
+      paintThemeBtn();
+
+      themeBtn.addEventListener('click', function () {
+        var next = effectiveTheme() === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem(KEY, next); } catch (e) {}
+        paintThemeBtn();
+      });
+
+      // 2. Sidebar active scrollspy (.cat.on)
+      var navLinks = Array.from(document.querySelectorAll('#sideNav a.cat'));
+      var sections = navLinks.map(function (a) {
+        return document.querySelector(a.getAttribute('href'));
+      }).filter(Boolean);
+
+      function updateActiveNav() {
+        var y = window.scrollY + 110;
+        var current = sections[0] ? sections[0].id : '';
+        for (var i = 0; i < sections.length; i++) {
+          if (sections[i].offsetTop <= y) current = sections[i].id;
+        }
+        navLinks.forEach(function (a) {
+          a.classList.toggle('on', a.getAttribute('href') === '#' + current);
+        });
+      }
+      window.addEventListener('scroll', updateActiveNav, { passive: true });
+      updateActiveNav();
+
+      // 3. 5-axis Aesthetic Spectrum Highlighter
+      var specButtons = Array.from(document.querySelectorAll('#spectrumControls .spec-btn'));
+      var specMarkers = Array.from(document.querySelectorAll('#spectrumWrap .spectrum-marker'));
+
+      specButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-target');
+          specButtons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+          specMarkers.forEach(function (m) {
+            if (target === 'all') {
+              m.classList.remove('dimmed', 'highlighted');
+            } else if (m.getAttribute('data-brand') === target) {
+              m.classList.remove('dimmed');
+              m.classList.add('highlighted');
+            } else {
+              m.classList.add('dimmed');
+              m.classList.remove('highlighted');
+            }
+          });
+        });
+      });
+
+      // 4. Craft Bar 1/6 - 6/6 Interactive Carousel
+      var craftSlides = [
+        {
+          img: './assets/craft-01.jpg',
+          alt: '1/6 头像菜单弹层实景对比图',
+          layer: 'L3-4 容器几何 · Spatial & Containment',
+          title: '1/6 头像菜单弹层：空间归属、同心圆角与槽位对齐',
+          bad: '反例痛点（ChatGPT）：弹层左边界跨过侧栏分界线；头像底板圆角与窗口左下角圆角不协调；右侧快捷键与二级箭头边距不齐。',
+          good: '标杆做法（Grok Build）：弹层严格收束在侧栏容器内，外/内圆角保持同心弧度；所有右侧快捷键与后缀控件沿同一垂直虚线对齐。',
+          fix: '1. 制定同心圆角公式：--radius-inner = calc(var(--radius-outer) - var(--inset))；\n2. Popover 默认继承父容器边界约束（Boundary Containment）；\n3. MenuItem 强制锁定统一右侧后缀槽位宽度（Trailing Slot）。'
+        },
+        {
+          img: './assets/craft-02.jpg',
+          alt: '2/6 列表高亮圆角实景对比图',
+          layer: 'L3-2 语义变量 · Semantic Tokens',
+          title: '2/6 列表高亮圆角：跨区域同类热区绑定同一语义 Token',
+          bad: '反例痛点（ChatGPT）：侧栏列表行与弹出菜单行使用了不同弧度的圆角，各自局部硬编码，同屏并置时割裂感明显。',
+          good: '标杆做法（Grok Build）：同屏框出侧栏行、顶部 Tab、右上角按钮与下拉菜单行，跨区域同类交互高亮热区全部统一圆角半径。',
+          fix: '1. 在 L3 引入全局语义变量 --radius-item，禁止在业务组件中写死圆角数值；\n2. 通过组件 Lint / AI Rules 审计侧栏、菜单、Tab 热区圆角一致性。'
+        },
+        {
+          img: './assets/craft-03.jpg',
+          alt: '3/6 按钮高亮形状实景对比图',
+          layer: 'L3-3 基础原语 · Primitives',
+          title: '3/6 按钮高亮形状：2×2 切片暴露混用并收口原语规格',
+          bad: '反例痛点（ChatGPT）：散落各处的图标按钮混用了纯圆形与圆角方形两种悬停/高亮底板，破坏产品几何一致性。',
+          good: '标杆做法（Grok Build）：顶部与右侧所有图标按钮全部收敛为 48 × 48 像素的圆角方形高亮，伴随统一键帽式快捷键 Tooltip。',
+          fix: '1. 全站收口至唯一基础原语 <IconButton size="md" />，删除各业务私写图标按钮；\n2. 固定热区尺寸与高亮形状 Token，顺带统一 Tooltip 快捷键键帽样式。'
+        },
+        {
+          img: './assets/craft-04.jpg',
+          alt: '4/6 侧栏按钮对齐实景对比图',
+          layer: 'L3-5 布局槽位 · Layout Slots / Grid',
+          title: '4/6 侧栏按钮对齐：跨层级的隐形三列操作栅格',
+          bad: '反例痛点（ChatGPT）：分组顶栏与带底板的会话行各自独立写 padding，导致两行的省略号按钮产生肉眼可见的横向微错位。',
+          good: '标杆做法（Grok Build）：上面 3 个图标与下面“置顶/归档 + 2h 时间戳”全部锁死在同一套三列垂直中轴虚线上。',
+          fix: '1. 定义 Layout Slot 规范：分组头与列表行共用同一右侧操作列宽与间距变量；\n2. 时间戳与图标在操作列内占用等宽固定槽位，杜绝文本宽度撑歪图标列。'
+        },
+        {
+          img: './assets/craft-05.jpg',
+          alt: '5/6 设置导航实景对比图',
+          layer: 'L2 信息架构与范式 · IA & Mode Switching',
+          title: '5/6 设置导航：子模式独立侧栏与显性退出路径',
+          bad: '反例痛点（ChatGPT）：进入设置后全局侧栏与长设置列表同时并存导致双栏拥挤；无明确返回按钮，需隐式点击“主页”退出。',
+          good: '标杆做法（Grok Build）：进入设置切换为独立清爽侧栏，列表分组更易扫读，左上角提供显性带文字的「← 返回」按钮。',
+          fix: '1. 在 L2 确立模式切换范式：低频全屏子模式（设置/偏好）屏蔽全局业务导航轨；\n2. 强制规定子模式顶部提供“箭头 + 文字”的显性退出路径。'
+        },
+        {
+          img: './assets/craft-06.jpg',
+          alt: '6/6 图标尺寸与线条实景对比图',
+          layer: 'L3-1 基础基因 · Foundation & Optical Balance',
+          title: '6/6 图标尺寸与线条：统一光学画布与视觉轻重',
+          bad: '反例痛点（ChatGPT）：顶部导航箭头偏小，设置页内外图标混用导致视觉轻重不一、框线粗细不均。',
+          good: '标杆做法（Grok Build）：窗口控制区、导航箭头与侧栏列表图标全部落入等比光学画布，线条粗细与视觉重量高度统一。',
+          fix: '1. 建立 24×24 / 16×16 光学安全框校对流程，拉平圆形/箭头与方形图标的视觉重量；\n2. 禁止混用不同来源的第三方图标库，统一由根节点 Sprite 或可变字体轴注入。'
+        }
+      ];
+
+      var currentSlide = 0;
+      var craftImg = document.getElementById('craftImg');
+      var craftLayer = document.getElementById('craftLayer');
+      var craftTitle = document.getElementById('craftTitle');
+      var craftBad = document.getElementById('craftBad');
+      var craftGood = document.getElementById('craftGood');
+      var craftFix = document.getElementById('craftFix');
+      var craftCounter = document.getElementById('craftCounter');
+      var craftTabs = Array.from(document.querySelectorAll('#craftTabs .craft-tab'));
+      var craftDots = Array.from(document.querySelectorAll('#craftDots .craft-dot'));
+
+      function renderSlide(idx) {
+        currentSlide = (idx + craftSlides.length) % craftSlides.length;
+        var s = craftSlides[currentSlide];
+        craftImg.src = s.img;
+        craftImg.alt = s.alt;
+        craftLayer.textContent = s.layer;
+        craftTitle.textContent = s.title;
+        craftBad.innerHTML = '<b>' + s.bad.split('：')[0] + '：</b>' + s.bad.split('：').slice(1).join('：');
+        craftGood.innerHTML = '<b>' + s.good.split('：')[0] + '：</b>' + s.good.split('：').slice(1).join('：');
+        craftFix.innerHTML = '<b>体验 Owner 系统根治项：</b><br>' + s.fix.replace(/\n/g, '<br>');
+        craftCounter.textContent = (currentSlide + 1) + ' / ' + craftSlides.length;
+        craftTabs.forEach(function (t, i) { t.classList.toggle('active', i === currentSlide); });
+        craftDots.forEach(function (d, i) { d.classList.toggle('active', i === currentSlide); });
+      }
+
+      craftTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () { renderSlide(Number(tab.getAttribute('data-slide'))); });
+      });
+      craftDots.forEach(function (dot) {
+        dot.addEventListener('click', function () { renderSlide(Number(dot.getAttribute('data-slide'))); });
+      });
+      document.getElementById('craftPrev').addEventListener('click', function () { renderSlide(currentSlide - 1); });
+      document.getElementById('craftNext').addEventListener('click', function () { renderSlide(currentSlide + 1); });
+
+      // 5. Native <dialog> Zoom Viewer
+      var dlg = document.getElementById('zoomDialog');
+      var dlgImg = document.getElementById('dlgImg');
+      var dlgTitle = document.getElementById('dlgTitle');
+      var dlgCap = document.getElementById('dlgCap');
+
+      function openZoom(src, title, cap) {
+        dlgImg.src = src;
+        dlgImg.alt = cap || title;
+        dlgTitle.textContent = title || '图片预览';
+        dlgCap.textContent = cap || '';
+        if (typeof dlg.showModal === 'function') dlg.showModal();
+        else dlg.setAttribute('open', '');
+      }
+
+      document.querySelectorAll('.mood-media img, .mood-subtile img, .icon-real-shot img, .symbol-stage img, .tech-media img, .brand-sym-thumb, .full-svg-map').forEach(function (img) {
+        img.addEventListener('click', function () {
+          var card = img.closest('.mood-card') || img.closest('.icon-real-card') || img.closest('.symbol-card') || img.closest('.tech-card');
+          var heading = card ? (card.querySelector('h3') || card.querySelector('h4') || card.querySelector('b')) : null;
+          var title = heading ? heading.textContent : '图片大图预览';
+          openZoom(img.getAttribute('src'), title, img.getAttribute('alt'));
+        });
+      });
+
+      craftImg.addEventListener('click', function () {
+        var s = craftSlides[currentSlide];
+        openZoom(s.img, s.title, s.good);
+      });
+
+      document.getElementById('dlgClose').addEventListener('click', function () { dlg.close(); });
+      dlg.addEventListener('click', function (e) {
+        if (e.target === dlg) dlg.close();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (dlg.open) return;
+        var craftSec = document.getElementById('craft');
+        var rect = craftSec.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.7 && rect.bottom > window.innerHeight * 0.2) {
+          if (e.key === 'ArrowLeft') renderSlide(currentSlide - 1);
+          if (e.key === 'ArrowRight') renderSlide(currentSlide + 1);
+        }
+      });
+
+      // 6. Interactive Canvas Motion Lab (Liquid Metal, Antigravity Particles, Emotive Point)
+      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var activeCanvases = new Map();
+
+      function setupHiDpiCanvas(canvas) {
+        var rect = canvas.parentElement.getBoundingClientRect();
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var w = Math.max(260, Math.floor(rect.width || 320));
+        var h = Math.max(180, Math.floor(rect.height || 200));
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        var ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx: ctx, w: w, h: h };
+      }
+
+      // Demo 1: Liquid Metal Chrome Shader Simulation
+      (function initLiquidCanvas() {
+        var canvas = document.getElementById('canvasLiquid');
+        var slider = document.getElementById('ctrlLiquid');
+        if (!canvas || !slider) return;
+        var st = setupHiDpiCanvas(canvas);
+        var t = 0;
+
+        function drawLiquid() {
+          var ctx = st.ctx, w = st.w, h = st.h;
+          var dist = Number(slider.value) / 100;
+          ctx.fillStyle = '#090b10';
+          ctx.fillRect(0, 0, w, h);
+
+          var cx = w * 0.5, cy = h * 0.5;
+          for (var layer = 0; layer < 4; layer++) {
+            ctx.save();
+            ctx.beginPath();
+            var rBase = 48 - layer * 5;
+            var steps = 64;
+            for (var i = 0; i <= steps; i++) {
+              var a = (i / steps) * Math.PI * 2;
+              var wobble =
+                Math.sin(a * 3 + t * (1.2 + dist) + layer) * (9 * dist) +
+                Math.cos(a * 5 - t * 1.6 + layer * 1.4) * (5 * dist);
+              var r = rBase + wobble;
+              var px = cx + Math.cos(a) * r + Math.sin(t + layer) * (layer === 0 ? 0 : 8 * dist);
+              var py = cy + Math.sin(a) * r + Math.cos(t * 0.8 + layer) * (layer === 0 ? 0 : 6 * dist);
+              if (i === 0) ctx.moveTo(px, py);
+              else ctx.lineTo(px, py);
+            }
+            ctx.closePath();
+
+            var grad = ctx.createLinearGradient(cx - 56, cy - 56, cx + 56, cy + 56);
+            if (layer === 0) {
+              grad.addColorStop(0, 'rgba(90, 165, 255, 0.55)');
+              grad.addColorStop(0.5, 'rgba(225, 232, 244, 0.92)');
+              grad.addColorStop(1, 'rgba(255, 110, 145, 0.50)');
+              ctx.fillStyle = grad;
+              ctx.fill();
+            } else if (layer === 1) {
+              grad.addColorStop(0, '#f8fafc');
+              grad.addColorStop(0.35, '#94a3b8');
+              grad.addColorStop(0.65, '#1e293b');
+              grad.addColorStop(1, '#e2e8f0');
+              ctx.fillStyle = grad;
+              ctx.fill();
+            } else {
+              ctx.strokeStyle = layer === 2 ? 'rgba(186,230,253,0.45)' : 'rgba(255,255,255,0.65)';
+              ctx.lineWidth = layer === 2 ? 2.2 : 1.1;
+              ctx.stroke();
+            }
+            ctx.restore();
+          }
+
+          t += 0.025 + dist * 0.02;
+        }
+        drawLiquid();
+        slider.addEventListener('input', drawLiquid);
+        activeCanvases.set(canvas, { draw: drawLiquid, visible: true });
+      })();
+
+      // Demo 2: Antigravity Weightless Particle Field
+      (function initParticleCanvas() {
+        var canvas = document.getElementById('canvasParticles');
+        var slider = document.getElementById('ctrlParticles');
+        if (!canvas || !slider) return;
+        var st = setupHiDpiCanvas(canvas);
+        var pointer = { x: st.w * 0.5, y: st.h * 0.5, active: false };
+        var colors = ['#3186FF', '#2EE5B5', '#FACC15', '#F87171', '#E2E8F0'];
+        var pts = [];
+        var cols = 13, rows = 7;
+        for (var r = 0; r < rows; r++) {
+          for (var c = 0; c < cols; c++) {
+            var ox = (c + 0.5) * (st.w / cols);
+            var oy = (r + 0.5) * (st.h / rows);
+            pts.push({
+              ox: ox, oy: oy, x: ox, y: oy, vx: 0, vy: 0,
+              size: ((r + c) % 3 === 0) ? 2.6 : 1.7,
+              color: colors[(r * cols + c) % colors.length],
+              phase: (r * 0.7 + c * 0.4)
+            });
+          }
+        }
+        canvas.addEventListener('mousemove', function (e) {
+          var rect = canvas.getBoundingClientRect();
+          pointer.x = e.clientX - rect.left;
+          pointer.y = e.clientY - rect.top;
+          pointer.active = true;
+        });
+        canvas.addEventListener('mouseleave', function () { pointer.active = false; });
+
+        var tick = 0;
+        function drawParticles() {
+          var ctx = st.ctx, w = st.w, h = st.h;
+          var radius = Number(slider.value);
+          ctx.fillStyle = '#090b10';
+          ctx.fillRect(0, 0, w, h);
+
+          var px = pointer.active ? pointer.x : w * 0.5 + Math.cos(tick * 0.02) * 75;
+          var py = pointer.active ? pointer.y : h * 0.5 + Math.sin(tick * 0.026) * 38;
+
+          for (var i = 0; i < pts.length; i++) {
+            var p = pts[i];
+            var tx = p.ox + Math.sin(tick * 0.02 + p.phase) * 3;
+            var ty = p.oy + Math.cos(tick * 0.018 + p.phase) * 3;
+            var dx = p.x - px;
+            var dy = p.y - py;
+            var dist = Math.sqrt(dx * dx + dy * dy) || 1;
+            if (dist < radius) {
+              var force = (radius - dist) / radius;
+              p.vx += (dx / dist) * force * 2.1;
+              p.vy += (dy / dist) * force * 2.1;
+            }
+            p.vx += (tx - p.x) * 0.08;
+            p.vy += (ty - p.y) * 0.08;
+            p.vx *= 0.84;
+            p.vy *= 0.84;
+            p.x += p.vx;
+            p.y += p.vy;
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fillStyle = p.color;
+            ctx.globalAlpha = dist < radius ? 0.95 : 0.68;
+            ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+          tick++;
+        }
+        drawParticles();
+        slider.addEventListener('input', drawParticles);
+        activeCanvases.set(canvas, { draw: drawParticles, visible: true });
+      })();
+
+      // Demo 3: OpenAI / Emotive Organic Breathing Point
+      (function initOrbCanvas() {
+        var canvas = document.getElementById('canvasOrb');
+        var slider = document.getElementById('ctrlOrb');
+        if (!canvas || !slider) return;
+        var st = setupHiDpiCanvas(canvas);
+        var phase = 0;
+
+        function drawOrb() {
+          var ctx = st.ctx, w = st.w, h = st.h;
+          var pulse = Number(slider.value) / 100;
+          ctx.fillStyle = '#090b10';
+          ctx.fillRect(0, 0, w, h);
+
+          var cx = w * 0.5, cy = h * 0.5;
+          var aura = ctx.createRadialGradient(cx, cy, 10, cx, cy, 85);
+          aura.addColorStop(0, 'rgba(91, 127, 240, 0.38)');
+          aura.addColorStop(0.55, 'rgba(46, 229, 181, 0.14)');
+          aura.addColorStop(1, 'rgba(9, 11, 16, 0)');
+          ctx.fillStyle = aura;
+          ctx.fillRect(0, 0, w, h);
+
+          ctx.beginPath();
+          var baseR = 38 + Math.sin(phase * 1.4) * (5 + pulse * 6);
+          for (var i = 0; i <= 72; i++) {
+            var a = (i / 72) * Math.PI * 2;
+            var offset = Math.sin(a * 2 + phase * 1.9) * (3 + pulse * 4) + Math.cos(a * 3 - phase * 1.3) * 2.2;
+            var x = cx + Math.cos(a) * (baseR + offset);
+            var y = cy + Math.sin(a) * (baseR + offset);
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.closePath();
+
+          var fill = ctx.createLinearGradient(cx - 42, cy - 42, cx + 42, cy + 42);
+          fill.addColorStop(0, '#93C5FD');
+          fill.addColorStop(0.5, '#60A5FA');
+          fill.addColorStop(1, '#34D399');
+          ctx.fillStyle = fill;
+          ctx.fill();
+          ctx.lineWidth = 1.5;
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)';
+          ctx.stroke();
+
+          phase += 0.024 + pulse * 0.04;
+        }
+        drawOrb();
+        slider.addEventListener('input', drawOrb);
+        activeCanvases.set(canvas, { draw: drawOrb, visible: true });
+      })();
+
+      if (!reduceMotion && activeCanvases.size > 0) {
+        if ('IntersectionObserver' in window) {
+          var obs = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              var item = activeCanvases.get(entry.target);
+              if (item) item.visible = entry.isIntersecting;
+            });
+          }, { threshold: 0.05 });
+          activeCanvases.forEach(function (_, el) { obs.observe(el); });
+        }
+
+        function animLoop() {
+          activeCanvases.forEach(function (item) {
+            if (item.visible) item.draw();
+          });
+          requestAnimationFrame(animLoop);
+        }
+        requestAnimationFrame(animLoop);
+      }
+
+      // 7. Interactive Typography Scale Ruler & Specimen Switcher (Tool Mode vs Website Mode)
+      var toolTypeProfiles = {
+        deveco: {
+          label: 'DevEco Int UI (1.54× 工具基线)',
+          h1Size: 20, h1Meta: '20px / 24px (1.20) · Semibold',
+          h2Size: 16, h2Meta: '16px / 20px · Code 13/22px',
+          bodySize: 13, bodyMeta: '13px / 16px · 段落 13/18px · Row 24px',
+          smallSize: 12, smallMeta: '12px / 16px · tabular-nums',
+          ratioText: '端内压缩比：<b>1.54×</b>（最大化编辑区与 Agent 视口）',
+          gridText: '槽位节奏：<b>Header 40px · Row 24px · --arc 8px</b>',
+          fontTag: 'TOOL · HarmonyOS Sans SC + JetBrains Mono (DevEco Int UI)',
+          previewFont: 'var(--font-ui)',
+          heroSample: 'DevEco Studio 工具窗口标题（20/24px）',
+          heroPx: '20px', heroLh: '1.20', heroWt: '600', heroTrack: '0', heroAlign: 'left',
+          bodySample: '工具内每一像素垂直标题都在跟代码/Diff 抢视口。UI 默认 13/16px 与 24px 树行距锁死扫读密度，代码区单独放到 13/22px 保证长期阅读不串行。',
+          bodySizeCss: '13px', bodyLh: '1.38',
+          miniRows: ['▸ src/tokens.css · 树行 24px', '13/16px', 'const scaleRatio = 20 / 13; // 1.54×', '13/22px Mono'],
+          ctaLabel: 'Row 24px · Header 40px', ctaMono: true,
+          trackNote: 'Proj clamp(240,20vw,320) · AI clamp(320,27vw,420)'
+        },
+        vscode: {
+          label: 'VS Code / Cursor / Antigravity (13px+22px行)',
+          h1Size: 20, h1Meta: '设置/欢迎标题 18–22px',
+          h2Size: 14, h2Meta: 'Editor Code 默认 14px（Mono）',
+          bodySize: 13, bodyMeta: 'Workbench UI 13px · 文件树 Row 22px',
+          smallSize: 11.5, smallMeta: '状态栏/Badge 11–12px',
+          ratioText: '端内压缩比：<b>~1.54×</b>（Electron/Monaco 硬编码高密树）',
+          gridText: '行距对比：<b>File Tree Row 22px</b>（比 Int UI 略紧 2px）',
+          fontTag: 'TOOL · System UI + Menlo / JetBrains Mono (Monaco Shell)',
+          previewFont: 'var(--font-ui)',
+          heroSample: 'Explorer & Editor Workbench (13px UI / 14px Code)',
+          heroPx: '19px', heroLh: '1.25', heroWt: '600', heroTrack: '-0.01em', heroAlign: 'left',
+          bodySample: 'VS Code / Cursor 底座把树行高卡死在 22px、工作台 Chrome 为 13px，仅暴露编辑器与终端字号给用户调节，靠紧凑垂直密度装下大量文件节点。',
+          bodySizeCss: '13px', bodyLh: '1.38',
+          miniRows: ['▾ .monaco-list-row · row-height', '22px / 13px UI', '"editor.fontSize": 14 // editable', '14px Mono'],
+          ctaLabel: 'Tree Row 22px · Editor 14px', ctaMono: true,
+          trackNote: 'Monaco Chrome 13px · StatusBar 11–12px'
+        },
+        codex: {
+          label: 'Codex / OpenAI App (1.86× 官方CSS)',
+          h1Size: 26, h1Meta: '2xl 30px · xl 26/39px (-0.6px)',
+          h2Size: 20, h2Meta: 'lg 20/26px (-0.16px) · md 18/24px',
+          bodySize: 14, bodyMeta: 'text-md 16/24 · text-sm 14/20px',
+          smallSize: 12, smallMeta: 'xs 12/18 (+wide) · SF Mono',
+          ratioText: '端内压缩比：<b>1.86×</b>（26÷14，相比官网 72px 大幅降躁）',
+          gridText: '端内变量：<b>Header.BCWjXPs4.css App Overrides</b>',
+          fontTag: 'TOOL · OpenAI Sans + SF Mono (Desktop / Docs Overrides)',
+          previewFont: 'var(--font-ui)',
+          heroSample: 'Thread Queue & Code Diff Panel (26px → 14px)',
+          heroPx: '21px', heroLh: '1.30', heroWt: '600', heroTrack: '-0.02em', heroAlign: 'left',
+          bodySample: 'OpenAI 官方 CSS 在文档与端内显式重写标题 Token，把大标题按负字距收敛在 20–30px，侧栏与列表回到 14/20px 与 12px 宽字距微标。',
+          bodySizeCss: '13.5px', bodyLh: '1.43',
+          miniRows: ['--font-heading-xl: 26px', 'tracking -0.6px', '--font-text-sm: 14px / 20px', 'Sidebar / List'],
+          ctaLabel: 'Open Codex Workspace', ctaMono: false,
+          trackNote: 'tracking: -0.6px (26px) / +wide (12px xs)'
+        },
+        claude: {
+          label: 'Claude Desktop (15–16px 对话)',
+          h1Size: 22, h1Meta: 'Artifact / Panel H1 20–24px',
+          h2Size: 16, h2Meta: 'Chat Body 15–16px (1.55–1.60)',
+          bodySize: 14, bodyMeta: 'Sidebar / Controls 13–14px',
+          smallSize: 12, smallMeta: 'Meta 12px · Anthropic Mono',
+          ratioText: '端内压缩比：<b>~1.50×</b>（侧栏退后，保留长文阅读舒适度）',
+          gridText: '可切换体：<b>Chat Font 支持 Sans / Serif / Dyslexic</b>',
+          fontTag: 'TOOL · Anthropic Sans (Chrome) + Configurable Chat Font',
+          previewFont: 'Georgia, "Times New Roman", serif',
+          heroSample: 'Claude Desktop · Artifacts & Prose Stream',
+          heroPx: '20px', heroLh: '1.25', heroWt: '500', heroTrack: '0', heroAlign: 'left',
+          bodySample: '不像传统 IDE 压到 12–13px，Claude 端内把核心对话流维持在 15–16px 配 1.55+ 行距，支持用户手动切回衬线体以兼顾长思考和文档阅读。',
+          bodySizeCss: '13.5px', bodyLh: '1.52',
+          miniRows: ['Conversation Measure', 'max-w ~680px', 'Artifacts Slide-over Drawer', '50% Split'],
+          ctaLabel: 'Switch Chat Font', ctaMono: false,
+          trackNote: 'Prose 15–16px (1.55+ lh) · UI Chrome 13–14px'
+        },
+        grok: {
+          label: 'Grok Build (24px 上限+Mono)',
+          h1Size: 24, h1Meta: '整端上限 24px（零营销大字）',
+          h2Size: 16, h2Meta: '二级面板标题 15–16px',
+          bodySize: 13.5, bodyMeta: 'UI 列表/消息 13–14px',
+          smallSize: 12, smallMeta: 'Geist Mono CTA 14px (+1.4px UPPER)',
+          ratioText: '端内压缩比：<b>1.71×</b>（紧凑精密控制台极简字阶）',
+          gridText: '网格基数：<b>2px / 4px · 三列严格槽位</b>',
+          fontTag: 'TOOL · Universal Sans + Geist Mono UPPERCASE (+1.4px)',
+          previewFont: 'var(--font-code)',
+          heroSample: 'BUILD_TRACE // SETTINGS',
+          heroPx: '18px', heroLh: '1.25', heroWt: '600', heroTrack: '0.04em', heroAlign: 'left',
+          bodySample: '实拍端内几乎所有行项共用同一套 13–14px 无衬线字高，视觉层级靠黑白灰明度差与 Geist Mono 大写加宽字距拉开，毫无装饰噪点。',
+          bodySizeCss: '13px', bodyLh: '1.42',
+          miniRows: ['Action Col Slot 1 / 2 / 3', 'Aligned Vertical', '← Back to Workspace (Sub-mode)', '14px UI'],
+          ctaLabel: 'TRY GROK BUILD', ctaMono: true,
+          trackNote: 'tracking: +1.4px (UPPERCASE Mono) · 2px Grid'
+        },
+        deepseek: {
+          label: 'DeepSeek Harness (13.16px 端内实测)',
+          h1Size: 18, h1Meta: '顶栏会话标题 16–18px',
+          h2Size: 14, h2Meta: '内联卡片标题 13.5–14px',
+          bodySize: 13.16, bodyMeta: '实测客户端消息 13.16px / 22.56px (1.71)',
+          smallSize: 12, smallMeta: 'Diff (+2 -1) / Trace 标签 12px',
+          ratioText: '端内压缩比：<b>~1.37×</b>（极端克制的平铺卡片工程端）',
+          gridText: '实测指标：<b>消息行高 1.71 · --dsw-* Token 换肤</b>',
+          fontTag: 'TOOL · -apple-system / PingFang SC + System Mono (Measured)',
+          previewFont: 'var(--font-ui)',
+          heroSample: '认识 DeepSeek Harness · 工作区对话端实测',
+          heroPx: '18px', heroLh: '1.35', heroWt: '500', heroTrack: '0', heroAlign: 'left',
+          bodySample: '直接在实拍客户端中量出消息字体为 13.16px / 22.56px（行高比达 1.71），以充足中文行距补偿较小字号，配合内联代码 Diff 与底层运行 Trace。',
+          bodySizeCss: '13px', bodyLh: '1.58',
+          miniRows: ['我是 DeepSeek Harness...', '13.16px / 22.56px', '@@ -8,3 +8,4 @@ src/label.ts', '+2 -1 Mono'],
+          ctaLabel: '--dsw-* Tokens', ctaMono: true,
+          trackNote: 'Measured CJK Message: 13.16px / 22.56px (1.71)'
+        },
+        linear: {
+          label: 'Linear App (13–14px wt 500)',
+          h1Size: 22, h1Meta: 'Issue 详情主标题 20–24px',
+          h2Size: 14, h2Meta: '列表主行标题 13–14px (wt 500)',
+          bodySize: 13, bodyMeta: '紧凑高密列表 13px · lh 18–20px',
+          smallSize: 12, smallMeta: 'Issue ID / Tag 12–13px 等宽对齐',
+          ratioText: '端内压缩比：<b>~1.71×</b>（靠高 x-height 与字重补足小字可扫度）',
+          gridText: '工程细节：<b>-webkit-font-smoothing: antialiased</b>',
+          fontTag: 'TOOL · Inter (Tall X-Height + Weight 500 Compensation)',
+          previewFont: 'var(--font-ui)',
+          heroSample: 'DRV-8852 · Faster app launch (13/14px Density)',
+          heroPx: '19px', heroLh: '1.25', heroWt: '600', heroTrack: '-0.015em', heroAlign: 'left',
+          bodySample: 'Linear 为在单屏容纳更多 Issue，把行标题降到 13px 但主动把字重从 400 提到 500（Weight Compensation），并配合灰阶降级元数据。',
+          bodySizeCss: '13px', bodyLh: '1.42',
+          miniRows: ['DRV-8852 · In Progress', '13px · wt 500', 'Performance · iOS · Cycle 144', '12px Muted'],
+          ctaLabel: 'Inter 13px Medium', ctaMono: false,
+          trackNote: 'Inter High X-Height · wt 500 小字补偿'
+        },
+        workbuddy: {
+          label: 'WorkBuddy Desktop (轻办公中文)',
+          h1Size: 24, h1Meta: '居中迎宾主标 22–26px (Medium)',
+          h2Size: 14, h2Meta: '模式分栏 Tabs 13–14px',
+          bodySize: 13.5, bodyMeta: '左任务树 13–14px · 正文行高 1.60–1.75',
+          smallSize: 12, smallMeta: '技能胶囊 12–13px · 计数 11–12px',
+          ratioText: '端内压缩比：<b>~1.85×</b>（端内唯一刻意保持宽松呼吸感的轻办公台）',
+          gridText: '布局基调：<b>扁平任务左栏 + 居中启动胶囊矩阵</b>',
+          fontTag: 'TOOL · PingFang SC (Light Office Hierarchy · Airy CJK)',
+          previewFont: 'var(--font-ui)',
+          heroSample: 'WorkBuddy, 我帮你（端内轻办公居中启动台）',
+          heroPx: '20px', heroLh: '1.30', heroWt: '600', heroTrack: '0', heroAlign: 'center',
+          bodySample: '端内放弃 IDE 式极高压缩，左侧仅用极细线性图标+文字树，中央靠模式 Tab 与圆润技能胶囊引导输入，保留 1.60+ 中文宽松阅读行距。',
+          bodySizeCss: '13.5px', bodyLh: '1.55',
+          miniRows: ['日常办公 | 代码开发 | 创意设计', 'Mode Tabs', '任务 (18) · 空间 (20)', '13px Flat Rail'],
+          ctaLabel: '文档处理 · 深度研究', ctaMono: false,
+          trackNote: '平易中文标尺 · 技能胶囊 12–13px'
+        }
+      };
+
+      var webTypeProfiles = {
+        claude: {
+          label: 'Claude (4.8× 人文衬线)',
+          h1Size: 72, h1Meta: '72px / 79.2px (1.10) · wt 500',
+          h2Size: 52, h2Meta: '52px / 62.4px (1.20) · wt 500',
+          bodySize: 15, bodyMeta: '15px / 22.5px (1.50) · wt 400',
+          smallSize: 12, smallMeta: '12px / 18px · tracking +0.12px',
+          ratioText: '官网倍率：<b>4.8×</b>（出版物大跨度对比）',
+          gridText: '容器 / 基数：<b>1312px · 8px grid</b>',
+          fontTag: 'WEB · anthropicSerif + anthropicSans · Center Narrative',
+          previewFont: 'Georgia, "Times New Roman", serif',
+          heroSample: 'Give Claude more.',
+          heroPx: '34px', heroLh: '1.10', heroWt: '500', heroTrack: '0', heroAlign: 'left',
+          bodySample: '把复杂工作交给 AI 而不是单一问题：大标题采用低反差微重衬线体与宽裕行距，赋予官网人文思想期刊质感。',
+          bodySizeCss: '13.5px', bodyLh: '1.50',
+          ctaLabel: 'Try Claude', ctaMono: false,
+          trackNote: 'tracking: normal (Hero) / +0.12px (Meta)'
+        },
+        codex: {
+          label: 'OpenAI Web (4.5× 官网CSS)',
+          h1Size: 72, h1Meta: '5xl 72px/72px · 4xl 60px · 3xl 48px',
+          h2Size: 36, h2Meta: '2xl 36/42px · xl 32/38px (tracking-tight)',
+          bodySize: 16, bodyMeta: 'text-md 16/24px (1.50) · lg 18/29px',
+          smallSize: 12, smallMeta: 'xs 12/18 (+wide) · 2xs 10/14px',
+          ratioText: '官网倍率：<b>4.5×</b>（到端内会主动收敛为 1.86×）',
+          gridText: '官方 Token：<b>Header.BCWjXPs4.css</b>',
+          fontTag: 'WEB · OpenAI Sans + SF Mono · Marketing Display Scale',
+          previewFont: 'var(--font-ui)',
+          heroSample: 'Human meets machine.',
+          heroPx: '32px', heroLh: '1.05', heroWt: '600', heroTrack: '-0.02em', heroAlign: 'left',
+          bodySample: '官网顶层阶梯直冲 72px/72px（tight tracking）搭配晴空氛围背景；同一份 CSS 到文档和 App 端会自动覆写收束至 26–30px。',
+          bodySizeCss: '13.5px', bodyLh: '1.50',
+          ctaLabel: 'Try Codex', ctaMono: false,
+          trackNote: '5xl 72/72 tight → App override 26–30px'
+        },
+        antigravity: {
+          label: 'Antigravity (5.0× 可变450轴)',
+          h1Size: 80, h1Meta: '80px / 88px (1.10) · 可变 wt 450',
+          h2Size: 42, h2Meta: '42px / 43.68px · tracking -0.73px',
+          bodySize: 17.5, bodyMeta: 'Feature 17.5px / 25.38px (+0.18px)',
+          smallSize: 14.5, smallMeta: 'Nav 14.5px / 21px · tracking +0.11px',
+          ratioText: '官网倍率：<b>5.0×</b>（负空间失重巨型视觉锚点）',
+          gridText: '容器宽：<b>720–1260px · &gt;70% 留白</b>',
+          fontTag: 'WEB · Google Sans Flex (Single Variable Axis: 450)',
+          previewFont: 'var(--font-ui)',
+          heroSample: 'Experience liftoff with next-gen agents.',
+          heroPx: '35px', heroLh: '1.08', heroWt: '500', heroTrack: '-0.025em', heroAlign: 'center',
+          bodySample: '仅靠单一 Google Sans Flex 的字重中间轴（450）与极紧负字距，就能在纯白背景粒子场上稳稳撑住首屏秩序。',
+          bodySizeCss: '13.5px', bodyLh: '1.45',
+          ctaLabel: 'Open web app', ctaMono: false,
+          trackNote: 'tracking: -0.73px (42px H2) / +0.18px (17.5px)'
+        },
+        deepseek: {
+          label: 'DeepSeek Harness (2.5× 官网)',
+          h1Size: 40, h1Meta: '40px / 60px (1.50) · tracking -0.8px',
+          h2Size: 36, h2Meta: '36px / 54px · tracking -0.72px',
+          bodySize: 16, bodyMeta: 'Web 16px / 25.6px (1.60)',
+          smallSize: 13.16, smallMeta: '端内嵌入框实测 13.16px / 22.56px',
+          ratioText: '官网倍率：<b>2.5×</b>（克制科研实用阶梯）',
+          gridText: '容器宽：<b>1140px · 2×2 Bento 均分</b>',
+          fontTag: 'WEB · Montserrat + DM Sans + PingFang SC · Lab Ratio',
+          previewFont: 'var(--font-ui)',
+          heroSample: 'DeepSeek Harness · 现在，开箱即用',
+          heroPx: '25px', heroLh: '1.45', heroWt: '400', heroTrack: '-0.02em', heroAlign: 'center',
+          bodySample: '官网主标仅放大至正文 2.5 倍，用 1.50–1.60 宽行高兼顾中文可读性，页面核心视觉直接交给嵌入式真客户端演示图。',
+          bodySizeCss: '13.5px', bodyLh: '1.60',
+          ctaLabel: '下载 macOS 版', ctaMono: false,
+          trackNote: 'tracking: -0.8px (H1 40px) / normal (中文正文)'
+        },
+        workbuddy: {
+          label: 'WorkBuddy (3.25× 轻细300)',
+          h1Size: 52, h1Meta: '52px / 62.4px (1.20) · wt 400 center',
+          h2Size: 28, h2Meta: '28px / 43.4px (1.55) · 轻细 wt 300',
+          bodySize: 16, bodyMeta: 'Lead 16px / 28px (1.75) · wt 300',
+          smallSize: 14, smallMeta: '小卡片 14px / 26.6px (1.90)',
+          ratioText: '官网倍率：<b>3.25×</b>（轻盈通透中文办公排版）',
+          gridText: '容器宽：<b>1158–1182px · 生态分屏</b>',
+          fontTag: 'WEB · PingFang SC + FangYuanTi VF · Weight 300 Airy',
+          previewFont: 'var(--font-ui)',
+          heroSample: 'WorkBuddy 打通腾讯生态',
+          heroPx: '27px', heroLh: '1.25', heroWt: '400', heroTrack: '0', heroAlign: 'center',
+          bodySample: '大量采用 300 细字重与 1.75 超宽行高，消解办公软件压迫感；中文卡片小字行高最高达 1.90，留出极大透气感。',
+          bodySizeCss: '13.5px', bodyLh: '1.70',
+          ctaLabel: '立即下载 WorkBuddy', ctaMono: false,
+          trackNote: 'tracking: normal · Line-Height: 1.75–1.90 (轻办公中文)'
+        },
+        raycast: {
+          label: 'Raycast (4.0× 零冗余极简)',
+          h1Size: 64, h1Meta: '64px / 64px (1.00 紧贴) · wt 600 · -1.28px',
+          h2Size: 24, h2Meta: 'H3 24px · H2 20px (+0.2px)',
+          bodySize: 18, bodyMeta: 'Sub 18px / Body 16px (+0.2px)',
+          smallSize: 14, smallMeta: 'CTA 14px / 16px · wt 500',
+          ratioText: '官网倍率：<b>4.0×</b>（巨幅陈述 + 紧凑指令控制）',
+          gridText: '居中文宽：<b>540px Hero Measure</b>',
+          fontTag: 'WEB · Inter (Tight Hero -1.28px + Calm Body +0.2px)',
+          previewFont: 'var(--font-ui)',
+          heroSample: 'Your shortcut to everything.',
+          heroPx: '32px', heroLh: '1.00', heroWt: '600', heroTrack: '-0.025em', heroAlign: 'center',
+          bodySample: '首屏 H1 把行高锁死在 1.00（64px/64px）并叠加 -1.28px 强负字距，把全大写副标以外的散落视觉噪音压到最低。',
+          bodySizeCss: '13.5px', bodyLh: '1.35',
+          ctaLabel: '⌘ Download for Mac', ctaMono: true,
+          trackNote: 'tracking: -1.28px (64px H1) / +0.2px (20px H2)'
+        },
+        spacex: {
+          label: 'SpaceX (HUD 大写遥测)',
+          h1Size: 56, h1Meta: '左下角全大写 HUD 无衬线',
+          h2Size: 24, h2Meta: '任务/发射时间线标题',
+          bodySize: 16, bodyMeta: 'Body 16px / 24px (1.50)',
+          smallSize: 13, smallMeta: 'Nav D-DIN 13px wt 700 · +1.17px',
+          ratioText: '官网倍率：<b>≈3.5×+</b>（航天HUD + 1px幽灵线框）',
+          gridText: '导航追踪：<b>D-DIN +1.17px 大写字距</b>',
+          fontTag: 'WEB · D-DIN Uppercase · Bottom-Left HUD Anchor',
+          previewFont: 'var(--font-code)',
+          heroSample: 'GO FOR ORBIT',
+          heroPx: '28px', heroLh: '1.08', heroWt: '700', heroTrack: '0.04em', heroAlign: 'left',
+          bodySample: '全大写 D-DIN + 超宽追踪字距（+1.17px）塑造航天遥测面板秩序感，直接启迪 Grok 等硬核暗黑工具的等宽指令按钮审美。',
+          bodySizeCss: '13px', bodyLh: '1.45',
+          ctaLabel: 'WATCH NOW ▶', ctaMono: true,
+          trackNote: 'tracking: +1.17px (13px Nav Uppercase D-DIN)'
+        }
+      };
+
+      var currentTypeMode = 'tool';
+      var currentTypeBrand = 'deveco';
+      var modeBtns = Array.from(document.querySelectorAll('#typeModeBar .type-mode-btn'));
+      var tabsContainer = document.getElementById('typeTabs');
+
+      function renderTypeProfile(key) {
+        var dict = currentTypeMode === 'tool' ? toolTypeProfiles : webTypeProfiles;
+        var p = dict[key];
+        if (!p) return;
+        currentTypeBrand = key;
+        var maxScale = currentTypeMode === 'tool' ? 32 : 80;
+
+        document.getElementById('lblH1').textContent = currentTypeMode === 'tool' ? '面板 H1 标题' : 'H1 / Display 首屏';
+        document.getElementById('lblH2').textContent = currentTypeMode === 'tool' ? '次级标题 / 编辑器' : 'H2 / Section';
+        document.getElementById('lblBody').textContent = currentTypeMode === 'tool' ? '默认 UI / 树列表 / 正文' : 'Body 正文';
+        document.getElementById('lblSmall').textContent = currentTypeMode === 'tool' ? '标签 / 状态栏 / Mono' : 'Meta / CTA / Mono';
+
+        document.getElementById('specH1Meta').textContent = p.h1Meta;
+        document.getElementById('specH2Meta').textContent = p.h2Meta;
+        document.getElementById('specBodyMeta').textContent = p.bodyMeta;
+        document.getElementById('specSmallMeta').textContent = p.smallMeta;
+        document.getElementById('barH1').style.width = Math.max(12, Math.min(100, Math.round((p.h1Size / maxScale) * 100))) + '%';
+        document.getElementById('barH2').style.width = Math.max(10, Math.min(100, Math.round((p.h2Size / maxScale) * 100))) + '%';
+        document.getElementById('barBody').style.width = Math.max(8, Math.min(100, Math.round((p.bodySize / maxScale) * 100))) + '%';
+        document.getElementById('barSmall').style.width = Math.max(7, Math.min(100, Math.round((p.smallSize / maxScale) * 100))) + '%';
+        document.getElementById('specRatioText').innerHTML = p.ratioText;
+        document.getElementById('specGridText').innerHTML = p.gridText;
+
+        document.getElementById('specFontTag').textContent = p.fontTag;
+        var heroEl = document.getElementById('specHeroPreview');
+        heroEl.textContent = p.heroSample;
+        heroEl.style.fontFamily = p.previewFont;
+        heroEl.style.fontSize = p.heroPx;
+        heroEl.style.lineHeight = p.heroLh;
+        heroEl.style.fontWeight = p.heroWt;
+        heroEl.style.letterSpacing = p.heroTrack;
+        heroEl.style.textAlign = p.heroAlign;
+
+        var bodyEl = document.getElementById('specBodyPreview');
+        bodyEl.textContent = p.bodySample;
+        bodyEl.style.fontSize = p.bodySizeCss || '13.5px';
+        bodyEl.style.lineHeight = p.bodyLh;
+
+        var miniEl = document.getElementById('specToolMini');
+        if (miniEl) {
+          if (p.miniRows && p.miniRows.length === 4) {
+            miniEl.style.display = 'flex';
+            miniEl.innerHTML =
+              '<div class="tm-row"><span>' + p.miniRows[0] + '</span><span>' + p.miniRows[1] + '</span></div>' +
+              '<div class="tm-row"><span>' + p.miniRows[2] + '</span><span>' + p.miniRows[3] + '</span></div>';
+          } else {
+            miniEl.style.display = 'none';
+          }
+        }
+
+        var ctaEl = document.getElementById('specCtaPreview');
+        ctaEl.textContent = p.ctaLabel;
+        ctaEl.style.fontFamily = p.ctaMono ? 'var(--font-code)' : 'inherit';
+        ctaEl.style.letterSpacing = p.ctaMono ? '0.04em' : 'normal';
+        document.getElementById('specTrackPreview').textContent = p.trackNote;
+
+        Array.from(tabsContainer.querySelectorAll('.type-tab')).forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-brand') === key);
+        });
+      }
+
+      function renderTypeMode(mode) {
+        currentTypeMode = mode === 'web' ? 'web' : 'tool';
+        modeBtns.forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-mode') === currentTypeMode);
+        });
+        var dict = currentTypeMode === 'tool' ? toolTypeProfiles : webTypeProfiles;
+        var keys = Object.keys(dict);
+        tabsContainer.innerHTML = keys.map(function (k) {
+          return '<button class="type-tab" data-brand="' + k + '" type="button">' + dict[k].label + '</button>';
+        }).join('');
+        Array.from(tabsContainer.querySelectorAll('.type-tab')).forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            renderTypeProfile(btn.getAttribute('data-brand'));
+          });
+        });
+        var nextKey = dict[currentTypeBrand] ? currentTypeBrand : keys[0];
+        renderTypeProfile(nextKey);
+      }
+
+      modeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          renderTypeMode(btn.getAttribute('data-mode'));
+        });
+      });
+
+      Array.from(tabsContainer.querySelectorAll('.type-tab')).forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          renderTypeProfile(btn.getAttribute('data-brand'));
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
