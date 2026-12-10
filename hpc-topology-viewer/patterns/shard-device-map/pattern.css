@@ -1587,3 +1587,55 @@ body.is-compact #leftCard > * + .gcard { margin-top: 6px; }
   .screen-header .topbar { min-width: 80px; }
   .screen-header .journey { max-width: calc(100% - 88px); }
 }
+
+/* ── 10.34 灵衢物理图元与板视图视觉升级（合入自 training-graph/deployment-pattern）── */
+:root { --deployment-glyph-dark: inline; --deployment-glyph-light: none; }
+:root[data-theme="light"] { --deployment-glyph-dark: none; --deployment-glyph-light: inline; }
+[data-asset-theme="dark"] { display: var(--deployment-glyph-dark); }
+[data-asset-theme="light"] { display: var(--deployment-glyph-light); }
+
+/* 透明中性连线：移除黑底挖空衬边，交叉处自然通透叠加；端点圆点同步半透白 */
+.phys-stage .lkc, .phys-stage .lkd { display: none !important; }
+.board-stage svg.near .b-links :is(line, path),
+.phys-stage .rel :is(line, path) { stroke: rgba(255, 255, 255, .4) !important; stroke-opacity: 1 !important; }
+.board-stage svg.near.has-sel .b-links :is(line, path):not(.is-hot) { stroke: rgba(255, 255, 255, .16) !important; }
+.board-stage svg.near .b-links :is(.b-h2d, .b-nicl).is-hot { stroke: rgba(255, 255, 255, .75) !important; marker-start: url(#b-lkp); marker-end: url(#b-lkp); }
+.phys-stage :is(#b-lkp, #p-lkp, #b-lkj, #p-lkj) circle { fill: rgba(255, 255, 255, .4); fill-opacity: 1; }
+.board-stage svg.near .b-rdma { fill: #999999; stroke: none; }
+
+/* 板视图五层语义分区（Host 接入 / 计算互联 / 交换网络 / 框内互联 / 扩展互联） */
+.board-stage .physical-sections { pointer-events: none; }
+.board-stage .physical-sections rect { fill: rgba(255, 255, 255, .025); stroke: none; }
+.board-stage .physical-sections text { stroke: none; fill: #8A8A8A; font-size: 10px; }
+.board-stage .physical-sections .physical-section-title { fill: #DDDDDD; font-size: 12px; font-weight: 500; }
+.board-stage .physical-sections .physical-section-sub { fill: #808080; font-size: 9.5px; }
+
+/* 拓扑聚合层：未选中 NPU 时收拢密集线束为清爽聚合带，选中 NPU（physical-detail / has-sel）后展开明细 */
+.board-stage .physical-aggregate { pointer-events: none; }
+.board-stage .physical-aggregate .aggregate-region { fill: #242424; stroke: none; }
+.board-stage .physical-aggregate text { fill: #B8B8B8; stroke: none; font-size: 9.5px; }
+.board-stage .physical-aggregate line { fill: none; stroke: rgba(255, 255, 255, .36); stroke-width: calc(1px / var(--zk, 1)); }
+.board-stage .physical-aggregate .aggregate-logical { stroke-dasharray: 6 4; }
+.board-stage svg.physical-composition:not(.has-sel) .b-links :is(.b-mesh, .b-fan, .b-h2d, .b-nicl, .b-swbl) { display: none; }
+.board-stage svg.physical-composition.has-sel .physical-aggregate { display: none; }
+.board-stage svg.physical-composition.has-sel .b-links :is(.b-mesh, .b-fan, .b-h2d, .b-nicl, .b-swbl):not(.is-hot) { display: none; }
+.board-stage svg.physical-composition .b-links :is(.b-swbl, .b-swbx) { stroke-dasharray: 8 6; }
+.board-stage svg.physical-composition .b-links .b-l12 { stroke-dasharray: none; }
+.board-stage svg.physical-composition .b-links :is(.b-pcie, .b-h2d, .b-nicl, .b-roce:not(.b-bus), .b-ub:not(.b-bus):not(.b-out)) { stroke-dasharray: none; }
+
+/* 扩展互联目的地槽位（Unified Bus → POD / UBoE → SuperPOD） */
+.board-stage .physical-expansion { pointer-events: none; }
+.board-stage .physical-expansion rect { fill: rgba(255, 255, 255, .035); stroke: none; }
+.board-stage .physical-expansion text { fill: #B8B8B8; stroke: none; font-size: 10px; }
+
+/* 器件选中态（5% 柔和白底 + 亮白加粗文字）与关联 Host 器件高亮 / 非活跃降透明 */
+.board-stage .b-npug.is-selected > .p-bnpu,
+.board-stage .device-active > rect { fill: rgba(255, 255, 255, .05) !important; fill-opacity: 1 !important; stroke: none !important; rx: 6px; }
+.board-stage .b-npug.is-selected .b-npul,
+.board-stage .device-active > text { fill: #FFFFFF !important; font-weight: 600; stroke: none; }
+.board-stage .b-npug.is-dim { opacity: .5; transition: opacity .15s ease; }
+.board-stage .device-inactive { opacity: .5; transition: opacity .15s ease; }
+.board-stage .b-npug.is-selected,
+.board-stage .device-active { opacity: 1; }
+/* 路由失衡等告警场景保留状态色优先 */
+.board-stage svg.st-ep .b-fan.is-hot { stroke: #FAB219 !important; }

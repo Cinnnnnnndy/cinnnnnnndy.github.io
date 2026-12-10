@@ -1,0 +1,108 @@
+/* EP / 选中通信链路铜迹线材质 + 居中端接焊盘（合入自 training-graph/deployment-pattern/ep-copper.js）
+   仅做视觉叠加层（pointer-events: none），保留原线中心线、元数据与悬停热区。 */
+function applyEPCopper(root, selector) {
+  if (!root) return;
+  var NS = 'http://www.w3.org/2000/svg';
+  root.querySelectorAll('[data-ep-copper-overlay],[data-ep-copper-defs]').forEach(function (n) { n.remove(); });
+  root.querySelectorAll('.ep-copper-path').forEach(function (n) {
+    n.classList.remove('ep-copper-path');
+    n.style.removeProperty('stroke-opacity');
+    n.style.removeProperty('marker-start');
+    n.style.removeProperty('marker-end');
+  });
+  if (!selector) return;
+  var paths = Array.prototype.slice.call(root.querySelectorAll(selector));
+  if (!paths.length) return;
+  var svg = root.tagName && root.tagName.toLowerCase() === 'svg' ? root : root.querySelector('svg');
+  if (!svg) return;
+  var uid = (svg.closest('[id]') ? svg.closest('[id]').id : 'sdm') + '-ep';
+  var defs = document.createElementNS(NS, 'defs');
+  defs.setAttribute('data-ep-copper-defs', '');
+  svg.insertBefore(defs, svg.firstChild);
+  defs.innerHTML = '<marker id="' + uid + '-port" viewBox="-3 -3 6 6" markerWidth="6" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto-start-reverse" refX="0" refY="0"><circle r="1.2" fill="#B87952"/></marker>';
+  paths.forEach(function (source, index) {
+    var b;
+    try { b = source.getBBox(); } catch (e) { return; }
+    var id = uid + '-g-' + index;
+    var g = document.createElementNS(NS, 'linearGradient');
+    g.id = id;
+    g.setAttribute('gradientUnits', 'userSpaceOnUse');
+    g.setAttribute('x1', '0');
+    g.setAttribute('x2', '0');
+    g.setAttribute('y1', String(b.y - 3));
+    g.setAttribute('y2', String(b.y + Math.max(1, b.height) + 3));
+    g.innerHTML = '<stop offset="0" stop-color="#C58B65"/><stop offset=".18" stop-color="#B97B54"/><stop offset=".48" stop-color="#C98F69"/><stop offset=".72" stop-color="#AF704A"/><stop offset="1" stop-color="#9F623F"/>';
+    defs.appendChild(g);
+
+    var cs = getComputedStyle(source);
+    var markers = ['start', 'end'].filter(function (end) {
+      return cs.getPropertyValue('marker-' + end) !== 'none';
+    });
+    var overlay = document.createElementNS(NS, 'g');
+    overlay.setAttribute('data-ep-copper-overlay', '');
+    overlay.setAttribute('aria-hidden', 'true');
+    overlay.style.pointerEvents = 'none';
+    source.classList.add('ep-copper-path');
+
+    var isFanLine = source.matches('.b-fan') && source.tagName.toLowerCase() === 'line';
+    var isRel = !!source.closest('.rel');
+    var scaleW = isRel ? 0.35 : 1;
+
+    function trimPath(d, inset) {
+      if (!d) return d;
+      if (source.matches('.b-mesh')) {
+        return d
+          .replace(/^(M[-\d.]+,)([-\d.]+)/, function (_, m, y) { return m + (+y - inset); })
+          .replace(/([LV])([-\d.]+)$/, function (_, cmd, y) { return cmd + (+y - inset); })
+          .replace(/(L[-\d.]+,)([-\d.]+)$/, function (_, m, y) { return m + (+y - inset); });
+      }
+      if (source.matches('.b-fan')) {
+        return d
+          .replace(/^(M[-\d.]+,)([-\d.]+)/, function (_, m, y) { return m + (+y + inset); })
+          .replace(/(L[-\d.]+,)([-\d.]+)$/, function (_, m, y) { return m + (+y - inset); });
+      }
+      return d;
+    }
+
+    function make(width, stroke, opacity) {
+      var n = document.createElementNS(NS, isFanLine ? 'path' : source.tagName);
+      ['d', 'x1', 'y1', 'x2', 'y2'].forEach(function (name) {
+        if (source.hasAttribute(name)) n.setAttribute(name, source.getAttribute(name));
+      });
+      if (isFanLine) {
+        var x1 = +source.getAttribute('x1'), y1 = +source.getAttribute('y1');
+        var x2 = +source.getAttribute('x2'), y2 = +source.getAttribute('y2');
+        n.setAttribute('d', 'M' + x1 + ',' + (y1 + 1.6) + ' L' + x2 + ',' + (y2 - 7) + ' V' + (y2 - 1.6));
+      } else if (source.hasAttribute('d') && !isRel) {
+        n.setAttribute('d', trimPath(source.getAttribute('d'), 1.6));
+      }
+      n.style.setProperty('fill', 'none');
+      n.style.setProperty('stroke', stroke, 'important');
+      n.style.setProperty('stroke-width', (width * scaleW) + 'px', 'important');
+      n.style.setProperty('stroke-opacity', String(opacity), 'important');
+      n.style.setProperty('vector-effect', 'none', 'important');
+      n.style.setProperty('stroke-linecap', 'butt');
+      n.style.setProperty('stroke-linejoin', 'round');
+      n.style.setProperty('marker-start', 'none', 'important');
+      n.style.setProperty('marker-end', 'none', 'important');
+      return n;
+    }
+
+    overlay.appendChild(make(1.5, '#A96C47', 1));
+    overlay.appendChild(make(1.1, 'url(#' + id + ')', 1));
+    overlay.appendChild(make(0.2, '#D8A381', 0.25));
+
+    if (!isRel) {
+      var ports = make(1.5, 'none', 0);
+      markers.forEach(function (end) {
+        ports.style.setProperty('marker-' + end, 'url(#' + uid + '-port)', 'important');
+      });
+      overlay.appendChild(ports);
+    }
+
+    source.style.setProperty('stroke-opacity', '0', 'important');
+    source.style.setProperty('marker-start', 'none', 'important');
+    source.style.setProperty('marker-end', 'none', 'important');
+    source.parentNode.insertBefore(overlay, source.nextSibling);
+  });
+}

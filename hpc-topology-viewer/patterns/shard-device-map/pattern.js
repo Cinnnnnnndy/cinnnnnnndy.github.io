@@ -1162,17 +1162,38 @@
     /* 直角走线里同一列 / 同一条轨道被好几根线共用：选中那颗的线挪到最后画，才不会被旁边退后的线盖住 */
     var lkG = boardStage.querySelector('.b-links');
     // 选中一颗 NPU 时整张板进「聚焦」档：与它无关的干线（RoCE / UB / PCIe / NIC 交换 …）一起退暗，只留它自己的那几根亮着
-    var bSvg = boardStage.querySelector('svg'); if (bSvg) bSvg.classList.toggle('has-sel', slot != null);
+    var bSvg = boardStage.querySelector('svg');
+    if (bSvg) {
+      bSvg.classList.toggle('has-sel', slot != null);
+      bSvg.classList.toggle('physical-detail', slot != null);
+    }
     if (lkG) boardStage.querySelectorAll('.b-links > .is-hot').forEach(function (el) {
       var cs = el.previousElementSibling;   // 它自己的底色描边一起挪，交叉处照样被切开
       if (cs && cs.classList.contains('lkc')) lkG.appendChild(cs);
       lkG.appendChild(el);
+    });
+    // 10.34：板视图器件选中态（5% 柔白底面 + 亮白标签）与关联 Host 器件高亮（CPU / NIC）
+    boardStage.querySelectorAll('.b-npug').forEach(function (g9) {
+      var r9 = g9.querySelector('.p-bnpu'), s9 = r9 ? +r9.getAttribute('data-slot') : -1;
+      g9.classList.toggle('is-selected', slot != null && s9 === slot);
+      g9.classList.toggle('is-dim', slot != null && s9 !== slot);
+    });
+    boardStage.querySelectorAll('.b-cpu, .b-nic, .b-dpu, .b-l1, .b-nsw, .b-swb').forEach(function (el) {
+      if (slot == null) { el.classList.remove('device-active', 'device-inactive'); return; }
+      var active = el.classList.contains('b-cpu') ? +el.getAttribute('data-cpu') === Math.floor(slot / 4)
+        : el.classList.contains('b-nic') ? +el.getAttribute('data-nic') === Math.floor(slot / 2) : false;
+      el.classList.toggle('device-active', active);
+      el.classList.toggle('device-inactive', !active);
     });
     // 选中 NPU 与同板 TP 组员之间的 fullmesh 弧：标 is-tp（TP 流量走的就是这几根）
     var tpSlots = {};
     if (slot != null) commGroups(curSel).tp.forEach(function (r9) { var q9 = physOf(r9); if (q9.board === curBoard && r9 !== curSel) tpSlots[q9.slot] = 1; });
     boardStage.querySelectorAll('.b-mesh').forEach(function (el) { var ab = el.getAttribute('data-m').split(','); el.classList.toggle('is-tp', !!(slot != null && ((+ab[0] === slot && tpSlots[+ab[1]]) || (+ab[1] === slot && tpSlots[+ab[0]])))); });
     markHot(physStage, here != null ? here.slot : null);
+    if (typeof applyEPCopper === 'function') {
+      applyEPCopper(boardStage, slot != null ? '.b-mesh.is-hot,.b-fan.is-hot' : null);
+      applyEPCopper(physStage, here != null ? '.rel .is-hot' : null);
+    }
     flowDots(slot);
     /* 段告警：这一段的 Rack 外缘一起描状态色（10.29 调整：ZeRO 0 下 3959 张超容、整片都是红，点 Amax / Routing Imbalance 后格子的琥珀几乎看不出是哪一段） */
     var segAl = AH && AH.rank == null ? (AH.pps || [AH.pp]) : null;
@@ -1502,15 +1523,18 @@
     var bg = [], links = [], nodes = [], txt = [];
     LK_HITS = [];   // 同 relSvg：热区单独攒，统一铺在线束之上、器件之下（器件的手感优先）
     var BOX_ICON = { 'b-cpu': 'hw-cpu', 'b-dpu': 'hw-dpu', 'b-nic': 'hw-nic', 'b-l1': 'hw-sw', 'b-nsw': 'hw-sw', 'b-swb': 'hw-sw' };
-    // 图元在 48×36 viewBox 里实际画到哪（留白不算）：端点贴的是看得见的边
-    var ICV = { 'hw-cpu': [2, 1, 46, 35], 'hw-nic': [3, 4, 45, 32], 'hw-dpu': [3, 4, 45, 32], 'hw-sw': [0, 3, 48, 26] };
+    // 图元在 viewBox 里实际画到哪（适配 v2 高保真器件 SVG：sw 保持 4:1 横向比例）
+    var ICV = { 'hw-cpu': [1, 1, 47, 35], 'hw-nic': [1, 1, 47, 35], 'hw-dpu': [1, 1, 47, 35], 'hw-sw': [0, 0, 48, 12] };
     /* 部件：图标居中 + 名字在下。返回端口：x 图标中线，t / b 图标顶 / 底边，m 竖向中线，l / r 左右边，lb 名字下沿 */
     function box(cls, cx, y, w, h, label, title, attrs) {
-      var ic = BOX_ICON[cls], ih = h - 6, iw = ih * 4 / 3, ix = cx - iw / 2, iy = y + 3, v = ICV[ic];
-      nodes.push('<g class="' + cls + '"' + (attrs || '') + '><rect x="' + (cx - w / 2) + '" y="' + y + '" width="' + w + '" height="' + (h + 15) + '"/>'
+      var ic = BOX_ICON[cls], isSw = ic === 'hw-sw';
+      var ih = isSw ? Math.min(h - 6, (w - 8) / 4) : h - 6;
+      var iw = isSw ? ih * 4 : ih * 4 / 3;
+      var ix = cx - iw / 2, iy = isSw ? y + (h - ih) / 2 : y + 3, v = ICV[ic], vh = isSw ? 12 : 36;
+      nodes.push('<g class="' + cls + '"' + (attrs || '') + '><rect x="' + (cx - w / 2) + '" y="' + y + '" width="' + w + '" height="' + (h + 15) + '" rx="6"/>'
         + '<use href="#' + ic + '" x="' + ix + '" y="' + iy + '" width="' + iw + '" height="' + ih + '"/>'
         + '<text x="' + cx + '" y="' + (y + h + 11) + '" text-anchor="middle">' + label + '</text>' + (title ? '<title>' + title + '</title>' : '') + '</g>');
-      var t = iy + v[1] * ih / 36, b = iy + v[3] * ih / 36;
+      var t = iy + v[1] * ih / vh, b = iy + v[3] * ih / vh;
       return { x: cx, t: t, b: b, m: (t + b) / 2, l: ix + v[0] * iw / 48, r: ix + v[2] * iw / 48, lb: y + h + 15, ix: ix, iy: iy, iw: iw, ih: ih };   // 图标与名字之间留 5 左右
     }
     // 参数面 RoCE 总线（顶）：NIC 与 DPU 都从这儿出框
@@ -1588,15 +1612,13 @@
         links.push(cased('<path class="b-mesh" data-m="' + i + ',' + j + '" data-x="' + ML(i, j).toFixed(1) + ',' + ML(j, i).toFixed(1) + '" d="' + rp([[ML(i, j), AT], [ML(i, j), ly], [ML(j, i), ly], [ML(j, i), AT]], 2) + '"/>', 'lkc lkd'));
       }
     }
-    // 各层走线的名字统一收在左侧留白里、右对齐，不压在线上
+    // 各层走线的名字收在左侧五层语义分区里，此处保留 LX 供其他坐标使用
     var LX = NX(0) - 42;
-    txt.push('<text class="b-lbl b-lbl-mesh" x="' + LX + '" y="' + ((MY(0) + MY(mTop)) / 2 + 3) + '" text-anchor="end">fullmesh 7×X4</text>');
     // 出板：每颗 NPU 8 口（名字下沿中点出），每口一颗 L1（每平面一颗，接图标顶边中点）
     for (var i2 = 0; i2 < 8; i2++) for (var k2 = 0; k2 < 8; k2++) {
       if (base + i2 >= world) break;
       links.push(cased('<path class="b-fan" data-n="' + i2 + '" style="--pc:' + PLANE_C[k2] + '" d="' + rp(i2 === k2 ? [[CL(i2, k2), NB], [CL(i2, k2), L1A[k2].t]] : [[CL(i2, k2), NB], [CL(i2, k2), CY(k2)], [CL(k2, k2), CY(k2)], [CL(k2, k2), L1A[k2].t]], 2) + '"/>', 'lkc lkd'));
     }
-    txt.push('<text class="b-lbl" x="' + LX + '" y="' + ((CY(0) + CY(7)) / 2 + 3) + '" text-anchor="end">Clos 8×X4</text>');
     /* L1 底边一束 6 道：去本平面 4×SW2（q0–q3）+ 去交换板 A / B。往左拐的外道在左、往右拐的外道在右；
        去交换板的拐得早（外道），去 SW2 的一直落到平面上方才分叉（里道） */
     function L1L(k9, t) {
@@ -1614,9 +1636,8 @@
         links.push(cased('<path class="b-l12" style="--pc:' + PLANE_C[k3] + '" d="' + rp([[lx9, L1A[k3].lb], [lx9, ty9], [qx + 1, ty9], [qx + 1, L2Y + L2H - 11]], 3) + '"/>', 'lkc lkd'));
       }
       txt.push('<text class="b-lbl b-lbl-plane" x="' + NX(k3) + '" y="' + (L2Y + 12) + '" text-anchor="middle">P' + (k3 + 1) + '</text>');
-      links.push(cased('<line class="b-ub b-out" x1="' + NX(k3) + '" y1="' + (L2Y + L2H) + '" x2="' + NX(k3) + '" y2="' + (L2Y + L2H + 22) + '"/>'));
+      links.push(cased('<line class="b-ub b-out" x1="' + NX(k3) + '" y1="' + (L2Y + L2H) + '" x2="' + NX(k3) + '" y2="' + (L2Y + L2H + 14) + '"/>'));
     }
-    txt.push('<text class="b-lbl" x="' + LX + '" y="' + (L2Y + L2H / 2 + 3) + '" text-anchor="end">框间 4×X4</text>');
     /* 框内 L2「交换板」（POD 形态图：L2 层 2*SW + 2*SW，每颗 L1 出 4 口，作框内板间互联；
        同一块交换板配成 8 口时也可以出框）。本页的 1024P 组网按第一页「单层 SW 出框」画，
        交换板这一层画在 L1 与平面之间，只连 L1、两侧短线表示它通向框内其他板。 */
@@ -1626,23 +1647,50 @@
         links.push(cased('<path class="b-swbl" d="' + rp([[sl, L1A[k4].lb], [sl, sy9], [sbx, sy9], [sbx, SB.t]], 3) + '"/>', 'lkc lkd')); }
       links.push(cased('<line class="b-swbx" x1="' + (si ? SB.r : SB.l) + '" y1="' + SB.m + '" x2="' + (si ? 948 : 12) + '" y2="' + SB.m + '"><title>Rack · 交换板 → 框内其他板</title></line>'));
     });
-    txt.push('<text class="b-lbl" x="' + ((NX(3) + NX(4)) / 2) + '" y="' + (SWBY + 14) + '" text-anchor="middle">框内 4口 · 交换板</text>');
-    // 底部总线不加衬边：上面落下来的 8 根短线要在它身上汇成一排汇接点，衬边会把接点切掉
-    links.push('<line class="b-ub b-bus" x1="60" y1="' + (L2Y + L2H + 22) + '" x2="' + (NX(3) + 40) + '" y2="' + (L2Y + L2H + 22) + '"/>'
-      + '<line class="b-uboe b-bus" x1="' + (NX(4) - 40) + '" y1="' + (L2Y + L2H + 22) + '" x2="900" y2="' + (L2Y + L2H + 22) + '"/>');
-    txt.push('<text class="b-lbl b-lbl-ub" x="60" y="' + (L2Y + L2H + 36) + '">UB → Rack</text>'
-      + '<text class="b-lbl b-lbl-uboe" x="900" y="' + (L2Y + L2H + 36) + '" text-anchor="end">UBoE → SuperPoD</text>');
+    // 10.34：五层语义分区底板（Host 接入 / 计算互联 / 交换网络 / 框内互联 / 扩展互联）+ 拓扑聚合带 + 扩展互联目的地槽位
+    var sectionsHtml = [
+      [-6, 44, 950, 88, 'Host 接入', 'CPU / PCIe'],
+      [112, 146, 790, 114, '计算互联', 'NPU Mesh'],
+      [112, 274, 790, 110, '交换网络', 'L1 / L2 Clos'],
+      [46, 404, 856, 56, '框内互联', 'Board-to-Board'],
+      [46, 474, 856, 98, '扩展互联', 'POD / SuperPOD']
+    ].map(function (s) {
+      return '<rect x="' + s[0] + '" y="' + s[1] + '" width="' + s[2] + '" height="' + s[3] + '" rx="6"/>'
+        + '<text x="-116" y="' + (s[1] + 22) + '" class="physical-section-title">' + s[4] + '</text>'
+        + '<text x="-116" y="' + (s[1] + 38) + '" class="physical-section-sub">' + s[5] + '</text>';
+    }).join('');
+    var aggLines = '';
+    for (var ai = 0; ai < 8; ai++) {
+      var ax = NX(ai);
+      aggLines += '<line class="aggregate-physical" x1="' + ax + '" y1="176" x2="' + ax + '" y2="' + AT + '"/>'
+        + '<line class="aggregate-logical" x1="' + ax + '" y1="' + NB + '" x2="' + ax + '" y2="290"/>'
+        + '<line class="aggregate-physical" x1="' + ax + '" y1="312" x2="' + ax + '" y2="' + L1A[ai].t + '"/>';
+    }
+    var aggHtml = '<g class="physical-aggregate">'
+      + '<rect class="aggregate-region" x="126" y="156" width="752" height="20" rx="4"/>'
+      + '<text x="502" y="169" text-anchor="middle">Full Mesh · 7 × X4 · 拓扑聚合</text>'
+      + '<rect class="aggregate-region" x="126" y="290" width="752" height="22" rx="4"/>'
+      + '<text x="502" y="304" text-anchor="middle">Clos Fabric · 8 × X4 · 拓扑聚合</text>'
+      + aggLines + '</g>';
+    var expY = L2Y + L2H + 14;
+    var expHtml = '<g class="physical-expansion">'
+      + '<rect x="60" y="' + expY + '" width="410" height="36" rx="4"/>'
+      + '<text x="265" y="' + (expY + 22) + '" text-anchor="middle" class="b-lbl-ub">Unified Bus → POD</text>'
+      + '<rect x="498" y="' + expY + '" width="402" height="36" rx="4"/>'
+      + '<text x="699" y="' + (expY + 22) + '" text-anchor="middle" class="b-lbl-uboe">UBoE → SuperPOD</text>'
+      + '</g>';
     /* 连线上的数据（10.13）：四个槽位，对应四级闭合——板内（fullmesh）· POD（出板 Clos）· SP（L2 UB 总线）· 跨 SP（UBoE 总线）。
        每个槽位放在那一类线旁边一块空着的地方（不压线、不挪版式），文字由 boardLinkLabels 按当前配置填 */
-    var ZX = (NX(3) + NX(4)) / 2, BUSY = L2Y + L2H + 22;
-    [[0, ZX, MY(mTop) - 8 * BP - 4], [1, ZX, CY(7) + 9], [2, (NX(1) + NX(2)) / 2, BUSY - 4], [3, (NX(5) + NX(6)) / 2, BUSY - 4]].forEach(function (q) {
+    var ZX = (NX(3) + NX(4)) / 2, BUSY = expY - 2;
+    [[0, ZX, MY(mTop) - 8 * BP - 4], [1, ZX, CY(7) + 9], [2, (NX(1) + NX(2)) / 2, BUSY - 2], [3, (NX(5) + NX(6)) / 2, BUSY - 2]].forEach(function (q) {
       txt.push('<text class="b-dlbl" data-lv="' + q[0] + '" x="' + q[1] + '" y="' + q[2] + '" text-anchor="middle"></text>');
     });
     // 选中时把那颗 NPU 的 fullmesh 抬到最上面一组连续轨道（见 liftMesh）：这里记下起点与层距
-    return '<svg class="near" data-lift="' + AT + ',' + MY(mTop) + ',' + BP + '" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">' + lkDefs('b-')
+    return '<svg class="near physical-composition" data-lift="' + AT + ',' + MY(mTop) + ',' + BP + '" viewBox="-132 0 1108 592" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">' + lkDefs('b-')
+      + '<g class="physical-sections">' + sectionsHtml + '</g>'
       + '<g class="b-bg">' + bg.join('') + '</g><g class="b-links">' + links.join('') + '</g>'
       + (LK_HITS.length ? '<g class="lk-hits">' + LK_HITS.join('') + '</g>' : '')
-      + '<g class="b-flow"></g><g class="b-nodes">' + nodes.join('') + '</g><g class="b-txt">' + txt.join('') + '</g></svg>';
+      + aggHtml + '<g class="b-flow"></g><g class="b-nodes">' + nodes.join('') + '</g>' + expHtml + '<g class="b-txt">' + txt.join('') + '</g></svg>';
   }
   function renderBoard(bIdx) {
     if (boardBuilt === bIdx) return;
