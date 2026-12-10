@@ -33,7 +33,7 @@
    `python3 site/tools/thumb.py <slug>` 出缩略图；然后在这里把对应条目的 view 改成 'ready'、补 href 与 thumb。
    ===================================================================== */
 window.DEVECO_CATALOG = {
-  updated: '2026-12-09',
+  updated: '2026-12-10',
   title: '鸿蒙开发工具体验',
   lede: '围绕 DevEco Studio / DevEco Code / DevEco CLI 的体验设计：29 条创新点各一个可点的界面稿 demo（其中 9 条是新一轮规划重点），全部按鸿蒙电脑版蓝本与 AI Coding / 多 Agent 场景重做；加上设计系统、分析与汇报材料。全部是本地静态文件，双击即开。',
 
@@ -713,11 +713,17 @@ window.DEVECO_CATALOG = {
           thumb: { type: 'doc', kind: 'HTML' },
         },
         {
-          title: '毕方设计系统 · Skill', subtitle: 'SKILL.md · AI generation limited to the library',
-          desc: '让 AI 只按本组件库生成界面的 SKILL.md：列出全部组件与 token，写明硬规则（只用库内组件和已发布 token、不写原始颜色）和工作流。可放进 .openbitfun、.agents、.claude 或 .codex 的 skills 目录；由组件注册表生成，过期会被测试拦下。',
-          view: 'doc', date: '2026-11-26', href: 'design/bifang-system/skill/SKILL.md',
-          links: [{ label: '安装说明', href: 'design/bifang-system/README.md' }],
-          tags: ['Skill', 'AI 生成', '150 组件', '974 token'],
+          title: '毕方设计系统 · Skill & AI Harness', subtitle: 'AGENTS.md · 6 Task Bundles (≤23KB) · TypeScript AST Gate',
+          desc: '已升级为轻量 AI Harness：AGENTS.md + rules.compact.md + 6 场景任务包（覆盖 138 组件、860 运行时变量与 14 条排坑），搭配 validate-ui-code.mjs TypeScript AST 检查与 --fix 自动修复，连同原 SKILL.md 保留归档。',
+          view: 'doc', date: '2026-12-10', href: 'design/bifang-system/AGENTS.md',
+          links: [
+            { label: 'AI Harness 路由', href: 'design/bifang-system/AGENTS.md' },
+            { label: '紧凑铁律', href: 'design/bifang-system/ai/rules.compact.md' },
+            { label: 'FlowChat 任务包', href: 'design/bifang-system/ai/bundles/flow-chat.md' },
+            { label: '原 SKILL.md', href: 'design/bifang-system/skill/SKILL.md' },
+            { label: '安装说明', href: 'design/bifang-system/README.md' },
+          ],
+          tags: ['AI Harness', 'AST 校验', 'Skill', 'AI 生成', '138 组件', '860 token'],
           thumb: { type: 'doc', kind: 'MD' },
         },
       ],
@@ -752,17 +758,19 @@ window.DEVECO_CATALOG = {
           thumb: { type: 'image', src: 'site/thumbs/deveco-code-logo-review.jpg' },
         },
         {
-          title: 'DevEco 设计系统（Pixso）', subtitle: 'HarmonyOS NEXT HDesign 2.0 & PC/Mac NewUI · 21 Components · 48 AI Agent Units',
-          desc: '直接从本地 Pixso 矢量源码提取的双系统设计体系（已独立托管至 DevEco-Design-System）：含双端 Token、1007 矢量图标与 42 槽位速查、21 个核心组件文档、12 套页面脚手架、48 类 AI Agent 对话流与结构化输出规范、8 枚 3D Subagent 形象及 Pixso 原稿对照。',
-          view: 'ready', date: '2026-12-01', href: 'https://cinnnnnnndy.github.io/DevEco-Design-System/',
+          title: 'DevEco 设计系统（Pixso）', subtitle: 'HarmonyOS NEXT HDesign 2.0 & PC/Mac NewUI · 21 Components · 48 AI Agent Units · AI Harness',
+          desc: '直接从本地 Pixso 矢量源码提取的双系统设计体系（已独立托管至 DevEco-Design-System）：含双端 Token、1007 矢量图标与 42 槽位速查、21 个核心组件文档、12 套脚手架、48 类 AI Agent 元件，及全新 AI Harness（AGENTS.md 路由 + 5 场景任务包 ≤30KB + 20 条排坑库 + --fix/--json 门禁 + init-agent 一键同步）。',
+          view: 'ready', date: '2026-12-10', href: 'https://cinnnnnnndy.github.io/DevEco-Design-System/',
           links: [
+            { label: 'AI Harness (AGENTS.md)', href: 'https://cinnnnnnndy.github.io/DevEco-Design-System/design-system/AGENTS.md' },
+            { label: '紧凑铁律', href: 'https://cinnnnnnndy.github.io/DevEco-Design-System/design-system/ai/rules.compact.md' },
             { label: 'AI Agent (48)', href: 'https://cinnnnnnndy.github.io/DevEco-Design-System/#agent-units' },
             { label: 'AI 结构化输出', href: 'https://cinnnnnnndy.github.io/DevEco-Design-System/#agent-structure' },
             { label: '图标槽位速查', href: 'https://cinnnnnnndy.github.io/DevEco-Design-System/#icons' },
             { label: '组件文档 (21)', href: 'https://cinnnnnnndy.github.io/DevEco-Design-System/#components' },
             { label: 'SKILL.md', href: 'https://cinnnnnnndy.github.io/DevEco-Design-System/design-system/SKILL.md' },
           ],
-          tags: ['Pixso', 'HDesign 2.0', 'NewUI', 'AI Agent', '42 图标槽位'],
+          tags: ['AI Harness', 'Pixso', 'HDesign 2.0', 'NewUI', 'AI Agent', '42 图标槽位'],
           thumb: { type: 'image', src: 'site/thumbs/ds-pixso-preview.jpg?v=20261118' },
         },
         {

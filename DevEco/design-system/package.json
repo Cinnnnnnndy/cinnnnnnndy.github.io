@@ -17,10 +17,26 @@
   "peerDependencies": {
     "react": "^19.0.0"
   },
+  "scripts": {
+    "build:ai": "node scripts/build-ai-harness.js",
+    "check:ai": "node scripts/build-ai-harness.js --check",
+    "init:agent": "node scripts/init-agent.js",
+    "check:agent": "node scripts/init-agent.js --check",
+    "verify": "node scripts/verify-fidelity.js",
+    "verify:json": "node scripts/verify-fidelity.js --json",
+    "verify:fix": "node scripts/verify-fidelity.js --fix"
+  },
+  "bin": {
+    "deveco-init-agent": "./scripts/init-agent.js",
+    "deveco-validate-ui": "./scripts/verify-fidelity.js",
+    "deveco-build-ai": "./scripts/build-ai-harness.js"
+  },
   "files": [
     "tokens",
     "components",
     "patterns",
+    "AGENTS.md",
+    "ai",
     "SKILL.md",
     "DESIGN.md",
     "llms.txt",

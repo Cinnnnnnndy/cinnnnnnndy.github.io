@@ -1,0 +1,200 @@
+{
+  "version": "1.0.0",
+  "description": "DevEco 设计系统 AI 任务包路由与切片配置（全覆盖 S1–S12 脚手架）",
+  "tasks": [
+    {
+      "id": "ide-workbench",
+      "title": "IDE 主工作台与欢迎页",
+      "whenToUse": "代码编辑、工程文件树、编译调试、底部 Terminal/Hvigor 输出、IDE 冷启动欢迎页（S1 / S5）",
+      "keywords": ["主工作台", "IDE", "代码编辑器", "工程树", "欢迎页", "顶栏", "底栏", "Terminal", "Welcome"],
+      "scaffoldIds": ["ide-workbench", "welcome-screen"],
+      "classPrefixes": [
+        "de-window", "de-titlebar", "de-stripe", "de-nav", "de-tree", "de-main",
+        "de-tabs", "de-tab", "de-code-", "de-bottom-pane", "de-statusbar", "de-crumb",
+        "de-lsp-pill", "de-toolbar", "de-run-widget", "de-welcome", "de-button",
+        "de-icon-button", "de-search", "de-tag", "de-badge", "de-kbd", "de-row",
+        "de-grow", "de-svg-icon", "de-icon"
+      ],
+      "iconGroups": ["toolbar", "sidebar", "files", "status"],
+      "gotchaScopes": ["harmony", "ide-workbench"],
+      "goldExamples": [
+        {
+          "path": "design-system/examples/file-window.html",
+          "note": "鸿蒙原生端与 PC/Mac 双系统 IDE 整窗对照样张"
+        },
+        {
+          "path": "demos/35-next-ide-harmony/index.html",
+          "note": "鸿蒙 NEXT IDE 工作台高保真落地案例（须先用 inline.py 打包后预览）"
+        }
+      ],
+      "domainRules": [
+        "顶栏/底栏/侧边活动条精确基准：harmony 顶栏 44px、底栏 32px、Stripe 44px、代码页签 28px 胶囊 r=6px；pc-mac 顶栏 40px、底栏 24px、Stripe 40px、代码页签 40px 矩形底部 3px 蓝条。",
+        "严禁使用操作系统自带文件管理器/备忘录外壳充当 DevEco IDE 窗口；严禁用 hm-ic-ide-设备（OH 绿点徽标）充当真机选择器，须用 hm-ic-ide-设备运行。",
+        "工程树目录节点自动渲染文件夹图标，文件节点使用 .de-tree__badge（高度 ≤24px 必须 line-height: 1）；同一页面同后缀文件图标 ID 必须唯一。",
+        "Welcome Screen (S5) 左侧导航宽 220px（原稿 221px），右侧保留搜索框 + New Project / Open 按钮组 + 最近工程列表行。"
+      ],
+      "qualityBars": [
+        "顶栏、状态栏、页签栏保持单行不折行（white-space: nowrap），常规视口下胶囊短标题完整可见",
+        "同时在 data-system=\"harmony\" 与 \"pc-mac\" 的 dark/light 主题下切换无反色、无边框丢失",
+        "所有代码行号与状态统计数值使用 font-variant-numeric: tabular-nums",
+        "通过 node design-system/scripts/verify-fidelity.js 0 Error 0 Warning"
+      ]
+    },
+    {
+      "id": "ai-chat-agent",
+      "title": "AI Agent 对话流与多智能体工作台",
+      "whenToUse": "DevEco Code / Studio AI 对话工作台、Deep Thinking、工具调用流、Composer 输入区、Subagent 协作、Session 侧栏（S2）",
+      "keywords": ["AI 对话", "Agent", "Subagent", "Deep Thinking", "工具调用", "Composer", "Session", "Token", "对话流", "多智能体"],
+      "scaffoldIds": ["ai-chat-workbench"],
+      "classPrefixes": [
+        "de-window", "de-titlebar", "de-stripe", "de-session-sidebar", "de-nav",
+        "de-chat-", "de-turn", "de-unit-", "de-composer", "de-context-", "de-queued",
+        "de-subagent", "de-tool-call", "de-tool-error", "de-phase-", "de-compaction",
+        "de-prose-", "de-file-link", "de-next-action", "de-scroll-bottom",
+        "de-dot-status", "de-ai-", "de-shimmer", "de-progress", "de-diff-changes",
+        "de-segmented", "de-button", "de-icon-button", "de-chip", "de-tag",
+        "de-kbd", "de-toast-inline", "de-row", "de-grow", "de-svg-icon", "de-icon"
+      ],
+      "iconGroups": ["agent", "sidebar", "files", "status", "subagent", "toolbar"],
+      "gotchaScopes": ["harmony", "ai-chat-agent"],
+      "goldExamples": [
+        {
+          "path": "design-system/examples/ai-diagnostic-workbench.html",
+          "note": "AI 对话流四层 48 类元件与诊断工作台标准样张"
+        },
+        {
+          "path": "demos/34-subagent-chat/index.html",
+          "note": "Subagent 并行协作与 8 角色渐变形象落地 Demo"
+        }
+      ],
+      "domainRules": [
+        "对话区最大宽约 600px；AI 正文 (.de-unit-prose) 无底色无边框裸排，标题封顶 H3/H4（13.5–14px），固定四段节奏：结论先行(1-2句) → 结构化依据(.de-file-link/.de-prose-table/受限代码块) → 风险提示(1px细边均匀圆角) → 1-3枚 .de-next-action。",
+        "Deep Thinking (.de-unit-thinking) 禁用螺旋 Logo，仅 16×16 折叠箭头 + 耗时，思考中限高 160px 并随结束自动收起；工具调用 (.de-unit-toolcall) 无卡片化（20px 标题行 + 左 1px 竖线 + 最多 5 行 100px 贴底滚动，结果封顶 7 行）；代码块默认 5 行、展开上限 10 行，超长整文件转为 Artifact 卡。",
+        "Task/Plan 清单三态（规划/执行/完成）在出现变更文件列表（680×28 r=4 + 全部拒绝/全部接纳）后自动折叠；意图确认窗分强交互（不可跳过）/弱交互（倒计时默认执行）/通知类，单步 1–9 项（显 5 项），≤5 步最佳（上限 9 步）。",
+        "Subagent 并行条全部结束后自动折叠，单卡含状态点 + 名称 + 模型 + 严格单行简介；8 角色固定使用 #sa-grad-1..8 渐变形象（01协调/02设计/03检索/04架构/05构建/06测试/07审阅/08调优），严禁外溢到普通文件芯片。",
+        "输入区 .de-composer 含 Goal/Plan/Build 分段 + 模型下拉（搜索吸顶/最多5条/添加吸顶）+ 默认审批 + Token 圆环（1–75% 亮灰 / ≥75% 告警色并 70–80% 静默压缩 / 100% 置灰禁用）；排队条 .de-queued 动态递减不驻留对话流。",
+        "Session 侧栏鸿蒙推荐宽 300px：全列表仅 1 个未开始空对话置顶；新建按钮用 .de-session-sidebar__new；≥4 项筛选用 .de-segmented.de-segmented--full；收藏按收藏瞬时时间排，普通区按天切分且运行中置顶。"
+      ],
+      "qualityBars": [
+        "用户手动上滚离开底部时锁定视口不抢焦点，并浮现 32×32 .de-scroll-bottom 按钮",
+        "所有耗时、Token 计数、Diff 增删数使用 font-variant-numeric: tabular-nums，动效兼容 prefers-reduced-motion",
+        ".de-dot-status 全部使用 data-tone=\"warn|success|error\"，无 data-state 误用",
+        "深浅双主题与双系统下无蓝底蓝字低对比度，通过 verify-fidelity.js 0 Error 0 Warning"
+      ]
+    },
+    {
+      "id": "dialog-settings",
+      "title": "设置页、表单弹窗与告警确认",
+      "whenToUse": "双栏 IDE 设置与新建工程向导弹窗、标准居中表单弹窗、不可逆危险操作二次确认弹窗、AI 设置面板（S3 / S6 / S7）",
+      "keywords": ["弹窗", "Dialog", "Settings", "设置", "向导", "表单", "告警", "Alert", "Confirm", "确认框"],
+      "scaffoldIds": ["split-settings-dialog", "standard-form-dialog", "alert-confirm-dialog"],
+      "classPrefixes": [
+        "de-overlay", "de-dialog", "de-split-dialog", "de-alert-", "de-field",
+        "de-input", "de-search", "de-select", "de-choice", "de-checkbox",
+        "de-radio", "de-switch", "de-error-tip", "de-setting-row", "de-segmented",
+        "de-nav", "de-button", "de-icon-button", "de-banner", "de-tag", "de-row",
+        "de-spinner", "de-svg-icon", "de-icon"
+      ],
+      "iconGroups": ["status", "toolbar", "agent"],
+      "gotchaScopes": ["harmony", "dialog-settings"],
+      "goldExamples": [
+        {
+          "path": "design-system/docs/dialog.html",
+          "note": "双系统 Dialog / Split Settings / Alert 完整状态样张"
+        },
+        {
+          "path": "design-system/preview/index.html#scaffolds",
+          "note": "S3/S6/S7 弹窗脚手架在双系统下的实时对照舞台"
+        }
+      ],
+      "domainRules": [
+        "Split Settings (S3, 883×606)：左侧分类树含搜索框、宽 240–283px；存在纵向分栏时顶部 (36px) 与底部 (54px) 必须保留 1px 分割线。",
+        "Standard Form Dialog (S6, NewUI 507×259 / 鸿蒙 6.1.1)：无纵向分栏时不加多余顶/底分割线；NewUI r=8px，鸿蒙 r=16px + Elevation 55 阴影、pad=16/20px、按钮 gap=12px。",
+        "Alert Confirm Dialog (S7, 420×172)：内边距 20px，左图标 28×28 + 12px 间距，「不再提示」复选框放在正文下方（严禁与底栏按钮同行），破坏性操作主按钮用 .de-button--danger。",
+        "表单校验错误态使用 .de-input[data-invalid=\"true\"]（或 data-state=\"error\"）并在下方挂载 .de-error-tip；未登录态 AI 设置子项可点击但仅展示登录引导链接。"
+      ],
+      "qualityBars": [
+        "深色模式下 .de-dialog__title、--text-secondary（≥4.5:1）与快捷键提示清晰可读",
+        "弹窗按钮组固定右对齐、间距 12px（Cancel 在左、Confirm/Delete 在右）",
+        "鸿蒙模式下表单与自定义分组框不依赖透明的 --border-control 充当边框",
+        "通过 verify-fidelity.js 0 Error 0 Warning"
+      ]
+    },
+    {
+      "id": "split-diff",
+      "title": "代码分屏、ArkUI 预览与 Diff 审查",
+      "whenToUse": "代码+ArkUI 多端实时预览左右分屏、Git/AI 补丁 Side-by-Side Diff 对比、代码+Problems/HiLog/Terminal 上下分屏（S10 / S11 / S12）",
+      "keywords": ["分屏", "Split", "Diff", "代码对比", "补丁审查", "ArkUI 预览", "Previewer", "HiLog", "Problems", "上下分屏"],
+      "scaffoldIds": ["editor-preview-split", "diff-review-split", "top-bottom-split"],
+      "classPrefixes": [
+        "de-window", "de-titlebar", "de-split-pane", "de-splitter", "de-tabs",
+        "de-tab", "de-code-", "de-diff-", "de-preview-", "de-bottom-pane",
+        "de-statusbar", "de-segmented", "de-chip", "de-button", "de-tag",
+        "de-progress", "de-row", "de-grow", "de-svg-icon", "de-icon"
+      ],
+      "iconGroups": ["files", "toolbar", "status"],
+      "gotchaScopes": ["harmony", "split-diff"],
+      "goldExamples": [
+        {
+          "path": "design-system/examples/file-window.html",
+          "note": "代码编辑区、语法高亮与状态栏基准样张"
+        },
+        {
+          "path": "design-system/preview/index.html#scaffolds",
+          "note": "S10/S11/S12 分屏与 Diff 对比标准预览"
+        }
+      ],
+      "domainRules": [
+        "左右分屏使用 .de-split-pane + .de-splitter（垂直）；上下分屏使用 .de-split-pane.de-split-pane--vertical + .de-splitter.de-splitter--h（横向），分割线视觉严格 ≤1px 配 ::after 7px 透明热区。",
+        "Diff 对比行严格使用 .de-diff-line--del（Pixso replaceRed）与 .de-diff-line--add（replaceGreen），增删统计条使用 .de-diff-changes 配 5 格红绿条。",
+        "Diff 确认权限边界：仅最新一轮修改文件支持文件级「接纳/拒绝」（悬浮显单文件操作，异常文件常驻），历史轮次未确认文件仅可打开浏览；单个 Diff 块不支持单独拒绝，仅支持单独接纳或批量拒绝/接纳。",
+        "S10 ArkUI 预览设备切换（Phone / Tablet / 2in1）使用 .de-segmented；S12 底部面板多标签切换使用 .de-bottom-pane__bar + .de-chip。"
+      ],
+      "qualityBars": [
+        "不使用 4px 实色粗灰条充当分割线",
+        "Diff 行号与增删行数全部使用 tabular-nums 对齐不抖动",
+        "S10 预览设备外框在鸿蒙下显式使用 var(--line) 描边",
+        "通过 verify-fidelity.js 0 Error 0 Warning"
+      ]
+    },
+    {
+      "id": "tool-drawer",
+      "title": "独立工具窗、右抽屉、命令面板与浮层",
+      "whenToUse": "无顶栏纯侧边工具窗 (.de-studio)、右侧滑出详情抽屉 (Inspector)、Search Everywhere 全局命令面板、右键菜单与通知引导气泡（S4 / S8 / S9）",
+      "keywords": ["工具窗", "de-studio", "抽屉", "Drawer", "Inspector", "Search Everywhere", "命令面板", "菜单", "Tooltip", "通知"],
+      "scaffoldIds": ["studio-tool-panel", "side-drawer", "command-palette"],
+      "classPrefixes": [
+        "de-window", "de-studio", "de-stripe", "de-nav", "de-main", "de-drawer",
+        "de-overlay", "de-palette", "de-menu", "de-tool-menu", "de-popover",
+        "de-tooltip", "de-gotit", "de-notification", "de-banner", "de-toolbar",
+        "de-field", "de-select", "de-choice", "de-switch", "de-button",
+        "de-icon-button", "de-tag", "de-counter", "de-kbd", "de-empty",
+        "de-row", "de-svg-icon", "de-icon"
+      ],
+      "iconGroups": ["sidebar", "toolbar", "status", "agent"],
+      "gotchaScopes": ["harmony", "tool-drawer"],
+      "goldExamples": [
+        {
+          "path": "design-system/examples/studio-tool-window.html",
+          "note": "PC/Mac 与鸿蒙工具窗及弹层组合样张"
+        },
+        {
+          "path": "design-system/docs/menu.html",
+          "note": "ToolMenu、右键菜单与快捷键槽位标准文档"
+        }
+      ],
+      "domainRules": [
+        "S4 是唯一合法使用 .de-window.de-studio 的无顶栏纯横向工具窗（严禁放入 .de-titlebar）。",
+        "Side Drawer (S8) 宽 340px，采用固定 .de-drawer__header / 可滚动 .de-drawer__body / 固定 .de-drawer__footer + 左侧 1px 描边。",
+        "Search Everywhere / Command Palette (S9, 650×320)：Tab 栏 40px（.de-palette__tabs），搜索栏 37px（.de-palette__search），结果行高 24px（.de-palette__item），底栏 34–36px（.de-palette__foot）。",
+        "菜单项 .de-menu__item 鸿蒙高 28px / NewUI 高 26px，右侧快捷键使用 .de-menu__shortcut；GotIt/Notification 严禁左侧粗彩条。"
+      ],
+      "qualityBars": [
+        "44px/40px 侧边工具条内图标严格水平居中",
+        "浮动面板阴影与毛玻璃在深浅双主题下边缘清晰不糊成一片",
+        "关闭/复制/插件类按钮严格命中 semantic-map.json 对应槽位 ID",
+        "通过 verify-fidelity.js 0 Error 0 Warning"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1856 @@
+{
+  "version": "1.0.0",
+  "generatedBy": "design-system/scripts/build-ai-harness.js",
+  "entryCss": "design-system/tokens/index.css",
+  "systems": [
+    "harmony",
+    "pc-mac"
+  ],
+  "themes": {
+    "harmony": [
+      "dark",
+      "light"
+    ],
+    "pc-mac": [
+      "dark",
+      "light",
+      "light-contrast"
+    ]
+  },
+  "stats": {
+    "componentBlocks": 122,
+    "classes": 283,
+    "semanticTokens": 135,
+    "scaffolds": 12,
+    "gotchas": 20,
+    "bundles": 5
+  },
+  "semanticTokens": {
+    "border": [
+      "--border-banner-error",
+      "--border-banner-info",
+      "--border-banner-success",
+      "--border-banner-warn",
+      "--border-control",
+      "--border-control-disabled",
+      "--border-control-hover",
+      "--border-error",
+      "--border-error-inactive",
+      "--border-focus",
+      "--border-gotit",
+      "--border-notification",
+      "--border-popup",
+      "--border-segmented-selected",
+      "--border-validation-error",
+      "--border-validation-warn",
+      "--focus-ring",
+      "--line",
+      "--stroke-inner",
+      "--stroke-outer",
+      "--tab-indicator-active"
+    ],
+    "color": [
+      "--color-error",
+      "--color-info",
+      "--color-success",
+      "--color-warning",
+      "--icon",
+      "--icon-on-titlebar",
+      "--icon-selected"
+    ],
+    "other": [
+      "--component-regular"
+    ],
+    "editor": [
+      "--ed-caret-row",
+      "--ed-comment",
+      "--ed-constant",
+      "--ed-gutter",
+      "--ed-keyword",
+      "--ed-linenum",
+      "--ed-meta",
+      "--ed-method",
+      "--ed-number",
+      "--ed-string",
+      "--ed-text"
+    ],
+    "font": [
+      "--font-size-body",
+      "--font-size-code",
+      "--font-size-h1",
+      "--font-size-sm",
+      "--font-size-title",
+      "--font-size-ui",
+      "--line-height-body",
+      "--line-height-code",
+      "--line-height-h1",
+      "--line-height-sm",
+      "--line-height-title",
+      "--line-height-ui"
+    ],
+    "radius": [
+      "--radius-button",
+      "--radius-card",
+      "--radius-chip",
+      "--radius-control",
+      "--radius-dialog",
+      "--radius-menu",
+      "--radius-menu-item",
+      "--radius-tab",
+      "--radius-window"
+    ],
+    "shadow": [
+      "--shadow-dialog",
+      "--shadow-float",
+      "--shadow-popover"
+    ],
+    "size": [
+      "--size-button-h",
+      "--size-button-s-h",
+      "--size-icon-btn-m",
+      "--size-icon-btn-s",
+      "--size-input-h",
+      "--size-menu-item-h",
+      "--size-row",
+      "--size-statusbar-h",
+      "--size-stripe-w",
+      "--size-tab-h",
+      "--size-titlebar-h",
+      "--size-toolbar-h"
+    ],
+    "surface": [
+      "--surface-banner-error",
+      "--surface-banner-info",
+      "--surface-banner-success",
+      "--surface-banner-warn",
+      "--surface-canvas",
+      "--surface-chip",
+      "--surface-danger",
+      "--surface-danger-subtle",
+      "--surface-dialog",
+      "--surface-editor",
+      "--surface-field",
+      "--surface-field-hover",
+      "--surface-gotit",
+      "--surface-hover",
+      "--surface-list",
+      "--surface-menu",
+      "--surface-menu-current",
+      "--surface-notification",
+      "--surface-primary",
+      "--surface-primary-hover",
+      "--surface-progress-fill",
+      "--surface-progress-track",
+      "--surface-row-even",
+      "--surface-row-odd",
+      "--surface-search",
+      "--surface-secondary",
+      "--surface-secondary-hover",
+      "--surface-segmented-selected",
+      "--surface-selected",
+      "--surface-sidebar",
+      "--surface-solid",
+      "--surface-stripe",
+      "--surface-tab-active",
+      "--surface-tabstrip",
+      "--surface-tag",
+      "--surface-titlebar",
+      "--surface-toolbar",
+      "--surface-toolbar-button",
+      "--surface-tooltip",
+      "--surface-tree-hover",
+      "--surface-tree-selected",
+      "--surface-validation-error",
+      "--surface-validation-warn",
+      "--surface-window"
+    ],
+    "text": [
+      "--text-danger-btn",
+      "--text-disabled",
+      "--text-gotit",
+      "--text-link",
+      "--text-on-menu-current",
+      "--text-on-primary",
+      "--text-on-selected",
+      "--text-on-solid",
+      "--text-on-titlebar",
+      "--text-on-tooltip",
+      "--text-primary",
+      "--text-secondary",
+      "--text-secondary-btn",
+      "--text-tertiary",
+      "--text-validation-error"
+    ]
+  },
+  "scaffolds": [
+    {
+      "id": "ide-workbench",
+      "no": "S1",
+      "name": "IDE 主工作台脚手架 (Main IDE Workbench)",
+      "group": "workbench",
+      "defaultSystem": "harmony",
+      "defaultTheme": "dark",
+      "whenToUse": "代码编辑、工程浏览、编译调试、性能剖析等标准 IDE 全窗口页面",
+      "structure": ".de-window > .de-titlebar + .de-window__body(.de-stripe + .de-nav + .de-main(.de-tabs + .de-code-editor + .de-bottom-pane) + .de-statusbar)"
+    },
+    {
+      "id": "ai-chat-workbench",
+      "no": "S2",
+      "name": "AI Agent / 会话工作台脚手架 (AI Session Workbench)",
+      "group": "workbench",
+      "defaultSystem": "pc-mac",
+      "defaultTheme": "dark",
+      "whenToUse": "AI 助手对话、多会话历史列表（Today / 日期分组）、CodeGenie Agent 工作台（严禁在此窗口叠加 .de-studio）",
+      "structure": ".de-window > .de-titlebar + .de-window__body(.de-stripe + .de-nav(.de-nav__label + .de-nav__item) + .de-chat-main(.de-chat-header + .de-chat-feed + .de-chat-composer))"
+    },
+    {
+      "id": "split-settings-dialog",
+      "no": "S3",
+      "name": "双栏设置 / 新建工程弹窗脚手架 (Settings & Wizard Split Dialog)",
+      "group": "dialog",
+      "defaultSystem": "pc-mac",
+      "defaultTheme": "light",
+      "whenToUse": "IDE 全局设置、SDK 管理、新建工程向导、多分类配置弹窗（含纵向分栏时顶部与底部必须保留 1px 分割线）",
+      "structure": ".de-split-dialog > .de-split-dialog__header + .de-split-dialog__body(.de-nav + .de-split-dialog__content) + .de-split-dialog__footer"
+    },
+    {
+      "id": "studio-tool-panel",
+      "no": "S4",
+      "name": "无顶栏纯工具窗脚手架 (Tool Window / .de-studio)",
+      "group": "drawer",
+      "defaultSystem": "pc-mac",
+      "defaultTheme": "dark",
+      "whenToUse": "无顶栏的独立侧边工具面板、插件停靠面板（唯一合法使用 .de-studio 横向容器的场景，严禁放 .de-titlebar）",
+      "structure": ".de-window.de-studio > .de-stripe + .de-nav + .de-main"
+    },
+    {
+      "id": "welcome-screen",
+      "no": "S5",
+      "name": "工程欢迎页脚手架 (Welcome Screen)",
+      "group": "workbench",
+      "defaultSystem": "harmony",
+      "defaultTheme": "light",
+      "whenToUse": "IDE 冷启动欢迎页、最近工程管理、插件中心与新建/导入工程入口",
+      "structure": ".de-welcome > .de-welcome__sidebar(.de-welcome__brand + .de-nav__item*) + .de-welcome__main(.de-row + .de-welcome__row*)"
+    },
+    {
+      "id": "standard-form-dialog",
+      "no": "S6",
+      "name": "标准表单模态弹窗脚手架 (Modal Form Dialog)",
+      "group": "dialog",
+      "defaultSystem": "harmony",
+      "defaultTheme": "dark",
+      "whenToUse": "新建模块、重命名、签名配置、表单填写等无纵向分栏的标准居中弹窗（按 Pixso 规范不加多余顶/底分割线）",
+      "structure": ".de-overlay > .de-dialog(.de-dialog__header + .de-dialog__body(.de-field*) + .de-dialog__footer)"
+    },
+    {
+      "id": "alert-confirm-dialog",
+      "no": "S7",
+      "name": "危险操作 / 告警确认弹窗脚手架 (Alert / Destructive Dialog)",
+      "group": "dialog",
+      "defaultSystem": "pc-mac",
+      "defaultTheme": "light",
+      "whenToUse": "删除模块、重置分支、回滚补丁、不可逆清理等高风险二次确认弹窗",
+      "structure": ".de-overlay > .de-dialog(.de-alert-head(.de-alert-icon + title/body) + .de-dialog__footer(.de-button--secondary + .de-button--danger))"
+    },
+    {
+      "id": "side-drawer",
+      "no": "S8",
+      "name": "右侧滑出抽屉脚手架 (Slide-over Drawer / Inspector)",
+      "group": "drawer",
+      "defaultSystem": "harmony",
+      "defaultTheme": "dark",
+      "whenToUse": "不离开当前主工作台即可查看/编辑详情：设备属性检查器、构建任务详情、AI 补丁审查、日志抽屉",
+      "structure": ".de-drawer-stage > .de-drawer-stage__bg + .de-drawer(.de-drawer__header + .de-drawer__body + .de-drawer__footer)"
+    },
+    {
+      "id": "command-palette",
+      "no": "S9",
+      "name": "全局搜索 / 命令面板脚手架 (Search Everywhere / Command Palette)",
+      "group": "drawer",
+      "defaultSystem": "pc-mac",
+      "defaultTheme": "dark",
+      "whenToUse": "双击 Shift 全局搜文件/符号/Action、快捷命令面板、AI 快捷指令启动器",
+      "structure": ".de-overlay > .de-palette(.de-palette__tabs + .de-palette__search + .de-palette__list(.de-palette__item*) + .de-palette__foot)"
+    },
+    {
+      "id": "editor-preview-split",
+      "no": "S10",
+      "name": "左右分屏：代码编辑 + ArkUI 实时预览 (Editor + Preview Split)",
+      "group": "split",
+      "defaultSystem": "harmony",
+      "defaultTheme": "dark",
+      "whenToUse": "边写 ArkTS 页面边看多端设备（Phone / Tablet / 2in1）实时渲染预览，或低代码画布与源码联动分屏",
+      "structure": ".de-window > .de-titlebar + .de-split-pane(.de-split-pane__col[Editor] + .de-splitter + .de-split-pane__col[Previewer])"
+    },
+    {
+      "id": "diff-review-split",
+      "no": "S11",
+      "name": "左右对比分屏：代码 Diff / AI 补丁审查 (Side-by-Side Diff Split)",
+      "group": "split",
+      "defaultSystem": "pc-mac",
+      "defaultTheme": "dark",
+      "whenToUse": "Git 提交对比、Code Review、AI 生成补丁前后对比与一键采纳/回退",
+      "structure": ".de-window > .de-titlebar + .de-split-pane(.de-split-pane__col[Before] + .de-splitter + .de-split-pane__col[After]) + .de-statusbar"
+    },
+    {
+      "id": "top-bottom-split",
+      "no": "S12",
+      "name": "上下分屏：代码主区 + 底部多标签诊断/日志面板 (Top-Bottom Split)",
+      "group": "split",
+      "defaultSystem": "pc-mac",
+      "defaultTheme": "light",
+      "whenToUse": "代码编辑与底部 Problems / HiLog / Terminal / Profiler 多标签面板联动调试",
+      "structure": ".de-window > .de-split-pane.de-split-pane--vertical(.de-split-pane__col[Editor] + .de-splitter--h + .de-bottom-pane[Tabs + Output])"
+    }
+  ],
+  "iconGroups": [
+    {
+      "id": "toolbar",
+      "title": "顶栏与运行工具栏",
+      "slotCount": 10
+    },
+    {
+      "id": "sidebar",
+      "title": "左侧活动栏与 DevEco Code 侧栏",
+      "slotCount": 10
+    },
+    {
+      "id": "files",
+      "title": "文件类型与代码变更",
+      "slotCount": 9
+    },
+    {
+      "id": "agent",
+      "title": "AI 对话流与消息操作栏",
+      "slotCount": 11
+    },
+    {
+      "id": "status",
+      "title": "状态反馈与统计",
+      "slotCount": 4
+    },
+    {
+      "id": "subagent",
+      "title": "Subagent 多智能体专属（严禁外溢）",
+      "slotCount": 1
+    }
+  ],
+  "components": [
+    {
+      "block": "de-ai-field",
+      "sources": [
+        "tokens/ai.css"
+      ],
+      "classes": [
+        "de-ai-field",
+        "de-ai-field__bar"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-ai-ghost",
+      "sources": [
+        "tokens/ai.css"
+      ],
+      "classes": [
+        "de-ai-ghost"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-ai-msgbar",
+      "sources": [
+        "tokens/ai.css"
+      ],
+      "classes": [
+        "de-ai-msgbar",
+        "de-ai-msgbar__btn",
+        "de-ai-msgbar__time"
+      ],
+      "attributes": {
+        "de-ai-msgbar__btn": [
+          "data-done"
+        ]
+      }
+    },
+    {
+      "block": "de-ai-spark",
+      "sources": [
+        "tokens/ai.css"
+      ],
+      "classes": [
+        "de-ai-spark"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-ai-status",
+      "sources": [
+        "tokens/ai.css"
+      ],
+      "classes": [
+        "de-ai-status"
+      ],
+      "attributes": {
+        "de-ai-status": [
+          "data-state=\"error\"",
+          "data-state=\"waiting\""
+        ]
+      }
+    },
+    {
+      "block": "de-ai-umsg",
+      "sources": [
+        "tokens/ai.css"
+      ],
+      "classes": [
+        "de-ai-umsg",
+        "de-ai-umsg__bubble"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-alert-head",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-alert-head"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-alert-icon",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-alert-icon"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-aside",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-aside"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-badge",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-badge"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-banner",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-banner",
+        "de-banner__actions",
+        "de-banner__body"
+      ],
+      "attributes": {
+        "de-banner": [
+          "data-tone=\"error\"",
+          "data-tone=\"success\"",
+          "data-tone=\"warning\""
+        ]
+      }
+    },
+    {
+      "block": "de-bottom-pane",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-bottom-pane",
+        "de-bottom-pane__bar",
+        "de-bottom-pane__body"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-button",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-button",
+        "de-button--danger",
+        "de-button--icon-text",
+        "de-button--l",
+        "de-button--lg",
+        "de-button--m",
+        "de-button--primary",
+        "de-button--quiet",
+        "de-button--s",
+        "de-button--secondary",
+        "de-button--sm",
+        "de-button--solid",
+        "de-button--toolbar",
+        "de-button__icon",
+        "de-button__label"
+      ],
+      "attributes": {
+        "de-button--toolbar": [
+          "aria-expanded=\"true\""
+        ],
+        "de-button--quiet": [
+          "aria-pressed=\"true\""
+        ]
+      }
+    },
+    {
+      "block": "de-chat-bubble",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-chat-bubble",
+        "de-chat-bubble--user"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-chat-composer",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-chat-composer"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-chat-feed",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-chat-feed"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-chat-header",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-chat-header"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-chat-main",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-chat-main"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-checkbox",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-checkbox"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-chip",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-chip"
+      ],
+      "attributes": {
+        "de-chip": [
+          "aria-pressed=\"true\""
+        ]
+      }
+    },
+    {
+      "block": "de-chip-row",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-chip-row"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-choice",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-choice"
+      ],
+      "attributes": {
+        "de-choice": [
+          "data-disabled=\"true\""
+        ]
+      }
+    },
+    {
+      "block": "de-code-alert-card",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-code-alert-card"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-code-content",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-code-content"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-code-editor",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-code-editor"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-code-gutter",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-code-gutter"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-code-line",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-code-line"
+      ],
+      "attributes": {
+        "de-code-line": [
+          "data-current=\"true\""
+        ]
+      }
+    },
+    {
+      "block": "de-compaction",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-compaction"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-composer",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-composer",
+        "de-composer__bar",
+        "de-composer__ctx",
+        "de-composer__disclaimer",
+        "de-composer__input"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-context-pill",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-context-pill"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-context-ring",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-context-ring"
+      ],
+      "attributes": {
+        "de-context-ring": [
+          "data-level=\"full\"",
+          "data-level=\"warn\""
+        ]
+      }
+    },
+    {
+      "block": "de-counter",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-counter"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-crumb",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-crumb"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-dialog",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-dialog",
+        "de-dialog__body",
+        "de-dialog__footer",
+        "de-dialog__header",
+        "de-dialog__title"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-diff-changes",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-diff-changes",
+        "de-diff-changes__add",
+        "de-diff-changes__bars",
+        "de-diff-changes__del"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-diff-head",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-diff-head"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-diff-line",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-diff-line--add",
+        "de-diff-line--del"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-dot-status",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-dot-status"
+      ],
+      "attributes": {
+        "de-dot-status": [
+          "data-tone=\"error\"",
+          "data-tone=\"success\"",
+          "data-tone=\"warn\""
+        ]
+      }
+    },
+    {
+      "block": "de-drawer",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-drawer",
+        "de-drawer__body",
+        "de-drawer__footer",
+        "de-drawer__header"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-drawer-stage",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-drawer-stage",
+        "de-drawer-stage__bg"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-empty",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-empty"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-error-tip",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-error-tip"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-field",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-field",
+        "de-field--inline",
+        "de-field__label"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-file-link",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-file-link"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-gap",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-gap"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-gotit",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-gotit",
+        "de-gotit__actions",
+        "de-gotit__body",
+        "de-gotit__btn",
+        "de-gotit__kbd",
+        "de-gotit__step",
+        "de-gotit__title"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-grow",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-grow"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-icon",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-icon"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-icon-button",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-icon-button",
+        "de-icon-button--m",
+        "de-icon-button--s"
+      ],
+      "attributes": {
+        "de-icon-button": [
+          "aria-pressed=\"true\""
+        ]
+      }
+    },
+    {
+      "block": "de-input",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-input"
+      ],
+      "attributes": {
+        "de-input": [
+          "data-disabled=\"true\"",
+          "data-invalid=\"true\"",
+          "data-state=\"active\"",
+          "data-state=\"error\""
+        ]
+      }
+    },
+    {
+      "block": "de-kbd",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-kbd"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-lsp-pill",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-lsp-pill",
+        "de-lsp-pill__dot"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-main",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-main"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-menu",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-menu",
+        "de-menu__icon",
+        "de-menu__item",
+        "de-menu__label",
+        "de-menu__sep",
+        "de-menu__shortcut"
+      ],
+      "attributes": {
+        "de-menu__item": [
+          "aria-current=\"true\"",
+          "aria-disabled=\"true\""
+        ]
+      }
+    },
+    {
+      "block": "de-nav",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-nav",
+        "de-nav__item",
+        "de-nav__label",
+        "de-nav__meta",
+        "de-nav__text"
+      ],
+      "attributes": {
+        "de-nav__item": [
+          "aria-current=\"page\""
+        ]
+      }
+    },
+    {
+      "block": "de-next-action",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-next-action"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-next-actions",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-next-actions"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-note",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-note"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-notification",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-notification",
+        "de-notification__actions",
+        "de-notification__body",
+        "de-notification__header"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-overlay",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-overlay"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-pad",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-pad"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-palette",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-palette",
+        "de-palette__foot",
+        "de-palette__item",
+        "de-palette__item-left",
+        "de-palette__kbd",
+        "de-palette__list",
+        "de-palette__search",
+        "de-palette__tab",
+        "de-palette__tabs"
+      ],
+      "attributes": {
+        "de-palette__tab": [
+          "aria-selected=\"true\""
+        ],
+        "de-palette__item": [
+          "aria-selected=\"true\""
+        ]
+      }
+    },
+    {
+      "block": "de-phase-bar",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-phase-bar"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-phase-step",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-phase-step"
+      ],
+      "attributes": {
+        "de-phase-step": [
+          "data-state=\"active\"",
+          "data-state=\"done\""
+        ]
+      }
+    },
+    {
+      "block": "de-popover",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-popover",
+        "de-popover__panel"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-preview-canvas",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-preview-canvas"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-preview-phone",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-preview-phone"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-progress",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-progress",
+        "de-progress__bar"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-prose-callout",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-prose-callout"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-prose-table",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-prose-table"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-queued",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-queued"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-radio",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-radio"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-root",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-root"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-row",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-row"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-run-widget",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-run-widget",
+        "de-run-widget__btn",
+        "de-run-widget__btn--run",
+        "de-run-widget__btn--stop"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-scroll-bottom",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-scroll-bottom"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-search",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-search"
+      ],
+      "attributes": {
+        "de-search": [
+          "data-disabled=\"true\"",
+          "data-invalid=\"true\"",
+          "data-state=\"active\"",
+          "data-state=\"error\""
+        ]
+      }
+    },
+    {
+      "block": "de-section-label",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-section-label"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-segmented",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-segmented",
+        "de-segmented--full",
+        "de-segmented__item"
+      ],
+      "attributes": {
+        "de-segmented__item": [
+          "aria-pressed=\"true\"",
+          "aria-selected=\"true\""
+        ]
+      }
+    },
+    {
+      "block": "de-select",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-select",
+        "de-select--ghost"
+      ],
+      "attributes": {
+        "de-select": [
+          "data-disabled=\"true\"",
+          "data-invalid=\"true\"",
+          "data-state=\"active\"",
+          "data-state=\"error\""
+        ]
+      }
+    },
+    {
+      "block": "de-session-sidebar",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-session-sidebar",
+        "de-session-sidebar__group",
+        "de-session-sidebar__head",
+        "de-session-sidebar__label",
+        "de-session-sidebar__new"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-setting-row",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-setting-row"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-shimmer",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-shimmer"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-spinner",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-spinner"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-split-dialog",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-split-dialog",
+        "de-split-dialog__body",
+        "de-split-dialog__content",
+        "de-split-dialog__footer",
+        "de-split-dialog__header"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-split-pane",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-split-pane",
+        "de-split-pane--vertical",
+        "de-split-pane__col"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-splitter",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-splitter",
+        "de-splitter--h"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-sr",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-sr"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-stage",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-stage"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-statusbar",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-statusbar",
+        "de-statusbar__group"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-stripe",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-stripe",
+        "de-stripe__group",
+        "de-stripe__sep"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-studio",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-studio"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-subagent",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-subagent",
+        "de-subagent__desc",
+        "de-subagent__meta",
+        "de-subagent__title"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-subagent-avatar",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-subagent-avatar",
+        "de-subagent-avatar--s"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-subagent-gallery",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-subagent-gallery"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-subagent-tile",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-subagent-tile",
+        "de-subagent-tile__box"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-svg-icon",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-svg-icon",
+        "de-svg-icon--l",
+        "de-svg-icon--m",
+        "de-svg-icon--s",
+        "de-svg-icon--xl"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-switch",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-switch"
+      ],
+      "attributes": {
+        "de-switch": [
+          "aria-checked=\"true\""
+        ]
+      }
+    },
+    {
+      "block": "de-tab",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-tab",
+        "de-tab__close",
+        "de-tab__main"
+      ],
+      "attributes": {
+        "de-tab": [
+          "data-selected=\"true\""
+        ]
+      }
+    },
+    {
+      "block": "de-tabs",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-tabs"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-tag",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-tag",
+        "de-tag--brand",
+        "de-tag--danger",
+        "de-tag--new",
+        "de-tag--success",
+        "de-tag--warning"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-titlebar",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-titlebar",
+        "de-titlebar__group",
+        "de-titlebar__logo",
+        "de-titlebar__mark",
+        "de-titlebar__pill",
+        "de-titlebar__spacer",
+        "de-titlebar__title"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-toast-inline",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-toast-inline"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-tool-call",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-tool-call",
+        "de-tool-call__body",
+        "de-tool-call__dur",
+        "de-tool-call__sub",
+        "de-tool-call__title",
+        "de-tool-call__trigger"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-tool-error",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-tool-error",
+        "de-tool-error__msg"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-tool-menu",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-tool-menu"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-toolbar",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-toolbar",
+        "de-toolbar__sep",
+        "de-toolbar__spacer",
+        "de-toolbar__title"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-tooltip",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-tooltip"
+      ],
+      "attributes": {
+        "de-tooltip": [
+          "data-open=\"true\""
+        ]
+      }
+    },
+    {
+      "block": "de-tree",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-tree",
+        "de-tree--compact",
+        "de-tree__badge",
+        "de-tree__chevron",
+        "de-tree__chevron--leaf",
+        "de-tree__children",
+        "de-tree__count",
+        "de-tree__desc",
+        "de-tree__linenum",
+        "de-tree__more",
+        "de-tree__name",
+        "de-tree__node",
+        "de-tree__row",
+        "de-tree__row--compact"
+      ],
+      "attributes": {
+        "de-tree__row": [
+          "aria-current=\"true\"",
+          "data-selected=\"soft\"",
+          "data-selected=\"true\""
+        ],
+        "de-tree__badge": [
+          "data-ext=\"cpp\"",
+          "data-ext=\"green\"",
+          "data-ext=\"json\"",
+          "data-ext=\"yml\""
+        ]
+      }
+    },
+    {
+      "block": "de-turn",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-turn"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-unit-action",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-unit-action",
+        "de-unit-action__meta",
+        "de-unit-action__target",
+        "de-unit-action__verb"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-unit-alert",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-unit-alert",
+        "de-unit-alert__link",
+        "de-unit-alert__links"
+      ],
+      "attributes": {
+        "de-unit-alert": [
+          "data-tone=\"error\"",
+          "data-tone=\"notice\""
+        ]
+      }
+    },
+    {
+      "block": "de-unit-approval",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-unit-approval",
+        "de-unit-approval__actions",
+        "de-unit-approval__cmd",
+        "de-unit-approval__head"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-unit-footer",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-unit-footer",
+        "de-unit-footer__left"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-unit-plan",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-unit-plan",
+        "de-unit-plan__list",
+        "de-unit-plan__step"
+      ],
+      "attributes": {
+        "de-unit-plan__step": [
+          "data-status=\"active\"",
+          "data-status=\"done\""
+        ]
+      }
+    },
+    {
+      "block": "de-unit-prose",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-unit-prose"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-unit-result",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-unit-result",
+        "de-unit-result__body"
+      ],
+      "attributes": {
+        "de-unit-result": [
+          "data-state=\"error\""
+        ]
+      }
+    },
+    {
+      "block": "de-unit-thinking",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-unit-thinking",
+        "de-unit-thinking__arrow",
+        "de-unit-thinking__body",
+        "de-unit-thinking__summary"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-unit-toolcall",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-unit-toolcall",
+        "de-unit-toolcall__item",
+        "de-unit-toolcall__list",
+        "de-unit-toolcall__nested"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-unit-user",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-unit-user",
+        "de-unit-user__ctx"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-welcome",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-welcome",
+        "de-welcome__brand",
+        "de-welcome__main",
+        "de-welcome__row",
+        "de-welcome__sidebar"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-window",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-window",
+        "de-window__body",
+        "de-window__controls"
+      ],
+      "attributes": {}
+    }
+  ]
+}
