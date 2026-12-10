@@ -299,13 +299,13 @@ window.DEVECO_CATALOG = {
       ],
     },
 
-    /* ================= 8.0 规划 ================= */
+    /* ================= 8.0：规划与框架同一分类 ================= */
     {
-      id: 'plan-8',
+      id: 'framework-8',
       section: 'release',
-      title: '8.0 规划',
-      icon: 'i-flag',
-      note: '面向 DevEco 8.0 的体验策略规划、主流 AI 产品视觉与材质研究、工具端字体与工作台版式骨架及设计系统门户方法论。',
+      title: '8.0',
+      icon: 'i-cat-window',
+      note: '规划和框架在同一类，各是一张卡片。第一张是体验策略与材质研究，第二张是五个视觉方向。',
       items: [
         {
           title: 'AI 产品整体体验策略、视觉材质风格与设计系统门户',
@@ -318,35 +318,26 @@ window.DEVECO_CATALOG = {
             { label: '动效实验室', href: 'analysis/ai-experience-system-report/index.html#motion-lab' },
             { label: 'Craft 标尺 1/6–6/6', href: 'analysis/ai-experience-system-report/index.html#craft' },
           ],
-          tags: ['8.0 规划', '视觉材质', '工作台骨架', '字体排布', 'Craft Bar', '设计系统'],
+          tags: ['8.0', '视觉材质', '工作台骨架', '字体排布', 'Craft Bar', '设计系统'],
           note: '含 13 张官网/前沿科技实拍、18 张端内/符号切片、交互字阶标尺与 3 组 Canvas 实验',
           thumb: { type: 'image', src: 'site/thumbs/ai-experience-system-report.jpg' },
         },
-      ],
-    },
-
-    /* ================= 8.0 框架 ================= */
-    {
-      id: 'framework-8',
-      section: 'release',
-      title: '8.0 框架',
-      icon: 'i-cat-window',
-      note: '面向 DevEco 8.0 的鸿蒙原生（HDesign 2.0）下一代 IDE 框架探索：涵盖经典四栏、双卡浮岛与面性弱线三版演进及布局响应规范。',
-      items: [
         {
-          title: 'DevEco Next-Gen IDE · 鸿蒙原生框架三版本探索（四栏 / 双卡 / 面性）',
-          subtitle: 'HarmonyOS NEXT HDesign 2.0 · V1 Four-Column / V2 Dual-Card / V3 Surface-Driven',
-          desc: '围绕 DevEco Code 与 IDE 深度融合的三版连续演进：V1 经典四栏平铺（可拖拽 Sessions + 单行 Tab + 五档响应 + 非秒级时间）；V2 激进双卡浮岛（外层框架大卡 + 左 Code 卡 + 右 IDE 卡，底栏收归 IDE 卡、左栏去下拉配置）；V3 面性弱线版（以四阶色面明度差代线，全面弱化硬分割线）。',
-          view: 'ready', date: '2026-12-08', href: 'demos/37-next-ide-surface/standalone.html',
+          title: 'DevEco Next-Gen IDE · 五个视觉方向',
+          subtitle: '演进态四栏 · 双核态双卡 · 终局态任务主浮岛',
+          desc: '精密仪表和温润静默是演进态四栏，一个冷、一个暖。冷静双岛和空间光感是双核态双卡，一个有线，一个液态玻璃。任务主浮岛是终局态：会话沉在调度底，当前任务的对话、代码和验证抬成一张主卡。右侧统一为代码、变更、投屏、自验证、调优、终端六视角。',
+          view: 'ready', date: '2026-12-10', href: 'demos/39-next-ide-task-island/standalone.html',
           links: [
-            { label: 'V3 · 面性弱线版', href: 'demos/37-next-ide-surface/standalone.html' },
-            { label: 'V2 · 双卡浮岛版', href: 'demos/36-next-ide-cards/standalone.html' },
-            { label: 'V1 · 经典四栏版', href: 'demos/35-next-ide-harmony/standalone.html' },
-            { label: '布局响应规范', href: 'design-system/references/layout-responsive-rules.html' },
+            { label: 'V4 · 任务主浮岛', href: 'demos/39-next-ide-task-island/standalone.html' },
+            { label: 'V3 · 空间光感', href: 'demos/37-next-ide-surface/standalone.html' },
+            { label: 'V2 · 冷静双岛', href: 'demos/36-next-ide-cards/standalone.html' },
+            { label: 'V1-Surface · 温润静默', href: 'demos/38-next-ide-harmony-surface/standalone.html' },
+            { label: 'V1 · 精密仪表', href: 'demos/35-next-ide-harmony/standalone.html' },
+            { label: '五方向色阶与六视角规范', href: 'design-system/references/layout-responsive-rules.html' },
           ],
-          tags: ['8.0 框架', 'HDesign 2.0', '面性弱线', '双卡浮岛'],
-          note: '默认打开 V3 面性弱线版，底部链接一键切换 V1 / V2 / V3 三个版本',
-          thumb: { type: 'image', src: 'site/thumbs/37-next-ide-surface.jpg' },
+          tags: ['8.0', '精密仪表', '温润静默', '冷静双岛', '空间光感', '任务主浮岛'],
+          note: '默认打开任务主浮岛。底部链接进入另外四个方向和色阶规范',
+          thumb: { type: 'image', src: 'site/thumbs/39-next-ide-task-island.jpg?v=20261210h' },
         },
       ],
     },

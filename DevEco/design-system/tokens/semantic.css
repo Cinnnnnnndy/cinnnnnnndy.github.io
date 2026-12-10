@@ -630,6 +630,26 @@
   --ed-gutter: #ffffff;
   --ed-linenum: rgb(0 0 0 / 40%);
   --ed-caret-row: rgb(0 0 0 / 3%);
+
+  /* 面性阶梯与现有 agent 页同一套规范面：画布 #E6E9ED、非代码区 #F1F3F5、代码区 #FFFFFF。
+     侧栏、页签、内嵌卡都回到非代码区，不再用 15%–20% 叠黑把整列压暗。 */
+  --surface-level-0: var(--surface-canvas);            /* #E6E9ED 画布 L* 92.23 */
+  --surface-level-1: var(--hm-panel-light);            /* #F1F3F5 4.0 非代码区 L* 95.75 */
+  --surface-level-2: var(--hm-code-light);             /* #FFFFFF 1.6 代码区 */
+  --surface-level-3: var(--hm-panel-light);            /* 页签与侧栏，和窗口同色 */
+  --surface-level-4: var(--hm-panel-light);            /* 白底上的内嵌卡 */
+  --surface-level-5: var(--hm-code-light);             /* 浮层底，靠 Elevation 55 分开 */
+  --surface-card: var(--hm-code-light);               /* #FFFFFF 叠在非代码区背景大卡片上 */
+  --surface-rail: var(--hm-panel-light);
+  --surface-foot: var(--hm-panel-light);
+  --surface-control: var(--surface-canvas);          /* #E6E9ED 芯片与选中，比白卡片深一档 */
+  --surface-tab: var(--surface-canvas);              /* #E6E9ED 页签条，比白底内容深一档 */
+  /* 浅色不用 Elevation 55，也不用 0 偏移的 20% 黑。
+     55px 模糊带 rgb(0 0 30)，在 10px 内边距里会被裁成一条偏蓝脏边。
+     0 偏移的晕会在两张白卡的缝里叠成灰槽。卡片靠 1px 分割线和面差分开。
+     浮层再用一小段中性投影。 */
+  --surface-rim: none;
+  --surface-rim-float: 0 8px 24px rgb(0 0 0 / 12%);
 }
 
 /* --------------------------------------------------------------------------
@@ -769,4 +789,234 @@
   --ed-gutter: var(--hm-code-dark);
   --ed-linenum: rgb(255 255 255 / 40%);
   --ed-caret-row: rgb(255 255 255 / 4%);
+
+  /* 面性阶梯与现有 agent 页同一套规范面：画布 #111317、代码区 #131416、非代码区 #202224。
+     整列和卡片不再抬到抬升弹窗 #3C3C3C 或 Tooltip #4D4D4D。弹窗色只用于比窗口再高一阶的卡片，
+     选中态再按 1.1 叠 10% 白。代码区与画布只差 ΔL* 0.45，不并排。 */
+  --surface-level-0: var(--surface-canvas);           /* #111317 画布 L* 5.84 */
+  --surface-level-1: var(--hm-panel-dark);            /* #202224 4.0 非代码区 L* 13.10 */
+  --surface-level-2: var(--hm-code-dark);             /* #131416 1.6 代码区 L* 6.29 */
+  --surface-level-3: var(--hm-panel-dark);            /* 页签与侧栏，和窗口同色 */
+  --surface-level-4: var(--hm-panel-dark);            /* 代码区上的内嵌卡，回到窗口色 */
+  --surface-level-5: var(--hm-dialog-dark);           /* #2B2E30 弹窗 L* 18.72，只比窗口高一阶 */
+  --surface-card: var(--ohos-id-color-dialog-bg-elevated); /* #3C3C3C 抬升弹窗 L* 25.32，叠在 #202224 背景大卡片上，ΔL* 12.22 */
+  --surface-tab: var(--hm-dialog-dark);              /* #2B2E30 页签条 L* 18.72，比代码区 #131416 高 ΔL* 12.43 */
+  --surface-rail: var(--hm-panel-dark);
+  --surface-foot: var(--hm-panel-dark);
+  --surface-control: color-mix(in srgb, var(--ohos-id-color-dialog-bg-elevated) 80%, #fff 20%); /* #636363 选中，比卡片再亮一档 */
+  --surface-rim: var(--shadow-float);
+  --surface-rim-float: var(--shadow-dialog);
+}
+
+/* --------------------------------------------------------------------------
+   8.0 五个方向共用零蓝偏中性 5 阶明度。视口展示底和设备大卡片分开。
+   只在根节点写了 data-visual-dir 时生效，不改上面的基线别名。
+   同心圆角：--radius-inner = calc(var(--radius-outer) - var(--nx-inset))。
+   -------------------------------------------------------------------------- */
+[data-visual-dir="precision-dark"],
+[data-visual-dir="tactile-minimal"],
+[data-visual-dir="smoked-console"],
+[data-visual-dir="liquid-spatial"],
+[data-visual-dir="task-island"] {
+  --nx-stage: #050608;
+  --nx-s0: #0a0b0e;
+  --nx-s1: #121418;
+  --nx-s2: #1b1d23;
+  --nx-s3: #252830;
+  --nx-s4: #313540;
+  --nx-line: rgb(255 255 255 / 10%);
+  --nx-line-strong: rgb(255 255 255 / 16%);
+  --nx-line-default: var(--nx-line-strong);
+  --nx-rim-top: inset 0 1px 0 rgb(255 255 255 / 12%);
+  --nx-ambient: var(--nx-stage);
+  --nx-device-border: 1px solid rgb(255 255 255 / 16%);
+  --nx-device-shadow: inset 0 1px 0 rgb(255 255 255 / 14%), 0 22px 60px rgb(0 0 0 / 62%);
+  --nx-glass: rgb(24 26 32 / 86%);
+  --nx-glass-edge: var(--nx-rim-top);
+  --nx-elev-shadow: 0 8px 24px rgb(0 0 0 / 30%);
+  --nx-card-shadow: var(--nx-rim-top), 0 2px 10px rgb(0 0 0 / 24%);
+  --nx-ring-track: rgb(255 255 255 / 18%);
+  --nx-drawer-bg: rgb(18 20 24 / 96%);
+  --radius-item: 8px;
+  --status-warn: #e5a00d;
+  --status-error: #e5484d;
+  --status-active: #30a46c;
+  --accent-highlight: #317af7;
+}
+[data-visual-dir="precision-dark"][data-theme="light"],
+[data-visual-dir="tactile-minimal"][data-theme="light"],
+[data-visual-dir="smoked-console"][data-theme="light"],
+[data-visual-dir="liquid-spatial"][data-theme="light"],
+[data-visual-dir="task-island"][data-theme="light"] {
+  --nx-stage: #d6dbe3;
+  --nx-s0: #e5e8ee;
+  --nx-s1: #f0f2f6;
+  --nx-s2: #ffffff;
+  --nx-s3: #f6f8fb;
+  --nx-s4: #e7ebf0;
+  --nx-line: rgb(15 23 42 / 10%);
+  --nx-line-strong: rgb(15 23 42 / 15%);
+  --nx-line-default: var(--nx-line-strong);
+  --nx-rim-top: inset 0 1px 0 rgb(255 255 255 / 88%);
+  --nx-ambient: var(--nx-stage);
+  --nx-device-border: 1px solid rgb(15 23 42 / 14%);
+  --nx-device-shadow: inset 0 1px 0 rgb(255 255 255 / 88%), 0 18px 48px rgb(15 23 42 / 12%);
+  --nx-glass: rgb(255 255 255 / 84%);
+  --nx-glass-edge: inset 0 1px 0 rgb(255 255 255 / 92%);
+  --nx-elev-shadow: 0 2px 10px rgb(15 23 42 / 6%);
+  --nx-card-shadow: 0 2px 8px rgb(15 23 42 / 5%);
+  --nx-ring-track: rgb(0 0 0 / 16%);
+  --nx-drawer-bg: rgb(244 246 249 / 97%);
+}
+[data-visual-dir="precision-dark"] {
+  --radius-outer: 16px;
+  --nx-inset: 0px;
+  --radius-inner: calc(var(--radius-outer) - var(--nx-inset));
+  --nx-glass-blur: blur(20px) saturate(140%);
+}
+[data-visual-dir="tactile-minimal"] {
+  --radius-outer: 16px;
+  --nx-inset: 0px;
+  --radius-inner: calc(var(--radius-outer) - var(--nx-inset));
+  --nx-stage: #0a0908;
+  --nx-s0: #12100e;
+  --nx-s1: #1a1714;
+  --nx-s2: #231f1b;
+  --nx-s3: #2e2923;
+  --nx-s4: #3a342d;
+  --nx-line: transparent;
+  --nx-line-strong: transparent;
+  --nx-glass-blur: blur(14px);
+  --nx-glass: rgb(35 31 27 / 78%);
+  --nx-drawer-bg: rgb(26 23 20 / 97%);
+}
+[data-visual-dir="tactile-minimal"][data-theme="light"] {
+  --nx-stage: #dcd6cb;
+  --nx-s0: #e8e2d7;
+  --nx-s1: #f2ede3;
+  --nx-s2: #faf7f0;
+  --nx-s3: #ffffff;
+  --nx-s4: #ebe5d9;
+  --nx-line: transparent;
+  --nx-line-strong: transparent;
+  --nx-glass: rgb(250 247 240 / 84%);
+  --nx-drawer-bg: rgb(242 237 227 / 97%);
+}
+[data-visual-dir="smoked-console"] {
+  --radius-outer: 20px;
+  --nx-inset: 10px;
+  --radius-inner: calc(var(--radius-outer) - var(--nx-inset));
+  --nx-s0: #07080b;
+  --nx-s1: #111318;
+  --nx-s2: #1b1e25;
+  --nx-s3: #252932;
+  --nx-glass: rgb(17 19 24 / 76%);
+  --nx-glass-blur: blur(20px) saturate(140%);
+  --nx-glass-edge: inset 0 1px 0 rgb(255 255 255 / 12%);
+}
+[data-visual-dir="smoked-console"][data-theme="light"] {
+  --nx-s0: #dce1ea;
+  --nx-s1: #eef1f6;
+  --nx-s2: #ffffff;
+  --nx-s3: #f5f7fa;
+  --nx-glass: rgb(255 255 255 / 78%);
+  --nx-glass-edge: inset 0 1px 0 rgb(255 255 255 / 92%);
+}
+[data-visual-dir="liquid-spatial"] {
+  --radius-outer: 22px;
+  --nx-inset: 10px;
+  --radius-inner: calc(var(--radius-outer) - var(--nx-inset));
+  --nx-slab: rgb(24 28 37 / 66%);
+  --nx-slab-solid: #181c25;
+  --nx-fog: rgb(10 13 20 / 42%);
+  --nx-fog-solid: #12151e;
+  --nx-liquid: rgb(36 42 56 / 64%);
+  --nx-liquid-solid: #242a38;
+  --nx-slab-shadow: inset 0 1px 0 rgb(255 255 255 / 26%), inset 0 0 0 1px rgb(255 255 255 / 11%), 0 16px 40px rgb(0 0 0 / 48%);
+  --nx-blur: blur(32px) saturate(180%);
+  --nx-liquid-blur: blur(24px) saturate(170%);
+  --nx-glass: var(--nx-liquid);
+  --nx-glass-blur: var(--nx-liquid-blur);
+  --nx-card-shadow: var(--nx-slab-shadow);
+  --nx-elev-shadow: var(--nx-slab-shadow);
+  --nx-drawer-bg: rgb(18 22 30 / 96%);
+}
+[data-visual-dir="liquid-spatial"][data-theme="light"] {
+  --nx-slab: rgb(255 255 255 / 66%);
+  --nx-slab-solid: #ffffff;
+  --nx-fog: rgb(228 235 245 / 50%);
+  --nx-fog-solid: #e4ebf5;
+  --nx-liquid: rgb(255 255 255 / 80%);
+  --nx-liquid-solid: #ffffff;
+  --nx-slab-shadow: inset 0 1px 0 rgb(255 255 255 / 98%), inset 0 0 0 1px rgb(255 255 255 / 68%), 0 14px 36px rgb(15 23 42 / 9%);
+  --nx-glass: var(--nx-liquid);
+  --nx-card-shadow: var(--nx-slab-shadow);
+  --nx-elev-shadow: var(--nx-slab-shadow);
+  --nx-drawer-bg: rgb(242 246 252 / 97%);
+}
+[data-visual-dir="task-island"] {
+  --radius-outer: 22px;
+  --nx-inset: 6px;
+  --radius-inner: 16px;
+  --nx-s0: #090a0d;
+  --nx-s1: #14161b;
+  --nx-s2: #1d1f25;
+  --nx-s3: #272a32;
+  --nx-island: #1d1f25;
+  --nx-island-solid: #1d1f25;
+  --nx-sink: #15171c;
+  --nx-fog: #15171c;
+  --nx-glass-blur: blur(24px) saturate(140%);
+  --nx-island-shadow: inset 0 1px 0 rgb(255 255 255 / 16%), 0 18px 44px rgb(0 0 0 / 54%);
+}
+[data-visual-dir="task-island"][data-theme="light"] {
+  --nx-s0: #dde2ec;
+  --nx-s1: #edf1f7;
+  --nx-s2: #ffffff;
+  --nx-s3: #f6f8fc;
+  --nx-island: #ffffff;
+  --nx-island-solid: #ffffff;
+  --nx-sink: #f6f8fb;
+  --nx-fog: #edf1f7;
+  --nx-island-shadow: inset 0 1px 0 rgb(255 255 255 / 96%), 0 14px 38px rgb(15 23 42 / 10%);
+}
+[data-system="harmony"][data-visual-dir] {
+  --surface-level-0: var(--nx-s0);
+  --surface-level-1: var(--nx-s1);
+  --surface-level-2: var(--nx-s2);
+  --surface-level-3: var(--nx-s1);
+  --surface-level-4: var(--nx-s3);
+  --surface-level-5: var(--nx-s4);
+  --surface-card: var(--nx-s3);
+  --surface-rail: var(--nx-s1);
+  --surface-foot: var(--nx-s1);
+  --surface-tab: var(--nx-s1);
+  --surface-control: var(--nx-s4);
+  --surface-canvas: var(--nx-stage);
+  --surface-field: var(--nx-s4);
+  --surface-secondary: var(--nx-s4);
+  --surface-window: var(--nx-s2);
+  --surface-titlebar: var(--nx-s0);
+  --surface-editor: var(--nx-s2);
+  --surface-sidebar: var(--nx-s1);
+  --line: var(--nx-line);
+  --text-primary: #ededef;
+  --text-secondary: #a6a8b2;
+  --text-tertiary: #8b8e98;
+  --icon: #9a9aa0;
+  --icon-on-titlebar: #9a9aa0;
+}
+[data-system="harmony"][data-visual-dir] .de-segmented {
+  background: var(--nx-s0);
+}
+[data-system="harmony"][data-visual-dir] .de-segmented__item[aria-selected="true"] {
+  background: var(--nx-s4);
+  color: var(--text-primary);
+}
+[data-system="harmony"][data-visual-dir][data-theme="light"] {
+  --text-primary: #1c1c1e;
+  --text-secondary: #5e5e66;
+  --text-tertiary: #8e8e96;
+  --icon: #5e5e66;
+  --icon-on-titlebar: #5e5e66;
 }

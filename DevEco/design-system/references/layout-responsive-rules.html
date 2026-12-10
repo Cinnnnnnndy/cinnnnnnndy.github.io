@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DevEco Studio 8.0 · 布局响应、时间格式与交互红线规范</title>
-<link rel="stylesheet" href="../tokens/index.css?v=20261208b">
+<link rel="stylesheet" href="../tokens/index.css?v=20261209f">
 <style>
 :root {
   --bg: #111317;
@@ -77,6 +77,18 @@ pre {
   background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
   padding: 12px 14px; overflow-x: auto; font-family: var(--mono); font-size: 12.5px; line-height: 1.5; margin: 10px 0;
 }
+.swatches { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+.swatch {
+  width: 132px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line);
+  background: var(--panel);
+}
+.swatch i {
+  display: block; height: 48px;
+}
+.swatch span, .swatch b {
+  display: block; padding: 6px 8px 0; font-size: 11px; line-height: 1.35; color: var(--fg);
+}
+.swatch span { padding-bottom: 8px; color: var(--fg-muted); font-family: var(--mono); }
 ul { margin: 8px 0; padding-left: 20px; }
 li { margin-bottom: 6px; color: var(--fg-muted); }
 li strong { color: var(--fg); }
@@ -93,8 +105,9 @@ li strong { color: var(--fg); }
     <span class="badge">HDesign 2.0</span>
   </div>
   <nav class="navlinks">
-    <a class="navbtn navbtn--primary" href="../../demos/37-next-ide-surface/standalone.html">V3 · 面性弱线版</a>
+    <a class="navbtn navbtn--primary" href="../../demos/37-next-ide-surface/standalone.html">V3 · 双卡面性版</a>
     <a class="navbtn" href="../../demos/36-next-ide-cards/standalone.html">V2 · 双卡浮岛版</a>
+    <a class="navbtn" href="../../demos/38-next-ide-harmony-surface/standalone.html">V1-Surface · 四栏面性版</a>
     <a class="navbtn" href="../../demos/35-next-ide-harmony/standalone.html">V1 · 经典四栏版</a>
     <a class="navbtn" href="../../index.html#framework-8">返回启动页</a>
     <button type="button" class="navbtn" id="theme-toggle">切换浅色</button>
@@ -104,7 +117,7 @@ li strong { color: var(--fg); }
 <main class="wrap">
   <section class="hero">
     <h1>DevEco Studio 8.0 · 布局响应、时间格式与交互红线规范</h1>
-    <p>适用范围：基于 HDesign 2.0（<code>data-system="harmony"</code>）的 Next IDE 架构（V1 经典四栏、V2 双卡浮岛、V3 面性弱线双卡），涵盖左栏最小宽度与竞品对比、五档视口响应矩阵、单行 Tab 动态隐藏、相对时间去读秒梯级与焦点/图标硬门禁。</p>
+    <p>适用范围：基于 HDesign 2.0（<code>data-system="harmony"</code>）的 Next IDE 架构（V1 经典四栏、V1-Surface 四栏面性、V2 双卡浮岛、V3 双卡面性），涵盖左栏宽度、五档视口、单行 Tab、相对时间，以及第 7 节的面性色彩阶梯。</p>
   </section>
 
   <section class="section">
@@ -188,6 +201,23 @@ li strong { color: var(--fg); }
       <li><strong>Composer 单层焦点框</strong>：外框 <code>.de-composer:focus-within</code> 承担 <code>1px solid var(--border-focus)</code>，内部 <code>.de-composer__input:focus-visible</code> 必须声明 <code>outline: none; box-shadow: none;</code>，避免双层蓝框叠影。</li>
       <li><strong>模型入口图标红线</strong>：左侧栏「模型」固定映射 <code>sidebar.models</code>（Harmony 用 <code>#hm-ic-ide-ai填充</code> / NewUI 用 <code>#nu-toolwindow-spark</code>），严禁误用字面带 3D 的 <code>#hm-ic-ide-3d</code>。</li>
     </ul>
+  </section>
+
+  <section class="section" id="tonal-surface">
+    <h2>七、五视觉方向：色阶与玻璃材质策略</h2>
+    <p>五个 8.0 框架都坐在带边框的设备大卡片里。视口展示底 Dark <code>#050608</code>、Light <code>#D6DBE3</code>，和设备壳分开。Dark 阶：S0 <code>#0A0B0E</code>，S1 <code>#121418</code>，S2 <code>#1B1D23</code>，S3 <code>#252830</code>，S4 <code>#313540</code>。Light：S0 <code>#E5E8EE</code>，S1 <code>#F0F2F6</code>，S2 <code>#FFFFFF</code>，S3 <code>#F6F8FB</code>，S4 <code>#E7EBF0</code>。顶栏在 S0，不画通栏底边。工具顶栏单行 40px；&lt; 1200px 初始化自动收起左栏。同心圆角 <code>--radius-inner: calc(var(--radius-outer) - var(--nx-inset))</code>。</p>
+    <h3>精密仪表 · V1 <code>precision-dark</code></h3>
+    <p>设备外圆角 16px。卡内四栏用 1px 发丝线分开。顶栏 S0，导航 S1，主画布 S2，工具子卡 S3。玻璃只在浮层。</p>
+    <h3>温润静默 · V1-Surface <code>tactile-minimal</code></h3>
+    <p>同样的设备边框，卡内没有割线。微暖色阶 Dark S0 <code>#12100E</code> 到 S4 <code>#3A342D</code>，Light S0 <code>#E8E2D7</code>、主画布 <code>#FAF7F0</code>、子卡白。柔雾 <code>blur(14px)</code>。</p>
+    <h3>冷静双岛 · V2 <code>smoked-console</code></h3>
+    <p>设备壳 S0（Dark <code>#07080B</code> / Light <code>#DCE1EA</code>），圆角 20px。左 Code 卡和右 IDE 卡圆角 10px，沟槽 10px，描边带顶光。顶栏和页签是烟熏玻璃 <code>blur(20px)</code> + 1px 底线。</p>
+    <h3>空间光感 · V3 <code>liquid-spatial</code></h3>
+    <p>设备壳 22px，三点冷银/微青/柔紫光域渐变，给磨砂卡做真实背光。双卡不画实线，沟槽 10px，圆角 12px。Dark 主卡 <code>rgb(24 28 37 / 66%)</code>，<code>blur(32px) saturate(180%)</code>，顶缘亮边 26%。</p>
+    <h3>任务主浮岛 · V4 <code>task-island</code></h3>
+    <p>设备壳是调度底，左侧 Sessions 和最右工具条留在壳上左右托举。前景主浮岛圆角 16px，收拢对话、右侧工具画布（<code>#15171C</code> / <code>#F6F8FB</code> + 1px 细线）和内置底栏。</p>
+    <h3>右侧 6 视角</h3>
+    <p>工具按钮固定 32×32。常态、在线和可优化项不显示状态点。失败和后台运行各留一颗 6px 圆点，贴在按钮右下角，不压住 16px 图标。顶栏只保留「待确认」这一处需要人处理的提示。</p>
   </section>
 </main>
 

@@ -777,6 +777,116 @@ if (fs.existsSync(compCssPath)) {
   }
 }
 
+// R80: 8.0 框架防复发。五个 demo 与 semantic.css 每次都查，不依赖命令行是否点名这些文件。
+const repoRoot = path.resolve(dsRoot, "..");
+const ide80Demos = [
+  "demos/35-next-ide-harmony/index.html",
+  "demos/36-next-ide-cards/index.html",
+  "demos/37-next-ide-surface/index.html",
+  "demos/38-next-ide-harmony-surface/index.html",
+  "demos/39-next-ide-task-island/index.html",
+];
+
+function cssBlocks(cssText) {
+  const clean = cssText.replace(/\/\*[\s\S]*?\*\//g, "");
+  const blocks = [];
+  const re = /([^{}]+)\{([^{}]*)\}/g;
+  let match;
+  while ((match = re.exec(clean)) !== null) {
+    blocks.push({ selector: match[1], body: match[2] });
+  }
+  return blocks;
+}
+
+function normalizeColor(value) {
+  return String(value || "")
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, "");
+}
+
+const semanticPath = path.join(dsRoot, "tokens/semantic.css");
+if (fs.existsSync(semanticPath)) {
+  const semanticCss = fs.readFileSync(semanticPath, "utf8");
+  const steps = ["--nx-s0", "--nx-s1", "--nx-s2", "--nx-s3"];
+  for (const block of cssBlocks(semanticCss)) {
+    const assigned = new Map();
+    for (const step of steps) {
+      const found = block.body.match(new RegExp(step.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\s*:\\s*([^;]+)"));
+      if (found) assigned.set(step, normalizeColor(found[1]));
+    }
+    for (const [step, value] of assigned) {
+      const ref = value.match(/^var\((--nx-s[0-3])\)$/);
+      if (ref && assigned.has(ref[1])) assigned.set(step, assigned.get(ref[1]));
+    }
+    const seen = new Map();
+    for (const step of steps) {
+      if (!assigned.has(step)) continue;
+      const value = assigned.get(step);
+      if (seen.has(value)) {
+        addFinding({
+          severity: "error",
+          ruleId: "R80a",
+          gotchaId: "ide80-surface-ladder",
+          file: "tokens/semantic.css",
+          message: `${seen.get(value)} 与 ${step} 在同一条规则里都是 ${value}。壳、侧栏、主工作区和子卡必须保持不同明度`,
+        });
+      } else {
+        seen.set(value, step);
+      }
+    }
+  }
+}
+
+for (const rel of ide80Demos) {
+  const full = path.join(repoRoot, rel);
+  if (!fs.existsSync(full)) {
+    addFinding({
+      severity: "error",
+      ruleId: "R80",
+      gotchaId: "ide80-guardrails",
+      file: rel,
+      message: "8.0 demo 文件不存在，无法执行防复发检查",
+    });
+    continue;
+  }
+  const html = fs.readFileSync(full, "utf8");
+  const styleBlocks = [];
+  const styleRe = /<style[^>]*>([\s\S]*?)<\/style>/gi;
+  let styleMatch;
+  while ((styleMatch = styleRe.exec(html)) !== null) styleBlocks.push(styleMatch[1]);
+  for (const block of cssBlocks(styleBlocks.join("\n"))) {
+    const selector = block.selector;
+    if (/(?:^|[\s,>+~])\.nx-pane__bar\b/.test(selector) && /flex-wrap\s*:\s*wrap\b/i.test(block.body)) {
+      addFinding({
+        severity: "error",
+        ruleId: "R80b",
+        gotchaId: "ide80-pane-bar-nowrap",
+        file: rel,
+        message: ".nx-pane__bar 不得使用 flex-wrap: wrap，工具顶栏和页签必须保持单行",
+      });
+    }
+    if (/\.nx-shell-frame\.nx-app\b|\.nx-app\.nx-shell-frame\b/.test(selector) && /border\s*:\s*(?:0|none)\b/i.test(block.body)) {
+      addFinding({
+        severity: "error",
+        ruleId: "R80c",
+        gotchaId: "ide80-device-frame",
+        file: rel,
+        message: ".nx-shell-frame.nx-app 不得设置 border: 0，设备大卡片必须保留边框",
+      });
+    }
+  }
+  if (!/mqCompactLeft\.matches[\s\S]*setLeftVisible\(false\)/.test(html) || !/\bsyncResponsiveLayout\s*\(\s*\)\s*;/.test(html)) {
+    addFinding({
+      severity: "error",
+      ruleId: "R80d",
+      gotchaId: "ide80-compact-left-init",
+      file: rel,
+      message: "8.0 demo 初始化时必须调用 syncResponsiveLayout() 并在 < 1200px 收起左栏",
+    });
+  }
+}
+
 const errors = findings.filter((f) => f.severity === "error");
 const warnings = findings.filter((f) => f.severity === "warning");
 
