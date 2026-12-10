@@ -6523,9 +6523,12 @@ html, body, .nx-viewport { background: var(--nx-stage); }
   border-bottom: 0;
 }
 .nx-code-tabs .de-tab[data-selected="true"] { background: var(--nx-s4); }
-.nx-right-stripe,
-.nx-app > .de-statusbar {
+.nx-right-stripe {
   background: var(--nx-s1);
+  border: 0;
+}
+.nx-app > .de-statusbar {
+  background: var(--nx-s0);
   border: 0;
 }
 .nx-mode-card,
@@ -6849,7 +6852,7 @@ html, body, .nx-viewport { background: var(--nx-stage); }
   color: var(--text-primary);
 }
 .nx-center { position: relative; }
-.nx-center > :not(.nx-dot-letters):not(.nx-center-toggle-right) { position: relative; z-index: 1; }
+.nx-center > :not(.nx-dot-letters) { position: relative; z-index: 1; }
 .nx-dot-letters {
   position: absolute;
   inset: 0;
@@ -6957,13 +6960,6 @@ html, body, .nx-viewport { background: var(--nx-stage); }
   white-space: nowrap;
 }
 .nx-open-ide-btn:hover { background: var(--surface-hover); }
-.nx-center > .nx-center-toggle-right {
-  position: absolute;
-  top: 8px;
-  right: 12px;
-  z-index: 5;
-}
-.nx-center__title-row { padding-right: 36px; }
 
 </style>
 </head>
@@ -7114,6 +7110,9 @@ html, body, .nx-viewport { background: var(--nx-stage); }
         <span>打开 IDE</span>
       </button>
       <span class="nx-vsep"></span>
+      <button type="button" class="de-icon-button de-icon-button--s" id="btn-toggle-right" aria-pressed="true" title="收起 / 展开右侧工作画布" aria-label="切换右侧工作画布">
+        <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-调优-ic-ide-layout-right"/></svg>
+      </button>
       <button type="button" class="de-icon-button de-icon-button--s" id="btn-tb-sync" title="同步工程" aria-label="同步工程">
         <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-工具栏-ic-ide-sync"/></svg>
       </button>
@@ -7235,9 +7234,6 @@ html, body, .nx-viewport { background: var(--nx-stage); }
           </g>
         </g>
       </svg>
-      <button type="button" class="de-icon-button de-icon-button--s nx-center-toggle-right" id="btn-toggle-right" aria-pressed="true" title="收起 / 展开右侧工作画布" aria-label="切换右侧工作画布">
-        <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-调优-ic-ide-layout-right"/></svg>
-      </button>
       <div class="nx-center__head" id="center-head" hidden>
         <div class="nx-center__title-row">
           <span class="nx-center__title" id="center-session-title">购物车结算重构 · 批注与 UI 局部修改</span>
