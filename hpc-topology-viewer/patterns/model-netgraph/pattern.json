@@ -2,7 +2,7 @@
   "id": "model-netgraph",
   "name": "模型整网视图（真图展开）",
   "description": "工作台右侧那一栏单拎出来的自包含 pattern：一张整网怎么被切开。PP / TP·SP / EP 都落下、**不落 DP**、不进卡维度——画的是切分本身，不是切完之后的 world 张卡。默认侧视：全部层沿层深铺开、PP Stage 分段、Dense→MoE 换挡带、mHC residual 主干，每个算子旁标着它被哪把刀沿哪根张量轴切，以及这一层这一算子的读数（字节 / 耗时 / 通信量）。",
-  "version": "291d7c6",
+  "version": "3dd529e",
   "entry": "pattern.html",
   "selfContained": true,
   "canvas": "full-bleed",

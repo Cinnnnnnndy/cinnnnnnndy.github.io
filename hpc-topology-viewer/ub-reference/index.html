@@ -280,6 +280,7 @@ footer{border-top:2px solid var(--line2);margin-top:50px;padding:22px 0;color:va
   <a class="nl" href="#s16"><span class="sn">16</span>待核实清单</a>
   <a class="nl" href="#s17"><span class="sn">17</span>参考来源</a>
   <a class="nl" href="#s18"><span class="sn">18</span>内部口径核对记录</a>
+  <a class="nl" href="#s19"><span class="sn">19</span>MTE × URMA 与多级泳道</a>
 </nav>
 
 <main><div class="inner">
@@ -2410,8 +2411,127 @@ footer{border-top:2px solid var(--line2);margin-top:50px;padding:22px 0;color:va
 
 </section>
 
+
+<!-- ================= 19 ================= -->
+<section id="s19">
+<h2><span class="sn">§19</span>MTE 拓扑 × URMA 拓扑与多级泳道映射</h2>
+<p class="dek">本节承接 <a href="#s05">§05（Jetty / URMA）</a> 与 <a href="#s10">§10（数据流与通信路径）</a>，聚焦一个研发评审中高频被追问的核心问题：<b>"为什么画了机柜、板卡与物理连线，研发还说'一看就都没互联'？"</b> 答案是缺了两条真正决定 Tensor 数据路径的拓扑——<b>芯片内 MTE 拓扑</b>与<b>跨卡 URMA 拓扑</b>，以及它们与<b>多级执行泳道</b>的双向映射关系。</p>
+
+<div class="callout"><span class="lb">证据强度说明（按 research-notes 规范）：</span>本节整理自 2026-12 团队技术讨论与架构论证（含 ChatGPT 专题梳理；同期另一条 Google AI Mode 链接因触发 reCAPTCHA 未抓取）。其中 URMA / Jetty / UMMU / UB 内存语义沿用本手册 <a href="#s05">§05</a>、<a href="#s10">§10</a> 的已核实口径；其余 CANN 9.x Ascend C MTE 具体通路、PyPTO <code>CommProtocol</code> 字段与 HCCL 拓扑查询 API 尚未逐条核对一手源码，均按 <b>单一来源 / 推断</b> 标注并在文末列入待核实清单。</div>
+
+<h3>19.1 一句话先定边界：两种拓扑到底是什么关系</h3>
+<p><b>MTE 拓扑与 URMA 拓扑不在同一个架构层级，不能把它们直接拼成一张"物理硬件互联大图"。</b> 它们共同参与同一个 Tensor 的生命周期，但各管一段：</p>
+
+<div class="tw"><table>
+<thead><tr><th>维度</th><th>MTE 拓扑（片内搬运）</th><th>URMA 拓扑（跨卡远端访存）</th><th>证据</th></tr></thead>
+<tbody>
+<tr><td><b>所在层级</b></td><td>单卡 / AI Core 内部 DMA 搬运</td><td>跨设备 / 跨 Rank 通信与远端内存访问</td><td><span class="b fact">已核实</span></td></tr>
+<tr><td><b>核心对象</b></td><td><code>GM / L2 / L1 / UB / L0A / L0B</code>、<code>MTE1 / MTE2 / MTE3 / FixPipe</code>、Buffer</td><td><code>Rank / EID / Jetty / Doorbell / Port / Link / UMMU / Remote Memory</code></td><td><span class="b inf">URMA 已核实 · MTE 单一来源</span></td></tr>
+<tr><td><b>执行方式</b></td><td>AI Core 内硬件流水线（与 Vector / Cube 通过 <code>SetFlag / WaitFlag</code> 同步）</td><td>异步队列提交（Read / Write / Send / Atomic / Notify，支持 RTP / CTP 可靠传输）</td><td><span class="b inf">单一来源</span></td></tr>
+<tr><td><b>典型数据路径</b></td><td><code>GM → MTE2 → UB/L1 → MTE1 → L0 → Compute → UB → MTE3 → GM</code></td><td><code>Core → Doorbell → Jetty → Port/Link → 远端设备 → UMMU → Remote Memory</code></td><td><span class="b inf">单一来源</span></td></tr>
+<tr><td><b>回答什么问题</b></td><td>片内搬运慢、UB 容量/对齐受限、MTE 与计算未重叠、核内同步 Stall</td><td>跨 Rank 通信慢、链路拥塞、远端内存注册/访问路径瓶颈、多卡扩展掉速</td><td><span class="b fact">逻辑成立</span></td></tr>
+<tr><td><b>代际边界</b></td><td>随 NPU 代际变化（如 CANN 9.1 Ascend C 与早期 200x 路径不同）</td><td><b>仅适用支持 UB/URMA 的代际（如 Ascend 950）</b>；Ascend 910/A2/A3 为 HCCS/RoCE/HCCL</td><td><span class="b warn">必须按代际适配</span></td></tr>
+</tbody>
+</table></div>
+
+<pre><code>Unified Data Movement Architecture（不是拼硬件图，而是统一数据移动语义）
+───────────────────────────────────────────────────────────────────────
+Compute Task / Tensor  (Operator · Kernel · Rank · Tensor)
+  ├── [片内] Local Data Movement —— MTE 拓扑 (Device / AI Core 内部)
+  │     GM / L2 ──► MTE2 ──► UB / L1 / L0 ──► Vector / Cube ──► MTE3 ──► GM
+  │                                  ▲
+  │                          L1 ─► MTE1 ─► L0A / L0B
+  │
+  └── [跨卡] Cross-Device Data Access —— URMA 拓扑 (Device / Rank 之间)
+        Local Rank ──► URMA Endpoint (EID / Jetty / Doorbell)
+                   ──► Port / Physical Link (UB / UBoE)
+                   ──► Remote Endpoint ──► UMMU ──► Remote Memory (GM)
+</code></pre>
+
+<h3>19.2 ✗ 常见误解 vs ✓ 正确机制</h3>
+<div class="callout err"><span class="lb">四条必须先打掉的常见误解：</span>
+<ul style="margin:8px 0 0">
+<li><b>✗ 误解 1：把 MTE 和 URMA 合并画成一张物理硬件拓扑图。</b><br>
+<b>✓ 正确机制：</b>物理上应分层独立建模（MTE Domain 与 URMA Domain），通过<b>跨层数据路径（Tensor 视角）</b>与<b>运行时事件</b>做语义与可观测关联；整合的是数据移动的语义与可观测关系，而不是把两套硬件实现硬接在一起。</li>
+<li><b>✗ 误解 2：URMA 收到的数据一定直接进 UB，或必然经过 MTE。</b><br>
+<b>✓ 正确机制：</b>不要把片上 <code>UB</code> 直接画成 URMA 的远端读写对象。URMA 读写的是注册好的内存区域（通常落于 GM），后续是否经过 MTE 搬运取决于芯片代际、通信实现与内存注册方式，无证据不得硬画固定通路。</li>
+<li><b>✗ 误解 3：画出了物理连线 = 展示了通信互联；时间重叠 = 因果关系。</b><br>
+<b>✓ 正确机制：</b><code>URMA Endpoint</code> 存在不等于有实际传输；物理链路连通不等于实测路由；<code>MTE Busy</code> 不等于带宽打满；事件在时间轴上重叠只能标 <code>CORRELATED_WITH</code>，没有数据/Notify 因果证据不能标 <code>CAUSED_BY</code>。</li>
+<li><b>✗ 误解 4：多级泳道就是把 Device、Rank、MTE、URMA 四条泳道平铺在一起。</b><br>
+<b>✓ 正确机制：</b>多级泳道必须按<b>执行对象层级</b>从上到下组织（L1 算子 → L2 Rank/Task → L3 URMA/Memory → L4 MTE/Compute），且拓扑（空间视图）与泳道（时间视图）应保持<b>两个并列的一等主视图</b>，不要把拓扑硬塞进泳道某一行里。</li>
+</ul></div>
+
+<h3>19.3 算例：用 DeepSeek MoE EP Token Dispatch 串起三条链</h3>
+<p>单独看物理图或单独看算子都查不出跨层根因。以 <b>MoE EP Token Dispatch（<code>Rank 0 → Rank 1 / 2 / 3</code>）</b> 为例，一个 Tensor 在一次通信×计算里完整穿过三层拓扑：</p>
+
+<pre><code>跨层数据路径（Cross-layer Data Path）
+───────────────────────────────────────────────────────────────────────
+Rank 0 Router ──► 本地准备 (GM ─► MTE2 ─► UB)
+              ──► Token Dispatch via URMA (EID / Jetty ─► Port/Link ─► 远端 UMMU ─► 远端 GM)
+              ──► Rank 1..3 本地搬运 (远端 GM ─► MTE2 ─► UB / L1)
+              ──► Expert Compute (Cube / Vector)
+              ──► 写回与汇总 (UB ─► MTE3 ─► GM ─► URMA Token Combine)
+
+根因定位四选一（同时呈现 MTE × URMA 才能区分归属模块）：
+  ① 远端数据没按时到达        → 归因 URMA 传输 / 链路拥塞 / 负载不均
+  ② 数据到了，但本地搬运不够快  → 归因 MTE2 Stall / UB 容量或对齐受限
+  ③ 本地数据就绪，但计算没消费  → 归因 Vector/Cube 算力瓶颈或调度依赖
+  ④ 计算完成，但结果写回阻塞    → 归因 MTE3 或下游 URMA 发送队列背压
+</code></pre>
+
+<h3>19.4 多级泳道层级设计与跨视图关联契约</h3>
+<p>拓扑图回答<b>空间问题</b>（资源在哪、怎么连、可能走哪条路），多级泳道回答<b>时间问题</b>（何时执行、谁等谁、卡了多久）。两者通过统一的 <b>11 字段关联契约</b> 双向联动：</p>
+
+<div class="tw"><table>
+<thead><tr><th>泳道层级</th><th>承载对象</th><th>核心回答的问题</th><th>与拓扑的双向联动</th></tr></thead>
+<tbody>
+<tr><td><b>L1 · Model / Operator</b></td><td><code>Model / Layer / Operator</code>（如 MoE Layer 18 → Dispatch → Expert → Combine）</td><td>哪一个算子慢？</td><td>点算子 → 高亮涉及的 Rank 集合与数据路径</td></tr>
+<tr><td><b>L2 · Distributed Execution</b></td><td><code>Rank / Task / Expert</code>（Rank 0/1/2/3）</td><td>哪一张卡 / 哪一个 Rank 慢？</td><td>点 Rank 块 → 拓扑定位对应 NPU 与所在板/POD</td></tr>
+<tr><td><b>L3 · Communication / Memory</b></td><td><code>URMA</code>（Jetty Submit → Transfer → Completion）、<code>Memory</code>（Alloc → Remote Access → Ready）</td><td>跨卡通信慢还是访存慢？</td><td>点 URMA 事件 → 高亮源/目的 Rank、Endpoint、Link；反之点 Link 过滤事件</td></tr>
+<tr><td><b>L4 · Hardware Execution</b></td><td><code>MTE</code>（MTE2 → UB → MTE3）、<code>Compute</code>（Vector / Cube / Sync）</td><td>片内搬运慢还是计算慢？</td><td>点 MTE Stall → 高亮对应 AI Core、UB/GM 与搬运路径；反之点 MTE2 过滤事件</td></tr>
+</tbody>
+</table></div>
+
+<pre><code>跨视图关联契约（11 个统一字段，保持 mapping_type 与 confidence，不靠时间巧合硬猜）
+───────────────────────────────────────────────────────────────────────
+对象标识：device_id · rank_id · core_id · operator_id · tensor_id · buffer_id
+通信硬件：engine_id · endpoint_id · link_id
+时间事件：event_id · start_ts / end_ts
+
+完整追踪树示例（Trace Tree）：
+Tensor T102
+ └─ Operator: MoE_Dispatch
+     └─ Rank: 0 → 1
+         └─ URMA Event: E204  (Endpoint: EP01, Link: L_0_1)
+             └─ Buffer: B102
+                 └─ MTE2 Event: E208  (Core: C03, GM → UB)
+</code></pre>
+
+<h3>19.5 工程落地分期与代际适配原则</h3>
+<div class="tw"><table>
+<thead><tr><th>阶段</th><th>目标能力</th><th>工程投入</th><th>前置依赖与边界</th></tr></thead>
+<tbody>
+<tr><td><b>P0</b></td><td>独立建立 MTE 静态拓扑与 URMA 静态拓扑；统一 <code>Device / Rank</code> ID，实现基础拓扑↔泳道联动</td><td>低–中</td><td>无需改动硬件或 CANN 底层；需按代际适配（950 用 URMA/UB_MEM，910/A2/A3 用 HCCS/RoCE/HCCL）</td></tr>
+<tr><td><b>P1</b></td><td>建立跨层映射：<code>Tensor / Buffer / Operator</code> ↔ <code>MTE</code> 与 <code>EID / Jetty / Memory Region</code></td><td>中</td><td>依赖编译器插桩、Kernel Trace 与 HCCL 拓扑查询 API（如 <code>HcclRankGraphGetLayers</code>）</td></tr>
+<tr><td><b>P2</b></td><td>统一运行时事件流与时钟对齐：在泳道中同时呈现 URMA 与 MTE 事件并双向高亮</td><td>中–高</td><td>需解决跨卡时钟同步、采样开销与事件丢失问题</td></tr>
+<tr><td><b>P3</b></td><td>跨层依赖链与根因定位（RCA）：区分 <code>CORRELATED_WITH</code> 与已证实的 <code>CAUSED_BY</code></td><td>高</td><td>需完整的 Notify / Wait 因果证据链，避免误报</td></tr>
+</tbody>
+</table></div>
+
+<h3>19.6 待核实清单（本节新增）</h3>
+<div class="callout warn"><span class="lb">下一步需要用一手源码 / 官方文档闭环核实：</span>
+<ul style="margin:8px 0 0">
+<li>☐ <b>CANN 9.0 / 9.1 Ascend C 官方文档</b>：核实 MTE1 / MTE2 / MTE3 / FixPipe 在不同昇腾型号（910B / 910C / 950）上的真实数据通路差异。</li>
+<li>☐ <b>Ascend 950 URMA 规格与 API</b>：核实 <code>EID / Jetty / Doorbell / UMMU</code> 与 <code>RTP / CTP</code> 在公开/内部文档中的准确定义，以及 URMA 写入本地 GM 后是否可绕过 MTE。</li>
+<li>☐ <b>PyPTO <code>CommProtocol</code> 文档/源码</b>：核实 <code>Protocol</code>（<code>UB_MEM / URMA</code>）与物理层 <code>CommProtocol</code> 的分层定义及 <code>950PR/950DT</code> vs <code>A2/A3</code> 支持矩阵。</li>
+<li>☐ <b>HCCL 拓扑查询接口</b>：核实 <code>HcclRankGraphGetLayers</code> / <code>HcclRankGraphGetRanksByLayer</code> 的真实签名与返回结构，确认能否替代当前从 TP/EP 参数反推拓扑的做法。</li>
+<li>☐ <b>Google AI Mode 分享链接</b>（<code>share.google/aimode/jZCO0r9V9GtrVX8Cp</code>）：本轮因 Google reCAPTCHA 拦截未能自动抓取，待手动获取原文后补充核对。</li>
+</ul></div>
+
+</section>
+
 <footer><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px">
-  <span>灵衢 UnifiedBus 参考手册 · v0.5 · 为超节点交付工具链的设计打底</span>
+  <span>灵衢 UnifiedBus 参考手册 · v0.6 · 为超节点交付工具链的设计打底</span>
   <span style="font-family:var(--mono)">本文档为学习与讨论用途，非华为官方材料</span>
 </div></footer>
 

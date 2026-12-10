@@ -287,10 +287,10 @@ body {
     <div class="hero-actions">
       <a class="pill pill--primary" href="./">进入统一工作台</a>
       <a class="pill" href="./cube-cockpit.html">AI Infra 驾驶舱 v22</a>
-      <a class="pill" href="./combo-workbench/?v=291d7c6">组合工作台</a>
-      <a class="pill" href="./incident-canvas/?v=291d7c6">故障故事线画布</a>
+      <a class="pill" href="./combo-workbench/?v=3dd529e">组合工作台</a>
+      <a class="pill" href="./incident-canvas/?v=3dd529e">故障故事线画布</a>
       <a class="pill" href="./parallel-reference/">分布式训练参照系</a>
-      <a class="pill" href="./parallel-topology/atlas.html?v=291d7c6">并行拓扑 · 组合总图</a>
+      <a class="pill" href="./parallel-topology/atlas.html?v=3dd529e">并行拓扑 · 组合总图</a>
       <a class="pill" href="./patterns/net-slicing/pattern.html">并行拓扑 Pattern</a>
       <a class="pill" href="https://github.com/Cinnnnnnndy/hpc-topology-viewer" target="_blank" rel="noopener">GitHub 仓库</a>
     </div>
@@ -313,7 +313,7 @@ body {
      一步在构建产物 dist/launch.html 的「工作台 · 主线」组**最前面**插入它，并在顶栏补 pill。
      为什么在「工作台 · 主线」而且领头：它是台面、不是可嵌的 pattern——进来是用的，
      每张卡里装的才是别处那些 pattern 的成品页；后续的工作台组合都往它上面摞。
-     291d7c6 由该步替换成本分支短 SHA（链接带版本戳，分享出去不吃旧缓存）。
+     3dd529e 由该步替换成本分支短 SHA（链接带版本戳，分享出去不吃旧缓存）。
      为什么走叠加而不是直接改 launch.html：站点框架永远从 main 构建，本分支不进 main；
      代价是 main 或其他分支一发布，这张卡会暂时消失，重跑本分支 workflow 即可找回
      （与 /rubik/、/parallel-topology/ 等其它目录同一套约定，见 deploy.yml 头部注释）。
@@ -322,7 +322,7 @@ body {
      格头。台面**内部**是另一套语言（cube-cockpit 的 PTO token），两者不要混。 -->
         <article class="card">
           <div class="card-head">
-            <h3 class="card-title"><a href="./combo-workbench/?v=291d7c6">组合工作台 · 并行拓扑 × 微批次生命周期</a></h3>
+            <h3 class="card-title"><a href="./combo-workbench/?v=3dd529e">组合工作台 · 并行拓扑 × 微批次生命周期</a></h3>
             <div class="card-tags">
               <span class="tag tag--k-app">工作台</span>
               <span class="tag">三格 · 两条分隔条</span>
@@ -379,10 +379,10 @@ body {
           </div>
           <p class="card-desc">一块<strong>摞格子</strong>的应用台面（顶栏 + 舞台 + 底部抽屉，铺满视口自己不滚，视觉语言取自 pto-design-system 的 ide-frame：渐变光晕底、磨砂半透明面板、subtle 细描边），现在三格：舞台左是<strong>整网图</strong>、右是<strong>并行拓扑</strong>——**同一个 <span class="mono">/patterns/net-slicing/</span> 的两份配置**，左边不落 DP 那一刀（问「一张整网被切成什么」），右边五刀全落并进卡维度（问「切完之后落成 world 张卡」），一起回答<strong>空间</strong>；抽屉是<strong>微批次生命周期泳道</strong>（compute-graph-viewer 的上游拷贝，MB07 · step 18420），回答<strong>时间</strong>。每个 pattern 都<strong>原样嵌入、一个字没改</strong>——名字和控件由它们自己出，台面只负责编排：两条可拖的分隔条、抽屉的段控与收起、顶栏那颗月亮把外壳和三格的明暗一起换。两格的层选中<strong>双向联动</strong>：在任一格选中第 n 层，另一格就落一枚同样的搜索标签，把这一层涉及的卡点亮。台面状态（看哪个视图、左格多宽、抽屉多高、明暗）写进 URL，发出去的链接就是你现在那一屏。后续的工作台组合往这块台面上继续摞。</p>
           <div class="card-links">
-            <a class="lnk lnk--primary" href="./combo-workbench/?v=291d7c6">打开组合工作台<sup>°</sup></a>
-            <a class="lnk" href="./combo-workbench/?a=time&amp;b=pp2&amp;v=291d7c6">时间·流 × PP2 生命周期<sup>°</sup></a>
-            <a class="lnk" href="./combo-workbench/?a=solid&amp;b=l34&amp;v=291d7c6">交集腔 × L34 对象链<sup>°</sup></a>
-            <a class="lnk" href="./combo-workbench/swimlane.html?v=291d7c6">泳道图单独一页<sup>°</sup></a>
+            <a class="lnk lnk--primary" href="./combo-workbench/?v=3dd529e">打开组合工作台<sup>°</sup></a>
+            <a class="lnk" href="./combo-workbench/?a=time&amp;b=pp2&amp;v=3dd529e">时间·流 × PP2 生命周期<sup>°</sup></a>
+            <a class="lnk" href="./combo-workbench/?a=solid&amp;b=l34&amp;v=3dd529e">交集腔 × L34 对象链<sup>°</sup></a>
+            <a class="lnk" href="./combo-workbench/swimlane.html?v=3dd529e">泳道图单独一页<sup>°</sup></a>
             <a class="lnk" href="./combo-workbench-v1/index.html">旧版快照 v1<sup>°</sup></a>
             <a class="lnk" href="./combo-workbench-v2/index.html">新版快照 v2<sup>°</sup></a>
           </div>
@@ -403,12 +403,12 @@ body {
      一步把它插进构建产物 dist/launch.html 的「工作台 · 主线」组，并在顶栏补一枚 pill。
      为什么在「工作台 · 主线」：它是一块**台面**（进来是用的），不是拿去嵌的零件——
      与组合工作台同组，就排在它后面，因为它是那块台面的下一步形态。
-     291d7c6 由该步替换成本分支短 SHA（链接带版本戳，分享出去不吃旧缓存）。
+     3dd529e 由该步替换成本分支短 SHA（链接带版本戳，分享出去不吃旧缓存）。
      卡本身沿用 launch.html 的 .card / .pv-* class（这里是启动页的地盘，按启动页的样式走）；
      预览图画的是这一页自己的构图——中间一块大的，四周五块小的，五条连线接回中心。 -->
         <article class="card">
           <div class="card-head">
-            <h3 class="card-title"><a href="./incident-canvas/?v=291d7c6">故障故事线 · 无限画布</a></h3>
+            <h3 class="card-title"><a href="./incident-canvas/?v=3dd529e">故障故事线 · 无限画布</a></h3>
             <div class="card-tags">
               <span class="tag tag--k-app">工作台</span>
               <span class="tag">主视图 = 并行拓扑本体</span>
@@ -492,12 +492,12 @@ body {
             承载那一层的卡，并自报「L38 · 32 张卡 · 各持 1/16，无一张完整」。
             <span class="mono">?open=</span> 把「当时摊开了哪几格」也写进链接。</p>
           <div class="card-links">
-            <a class="lnk lnk--primary" href="./incident-canvas/?v=291d7c6">打开无限画布<sup>°</sup></a>
-            <a class="lnk" href="./incident-canvas/?g=problem-2&amp;e=p1-root&amp;ph=4&amp;open=story,event,mech,evidence&amp;v=291d7c6">Router FP8 溢出 · 路由塌缩机制<sup>°</sup></a>
-            <a class="lnk" href="./incident-canvas/?g=problem-2&amp;e=p1-spread&amp;ph=4&amp;open=story,event,mech,evidence&amp;v=291d7c6">2048 卡停摆 · 依赖链乘法<sup>°</sup></a>
-            <a class="lnk" href="./incident-canvas/?g=problem-1&amp;e=p2-oom&amp;ph=4&amp;r=1553&amp;open=story,event,mech,evidence,rank&amp;v=291d7c6">碎片 OOM · 连最大的洞也放不下<sup>°</sup></a>
-            <a class="lnk" href="./incident-canvas/?g=problem-2&amp;e=p1-a2a&amp;open=story,netgraph,swimlane,event,evidence&amp;v=291d7c6">整网 × 泳道 × 传播 一起摊开<sup>°</sup></a>
-            <a class="lnk" href="./incident-canvas/?g=problem-2&amp;e=p1-a2a&amp;open=story,board,evidence&amp;v=291d7c6">训推大盘 · 十条关键少数<sup>°</sup></a>
+            <a class="lnk lnk--primary" href="./incident-canvas/?v=3dd529e">打开无限画布<sup>°</sup></a>
+            <a class="lnk" href="./incident-canvas/?g=problem-2&amp;e=p1-root&amp;ph=4&amp;open=story,event,mech,evidence&amp;v=3dd529e">Router FP8 溢出 · 路由塌缩机制<sup>°</sup></a>
+            <a class="lnk" href="./incident-canvas/?g=problem-2&amp;e=p1-spread&amp;ph=4&amp;open=story,event,mech,evidence&amp;v=3dd529e">2048 卡停摆 · 依赖链乘法<sup>°</sup></a>
+            <a class="lnk" href="./incident-canvas/?g=problem-1&amp;e=p2-oom&amp;ph=4&amp;r=1553&amp;open=story,event,mech,evidence,rank&amp;v=3dd529e">碎片 OOM · 连最大的洞也放不下<sup>°</sup></a>
+            <a class="lnk" href="./incident-canvas/?g=problem-2&amp;e=p1-a2a&amp;open=story,netgraph,swimlane,event,evidence&amp;v=3dd529e">整网 × 泳道 × 传播 一起摊开<sup>°</sup></a>
+            <a class="lnk" href="./incident-canvas/?g=problem-2&amp;e=p1-a2a&amp;open=story,board,evidence&amp;v=3dd529e">训推大盘 · 十条关键少数<sup>°</sup></a>
             <a class="lnk" href="./patterns/incident-canvas/pattern.html">规范入口 · pattern.json<sup>°</sup></a>
           </div>
           <div class="card-src">
@@ -855,7 +855,7 @@ body {
 <!-- © 2026 王欣迪 (Cindy_wxd) · SPDX-License-Identifier: Apache-2.0 -->
 <!-- 工作台总页面里代表 /patterns/net-slicing/ 的那张卡（「独立迭代 Pattern」组末尾）。
      本文件不是独立页面，是一个 HTML 片段：deploy.yml 的「Overlay 并行拓扑卡片」一步
-     把它插进构建产物 dist/launch.html。291d7c6 由该步替换成本分支短 SHA。
+     把它插进构建产物 dist/launch.html。3dd529e 由该步替换成本分支短 SHA。
      它与 launch-card.html 是**同一份实现的两种交付**：那张卡领的是应用形态
      （/parallel-topology/demo.html，五视图五图层，进来是用的），这张卡领的是把
      「整网切分」那一屏单拎出来的自包含 pattern——全屏画布、一条链接即一屏状态、
@@ -1159,11 +1159,11 @@ body {
 <!-- 工作台总页面里「组合总图」自己那张卡（片段，不是独立页面）。
      deploy.yml 的「Overlay 并行拓扑卡片」一步把它插到「参照系 · 文档与研究报告」组的
      **最前面**——它是整族组件的地图，该领这一组的头；另一张 launch-card.html 是
-     Demo 本体的卡，插在「独立迭代 Pattern」组末尾。291d7c6 由该步替换成短 SHA。
+     Demo 本体的卡，插在「独立迭代 Pattern」组末尾。3dd529e 由该步替换成短 SHA。
      缩略图画的就是这页的主张：6 把刀塌缩到 4 根轴（EP/ETP 无轴），下面四段各司其职。 -->
         <article class="card">
           <div class="card-head">
-            <h3 class="card-title"><a href="./parallel-topology/atlas.html?v=291d7c6">并行拓扑 · 组合总图</a></h3>
+            <h3 class="card-title"><a href="./parallel-topology/atlas.html?v=3dd529e">并行拓扑 · 组合总图</a></h3>
             <div class="card-tags">
               <span class="tag tag--k-doc">框架</span>
               <span class="tag">哪个问题谁来答</span>
@@ -1232,9 +1232,9 @@ body {
           </div>
           <p class="card-desc">仓库里已有一族组件各答一个问题——缺的从来不是又一张图，是一句「<strong>哪个问题该看哪张图</strong>」。这页是<strong>路由表</strong>，按 <strong>A 刀对整网 / B 刀对卡空间 / C 映射 / D 时间</strong> 四段把逻辑魔方、rank 卡、纠正版 rank-deck、训练语义 sidecar、pp-pipeline 与 Demo 五视图各归其位，并点明那条不对称：<strong>刀有 6 把，卡空间只有 4 根轴</strong>（EP/ETP 没有自己的轴）——rank 数算错、以为一张卡装缩小的整网、以为加 DP 能省显存，三个老 bug 同一个根源。配置与选中卡沿深链传下去；带不住状态的组件如实标注，缺口单独成段。</p>
           <div class="card-links">
-            <a class="lnk lnk--primary" href="./parallel-topology/cockpit.html?v=291d7c6">打开驾驶舱（组件真挂载）<sup>°</sup></a>
-            <a class="lnk" href="./parallel-topology/atlas.html?v=291d7c6">组合总图（路由表）<sup>°</sup></a>
-            <a class="lnk" href="./parallel-topology/atlas.html?preset=pangu&amp;sel=0&amp;v=291d7c6">盘古 4000 卡视角<sup>°</sup></a>
+            <a class="lnk lnk--primary" href="./parallel-topology/cockpit.html?v=3dd529e">打开驾驶舱（组件真挂载）<sup>°</sup></a>
+            <a class="lnk" href="./parallel-topology/atlas.html?v=3dd529e">组合总图（路由表）<sup>°</sup></a>
+            <a class="lnk" href="./parallel-topology/atlas.html?preset=pangu&amp;sel=0&amp;v=3dd529e">盘古 4000 卡视角<sup>°</sup></a>
             <a class="lnk" href="./parallel-topology/">目录页<sup>°</sup></a>
           </div>
           <div class="card-src">
@@ -1793,14 +1793,14 @@ body {
      为什么在主线而不在 Pattern 组：这一套是应用形态——五视图、五图层、URL 即状态，
      进来是用的，不是拿去嵌的；可嵌的那一屏已经单独抽成 /patterns/net-slicing/，
      由 launch-card-net-slicing.html 那张卡领在 Pattern 组里。
-     291d7c6 由该步替换成本分支短 SHA（链接带版本戳，分享出去不吃旧缓存）。
+     3dd529e 由该步替换成本分支短 SHA（链接带版本戳，分享出去不吃旧缓存）。
      为什么走叠加而不是直接改 launch.html：站点框架永远从 main 构建，本分支不进 main；
      代价是 main 或其他分支一发布，这张卡会暂时消失，重跑本分支 workflow 即可找回
      （与 /rubik/、/rank-card/ 等其它 pattern 目录同一套约定，见 deploy.yml 头部注释）。
      视觉语言沿用 launch.html 的 .card / .pv-* class，配色取 demo 的维度签名色。 -->
         <article class="card">
           <div class="card-head">
-            <h3 class="card-title"><a href="./parallel-topology/demo.html?v=291d7c6">并行拓扑 · 刀序切分链</a></h3>
+            <h3 class="card-title"><a href="./parallel-topology/demo.html?v=3dd529e">并行拓扑 · 刀序切分链</a></h3>
             <div class="card-tags">
               <span class="tag tag--k-app">工作台</span>
               <span class="tag">五刀 TP·CP·PP·DP·EP</span>
@@ -1858,10 +1858,10 @@ body {
           </div>
           <p class="card-desc">五把刀按<strong>嵌套序</strong>串成一条链：DP 复印整网（等大成叠，不省显存）→ PP 切层段（面积守恒）→ 放大到算子级 → TP 锯片 / EP 分桶；输入侧 DP 真切样本 → CP 因果双段。末端交集 = 一张卡装的全部字节。<strong>决策序反向</strong>（§11 ①TP…⑤DP）——刀越深、通信越密、越先定、越贴机内。另有单维切分 / 合成卡阵 / 卡内解剖（层→算子→kernel→流）/ <strong>交集腔</strong>（权重体 ℓ×h×e 与激活体 ℓ×h×b×s 两只索引盒，三片刀面相交出这张卡的那一腔；DP 在权重体上没有轴 = A3 的几何证明）/ 时间·流五视图，URL 即状态，A1–A8 页内实时自检。</p>
           <div class="card-links">
-            <a class="lnk lnk--primary" href="./parallel-topology/atlas.html?v=291d7c6">组合总图（哪个问题谁来答）<sup>°</sup></a>
-            <a class="lnk" href="./parallel-topology/demo.html?view=chain&amp;v=291d7c6">刀序 · 切分链<sup>°</sup></a>
+            <a class="lnk lnk--primary" href="./parallel-topology/atlas.html?v=3dd529e">组合总图（哪个问题谁来答）<sup>°</sup></a>
+            <a class="lnk" href="./parallel-topology/demo.html?view=chain&amp;v=3dd529e">刀序 · 切分链<sup>°</sup></a>
             <a class="lnk" href="./patterns/net-slicing/pattern.html">并行拓扑 Pattern · 全屏画布<sup>°</sup></a>
-            <a class="lnk" href="./parallel-topology/demo.html?v=291d7c6">Demo 全部视图<sup>°</sup></a>
+            <a class="lnk" href="./parallel-topology/demo.html?v=3dd529e">Demo 全部视图<sup>°</sup></a>
             <a class="lnk" href="./parallel-topology/">目录页（参照系 / PRD / Demo）<sup>°</sup></a>
             <a class="lnk" href="./patterns/parallel-topology-demo/pattern.html">规范入口<sup>°</sup></a>
             <a class="lnk" href="./pto-ds/patterns/model-parallel-rank-deck/pattern.html">纠正版 rank-deck<sup>°</sup></a>

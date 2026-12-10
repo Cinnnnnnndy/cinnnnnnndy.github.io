@@ -19,25 +19,25 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <title>并行拓扑 · PRD Demo（应用形态）</title>
 <!-- PTO Design System：与逻辑魔方 / net-sharding 同一 token 层；缺失时以下所有 var() 均带回退值 -->
-<link rel="stylesheet" href="../vendor/pto-design-system/styles.css?v=291d7c6">
+<link rel="stylesheet" href="../vendor/pto-design-system/styles.css?v=3dd529e">
 <!-- 真数据层（缺失时本页自动退回内置口径，单文件打开仍可用）：
      · model-graphviz/graph.js   —— openPangu 整网图：55 个真节点（35 个算子 + 6 个通信算子）
      · net-sharding/pattern.js   —— createModel() 是**纯数据层**（它自己的契约写明无 DOM/无渲染），
        带一张手工标注的 SHARD 表：每个节点被哪把刀沿哪根张量轴切、为什么、是否 partial、
        通信原语把分片状态从什么搬到什么。shardOfNode(id, rank) 还给出这张卡实际持有的区间。
      真图**没有 shape**，所以字节仍由配置算——算子行的宽度按类别权重，不冒充字节。 -->
-<script src="../vendor/model-graphviz/graph.js?v=291d7c6"></script>
-<script src="../vendor/net-sharding/pattern.js?v=291d7c6"></script>
+<script src="../vendor/model-graphviz/graph.js?v=3dd529e"></script>
+<script src="../vendor/net-sharding/pattern.js?v=3dd529e"></script>
 <!-- 正视/侧视**不再嵌 sidecar**：这两张图改由本页自己的 SVG 渲染器重画（frontScene /
      sideScene），画的仍是同一份 OPENPANGU_GRAPH 真图 + net-sharding 真切分表——内容
      与 model-architecture-training-sidecar 那两张一致，但少了 3 份 vendor 脚本、每格
      5,686 个 DOM 节点的挂载，以及 fit/clone 那一整条时序链（正是「嵌入导致加载问题」
      的来源）。3d-deck / training-sidecar 的 css+js 因此不再引入。 -->
-<link rel="stylesheet" href="../vendor/pto-tokens/foundation.css?v=291d7c6">
-<link rel="stylesheet" href="../vendor/pto-tokens/semantic.css?v=291d7c6">
-<link rel="stylesheet" href="../vendor/pto-tokens/components.css?v=291d7c6">
-<link rel="stylesheet" href="../vendor/pto-design-system/css/style.css?v=291d7c6">
-<link rel="stylesheet" href="../vendor/rubik-cube/pattern.css?v=291d7c6">
+<link rel="stylesheet" href="../vendor/pto-tokens/foundation.css?v=3dd529e">
+<link rel="stylesheet" href="../vendor/pto-tokens/semantic.css?v=3dd529e">
+<link rel="stylesheet" href="../vendor/pto-tokens/components.css?v=3dd529e">
+<link rel="stylesheet" href="../vendor/pto-design-system/css/style.css?v=3dd529e">
+<link rel="stylesheet" href="../vendor/rubik-cube/pattern.css?v=3dd529e">
 <style>
 /* ════════════════════════════════════════════════════════════════════
    parallel-topology demo —— PRD 的应用形态呈现（参照逻辑魔方 pattern 的壳）。
@@ -10496,8 +10496,8 @@ function ensureRubik(cb){
   if(window.PtoRubikCubePattern && window.THREE) return cb();
   if(rubikBusy) return;
   rubikBusy = true;
-  loadOnce('../vendor/three-r128.min.js?v=291d7c6', function(){
-    loadOnce('../vendor/rubik-cube/pattern.js?v=291d7c6', function(){ rubikBusy = false; cb(); });
+  loadOnce('../vendor/three-r128.min.js?v=3dd529e', function(){
+    loadOnce('../vendor/rubik-cube/pattern.js?v=3dd529e', function(){ rubikBusy = false; cb(); });
   });
 }
 function renderRubik(D){
