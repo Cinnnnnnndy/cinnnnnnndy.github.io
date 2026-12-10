@@ -6,13 +6,16 @@
     "sa-grad-1 ~ sa-grad-8 严格限定用于 Subagent 角色、子任务卡片与多智能体监控面板，严禁用于文件芯片（.md/.ts/.json）或普通菜单/按钮。",
     "同一页面内相同文件后缀（如 .md / .ts / .json）必须统一使用同一个图标 ID，禁止混用不同颜色或不同套系的同后缀图标。",
     "MCP & Skills / 插件 / 补丁类操作严禁使用 nu-nodes-homefolder（房子图标），必须使用 hm-ic-ide-skill / nu-nodes-plugin / nu-vcs-patch。",
-    "消息操作栏的「复制」必须使用 hm-ic-ide-copy 或 nu-general-copy，严禁误用 add/plus 类新建图标。"
+    "消息操作栏的「复制」必须使用 hm-ic-ide-copy 或 nu-general-copy，严禁误用 add/plus 类新建图标。",
+    "设备选择器 / 真机 / Device Box 严禁使用 hm-ic-ide-设备（该图标为带 OH 与绿点的 OpenHarmony 徽标），必须使用 hm-ic-ide-设备运行；运行目标 Entry 模块使用 hm-工具栏-ic-ide-application。"
   ],
   "groups": [
     {
       "id": "toolbar",
       "title": "顶栏与运行工具栏",
       "slots": [
+        { "slot": "toolbar.device", "label": "设备选择器 / Device Box", "harmony": "hm-ic-ide-设备运行", "pcMac": "hm-ic-ide-设备运行", "usage": "顶栏真机/模拟器选择器、Device Box 入口（严禁用带 OH 徽标的 hm-ic-ide-设备）" },
+        { "slot": "toolbar.module", "label": "运行模块 / Entry", "harmony": "hm-工具栏-ic-ide-application", "pcMac": "nu-nodes-module", "usage": "顶栏 Entry / HAP 运行目标选择" },
         { "slot": "toolbar.run", "label": "运行 / 启动", "harmony": "hm-工具栏-ic-ide-play", "pcMac": "nu-general-actions-playback", "usage": "顶部工具栏 Run 按钮、运行配置" },
         { "slot": "toolbar.debug", "label": "调试", "harmony": "hm-工具栏-ic-ide-debug", "pcMac": "nu-toolwindow-debug", "usage": "顶部工具栏 Debug 按钮、调试窗口" },
         { "slot": "toolbar.stop", "label": "停止", "harmony": "hm-工具栏-stop", "pcMac": "nu-run-stop", "usage": "停止运行、停止 AI 生成" },

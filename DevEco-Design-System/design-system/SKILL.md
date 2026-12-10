@@ -9,11 +9,15 @@ description: 使用 DevEco 双设计系统（鸿蒙原生端 HarmonyOS NEXT HDes
 
 ## 必读顺序（AI 建模前必须先读）
 
-1. **本文件 (`design-system/SKILL.md`)**：两套系统归属、铁律、标准页面脚手架与自动化门禁脚本。
-2. **[scaffolds/scaffolds.json](scaffolds/scaffolds.json)**：12 套源自 Pixso 原稿的页面级脚手架（整窗：`S1` IDE 主工作台 / `S2` AI Agent 会话工作台 / `S5` 欢迎页；分屏：`S10` 代码+预览左右分屏 / `S11` Diff 对比分屏 / `S12` 上下诊断分屏；弹窗：`S3` 双栏设置弹窗 / `S6` 标准表单弹窗 / `S7` 危险告警弹窗；抽屉与面板：`S4` 无顶栏工具窗 / `S8` 右侧滑出抽屉 / `S9` 全局命令面板）——**写任何页面、分屏或弹层前必须先选脚手架，严禁从零手拼布局**。
-3. **[icons/manifest.json](icons/manifest.json)** & **[icons/sprite.svg](icons/sprite.svg)**：995 个 `icon.pix` 原生 SVG 图标（零重绘 + CSS Token 绑定）。
-4. **[references/quick-reference.md](references/quick-reference.md)**：`data-system`、`data-theme`、22 个核心组件 `.de-*` class 与 Token 速查。
-5. **[preview/index.html](preview/index.html)**：一页总览（含全量色卡、995 图标库 `#icons`、5 套页面脚手架 `#scaffolds`、双系统工作台 `#specimens`、组件文档 `#components` 与 6 组 Pixso 原稿对照 `#compare`）。
+> **推荐轻量入口（总上下文 ≤ 45 KB）**：无需全量吞读本手册（38KB）与 `scaffolds.json`（36KB）。优先读取 **[AGENTS.md](AGENTS.md)** → **[ai/rules.compact.md](ai/rules.compact.md)** → 对应的 **1 个 [ai/bundles/\<task\>.md](ai/bundles)**（含脚手架、组件白名单、图标槽位、专属排坑与 Gold Example）；仅当遇到任务包未覆盖的特殊边界时，再查阅本全量深度参考手册。
+>
+> **源码同步**：若改动 `tokens/*.css`、`scaffolds/scaffolds.json`、`icons/semantic-map.json`、`ai/gotchas.json` 或 `ai/tasks.json`，完成后必须运行 `node design-system/scripts/build-ai-harness.js` 同步刷新生成产物。
+
+1. **[AGENTS.md](AGENTS.md) & [ai/rules.compact.md](ai/rules.compact.md)**：意图路由表、全局紧凑铁律与高频排坑速查（也可直接查阅本文件 `design-system/SKILL.md` 全量参考）。
+2. **[scaffolds/scaffolds.json](scaffolds/scaffolds.json)**（已按场景切分进 `ai/bundles/*.md`）：12 套源自 Pixso 原稿的页面级脚手架（整窗：`S1` IDE 主工作台 / `S2` AI Agent 会话工作台 / `S5` 欢迎页；分屏：`S10` 代码+预览左右分屏 / `S11` Diff 对比分屏 / `S12` 上下诊断分屏；弹窗：`S3` 双栏设置弹窗 / `S6` 标准表单弹窗 / `S7` 危险告警弹窗；抽屉与面板：`S4` 无顶栏工具窗 / `S8` 右侧滑出抽屉 / `S9` 全局命令面板）——**写任何页面、分屏或弹层前必须先选脚手架，严禁从零手拼布局**。
+3. **[icons/semantic-map.json](icons/semantic-map.json)** & **[icons/manifest.json](icons/manifest.json)** & **[icons/sprite.svg](icons/sprite.svg)**：1007 个 `icon.pix` 原生 SVG 图标（零重绘 + CSS Token 绑定，按槽位精确取用）。
+4. **[ai/catalog.json](ai/catalog.json) & [references/quick-reference.md](references/quick-reference.md)**：`data-system`、`data-theme`、全部 `.de-*` 类名与状态属性字典、Token 速查。
+5. **[preview/index.html](preview/index.html)**：一页总览（含全量色卡、图标库 `#icons`、页面脚手架 `#scaffolds`、双系统工作台 `#specimens`、组件文档 `#components` 与 6 组 Pixso 原稿对照 `#compare`）。
 
 ---
 
@@ -198,7 +202,7 @@ description: 使用 DevEco 双设计系统（鸿蒙原生端 HarmonyOS NEXT HDes
 ```bash
 node design-system/scripts/verify-fidelity.js <你的页面路径.html>
 ```
-该脚本会自动拦截（14 项硬门禁）：
+该脚本会自动拦截（25 项硬门禁）：
 1. 未引入 `tokens/index.css` 或缺失 `data-system` / `data-theme` 声明；
 2. 误用 `Inter` 字体或引用了不存在的 `--*` CSS 变量；
 3. `.de-*` 组件上硬编码了私有 HEX 颜色，或误把鸿蒙 8 位 `AARRGGBB` 当 CSS 颜色；
@@ -208,7 +212,20 @@ node design-system/scripts/verify-fidelity.js <你的页面路径.html>
 7. 系统切换按钮顺序颠倒（必须左鸿蒙、右 PC/Mac）；
 8. `<style>` 中出现未限域的裸 `footer`/`header`/`hr` 穿透规则，或 `inline-grid` 缺少 `line-height: 1` 导致小徽标下溢错位；
 9. `.de-svg-icon` 写死 `color: var(--icon)` 导致反色按钮内图标变灰；
-10. 带 `.de-titlebar` 的标准窗口误加 `.de-studio` 导致顶栏被挤到左侧，或将 `.de-nav__label` 错用于会话条目内。
+10. 带 `.de-titlebar` 的标准窗口误加 `.de-studio` 导致顶栏被挤到左侧，或将 `.de-nav__label` 错用于会话条目内；
+11. 卡片/提示块/Callout 使用禁止的左侧加粗彩色竖条（`border-left: >=3px solid ...`）；
+12. `components.css` 内 `inline-grid` 缺 `line-height: 1`、`.de-svg-icon` 破坏继承、或 `.de-stripe__group` 缺少 `align-items: center`；
+13. 语义图标槽位违规（`sa-grad-*` 外溢到文件芯片、`nu-nodes-homefolder` 误用于 MCP/Skill/Patch、`add` 误用于复制）；
+14. **未定义 `.de-*` 伪造类名拦截（Rule 16）**：所有 `class="de-*"` 必须真实存在于 `tokens/components.css` / `tokens/ai.css` / `chrome.css` 或页内 `<style>`，严禁凭记忆编造类名（如 `.de-diff-row`）；
+15. **`.de-dot-status` 属性校验（Rule 17）**：必须使用 `data-tone="warn|success|error"`，严禁误用 `data-state=`；
+16. **同色系蓝底蓝字低对比度拦截（Rule 18）**：禁止同一规则同时写 `var(--surface-selected)` 背景与 `color: var(--color-info)` 蓝字；
+17. **鸿蒙版 `--border-control` 透明边框预警（Rule 19）**：`data-system="harmony"` 下 `--border-control` 为 `transparent`，自定义卡片/设备外框严禁依赖 `--border-control` 描边，必须改用 `var(--line)` 或 `var(--text-tertiary)`；
+18. **`.de-stripe__group` 居中审计（Rule 20）**：保障 44px 侧边工具条内按钮严格水平居中，禁止贴左错位；
+19. **Session 新建入口规范拦截（Rule 21）**：侧栏「新建会话 / New Conversation」严禁用 `.de-button--secondary`，必须使用 `.de-session-sidebar__new`；
+20. **侧栏多筛选器单行与宽度规范拦截（Rule 22）**：侧栏内 ≥ 4 项筛选器严禁用 `.de-chip-row` 折行，必须改用单行等宽 `.de-segmented.de-segmented--full`；鸿蒙侧栏宽建议 `300px`；
+21. **`.de-splitter` 1px 细线分割线规范拦截（Rule 23）**：`.de-splitter` / `.de-splitter--h` 视觉实线厚度必须 ≤ `2px`（推荐 `1px` 配 `::after` 7px 透明拖拽热区），禁止直接使用 `width: 4px` / `height: 4px` 实色粗灰条；
+22. **`.de-composer__ctx` 内置与工具条防折行拦截（Rule 24）**：使用 `.de-composer` 时上下文芯片栏（`.de-composer__ctx`）必须内置于输入框顶部，严禁在外部堆叠 `.nx-ctx-bar`，底部栏按单行不折行排布。
+23. **Session 相对时间禁秒与单层焦点框拦截（Rule 25）**：Session 列表（`.nx-sess-row__time` / `.de-nav__meta`）严禁出现 `\d+s` 读秒（须使用 7 档梯度：`now` / `Xm` / `Xh` / `Xd` / `MM/DD` / `YYYY/MM`）；`.de-composer__input:focus-visible` 严禁残留 `box-shadow` 引发双层蓝框；模型入口禁错用 `#hm-ic-ide-3d`。
 
 ### 第二步：浏览器实测与深浅双主题走查
 1. 在浏览器中打开页面，分别切换 `data-theme="dark"` 与 `data-theme="light"`（以及 `data-system="harmony"` 与 `data-system="pc-mac"`）。
@@ -267,6 +284,7 @@ node design-system/scripts/verify-fidelity.js <你的页面路径.html>
 | :--- | :--- | :--- | :--- | :--- |
 | 顶栏工具 | 运行 / 调试 / 停止 | `hm-工具栏-ic-ide-play` / `hm-工具栏-ic-ide-debug` / `hm-工具栏-stop` | `nu-general-actions-playback` / `nu-toolwindow-debug` / `nu-run-stop` | 勿用普通箭头替代 Run |
 | 顶栏工具 | 构建 / 搜索 / 设置 / 分支 | `hm-工具栏-ic-ide-build` / `hm-工具栏-ic-ide-search` / `hm-工具栏-ic-ide-set` / `hm-工具栏-ic-ide-git` | `nu-toolwindow-build` / `nu-general-search` / `nu-general-settings` / `nu-vcs-branch` | 设置必用齿轮 |
+| 顶栏与设备 | 设备选择器 / 运行模块 Entry | `hm-ic-ide-设备运行` / `hm-工具栏-ic-ide-application` | `hm-ic-ide-设备运行` / `nu-nodes-module` | **严禁用 `hm-ic-ide-设备`（OH 绿点徽标）充当真机或 Device Box 图标** |
 | 左侧边栏 | AI 入口 / 文件树 / Git / 终端 | `hm-工具栏-ic-ide-chat` / `hm-工具栏-ic-ide-folder` / `hm-工具栏-ic-ide-git` / `hm-工具栏-ic-ide-terminal` | `nu-general-tool-windows-aiassistanttoolwindow` / `nu-toolwindow-project` / `nu-toolwindow-vcs` / `nu-toolwindow-terminal` | 保持单栏风格一致 |
 | 左侧边栏 | Models / MCP & Skills / 历史 | `hm-ic-ide-ai填充` / `hm-ic-ide-skill` / `hm-ic-ide-history` | `nu-toolwindow-spark` / `nu-nodes-plugin` / `nu-general-history` | **严禁用 `nu-nodes-homefolder`（房子）充当 MCP/Skills** |
 | 文件类型 | `.ets` / `.md` / `.ts` / `.json` | `hm-文件类型-树结构-arkts` / `nu-filetypes-markdown` / `nu-filetypes-javascript` / `hm-文件类型-树结构-json` | `hm-文件类型-树结构-arkts` / `nu-filetypes-markdown` / `nu-filetypes-javascript` / `nu-filetypes-json` | **同页同后缀必须唯一，严禁用 `sa-grad-*` 充当文件图标** |
@@ -275,8 +293,46 @@ node design-system/scripts/verify-fidelity.js <你的页面路径.html>
 | 状态与时间 | 完成 / 警告 / 失败 / 耗时 | `hm-ic-ide-ok` / `hm-ic-ide-warning` / `hm-ic-ide-fail` / `hm-调优-ic-ide-time` | `nu-general-actions-checked` / `nu-nodes-warningintroduction` / `nu-nodes-errorintroduction` / `nu-general-tool-windows-toolwindowclock` | 耗时用时钟，勿混用 Token 进度环 |
 | 多智能体 | Subagent 角色与子任务 | `sa-grad-1` ~ `sa-grad-8` | `sa-grad-1` ~ `sa-grad-8` | **严禁外溢到普通文件芯片或非 Subagent 按钮** |
 
-**图标防错 4 条硬红线（已接入 `verify-fidelity.js` 自动拦截）**：
+**图标防错 5 条硬红线（已接入 `verify-fidelity.js` 自动拦截）**：
 1. `sa-grad-1..8` 仅允许用于 Subagent 角色菜单、子任务监控卡与编排条，禁止贴在 `.md`/`.ts`/`.json` 文件芯片旁；
 2. 同一页面内相同扩展名文件（如多个 `.md` 页签）必须使用同一个图标 ID，禁止同后缀混色；
 3. `nu-nodes-homefolder`（小房子）禁止出现在 `MCP`、`Skills`、`补丁`、`Patch`、`插件` 等非首页/非用户目录按钮中；
-4. 「复制」按钮禁止使用 `add`/`plus` 类图标，必须使用 `hm-ic-ide-copy` 或 `nu-general-copy`。
+4. 「复制」按钮禁止使用 `add`/`plus` 类图标，必须使用 `hm-ic-ide-copy` 或 `nu-general-copy`；
+5. 设备选择器 / 真机 / Device Box 禁止使用 `hm-ic-ide-设备`（OH 绿点徽标），必须使用 `hm-ic-ide-设备运行`，运行模块 Entry 使用 `hm-工具栏-ic-ide-application`。
+
+---
+
+## 十二、鸿蒙版（HDesign 2.0）实测防错与迭代式 Harness 规范
+
+基于真实浏览器渲染走查与 `design-system/compare/frames/harmony-ide-light.jpg` / `tabs.jpg` 原稿对照，将以下 5 类高频渲染陷阱固化为可自动校验的工程 Harness：
+
+1. **`.de-stripe`（44px）与 `.de-stripe__group` 居中铁律**：
+   - 鸿蒙侧边活动条宽 `44px`，内含 `32×32px` 图标按钮（`.de-icon-button--m`）。包裹分组容器 `.de-stripe__group` 必须 `width: 100%; display: flex; flex-direction: column; align-items: center;`，禁止未定义 `.de-stripe__group` 直接套用导致默认块级左对齐贴边。
+2. **鸿蒙 `--border-control: transparent` 透明边框陷阱**：
+   - HDesign 2.0 语义中 `--border-control` 为 `transparent`（输入框靠 5%/10% 叠灰底区分）。因此自定义卡片、真机外壳、代码批注框、泳道 Slice 及 `.de-composer` 在 `data-system="harmony"` 下**严禁依赖 `var(--border-control)` 充当可见外框**，必须显式使用 `var(--line)`（10% 分割线）或 `var(--text-tertiary)`。
+3. **杜绝蓝底蓝字低对比度（`--surface-selected` × `--color-info`）**：
+   - `--surface-selected` 在鸿蒙下是 40% 透明品牌蓝。自定义上下文芯片（如 `.nx-ctx-chip`）、激活卡片或选中组件节点**严禁**同时写 `background: var(--surface-selected)` 与 `color: var(--color-info)`；普通引用芯片走 `var(--surface-chip)` + `1px solid var(--line)` + `var(--text-primary)`，选中态走 `var(--surface-banner-info)` + `var(--border-focus)` + `var(--text-primary)`（或 `--surface-selected` + `var(--text-on-selected)`）。
+4. **严禁伪造 `.de-*` 类名与错用状态属性**：
+   - 任何设计系统组件必须核对 `tokens/components.css` 真实定义（如状态点 `.de-dot-status` 使用 `data-tone="warn|success|error"`，而非 `data-state=`）；自定义业务布局类名一律使用 demo 专属前缀（如 `.nx-*`），绝不用 `.de-*` 编造未定义类。
+5. **鸿蒙 16vp/14vp 字阶空间与原稿对齐基准**：
+   - 鸿蒙正文 `16vp`、次级 `14vp` 比 NewUI `13px` 更舒展：左侧 `.de-nav` 推荐宽度 `300px`；顶部标题栏 `.de-titlebar`（`44px`）中部设备与运行胶囊需置于柔和底框内；右侧多页签栏（`28px` 胶囊 `r=6px`）控制页签短标题，确保常规视口下完整可见不截断。
+6. **Session 侧栏复合组件规范（严禁手拼 `.de-button--secondary` 与折行芯片）**：
+   - 侧栏新建会话入口必须使用 `.de-session-sidebar__new`（中性 `--surface-field` 底色 + `--text-primary` + `r=4px` + 右侧 `<kbd class="de-kbd">⌘N</kbd>`），严禁用鸿蒙蓝字次按钮 `.de-button--secondary`；
+   - 4 项及以上的会话状态筛选器（`全部 / 待确认 / 运行中 / 已完成`）必须使用 `.de-segmented.de-segmented--full` 单行均分，严禁用 `.de-chip-row` 折成两行；分组头用 `.de-session-sidebar__label`。
+7. **`.de-splitter` 1px 细线 + 透明拖拽热区，与样式缓存刷新约定**：
+   - `.de-splitter` / `.de-splitter--h` 视觉必须为 `1px` `var(--line)` 细线，并通过 `::after { inset: 0 -3px }`（横向 `-3px 0`）扩展 `7px` 拖拽热区，禁止把分隔线本体设为 `4px` 实色粗条；
+   - 每次改动 `design-system/tokens/*.css` 后，必须同步递增 `tokens/index.css`（及引用页 `<link>`）的 `?v=YYYYMMDDx` 版本号，并在本地预览服务附加 `Cache-Control: no-store`，防止浏览器磁盘缓存导致修复未生效。
+8. **`.de-composer` 上下文芯片内置与底部栏单行护栏**：
+   - 上下文芯片区必须使用 `.de-composer__ctx` 放在 `.de-composer` **内部首行**（位于 `<textarea>` 上方），严禁在 `.de-composer` 外部上方拼 `.nx-ctx-bar`；
+   - 芯片文本设 `max-width` + 单行省略，`.de-composer__bar` 设为 `flex-wrap: nowrap`，窄列下左侧紧凑容纳模式/模型/Token 环，防止底部栏折成两行或截断。
+9. **四栏响应式、时间去秒与单行 Tab 规范（[`references/layout-responsive-rules.md`](references/layout-responsive-rules.md)）**：
+   - 精简 Sessions 侧栏默认 `248px`（拖拽下限 `180px`，`<216px` 隐藏时间，`<150px` 磁吸收起），`≤1199px` 右栏展开时左栏切浮层抽屉、`<960px` 左右互为互斥浮层；
+   - 右栏收起时必须重置 `.nx-center` 内联 `flex` 并配合 `.nx-right-stripe { margin-left: auto; }`；代码区 Tab 必须单行配 `+N ▾` 溢出弹窗；Session 行尾时间严禁读秒（`\d+s`）；`.de-composer__input:focus-visible` 须 `box-shadow: none`。
+
+### 四步迭代式 Harness 闭环（每次交付必跑）
+```text
+Write（按 scaffolds.json + semantic-map.json 编写）
+  → Gate（node design-system/scripts/verify-fidelity.js 0 Error 0 Warning）
+  → Bundle（python3 site/tools/inline.py 打包且 missing []）
+  → Visual Feedback & Harness Update（浏览器深浅双主题走查发现新坑 → 先补 components.css + verify-fidelity.js + SKILL.md，再修页面）
+```

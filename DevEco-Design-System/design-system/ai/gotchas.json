@@ -1,0 +1,206 @@
+{
+  "version": "1.0.0",
+  "description": "DevEco 双设计系统高频视觉/结构/语义陷阱库（语法与 CSS 合法但渲染必错或违背 Pixso 原稿）",
+  "items": [
+    {
+      "id": "missing-root-attrs",
+      "title": "缺失 tokens/index.css 或根节点 data-system/data-theme 声明",
+      "severity": "error",
+      "scopes": ["global"],
+      "ruleRef": "Rule 1",
+      "bad": "<div class=\"de-window\">...</div>",
+      "good": "<link rel=\"stylesheet\" href=\"../design-system/tokens/index.css?v=20261202c\"><div data-system=\"harmony\" data-theme=\"dark\"><section class=\"de-window\">...</section></div>",
+      "why": "双系统所有视觉变量依赖容器节点显式声明 data-system (harmony|pc-mac) 与 data-theme (dark|light|light-contrast)。"
+    },
+    {
+      "id": "forbidden-inter-font",
+      "title": "误用 Inter / Helvetica 或缺失数字等宽",
+      "severity": "error",
+      "scopes": ["global"],
+      "ruleRef": "Rule 2",
+      "bad": "font-family: Inter, sans-serif;",
+      "good": "font-family: var(--font-ui); font-variant-numeric: tabular-nums; /* 代码用 var(--font-mono) */",
+      "why": "DevEco UI 字体必须走 --font-ui (HarmonyOS Sans SC)，代码走 --font-mono (JetBrains Mono)，耗时/Token/Diff 数字必须加 tabular-nums 防跳动。"
+    },
+    {
+      "id": "hardcoded-hex-and-aarrggbb",
+      "title": "硬编码 HEX 或把鸿蒙 8 位 AARRGGBB 当 CSS 颜色",
+      "severity": "error",
+      "scopes": ["global"],
+      "ruleRef": "Rule 5 / Rule 11",
+      "bad": "<div class=\"de-card\" style=\"color:#E5000000;background:#202224\">",
+      "good": "<div style=\"color:var(--text-primary);background:var(--surface-sidebar)\">",
+      "why": "CSS #RRGGBBAA 与鸿蒙 AARRGGBB 字节序相反，且硬编码 HEX 会破坏深浅双主题与双系统自动切换。"
+    },
+    {
+      "id": "no-hand-svg-or-emoji",
+      "title": "手绘 <svg><path> 或使用 Emoji/Unicode 伪图标",
+      "severity": "error",
+      "scopes": ["global"],
+      "ruleRef": "Rule 6 / Rule 7",
+      "bad": "<button>🔨 Build</button> 或 <svg viewBox=\"0 0 16 16\"><path d=\"...\"/></svg>",
+      "good": "<svg class=\"de-svg-icon\" aria-hidden=\"true\"><use href=\"../icons/sprite.svg#hm-工具栏-ic-ide-build\"/></svg>",
+      "why": "所有图标已从 icon.pix 无损提取为 1007 个 Token 化 SVG，手绘或用 Emoji 会破坏跨端一致性和双主题反色。"
+    },
+    {
+      "id": "no-fake-de-classes",
+      "title": "凭记忆编造未定义的 .de-* 类名",
+      "severity": "error",
+      "scopes": ["global"],
+      "ruleRef": "Rule 16",
+      "bad": "<div class=\"de-diff-row de-agent-card\">",
+      "good": "使用本任务包白名单中的真实 .de-* 类；自定义业务布局使用页面专属前缀（如 .nx-card）",
+      "why": "所有 .de-* 类名受 verify-fidelity.js 静态白名单校验，未在 tokens/*.css 定义的 .de-* 会直接报错拦截。"
+    },
+    {
+      "id": "svg-icon-inherit-color",
+      "title": ".de-svg-icon 必须保持 color: inherit",
+      "severity": "error",
+      "scopes": ["global"],
+      "ruleRef": "Rule 12",
+      "bad": ".de-svg-icon { color: var(--icon); }",
+      "good": ".de-svg-icon { color: inherit; } /* 由父按钮或外层语义类控制颜色 */",
+      "why": "写死 var(--icon) 会导致主按钮、蓝色激活态、深色顶栏内的图标无法自动反白或继承高亮色。"
+    },
+    {
+      "id": "inline-grid-line-height",
+      "title": "≤24px 小尺寸徽标/图标缺失 line-height: 1",
+      "severity": "error",
+      "scopes": ["global"],
+      "ruleRef": "Rule 10 / Rule 12",
+      "bad": ".nx-badge { display: inline-grid; place-items: center; height: 18px; }",
+      "good": ".nx-badge { display: inline-flex; align-items: center; justify-content: center; line-height: 1; height: 18px; }",
+      "why": "缺失 line-height: 1 会继承父级大行高，导致 ≤24px 的文件徽标或菜单图标垂直下溢贴底。"
+    },
+    {
+      "id": "no-bare-host-css-bleed",
+      "title": "宿主页面裸标签样式穿透与舞台背景反色",
+      "severity": "error",
+      "scopes": ["global"],
+      "ruleRef": "Rule 10",
+      "bad": "<style>footer { padding: 24px; border-top: 1px solid #ddd; }</style>",
+      "good": "<style>.doc-footer { padding: 24px; } .stage[data-theme] { background: var(--surface-window); }</style>",
+      "why": "裸 footer/header/hr 会穿透污染 .de-statusbar / .de-dialog__footer；预览舞台须用自身 var(--surface-window) 杜绝白底白字或黑底黑字。"
+    },
+    {
+      "id": "no-left-accent-border",
+      "title": "卡片/提示块/Callout 禁止左侧加粗彩色竖条",
+      "severity": "error",
+      "scopes": ["global"],
+      "ruleRef": "Rule 12",
+      "bad": ".nx-callout { border-left: 4px solid var(--color-info); border-radius: 0 6px 6px 0; }",
+      "good": ".de-banner / 1px 四边细描边均匀圆角 + 语义图标（仅过程树缩进用 1px var(--line) 引导线）",
+      "why": "DevEco 规范严禁 Notion/Bootstrap 风格的左直右圆粗彩条拼接提示卡，辅助微标统一 r=4px 无描边低饱和半透底。"
+    },
+    {
+      "id": "system-toggle-order",
+      "title": "双系统与主题切换控件顺序颠倒",
+      "severity": "error",
+      "scopes": ["global"],
+      "ruleRef": "Rule 8",
+      "bad": "左 data-set-system=\"pc-mac\"、右 data-set-system=\"harmony\"",
+      "good": "固定左 harmony（鸿蒙 2.0）、右 pc-mac（PC/Mac NewUI）；主题顺序固定 深色 → 浅色 → 高对比",
+      "why": "保证跨示例、跨文档页的双系统与主题切换空间记忆一致，不随默认卡片翻转位置。"
+    },
+    {
+      "id": "harmony-transparent-border-control",
+      "title": "鸿蒙模式下 --border-control 为 transparent 透明边框",
+      "severity": "warning",
+      "scopes": ["harmony", "ide-workbench", "ai-chat-agent", "dialog-settings", "split-diff", "tool-drawer"],
+      "ruleRef": "Rule 19",
+      "bad": ".nx-card { border: 1px solid var(--border-control); }",
+      "good": ".nx-card { border: 1px solid var(--line); } /* 或 var(--text-tertiary) */",
+      "why": "HDesign 2.0 中输入框靠 5%/10% 叠灰底区分而非描边，因此 --border-control 设为 transparent，自定义容器用它会丢失可见边框。"
+    },
+    {
+      "id": "blue-on-blue-low-contrast",
+      "title": "严禁 --surface-selected 蓝底配 --color-info 蓝字",
+      "severity": "error",
+      "scopes": ["harmony", "ide-workbench", "ai-chat-agent"],
+      "ruleRef": "Rule 18",
+      "bad": ".nx-chip.active { background: var(--surface-selected); color: var(--color-info); }",
+      "good": "background: var(--surface-banner-info); border: 1px solid var(--border-focus); color: var(--text-primary); /* 或 --surface-selected + --text-on-selected */",
+      "why": "鸿蒙下 --surface-selected 为 40% 透明品牌蓝，再配 --color-info 蓝字会产生同色系低对比度不可读问题。"
+    },
+    {
+      "id": "dot-status-data-tone",
+      "title": ".de-dot-status 必须用 data-tone 而非 data-state",
+      "severity": "error",
+      "scopes": ["ai-chat-agent", "ide-workbench"],
+      "ruleRef": "Rule 17",
+      "bad": "<span class=\"de-dot-status\" data-state=\"warn\"></span>",
+      "good": "<span class=\"de-dot-status\" data-tone=\"warn\"></span> <!-- warn | success | error -->",
+      "why": "tokens/components.css 仅匹配 [data-tone=\"warn|success|error\"]，写 data-state 会退化为无色默认灰点。"
+    },
+    {
+      "id": "studio-titlebar-mutex",
+      "title": "含 .de-titlebar 的标准窗口严禁叠加 .de-studio",
+      "severity": "error",
+      "scopes": ["ide-workbench", "ai-chat-agent", "tool-drawer"],
+      "ruleRef": "Rule 13",
+      "bad": "<section class=\"de-window de-studio\"><header class=\"de-titlebar\">...</header>...</section>",
+      "good": "含顶栏用 <section class=\"de-window\">；仅 S4 无顶栏纯横向工具窗用 <section class=\"de-window de-studio\">",
+      "why": ".de-studio 会将主容器设为 flex-direction: row，导致顶栏被横向挤压到窗口最左侧。"
+    },
+    {
+      "id": "nav-label-not-interactive",
+      "title": ".de-nav__label 仅作分组头，严禁放进可点击条目",
+      "severity": "error",
+      "scopes": ["ide-workbench", "ai-chat-agent", "dialog-settings", "tool-drawer"],
+      "ruleRef": "Rule 14",
+      "bad": "<button class=\"de-nav__item\"><span class=\"de-nav__label\">会话标题</span></button>",
+      "good": "<div class=\"de-nav__label\">Today</div><button class=\"de-nav__item\"><span class=\"de-nav__text\">会话标题</span></button>",
+      "why": ".de-nav__label 是 11–12px 非交互分组标签，混入可点击条目会破坏排版层级与单行省略截断。"
+    },
+    {
+      "id": "icon-semantic-slot-redlines",
+      "title": "五大图标语义槽位防错红线（禁止词根盲猜）",
+      "severity": "error",
+      "scopes": ["ide-workbench", "ai-chat-agent", "split-diff"],
+      "ruleRef": "Rule 15",
+      "bad": "文件芯片用 #sa-grad-1；MCP/Patch 用 #nu-nodes-homefolder；复制用 #add；真机用 #hm-ic-ide-设备",
+      "good": "Subagent 专属 #sa-grad-1..8；MCP 用 #hm-ic-ide-skill/#nu-nodes-plugin；复制用 #hm-ic-ide-copy/#nu-general-copy；真机用 #hm-ic-ide-设备运行",
+      "why": "manifest.json 中 1007 个原始 ID 存在视觉接近但语义完全错误的图标（如 hm-ic-ide-设备 是 OH 绿点徽标而非真机图标）。"
+    },
+    {
+      "id": "stripe-group-centering",
+      "title": "44px 侧边活动条 .de-stripe__group 居中对齐",
+      "severity": "error",
+      "scopes": ["harmony", "ide-workbench", "ai-chat-agent", "tool-drawer"],
+      "ruleRef": "Rule 20",
+      "bad": "在 .de-stripe 内使用未定义分组类或覆盖 display: block 导致 32px 按钮贴左",
+      "good": "严格包裹在 .de-stripe > .de-stripe__group 内（width: 100%; display: flex; flex-direction: column; align-items: center;）",
+      "why": "鸿蒙活动条宽 44px、按钮宽 32px，未居中会导致按钮紧贴左缘，破坏两侧 6px 对称留白。"
+    },
+    {
+      "id": "session-sidebar-controls",
+      "title": "Session 侧栏新建按钮、四项筛选器与 300px 宽度规范",
+      "severity": "error",
+      "scopes": ["ai-chat-agent"],
+      "ruleRef": "Rule 21 / Rule 22",
+      "bad": "用 .de-button--secondary 做新建会话；用 .de-chip-row 放 4 个筛选器；鸿蒙侧栏宽 <280px",
+      "good": "用 .de-session-sidebar__new 配 <kbd class=\"de-kbd\">⌘N</kbd>；≥4 项筛选用 .de-segmented.de-segmented--full；鸿蒙侧栏宽建议 300px",
+      "why": "鸿蒙 .de-button--secondary 为蓝字易挤出 ⌘N，.de-chip-row 放 4 项以上会折成两行，过窄侧栏在 16vp/14vp 字阶下会截断溢出。"
+    },
+    {
+      "id": "splitter-1px-hairline",
+      "title": "分屏分割线 .de-splitter 必须 1px 细线 + 透明拖拽热区",
+      "severity": "error",
+      "scopes": ["split-diff", "ide-workbench"],
+      "ruleRef": "Rule 23",
+      "bad": ".nx-splitter { width: 4px; background: var(--line); }",
+      "good": "直接使用 .de-splitter / .de-splitter--h（1px 实线 + ::after 7px 透明热区）",
+      "why": "4px 实色灰条在 IDE 分屏中显得笨重，不符合 Pixso 原稿 1px 细分割线基准。"
+    },
+    {
+      "id": "ai-prose-and-thinking-no-card",
+      "title": "AI 正文与工具调用严禁套卡片，Thinking 禁用螺旋 Logo",
+      "severity": "error",
+      "scopes": ["ai-chat-agent"],
+      "ruleRef": null,
+      "bad": "给 AI 正文加圆角背景卡；给 Deep Thinking 放螺旋 SVG；工具检索列表展开 20 行",
+      "good": ".de-unit-prose 无底色无边框裸排；.de-unit-thinking 仅 16×16 折叠箭头 + 耗时（限高 160px）；.de-unit-toolcall 用 20px 标题行 + 左 1px 竖线 + 最多 5 行",
+      "why": "还原 Code&Studio体验融合.pix 对话流呼吸感，仅用户提问 .de-unit-user 使用 r=8 无描边浅底锚点。"
+    }
+  ]
+}

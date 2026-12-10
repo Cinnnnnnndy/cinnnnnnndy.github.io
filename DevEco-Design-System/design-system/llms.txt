@@ -1,30 +1,29 @@
 # DevEco Design System (v2 · Pixso AST Extracted)
 
-PC/Mac 当代桌面端（`data-system="pc-mac"`）与鸿蒙原生端（`data-system="harmony"`）双系统组件库。全部 Token、色阶、字号、圆角、阴影与组件状态矩阵直接从本地 `.pix` 矢量 AST（133,622 节点）提取。`deveco-intui-kit/` 保持只读零改动。
+PC/Mac 当代桌面端（`data-system="pc-mac"`）与鸿蒙原生端（`data-system="harmony"`）双系统组件库。包含 122 个组件块 / 283 个 `.de-*` 类名、135 个语义 Token、12 套 Pixso 脚手架与 1007 个无损 SVG 图标。`deveco-intui-kit/` 保持只读零改动。
 
-## 阅读顺序
+## AI Agent 推荐阅读顺序（按需轻量加载）
 
-1. design-system/SKILL.md
-2. design-system/references/quick-reference.md
-3. design-system/DESIGN.md
-4. design-system/preview/index.html
-5. design-system/tokens/foundation.css
-6. design-system/tokens/semantic.css
-7. design-system/tokens/components.css
-8. design-system/tokens/ai.css
+1. design-system/AGENTS.md (3.3 KB) — 意图路由表与 3 步工作流
+2. design-system/ai/rules.compact.md (5.0 KB) — 双系统几何基准、五条铁律与全局排坑
+3. 按场景只读 1 个任务包：
+   - design-system/ai/bundles/ide-workbench.md (19.8 KB) — IDE 主工作台与欢迎页
+   - design-system/ai/bundles/ai-chat-agent.md (22.0 KB) — AI Agent 对话流与多智能体工作台
+   - design-system/ai/bundles/dialog-settings.md (15.5 KB) — 设置页、表单弹窗与告警确认
+   - design-system/ai/bundles/split-diff.md (18.6 KB) — 代码分屏、ArkUI 预览与 Diff 审查
+   - design-system/ai/bundles/tool-drawer.md (18.9 KB) — 独立工具窗、右抽屉、命令面板与浮层
 
-## 两套系统
+## 机读清单与校验工具
 
-- `data-system="harmony"`（鸿蒙原生端 · HDesign 2.0）：来源 `鸿蒙IDE_v1.1.0_PC端组件库.pix` + `👉🔥【2.0】基础范式🔥👈.pix` + `【TUI】DevEco Code 基础UI规范.pix`。16vp 字号，主色 #0A59F7 (Light) / #317AF7 (Dark)，按钮高 34vp r=8vp，输入框/搜索/下拉/树行/页签/菜单项高 28vp，弹窗 r=16vp + Elevation 55/70 + 毛玻璃 blur(54.37px)。
-- `data-system="pc-mac"`（PC/Mac 当代桌面端 · IntelliJ NewUI）：来源 `【NewUI】鸿蒙IDE-当代.pix` + `icon.pix` + `DevEco Studio（当代）chat.pix` + `deveco-intui-kit/`。13px 字号，Light/Dark Gray 1–14，主色 #3574F0，按钮/输入框高 28px r=4px，树行高 24px，页签高 40px 底部 3px 蓝条。
-
-## 组件文档（21 项）
-
-- design-system/docs/index.html
-- button, icon-button, search-field, text-input, selection, dialog, menu, tooltip, tabs, code-editor, tree, toolbar, nav-list, chip, tag, window-frame, status-bar, ai-status, message-bar, tool-menu, tool-stripe
+- 机读组件与 Token 目录：design-system/ai/catalog.json
+- 结构化排坑库：design-system/ai/gotchas.json
+- 图标槽位映射：design-system/icons/semantic-map.json
+- 自动化还原度门禁（23 项检查）：design-system/scripts/verify-fidelity.js
+- 全量深度参考手册：design-system/SKILL.md
 
 ## 整窗示例与对照
 
-- 鸿蒙原生 IDE 工作台：design-system/examples/file-window.html (patterns/file-window.tsx)
-- 当代桌面工具窗与弹窗：design-system/examples/studio-tool-window.html (patterns/studio-tool-window.tsx)
-- Pixso 设计稿对照：design-system/compare/index.html (file-window.html, menu.html, tree.html, tabs.html, tooltip.html, tool-menu.html)
+- 鸿蒙原生 IDE 工作台：design-system/examples/file-window.html
+- AI Agent 诊断工作台：design-system/examples/ai-diagnostic-workbench.html
+- 当代桌面工具窗与弹窗：design-system/examples/studio-tool-window.html
+- Pixso 设计稿对照：design-system/compare/index.html
