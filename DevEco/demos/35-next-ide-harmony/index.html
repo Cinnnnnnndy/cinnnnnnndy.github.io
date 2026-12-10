@@ -1800,7 +1800,7 @@ html, body, .nx-viewport { background: var(--nx-stage); }
   color: var(--text-primary);
 }
 .nx-center { position: relative; }
-.nx-center > :not(.nx-dot-letters) { position: relative; z-index: 1; }
+.nx-center > :not(.nx-dot-letters):not(.nx-center-toggle-right) { position: relative; z-index: 1; }
 .nx-dot-letters {
   position: absolute;
   inset: 0;
@@ -1895,6 +1895,26 @@ html, body, .nx-viewport { background: var(--nx-stage); }
   text-underline-offset: 2px;
   cursor: pointer;
 }
+.nx-open-ide-btn {
+  height: 26px;
+  padding: 0 9px;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid var(--nx-line, var(--line));
+  background: var(--nx-s3, var(--surface-field));
+  color: var(--text-primary);
+  border-radius: var(--radius-control, 6px);
+  white-space: nowrap;
+}
+.nx-open-ide-btn:hover { background: var(--surface-hover); }
+.nx-center > .nx-center-toggle-right {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  z-index: 5;
+}
+.nx-center__title-row { padding-right: 36px; }
 
 </style>
 </head>
@@ -1979,9 +1999,11 @@ html, body, .nx-viewport { background: var(--nx-stage); }
         <svg class="de-svg-icon de-svg-icon--s nx-icon-ok" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-debug"/></svg>
       </button>
       <span class="nx-vsep"></span>
-      <button type="button" class="de-icon-button de-icon-button--s" id="btn-toggle-right" aria-pressed="true" title="收起 / 展开右侧工作画布" aria-label="切换右侧工作画布">
-        <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-调优-ic-ide-layout-right"/></svg>
+      <button type="button" class="de-titlebar__pill nx-open-ide-btn" id="btn-open-ide" title="在独立窗口中打开完整 DevEco Studio IDE" aria-label="单独打开 IDE">
+        <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-调优-icon-进入详情"/></svg>
+        <span>打开 IDE</span>
       </button>
+      <span class="nx-vsep"></span>
       <button type="button" class="de-icon-button de-icon-button--s" id="btn-tb-sync" title="同步工程" aria-label="同步工程">
         <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-sync"/></svg>
       </button>
@@ -2103,6 +2125,9 @@ html, body, .nx-viewport { background: var(--nx-stage); }
           </g>
         </g>
       </svg>
+      <button type="button" class="de-icon-button de-icon-button--s nx-center-toggle-right" id="btn-toggle-right" aria-pressed="true" title="收起 / 展开右侧工作画布" aria-label="切换右侧工作画布">
+        <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-调优-ic-ide-layout-right"/></svg>
+      </button>
       <div class="nx-center__head" id="center-head" hidden>
         <div class="nx-center__title-row">
           <span class="nx-center__title" id="center-session-title">购物车结算重构 · 批注与 UI 局部修改</span>
@@ -3482,6 +3507,10 @@ I  Ability: foldStatus expanded</pre>
     if (sideSearchBox) sideSearchBox.hidden = false;
     if (btnSideSearch) btnSideSearch.setAttribute('aria-expanded', 'true');
     if (sideSearchInput) sideSearchInput.focus();
+  });
+  var btnOpenIde = document.getElementById('btn-open-ide');
+  if (btnOpenIde) btnOpenIde.addEventListener('click', function(){
+    showToast('已以独立窗口跳出完整 DevEco Studio IDE（Healthy_life · feat/cart-checkout）');
   });
 
   // Subagent 执行轨迹面板按钮联动

@@ -337,7 +337,7 @@ window.DEVECO_CATALOG = {
           ],
           tags: ['8.0', '经纬', '素笺', '棱境', '光域', '聚屿'],
           note: '默认打开「聚屿」。底部链接进入其余四个方向和色阶规范',
-          thumb: { type: 'image', src: 'site/thumbs/39-next-ide-task-island.jpg?v=20261210j' },
+          thumb: { type: 'image', src: 'site/thumbs/39-next-ide-task-island.jpg?v=20261210k' },
         },
       ],
     },
