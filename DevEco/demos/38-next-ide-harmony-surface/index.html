@@ -2387,6 +2387,93 @@ html, body, .nx-viewport { background: var(--nx-stage); }
 #btn-jump-fail-scene { width: 100%; justify-content: center; font-size: 11.5px; padding: 0 6px; white-space: nowrap; }
 .nx-branch-pill { white-space: nowrap; }
 
+
+/* === Topbar cleanup: project pill above composer + 打开 IDE in right rail bottom === */
+.nx-composer-wrap, .nx-composer-toprow { overflow: visible; }
+.nx-composer-toprow {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  margin-bottom: 8px; position: relative; z-index: 18;
+}
+.nx-composer-toprow .nx-hero-chips { margin-bottom: 0; }
+.nx-proj-anchor--composer { position: relative; display: inline-flex; align-items: center; }
+.nx-proj-pill {
+  height: 26px; padding: 0 10px; border-radius: 8px;
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 12px; font-weight: 500;
+  background: var(--nx-s3, var(--surface-field));
+  border: 1px solid var(--nx-line, var(--line));
+  color: var(--text-primary); cursor: pointer;
+}
+.nx-proj-pill:hover { background: var(--surface-hover); }
+.nx-menu--up { top: auto; bottom: calc(100% + 6px); left: 0; z-index: 50; }
+.nx-right-stripe { display: flex; flex-direction: column; align-items: center; }
+.nx-stripe-bottom {
+  margin-top: auto; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding-top: 8px; border-top: 1px solid var(--nx-line, var(--line));
+}
+
+
+/* === Centered top-frame device/run pill, project home top fix, icon focus & full card drag splitters === */
+.nx-app > .de-titlebar { position: relative; overflow: visible; z-index: 30; }
+.nx-titlebar-center {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  z-index: 35; display: inline-flex; align-items: center;
+}
+.nx-titlebar-center .nx-run-split {
+  background: var(--nx-s3, var(--surface-field));
+  border: 1px solid var(--nx-line, var(--line));
+}
+.nx-titlebar-center .nx-device-popover {
+  left: 50%; right: auto; transform: translateX(-50%); top: calc(100% + 6px);
+}
+.nx-titlebar-center #run-menu {
+  left: auto; right: 0; top: calc(100% + 6px);
+}
+.de-icon-button:focus { outline: none; }
+.de-icon-button:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--border-focus); border-radius: var(--radius-control, 6px); }
+.nx-center.is-project-home::before { display: none; }
+.nx-project-home { justify-content: flex-start; }
+.nx-ph-head { flex: none; }
+
+/* Inter-card / inter-pane smooth drag resizing (keep visual gaps, ensure >=6px hit area) */
+.nx-app #left-splitter,
+.nx-app #left-splitter:hover,
+.nx-app #left-splitter.is-dragging {
+  display: block; width: 8px; margin: 0 -4px; flex: none;
+  position: relative; z-index: 16; cursor: col-resize;
+  background: transparent; box-shadow: none;
+}
+.nx-app #main-splitter,
+.nx-app #main-splitter:hover,
+.nx-app #main-splitter.is-dragging {
+  display: block; flex: none; position: relative; z-index: 16; cursor: col-resize;
+}
+.nx-app #left-splitter::after,
+.nx-app #main-splitter::after {
+  content: ""; position: absolute; left: 50%; top: 14px; bottom: 14px;
+  width: 2px; margin-left: -1px; border-radius: 999px;
+  background: var(--border-focus); opacity: 0; pointer-events: none;
+  transition: opacity 120ms ease;
+}
+.nx-app #left-splitter:hover::after,
+.nx-app #main-splitter:hover::after { opacity: 0.72; }
+.nx-app #left-splitter.is-dragging::after,
+.nx-app #main-splitter.is-dragging::after { opacity: 1; }
+.nx-app #left-splitter[hidden],
+.nx-app #main-splitter[hidden] { display: none !important; }
+body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user-select: none !important; }
+@media (max-width: 959px) {
+  .nx-app #left-splitter, .nx-app #main-splitter { display: none !important; }
+}
+
+.nx-side-tophead__actions { display: inline-flex; align-items: center; gap: 2px; }
+.nx-center > .nx-center-toggle-left {
+  display: none; position: absolute; top: 8px; left: 12px; z-index: 15;
+}
+#ide-root.is-side-closed .nx-center > .nx-center-toggle-left { display: inline-flex; }
+#ide-root.is-side-closed .nx-center__head { padding-left: 48px; }
+#ide-root.is-side-closed .nx-project-home { padding-left: 48px; }
+
 </style>
 </head>
 <body>
@@ -2396,31 +2483,58 @@ html, body, .nx-viewport { background: var(--nx-stage); }
   <!-- 1. 鸿蒙原生 44px 顶栏（对齐低保真参考布局：左侧展开/工程 + 右侧设备/运行/右侧展开） -->
   <header class="de-titlebar">
     <img class="nx-brand-logo" src="../deveco-code-logo/assets/dir01-user-flow-mark.png" alt="DevEco Code" width="28" height="28">
-    <div class="de-titlebar__group">
-      <button type="button" class="de-icon-button de-icon-button--s" id="btn-toggle-left" aria-pressed="true" title="收起 / 展开左侧 DevEco Code 侧栏" aria-label="切换左侧边栏">
-        <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-调优-ic-ide-layout-left"/></svg>
-      </button>
-      <div class="nx-proj-anchor">
-        <button type="button" class="de-titlebar__pill" id="btn-project-pill" aria-expanded="false" aria-haspopup="menu">Healthy_life ▾</button>
-        <div class="nx-menu" id="project-popover" role="menu" hidden>
-          <button type="button" class="nx-menu__item" data-project-action="home">项目首页</button>
-          <div class="nx-menu__label">切换项目</div>
-          <button type="button" class="nx-menu__item" data-switch-project="healthy" aria-current="true">Healthy_life</button>
-          <button type="button" class="nx-menu__item" data-switch-project="pay">HarmonyPay_Kit</button>
-          <button type="button" class="nx-menu__item" data-switch-project="wear">SmartHome_Wearable</button>
-          <div class="nx-menu__sep"></div>
-          <button type="button" class="nx-menu__item" data-project-action="sync">同步工程</button>
-          <button type="button" class="nx-menu__item" data-project-action="struct">项目结构</button>
-        </div>
-      </div>
-    </div>
 
     <span class="de-titlebar__spacer"></span>
+
+    <div class="nx-titlebar-center">
+      <div class="nx-run-split" id="device-anchor">
+          <button type="button" class="nx-run-split__device" id="btn-device-pill" aria-expanded="false" aria-haspopup="dialog"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-设备运行"/></svg><span id="device-pill-label">Mate 70 Pro ▾</span></button>
+          <span class="nx-run-split__sep" aria-hidden="true"></span>
+          <button type="button" class="nx-run-split__play" id="btn-run-play" title="运行当前目标" aria-label="运行"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-play"/></svg></button>
+          <button type="button" class="nx-run-split__more" id="btn-run-menu" aria-expanded="false" aria-haspopup="menu" title="运行动作" aria-label="运行动作"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-arrow"/></svg></button>
+          <div class="nx-menu" id="run-menu" role="menu" hidden>
+            <button type="button" class="nx-menu__item" data-run-action="hotreload">Hot Reload 热重载</button>
+            <button type="button" class="nx-menu__item" data-run-action="build">增量构建 Build</button>
+            <button type="button" class="nx-menu__item" data-run-action="debug">启动调试 Debug</button>
+            <button type="button" class="nx-menu__item" data-run-action="entry">切换 Entry 目标</button>
+          </div>
+          <div class="nx-device-popover" id="device-popover" role="dialog" aria-label="Device Box 多形态设备池" hidden>
+        <div class="nx-device-popover__head">
+          <span>Device Box 设备与跑测通道</span>
+          <span class="de-tag de-tag--success">3 在线</span>
+        </div>
+        <button type="button" class="nx-dev-card" data-device-name="Mate 70 Pro" data-device-tab="pane-device" data-device-sub="inspector" data-active="true">
+          <div class="nx-dev-card__row">
+            <strong>Mate 70 Pro（直板真机）</strong>
+            <span class="de-tag de-tag--success">通过</span>
+          </div>
+          <span style="font-size:12px;color:var(--text-secondary)">USB 联调 · 点击在右侧打开轻量 Inspector</span>
+        </button>
+        <button type="button" class="nx-dev-card" data-device-name="Mate X6" data-device-tab="pane-device" data-device-sub="verify">
+          <div class="nx-dev-card__row">
+            <strong>Mate X6（折叠展开态）</strong>
+            <span class="de-tag de-tag--danger">遮挡 1</span>
+          </div>
+          <span style="font-size:12px;color:var(--text-secondary)">后台通道 #2 · 结算按钮底部遮挡 12vp</span>
+        </button>
+        <button type="button" class="nx-dev-card" data-device-name="三折叠" data-device-tab="pane-device" data-device-sub="verify">
+          <div class="nx-dev-card__row">
+            <strong>三折叠（虚拟屏）</strong>
+            <span class="de-tag de-tag--brand">虚拟多屏</span>
+          </div>
+          <span style="font-size:12px;color:var(--text-secondary)">后台静默跑测 · 布局自适应已核验</span>
+        </button>
+        <div class="nx-device-popover__foot">
+          <button type="button" class="de-button de-button--secondary de-button--s" id="btn-device-manager">Device Manager</button>
+          <button type="button" class="de-button de-button--secondary de-button--s" id="btn-popover-verify">打开多形态自验证 →</button>
+        </div>
+      </div>
+        </div>
+    </div>
 
     <div class="nx-title-actions">
       <button type="button" class="de-icon-button de-icon-button--s" id="btn-tb-search" title="全局搜索" aria-label="全局搜索"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-search"/></svg></button>
       <button type="button" class="de-icon-button de-icon-button--s nx-tb-notif" id="btn-notif-center" title="通知中心 · 2 待确认" aria-label="通知中心"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-ring"/></svg><span class="nx-tb-dot"></span></button>
-      <button type="button" class="de-titlebar__pill nx-open-ide-btn" id="btn-open-ide" title="在独立窗口中打开完整 DevEco Studio IDE" aria-label="单独打开 IDE"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-调优-icon-进入详情"/></svg><span>打开 IDE</span></button>
       <button type="button" class="de-icon-button de-icon-button--s" id="btn-toggle-right" aria-pressed="true" title="收起 / 展开右侧工作画布" aria-label="切换右侧工作画布"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-调优-ic-ide-layout-right"/></svg></button>
       <button type="button" class="de-icon-button de-icon-button--s" id="btn-tb-settings" title="设置（外观主题 / 模型 / MCP / 技能 / 智能体）" aria-label="设置"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-set"/></svg></button>
       <button type="button" class="nx-account-btn" id="btn-tb-account" title="华为开发者账号 · 在线" aria-label="华为开发者账号"><span class="nx-user-avatar">C<span class="nx-user-avatar__dot"></span></span></button>
@@ -2439,9 +2553,14 @@ html, body, .nx-viewport { background: var(--nx-stage); }
     <aside class="de-nav nx-sidebar" id="side-sessions" aria-label="DevEco Code 会话与能力">
       <div class="nx-side-tophead">
         <span>DevEco Code</span>
-        <button type="button" class="de-icon-button de-icon-button--s" id="btn-side-search" aria-expanded="false" title="搜索会话" aria-label="搜索会话">
+        <div class="nx-side-tophead__actions">
+          <button type="button" class="de-icon-button de-icon-button--s" id="btn-side-search" aria-expanded="false" title="搜索会话" aria-label="搜索会话">
           <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-search"/></svg>
         </button>
+          <button type="button" class="de-icon-button de-icon-button--s" id="btn-toggle-left" aria-pressed="true" title="收起 / 展开左侧 DevEco Code 侧栏" aria-label="切换左侧边栏">
+        <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-调优-ic-ide-layout-left"/></svg>
+      </button>
+        </div>
       </div>
 
       <div class="nx-side-search" id="side-search-box" hidden>
@@ -2524,6 +2643,9 @@ html, body, .nx-viewport { background: var(--nx-stage); }
           </g>
         </g>
       </svg>
+      <button type="button" class="de-icon-button de-icon-button--s nx-center-toggle-left" id="btn-toggle-left-expand" aria-pressed="false" title="展开左侧对话列表" aria-label="展开左侧对话列表">
+        <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-调优-ic-ide-layout-left"/></svg>
+      </button>
       <div class="nx-center__head" id="center-head" hidden>
         <div class="nx-center__title-row">
           <span class="nx-center__title" id="center-session-title">购物车结算重构 · 批注与 UI 局部修改</span>
@@ -2601,10 +2723,24 @@ html, body, .nx-viewport { background: var(--nx-stage); }
             <button type="button" class="de-chip" data-pick-ctx="@Button#CheckoutBtn">@Button#CheckoutBtn</button>
             <button type="button" class="de-chip" data-pick-ctx="@hvigorfile.ts">@hvigorfile.ts</button>
           </div>
+                    <div class="nx-composer-toprow">
+            <div class="nx-proj-anchor nx-proj-anchor--composer">
+              <button type="button" class="de-chip nx-proj-pill" id="btn-project-pill" aria-expanded="false" aria-haspopup="menu" title="切换或管理当前工程"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-folder"/></svg><span id="project-pill-label">Healthy_life ▾</span></button>
+              <div class="nx-menu nx-menu--up" id="project-popover" role="menu" hidden>
+                <button type="button" class="nx-menu__item" data-project-action="home">项目首页</button>
+                <div class="nx-menu__label">切换项目</div>
+                <button type="button" class="nx-menu__item" data-switch-project="healthy" aria-current="true">Healthy_life</button>
+                <button type="button" class="nx-menu__item" data-switch-project="pay">HarmonyPay_Kit</button>
+                <button type="button" class="nx-menu__item" data-switch-project="wear">SmartHome_Wearable</button>
+                <div class="nx-menu__sep"></div>
+                <button type="button" class="nx-menu__item" data-project-action="sync">同步工程</button>
+                <button type="button" class="nx-menu__item" data-project-action="struct">项目结构</button>
+              </div>
+            </div>
           <div class="nx-hero-chips" aria-label="推荐快捷起点">
-            <button type="button" class="de-chip" data-quick-session="s1"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-skill"/></svg><span>Goal模式</span></button>
             <button type="button" class="de-chip" data-quick-session="s2"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-gallery"/></svg><span>设计稿转ArkTS</span></button>
             <button type="button" class="de-chip" data-quick-session="s4"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-codelineter"/></svg><span>问题分析定位</span></button>
+          </div>
           </div>
           <div class="de-composer">
             <div class="de-composer__ctx" id="ctx-bar">
@@ -2656,51 +2792,7 @@ html, body, .nx-viewport { background: var(--nx-stage); }
 
     <!-- 右侧融合画布（无冗余顶部 Tab，由最右侧 44px 垂直工具条直接切换 4 大视角） -->
     <section class="nx-right" id="right-panel" aria-label="右侧工作画布">
-      <div class="nx-right-toolbar">
-        <div class="nx-run-split" id="device-anchor">
-          <button type="button" class="nx-run-split__device" id="btn-device-pill" aria-expanded="false" aria-haspopup="dialog"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-设备运行"/></svg><span id="device-pill-label">Mate 70 Pro ▾</span></button>
-          <span class="nx-run-split__sep" aria-hidden="true"></span>
-          <button type="button" class="nx-run-split__play" id="btn-run-play" title="运行当前目标" aria-label="运行"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-play"/></svg></button>
-          <button type="button" class="nx-run-split__more" id="btn-run-menu" aria-expanded="false" aria-haspopup="menu" title="运行动作" aria-label="运行动作"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-arrow"/></svg></button>
-          <div class="nx-menu" id="run-menu" role="menu" hidden>
-            <button type="button" class="nx-menu__item" data-run-action="hotreload">Hot Reload 热重载</button>
-            <button type="button" class="nx-menu__item" data-run-action="build">增量构建 Build</button>
-            <button type="button" class="nx-menu__item" data-run-action="debug">启动调试 Debug</button>
-            <button type="button" class="nx-menu__item" data-run-action="entry">切换 Entry 目标</button>
-          </div>
-          <div class="nx-device-popover" id="device-popover" role="dialog" aria-label="Device Box 多形态设备池" hidden>
-        <div class="nx-device-popover__head">
-          <span>Device Box 设备与跑测通道</span>
-          <span class="de-tag de-tag--success">3 在线</span>
-        </div>
-        <button type="button" class="nx-dev-card" data-device-name="Mate 70 Pro" data-device-tab="pane-device" data-device-sub="inspector" data-active="true">
-          <div class="nx-dev-card__row">
-            <strong>Mate 70 Pro（直板真机）</strong>
-            <span class="de-tag de-tag--success">通过</span>
-          </div>
-          <span style="font-size:12px;color:var(--text-secondary)">USB 联调 · 点击在右侧打开轻量 Inspector</span>
-        </button>
-        <button type="button" class="nx-dev-card" data-device-name="Mate X6" data-device-tab="pane-device" data-device-sub="verify">
-          <div class="nx-dev-card__row">
-            <strong>Mate X6（折叠展开态）</strong>
-            <span class="de-tag de-tag--danger">遮挡 1</span>
-          </div>
-          <span style="font-size:12px;color:var(--text-secondary)">后台通道 #2 · 结算按钮底部遮挡 12vp</span>
-        </button>
-        <button type="button" class="nx-dev-card" data-device-name="三折叠" data-device-tab="pane-device" data-device-sub="verify">
-          <div class="nx-dev-card__row">
-            <strong>三折叠（虚拟屏）</strong>
-            <span class="de-tag de-tag--brand">虚拟多屏</span>
-          </div>
-          <span style="font-size:12px;color:var(--text-secondary)">后台静默跑测 · 布局自适应已核验</span>
-        </button>
-        <div class="nx-device-popover__foot">
-          <button type="button" class="de-button de-button--secondary de-button--s" id="btn-device-manager">Device Manager</button>
-          <button type="button" class="de-button de-button--secondary de-button--s" id="btn-popover-verify">打开多形态自验证 →</button>
-        </div>
-      </div>
-        </div>
-      </div>
+      
 
       <!-- 视角 1：工程文件 & LSP 批注 -->
       <div class="nx-pane" id="pane-code" data-active="true">
@@ -3211,6 +3303,9 @@ I  Ability: foldStatus expanded</pre>
         <button type="button" class="de-icon-button de-icon-button--m" data-rtool="pane-device" aria-pressed="false" title="投屏与轻量 Inspector"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-inspector"/></svg></button>
         <button type="button" class="de-icon-button de-icon-button--m" data-rtool="pane-verify" aria-pressed="false" title="多形态自验证 · 有失败项"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-有效性检查"/></svg><span class="nx-rslot"><span class="nx-rdot nx-rdot--error" title="有失败项"></span></span></button>
         <button type="button" class="de-icon-button de-icon-button--m" data-rtool="pane-perf" aria-pressed="false" title="构建与调优"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-调优-ic-ide-cpu"/></svg></button>
+      </div>
+          <div class="de-stripe__group nx-stripe-bottom">
+        <button type="button" class="de-icon-button de-icon-button--m" id="btn-open-ide" title="在独立窗口中打开完整 DevEco Studio IDE" aria-label="打开 IDE"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-调优-icon-进入详情"/></svg></button>
       </div>
     </nav>
   </div>
@@ -3914,8 +4009,10 @@ I  Ability: foldStatus expanded</pre>
     root.classList.toggle('is-side-closed', !leftExpanded);
     if (leftSplitter) leftSplitter.hidden = !leftExpanded;
     btnToggleLeft.setAttribute('aria-pressed', leftExpanded ? 'true' : 'false');
+    var btnLeftExp = document.getElementById('btn-toggle-left-expand');
+    if (btnLeftExp) btnLeftExp.setAttribute('aria-pressed', leftExpanded ? 'true' : 'false');
     if ((mqCompactLeft.matches && rightExpanded) || mqNarrowDual.matches) {
-      sideSessions.style.width = '';
+      sideSessions.style.width = ''; sideSessions.style.flex = '';
     }
     requestAnimationFrame(layoutCodeTabs);
   }
@@ -4016,6 +4113,10 @@ I  Ability: foldStatus expanded</pre>
   // 顶栏左右布局显隐按钮 & 深浅主题切换
   btnToggleLeft.addEventListener('click', function(){
     setLeftVisible(!leftExpanded);
+  });
+  var btnToggleLeftExpand = document.getElementById('btn-toggle-left-expand');
+  if (btnToggleLeftExpand) btnToggleLeftExpand.addEventListener('click', function(){
+    setLeftVisible(true);
   });
   btnToggleRight.addEventListener('click', function(){
     setRightVisible(!rightExpanded);
@@ -4754,47 +4855,55 @@ I  Ability: foldStatus expanded</pre>
     if (composerInput) composerInput.focus();
   });
 
-  // 可拖拽左/右垂直分割柄（.nx-center 始终 flex:1 1 auto，确保右栏折叠时主区满宽扩展、无空白占位）
+  // 可拖拽左/右垂直分割柄（全卡片间均支持拖拽调宽）
   var dragMode = null;
+  function stopResizing() {
+    dragMode = null;
+    document.body.classList.remove('nx-is-resizing');
+    if (leftSplitter) leftSplitter.classList.remove('is-dragging');
+    splitter.classList.remove('is-dragging');
+  }
   if (leftSplitter) {
-    leftSplitter.addEventListener('mousedown', function(){
+    leftSplitter.addEventListener('mousedown', function(e){
+      e.preventDefault();
       dragMode = 'left';
+      document.body.classList.add('nx-is-resizing');
       leftSplitter.classList.add('is-dragging');
     });
   }
-  splitter.addEventListener('mousedown', function(){
+  splitter.addEventListener('mousedown', function(e){
+    e.preventDefault();
     dragMode = 'right';
+    document.body.classList.add('nx-is-resizing');
     splitter.classList.add('is-dragging');
   });
-  window.addEventListener('mouseup', function(){
-    dragMode = null;
-    if (leftSplitter) leftSplitter.classList.remove('is-dragging');
-    splitter.classList.remove('is-dragging');
-  });
+  window.addEventListener('mouseup', stopResizing);
+  window.addEventListener('blur', stopResizing);
   window.addEventListener('mousemove', function(e){
     if (!dragMode) return;
     var bodyEl = document.querySelector('.de-window__body');
     var bodyRect = bodyEl.getBoundingClientRect();
-    if (dragMode === 'left' && leftExpanded && !mqNarrowDual.matches && !(mqCompactLeft.matches && rightExpanded)) {
+    if (dragMode === 'left' && leftExpanded && !mqNarrowDual.matches) {
       var rawLeftW = e.clientX - bodyRect.left;
       if (rawLeftW < 150) {
-        dragMode = null;
-        if (leftSplitter) leftSplitter.classList.remove('is-dragging');
+        stopResizing();
         setLeftVisible(false);
         return;
       }
-      var maxAllowedLeft = Math.min(340, bodyRect.width - 44 - (rightExpanded ? 682 : 341));
-      var leftW = Math.max(180, Math.min(maxAllowedLeft, rawLeftW));
-      sideSessions.style.width = Math.round(leftW) + 'px';
+      var rightOccupied = rightExpanded ? Math.max(360, rightPanel.getBoundingClientRect().width) : 0;
+      var maxAllowedLeft = Math.min(360, bodyRect.width - 44 - 340 - rightOccupied);
+      var leftW = Math.max(180, Math.min(Math.max(180, maxAllowedLeft), rawLeftW));
+      var px = Math.round(leftW) + 'px';
+      sideSessions.style.width = px;
+      sideSessions.style.flex = '0 0 ' + px;
       layoutCodeTabs();
       return;
     }
     if (dragMode === 'right' && rightExpanded && !mqNarrowDual.matches) {
-      var leftOffset = (leftExpanded && !mqCompactLeft.matches) ? (sideSessions.getBoundingClientRect().width + 1) : 0;
-      var rightW = bodyRect.right - 44 - e.clientX;
-      var maxRightW = bodyRect.width - leftOffset - 44 - 1 - 340;
-      if (rightW < 340 || maxRightW < 340) return;
-      rightW = Math.min(rightW, maxRightW);
+      var leftOffset = leftExpanded ? sideSessions.getBoundingClientRect().width : 0;
+      var maxRightW = Math.max(360, bodyRect.width - leftOffset - 44 - 340);
+      var rawRightW = bodyRect.right - 44 - e.clientX;
+      var rightW = Math.max(340, Math.min(maxRightW, rawRightW));
       centerPanel.style.flex = '';
       rightPanel.style.flex = '0 0 ' + Math.round(rightW) + 'px';
       layoutCodeTabs();
@@ -4804,6 +4913,7 @@ I  Ability: foldStatus expanded</pre>
   function syncResponsiveLayout() {
     if (mqCompactLeft.matches || mqNarrowDual.matches) {
       sideSessions.style.width = '';
+      sideSessions.style.flex = '';
       centerPanel.style.flex = '';
       rightPanel.style.flex = '';
     }
@@ -4951,14 +5061,17 @@ I  Ability: foldStatus expanded</pre>
       centerPanel.classList.remove('is-welcome');
       centerPanel.classList.add('is-project-home');
     }
+    if (projectHome) projectHome.scrollTop = 0;
     if (statusCrumb) statusCrumb.innerHTML = currentProjectName() + ' › <strong>项目首页</strong>';
     syncBranchLabels();
   }
   function setActiveProject(id, openHome) {
     currentProjectId = id || currentProjectId;
     var name = currentProjectName();
+    var pillLbl = document.getElementById('project-pill-label');
     var pill = document.getElementById('btn-project-pill');
-    if (pill) pill.textContent = name + ' ▾';
+    if (pillLbl) pillLbl.textContent = name + ' ▾';
+    else if (pill) pill.textContent = name + ' ▾';
     var homeName = document.getElementById('home-project-name');
     if (homeName) homeName.textContent = name;
     document.querySelectorAll('.nx-proj').forEach(function(row){
@@ -5049,7 +5162,6 @@ I  Ability: foldStatus expanded</pre>
     var will = menu && menu.hidden;
     closeFlyouts('project');
     setProjectMenu(!!will);
-    showProjectHome();
   });
   document.querySelectorAll('[data-project-action]').forEach(function(b){
     b.addEventListener('click', function(){
@@ -5233,6 +5345,9 @@ I  Ability: foldStatus expanded</pre>
         }
         switchRightTab(paneId, qSub || undefined);
       }
+    }
+    if (qs.get('left') === 'closed') {
+      setLeftVisible(false);
     }
   } catch (err) {}
 
