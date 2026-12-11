@@ -2561,6 +2561,39 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
 #ide-root.is-side-closed .nx-center__head { padding-left: 48px; }
 #ide-root.is-side-closed .nx-project-home { padding-left: 48px; }
 
+
+/* === Composer top row single-line + Right rail 4+5+3 Studio Tool Windows === */
+.nx-composer-toprow {
+  display: flex; align-items: center; gap: 6px; flex-wrap: nowrap;
+  margin-bottom: 8px; position: relative; z-index: 18; min-width: 0;
+}
+.nx-proj-anchor--composer { flex: none; }
+.nx-composer-toprow .nx-hero-chips {
+  flex-wrap: nowrap; min-width: 0; overflow-x: auto; scrollbar-width: none; gap: 6px; margin-bottom: 0;
+}
+.nx-composer-toprow .nx-hero-chips::-webkit-scrollbar { display: none; }
+.nx-composer-toprow .de-chip,
+.nx-composer-toprow .nx-proj-pill {
+  flex: none; white-space: nowrap; height: 26px; padding: 0 8px; font-size: 11.5px;
+}
+.nx-right-stripe .de-stripe__group { gap: 2px; }
+.nx-right-stripe .de-icon-button { width: 30px; height: 30px; min-width: 30px; }
+.nx-rdot--warn { background: var(--color-warning); }
+.nx-studio-list { display: flex; flex-direction: column; gap: 8px; }
+.nx-studio-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 9px 10px; border-radius: 9px;
+  border: 1px solid var(--nx-line, var(--line));
+  background: var(--nx-s3, var(--surface-window));
+  color: var(--text-primary); font-size: 12px;
+}
+.nx-studio-row--warn { border-color: var(--color-warning); background: var(--surface-banner-warn); }
+.nx-studio-row--err { border-color: var(--color-error); background: var(--surface-banner-error); }
+.nx-studio-row__main { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.nx-studio-row__sub { font-size: 11px; color: var(--text-secondary); }
+.nx-studio-row__actions { display: inline-flex; align-items: center; gap: 6px; flex: none; }
+.nx-prob-card[hidden], .nx-git-sub[hidden], .nx-svc-sub[hidden] { display: none; }
+
 </style>
 </head>
 <body>
@@ -3381,6 +3414,171 @@ I  Ability: foldStatus expanded</pre>
         </div>
       </div>
 
+      <!-- 工程工具窗 1：问题诊断 Problems -->
+      <div class="nx-pane" id="pane-problems">
+        <div class="nx-pane__bar">
+          <div class="de-segmented" role="group" aria-label="告警筛选">
+            <button type="button" class="de-segmented__item" data-prob-scope="all" aria-selected="true">全部 3</button>
+            <button type="button" class="de-segmented__item" data-prob-scope="file" aria-selected="false">当前文件</button>
+          </div>
+          <div class="nx-bar-right">
+            <span class="de-tag de-tag--warning">1 遮挡 · 2 性能</span>
+            <button type="button" class="de-button de-button--primary de-button--s" id="btn-problems-ai">批量发给 AI</button>
+          </div>
+        </div>
+        <div class="nx-pane__body">
+          <div class="nx-studio-list">
+            <div class="nx-studio-row nx-studio-row--err nx-prob-card" data-prob-file="CartFooter.ets">
+              <div class="nx-studio-row__main">
+                <strong>SafeArea 底部避让冲突（12vp）</strong>
+                <span class="nx-studio-row__sub">CartFooter.ets:44 · 折叠展开态 CheckoutBtn 未声明 expandSafeArea</span>
+              </div>
+              <div class="nx-studio-row__actions">
+                <button type="button" class="nx-inline-link" data-prob-jump="CartFooter.ets" data-prob-line="44">源码 L44</button>
+                <button type="button" class="de-button de-button--secondary de-button--s" data-prob-chip="@Problem CartFooter.ets:L44 SafeArea 避让">+ AI</button>
+              </div>
+            </div>
+            <div class="nx-studio-row nx-studio-row--warn nx-prob-card" data-prob-file="EntryAbility.ets">
+              <div class="nx-studio-row__main">
+                <strong>主线程同步读取首选项耗时 420ms</strong>
+                <span class="nx-studio-row__sub">EntryAbility.ets:19 · 冷启动触发阻塞，建议迁至 TaskPool 异步预加载</span>
+              </div>
+              <div class="nx-studio-row__actions">
+                <button type="button" class="nx-inline-link" data-prob-jump="EntryAbility.ets" data-prob-line="19">源码 L19</button>
+                <button type="button" class="de-button de-button--secondary de-button--s" data-prob-chip="@Problem EntryAbility.ets:L19 异步首选项">+ AI</button>
+              </div>
+            </div>
+            <div class="nx-studio-row nx-prob-card" data-prob-file="hvigorfile.ts">
+              <div class="nx-studio-row__main">
+                <strong>Hvigor 未开启并行编译与字节码缓存</strong>
+                <span class="nx-studio-row__sub">hvigorfile.ts:6 · 增量构建可由 12.4s 缩短至 4.6s (-63%)</span>
+              </div>
+              <div class="nx-studio-row__actions">
+                <button type="button" class="nx-inline-link" data-prob-jump="hvigorfile.ts" data-prob-line="6">源码 L6</button>
+                <button type="button" class="de-button de-button--secondary de-button--s" data-prob-chip="@Problem hvigorfile.ts:L6 开启并行">+ AI</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 工程工具窗 2：Git 版本控制 -->
+      <div class="nx-pane" id="pane-git">
+        <div class="nx-pane__bar">
+          <div class="de-segmented" role="group" aria-label="Git 视图切换">
+            <button type="button" class="de-segmented__item" data-gitview="changes" aria-selected="true">本地变更 3</button>
+            <button type="button" class="de-segmented__item" data-gitview="log" aria-selected="false">提交历史</button>
+          </div>
+          <div class="nx-bar-right">
+            <button type="button" class="de-button de-button--secondary de-button--s" id="btn-git-ai-commit">AI 生成 Commit</button>
+          </div>
+        </div>
+        <div class="nx-pane__body nx-git-sub" id="git-sub-changes">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px">
+            <span>当前分支：<strong class="nx-mono-num" id="git-pane-branch">feat/cart-checkout</strong></span>
+            <span class="nx-diff-stat"><span class="add">+12</span> <span class="del">-5</span> · 3 个已修改文件</span>
+          </div>
+          <div class="nx-studio-list">
+            <div class="nx-studio-row">
+              <div class="nx-studio-row__main">
+                <strong>M  CartFooter.ets</strong>
+                <span class="nx-studio-row__sub">entry/src/main/ets/components · +3 -1</span>
+              </div>
+              <button type="button" class="de-button de-button--secondary de-button--s" data-git-diff="CartFooter.ets">查看 Diff</button>
+            </div>
+            <div class="nx-studio-row">
+              <div class="nx-studio-row__main">
+                <strong>M  EntryAbility.ets</strong>
+                <span class="nx-studio-row__sub">entry/src/main/ets/entryability · +5 -2</span>
+              </div>
+              <button type="button" class="de-button de-button--secondary de-button--s" data-git-diff="EntryAbility.ets">查看 Diff</button>
+            </div>
+            <div class="nx-studio-row">
+              <div class="nx-studio-row__main">
+                <strong>M  hvigorfile.ts</strong>
+                <span class="nx-studio-row__sub">工程根目录 · +4 -2</span>
+              </div>
+              <button type="button" class="de-button de-button--secondary de-button--s" data-git-diff="hvigorfile.ts">查看 Diff</button>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;margin-top:4px">
+            <label class="de-input" style="flex:1;min-width:0"><input type="text" id="git-commit-msg" value="fix(cart): 补充折叠态 SafeArea 避让并异步加载首选项" aria-label="Commit 描述"></label>
+            <button type="button" class="de-button de-button--primary de-button--s" id="btn-git-commit">提交到本地</button>
+          </div>
+        </div>
+        <div class="nx-pane__body nx-git-sub" id="git-sub-log" hidden>
+          <div class="nx-studio-list">
+            <div class="nx-studio-row"><div class="nx-studio-row__main"><strong>fix: 折叠屏安全区避让初版</strong><span class="nx-studio-row__sub">a9c41e2 · cindy · 25 分钟前</span></div><span class="de-tag de-tag--brand">HEAD</span></div>
+            <div class="nx-studio-row"><div class="nx-studio-row__main"><strong>perf: 接入 Hvigor 增量构建画像</strong><span class="nx-studio-row__sub">71d0b8f · cindy · 2 小时前</span></div><span class="de-tag">feat</span></div>
+            <div class="nx-studio-row"><div class="nx-studio-row__main"><strong>init: Healthy_life API 22 工程底座</strong><span class="nx-studio-row__sub">3f82a10 · cindy · 昨天</span></div><span class="de-tag">base</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 工程工具窗 3：服务与 TODO 清单 -->
+      <div class="nx-pane" id="pane-services">
+        <div class="nx-pane__bar">
+          <div class="de-segmented" role="group" aria-label="服务与 TODO">
+            <button type="button" class="de-segmented__item" data-svcview="services" aria-selected="true">运行服务 3</button>
+            <button type="button" class="de-segmented__item" data-svcview="todo" aria-selected="false">TODO 3</button>
+          </div>
+          <div class="nx-bar-right">
+            <button type="button" class="de-button de-button--secondary de-button--s" id="btn-svc-refresh">刷新状态</button>
+          </div>
+        </div>
+        <div class="nx-pane__body nx-svc-sub" id="svc-sub-services">
+          <div class="nx-studio-list">
+            <div class="nx-studio-row">
+              <div class="nx-studio-row__main">
+                <strong>Hvigor Build Daemon</strong>
+                <span class="nx-studio-row__sub">4 workers · 增量缓存待命中</span>
+              </div>
+              <button type="button" class="de-button de-button--secondary de-button--s" data-svc-jump="pane-perf" data-svc-sub="build">构建画像</button>
+            </div>
+            <div class="nx-studio-row">
+              <div class="nx-studio-row__main">
+                <strong>Device Box 守护进程</strong>
+                <span class="nx-studio-row__sub">3 形态设备在线 · Mate 70 Pro / X6 / XT</span>
+              </div>
+              <button type="button" class="de-button de-button--secondary de-button--s" data-svc-jump="pane-verify" data-svc-sub="">多形态验证</button>
+            </div>
+            <div class="nx-studio-row">
+              <div class="nx-studio-row__main">
+                <strong>ArkTS LSP &amp; Linter Service</strong>
+                <span class="nx-studio-row__sub">API 22 实时语义服务 · 运行中</span>
+              </div>
+              <button type="button" class="de-button de-button--secondary de-button--s" data-svc-jump="pane-code" data-svc-sub="">回到源码</button>
+            </div>
+          </div>
+        </div>
+        <div class="nx-pane__body nx-svc-sub" id="svc-sub-todo" hidden>
+          <div class="nx-studio-list">
+            <div class="nx-studio-row">
+              <div class="nx-studio-row__main">
+                <strong>TODO · 折叠展开态补充 SafeArea 底部避让</strong>
+                <span class="nx-studio-row__sub">CartFooter.ets:44</span>
+              </div>
+              <button type="button" class="nx-inline-link" data-prob-jump="CartFooter.ets" data-prob-line="44">跳转 L44</button>
+            </div>
+            <div class="nx-studio-row">
+              <div class="nx-studio-row__main">
+                <strong>TODO · 将同步首选项迁移到 TaskPool</strong>
+                <span class="nx-studio-row__sub">EntryAbility.ets:19</span>
+              </div>
+              <button type="button" class="nx-inline-link" data-prob-jump="EntryAbility.ets" data-prob-line="19">跳转 L19</button>
+            </div>
+            <div class="nx-studio-row">
+              <div class="nx-studio-row__main">
+                <strong>TODO · 启用 parallel 与 incrementalBytecode</strong>
+                <span class="nx-studio-row__sub">hvigorfile.ts:6</span>
+              </div>
+              <button type="button" class="nx-inline-link" data-prob-jump="hvigorfile.ts" data-prob-line="6">跳转 L6</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
 
 
     </section>
@@ -3398,6 +3596,10 @@ I  Ability: foldStatus expanded</pre>
         <button type="button" class="de-icon-button de-icon-button--m" data-rtool="pane-device" aria-pressed="false" title="投屏与轻量 Inspector"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-inspector"/></svg></button>
         <button type="button" class="de-icon-button de-icon-button--m" data-rtool="pane-verify" aria-pressed="false" title="多形态自验证 · 有失败项"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-有效性检查"/></svg><span class="nx-rslot"><span class="nx-rdot nx-rdot--error" title="有失败项"></span></span></button>
         <button type="button" class="de-icon-button de-icon-button--m" data-rtool="pane-perf" aria-pressed="false" title="构建与调优"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-调优-ic-ide-cpu"/></svg></button>
+        <span class="nx-stripe-sep"></span>
+        <button type="button" class="de-icon-button de-icon-button--m" data-rtool="pane-problems" aria-pressed="false" title="问题诊断 Problems · 3 告警"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-syntax-alarm"/></svg><span class="nx-rslot"><span class="nx-rdot nx-rdot--warn" title="3 项诊断告警"></span></span></button>
+        <button type="button" class="de-icon-button de-icon-button--m" data-rtool="pane-git" aria-pressed="false" title="Git 版本控制"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-git"/></svg></button>
+        <button type="button" class="de-icon-button de-icon-button--m" data-rtool="pane-services" aria-pressed="false" title="服务与 TODO 清单"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-build-anylzer"/></svg></button>
       </div>
           <div class="de-stripe__group nx-stripe-bottom">
         <button type="button" class="de-icon-button de-icon-button--m" id="btn-open-ide" title="在独立窗口中打开完整 DevEco Studio IDE" aria-label="打开 IDE"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-调优-icon-进入详情"/></svg></button>
@@ -5103,6 +5305,8 @@ I  Ability: foldStatus expanded</pre>
     if (home) home.textContent = label;
     if (bar) bar.textContent = label;
     if (diff) diff.textContent = currentBranch === 'main' ? 'main' : (currentBranch + ' → main');
+    var gp = document.getElementById('git-pane-branch');
+    if (gp) gp.textContent = currentBranch;
     document.querySelectorAll('[data-branch]').forEach(function(b){
       if (b.getAttribute('data-branch') === currentBranch) b.setAttribute('aria-current', 'true');
       else b.removeAttribute('aria-current');
@@ -5393,6 +5597,98 @@ I  Ability: foldStatus expanded</pre>
     if (e.key === 'Escape') closeFlyouts('');
   });
   syncBranchLabels();
+
+  // === DevEco 工程工具窗（Problems / Git / Services & TODO）联动 ===
+  document.querySelectorAll('[data-prob-scope]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var sc = btn.getAttribute('data-prob-scope');
+      document.querySelectorAll('[data-prob-scope]').forEach(function(b){
+        b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+      });
+      document.querySelectorAll('.nx-prob-card').forEach(function(card){
+        card.hidden = (sc === 'file' && card.getAttribute('data-prob-file') !== activeCodeFile);
+      });
+    });
+  });
+  document.querySelectorAll('[data-prob-jump]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var f = btn.getAttribute('data-prob-jump');
+      var ln = parseInt(btn.getAttribute('data-prob-line') || '1', 10);
+      jumpToCodeLocation(f, ln);
+      showToast('已定位源码：' + f + ' 第 ' + ln + ' 行');
+    });
+  });
+  document.querySelectorAll('[data-prob-chip]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      addContextChip(btn.getAttribute('data-prob-chip'));
+      showToast('已加入左侧 AI 修复上下文');
+      if (composerInput) composerInput.focus();
+    });
+  });
+  var btnProbAi = document.getElementById('btn-problems-ai');
+  if (btnProbAi) btnProbAi.addEventListener('click', function(){
+    addContextChip('@Problems (3 项待修复)');
+    showToast('已将全部问题诊断上下文送入左侧 AI');
+    if (composerInput) composerInput.focus();
+  });
+
+  document.querySelectorAll('[data-gitview]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var v = btn.getAttribute('data-gitview');
+      document.querySelectorAll('[data-gitview]').forEach(function(b){
+        b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+      });
+      var c = document.getElementById('git-sub-changes');
+      var l = document.getElementById('git-sub-log');
+      if (c) c.hidden = (v !== 'changes');
+      if (l) l.hidden = (v !== 'log');
+    });
+  });
+  document.querySelectorAll('[data-git-diff]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var f = btn.getAttribute('data-git-diff');
+      activeDiffFilter = f;
+      document.querySelectorAll('[data-diff-filter]').forEach(function(b){
+        b.setAttribute('aria-selected', b.getAttribute('data-diff-filter') === f ? 'true' : 'false');
+      });
+      renderDiffPane();
+      switchRightTab('pane-diff');
+    });
+  });
+  var btnGitAi = document.getElementById('btn-git-ai-commit');
+  if (btnGitAi) btnGitAi.addEventListener('click', function(){
+    var inp = document.getElementById('git-commit-msg');
+    if (inp) inp.value = 'fix(checkout): declare SafeArea bottom avoid & offload launch prefs via TaskPool';
+    showToast('已由 AI 根据 3 处 Diff 生成规范 Commit 信息');
+  });
+  var btnGitCommit = document.getElementById('btn-git-commit');
+  if (btnGitCommit) btnGitCommit.addEventListener('click', function(){
+    showToast('已创建本地提交（' + currentBranch + ' · 3 files）');
+  });
+
+  document.querySelectorAll('[data-svcview]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var v = btn.getAttribute('data-svcview');
+      document.querySelectorAll('[data-svcview]').forEach(function(b){
+        b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+      });
+      var s = document.getElementById('svc-sub-services');
+      var t = document.getElementById('svc-sub-todo');
+      if (s) s.hidden = (v !== 'services');
+      if (t) t.hidden = (v !== 'todo');
+    });
+  });
+  document.querySelectorAll('[data-svc-jump]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var pane = btn.getAttribute('data-svc-jump');
+      var sub = btn.getAttribute('data-svc-sub') || undefined;
+      switchRightTab(pane, sub);
+    });
+  });
+  var btnSvcRefresh = document.getElementById('btn-svc-refresh');
+  if (btnSvcRefresh) btnSvcRefresh.addEventListener('click', function(){
+    showToast('已刷新 Hvigor / Device Box / ArkTS LSP 运行状态（全部就绪）');
+  });
 
   // URL 深链参数联动：?pane=device|perf|verify|code|diff|artifacts|subagent|terminal|logs|home&sub=...&form=...&theme=dark|light&file=...
   try {
