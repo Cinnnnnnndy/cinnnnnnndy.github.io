@@ -7709,6 +7709,11 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
       <button type="button" class="de-icon-button de-icon-button--s" id="btn-toggle-left" aria-pressed="true" title="收起 / 展开左侧 DevEco Code 侧栏" aria-label="切换左侧边栏">
         <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-调优-ic-ide-layout-left"/></svg>
       </button>
+      <button type="button" class="de-icon-button de-icon-button--s" id="btn-side-search" aria-expanded="false" title="搜索会话" aria-label="搜索会话">
+        <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-工具栏-ic-ide-search"/></svg>
+      </button>
+      <button type="button" class="de-icon-button de-icon-button--s" id="btn-sess-prev" title="上一个会话" aria-label="上一个会话"><svg class="de-svg-icon de-svg-icon--s nx-ic-left" aria-hidden="true"><use href="#hm-ic-ide-上一个"/></svg></button>
+      <button type="button" class="de-icon-button de-icon-button--s" id="btn-sess-next" title="下一个会话" aria-label="下一个会话"><svg class="de-svg-icon de-svg-icon--s nx-ic-right" aria-hidden="true"><use href="#hm-ic-ide-下一个"/></svg></button>
     </div>
 
     <span class="de-titlebar__spacer"></span>
@@ -7777,14 +7782,6 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
 
     <!-- 左侧 DevEco Code 侧栏（对齐低保真参考布局：无最左条、含搜索/New Session/Agent/MCP/Skill/筛选/分组） -->
     <aside class="de-nav nx-sidebar" id="side-sessions" aria-label="DevEco Code 会话与能力">
-      <div class="nx-side-tophead nx-side-tophead--icons">
-        <button type="button" class="de-icon-button de-icon-button--s" id="btn-side-search" aria-expanded="false" title="搜索会话" aria-label="搜索会话">
-          <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-工具栏-ic-ide-search"/></svg>
-        </button>
-        <button type="button" class="de-icon-button de-icon-button--s" id="btn-sess-prev" title="上一个会话" aria-label="上一个会话"><svg class="de-svg-icon de-svg-icon--s nx-ic-left" aria-hidden="true"><use href="#hm-ic-ide-上一个"/></svg></button>
-        <button type="button" class="de-icon-button de-icon-button--s" id="btn-sess-next" title="下一个会话" aria-label="下一个会话"><svg class="de-svg-icon de-svg-icon--s nx-ic-right" aria-hidden="true"><use href="#hm-ic-ide-下一个"/></svg></button>
-      </div>
-
       <div class="nx-side-search" id="side-search-box" hidden>
         <label class="de-search">
           <span class="de-icon"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-工具栏-ic-ide-search"/></svg></span>
@@ -9612,6 +9609,7 @@ I  Ability: foldStatus expanded</pre>
 
   btnSideSearch.addEventListener('click', function(){
     var open = sideSearchBox.hidden;
+    if (open && !leftExpanded) setLeftVisible(true);
     sideSearchBox.hidden = !open;
     btnSideSearch.setAttribute('aria-expanded', open ? 'true' : 'false');
     if (open) {
