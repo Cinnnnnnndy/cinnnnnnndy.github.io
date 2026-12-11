@@ -206,18 +206,18 @@ li strong { color: var(--fg); }
   <section class="section" id="tonal-surface">
     <h2>七、五视觉方向：色阶与玻璃材质策略</h2>
     <p>五个 8.0 框架都坐在带边框的设备大卡片里。视口展示底 Dark <code>#050608</code>、Light <code>#D6DBE3</code>，和设备壳分开。Dark 阶：S0 <code>#0A0B0E</code>，S1 <code>#121418</code>，S2 <code>#1B1D23</code>，S3 <code>#252830</code>，S4 <code>#313540</code>。Light：S0 <code>#E5E8EE</code>，S1 <code>#F0F2F6</code>，S2 <code>#FFFFFF</code>，S3 <code>#F6F8FB</code>，S4 <code>#E7EBF0</code>。顶栏在 S0，不画通栏底边。工具顶栏单行 40px；&lt; 1200px 初始化自动收起左栏。同心圆角 <code>--radius-inner: calc(var(--radius-outer) - var(--nx-inset))</code>。</p>
-    <h3>V1 · Zenith（<code>precision-dark</code>）</h3>
-    <p>设备外圆角 16px，默认浅色。顶栏底边与卡内四栏统一以 1px 发丝线（<code>12%</code>）贯通分隔。顶栏与底栏 S0，导航 S1，主画布 S2，工具子卡 S3，强调高信噪比理性秩序。</p>
-    <h3>V1-Surface · Nature（<code>tactile-minimal</code>）</h3>
-    <p>复古人文无界四栏，去除了刺目暖黄。Light 采用素纸浅石（S0 <code>#EDEBE6</code>、主画布 <code>#FAF9F6</code>、子卡纯白），顶栏与底栏同归 S0；Dark 为温和微暖石墨（S0 <code>#141413</code> 到 S4 <code>#393732</code>），主标题配人文衬线字体。</p>
-    <h3>V2 · Prism（<code>smoked-console</code>）</h3>
-    <p>设备壳 S0（Dark <code>#07080B</code> / Light <code>#DCE1EA</code>），圆角 20px，顶栏不加通栏底线。左 Code 卡与右 IDE 卡圆角 10px，沟槽 10px，卡内侧栏、Stripe 与底栏保持 1px 分割线，AI 编排与工程画布冷静分界。</p>
-    <h3>V3 · Aura（<code>liquid-spatial</code>）</h3>
-    <p>设备壳 22px，三点冷银/微青/柔紫光韵背光。侧栏、44px Stripe 与底栏采用半透毛玻璃（<code>blur(32px) saturate(180%)</code>），对话主区与右侧工作区保持高不透明实心面（Dark 94% / Light 95%），连续 <code>::after</code> 顶光边无断续感。</p>
-    <h3>V4 · Immerse（<code>task-island</code>）</h3>
-    <p>设备壳与左侧 Sessions 同归 S0 调度底，外层顶栏保留完整设备、运行与 DevEco 右上角工具条；前景任务主浮岛圆角 16px，右侧工作画布无边距直切嵌入浮岛（1px 竖线分割、自带 44px 工具条与专属底栏），并将右侧面板开关置于对话区右上角。</p>
-    <h3>顶栏工具链、设置弹窗与右侧 6 视角</h3>
-    <p>5 套方案均以浅色为默认态。顶栏右侧对齐真实 DevEco Studio（构建/热重载/运行/调试 + 独立「打开 IDE」跳出按钮 + 同步/结构/账号/搜索/通知/设置；V1–V3 的右侧栏开关置于顶栏，Immerse 置于对话区右上角）；深色切换与模型 / MCP / 技能 / 智能体均收纳于设置弹窗。</p>
+    <h3>V1 · Zenith · 极序（<code>precision-dark</code>）</h3>
+    <p>关键词：<code>理性秩序</code> · <code>1px 发丝线</code> · <code>高信噪比</code> · <code>精密工程</code>。以精密仪器的刻度致敬经典四栏 IDE，外圆角 16px、默认浅色，顶底栏 S0、左栏 S1、主画布 S2、子卡 S3，零冗余装饰。</p>
+    <h3>V1-Surface · Nature · 素境（<code>tactile-minimal</code>）</h3>
+    <p>关键词：<code>去线化</code> · <code>复古人文</code> · <code>素纸浅石</code> · <code>沉静专注</code>。消融机械分割线，Light 采用素纸浅石（S0 <code>#EDEBE6</code>、主画布 <code>#FAF9F6</code>、子卡纯白），Dark 采用温润石墨，主标题配人文衬线字体。</p>
+    <h3>V2 · Prism · 棱镜（<code>smoked-console</code>）</h3>
+    <p>关键词：<code>双核隔离</code> · <code>同心几何</code> · <code>冷静分界</code> · <code>职责明晰</code>。外框 S0 圆角 20px、顶栏去底线，左 Code 卡与右 IDE 卡圆角 10px、沟槽 10px，AI 编排与工程画布各据一域。</p>
+    <h3>V3 · Aura · 光韵（<code>liquid-spatial</code>）</h3>
+    <p>关键词：<code>毛玻璃侧栏</code> · <code>环境透光</code> · <code>实心画布</code> · <code>空间纵深</code>。三点冷银/微青/柔紫微光背板之上，侧栏与工具轨半透毛玻璃（<code>blur(32px) saturate(180%)</code>），对话与工程画布维持 94%–95% 高不透明实心面。</p>
+    <h3>V4 · Immerse · 浸屿（<code>task-island</code>）</h3>
+    <p>关键词：<code>任务沉浸</code> · <code>调度归底</code> · <code>主岛直切</code> · <code>焦点抬升</code>。历史会话沉入 S0 调度底，当前任务主浮岛圆角 16px、无边距直切右侧工程画布（1px 竖线分割），并在对话区右上角就近收展右侧视域。</p>
+    <h3>极简顶栏、项目首页与 4+5 扁平工具轨</h3>
+    <p>顶栏左侧仅留 Logo/左栏开关/工程菜单（收纳同步与结构），右侧精简为搜索/铃铛/打开 IDE/单设设置/圆形用户头像（V1–V3 右侧开关在顶栏，Immerse 在对话区右上角）；分支管理下沉至底部状态栏左侧，设备与运行合并为右侧 Split 胶囊；左栏按 Projects 组织并支持进入项目首页；右侧 44px 轨扁平拆分 Agent 4 视角（轨迹/产物/终端/日志）与 IDE 5 真实场景（代码批注/Diff/精致真机与 Inspector/三形态并行/冷启动泳道与内嵌 HTML 报告）。</p>
   </section>
 </main>
 
