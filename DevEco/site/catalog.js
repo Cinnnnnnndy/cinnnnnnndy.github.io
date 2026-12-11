@@ -340,7 +340,7 @@ window.DEVECO_CATALOG = {
         {
           title: 'DevEco Next-Gen IDE · 五个视觉方向',
           subtitle: '四栏演进（Zenith · 极序 / Nature · 素境）· 双核双卡（Prism · 棱镜 / Aura · 光韵）· 沉浸浮岛（Immerse · 浸屿）',
-          desc: 'Zenith · 极序与 Nature · 素境为演进态四栏，Prism · 棱镜与 Aura · 光韵为双核双卡，Immerse · 浸屿为单任务沉浸浮岛：左侧按项目组织会话并支持项目首页，输入区背景融入淡雅鸿蒙双环与 O_ 圆圈下加横杠暗纹水印及柔光微杠；右侧 44px 工具轨减噪精简为 6 项 8.0 核心视角 +「更多」收纳弹层（收拢产物/终端/日志及 Problems/Git/服务）+ 贴底「打开 IDE」，所有图标悬停即时显示功能名 Tooltip。',
+          desc: 'Zenith · 极序与 Nature · 素境为演进态四栏，Prism · 棱镜与 Aura · 光韵为双核双卡，Immerse · 浸屿为单任务沉浸浮岛：左侧按项目组织会话并支持项目首页，输入区背景融入参考 iCSS#137 的慢速朦胧鸿蒙破晓星环与水波倒影（分主题浅/深和谐调色）；右侧 44px 工具轨减噪精简为 6 项 8.0 核心视角 +「更多」收纳弹层（收拢产物/终端/日志及 Problems/Git/服务）+ 贴底「打开 IDE」，所有图标悬停即时显示功能名 Tooltip。',
           view: 'ready', date: '2026-12-11', href: 'demos/39-next-ide-task-island/standalone.html',
           links: [
             { label: 'V4 · Immerse · 浸屿', href: 'demos/39-next-ide-task-island/standalone.html' },
@@ -352,7 +352,7 @@ window.DEVECO_CATALOG = {
           ],
           tags: ['8.0', 'Immerse·浸屿', 'Aura·光韵', 'Prism·棱镜', 'Nature·素境', 'Zenith·极序'],
           note: '默认打开「Immerse · 浸屿」。支持左侧点击项目看首页、右侧 9 大真实场景交互',
-          thumb: { type: 'image', src: 'site/thumbs/39-next-ide-task-island.jpg?v=20261211h' },
+          thumb: { type: 'image', src: 'site/thumbs/39-next-ide-task-island.jpg?v=20261211i' },
         },
       ],
     },
