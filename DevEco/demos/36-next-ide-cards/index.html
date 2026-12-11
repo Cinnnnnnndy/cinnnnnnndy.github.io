@@ -2594,6 +2594,17 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
 .nx-studio-row__actions { display: inline-flex; align-items: center; gap: 6px; flex: none; }
 .nx-prob-card[hidden], .nx-git-sub[hidden], .nx-svc-sub[hidden] { display: none; }
 
+
+/* === Top-left DevEco brand title + Session topbar prev/next navigation === */
+.nx-brand-name {
+  font-size: 13.5px; font-weight: 600; color: var(--text-primary);
+  letter-spacing: -0.01em; margin-left: 2px; margin-right: 4px;
+  user-select: none; white-space: nowrap;
+}
+.nx-side-tophead--icons { justify-content: flex-start; gap: 4px; padding: 2px 4px; }
+.nx-ic-left { transform: rotate(-90deg); }
+.nx-ic-right { transform: rotate(-90deg); }
+
 </style>
 </head>
 <body>
@@ -2603,6 +2614,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
   <!-- 1. 外层框架大卡片顶栏 -->
   <header class="de-titlebar nx-shell-titlebar">
     <img class="nx-brand-logo" src="../deveco-code-logo/assets/dir01-user-flow-mark.png" alt="DevEco Code" width="28" height="28">
+    <span class="nx-brand-name">DevEco</span>
 
     <span class="de-titlebar__spacer"></span>
 
@@ -2674,16 +2686,15 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
 
     <!-- 左侧 DevEco Code 侧栏（取消内嵌配置抽屉，保留弹窗配置入口） -->
     <aside class="de-nav nx-sidebar" id="side-sessions" aria-label="DevEco Code 会话与能力">
-      <div class="nx-side-tophead">
-        <div class="nx-side-tophead__left">
-          <button type="button" class="de-icon-button de-icon-button--s" id="btn-toggle-left" aria-pressed="true" title="收起 / 展开左侧 DevEco Code 侧栏" aria-label="切换左侧边栏">
+      <div class="nx-side-tophead nx-side-tophead--icons">
+        <button type="button" class="de-icon-button de-icon-button--s" id="btn-toggle-left" aria-pressed="true" title="收起 / 展开左侧 DevEco Code 侧栏" aria-label="切换左侧边栏">
         <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-调优-ic-ide-layout-left"/></svg>
       </button>
-          <span>DevEco Code</span>
-        </div>
         <button type="button" class="de-icon-button de-icon-button--s" id="btn-side-search" aria-expanded="false" title="搜索会话" aria-label="搜索会话">
           <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-search"/></svg>
         </button>
+        <button type="button" class="de-icon-button de-icon-button--s" id="btn-sess-prev" title="上一个会话" aria-label="上一个会话"><svg class="de-svg-icon de-svg-icon--s nx-ic-left" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-上一个"/></svg></button>
+        <button type="button" class="de-icon-button de-icon-button--s" id="btn-sess-next" title="下一个会话" aria-label="下一个会话"><svg class="de-svg-icon de-svg-icon--s nx-ic-right" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-下一个"/></svg></button>
       </div>
 
       <div class="nx-side-search" id="side-search-box" hidden>
@@ -5689,6 +5700,41 @@ I  Ability: foldStatus expanded</pre>
   if (btnSvcRefresh) btnSvcRefresh.addEventListener('click', function(){
     showToast('已刷新 Hvigor / Device Box / ArkTS LSP 运行状态（全部就绪）');
   });
+
+  // 会话上下翻找按钮
+  var sessOrder = ['empty', 's1', 's2', 's3', 's4', 's6', 's5', 's11', 's7', 's8'];
+  var currentSessKey = 'empty';
+  function stepSession(delta) {
+    var idx = sessOrder.indexOf(currentSessKey);
+    if (idx === -1) idx = 0;
+    var nextIdx = (idx + delta + sessOrder.length) % sessOrder.length;
+    var nextKey = sessOrder[nextIdx];
+    currentSessKey = nextKey;
+    var row = document.querySelector('.nx-sess-row[data-session="' + nextKey + '"]');
+    if (row) {
+      var list = row.closest('.nx-proj__list');
+      if (list && list.hidden) {
+        list.hidden = false;
+        var chev = document.querySelector('[data-group-toggle="' + list.id + '"]');
+        if (chev) {
+          chev.setAttribute('aria-expanded', 'true');
+          if (chev.firstElementChild) chev.firstElementChild.textContent = '⌄';
+        }
+      }
+      var pid = row.getAttribute('data-project');
+      if (pid) setActiveProject(pid, false);
+    }
+    loadSession(nextKey);
+    showToast(nextKey === 'empty' ? '已回到新建对话' : ('已切换会话：' + (sessions[nextKey] ? sessions[nextKey].title : nextKey)));
+  }
+  var btnSessPrev = document.getElementById('btn-sess-prev');
+  var btnSessNext = document.getElementById('btn-sess-next');
+  if (btnSessPrev) btnSessPrev.addEventListener('click', function(){ stepSession(-1); });
+  if (btnSessNext) btnSessNext.addEventListener('click', function(){ stepSession(1); });
+  document.querySelectorAll('.nx-sess-row[data-session]').forEach(function(row){
+    row.addEventListener('click', function(){ currentSessKey = row.getAttribute('data-session') || 'empty'; });
+  });
+  if (btnNewSession) btnNewSession.addEventListener('click', function(){ currentSessKey = 'empty'; });
 
   // URL 深链参数联动：?pane=device|perf|verify|code|diff|artifacts|subagent|terminal|logs|home&sub=...&form=...&theme=dark|light&file=...
   try {
