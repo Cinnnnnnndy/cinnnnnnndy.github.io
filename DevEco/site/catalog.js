@@ -33,7 +33,7 @@
    `python3 site/tools/thumb.py <slug>` 出缩略图；然后在这里把对应条目的 view 改成 'ready'、补 href 与 thumb。
    ===================================================================== */
 window.DEVECO_CATALOG = {
-  updated: '2026-12-10',
+  updated: '2026-12-11',
   title: '鸿蒙开发工具体验',
   lede: '围绕 DevEco Studio / DevEco Code / DevEco CLI 的体验设计：29 条创新点各一个可点的界面稿 demo（其中 9 条是新一轮规划重点），全部按鸿蒙电脑版蓝本与 AI Coding / 多 Agent 场景重做；加上设计系统、分析与汇报材料。全部是本地静态文件，双击即开。',
 
@@ -305,7 +305,7 @@ window.DEVECO_CATALOG = {
       section: 'release',
       title: '8.0',
       icon: 'i-cat-window',
-      note: '规划和框架在同一类，各是一张卡片。第一张是体验策略与材质研究，第二张是五个视觉方向。',
+      note: '规划和框架在同一类，各是一张卡片。第一张是体验策略与材质研究，第二张是线网 vs 8.0 结构与立体分层演进分析，第三张是五个视觉方向。',
       items: [
         {
           title: 'AI 产品整体体验策略、视觉材质风格与设计系统门户',
@@ -321,6 +321,21 @@ window.DEVECO_CATALOG = {
           tags: ['8.0', '视觉材质', '工作台骨架', '字体排布', 'Craft Bar', '设计系统'],
           note: '含 13 张官网/前沿科技实拍、18 张端内/符号切片、交互字阶标尺与 3 组 Canvas 实验',
           thumb: { type: 'image', src: 'site/thumbs/ai-experience-system-report.jpg' },
+        },
+        {
+          title: 'DevEco Studio 线网现状 vs 8.0 规划：页面结构、交互与立体层级演进分析',
+          subtitle: 'Live Studio Baseline vs 8.0 Next-Gen Architecture · 2D Wireframes & 3D Isometric Stack',
+          desc: '以线网 DevEco Studio + DevEco Code 实拍截图为基线，逐一解剖 7 大结构病灶（三层顶部 Chrome、双边工具轨挤压、AI 寄生 Tab、结构空白死区等），通过 4 态可切 2D 工程线框图、9 模块迁移流向图与可交互 3D 轴测爆炸分层实验室（覆盖 V1–V4 五大视觉方向与 Z 轴剖面），对照已定稿 IA 规范系统拆解 20 项结构与交互变化点。',
+          view: 'doc', date: '2026-12-11', href: 'analysis/deveco-80-architecture-evolution/index.html',
+          links: [
+            { label: '线网 7 痛点解剖', href: 'analysis/deveco-80-architecture-evolution/index.html#live-baseline' },
+            { label: '2D 线框与迁移', href: 'analysis/deveco-80-architecture-evolution/index.html#wireframes' },
+            { label: '3D 轴测分层', href: 'analysis/deveco-80-architecture-evolution/index.html#iso-stack' },
+            { label: '20 项变化总表', href: 'analysis/deveco-80-architecture-evolution/index.html#delta-matrix' },
+          ],
+          tags: ['8.0', '线网对比', '线框图', '3D轴测', '层级堆叠', 'IA演进'],
+          note: '含线网实拍 ①–⑦ 热区联动、4 态 2D 线框及 5 方向 3D 轴测爆炸实验室',
+          thumb: { type: 'image', src: 'site/thumbs/deveco-80-architecture-evolution.jpg?v=20261211g' },
         },
         {
           title: 'DevEco Next-Gen IDE · 五个视觉方向',

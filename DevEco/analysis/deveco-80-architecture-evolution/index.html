@@ -1,0 +1,1762 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>DevEco Studio 线网现状 vs 8.0 规划 · 页面结构、交互与空间层级演进分析</title>
+  <meta name="description" content="以线网 DevEco Studio + DevEco Code 插件实拍截图为基线，对照 DevEco Next-Gen IDE 8.0 五大视觉方向与已定稿 IA 架构，用 2D 工程线框图、功能迁移流向图与可交互 3D 轴测立体分层图完整解析页面结构、交互范式与 Z 轴层级变化。">
+  <link rel="stylesheet" href="./shared.css?v=20261211g">
+</head>
+<body>
+  <!-- 向量图标符号定义（严禁手写 Unicode 伪图标） -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-arrow-left" viewBox="0 0 16 16"><path d="M9.5 3.5L5 8l4.5 4.5M5.5 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 16 16"><path d="M6.5 3.5L11 8l-4.5 4.5M10.5 8H3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 16 16"><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" fill="none"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 16 16"><path d="M1.5 8s2.4-4.2 6.5-4.2S14.5 8 14.5 8s-2.4 4.2-6.5 4.2S1.5 8 1.5 8Z" stroke="currentColor" stroke-width="1.4" fill="none"/><circle cx="8" cy="8" r="1.8" stroke="currentColor" stroke-width="1.4" fill="none"/></symbol>
+      <symbol id="i-zoom" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M13.5 13.5L10.4 10.4M5 7h4M7 5v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 16 16"><path d="M8 2L14 5.2L8 8.4L2 5.2L8 2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" fill="none"/><path d="M2 8.2L8 11.4L14 8.2M2 11.2L8 14.4L14 11.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+      <symbol id="i-close" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="page">
+    <header class="mast">
+      <a href="../../index.html#framework-8"><svg width="14" height="14"><use href="#i-arrow-left"/></svg> 鸿蒙开发工具体验 · 8.0 框架与规划</a>
+      <span class="grow"></span>
+      <button type="button" class="tbtn" id="theme-btn" title="切换浅色 / 深色（与启动页同步）">
+        <svg id="theme-icon"><use href="#i-moon"/></svg>
+        <span id="theme-label">深色</span>
+      </button>
+    </header>
+
+    <section class="hero-report" id="overview">
+      <div class="eyebrow">DEVECO STUDIO LIVE BASELINE VS 8.0 NEXT-GEN IDE · STRUCTURAL &amp; SPATIAL EVOLUTION</div>
+      <h1>DevEco Studio 线网现状 vs 8.0 规划：页面结构、交互范式与立体层级演进分析</h1>
+      <p class="intro">
+        <b>核心判断：</b>线网 DevEco Studio 采用 IntelliJ 五向围城骨架，AI 能力（<code>DevEco Code</code>）作为编辑器 Tab 寄生其中，导致<b>工具轨双边挤压、顶部三层 Chrome 叠床架屋、代码与对话互斥、结构平面扁平硬切</b>。DevEco 8.0 将产品中心从「以文件树/编辑器为轴」转向<b>「Agent-Native 双核并行 + 单轨 4+5+3+1 收口 + S0–S4 空间景深抬升」</b>——在保住工程调试逃生舱的同时，把高频决策路径缩短一半、可视面积释放给对话与多态画布。
+      </p>
+      <div class="meta">
+        <span>基线实拍 · 线网 DevEco Studio + DevEco Code 插件（1024×642）</span>
+        <span>目标架构 · DevEco 8.0（35–39 五大视觉方向定稿基线）</span>
+        <span>图表形式 · 7 热区实拍解剖 + 2D 工程线框对比 + 3D 等轴测爆炸分层实验室</span>
+      </div>
+      <div class="numbers">
+        <div class="num-card">
+          <b>双边轨 → 单轨</b>
+          <span>左 4 项+下 7 项 + 右 7 项分散工具窗，统一收拢为右侧单条 44px（4+5+3+1）扁平轨</span>
+        </div>
+        <div class="num-card">
+          <b>Tab 寄生 → 双核并行</b>
+          <span>AI 不再挤占源码 Tab，左/中对话与右多态画布并排联动（6–10px 热区自由调宽）</span>
+        </div>
+        <div class="num-card">
+          <b>15+ 控件 → 居中 Split 胶囊</b>
+          <span>顶栏精简为 DevEco + 居中 [设备 ▾ | 运行 ▾] + 4 项全局入口；分支下沉底栏最左</span>
+        </div>
+        <div class="num-card">
+          <b>平面硬切 → S0–S4 立体分层</b>
+          <span>历史会话与外框沉入 S0 调度底，当前任务主岛抬升聚焦，模态与抽屉严格分Z轴</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="layout">
+      <aside class="sidebar" aria-label="章节导航">
+        <div class="sd-title">分析导航</div>
+        <nav id="sideNav">
+          <a class="cat on" href="#overview">01　结论与导览总图</a>
+          <a class="cat" href="#live-baseline">02　线网实拍 7 痛点解剖</a>
+          <a class="cat" href="#wireframes">03　2D 线框与迁移流向</a>
+          <a class="cat" href="#iso-stack">04　3D 轴测立体分层演进</a>
+          <a class="cat" href="#interaction-flows">05　交互范式与五档响应</a>
+          <a class="cat" href="#five-directions">06　五大视觉方向谱系</a>
+          <a class="cat" href="#delta-matrix">07　变化点明细总表</a>
+          <a class="cat" href="#guardrails">08　定稿铁律与演进边界</a>
+        </nav>
+        <p class="small">点击线网截图上的 ①–⑦ 虚线热区可联动查看诊断；3D 轴测实验室支持拖动「爆炸距离」滑块及切换 5 套 8.0 视觉方向，实时观察 Z 轴层级与 S0–S4 明度关系。</p>
+      </aside>
+
+      <main>
+        <!-- ================= 01 OVERVIEW ================= -->
+        <section class="grp" id="sec-map">
+          <div class="note-box">
+            <p><b>一页看懂从「线网 Studio」到「8.0 Next-Gen IDE」的本质跃迁：</b></p>
+            <p>线网 Studio 是 <b>File-First（文件优先）</b> 的插件宿主：左边写工程结构、中间开文件 Tab、底边弹构建/终端，<code>DevEco Code</code> 只能借用左侧一段会话栏 + 中间一个与 <code>Index.ets</code> 互斥的 Tab。到了 8.0，工程组织退居 <code>Projects</code> 项目树与左侧工程胶囊，工作台重构为<b>「调度底（Sessions/Projects）— 任务主区（对话流 + Composer）— 工程多态画布（9 大研发与工具窗视角）— 44px 单轨」</b>四层空间秩序，并在 V1–V4 五套视觉方向中演化出从 1px 发丝线秩序到「调度归底、主岛直切」的浸屿终局形态。</p>
+          </div>
+
+          <div class="journey-map">
+            <div class="jm-head">分析维度</div>
+            <div class="jm-head">02 线网实拍解剖</div>
+            <div class="jm-head">03 2D 工程线框</div>
+            <div class="jm-head">04 3D 轴测分层</div>
+            <div class="jm-head">05–06 交互与五方向</div>
+            <div class="jm-head">07–08 变化表与红线</div>
+
+            <div class="jm-label">核心问题</div>
+            <div class="jm-cell">现网 <code>DevEco Code</code> 插件寄宿在 Studio 里究竟卡在哪里？</div>
+            <div class="jm-cell hot">每个框格、按钮、面板在 8.0 里被删掉、合并还是搬去了哪里？</div>
+            <div class="jm-cell hot">平面堆砌如何进化为 S0–S4 空间景深与 Z 轴层级秩序？</div>
+            <div class="jm-cell">跨区联动、拖拽磁吸、五档视口与 V1–V4 视觉载体如何落地？</div>
+            <div class="jm-cell">全量 20 项结构变化点及不可回退的 IA / 门禁底线是什么？</div>
+
+            <div class="jm-label">图表载体</div>
+            <div class="jm-cell">线网原图 + ①–⑦ 可点击热区框 + 诊断卡片</div>
+            <div class="jm-cell">同比例 2D 蓝图（4 态可切）+ 9 模块迁移流向图</div>
+            <div class="jm-cell">30° 等轴测双舞台爆炸实验室 + 横向 Z 轴剖面图</div>
+            <div class="jm-cell">7 条交互链路对比 + 5 档视口缩略图 + 5 方向双视图谱系</div>
+            <div class="jm-cell">可筛选变化点矩阵表 + 不可回退约束清单</div>
+
+            <div class="jm-label">关键结论</div>
+            <div class="jm-cell">三层顶部 Chrome 与双边工具轨消耗 ~24% 有效视觉空间</div>
+            <div class="jm-cell hot">左/右轨合并单轨、AI 脱钩 Tab、分支与「打开 IDE」各归其位</div>
+            <div class="jm-cell hot">V4 Immerse 将背景调度归入 S0，任务主岛直切右画布实现零冗余</div>
+            <div class="jm-cell">180–340px 拖拽、&lt;150px 磁吸、4+5+3+1 扁平视角同槽切换</div>
+            <div class="jm-cell">35–38 与 39 开关位置严格分流，严禁回退旧多排顶栏</div>
+          </div>
+        </section>
+
+        <!-- ================= 02 LIVE BASELINE ANATOMY ================= -->
+        <section class="grp" id="live-baseline">
+          <div class="section-head"><span>02</span><h2>线网实拍解剖：DevEco Studio + DevEco Code 的 7 大结构病灶</h2></div>
+          <p class="lede2">基于真实线网截图（1024×642），将当前界面的空间占用与交互摩擦拆解为 7 个精准定位的结构病灶。点击截图上的编号框或下方诊断卡可高亮联动，点击「放大检视」可查看高清原图。</p>
+
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <div class="panel-title">线网实拍结构解剖图（①–⑦ 交互标注）</div>
+                <div class="panel-sub">截图状态：已打开工程 MyApplication，当前切入 <code>DevEco Code</code> 插件页签，右侧存在未消除的性能告警横幅。</div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button type="button" class="tbtn" id="toggle-hotspots"><svg><use href="#i-eye"/></svg><span>隐藏标注</span></button>
+                <button type="button" class="tbtn" id="zoom-live-shot"><svg><use href="#i-zoom"/></svg><span>放大检视</span></button>
+              </div>
+            </div>
+
+            <div class="shot-annotator" id="shot-annotator">
+              <img src="./assets/live-deveco-studio.png" alt="线网 DevEco Studio 实拍截图">
+              <div class="shot-overlay" id="shot-overlay">
+                <!-- ① 顶栏控件过载与入口分裂 (1024x642 精确百分比标定) -->
+                <button type="button" class="hotspot is-active" data-diag="1" style="left:4.8%;top:0.6%;width:94.6%;height:5.2%;" aria-label="① 顶栏控件过载与入口分裂">
+                  <span class="hotspot-badge hotspot-badge--br">1</span>
+                </button>
+                <!-- ② 左侧 40px 工具轨上下分裂 -->
+                <button type="button" class="hotspot" data-diag="2" style="left:0.2%;top:5.9%;width:2.5%;height:90.8%;" aria-label="② 左侧 40px 工具轨上下分裂">
+                  <span class="hotspot-badge hotspot-badge--tr">2</span>
+                </button>
+                <!-- ③ 左侧栏上下硬切与冗余 -->
+                <button type="button" class="hotspot" data-diag="3" style="left:2.8%;top:5.9%;width:12.7%;height:90.8%;" aria-label="③ 左侧栏上下硬切与冗余">
+                  <span class="hotspot-badge hotspot-badge--tr">3</span>
+                </button>
+                <!-- ④ AI 寄生于代码编辑器 Tab -->
+                <button type="button" class="hotspot" data-diag="4" data-tone="info" style="left:15.7%;top:5.9%;width:25.2%;height:4.9%;" aria-label="④ AI 寄生于代码编辑器 Tab">
+                  <span class="hotspot-badge">4</span>
+                </button>
+                <!-- ⑤ 插件性能告警横幅 -->
+                <button type="button" class="hotspot" data-diag="5" data-tone="warn" style="left:15.7%;top:11.0%;width:81.6%;height:4.8%;" aria-label="⑤ 插件性能告警横幅">
+                  <span class="hotspot-badge">5</span>
+                </button>
+                <!-- ⑥ 右侧 40px 离散工具条 -->
+                <button type="button" class="hotspot" data-diag="6" data-tone="info" style="left:97.4%;top:5.9%;width:2.5%;height:90.8%;" aria-label="⑥ 右侧 40px 离散工具条">
+                  <span class="hotspot-badge">6</span>
+                </button>
+                <!-- ⑦ 底部状态栏信息失配 -->
+                <button type="button" class="hotspot" data-diag="7" data-tone="warn" style="left:0.2%;top:96.8%;width:99.5%;height:3.0%;" aria-label="⑦ 底部状态栏信息失配">
+                  <span class="hotspot-badge" style="top:-18px;left:12px;">7</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="diag-grid" id="diag-grid">
+              <article class="diag-card is-active" data-diag="1">
+                <div class="diag-card__head">
+                  <span class="diag-num">1</span>
+                  <h4>顶栏控件过载与功能分裂</h4>
+                  <span class="tag hot">高密度冲突</span>
+                </div>
+                <p><b>线网现状：</b>左上塞入 <code>[MyApplication ▾] [版本控制 ▾] [+ 新对话]</code>，右上堆叠构建锤、<code>entry ▾</code>、<code>无设备 ▾</code>、Run/Debug/HotReload/Stop、设置、搜索等超 15 个控件，新对话入口与左栏重复。</p>
+                <div class="diag-fix"><b>8.0 规划：</b>左上仅留 <code>[Logo] DevEco</code>；正中常驻唯一 <code>[Mate 70 Pro ▾ | Run ▾]</code> Split 胶囊；右上收束为搜索/铃铛/(右开关 35–38)/唯一设置/头像 C；工程切换移至对话框上方。</div>
+              </article>
+
+              <article class="diag-card" data-diag="2">
+                <div class="diag-card__head">
+                  <span class="diag-num">2</span>
+                  <h4>左侧工具轨上下割裂 + 双边挤压</h4>
+                  <span class="tag hot">空间割裂</span>
+                </div>
+                <p><b>线网现状：</b>左缘条上 4 项（文件/DevEco Code/结构/更多）+ 下 7 项（HiLog/Profiler/Build/Terminal/Problems/Git 等），与右缘条形成双边夹击，新手无法预判点开后面板落左还是落底。</p>
+                <div class="diag-fix"><b>8.0 规划：</b>彻底取消左侧工具轨，将所有研发与工程视角统一归并至<b>右侧单一 44px 扁平轨（4+5+3+1）</b>，所有工具窗同槽位互斥切换。</div>
+              </article>
+
+              <article class="diag-card" data-diag="3">
+                <div class="diag-card__head">
+                  <span class="diag-num">3</span>
+                  <h4>左侧栏上下硬切、无项目树、底部死区</h4>
+                  <span class="tag hot">信息失衡</span>
+                </div>
+                <p><b>线网现状：</b>上半区堆叠 <code>+ 新对话</code>、低频 <code>技能/模型</code> 折叠项与扁平“今天/新对话”列表；下半区硬切一块高约 130px 的「结构 · 无结构」空白面板死占视觉空间。</p>
+                <div class="diag-fix"><b>8.0 规划：</b>左栏纯粹化为按 <code>Projects</code> 组织的会话树（点击项目名直达项目首页，支持搜/上/下导航与 180–340px 拖拽/&lt;150px 磁吸收起）；技能/模型/MCP 统一进设置弹窗；结构树收进 Code 视角抽屉。</div>
+              </article>
+
+              <article class="diag-card" data-diag="4">
+                <div class="diag-card__head">
+                  <span class="diag-num info">4</span>
+                  <h4>AI 寄生在代码编辑器 Tab 中</h4>
+                  <span class="tag blue">范式错位</span>
+                </div>
+                <p><b>线网现状：</b><code>DevEco Code ×</code> 作为普通文件页签与 <code>EntryAbility.ets</code>、<code>Index.ets</code> 并列，导致看对话就看不见代码、看代码就遮住对话，且极易被手误点 <code>×</code> 关闭。</p>
+                <div class="diag-fix"><b>8.0 规划：</b>AI 对话升级为常驻中区核心流（独立不可关闭），代码、Diff、真机投屏、三形态自验证与性能画像作为<b>右侧并排多态画布</b>，实现改码与对话实时同屏对照。</div>
+              </article>
+
+              <article class="diag-card" data-diag="5">
+                <div class="diag-card__head">
+                  <span class="diag-num warn">5</span>
+                  <h4>插件告警横幅构成「三层顶部 Chrome」</h4>
+                  <span class="tag warn">身份割裂</span>
+                </div>
+                <p><b>线网现状：</b>主顶栏（40px）+ 文件 Tab 栏（36px）+ 黄色 <code>插件 'DevEco Code' 可能会减慢速度</code> 警告横幅（32px）三层叠压，既压缩有效高度，又在心智上把 AI 标定为“外挂慢插件”。</p>
+                <div class="diag-fix"><b>8.0 规划：</b>AI 原生内置于架构底座，消除插件告警横幅与重复 Tab Chrome；非阻塞通知统一收敛至顶栏通知铃铛。</div>
+              </article>
+
+              <article class="diag-card" data-diag="6">
+                <div class="diag-card__head">
+                  <span class="diag-num info">6</span>
+                  <h4>右侧 40px 工具条职责模糊</h4>
+                  <span class="tag blue">归属混乱</span>
+                </div>
+                <p><b>线网现状：</b>右侧 7 个图标混放通知铃铛、CodeGenie、HiLog、Previewer 与真机镜像，既没有体现 Agent 执行轨迹/产物，又和左侧栏的工程工具窗重名冲突。</p>
+                <div class="diag-fix"><b>8.0 规划：</b>右侧 44px 工具轨重编为 3 组语义分区：<b>Agent 执行域（4）+ 8.0 核心研发场景（5）+ Studio 工程工具窗（3）+ 贴底「打开 IDE」（1）</b>。</div>
+              </article>
+
+              <article class="diag-card" data-diag="7">
+                <div class="diag-card__head">
+                  <span class="diag-num warn">7</span>
+                  <h4>底部状态栏低价值重复，高频 Git 被挤上顶栏</h4>
+                  <span class="tag warn">动线倒挂</span>
+                </div>
+                <p><b>线网现状：</b>底栏左侧仅写死 <code>© DevEco Code</code> 无实际工程信息，而开发者高频切换的 Git 分支管理却被迫挤占顶栏左上 <code>版本控制 ▾</code> 黄金槽位。</p>
+                <div class="diag-fix"><b>8.0 规划：</b>Git 分支选择器下沉至<b>底部状态栏最左侧</b>，与右下角真机/连接/权限状态形成工程闭环；Immerse 形态下底栏归属右侧主岛工程画布，专注域更纯粹。</div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 03 2D WIREFRAMES & MIGRATION ================= -->
+        <section class="grp" id="wireframes">
+          <div class="section-head"><span>03</span><h2>2D 工程线框图对比与功能迁移流向</h2></div>
+          <p class="lede2">用等比例工程线框直接对照「线网 Studio 五向围城」与「DevEco 8.0 骨架」的区块划分、热区尺寸与控件归位。右侧 8.0 线框支持切换 4 种真实布局状态（含 <code>35–38</code> 与 <code>39 Immerse</code> 的开关分流、左栏收起态及窄屏互斥抽屉）。</p>
+
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <div class="panel-title">2D 结构蓝图对照：线网 Studio vs DevEco 8.0</div>
+                <div class="panel-sub">切换右侧状态按钮，验证不同视觉骨架与响应式断点下每个控件的精确落位。</div>
+              </div>
+              <div class="seg-group" id="wf-mode-tabs" role="tablist" aria-label="8.0 线框形态切换">
+                <button type="button" class="seg-btn on" data-wf="standard">8.0 标准四栏 (35–38 · 1440px)</button>
+                <button type="button" class="seg-btn" data-wf="immerse">8.0 浸屿主岛 (39 Immerse)</button>
+                <button type="button" class="seg-btn" data-wf="collapsed">左栏收起态 (2-Pane Focus)</button>
+                <button type="button" class="seg-btn" data-wf="narrow">窄屏 &lt;960px 互斥抽屉</button>
+              </div>
+            </div>
+
+            <div class="wf-compare">
+              <!-- 左：线网 Studio 精确线框 -->
+              <div class="wf-box">
+                <div class="wf-box__cap">
+                  <span>BASELINE · 线网 DevEco Studio + DevEco Code</span>
+                  <span class="tag hot">五向围城 · 控件过载</span>
+                </div>
+                <svg class="wf-svg" viewBox="0 0 600 390" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="线网 DevEco Studio 结构线框图">
+                  <!-- 外窗壳 -->
+                  <rect x="4" y="4" width="592" height="382" rx="8" fill="var(--ui-editor-bg)" stroke="var(--ui-border-strong)" stroke-width="1.5"/>
+                  <!-- 顶栏 28px -->
+                  <rect x="4" y="4" width="592" height="28" rx="8" fill="var(--ui-surface-sub)" stroke="var(--ui-border-strong)"/>
+                  <circle cx="18" cy="18" r="3.2" fill="#EF4444"/><circle cx="28" cy="18" r="3.2" fill="#F59E0B"/><circle cx="38" cy="18" r="3.2" fill="#22C55E"/>
+                  <rect x="48" y="10" width="70" height="16" rx="4" fill="var(--ui-tag-bg)" stroke="var(--ui-border-strong)"/>
+                  <text x="83" y="21" text-anchor="middle" font-size="7.5" fill="var(--ui-fg)">MyApplication ▾</text>
+                  <rect x="122" y="10" width="46" height="16" rx="4" fill="var(--ui-tag-bg)" stroke="var(--ui-border-strong)"/>
+                  <text x="145" y="21" text-anchor="middle" font-size="7.5" fill="var(--ui-fg)">版本控制 ▾</text>
+                  <rect x="172" y="10" width="44" height="16" rx="4" fill="var(--ui-error-soft)" stroke="var(--ui-error)" stroke-dasharray="2 2"/>
+                  <text x="194" y="21" text-anchor="middle" font-size="7.5" fill="var(--ui-error)">+ 新对话</text>
+                  <!-- 右上 12+ 控件簇 -->
+                  <rect x="352" y="9" width="236" height="18" rx="4" fill="var(--ui-error-soft)" stroke="var(--ui-error)" stroke-dasharray="2 2"/>
+                  <text x="470" y="21" text-anchor="middle" font-size="7.2" fill="var(--ui-error)" font-family="var(--font-code)">[锤] [entry▾] [无设备▾] [Run][Dbg][Rld][Stp] [设][搜]</text>
+
+                  <!-- 左 40px 工具轨（上4 + 下7） -->
+                  <rect x="4" y="32" width="24" height="334" fill="var(--ui-surface-sub)" stroke="var(--ui-border-strong)"/>
+                  <rect x="8" y="40" width="16" height="14" rx="3" fill="var(--ui-tag-bg)"/>
+                  <rect x="8" y="58" width="16" height="14" rx="3" fill="var(--ui-accent-soft)" stroke="var(--ui-accent)"/>
+                  <rect x="8" y="76" width="16" height="14" rx="3" fill="var(--ui-tag-bg)"/>
+                  <rect x="8" y="94" width="16" height="14" rx="3" fill="var(--ui-tag-bg)"/>
+                  <text x="16" y="124" text-anchor="middle" font-size="6.5" fill="var(--ui-fg-info)">上4</text>
+                  <line x1="7" y1="228" x2="25" y2="228" stroke="var(--ui-border-strong)" stroke-dasharray="2 2"/>
+                  <rect x="8" y="236" width="16" height="13" rx="2.5" fill="var(--ui-tag-bg)"/>
+                  <rect x="8" y="253" width="16" height="13" rx="2.5" fill="var(--ui-tag-bg)"/>
+                  <rect x="8" y="270" width="16" height="13" rx="2.5" fill="var(--ui-tag-bg)"/>
+                  <rect x="8" y="287" width="16" height="13" rx="2.5" fill="var(--ui-tag-bg)"/>
+                  <rect x="8" y="304" width="16" height="13" rx="2.5" fill="var(--ui-tag-bg)"/>
+                  <rect x="8" y="321" width="16" height="13" rx="2.5" fill="var(--ui-tag-bg)"/>
+                  <rect x="8" y="338" width="16" height="13" rx="2.5" fill="var(--ui-tag-bg)"/>
+                  <text x="16" y="220" text-anchor="middle" font-size="6.5" fill="var(--ui-error)">下7</text>
+
+                  <!-- 左侧栏：上下硬切 -->
+                  <rect x="28" y="32" width="102" height="248" fill="var(--ui-bg)" stroke="var(--ui-border-strong)"/>
+                  <text x="36" y="46" font-size="8" font-weight="700" fill="var(--ui-fg)">DevEco Code</text>
+                  <rect x="36" y="54" width="86" height="18" rx="4" fill="var(--ui-editor-bg)" stroke="var(--ui-border-strong)"/>
+                  <text x="79" y="66" text-anchor="middle" font-size="7.5" fill="var(--ui-fg)">+ 新对话（重复）</text>
+                  <text x="36" y="86" font-size="7.2" fill="var(--ui-fg-info)">▾ 菜单：技能 / 模型</text>
+                  <rect x="36" y="94" width="86" height="18" rx="4" fill="var(--ui-tag-bg)"/>
+                  <text x="44" y="106" font-size="7" fill="var(--ui-fg-info)">◇ 技能（常驻）</text>
+                  <rect x="36" y="116" width="86" height="18" rx="4" fill="var(--ui-tag-bg)"/>
+                  <text x="44" y="128" font-size="7" fill="var(--ui-fg-info)">◇ 模型（常驻）</text>
+                  <text x="36" y="150" font-size="7" fill="var(--ui-fg-info)">对话 · 今天（无项目树）</text>
+                  <rect x="36" y="158" width="86" height="22" rx="4" fill="var(--ui-tag-bg)" stroke="var(--ui-border-strong)"/>
+                  <text x="44" y="172" font-size="7.5" fill="var(--ui-fg)">○ 新对话</text>
+
+                  <!-- 左下结构死区 -->
+                  <rect x="28" y="280" width="102" height="86" fill="var(--ui-error-soft)" stroke="var(--ui-error)" stroke-dasharray="3 2"/>
+                  <text x="36" y="294" font-size="7.5" font-weight="700" fill="var(--ui-error)">结构（死占区）</text>
+                  <text x="79" y="330" text-anchor="middle" font-size="8" fill="var(--ui-error)">无结构（大面积空白）</text>
+
+                  <!-- 中央区：Tab + 警告 + 互斥主域 -->
+                  <rect x="130" y="32" width="442" height="24" fill="var(--ui-surface-sub)" stroke="var(--ui-border-strong)"/>
+                  <rect x="134" y="36" width="68" height="16" rx="3" fill="var(--ui-tag-bg)"/>
+                  <text x="168" y="47" text-anchor="middle" font-size="7" fill="var(--ui-fg-info)">EntryAbility.ets</text>
+                  <rect x="205" y="36" width="50" height="16" rx="3" fill="var(--ui-tag-bg)"/>
+                  <text x="230" y="47" text-anchor="middle" font-size="7" fill="var(--ui-fg-info)">Index.ets</text>
+                  <rect x="258" y="36" width="80" height="16" rx="3" fill="var(--ui-accent-soft)" stroke="var(--ui-accent)"/>
+                  <text x="298" y="47" text-anchor="middle" font-size="7.2" font-weight="700" fill="var(--ui-link)">DevEco Code ×</text>
+
+                  <!-- 插件性能告警横幅 -->
+                  <rect x="130" y="56" width="442" height="22" fill="var(--ui-warning-soft)" stroke="var(--ui-warning)" stroke-dasharray="3 2"/>
+                  <text x="142" y="70" font-size="7.5" font-weight="600" fill="var(--ui-warning)">[!] 插件 'DevEco Code' 可能会减慢速度（第 3 层顶部 Chrome）</text>
+                  <text x="515" y="70" font-size="7" fill="var(--ui-link)">报告 / 忽略 / 关闭</text>
+
+                  <!-- 主体互斥对话区 -->
+                  <rect x="130" y="78" width="442" height="288" fill="var(--ui-editor-bg)" stroke="var(--ui-border-strong)"/>
+                  <text x="351" y="168" text-anchor="middle" font-size="24" font-weight="700" font-family="var(--font-serif)" fill="var(--ui-fg)">Let's build.</text>
+                  <text x="351" y="188" text-anchor="middle" font-size="8.5" fill="var(--ui-fg-info)">代码与 AI 在同一 Tab 槽位互斥，无法并排对照</text>
+
+                  <!-- 底部弹出工具窗虚线警示 -->
+                  <rect x="138" y="290" width="426" height="68" rx="6" fill="var(--ui-surface-sub)" stroke="var(--ui-border-strong)" stroke-dasharray="4 3"/>
+                  <text x="351" y="305" text-anchor="middle" font-size="7.5" fill="var(--ui-fg-info)">[Build / Terminal / HiLog 底部抽屉弹起时进一步压缩上方对话高度]</text>
+
+                  <!-- 输入框（无工程选择胶囊，只有 Build / 模型） -->
+                  <rect x="220" y="232" width="262" height="48" rx="7" fill="var(--ui-surface-sub)" stroke="var(--ui-border-strong)"/>
+                  <text x="232" y="248" font-size="7.5" fill="var(--ui-fg-info)">输入 @ 添加上下文，/ 快速切换功能指令</text>
+                  <rect x="232" y="257" width="46" height="14" rx="3" fill="var(--ui-tag-bg)"/>
+                  <text x="255" y="267" text-anchor="middle" font-size="7" fill="var(--ui-fg)">+ Build ▾</text>
+                  <rect x="284" y="257" width="84" height="14" rx="3" fill="var(--ui-tag-bg)"/>
+                  <text x="326" y="267" text-anchor="middle" font-size="7" fill="var(--ui-fg)">GLM-5.3 ▾</text>
+
+                  <!-- 右 40px 工具条 -->
+                  <rect x="572" y="32" width="24" height="334" fill="var(--ui-surface-sub)" stroke="var(--ui-border-strong)"/>
+                  <rect x="576" y="42" width="16" height="13" rx="2.5" fill="var(--ui-tag-bg)"/>
+                  <rect x="576" y="59" width="16" height="13" rx="2.5" fill="var(--ui-tag-bg)"/>
+                  <rect x="576" y="76" width="16" height="13" rx="2.5" fill="var(--ui-tag-bg)"/>
+                  <rect x="576" y="93" width="16" height="13" rx="2.5" fill="var(--ui-tag-bg)"/>
+                  <rect x="576" y="110" width="16" height="13" rx="2.5" fill="var(--ui-tag-bg)"/>
+                  <rect x="576" y="127" width="16" height="13" rx="2.5" fill="var(--ui-tag-bg)"/>
+                  <rect x="576" y="144" width="16" height="13" rx="2.5" fill="var(--ui-tag-bg)"/>
+                  <text x="584" y="176" text-anchor="middle" font-size="6.5" fill="var(--ui-fg-info)">右7</text>
+
+                  <!-- 底栏 -->
+                  <rect x="4" y="366" width="592" height="20" rx="4" fill="var(--ui-surface-sub)" stroke="var(--ui-border-strong)"/>
+                  <text x="14" y="379" font-size="7" fill="var(--ui-error)">© DevEco Code（无分支信息）</text>
+                  <text x="584" y="379" text-anchor="end" font-size="7" fill="var(--ui-fg-info)">通知 / 锁定</text>
+                </svg>
+              </div>
+
+              <!-- 右：DevEco 8.0 动态工程线框（由 JS 根据 4 态渲染） -->
+              <div class="wf-box">
+                <div class="wf-box__cap">
+                  <span id="wf-target-title">TARGET · DevEco 8.0（标准四栏 · V1–V3）</span>
+                  <span class="tag good" id="wf-target-badge">双核并行 · 单轨收口</span>
+                </div>
+                <svg class="wf-svg" id="wf-target-svg" viewBox="0 0 600 390" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DevEco 8.0 目标结构线框图"></svg>
+              </div>
+            </div>
+
+            <div class="wf-legend">
+              <span><i class="wf-dot" style="background:var(--ui-error)"></i>线网冗余 / 冲突 / 空白死区</span>
+              <span><i class="wf-dot" style="background:var(--ui-warning)"></i>多余层级 Chrome / 告警条</span>
+              <span><i class="wf-dot" style="background:var(--ui-accent)"></i>8.0 核心融合区（双核并行 / 居中 Split 胶囊 / 44px 单轨）</span>
+              <span><i class="wf-dot" style="background:var(--ui-success)"></i>已下沉归位（Git 分支至底栏、设置收进弹窗、打开 IDE 贴底）</span>
+            </div>
+
+            <!-- 功能与控件迁移流向图 -->
+            <div class="migration-stage">
+              <div class="panel-head" style="margin-bottom:10px">
+                <div>
+                  <div class="panel-title">核心元素迁移流向图（9 大模块从线网 → 8.0 的精确去向）</div>
+                  <div class="panel-sub">展示每项控件经历的架构动作：减噪移除 / 同类合并 / 独立升维 / 下沉归位。</div>
+                </div>
+              </div>
+              <svg class="wf-svg" viewBox="0 0 1120 350" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="线网到8.0元素迁移流向图">
+                <!-- 左列标题 -->
+                <text x="16" y="20" font-size="11" font-weight="700" fill="var(--ui-fg-info)">线网 DEVECO STUDIO 原位置</text>
+                <text x="560" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ui-link)">架构重构动作</text>
+                <text x="740" y="20" font-size="11" font-weight="700" fill="var(--ui-success)">8.0 NEXT-GEN IDE 精确落位</text>
+
+                <!-- 9 行映射（每行高 34px） -->
+                <!-- Row 1 -->
+                <rect x="16" y="34" width="320" height="28" rx="6" fill="var(--ui-editor-bg)" stroke="var(--ui-border-strong)"/>
+                <text x="28" y="52" font-size="11" fill="var(--ui-fg)">顶栏左 [工程 ▾] [版本控制 ▾] [+新对话]</text>
+                <path d="M342 48H495" stroke="var(--ui-accent)" stroke-width="1.6" stroke-dasharray="4 3"/>
+                <rect x="498" y="36" width="124" height="24" rx="99" fill="var(--ui-accent-soft)" stroke="var(--ui-accent)"/>
+                <text x="560" y="52" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ui-link)">拆解分流</text>
+                <path d="M626 48H734" stroke="var(--ui-accent)" stroke-width="1.6"/>
+                <rect x="740" y="34" width="364" height="28" rx="6" fill="var(--ui-success-soft)" stroke="var(--ui-success)"/>
+                <text x="752" y="52" font-size="11" fill="var(--ui-fg)">左栏 Projects 树 + Composer 上方工程胶囊；Git 下沉底栏左</text>
+
+                <!-- Row 2 -->
+                <rect x="16" y="70" width="320" height="28" rx="6" fill="var(--ui-editor-bg)" stroke="var(--ui-border-strong)"/>
+                <text x="28" y="88" font-size="11" fill="var(--ui-fg)">顶栏右 12+ 构建/设备/运行/调试离散图标</text>
+                <path d="M342 84H495" stroke="var(--ui-accent)" stroke-width="1.6"/>
+                <rect x="498" y="72" width="124" height="24" rx="99" fill="var(--ui-accent-soft)" stroke="var(--ui-accent)"/>
+                <text x="560" y="88" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ui-link)">居中合并胶囊</text>
+                <path d="M626 84H734" stroke="var(--ui-accent)" stroke-width="1.6"/>
+                <rect x="740" y="70" width="364" height="28" rx="6" fill="var(--ui-success-soft)" stroke="var(--ui-success)"/>
+                <text x="752" y="88" font-size="11" fill="var(--ui-fg)">外框架顶栏正中 [Mate 70 Pro ▾ | Run ▾] 常驻 Split 胶囊</text>
+
+                <!-- Row 3 -->
+                <rect x="16" y="106" width="320" height="28" rx="6" fill="var(--ui-editor-bg)" stroke="var(--ui-border-strong)"/>
+                <text x="28" y="124" font-size="11" fill="var(--ui-fg)">编辑器 Tab 内 [DevEco Code ×] 寄生页签</text>
+                <path d="M342 120H495" stroke="var(--ui-purple)" stroke-width="1.6"/>
+                <rect x="498" y="108" width="124" height="24" rx="99" fill="var(--ui-purple-soft)" stroke="var(--ui-purple)"/>
+                <text x="560" y="124" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ui-purple)">独立升维</text>
+                <path d="M626 120H734" stroke="var(--ui-purple)" stroke-width="1.6"/>
+                <rect x="740" y="106" width="364" height="28" rx="6" fill="var(--ui-success-soft)" stroke="var(--ui-success)"/>
+                <text x="752" y="124" font-size="11" fill="var(--ui-fg)">常驻中区 AI 主对话流，与右侧多态画布并行不互斥</text>
+
+                <!-- Row 4 -->
+                <rect x="16" y="142" width="320" height="28" rx="6" fill="var(--ui-editor-bg)" stroke="var(--ui-border-strong)"/>
+                <text x="28" y="160" font-size="11" fill="var(--ui-fg)">左栏 技能 / 模型 + 顶栏主题/MCP 入口</text>
+                <path d="M342 156H495" stroke="var(--ui-accent)" stroke-width="1.6"/>
+                <rect x="498" y="144" width="124" height="24" rx="99" fill="var(--ui-accent-soft)" stroke="var(--ui-accent)"/>
+                <text x="560" y="160" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ui-link)">降噪收进弹窗</text>
+                <path d="M626 156H734" stroke="var(--ui-accent)" stroke-width="1.6"/>
+                <rect x="740" y="142" width="364" height="28" rx="6" fill="var(--ui-success-soft)" stroke="var(--ui-success)"/>
+                <text x="752" y="160" font-size="11" fill="var(--ui-fg)">右上唯一 [设置] 弹窗统一承载（主题/模型/MCP/技能/智能体）</text>
+
+                <!-- Row 5 -->
+                <rect x="16" y="178" width="320" height="28" rx="6" fill="var(--ui-editor-bg)" stroke="var(--ui-border-strong)"/>
+                <text x="28" y="196" font-size="11" fill="var(--ui-fg)">左栏底部「结构 · 无结构」死占区 + 文件树</text>
+                <path d="M342 192H495" stroke="var(--ui-error)" stroke-width="1.6"/>
+                <rect x="498" y="180" width="124" height="24" rx="99" fill="var(--ui-error-soft)" stroke="var(--ui-error)"/>
+                <text x="560" y="196" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ui-error)">按需抽屉化</text>
+                <path d="M626 192H734" stroke="var(--ui-error)" stroke-width="1.6"/>
+                <rect x="740" y="178" width="364" height="28" rx="6" fill="var(--ui-success-soft)" stroke="var(--ui-success)"/>
+                <text x="752" y="196" font-size="11" fill="var(--ui-fg)">左栏只留 Projects 会话树；工程结构树收进右区 #pane-code 抽屉</text>
+
+                <!-- Row 6 -->
+                <rect x="16" y="214" width="320" height="28" rx="6" fill="var(--ui-editor-bg)" stroke="var(--ui-border-strong)"/>
+                <text x="28" y="232" font-size="11" fill="var(--ui-fg)">左轨下7（终端/Hilog/Problems/Git/服务）</text>
+                <path d="M342 228H495" stroke="var(--ui-accent)" stroke-width="1.6"/>
+                <rect x="498" y="216" width="124" height="24" rx="99" fill="var(--ui-accent-soft)" stroke="var(--ui-accent)"/>
+                <text x="560" y="232" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ui-link)">归并至右单轨</text>
+                <path d="M626 228H734" stroke="var(--ui-accent)" stroke-width="1.6"/>
+                <rect x="740" y="214" width="364" height="28" rx="6" fill="var(--ui-success-soft)" stroke="var(--ui-success)"/>
+                <text x="752" y="232" font-size="11" fill="var(--ui-fg)">并入右侧 44px 轨：Agent 4 + 8.0 5 场景 + Studio 3 工具窗</text>
+
+                <!-- Row 7 -->
+                <rect x="16" y="250" width="320" height="28" rx="6" fill="var(--ui-editor-bg)" stroke="var(--ui-border-strong)"/>
+                <text x="28" y="268" font-size="11" fill="var(--ui-fg)">右侧分散图标（CodeGenie / 预览 / 设备）</text>
+                <path d="M342 264H495" stroke="var(--ui-purple)" stroke-width="1.6"/>
+                <rect x="498" y="252" width="124" height="24" rx="99" fill="var(--ui-purple-soft)" stroke="var(--ui-purple)"/>
+                <text x="560" y="268" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ui-purple)">8.0 五视角重编</text>
+                <path d="M626 264H734" stroke="var(--ui-purple)" stroke-width="1.6"/>
+                <rect x="740" y="250" width="364" height="28" rx="6" fill="var(--ui-success-soft)" stroke="var(--ui-success)"/>
+                <text x="752" y="268" font-size="11" fill="var(--ui-fg)">源码批注 / Diff / 投屏⇄Inspector / 三形态验证 / 4 轨性能画像</text>
+
+                <!-- Row 8 -->
+                <rect x="16" y="286" width="320" height="28" rx="6" fill="var(--ui-editor-bg)" stroke="var(--ui-border-strong)"/>
+                <text x="28" y="304" font-size="11" fill="var(--ui-fg)">黄色「插件可能会减慢速度」告警条</text>
+                <path d="M342 300H495" stroke="var(--ui-error)" stroke-width="1.6"/>
+                <rect x="498" y="288" width="124" height="24" rx="99" fill="var(--ui-error-soft)" stroke="var(--ui-error)"/>
+                <text x="560" y="304" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ui-error)">彻底消除</text>
+                <path d="M626 300H734" stroke="var(--ui-error)" stroke-width="1.6"/>
+                <rect x="740" y="286" width="364" height="28" rx="6" fill="var(--ui-success-soft)" stroke="var(--ui-success)"/>
+                <text x="752" y="304" font-size="11" fill="var(--ui-fg)">AI 原生内置无插件警告；系统通知归入右上铃铛面板</text>
+
+                <!-- Row 9 -->
+                <rect x="16" y="322" width="320" height="28" rx="6" fill="var(--ui-editor-bg)" stroke="var(--ui-border-strong)"/>
+                <text x="28" y="340" font-size="11" fill="var(--ui-fg)">重度全量 IDE 工程窗口依赖</text>
+                <path d="M342 336H495" stroke="var(--ui-accent)" stroke-width="1.6"/>
+                <rect x="498" y="324" width="124" height="24" rx="99" fill="var(--ui-accent-soft)" stroke="var(--ui-accent)"/>
+                <text x="560" y="340" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ui-link)">贴底逃生舱</text>
+                <path d="M626 336H734" stroke="var(--ui-accent)" stroke-width="1.6"/>
+                <rect x="740" y="322" width="364" height="28" rx="6" fill="var(--ui-success-soft)" stroke="var(--ui-success)"/>
+                <text x="752" y="340" font-size="11" fill="var(--ui-fg)">右侧 44px 工具轨最底部常驻独立「打开 IDE」按钮（直达传统视图）</text>
+              </svg>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 04 3D ISOMETRIC STACK LAB ================= -->
+        <section class="grp" id="iso-stack">
+          <div class="section-head"><span>04</span><h2>3D 轴测立体分层：页面层级堆叠演进</h2></div>
+          <p class="lede2">利用精确 30° 等轴测立体投影（Isometric Projection），将「线网 Studio 的平面硬切 + 冲突覆层」与「DevEco 8.0 的 S0–S4 空间景深阶梯」拉开 Z 轴展示。拖动滑块即可在合拢使用态与爆炸分层态之间平滑观察，点击任意立体层可查看该层的色阶、圆角与材质规则。</p>
+
+          <div class="panel-card">
+            <div class="iso-controls">
+              <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+                <div class="iso-slider-wrap">
+                  <svg width="15" height="15"><use href="#i-layers"/></svg>
+                  <label for="iso-explode-range">层间距（合拢 ⇄ 爆炸）</label>
+                  <input type="range" id="iso-explode-range" min="0" max="100" value="78">
+                  <span id="iso-explode-val" style="font-family:var(--font-code);min-width:36px">78%</span>
+                </div>
+                <button type="button" class="tbtn" id="btn-iso-collapse">合拢态 (0%)</button>
+                <button type="button" class="tbtn" id="btn-iso-explode">爆炸分层 (85%)</button>
+              </div>
+              <div class="seg-group" id="iso-dir-tabs" role="tablist" aria-label="8.0 立体方向切换">
+                <button type="button" class="seg-btn on" data-dir="immerse">V4 · Immerse 浸屿</button>
+                <button type="button" class="seg-btn" data-dir="aura">V3 · Aura 光韵</button>
+                <button type="button" class="seg-btn" data-dir="prism">V2 · Prism 棱镜</button>
+                <button type="button" class="seg-btn" data-dir="zenith">V1 · Zenith 极序</button>
+                <button type="button" class="seg-btn" data-dir="nature">V1-S · Nature 素境</button>
+              </div>
+            </div>
+
+            <div class="iso-grid">
+              <!-- 左：线网 Studio 轴测图 -->
+              <div class="iso-stage">
+                <div class="iso-stage__head">
+                  <h4>线网 DevEco Studio · 扁平硬切 + 冲突覆层</h4>
+                  <span class="tag hot">3 层无景深秩序</span>
+                </div>
+                <svg class="iso-svg" id="iso-live-svg" viewBox="0 0 540 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="线网 Studio 立体轴测分层图"></svg>
+                <div class="iso-inspector" id="iso-live-inspector">
+                  <div class="iso-inspector__title"><span>悬停或点击左侧任意立体层查看层级剖析</span></div>
+                  <div class="iso-inspector__meta">特征：左轨 / 左栏 / 编辑器 / 右轨全部挤在同一 Z1 平面内用硬边框切割，顶部告警条与底部弹出工具窗直接向上覆压。</div>
+                </div>
+              </div>
+
+              <!-- 右：8.0 立体轴测图（5 方向切换） -->
+              <div class="iso-stage">
+                <div class="iso-stage__head">
+                  <h4 id="iso-80-title">DevEco 8.0 · V4 Immerse 浸屿（调度归底 / 主岛直切）</h4>
+                  <span class="tag good" id="iso-80-badge">5 层 Z 轴秩序</span>
+                </div>
+                <svg class="iso-svg" id="iso-80-svg" viewBox="0 0 540 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DevEco 8.0 立体轴测分层图"></svg>
+                <div class="iso-inspector" id="iso-80-inspector">
+                  <div class="iso-inspector__title"><span id="iso-80-ins-title">V4 · Immerse 浸屿 · 空间分层原则</span></div>
+                  <div class="iso-inspector__meta" id="iso-80-ins-meta">Z1 调度底（S0 外框+顶栏+Projects/Sessions）静沉于后景；当前任务抬升为 Z2 主浮岛（圆角 16px，S2）；右侧工程画布无边距直切嵌入主岛（1px 分割+自带 44px 轨与底栏）；Z4 承载 S3 交互子卡；Z5 为唯一设置弹窗或窄屏实体抽屉。</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 横向 Z 轴景深剖面对比 -->
+            <div class="z-profile-wrap">
+              <div class="panel-head" style="margin-bottom:8px">
+                <div>
+                  <div class="panel-title">横向 Z 轴景深剖面图（左 → 右截面视觉权重与明度阶梯）</div>
+                  <div class="panel-sub">对比水平方向上“谁退后、谁抬升、谁收边”——8.0 用明度阶梯（S0–S4）和同心圆角替代机械边框。</div>
+                </div>
+              </div>
+              <svg class="wf-svg" viewBox="0 0 1120 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="横向Z轴景深剖面对比图">
+                <!-- 左半：线网剖面 -->
+                <rect x="8" y="8" width="540" height="204" rx="10" fill="var(--ui-editor-bg)" stroke="var(--ui-border-strong)"/>
+                <text x="24" y="30" font-size="11.5" font-weight="700" fill="var(--ui-error)">BASELINE · 线网横截面（同平面锯齿硬切 + 冲突凸起）</text>
+                <!-- 基准底线 -->
+                <line x1="24" y1="168" x2="532" y2="168" stroke="var(--ui-border-strong)" stroke-dasharray="3 3"/>
+                <text x="24" y="186" font-size="9.5" fill="var(--ui-fg-info)">基准平层 Z0</text>
+                <!-- 五块等高硬切矩形 -->
+                <rect x="28" y="114" width="32" height="54" fill="var(--ui-tag-bg)" stroke="var(--ui-border-strong)"/>
+                <text x="44" y="144" text-anchor="middle" font-size="8.5" fill="var(--ui-fg)">左轨</text>
+                <rect x="62" y="114" width="94" height="54" fill="var(--ui-tag-bg)" stroke="var(--ui-border-strong)"/>
+                <text x="109" y="138" text-anchor="middle" font-size="8.5" fill="var(--ui-fg)">左栏+结构</text>
+                <text x="109" y="152" text-anchor="middle" font-size="7.5" fill="var(--ui-error)">上下硬切</text>
+                <rect x="158" y="114" width="334" height="54" fill="var(--ui-surface-sub)" stroke="var(--ui-border-strong)"/>
+                <text x="325" y="145" text-anchor="middle" font-size="9" fill="var(--ui-fg)">编辑器 / DevEco Code（互斥共享槽）</text>
+                <!-- 底部弹起冲突凸起 -->
+                <rect x="210" y="72" width="230" height="36" rx="4" fill="var(--ui-error-soft)" stroke="var(--ui-error)" stroke-dasharray="3 2"/>
+                <text x="325" y="94" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--ui-error)">[!] 性能告警 / 底部 Terminal 挤压覆层</text>
+                <rect x="494" y="114" width="32" height="54" fill="var(--ui-tag-bg)" stroke="var(--ui-border-strong)"/>
+                <text x="510" y="144" text-anchor="middle" font-size="8.5" fill="var(--ui-fg)">右轨</text>
+                <text x="280" y="200" text-anchor="middle" font-size="9" fill="var(--ui-fg-info)">无 S0–S4 景深区分：所有工具轨与主区视觉权重一致，注意力分散</text>
+
+                <!-- 右半：8.0 Immerse 剖面 -->
+                <rect x="572" y="8" width="540" height="204" rx="10" fill="var(--ui-editor-bg)" stroke="var(--ui-border-strong)"/>
+                <text x="588" y="30" font-size="11.5" font-weight="700" fill="var(--ui-success)">DEVECO 8.0 · V4 Immerse 浸屿横截面（调度归底 → 主岛抬升）</text>
+                <!-- S0 外壳+调度底 -->
+                <rect x="588" y="148" width="508" height="28" rx="6" fill="var(--ui-surface-sub)" stroke="var(--ui-border-strong)"/>
+                <rect x="592" y="112" width="118" height="32" rx="6" fill="var(--ui-surface-sub)" stroke="var(--ui-border-strong)" stroke-dasharray="3 2"/>
+                <text x="651" y="126" text-anchor="middle" font-size="8.5" font-weight="600" fill="var(--ui-fg-info)">S0 调度底</text>
+                <text x="651" y="138" text-anchor="middle" font-size="8" fill="var(--ui-fg-info)">外框 + Projects 会话树</text>
+                <!-- 抬升的任务主浮岛 (S2) -->
+                <rect x="716" y="92" width="374" height="72" rx="10" fill="var(--ui-accent-soft)" stroke="var(--ui-accent)" stroke-width="1.5"/>
+                <!-- 左半对话流 -->
+                <text x="802" y="122" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--ui-fg)">S2 对话主区（主岛左域）</text>
+                <rect x="734" y="64" width="136" height="24" rx="6" fill="var(--ui-editor-bg)" stroke="var(--ui-accent)"/>
+                <text x="802" y="80" text-anchor="middle" font-size="8.5" font-weight="600" fill="var(--ui-link)">S3 Composer / 右上收展键</text>
+                <!-- 1px 直切分割 -->
+                <line x1="890" y1="92" x2="890" y2="164" stroke="var(--ui-accent)" stroke-width="1.5"/>
+                <!-- 右半工程画布 -->
+                <text x="974" y="122" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--ui-fg)">S2 右侧多态画布（无边距直切）</text>
+                <rect x="908" y="64" width="130" height="24" rx="6" fill="var(--ui-editor-bg)" stroke="var(--ui-success)"/>
+                <text x="973" y="80" text-anchor="middle" font-size="8.5" font-weight="600" fill="var(--ui-success)">S3 批注 / 真机框 / Diff 卡</text>
+                <!-- 44px 轨收束 -->
+                <rect x="1056" y="96" width="30" height="64" rx="5" fill="var(--ui-surface-sub)" stroke="var(--ui-border-strong)"/>
+                <text x="1071" y="126" text-anchor="middle" font-size="8" font-weight="700" fill="var(--ui-fg)">44px</text>
+                <text x="1071" y="138" text-anchor="middle" font-size="7" fill="var(--ui-fg-info)">4+5+3+1</text>
+                <text x="842" y="200" text-anchor="middle" font-size="9" fill="var(--ui-success)">景深鲜明：历史会话沉底 (S0)，当前任务主岛抬升 (S2)，子交互 (S3) 精准聚焦</text>
+              </svg>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 05 INTERACTION FLOWS & RESPONSIVE ================= -->
+        <section class="grp" id="interaction-flows">
+          <div class="section-head"><span>05</span><h2>核心交互范式变化与五档响应式规则</h2></div>
+          <p class="lede2">从「页面割裂跳转」走向「同屏并行联动 + 自适应退让」：梳理 6 条核心交互链路变化及 5 档视口断点下的精确结构演变。</p>
+
+          <div class="flow-grid">
+            <article class="flow-card">
+              <div class="flow-card__top">
+                <h4>1. 代码 ⇄ AI 对话联动模式</h4>
+                <span class="tag purple">并行不互斥</span>
+              </div>
+              <div class="flow-pair">
+                <div class="flow-old"><b>线网 Studio</b>AI 只是编辑器 Tab 之一，打开代码就遮住 AI，手滑点击 <code>×</code> 直接关闭会话视野。</div>
+                <div class="flow-arrow"><svg width="16" height="16"><use href="#i-arrow-right"/></svg></div>
+                <div class="flow-new"><b>DevEco 8.0</b>中区常驻对话流，右区 <code>#pane-code</code> / <code>#pane-diff</code> 并排对照；点击改动行就地开批注或切 Diff，互不抢占。</div>
+              </div>
+            </article>
+
+            <article class="flow-card">
+              <div class="flow-card__top">
+                <h4>2. 工具窗开启与视野收敛</h4>
+                <span class="tag blue">4+5+3+1 同槽切换</span>
+              </div>
+              <div class="flow-pair">
+                <div class="flow-old"><b>线网 Studio</b>左轨下 7 项往底部弹，右轨 7 项往右侧弹，三面夹击，中间可读面积瞬间腰斩。</div>
+                <div class="flow-arrow"><svg width="16" height="16"><use href="#i-arrow-right"/></svg></div>
+                <div class="flow-new"><b>DevEco 8.0</b>右侧 44px 单轨 3 组扁平入口（Agent 4 + 核心 5 + Studio 3）全部在同一右画布槽位互斥切换，顶部 <code>.nx-pane__bar</code> 40px 永不折行。</div>
+              </div>
+            </article>
+
+            <article class="flow-card">
+              <div class="flow-card__top">
+                <h4>3. 工程上下文与设置入口</h4>
+                <span class="tag good">高频前置 · 低频收口</span>
+              </div>
+              <div class="flow-pair">
+                <div class="flow-old"><b>线网 Studio</b>技能/模型占满左栏上半区，<code>+ 新对话</code> 重复出现，工程切换挂在最左上角。</div>
+                <div class="flow-arrow"><svg width="16" height="16"><use href="#i-arrow-right"/></svg></div>
+                <div class="flow-new"><b>DevEco 8.0</b>左栏按 <code>Projects</code> 树组织，点项目名直达「项目首页」；Composer 上方单行 <code>Healthy_life ▾</code> 向上切工程；主题/模型/MCP/技能/智能体全收进唯一设置弹窗。</div>
+              </div>
+            </article>
+
+            <article class="flow-card">
+              <div class="flow-card__top">
+                <h4>4. 拖拽调宽与开关位置分流</h4>
+                <span class="tag blue">35–38 vs 39 分流</span>
+              </div>
+              <div class="flow-pair">
+                <div class="flow-old"><b>线网 Studio</b>面板边界窄、无自动降级阈值，窄态侧栏文字与时间戳互相挤压折行。</div>
+                <div class="flow-arrow"><svg width="16" height="16"><use href="#i-arrow-right"/></svg></div>
+                <div class="flow-new"><b>DevEco 8.0</b>相邻分栏支持 6–10px 热区拖拽；左栏 180–340px（<code>&lt;216px</code> 藏时间、<code>&lt;150px</code> 磁吸收起）；35–38 导航按钮在左栏首行，39 Immerse 提至顶栏左、右开关放对话区右上。</div>
+              </div>
+            </article>
+
+            <article class="flow-card">
+              <div class="flow-card__top">
+                <h4>5. 设备选择、构建与运行动作</h4>
+                <span class="tag good">居中 Split 胶囊</span>
+              </div>
+              <div class="flow-pair">
+                <div class="flow-old"><b>线网 Studio</b>构建锤、模块、设备、Run/Debug/HotReload 散落右上 10 余个孤立小图标，操作前需来回扫视。</div>
+                <div class="flow-arrow"><svg width="16" height="16"><use href="#i-arrow-right"/></svg></div>
+                <div class="flow-new"><b>DevEco 8.0</b>全 5 套外框架顶栏正中常驻 <code>[Mate 70 Pro ▾ | Run ▾]</code> Split 胶囊，选端与触发动作一步闭环；已移除右面板冗余工具条。</div>
+              </div>
+            </article>
+
+            <article class="flow-card">
+              <div class="flow-card__top">
+                <h4>6. 单行 Tab 与深度研发逃生舱</h4>
+                <span class="tag purple">不折行 + 直达 IDE</span>
+              </div>
+              <div class="flow-pair">
+                <div class="flow-old"><b>线网 Studio</b>多文件 Tab 易挤压或截断不可控，无法区分“轻 AI 协同”与“重工程编辑”两种密度。</div>
+                <div class="flow-arrow"><svg width="16" height="16"><use href="#i-arrow-right"/></svg></div>
+                <div class="flow-new"><b>DevEco 8.0</b><code>ResizeObserver</code> 保证 Tab 严格单行并在溢出时收起为 <code>+N ▾</code> 浮层；44px 轨最底部常驻独立「打开 IDE」按钮一键进入全量工程视图。</div>
+              </div>
+            </article>
+          </div>
+
+          <!-- 五档视口响应演化条 -->
+          <div class="panel-card" style="margin-top:16px">
+            <div class="panel-head" style="margin-bottom:8px">
+              <div>
+                <div class="panel-title">五档视口断点与容器级降级（<code>layout-responsive-rules.md</code> 定稿矩阵）</div>
+                <div class="panel-sub">从超宽外接屏（≥1680px）到极窄分屏（&lt;960px），左栏推挤自动降级为浮层抽屉并保证中区 AI 对话最低可用宽度。</div>
+              </div>
+            </div>
+            <div class="resp-strip">
+              <div class="resp-card">
+                <div class="resp-card__range">≥ 1680px</div>
+                <div class="resp-card__dev">27 寸 / 超宽外接屏</div>
+                <svg viewBox="0 0 180 78" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="2" y="2" width="176" height="74" rx="5" fill="var(--ui-surface-sub)" stroke="var(--ui-border-strong)"/>
+                  <rect x="6" y="14" width="32" height="58" rx="3" fill="var(--ui-editor-bg)" stroke="var(--ui-border-strong)"/>
+                  <rect x="42" y="14" width="60" height="58" rx="3" fill="var(--ui-accent-soft)" stroke="var(--ui-accent)"/>
+                  <rect x="106" y="14" width="54" height="58" rx="3" fill="var(--ui-editor-bg)" stroke="var(--ui-border-strong)"/>
+                  <rect x="164" y="14" width="10" height="58" rx="2" fill="var(--ui-tag-bg)"/>
+                </svg>
+                <p>左栏 <b>260px</b> 常驻，中区 ≥400px，右区 ≥420px 并排展开。</p>
+              </div>
+              <div class="resp-card">
+                <div class="resp-card__range">1400–1679px</div>
+                <div class="resp-card__dev">标准桌面 / 16 寸 MBP</div>
+                <svg viewBox="0 0 180 78" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="2" y="2" width="176" height="74" rx="5" fill="var(--ui-surface-sub)" stroke="var(--ui-border-strong)"/>
+                  <rect x="6" y="14" width="28" height="58" rx="3" fill="var(--ui-editor-bg)" stroke="var(--ui-border-strong)"/>
+                  <rect x="38" y="14" width="62" height="58" rx="3" fill="var(--ui-accent-soft)" stroke="var(--ui-accent)"/>
+                  <rect x="104" y="14" width="56" height="58" rx="3" fill="var(--ui-editor-bg)" stroke="var(--ui-border-strong)"/>
+                  <rect x="164" y="14" width="10" height="58" rx="2" fill="var(--ui-tag-bg)"/>
+                </svg>
+                <p>左栏 <b>248px</b> 默认宽，中区 ≥390px，右区 flex 0.96 并排。</p>
+              </div>
+              <div class="resp-card">
+                <div class="resp-card__range">1200–1399px</div>
+                <div class="resp-card__dev">13–14 寸笔记本</div>
+                <svg viewBox="0 0 180 78" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="2" y="2" width="176" height="74" rx="5" fill="var(--ui-surface-sub)" stroke="var(--ui-border-strong)"/>
+                  <rect x="6" y="14" width="24" height="58" rx="3" fill="var(--ui-editor-bg)" stroke="var(--ui-border-strong)"/>
+                  <rect x="34" y="14" width="64" height="58" rx="3" fill="var(--ui-accent-soft)" stroke="var(--ui-accent)"/>
+                  <rect x="102" y="14" width="58" height="58" rx="3" fill="var(--ui-editor-bg)" stroke="var(--ui-border-strong)"/>
+                  <rect x="164" y="14" width="10" height="58" rx="2" fill="var(--ui-tag-bg)"/>
+                </svg>
+                <p>左栏收紧至 <b>224px</b>，中/右保底 340px，<code>@container</code> 精简辅助文案。</p>
+              </div>
+              <div class="resp-card">
+                <div class="resp-card__range">960–1199px</div>
+                <div class="resp-card__dev">半屏 / 窄窗降级</div>
+                <svg viewBox="0 0 180 78" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="2" y="2" width="176" height="74" rx="5" fill="var(--ui-surface-sub)" stroke="var(--ui-border-strong)"/>
+                  <rect x="6" y="14" width="84" height="58" rx="3" fill="var(--ui-accent-soft)" stroke="var(--ui-accent)"/>
+                  <rect x="94" y="14" width="66" height="58" rx="3" fill="var(--ui-editor-bg)" stroke="var(--ui-border-strong)"/>
+                  <rect x="8" y="16" width="38" height="54" rx="3" fill="var(--ui-editor-bg)" stroke="var(--ui-warning)" stroke-dasharray="2 2"/>
+                  <rect x="164" y="14" width="10" height="58" rx="2" fill="var(--ui-tag-bg)"/>
+                </svg>
+                <p>右栏打开时左栏初始化收起，手动展开切换为<b>高不透明实体浮层抽屉</b>。</p>
+              </div>
+              <div class="resp-card">
+                <div class="resp-card__range">&lt; 960px (底线720)</div>
+                <div class="resp-card__dev">极窄分屏态</div>
+                <svg viewBox="0 0 180 78" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="2" y="2" width="176" height="74" rx="5" fill="var(--ui-surface-sub)" stroke="var(--ui-border-strong)"/>
+                  <rect x="6" y="14" width="154" height="58" rx="3" fill="var(--ui-accent-soft)" stroke="var(--ui-accent)"/>
+                  <rect x="8" y="16" width="44" height="54" rx="3" fill="var(--ui-editor-bg)" stroke="var(--ui-warning)" stroke-dasharray="2 2"/>
+                  <rect x="108" y="16" width="50" height="54" rx="3" fill="var(--ui-editor-bg)" stroke="var(--ui-purple)" stroke-dasharray="2 2"/>
+                  <rect x="164" y="14" width="10" height="58" rx="2" fill="var(--ui-tag-bg)"/>
+                </svg>
+                <p>中区独占 100% 剩余宽；左栏与右工作区均转为<b>互斥浮层抽屉</b>。</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 06 FIVE VISUAL DIRECTIONS ================= -->
+        <section class="grp" id="five-directions">
+          <div class="section-head"><span>06</span><h2>五大 8.0 视觉方向：结构与立体层级谱系</h2></div>
+          <p class="lede2">在统一的 IA 骨架（居中 Split 胶囊、单行 Composer、4+5+3+1 右轨、底栏分支）之上，5 套 8.0 方案在「平面分隔 vs 双核双卡 vs 调度归底主岛」之间提供渐进式空间演进，每套均配套 Light（默认）与 Dark 两套 S0–S4 阶梯。</p>
+
+          <div class="dir-grid">
+            <!-- V4 Immerse -->
+            <article class="dir-card is-featured">
+              <div class="dir-card__head">
+                <div>
+                  <h4>V4 · Immerse · 浸屿</h4>
+                  <div class="dir-card__sub">task-island · demos/39 · 默认推荐</div>
+                </div>
+                <span class="tag blue">终局主推</span>
+              </div>
+              <p class="dir-card__desc">历史会话静沉于与外框同色的 S0 调度底，当前任务抬升为 16px 圆角一体主岛，右侧工程画布无边距直切嵌入主岛，右收展开关落于对话区右上。</p>
+              <div class="dir-swatches" title="Light S0-S4">
+                <i style="background:#DDE2EC"></i><i style="background:#EAEEF5"></i><i style="background:#FFFFFF"></i><i style="background:#F6F8FB"></i><i style="background:#E7EBF0"></i>
+              </div>
+              <div class="dir-mini-stage">
+                <svg viewBox="0 0 240 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="2" y="2" width="236" height="92" rx="10" fill="var(--ui-surface-sub)" stroke="var(--ui-border-strong)"/>
+                  <rect x="10" y="18" width="44" height="68" rx="4" fill="transparent" stroke="var(--ui-border-strong)" stroke-dasharray="2 2"/>
+                  <rect x="60" y="16" width="170" height="72" rx="8" fill="var(--ui-editor-bg)" stroke="var(--ui-accent)" stroke-width="1.4"/>
+                  <line x1="138" y1="16" x2="138" y2="88" stroke="var(--ui-border-strong)"/>
+                  <line x1="214" y1="16" x2="214" y2="88" stroke="var(--ui-border-strong)"/>
+                </svg>
+              </div>
+              <a class="dir-card__link" href="../../demos/39-next-ide-task-island/standalone.html" target="_blank">打开 V4 · Immerse 交互稿</a>
+            </article>
+
+            <!-- V3 Aura -->
+            <article class="dir-card">
+              <div class="dir-card__head">
+                <div>
+                  <h4>V3 · Aura · 光韵</h4>
+                  <div class="dir-card__sub">liquid-spatial · demos/37</div>
+                </div>
+                <span class="tag purple">毛玻璃+实心</span>
+              </div>
+              <p class="dir-card__desc">三点冷银/微青/柔紫微光背板之上，侧栏与 44px 轨采用半透毛玻璃（<code>blur(32px)</code>），对话与工程画布维持 95% 实心质感，靠 <code>::after</code> 顶光边界定浮岛。</p>
+              <div class="dir-swatches">
+                <i style="background:#E6ECF4"></i><i style="background:#EEF4FC"></i><i style="background:#FFFFFF"></i><i style="background:#F5F8FC"></i><i style="background:#E5ECF6"></i>
+              </div>
+              <div class="dir-mini-stage">
+                <svg viewBox="0 0 240 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="2" y="2" width="236" height="92" rx="10" fill="var(--ui-accent-soft)" stroke="var(--ui-border-strong)"/>
+                  <rect x="10" y="18" width="42" height="68" rx="6" fill="var(--ui-surface-sub)" stroke="var(--ui-border-strong)"/>
+                  <rect x="58" y="18" width="84" height="68" rx="6" fill="var(--ui-editor-bg)" stroke="var(--ui-accent)"/>
+                  <rect x="148" y="18" width="62" height="68" rx="6" fill="var(--ui-editor-bg)" stroke="var(--ui-border-strong)"/>
+                  <rect x="216" y="18" width="14" height="68" rx="5" fill="var(--ui-surface-sub)" stroke="var(--ui-border-strong)"/>
+                </svg>
+              </div>
+              <a class="dir-card__link" href="../../demos/37-next-ide-surface/standalone.html" target="_blank">打开 V3 · Aura 交互稿</a>
+            </article>
+
+            <!-- V2 Prism -->
+            <article class="dir-card">
+              <div class="dir-card__head">
+                <div>
+                  <h4>V2 · Prism · 棱镜</h4>
+                  <div class="dir-card__sub">smoked-console · demos/36</div>
+                </div>
+                <span class="tag blue">双核双卡</span>
+              </div>
+              <p class="dir-card__desc">20px 圆角 S0 外框不画底线，内部通过 10px 沟槽隔离「左 Code 卡」与「右 IDE 卡」（圆角 10px），清晰划定 AI 编排与工程画布的双核职责边界。</p>
+              <div class="dir-swatches">
+                <i style="background:#DCE1EA"></i><i style="background:#EEF1F6"></i><i style="background:#FFFFFF"></i><i style="background:#F6F8FB"></i><i style="background:#E7EBF0"></i>
+              </div>
+              <div class="dir-mini-stage">
+                <svg viewBox="0 0 240 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="2" y="2" width="236" height="92" rx="10" fill="var(--ui-surface-sub)" stroke="var(--ui-border-strong)"/>
+                  <rect x="10" y="18" width="116" height="68" rx="6" fill="var(--ui-editor-bg)" stroke="var(--ui-accent)"/>
+                  <line x1="48" y1="18" x2="48" y2="86" stroke="var(--ui-border-strong)"/>
+                  <rect x="132" y="18" width="98" height="68" rx="6" fill="var(--ui-editor-bg)" stroke="var(--ui-border-strong)"/>
+                  <line x1="214" y1="18" x2="214" y2="86" stroke="var(--ui-border-strong)"/>
+                </svg>
+              </div>
+              <a class="dir-card__link" href="../../demos/36-next-ide-cards/standalone.html" target="_blank">打开 V2 · Prism 交互稿</a>
+            </article>
+
+            <!-- V1-S Nature -->
+            <article class="dir-card">
+              <div class="dir-card__head">
+                <div>
+                  <h4>V1-S · Nature · 素境</h4>
+                  <div class="dir-card__sub">tactile-minimal · demos/38</div>
+                </div>
+                <span class="tag good">去线人文</span>
+              </div>
+              <p class="dir-card__desc">在 16px 圆角四栏中取消结构硬割线，采用素纸浅石色阶（<code>#EDEBE6 → #FAF9F6 → #FFFFFF</code>）靠纯面性区隔四域，欢迎主标题配人文衬线字体。</p>
+              <div class="dir-swatches">
+                <i style="background:#EDEBE6"></i><i style="background:#F4F3EF"></i><i style="background:#FAF9F6"></i><i style="background:#FFFFFF"></i><i style="background:#EAE8E2"></i>
+              </div>
+              <div class="dir-mini-stage">
+                <svg viewBox="0 0 240 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="2" y="2" width="236" height="92" rx="8" fill="#EDEBE6" stroke="var(--ui-border-strong)"/>
+                  <rect x="8" y="16" width="42" height="66" rx="4" fill="#F4F3EF"/>
+                  <rect x="52" y="16" width="84" height="66" rx="4" fill="#FAF9F6"/>
+                  <rect x="138" y="16" width="76" height="66" rx="4" fill="#FFFFFF"/>
+                  <rect x="216" y="16" width="16" height="66" rx="4" fill="#F4F3EF"/>
+                </svg>
+              </div>
+              <a class="dir-card__link" href="../../demos/38-next-ide-harmony-surface/standalone.html" target="_blank">打开 V1-S · Nature 交互稿</a>
+            </article>
+
+            <!-- V1 Zenith -->
+            <article class="dir-card">
+              <div class="dir-card__head">
+                <div>
+                  <h4>V1 · Zenith · 极序</h4>
+                  <div class="dir-card__sub">precision-dark · demos/35</div>
+                </div>
+                <span class="tag">经典四栏演进</span>
+              </div>
+              <p class="dir-card__desc">以精密仪器的 1px 发丝线（<code>var(--nx-line)</code>）和冷灰 S0–S4 阶梯致敬经典四栏 IDE，老 DevEco Studio 开发者迁移成本最低、信噪比最高。</p>
+              <div class="dir-swatches">
+                <i style="background:#E5E8EE"></i><i style="background:#F0F2F6"></i><i style="background:#FFFFFF"></i><i style="background:#F6F8FB"></i><i style="background:#E7EBF0"></i>
+              </div>
+              <div class="dir-mini-stage">
+                <svg viewBox="0 0 240 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="2" y="2" width="236" height="92" rx="8" fill="var(--ui-surface-sub)" stroke="var(--ui-border-strong)"/>
+                  <line x1="2" y1="16" x2="238" y2="16" stroke="var(--ui-border-strong)"/>
+                  <rect x="2" y="16" width="46" height="66" fill="var(--ui-surface-sub)" stroke="var(--ui-border-strong)"/>
+                  <rect x="48" y="16" width="90" height="66" fill="var(--ui-editor-bg)" stroke="var(--ui-border-strong)"/>
+                  <rect x="138" y="16" width="84" height="66" fill="var(--ui-editor-bg)" stroke="var(--ui-border-strong)"/>
+                  <rect x="222" y="16" width="16" height="66" fill="var(--ui-surface-sub)" stroke="var(--ui-border-strong)"/>
+                </svg>
+              </div>
+              <a class="dir-card__link" href="../../demos/35-next-ide-harmony/standalone.html" target="_blank">打开 V1 · Zenith 交互稿</a>
+            </article>
+          </div>
+        </section>
+
+        <!-- ================= 07 DELTA MATRIX ================= -->
+        <section class="grp" id="delta-matrix">
+          <div class="section-head"><span>07</span><h2>线网 Studio → 8.0 规划全量变化点总表</h2></div>
+          <p class="lede2">按界面域与架构维度梳理 20 项核心变化点，支持按分类实时筛选核对。</p>
+
+          <div class="seg-group" id="delta-filters" role="tablist" aria-label="变化点维度筛选">
+            <button type="button" class="seg-btn on" data-cat="all">全部 (20)</button>
+            <button type="button" class="seg-btn" data-cat="topbar">顶栏与全局 (4)</button>
+            <button type="button" class="seg-btn" data-cat="sidebar">左侧导航 (4)</button>
+            <button type="button" class="seg-btn" data-cat="center">主对话区 (4)</button>
+            <button type="button" class="seg-btn" data-cat="right">右画布与工具轨 (5)</button>
+            <button type="button" class="seg-btn" data-cat="spatial">层级与响应式 (3)</button>
+          </div>
+
+          <div class="tw">
+            <table id="delta-table">
+              <thead>
+                <tr>
+                  <th style="width:120px">所属域</th>
+                  <th style="width:170px">结构 / 交互点</th>
+                  <th>线网 DevEco Studio 现状</th>
+                  <th>DevEco 8.0 规划方案</th>
+                  <th style="width:120px">变化定性</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-cat="topbar">
+                  <td><span class="tag blue">顶栏与全局</span></td>
+                  <td><b>品牌标识与标题</b></td>
+                  <td>左上角红绿灯旁放置 <code>[MyApplication ▾]</code> 与冗余产品子标，右侧另标 <code>DevEco Code</code></td>
+                  <td>外框架顶栏左端统一精简为 <code>[Logo] DevEco</code>（只写 <code>DevEco</code>，不写 <code>DevEco Code</code>）</td>
+                  <td><span class="tag good">去重提纯</span></td>
+                </tr>
+                <tr data-cat="topbar">
+                  <td><span class="tag blue">顶栏与全局</span></td>
+                  <td><b>设备与运行动作区</b></td>
+                  <td>顶栏右上散落构建锤、entry、无设备、Run、Debug、HotReload、Stop 等 10+ 离散按钮</td>
+                  <td>外框架顶栏正中常驻 <code>[Mate 70 Pro ▾ | Run ▾]</code> 设备与运行 Split 胶囊；移除右面板冗余 <code>.nx-right-toolbar</code></td>
+                  <td><span class="tag purple">居中胶囊</span></td>
+                </tr>
+                <tr data-cat="topbar">
+                  <td><span class="tag blue">顶栏与全局</span></td>
+                  <td><b>顶栏右侧功能入口</b></td>
+                  <td>全局搜索、设置、头像与大量构建图标混排，且另有独立主题/MCP 分散入口</td>
+                  <td>右上角收敛为 <code>[全局搜索] [通知铃铛] ([右开关] 仅35–38) [唯一设置] [圆形头像 C]</code></td>
+                  <td><span class="tag good">收敛减噪</span></td>
+                </tr>
+                <tr data-cat="topbar">
+                  <td><span class="tag blue">顶栏与全局</span></td>
+                  <td><b>配置与生态入口</b></td>
+                  <td>技能、模型常驻左栏菜单；主题/MCP/智能体入口路径分散</td>
+                  <td>深浅主题、模型、MCP、技能、智能体统一收进右上「唯一设置弹窗」，默认浅色展示</td>
+                  <td><span class="tag good">低频收口</span></td>
+                </tr>
+
+                <tr data-cat="sidebar">
+                  <td><span class="tag purple">左侧导航</span></td>
+                  <td><b>对话组织与项目首页</b></td>
+                  <td>仅有扁平“今天 / 新对话”，下方硬切「结构 · 无结构」死占空白</td>
+                  <td>按 <code>Projects</code> 树组织（<code>Healthy_life</code> / <code>HarmonyPay_Kit</code> / <code>SmartHome_Wearable</code>），点击项目名进入「项目首页」，隐藏 <code>.nx-sess-flag</code></td>
+                  <td><span class="tag purple">项目聚合</span></td>
+                </tr>
+                <tr data-cat="sidebar">
+                  <td><span class="tag purple">左侧导航</span></td>
+                  <td><b>收展开关与导航分流</b></td>
+                  <td>只有左侧轨图标控制折叠，缺少跨会话上下跳转快捷图标</td>
+                  <td><code>35–38</code> 的 <code>[收起][搜][←][→]</code> 置于左栏首行（收起后回落对话区左上）；<code>39 Immerse</code> 统一放顶栏左 <code>DevEco</code> 之后</td>
+                  <td><span class="tag blue">形态分流</span></td>
+                </tr>
+                <tr data-cat="sidebar">
+                  <td><span class="tag purple">左侧导航</span></td>
+                  <td><b>左栏宽度与磁吸降级</b></td>
+                  <td>固定或手拖硬切，极窄时内容折碎，时间信息无容器响应</td>
+                  <td>默认 <code>248px</code>，拖拽 <code>180–340px</code>；<code>&lt;216px</code> 自动隐藏时间；<code>&lt;150px</code> 磁吸收起</td>
+                  <td><span class="tag good">连续弹性</span></td>
+                </tr>
+                <tr data-cat="sidebar">
+                  <td><span class="tag purple">左侧导航</span></td>
+                  <td><b>Sessions 时间格式</b></td>
+                  <td>部分长任务视图存在读秒跳动，干扰编码注意力</td>
+                  <td>严格禁读秒（<code>now / Xm / Xh / Xd / MM/DD</code>），悬停 tooltip 给精确时间戳</td>
+                  <td><span class="tag good">静噪规则</span></td>
+                </tr>
+
+                <tr data-cat="center">
+                  <td><span class="tag good">主对话区</span></td>
+                  <td><b>AI 在工作台的宿主地位</b></td>
+                  <td>寄宿在编辑器 Tab <code>DevEco Code ×</code>，与代码互斥且有黄色插件慢速警告</td>
+                  <td>升维为不可关闭的常驻中区对话流，彻底消除插件告警横幅与第三层顶部 Chrome</td>
+                  <td><span class="tag purple">范式翻转</span></td>
+                </tr>
+                <tr data-cat="center">
+                  <td><span class="tag good">主对话区</span></td>
+                  <td><b>输入框上方单行控制栏</b></td>
+                  <td>输入框内嵌 <code>Build / 模型</code>，顶部无工程切换，缺乏任务快启能力</td>
+                  <td><code>.nx-composer-toprow</code> 严格单行不折行（<code>flex-wrap: nowrap</code>）：左 <code>Healthy_life ▾</code>（向上弹出）+ <code>设计稿转ArkTS</code>、<code>问题分析定位</code>（已删 <code>Goal模式</code>）</td>
+                  <td><span class="tag blue">单行直达</span></td>
+                </tr>
+                <tr data-cat="center">
+                  <td><span class="tag good">主对话区</span></td>
+                  <td><b>Composer 焦点框规范</b></td>
+                  <td>多层容器嵌套易出现外框套内框双层高亮</td>
+                  <td>外框 <code>:focus-within</code> 承载 <code>1px solid var(--border-focus)</code>，内部 textarea 禁轮廓</td>
+                  <td><span class="tag good">单层焦点</span></td>
+                </tr>
+                <tr data-cat="center">
+                  <td><span class="tag good">主对话区</span></td>
+                  <td><b>右侧面板收展就近触发</b></td>
+                  <td>折叠开关固定在左/右远端边轨，操作路径跨全屏</td>
+                  <td><code>39 Immerse</code> 将右侧画布收展开关就近置于对话区右上角（<code>.nx-center-toggle-right</code>）</td>
+                  <td><span class="tag purple">就近操控</span></td>
+                </tr>
+
+                <tr data-cat="right">
+                  <td><span class="tag warn">右画布与轨</span></td>
+                  <td><b>双边工具轨合并</b></td>
+                  <td>左轨 4+7 项、右轨 7 项分散，底部弹出与右侧弹出互相挤压</td>
+                  <td>全部收拢为右侧单一 <b>44px 扁平工具轨</b>，统一在右多态画布同槽互斥切换</td>
+                  <td><span class="tag purple">单轨收口</span></td>
+                </tr>
+                <tr data-cat="right">
+                  <td><span class="tag warn">右画布与轨</span></td>
+                  <td><b>工具轨 4+5+3+1 分组</b></td>
+                  <td>工具图标按底层技术组件罗列，未区分 Agent 过程与研发结果</td>
+                  <td><b>Agent 执行域（4）</b>轨迹/产物/终端/日志 + <b>8.0 核心场景（5）</b>源码批注/Diff/投屏⇄Inspector/三形态验证/4 轨性能 + <b>Studio 工具窗（3）</b>Problems/Git/服务TODO + 贴底「打开 IDE」</td>
+                  <td><span class="tag purple">语义重组</span></td>
+                </tr>
+                <tr data-cat="right">
+                  <td><span class="tag warn">右画布与轨</span></td>
+                  <td><b>重度工程逃生舱</b></td>
+                  <td>用户本就身处重度 Studio 界面，轻量 AI 与重工程无法切换密度</td>
+                  <td>44px 轨最底部常驻独立「打开 IDE」按钮（<code>#btn-open-ide</code>），随时切回全量经典工程视图</td>
+                  <td><span class="tag good">可逆兜底</span></td>
+                </tr>
+                <tr data-cat="right">
+                  <td><span class="tag warn">右画布与轨</span></td>
+                  <td><b>Code 单行 Tab 与工程树</b></td>
+                  <td>文件树常驻挤占左栏，文件页签易折行或被截断</td>
+                  <td>工程树收进 <code>#pane-code</code> 顶部抽屉；页签 <code>30–32px</code> 严禁折行，溢出自动折叠为 <code>+N ▾</code> 浮层</td>
+                  <td><span class="tag blue">动态溢出</span></td>
+                </tr>
+                <tr data-cat="right">
+                  <td><span class="tag warn">右画布与轨</span></td>
+                  <td><b>底部状态栏职责重塑</b></td>
+                  <td>底栏左侧重复版权字样 <code>© DevEco Code</code>，浪费黄金底栏空间</td>
+                  <td>Git 分支选择器下沉至底部状态栏最左侧，形成「分支 — 设备 — 权限」工程闭环</td>
+                  <td><span class="tag good">动线归位</span></td>
+                </tr>
+
+                <tr data-cat="spatial">
+                  <td><span class="tag hot">层级与响应</span></td>
+                  <td><b>Z 轴立体分层秩序</b></td>
+                  <td>四栏与工具窗同处平铺 Z 层，靠硬切线框堆砌，弹出面板经常遮挡上下文</td>
+                  <td>建立视口底 → S0 调度底 → S2 主浮岛/画布 → S3 交互子卡 → S4/Popover 景深阶梯（V4 主岛直切最纯粹）</td>
+                  <td><span class="tag purple">立体升维</span></td>
+                </tr>
+                <tr data-cat="spatial">
+                  <td><span class="tag hot">层级与响应</span></td>
+                  <td><b>相邻面板拖拽调宽</b></td>
+                  <td>分割线窄且右栏折叠后偶发残留空白占位</td>
+                  <td>所有相邻卡片/分栏支持 <code>6–10px</code> 命中热区拖拽；中区始终 <code>flex: 1 1 auto</code> 严禁锁死宽度</td>
+                  <td><span class="tag good">流体拖拽</span></td>
+                </tr>
+                <tr data-cat="spatial">
+                  <td><span class="tag hot">层级与响应</span></td>
+                  <td><b>五档视口断点降级</b></td>
+                  <td>窄屏下多栏同时挤压导致对话和代码都不可读</td>
+                  <td><code>≥1680 / 1400 / 1200</code> 三档渐进收窄；<code>&lt;1200px</code> 左栏切高不透明抽屉；<code>&lt;960px</code> 左右互斥抽屉保中区 100% 宽度</td>
+                  <td><span class="tag blue">断点保底</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ================= 08 GUARDRAILS & ROADMAP ================= -->
+        <section class="grp" id="guardrails">
+          <div class="section-head"><span>08</span><h2>已定稿 IA 铁律与线网平滑演进建议</h2></div>
+          <p class="lede2">在后续 8.0 框架持续迭代与老用户迁移过程中，以下已敲定的架构边界不可回退。</p>
+
+          <div class="rail-grid">
+            <article class="rail-card">
+              <h4>1. 不可回退的 IA 边界</h4>
+              <ul>
+                <li><strong>顶栏居中唯一性：</strong><code>[Mate 70 Pro ▾ | Run ▾]</code> 始终在外框架顶栏正中常驻，不得恢复右侧面板重复工具栏。</li>
+                <li><strong>开关分流定位：</strong><code>35–38</code> 的 <code>[收起][搜][上][下]</code> 留在左栏首行；<code>39 Immerse</code> 提至顶栏左 <code>DevEco</code> 后，且右收展键置于对话区右上角。</li>
+                <li><strong>Composer 单行铁律：</strong><code>.nx-composer-toprow</code> 必须保持 <code>flex-wrap: nowrap</code>，左固定 <code>Healthy_life ▾</code>，移除 <code>Goal模式</code> 标签。</li>
+                <li><strong>4+5+3+1 工具轨分组：</strong>不得把底层 Studio 工具窗重新放回屏幕左侧形成双边挤压。</li>
+              </ul>
+            </article>
+
+            <article class="rail-card">
+              <h4>2. 设计系统门禁与双主题要求</h4>
+              <ul>
+                <li><strong>字体禁令：</strong>全仓禁止出现 <code>'Inter'</code>，中文界面统一 <code>HarmonyOS Sans SC</code>，代码统一 <code>JetBrains Mono</code>。</li>
+                <li><strong>图标与类名规范：</strong>严禁手写 Unicode 伪图标，新框架样式使用 <code>.nx-*</code> 前缀，可见边框不滥用 <code>--border-control</code>。</li>
+                <li><strong>双主题零死角：</strong>默认浅色模式交付，同时在 Dark 阶（S0 <code>#0A0B0E</code>–S4 <code>#313540</code>）保持同等对比度，抽屉禁止透底重影。</li>
+              </ul>
+            </article>
+
+            <article class="rail-card">
+              <h4>3. 老 Studio 用户向 8.0 过渡路径</h4>
+              <ul>
+                <li><strong>心智锚点保留：</strong>V1 · Zenith（极序）保留 1px 发丝线四栏语义，作高频切码用户的最小落差首站。</li>
+                <li><strong>工具窗平滑认领：</strong>Problems、Git、Services/TODO 作为独立 3 视角保留在右侧 44px 轨下半区，确保熟悉功能零丢失。</li>
+                <li><strong>重度工程逃生舱：</strong>通过底部「打开 IDE」与左栏项目首页双入口，让复杂模块调试随时可无缝拉回全量视图。</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- 放大检视 Lightbox -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="图片放大预览">
+    <div class="lightbox-inner">
+      <div class="lightbox-top">
+        <span id="lightbox-title">线网 DevEco Studio 实拍原图（1024×642）</span>
+        <button type="button" class="tbtn" id="lightbox-close"><svg><use href="#i-close"/></svg><span>关闭</span></button>
+      </div>
+      <img id="lightbox-img" src="./assets/live-deveco-studio.png" alt="线网 DevEco Studio 放大图">
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    /* ---------- 1. 主题同步（支持 URL ?theme=dark|light 及 localStorage） ---------- */
+    var root = document.documentElement;
+    var themeBtn = document.getElementById('theme-btn');
+    var themeLabel = document.getElementById('theme-label');
+    var themeIconUse = document.querySelector('#theme-icon use');
+
+    function applyTheme(theme) {
+      var isDark = theme === 'dark';
+      root.setAttribute('data-theme', isDark ? 'dark' : 'light');
+      themeLabel.textContent = isDark ? '浅色' : '深色';
+      themeIconUse.setAttribute('href', isDark ? '#i-sun' : '#i-moon');
+      try { localStorage.setItem('deveco-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    }
+
+    var params = new URLSearchParams(window.location.search);
+    var urlTheme = params.get('theme');
+    var savedTheme = null;
+    try { savedTheme = localStorage.getItem('deveco-theme'); } catch (e) {}
+    applyTheme(urlTheme || savedTheme || 'light');
+
+    if (window.location.hash) {
+      var hashTarget = document.querySelector(window.location.hash);
+      if (hashTarget) {
+        hashTarget.scrollIntoView({ behavior: 'auto', block: 'start' });
+        updateActiveNav();
+      }
+    }
+
+    themeBtn.addEventListener('click', function () {
+      var cur = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      applyTheme(cur === 'dark' ? 'light' : 'dark');
+    });
+
+    /* ---------- 2. 侧栏目录高亮滚动跟踪 ---------- */
+    var navLinks = Array.prototype.slice.call(document.querySelectorAll('#sideNav .cat'));
+    var sections = navLinks.map(function (a) {
+      var id = a.getAttribute('href').slice(1);
+      return { link: a, el: document.getElementById(id) };
+    }).filter(function (item) { return !!item.el; });
+
+    function updateActiveNav() {
+      var scrollY = window.scrollY + 140;
+      var active = sections[0];
+      for (var i = 0; i < sections.length; i++) {
+        if (sections[i].el.offsetTop <= scrollY) active = sections[i];
+      }
+      sections.forEach(function (s) {
+        s.link.classList.toggle('on', s === active);
+      });
+    }
+    window.addEventListener('scroll', updateActiveNav, { passive: true });
+    navLinks.forEach(function (a) {
+      a.addEventListener('click', function () {
+        navLinks.forEach(function (n) { n.classList.remove('on'); });
+        a.classList.add('on');
+      });
+    });
+
+    /* ---------- 3. 线网实拍标注联动与放大预览 ---------- */
+    var hotspots = Array.prototype.slice.call(document.querySelectorAll('.hotspot'));
+    var diagCards = Array.prototype.slice.call(document.querySelectorAll('.diag-card'));
+    var overlay = document.getElementById('shot-overlay');
+    var toggleHotBtn = document.getElementById('toggle-hotspots');
+
+    function setActiveDiag(id) {
+      hotspots.forEach(function (h) { h.classList.toggle('is-active', h.getAttribute('data-diag') === id); });
+      diagCards.forEach(function (c) { c.classList.toggle('is-active', c.getAttribute('data-diag') === id); });
+    }
+    hotspots.forEach(function (h) {
+      h.addEventListener('click', function () { setActiveDiag(h.getAttribute('data-diag')); });
+      h.addEventListener('mouseenter', function () { setActiveDiag(h.getAttribute('data-diag')); });
+    });
+    diagCards.forEach(function (c) {
+      c.addEventListener('click', function () { setActiveDiag(c.getAttribute('data-diag')); });
+    });
+
+    var overlayVisible = true;
+    toggleHotBtn.addEventListener('click', function () {
+      overlayVisible = !overlayVisible;
+      overlay.classList.toggle('is-hidden', !overlayVisible);
+      toggleHotBtn.querySelector('span').textContent = overlayVisible ? '隐藏标注' : '显示标注';
+    });
+
+    var lightbox = document.getElementById('lightbox');
+    document.getElementById('zoom-live-shot').addEventListener('click', function () { lightbox.hidden = false; });
+    document.getElementById('lightbox-close').addEventListener('click', function () { lightbox.hidden = true; });
+    lightbox.addEventListener('click', function (e) { if (e.target === lightbox) lightbox.hidden = true; });
+
+    /* ---------- 4. 2D 8.0 工程线框 4 态渲染 ---------- */
+    var wfSvg = document.getElementById('wf-target-svg');
+    var wfTitle = document.getElementById('wf-target-title');
+    var wfBadge = document.getElementById('wf-target-badge');
+    var wfTabs = Array.prototype.slice.call(document.querySelectorAll('#wf-mode-tabs .seg-btn'));
+
+    function renderWireframe80(mode) {
+      var metaMap = {
+        standard: { title: 'TARGET · DevEco 8.0（标准四栏 · 35–38）', badge: '双核并行 · 左栏首行开关' },
+        immerse:  { title: 'TARGET · DevEco 8.0（V4 Immerse · 39 浸屿）', badge: '调度归底 · 主岛直切' },
+        collapsed:{ title: 'TARGET · DevEco 8.0（左栏收起 · 双核专注）', badge: '磁吸收起 <150px' },
+        narrow:   { title: 'TARGET · DevEco 8.0（<960px 极窄分屏态）', badge: '左右互斥浮层抽屉' }
+      };
+      wfTitle.textContent = metaMap[mode].title;
+      wfBadge.textContent = metaMap[mode].badge;
+
+      var isImmerse = mode === 'immerse';
+      var isCollapsed = mode === 'collapsed';
+      var isNarrow = mode === 'narrow';
+
+      var svgParts = [];
+      /* 外框 S0 */
+      svgParts.push('<rect x="4" y="4" width="592" height="382" rx="' + (isImmerse ? '12' : '8') + '" fill="var(--ui-surface-sub)" stroke="var(--ui-border-strong)" stroke-width="1.5"/>');
+      /* 顶栏（极简：左 DevEco [+ Immerse 4键]，中 Split 胶囊，右 4/5 键） */
+      svgParts.push('<rect x="4" y="4" width="592" height="30" rx="8" fill="var(--ui-surface-sub)"/>');
+      svgParts.push('<circle cx="18" cy="19" r="3.2" fill="#EF4444"/><circle cx="28" cy="19" r="3.2" fill="#F59E0B"/><circle cx="38" cy="19" r="3.2" fill="#22C55E"/>');
+      svgParts.push('<rect x="48" y="11" width="54" height="16" rx="4" fill="var(--ui-editor-bg)" stroke="var(--ui-border-strong)"/>');
+      svgParts.push('<text x="75" y="22" text-anchor="middle" font-size="8" font-weight="700" fill="var(--ui-fg)">DevEco</text>');
+
+      if (isImmerse) {
+        svgParts.push('<rect x="108" y="11" width="66" height="16" rx="4" fill="var(--ui-accent-soft)" stroke="var(--ui-accent)"/>');
+        svgParts.push('<text x="141" y="22" text-anchor="middle" font-size="7.2" font-weight="700" fill="var(--ui-link)">栏 | 搜 | ← →</text>');
+      }
+
+      /* 居中设备运行 Split 胶囊（全 5 套常驻顶栏正中） */
+      svgParts.push('<rect x="220" y="10" width="160" height="18" rx="9" fill="var(--ui-accent-soft)" stroke="var(--ui-accent)"/>');
+      svgParts.push('<text x="300" y="22" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--ui-link)">Mate 70 Pro ▾  |  Run ▾</text>');
+
+      /* 顶栏右侧 */
+      var rightBtns = isImmerse ? '[搜] [铃] [设] [C]' : '[搜] [铃] [右开] [设] [C]';
+      svgParts.push('<rect x="468" y="11" width="118" height="16" rx="4" fill="var(--ui-editor-bg)" stroke="var(--ui-border-strong)"/>');
+      svgParts.push('<text x="527" y="22" text-anchor="middle" font-size="7.2" fill="var(--ui-fg)">' + rightBtns + '</text>');
+
+      /* 主体区域 */
+      if (isImmerse) {
+        /* 左侧 S0 调度底（无硬边框） */
+        svgParts.push('<rect x="10" y="38" width="112" height="340" rx="6" fill="transparent"/>');
+        svgParts.push('<text x="18" y="53" font-size="7.5" font-weight="700" fill="var(--ui-fg-info)">PROJECTS (S0 调度底)</text>');
+        svgParts.push('<rect x="16" y="62" width="100" height="18" rx="4" fill="var(--ui-editor-bg)" stroke="var(--ui-border-strong)"/>');
+        svgParts.push('<text x="24" y="74" font-size="7.5" font-weight="600" fill="var(--ui-fg)">▸ Healthy_life (首页)</text>');
+        svgParts.push('<rect x="24" y="84" width="92" height="16" rx="4" fill="var(--ui-accent-soft)"/>');
+        svgParts.push('<text x="30" y="95" font-size="7" fill="var(--ui-link)">● 健康卡片重构   8m</text>');
+        svgParts.push('<text x="24" y="114" font-size="7" fill="var(--ui-fg-info)">▸ HarmonyPay_Kit</text>');
+        svgParts.push('<text x="24" y="130" font-size="7" fill="var(--ui-fg-info)">▸ SmartHome_Wear</text>');
+
+        /* 前景主浮岛 (16px 圆角, 直切右侧画布与专属44px轨与底栏) */
+        svgParts.push('<rect x="128" y="38" width="460" height="340" rx="10" fill="var(--ui-editor-bg)" stroke="var(--ui-accent)" stroke-width="1.5"/>');
+        /* 对话区右上角收展右画布开关 */
+        svgParts.push('<rect x="304" y="46" width="28" height="16" rx="4" fill="var(--ui-accent-soft)" stroke="var(--ui-accent)"/>');
+        svgParts.push('<text x="318" y="57" text-anchor="middle" font-size="7" font-weight="700" fill="var(--ui-link)">收展</text>');
+        svgParts.push('<text x="142" y="58" font-size="8.5" font-weight="700" fill="var(--ui-fg)">任务主浮岛 · 对话区（S2）</text>');
+        svgParts.push('<text x="142" y="72" font-size="7.2" fill="var(--ui-fg-info)">与右侧工程画布 1px 直切无缝协同</text>');
+
+        /* 对话内容与 Composer */
+        svgParts.push('<rect x="142" y="84" width="184" height="58" rx="6" fill="var(--ui-surface-sub)" stroke="var(--ui-border-strong)"/>');
+        svgParts.push('<text x="150" y="102" font-size="7.5" fill="var(--ui-fg)">结论先行 + 过程折叠 + 变更卡片</text>');
+        svgParts.push('<text x="150" y="118" font-size="7" fill="var(--ui-fg-info)">↳ 点击改动行直接联动右侧 #pane-code</text>');
+
+        /* Composer 单行控制栏 + 输入框 */
+        svgParts.push('<rect x="142" y="294" width="184" height="18" rx="4" fill="var(--ui-accent-soft)"/>');
+        svgParts.push('<text x="148" y="306" font-size="6.8" font-weight="600" fill="var(--ui-link)">Healthy_life ▾ | 设计稿转ArkTS | 问题定位</text>');
+        svgParts.push('<rect x="142" y="316" width="184" height="34" rx="6" fill="var(--ui-surface-sub)" stroke="var(--ui-accent)"/>');
+        svgParts.push('<text x="150" y="336" font-size="7.2" fill="var(--ui-fg-info)">Composer 输入区（单层焦点框）</text>');
+
+        /* 1px 直切分割线 */
+        svgParts.push('<line x1="338" y1="38" x2="338" y2="356" stroke="var(--ui-border-strong)" stroke-width="1.3"/>');
+        /* 右侧工程画布 */
+        svgParts.push('<rect x="346" y="44" width="204" height="22" rx="4" fill="var(--ui-surface-sub)" stroke="var(--ui-border-strong)"/>');
+        svgParts.push('<text x="354" y="58" font-size="7.2" font-weight="700" fill="var(--ui-fg)">Index.ets | Card.ets [+2 ▾]  LSP·0</text>');
+        svgParts.push('<rect x="346" y="72" width="204" height="278" rx="5" fill="var(--ui-bg)" stroke="var(--ui-border-strong)"/>');
+        svgParts.push('<text x="448" y="140" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--ui-fg)">右侧多态画布（无冗余顶栏）</text>');
+        svgParts.push('<text x="448" y="156" text-anchor="middle" font-size="7.2" fill="var(--ui-fg-info)">源码批注 / Diff / 投屏⇄Inspector</text>');
+        svgParts.push('<text x="448" y="170" text-anchor="middle" font-size="7.2" fill="var(--ui-fg-info)">三形态并行验证 / 4轨性能画像</text>');
+
+        /* 主岛专属 44px 右轨 */
+        svgParts.push('<rect x="556" y="38" width="32" height="318" fill="var(--ui-surface-sub)" stroke="var(--ui-border-strong)"/>');
+        svgParts.push('<text x="572" y="54" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--ui-link)">A·4</text>');
+        svgParts.push('<rect x="562" y="60" width="20" height="58" rx="3" fill="var(--ui-editor-bg)" stroke="var(--ui-border-strong)"/>');
+        svgParts.push('<text x="572" y="132" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--ui-purple)">8.0·5</text>');
+        svgParts.push('<rect x="562" y="138" width="20" height="80" rx="3" fill="var(--ui-accent-soft)" stroke="var(--ui-accent)"/>');
+        svgParts.push('<text x="572" y="232" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--ui-fg-info)">IDE·3</text>');
+        svgParts.push('<rect x="562" y="238" width="20" height="46" rx="3" fill="var(--ui-editor-bg)" stroke="var(--ui-border-strong)"/>');
+        svgParts.push('<rect x="560" y="324" width="24" height="24" rx="4" fill="var(--ui-success-soft)" stroke="var(--ui-success)"/>');
+        svgParts.push('<text x="572" y="339" text-anchor="middle" font-size="6.5" font-weight="700" fill="var(--ui-success)">IDE</text>');
+
+        /* 主岛专属底栏 */
+        svgParts.push('<rect x="128" y="356" width="460" height="22" rx="6" fill="var(--ui-surface-sub)" stroke="var(--ui-border-strong)"/>');
+        svgParts.push('<text x="142" y="370" font-size="7.2" font-weight="700" fill="var(--ui-success)">⎇ feat/health-card ▾</text>');
+        svgParts.push('<text x="576" y="370" text-anchor="end" font-size="7" fill="var(--ui-fg-info)">HDC 在线 · 主岛专属底栏</text>');
+      } else if (isCollapsed) {
+        /* 左栏磁吸收起态 */
+        svgParts.push('<rect x="12" y="38" width="320" height="322" rx="6" fill="var(--ui-editor-bg)" stroke="var(--ui-accent)" stroke-width="1.4"/>');
+        /* 左上角 #btn-toggle-left-expand */
+        svgParts.push('<rect x="20" y="46" width="28" height="16" rx="4" fill="var(--ui-accent-soft)" stroke="var(--ui-accent)"/>');
+        svgParts.push('<text x="34" y="57" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--ui-link)">展开</text>');
+        svgParts.push('<text x="56" y="57" font-size="8" font-weight="700" fill="var(--ui-fg)">对话主区自动延展（flex: 1 1 auto）</text>');
+        svgParts.push('<rect x="24" y="84" width="296" height="90" rx="6" fill="var(--ui-surface-sub)" stroke="var(--ui-border-strong)"/>');
+        svgParts.push('<text x="172" y="132" text-anchor="middle" font-size="8" fill="var(--ui-fg-info)">左栏拖拽 &lt;150px 磁吸收起，释放 248px 横向空间给双核对照</text>');
+        svgParts.push('<rect x="24" y="294" width="296" height="18" rx="4" fill="var(--ui-accent-soft)"/>');
+        svgParts.push('<text x="32" y="306" font-size="7" font-weight="600" fill="var(--ui-link)">Healthy_life ▾ | 设计稿转ArkTS | 问题分析定位</text>');
+        svgParts.push('<rect x="24" y="316" width="296" height="34" rx="6" fill="var(--ui-surface-sub)" stroke="var(--ui-accent)"/>');
+
+        /* 右工作区 + 44px 轨 */
+        svgParts.push('<rect x="338" y="38" width="218" height="322" rx="6" fill="var(--ui-editor-bg)" stroke="var(--ui-border-strong)"/>');
+        svgParts.push('<text x="447" y="188" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--ui-fg)">右侧多态画布 (4+5+3 视图)</text>');
+        svgParts.push('<rect x="560" y="38" width="30" height="322" rx="4" fill="var(--ui-surface-sub)" stroke="var(--ui-border-strong)"/>');
+        svgParts.push('<text x="575" y="185" text-anchor="middle" font-size="7" font-weight="700" fill="var(--ui-fg)">44px</text>');
+        svgParts.push('<text x="575" y="346" text-anchor="middle" font-size="6.5" font-weight="700" fill="var(--ui-success)">IDE</text>');
+        /* 底栏 */
+        svgParts.push('<rect x="4" y="364" width="592" height="22" rx="4" fill="var(--ui-surface-sub)" stroke="var(--ui-border-strong)"/>');
+        svgParts.push('<text x="16" y="378" font-size="7.5" font-weight="700" fill="var(--ui-success)">⎇ main ▾</text>');
+        svgParts.push('<text x="584" y="378" text-anchor="end" font-size="7" fill="var(--ui-fg-info)">严禁锁死中区宽度，右收起无空白残留</text>');
+      } else if (isNarrow) {
+        /* <960px 极窄分屏：互斥浮层抽屉 */
+        svgParts.push('<rect x="12" y="38" width="542" height="322" rx="6" fill="var(--ui-editor-bg)" stroke="var(--ui-accent)"/>');
+        svgParts.push('<text x="283" y="62" text-anchor="middle" font-size="9" font-weight="700" fill="var(--ui-fg)">中区 AI 对话独占 100% 剩余宽</text>');
+        /* 左浮层抽屉 */
+        svgParts.push('<rect x="16" y="76" width="160" height="236" rx="7" fill="var(--ui-surface-sub)" stroke="var(--ui-warning)" stroke-width="1.6" stroke-dasharray="3 2"/>');
+        svgParts.push('<text x="96" y="102" text-anchor="middle" font-size="8" font-weight="700" fill="var(--ui-warning)">左栏：高不透明实体抽屉</text>');
+        svgParts.push('<text x="96" y="120" text-anchor="middle" font-size="7" fill="var(--ui-fg-info)">z-index: 40 · 打开时收起右栏</text>');
+        /* 右浮层抽屉 */
+        svgParts.push('<rect x="348" y="76" width="202" height="236" rx="7" fill="var(--ui-surface-sub)" stroke="var(--ui-purple)" stroke-width="1.6" stroke-dasharray="3 2"/>');
+        svgParts.push('<text x="449" y="102" text-anchor="middle" font-size="8" font-weight="700" fill="var(--ui-purple)">右工作区：互斥浮层抽屉</text>');
+        svgParts.push('<text x="449" y="120" text-anchor="middle" font-size="7" fill="var(--ui-fg-info)">right: 44px · 打开时收起左栏</text>');
+
+        svgParts.push('<rect x="558" y="38" width="32" height="322" rx="4" fill="var(--ui-surface-sub)" stroke="var(--ui-border-strong)"/>');
+        svgParts.push('<text x="574" y="190" text-anchor="middle" font-size="7" font-weight="700" fill="var(--ui-fg)">44px</text>');
+        svgParts.push('<rect x="4" y="364" width="592" height="22" rx="4" fill="var(--ui-surface-sub)" stroke="var(--ui-border-strong)"/>');
+        svgParts.push('<text x="16" y="378" font-size="7.5" font-weight="700" fill="var(--ui-success)">⎇ feat/mobile ▾</text>');
+        svgParts.push('<text x="584" y="378" text-anchor="end" font-size="7" fill="var(--ui-fg-info)">极窄保底 720px · 实体抽屉不透底</text>');
+      } else {
+        /* 8.0 标准四栏 (35–38) */
+        /* 左栏 248px (按比例 116px) */
+        svgParts.push('<rect x="10" y="38" width="116" height="322" rx="6" fill="var(--ui-surface-sub)" stroke="var(--ui-border-strong)"/>');
+        svgParts.push('<rect x="16" y="44" width="104" height="18" rx="4" fill="var(--ui-accent-soft)" stroke="var(--ui-accent)"/>');
+        svgParts.push('<text x="68" y="56" text-anchor="middle" font-size="7.3" font-weight="700" fill="var(--ui-link)">栏  搜  ←  → (首行)</text>');
+        svgParts.push('<text x="18" y="76" font-size="7.2" font-weight="700" fill="var(--ui-fg-info)">PROJECTS 树</text>');
+        svgParts.push('<rect x="16" y="82" width="104" height="17" rx="4" fill="var(--ui-editor-bg)" stroke="var(--ui-border-strong)"/>');
+        svgParts.push('<text x="22" y="93" font-size="7.2" font-weight="600" fill="var(--ui-fg)">▸ Healthy_life (点看首页)</text>');
+        svgParts.push('<rect x="22" y="103" width="98" height="16" rx="4" fill="var(--ui-accent-soft)"/>');
+        svgParts.push('<text x="28" y="114" font-size="7" fill="var(--ui-link)">● 健康卡片   8m</text>');
+        svgParts.push('<text x="22" y="132" font-size="7" fill="var(--ui-fg-info)">▸ HarmonyPay_Kit</text>');
+        svgParts.push('<text x="22" y="148" font-size="7" fill="var(--ui-fg-info)">▸ SmartHome_Wear</text>');
+        svgParts.push('<text x="68" y="346" text-anchor="middle" font-size="6.8" fill="var(--ui-fg-info)">180–340px 拖拽 · &lt;216 藏时间</text>');
+
+        /* 拖拽热区标记 */
+        svgParts.push('<line x1="129" y1="42" x2="129" y2="356" stroke="var(--ui-accent)" stroke-dasharray="2 2"/>');
+
+        /* 中区 AI 对话 */
+        svgParts.push('<rect x="132" y="38" width="204" height="322" rx="6" fill="var(--ui-editor-bg)" stroke="var(--ui-accent)" stroke-width="1.3"/>');
+        svgParts.push('<text x="144" y="56" font-size="8.5" font-weight="700" fill="var(--ui-fg)">中区 · AI 主对话流（S2）</text>');
+        svgParts.push('<rect x="142" y="72" width="184" height="66" rx="5" fill="var(--ui-surface-sub)" stroke="var(--ui-border-strong)"/>');
+        svgParts.push('<text x="150" y="92" font-size="7.5" fill="var(--ui-fg)">任务理解 / 步骤折叠 / 改动卡片</text>');
+        svgParts.push('<text x="150" y="108" font-size="7" fill="var(--ui-fg-info)">多 Agent 队列 + 并行真机验证联动</text>');
+
+        /* Composer 单行栏 + 输入区 */
+        svgParts.push('<rect x="142" y="290" width="184" height="18" rx="4" fill="var(--ui-accent-soft)"/>');
+        svgParts.push('<text x="148" y="302" font-size="6.7" font-weight="600" fill="var(--ui-link)">Healthy_life ▾ | 设计稿转ArkTS | 问题定位</text>');
+        svgParts.push('<rect x="142" y="312" width="184" height="38" rx="6" fill="var(--ui-surface-sub)" stroke="var(--ui-accent)"/>');
+        svgParts.push('<text x="150" y="334" font-size="7.2" fill="var(--ui-fg-info)">Composer（无 Goal模式 · 单层焦点框）</text>');
+
+        /* 主拖拽热区 */
+        svgParts.push('<line x1="339" y1="42" x2="339" y2="356" stroke="var(--ui-accent)" stroke-dasharray="2 2"/>');
+
+        /* 右侧多态画布 */
+        svgParts.push('<rect x="342" y="38" width="212" height="322" rx="6" fill="var(--ui-editor-bg)" stroke="var(--ui-border-strong)"/>');
+        svgParts.push('<rect x="348" y="44" width="200" height="20" rx="4" fill="var(--ui-surface-sub)" stroke="var(--ui-border-strong)"/>');
+        svgParts.push('<text x="354" y="57" font-size="7" font-weight="700" fill="var(--ui-fg)">Index.ets | Card.ets [+2 ▾]  LSP·0</text>');
+        svgParts.push('<rect x="348" y="70" width="200" height="282" rx="4" fill="var(--ui-bg)" stroke="var(--ui-border-strong)"/>');
+        svgParts.push('<text x="448" y="150" text-anchor="middle" font-size="8.2" font-weight="700" fill="var(--ui-fg)">右侧多态画布（已删冗余顶条）</text>');
+        svgParts.push('<text x="448" y="166" text-anchor="middle" font-size="7" fill="var(--ui-fg-info)">9+3 大视角同槽切换</text>');
+
+        /* 最右 44px 单一扁平轨 */
+        svgParts.push('<rect x="558" y="38" width="32" height="322" rx="4" fill="var(--ui-surface-sub)" stroke="var(--ui-border-strong)"/>');
+        svgParts.push('<text x="574" y="54" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--ui-link)">A·4</text>');
+        svgParts.push('<rect x="564" y="60" width="20" height="58" rx="3" fill="var(--ui-editor-bg)" stroke="var(--ui-border-strong)"/>');
+        svgParts.push('<text x="574" y="132" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--ui-purple)">8.0·5</text>');
+        svgParts.push('<rect x="564" y="138" width="20" height="80" rx="3" fill="var(--ui-accent-soft)" stroke="var(--ui-accent)"/>');
+        svgParts.push('<text x="574" y="232" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--ui-fg-info)">IDE·3</text>');
+        svgParts.push('<rect x="564" y="238" width="20" height="46" rx="3" fill="var(--ui-editor-bg)" stroke="var(--ui-border-strong)"/>');
+        svgParts.push('<rect x="562" y="328" width="24" height="24" rx="4" fill="var(--ui-success-soft)" stroke="var(--ui-success)"/>');
+        svgParts.push('<text x="574" y="343" text-anchor="middle" font-size="6.5" font-weight="700" fill="var(--ui-success)">IDE</text>');
+
+        /* 底栏（分支下沉最左） */
+        svgParts.push('<rect x="4" y="364" width="592" height="22" rx="4" fill="var(--ui-surface-sub)" stroke="var(--ui-border-strong)"/>');
+        svgParts.push('<text x="16" y="378" font-size="7.5" font-weight="700" fill="var(--ui-success)">⎇ feat/health-card ▾</text>');
+        svgParts.push('<text x="584" y="378" text-anchor="end" font-size="7" fill="var(--ui-fg-info)">HDC 设备在线 · 6–10px 拖拽热区</text>');
+      }
+
+      wfSvg.innerHTML = svgParts.join('');
+    }
+
+    wfTabs.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        wfTabs.forEach(function (b) { b.classList.remove('on'); });
+        btn.classList.add('on');
+        renderWireframe80(btn.getAttribute('data-wf'));
+      });
+    });
+    var initWf = params.get('wf');
+    if (initWf && ['standard', 'immerse', 'collapsed', 'narrow'].indexOf(initWf) !== -1) {
+      wfTabs.forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-wf') === initWf); });
+      renderWireframe80(initWf);
+    } else {
+      renderWireframe80('standard');
+    }
+
+    /* ---------- 5. 3D 等轴测立体分层实验室 ---------- */
+    var liveSvg = document.getElementById('iso-live-svg');
+    var targetSvg = document.getElementById('iso-80-svg');
+    var explodeSlider = document.getElementById('iso-explode-range');
+    var explodeVal = document.getElementById('iso-explode-val');
+    var dirTabs = Array.prototype.slice.call(document.querySelectorAll('#iso-dir-tabs .seg-btn'));
+    var currentDir = 'immerse';
+
+    /* 等轴测矩形投影辅助函数：把 2D 框 (u0..u1, v0..v1) 投影到高度 z */
+    function isoPt(u, v, z, ox, oy) {
+      var sx = 1.08, sy = 0.50;
+      return [
+        +(ox + (u - v) * sx).toFixed(1),
+        +(oy + (u + v) * sy - z).toFixed(1)
+      ];
+    }
+
+    function isoBox(u0, v0, u1, v1, z, thick, ox, oy, topFill, sideFillA, sideFillB, stroke, dash) {
+      var p1 = isoPt(u0, v0, z, ox, oy);
+      var p2 = isoPt(u1, v0, z, ox, oy);
+      var p3 = isoPt(u1, v1, z, ox, oy);
+      var p4 = isoPt(u0, v1, z, ox, oy);
+      var b2 = [p2[0], p2[1] + thick];
+      var b3 = [p3[0], p3[1] + thick];
+      var b4 = [p4[0], p4[1] + thick];
+      var dashAttr = dash ? ' stroke-dasharray="' + dash + '"' : '';
+      return (
+        '<polygon points="' + p4.join(',') + ' ' + p3.join(',') + ' ' + b3.join(',') + ' ' + b4.join(',') + '" fill="' + sideFillA + '" stroke="' + stroke + '" stroke-width="0.9"' + dashAttr + '/>' +
+        '<polygon points="' + p3.join(',') + ' ' + p2.join(',') + ' ' + b2.join(',') + ' ' + b3.join(',') + '" fill="' + sideFillB + '" stroke="' + stroke + '" stroke-width="0.9"' + dashAttr + '/>' +
+        '<polygon points="' + p1.join(',') + ' ' + p2.join(',') + ' ' + p3.join(',') + ' ' + p4.join(',') + '" fill="' + topFill + '" stroke="' + stroke + '" stroke-width="1.2"' + dashAttr + '/>'
+      );
+    }
+
+    var dirMeta = {
+      immerse: {
+        title: 'DevEco 8.0 · V4 Immerse 浸屿（调度归底 / 主岛直切）',
+        badge: '5 层 Z 轴秩序',
+        desc: 'Z1 调度底（S0 外框+顶栏+Projects/Sessions）静沉后景；当前任务抬升为 Z2 主浮岛（圆角 16px，S2）；右侧工程画布无边距直切嵌入主岛（1px 分割 + 专属 44px 轨与底栏）；Z4 承载 S3 交互子卡；Z5 为唯一设置弹窗或窄屏抽屉。'
+      },
+      aura: {
+        title: 'DevEco 8.0 · V3 Aura 光韵（毛玻璃侧栏 + 实心画布）',
+        badge: '材质通透分层',
+        desc: 'Z0 三点微光背板壳（22px 圆角）；Z1 左侧栏与 44px 工具轨采用半透毛玻璃（blur 32px）承接微光；Z2 中区对话与右区工程画布保持 95% 高不透明实心面 + 顶缘亮边；Z3/Z4 承载 S3 子卡与跨岛浮层。'
+      },
+      prism: {
+        title: 'DevEco 8.0 · V2 Prism 棱镜（双核双卡隔离）',
+        badge: '10px 沟槽双岛',
+        desc: 'Z0 S0 设备大框（20px 圆角，顶栏无底线）；Z1 以 10px 沟槽隔离「左 Code 卡」与「右 IDE 卡」（圆角 10px，带强描边与连续顶光边）；Z2 为双卡内 S3 交互子卡；Z3 顶栏居中运行胶囊与跨卡浮层。'
+      },
+      zenith: {
+        title: 'DevEco 8.0 · V1 Zenith 极序（1px 发丝线四栏）',
+        badge: '精密冷灰阶梯',
+        desc: 'Z0 S0 设备外框与顶底栏（16px 圆角）；Z1 S1 左栏与 44px 轨；Z2 S2 中区对话与右区多态画布，全区通过 1px 发丝线精准分隔；Z3 S3 Composer/Diff/真机框/泳道子卡；仅 Popover 浮层使用玻璃。'
+      },
+      nature: {
+        title: 'DevEco 8.0 · V1-S Nature 素境（去线化面性分层）',
+        badge: '素纸浅石零割线',
+        desc: 'Z0 素纸浅石外壳 S0（#EDEBE6 / #141413）；Z1 S1 左栏与工具条；Z2 S2 主对话与右画布；Z3 S3 纯白工具子卡。全卡零结构割线，纯靠温暖中性色阶差建立层级与阅读秩序。'
+      }
+    };
+
+    function renderIsoDiagrams() {
+      var ratio = Number(explodeSlider.value) / 100;
+      explodeVal.textContent = explodeSlider.value + '%';
+      var step = 12 + ratio * 52; /* 每层 Z 轴间距 */
+      var ox = 185, oyBase = 290;
+
+      /* ---- 左侧：线网 Studio（3 层） ---- */
+      var liveLayers = [
+        {
+          id: 'live-L0', z: 0, thick: 8, title: 'L0 · IntelliJ 宿主窗口外壳',
+          meta: '包含顶栏 15+ 离散控件（MyApplication / 版本控制 / 新对话 / Run-Debug 簇）与低信息密度底部栏（© DevEco Code）。',
+          boxes: [[0, 0, 175, 115, 'var(--ui-surface-sub)', 'var(--ui-border)', 'var(--ui-border-strong)', 'var(--ui-border-strong)', null]],
+          labelY: 365, color: 'var(--ui-fg-info)', tag: 'L0 宿主壳'
+        },
+        {
+          id: 'live-L1', z: step * 1.0, thick: 9, title: 'L1 · 五区同平面硬切（双边轨 + 互斥 Tab）',
+          meta: '左轨(上4+下7) + 左栏(菜单/空结构区) + 中央互斥 Tab(EntryAbility | Index | DevEco Code×) + 右轨(7项) 挤在同一平面。',
+          boxes: [
+            [0, 6, 14, 108, 'var(--ui-tag-bg)', 'var(--ui-border)', 'var(--ui-border-strong)', 'var(--ui-border-strong)', null],
+            [17, 6, 56, 72, 'var(--ui-editor-bg)', 'var(--ui-border)', 'var(--ui-border-strong)', 'var(--ui-border-strong)', null],
+            [17, 76, 56, 108, 'var(--ui-error-soft)', 'var(--ui-error-soft)', 'var(--ui-error)', 'var(--ui-error)', '3 2'],
+            [60, 6, 158, 108, 'var(--ui-editor-bg)', 'var(--ui-surface-sub)', 'var(--ui-border-strong)', 'var(--ui-accent)', null],
+            [161, 6, 175, 108, 'var(--ui-tag-bg)', 'var(--ui-border)', 'var(--ui-border-strong)', 'var(--ui-border-strong)', null]
+          ],
+          labelY: 230, color: 'var(--ui-accent)', tag: 'L1 五向平面硬切'
+        },
+        {
+          id: 'live-L2', z: step * 2.05, thick: 8, title: 'L2 · 插件告警条 & 底部抽屉挤压覆层',
+          meta: '黄色「插件可能会减慢速度」构成第 3 层顶部 Chrome，底部 Build/Terminal 抽屉向上挤占对话高度。',
+          boxes: [
+            [60, 10, 156, 26, 'var(--ui-warning-soft)', 'var(--ui-warning-soft)', 'var(--ui-warning)', 'var(--ui-warning)', '3 2'],
+            [60, 78, 156, 104, 'var(--ui-error-soft)', 'var(--ui-error-soft)', 'var(--ui-error)', 'var(--ui-error)', '3 2']
+          ],
+          labelY: 112, color: 'var(--ui-error)', tag: 'L2 告警+底抽屉冲突'
+        }
+      ];
+
+      var liveOut = [];
+      liveLayers.forEach(function (ly) {
+        liveOut.push('<g class="iso-layer" data-side="live" data-id="' + ly.id + '">');
+        ly.boxes.forEach(function (b) {
+          liveOut.push(isoBox(b[0], b[1], b[2], b[3], ly.z, ly.thick, ox, oyBase, b[4], b[5], b[6], b[7], b[8]));
+        });
+        var anchor = isoPt(175, 55, ly.z, ox, oyBase);
+        var lyPos = +(anchor[1]).toFixed(1);
+        liveOut.push('<line x1="' + anchor[0] + '" y1="' + lyPos + '" x2="398" y2="' + lyPos + '" stroke="' + ly.color + '" stroke-dasharray="3 2"/>');
+        liveOut.push('<circle cx="' + anchor[0] + '" cy="' + lyPos + '" r="3" fill="' + ly.color + '"/>');
+        liveOut.push('<rect x="400" y="' + (lyPos - 12) + '" width="132" height="24" rx="6" fill="var(--ui-editor-bg)" stroke="' + ly.color + '"/>');
+        liveOut.push('<text x="466" y="' + (lyPos + 3.5) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="' + ly.color + '">' + ly.tag + '</text>');
+        liveOut.push('</g>');
+      });
+      liveSvg.innerHTML = liveOut.join('');
+
+      /* ---- 右侧：8.0 立体轴测（按 5 方向生成对应层） ---- */
+      var info = dirMeta[currentDir];
+      document.getElementById('iso-80-title').textContent = info.title;
+      document.getElementById('iso-80-badge').textContent = info.badge;
+      document.getElementById('iso-80-ins-title').textContent = info.title;
+      document.getElementById('iso-80-ins-meta').textContent = info.desc;
+
+      var targetLayers = [];
+      if (currentDir === 'immerse') {
+        targetLayers = [
+          {
+            id: '80-Z1', z: 0, thick: 7, tag: 'Z1 · S0 调度底', color: 'var(--ui-fg-info)',
+            title: 'Z1 · S0 设备外框 + 顶栏 + 调度底（Projects/Sessions）',
+            meta: '外壳、顶栏（[Logo] DevEco + 导航图标 + 居中 Split 胶囊）与左侧 Projects 历史会话静沉于后景 S0，低存在感不抢主焦点。',
+            boxes: [[0, 0, 175, 115, 'var(--ui-surface-sub)', 'var(--ui-border)', 'var(--ui-border-strong)', 'var(--ui-border-strong)', null]]
+          },
+          {
+            id: '80-Z2', z: step * 0.9, thick: 9, tag: 'Z2 · S2 任务主浮岛', color: 'var(--ui-accent)',
+            title: 'Z2 · S2 一体任务主浮岛（16px 圆角抬升）',
+            meta: '当前任务从调度底抬升为前景主浮岛，内含对话流 + 右上角就近收展开关，且自带专属底栏（Git 分支下沉最左）。',
+            boxes: [[48, 8, 172, 110, 'var(--ui-editor-bg)', 'var(--ui-accent-soft)', 'var(--ui-accent)', 'var(--ui-accent)', null]]
+          },
+          {
+            id: '80-Z3', z: step * 1.75, thick: 8, tag: 'Z3 · 无边距直切画布+44轨', color: 'var(--ui-purple)',
+            title: 'Z3 · 无边距直切右侧工程画布 + 44px 单轨（4+5+3+1）',
+            meta: '右侧 9+3 大研发视角以 1px 竖线直切嵌入主岛，自带 44px 扁平轨（含贴底「打开 IDE」），可独立收展至 44px。',
+            boxes: [
+              [110, 10, 158, 106, 'var(--ui-bg)', 'var(--ui-surface-sub)', 'var(--ui-purple)', 'var(--ui-purple)', null],
+              [160, 10, 171, 106, 'var(--ui-purple-soft)', 'var(--ui-purple-soft)', 'var(--ui-purple)', 'var(--ui-purple)', null]
+            ]
+          },
+          {
+            id: '80-Z4', z: step * 2.5, thick: 6, tag: 'Z4 · S3 交互子卡', color: 'var(--ui-success)',
+            title: 'Z4 · S3 工具子卡与单行 Composer',
+            meta: '包含严格单行 .nx-composer-toprow（工程胶囊+快捷卡）、批注队列、真机框、Diff 卡与 4 轨冷启动泳道。',
+            boxes: [
+              [54, 74, 104, 104, 'var(--ui-success-soft)', 'var(--ui-success-soft)', 'var(--ui-success)', 'var(--ui-success)', null],
+              [114, 18, 154, 62, 'var(--ui-success-soft)', 'var(--ui-success-soft)', 'var(--ui-success)', 'var(--ui-success)', null]
+            ]
+          },
+          {
+            id: '80-Z5', z: step * 3.15, thick: 5, tag: 'Z5 · 唯一设置弹窗/抽屉', color: 'var(--ui-warning)',
+            title: 'Z5 · 全局弹窗（设置/主题/模型/MCP/技能）与 <1200px 实体抽屉',
+            meta: '主题、模型、MCP、技能与智能体全部收敛进顶栏唯一设置弹窗；窄屏左栏使用高不透明实体底，绝不透底重影。',
+            boxes: [[76, 30, 134, 72, 'var(--ui-warning-soft)', 'var(--ui-warning-soft)', 'var(--ui-warning)', 'var(--ui-warning)', '3 2']]
+          }
+        ];
+      } else if (currentDir === 'aura' || currentDir === 'prism') {
+        var isAura = currentDir === 'aura';
+        targetLayers = [
+          {
+            id: '80-Z0', z: 0, thick: 7, tag: isAura ? 'Z0 · 三点微光背板' : 'Z0 · S0 沉稳外框(20px)', color: 'var(--ui-fg-info)',
+            title: isAura ? 'Z0 · 冷银/微青/柔紫三点渐变微光背板' : 'Z0 · S0 20px 圆角设备外框 + 无底线顶栏',
+            meta: isAura ? '为毛玻璃侧栏提供细腻环境透光基底，外圆角 22px。' : '顶栏居中 Split 胶囊，底栏 Git 分支在最左，不画通栏底线。',
+            boxes: [[0, 0, 175, 115, isAura ? 'var(--ui-accent-soft)' : 'var(--ui-surface-sub)', 'var(--ui-border)', 'var(--ui-border-strong)', 'var(--ui-border-strong)', null]]
+          },
+          {
+            id: '80-Z1', z: step * 1.0, thick: 9, tag: isAura ? 'Z1 · 毛玻璃轨 + 双核实心卡' : 'Z1 · 10px 沟槽双核双卡', color: 'var(--ui-accent)',
+            title: isAura ? 'Z1 · 半透毛玻璃侧栏/44轨 + 95% 实心对话与右画布' : 'Z1 · 左 Code 卡（侧栏+对话）⇄ 右 IDE 卡（画布+44轨）',
+            meta: isAura ? '侧栏与 44px 轨 blur(32px) 承接微光；对话与工程画布维持 95% 实心锐利读写。' : '10px 沟槽物理分离 AI 编排岛与工程验证岛，各自独立 10px 圆角。',
+            boxes: isAura ? [
+              [4, 8, 42, 108, 'var(--ui-accent-soft)', 'var(--ui-border)', 'var(--ui-accent)', 'var(--ui-accent)', '2 2'],
+              [48, 8, 108, 108, 'var(--ui-editor-bg)', 'var(--ui-surface-sub)', 'var(--ui-accent)', 'var(--ui-accent)', null],
+              [114, 8, 158, 108, 'var(--ui-editor-bg)', 'var(--ui-surface-sub)', 'var(--ui-border-strong)', 'var(--ui-border-strong)', null],
+              [162, 8, 172, 108, 'var(--ui-accent-soft)', 'var(--ui-border)', 'var(--ui-accent)', 'var(--ui-accent)', '2 2']
+            ] : [
+              [6, 8, 96, 108, 'var(--ui-editor-bg)', 'var(--ui-surface-sub)', 'var(--ui-accent)', 'var(--ui-accent)', null],
+              [104, 8, 170, 108, 'var(--ui-editor-bg)', 'var(--ui-surface-sub)', 'var(--ui-purple)', 'var(--ui-purple)', null]
+            ]
+          },
+          {
+            id: '80-Z2', z: step * 2.0, thick: 7, tag: 'Z2 · S3 卡片与子控件', color: 'var(--ui-success)',
+            title: 'Z2 · S3 单行 Composer / Diff / 真机框 / 批注',
+            meta: '位于双核画布之上的交互子卡阶层，保证强对比信息结构。',
+            boxes: [
+              [52, 74, 94, 104, 'var(--ui-success-soft)', 'var(--ui-success-soft)', 'var(--ui-success)', 'var(--ui-success)', null],
+              [116, 18, 154, 62, 'var(--ui-success-soft)', 'var(--ui-success-soft)', 'var(--ui-success)', 'var(--ui-success)', null]
+            ]
+          },
+          {
+            id: '80-Z3', z: step * 2.85, thick: 5, tag: 'Z3 · 居中胶囊与设置弹窗', color: 'var(--ui-warning)',
+            title: 'Z3 · 顶栏居中运行胶囊 + 设置/溢出浮层',
+            meta: '跨岛全局状态控制，主题/模型/MCP/技能收进设置弹窗。',
+            boxes: [[64, 24, 126, 62, 'var(--ui-warning-soft)', 'var(--ui-warning-soft)', 'var(--ui-warning)', 'var(--ui-warning)', '3 2']]
+          }
+        ];
+      } else {
+        var isNature = currentDir === 'nature';
+        targetLayers = [
+          {
+            id: '80-S0', z: 0, thick: 7, tag: isNature ? 'S0 · 素纸浅石壳' : 'S0 · 冷灰精密壳', color: 'var(--ui-fg-info)',
+            title: isNature ? 'S0 · 素纸浅石底壳（#EDEBE6 · 零割线）' : 'S0 · 冷灰 S0 外壳与顶底栏（1px 发丝线）',
+            meta: '顶栏居中 Split 胶囊 + 底栏最左 Git 分支，作为整机最低视觉锚层。',
+            boxes: [[0, 0, 175, 115, 'var(--ui-surface-sub)', 'var(--ui-border)', 'var(--ui-border-strong)', 'var(--ui-border-strong)', null]]
+          },
+          {
+            id: '80-S1', z: step * 0.95, thick: 8, tag: 'S1 · 左栏与 44px 单轨', color: 'var(--ui-accent)',
+            title: 'S1 · Projects 会话左栏 + 右侧 44px 单一扁平轨',
+            meta: isNature ? '靠 S1 暖石色面自然区隔信息域，无任何 1px 硬边界。' : '以 1px var(--nx-line) 发丝线对齐四栏精密刻度。',
+            boxes: [
+              [4, 8, 44, 108, 'var(--ui-tag-bg)', 'var(--ui-surface-sub)', 'var(--ui-border-strong)', isNature ? 'transparent' : 'var(--ui-border-strong)', null],
+              [160, 8, 172, 108, 'var(--ui-tag-bg)', 'var(--ui-surface-sub)', 'var(--ui-border-strong)', isNature ? 'transparent' : 'var(--ui-border-strong)', null]
+            ]
+          },
+          {
+            id: '80-S2', z: step * 1.9, thick: 8, tag: 'S2 · 双主画布层', color: 'var(--ui-purple)',
+            title: 'S2 · 中区对话流 + 右侧多态工程画布',
+            meta: '最核心读写平面，Light 态分别使用 #FAF9F6（Nature）或纯白 #FFFFFF（Zenith）。',
+            boxes: [
+              [47, 8, 106, 108, 'var(--ui-editor-bg)', 'var(--ui-surface-sub)', 'var(--ui-accent)', isNature ? 'var(--ui-border)' : 'var(--ui-accent)', null],
+              [109, 8, 157, 108, 'var(--ui-editor-bg)', 'var(--ui-surface-sub)', 'var(--ui-purple)', isNature ? 'var(--ui-border)' : 'var(--ui-purple)', null]
+            ]
+          },
+          {
+            id: '80-S3', z: step * 2.75, thick: 6, tag: 'S3 · 工具子卡与弹窗', color: 'var(--ui-success)',
+            title: 'S3 · Composer / Diff / 批注 / 泳道与设置弹窗',
+            meta: '交互控件与子卡处于最高明度层级，构成清晰的视觉落点。',
+            boxes: [
+              [52, 72, 102, 104, 'var(--ui-success-soft)', 'var(--ui-success-soft)', 'var(--ui-success)', 'var(--ui-success)', null],
+              [114, 18, 152, 62, 'var(--ui-success-soft)', 'var(--ui-success-soft)', 'var(--ui-success)', 'var(--ui-success)', null]
+            ]
+          }
+        ];
+      }
+
+      var out80 = [];
+      targetLayers.forEach(function (ly) {
+        out80.push('<g class="iso-layer" data-side="80" data-id="' + ly.id + '">');
+        ly.boxes.forEach(function (b) {
+          out80.push(isoBox(b[0], b[1], b[2], b[3], ly.z, ly.thick, ox, oyBase, b[4], b[5], b[6], b[7], b[8]));
+        });
+        var anchor = isoPt(175, 55, ly.z, ox, oyBase);
+        var lyPos = +(anchor[1]).toFixed(1);
+        out80.push('<line x1="' + anchor[0] + '" y1="' + lyPos + '" x2="394" y2="' + lyPos + '" stroke="' + ly.color + '" stroke-dasharray="3 2"/>');
+        out80.push('<circle cx="' + anchor[0] + '" cy="' + lyPos + '" r="3" fill="' + ly.color + '"/>');
+        out80.push('<rect x="396" y="' + (lyPos - 12) + '" width="138" height="24" rx="6" fill="var(--ui-editor-bg)" stroke="' + ly.color + '"/>');
+        out80.push('<text x="465" y="' + (lyPos + 3.5) + '" text-anchor="middle" font-size="10" font-weight="700" fill="' + ly.color + '">' + ly.tag + '</text>');
+        out80.push('</g>');
+      });
+      targetSvg.innerHTML = out80.join('');
+
+      /* 绑定每层 Hover/Click 解读联动 */
+      Array.prototype.forEach.call(document.querySelectorAll('.iso-layer'), function (g) {
+        g.addEventListener('mouseenter', function () {
+          var side = g.getAttribute('data-side');
+          var id = g.getAttribute('data-id');
+          var list = side === 'live' ? liveLayers : targetLayers;
+          var found = list.find(function (item) { return item.id === id; });
+          if (!found) return;
+          if (side === 'live') {
+            document.getElementById('iso-live-inspector').innerHTML =
+              '<div class="iso-inspector__title"><span>' + found.title + '</span></div>' +
+              '<div class="iso-inspector__meta">' + found.meta + '</div>';
+          } else {
+            document.getElementById('iso-80-ins-title').textContent = found.title;
+            document.getElementById('iso-80-ins-meta').textContent = found.meta;
+          }
+        });
+      });
+    }
+
+    explodeSlider.addEventListener('input', renderIsoDiagrams);
+    document.getElementById('btn-iso-collapse').addEventListener('click', function () {
+      explodeSlider.value = 0;
+      var initDir = params.get('dir');
+    if (initDir && dirMeta[initDir]) {
+      currentDir = initDir;
+      dirTabs.forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-dir') === currentDir); });
+    }
+    renderIsoDiagrams();
+    });
+    document.getElementById('btn-iso-explode').addEventListener('click', function () {
+      explodeSlider.value = 85;
+      var initDir = params.get('dir');
+    if (initDir && dirMeta[initDir]) {
+      currentDir = initDir;
+      dirTabs.forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-dir') === currentDir); });
+    }
+    renderIsoDiagrams();
+    });
+    dirTabs.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        dirTabs.forEach(function (b) { b.classList.remove('on'); });
+        btn.classList.add('on');
+        currentDir = btn.getAttribute('data-dir');
+        var initDir = params.get('dir');
+    if (initDir && dirMeta[initDir]) {
+      currentDir = initDir;
+      dirTabs.forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-dir') === currentDir); });
+    }
+    renderIsoDiagrams();
+      });
+    });
+    var initDir = params.get('dir');
+    if (initDir && dirMeta[initDir]) {
+      currentDir = initDir;
+      dirTabs.forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-dir') === currentDir); });
+    }
+    renderIsoDiagrams();
+
+    /* ---------- 6. 变化点总表筛选 ---------- */
+    var filterBtns = Array.prototype.slice.call(document.querySelectorAll('#delta-filters .seg-btn'));
+    var deltaRows = Array.prototype.slice.call(document.querySelectorAll('#delta-table tbody tr'));
+
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        filterBtns.forEach(function (b) { b.classList.remove('on'); });
+        btn.classList.add('on');
+        var cat = btn.getAttribute('data-cat');
+        deltaRows.forEach(function (tr) {
+          tr.hidden = cat !== 'all' && tr.getAttribute('data-cat') !== cat;
+        });
+      });
+    });
+  })();
+  </script>
+</body>
+</html>
