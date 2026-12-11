@@ -2553,7 +2553,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
   .nx-app #left-splitter, .nx-app #main-splitter { display: none !important; }
 }
 
-.nx-side-tophead__actions { display: inline-flex; align-items: center; gap: 2px; }
+.nx-side-tophead__left { display: inline-flex; align-items: center; gap: 6px; }
 .nx-center > .nx-center-toggle-left {
   display: none; position: absolute; top: 8px; left: 12px; z-index: 15;
 }
@@ -2642,15 +2642,15 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
     <!-- 左侧 DevEco Code 侧栏（取消内嵌配置抽屉，保留弹窗配置入口） -->
     <aside class="de-nav nx-sidebar" id="side-sessions" aria-label="DevEco Code 会话与能力">
       <div class="nx-side-tophead">
-        <span>DevEco Code</span>
-        <div class="nx-side-tophead__actions">
-          <button type="button" class="de-icon-button de-icon-button--s" id="btn-side-search" aria-expanded="false" title="搜索会话" aria-label="搜索会话">
-          <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-search"/></svg>
-        </button>
+        <div class="nx-side-tophead__left">
           <button type="button" class="de-icon-button de-icon-button--s" id="btn-toggle-left" aria-pressed="true" title="收起 / 展开左侧 DevEco Code 侧栏" aria-label="切换左侧边栏">
         <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-调优-ic-ide-layout-left"/></svg>
       </button>
+          <span>DevEco Code</span>
         </div>
+        <button type="button" class="de-icon-button de-icon-button--s" id="btn-side-search" aria-expanded="false" title="搜索会话" aria-label="搜索会话">
+          <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-search"/></svg>
+        </button>
       </div>
 
       <div class="nx-side-search" id="side-search-box" hidden>

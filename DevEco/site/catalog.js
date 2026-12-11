@@ -337,7 +337,7 @@ window.DEVECO_CATALOG = {
           ],
           tags: ['8.0', 'Immerse·浸屿', 'Aura·光韵', 'Prism·棱镜', 'Nature·素境', 'Zenith·极序'],
           note: '默认打开「Immerse · 浸屿」。支持左侧点击项目看首页、右侧 9 大真实场景交互',
-          thumb: { type: 'image', src: 'site/thumbs/39-next-ide-task-island.jpg?v=20261211b' },
+          thumb: { type: 'image', src: 'site/thumbs/39-next-ide-task-island.jpg?v=20261211c' },
         },
       ],
     },
