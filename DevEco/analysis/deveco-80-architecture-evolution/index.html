@@ -45,8 +45,8 @@
       </div>
       <div class="numbers">
         <div class="num-card">
-          <b>双边轨 → 单轨</b>
-          <span>左 4 项+下 7 项 + 右 7 项分散工具窗，统一收拢为右侧单条 44px（4+5+3+1）扁平轨</span>
+          <b>双边轨 → 6+更多单轨</b>
+          <span>左 4 项+下 7 项 + 右 7 项分散工具窗，收拢为右侧 44px 单轨（仅外露 6 项 8.0 核心 + 更多收纳 6 项 + 打开 IDE，配 Hover Tooltip）</span>
         </div>
         <div class="num-card">
           <b>Tab 寄生 → 双核并行</b>
@@ -187,7 +187,7 @@
                   <span class="tag hot">空间割裂</span>
                 </div>
                 <p><b>线网现状：</b>左缘条上 4 项（文件/DevEco Code/结构/更多）+ 下 7 项（HiLog/Profiler/Build/Terminal/Problems/Git 等），与右缘条形成双边夹击，新手无法预判点开后面板落左还是落底。</p>
-                <div class="diag-fix"><b>8.0 规划：</b>彻底取消左侧工具轨，将所有研发与工程视角统一归并至<b>右侧单一 44px 扁平轨（4+5+3+1）</b>，所有工具窗同槽位互斥切换。</div>
+                <div class="diag-fix"><b>8.0 规划：</b>彻底取消左侧工具轨，将研发视角收拢至<b>右侧单一 44px 扁平轨（6 项 8.0 必要核心 + 更多收纳 6 项 + 贴底打开 IDE）</b>，所有工具窗同槽位互斥切换并配左侧即时 Hover Tooltip。</div>
               </article>
 
               <article class="diag-card" data-diag="3">
@@ -227,7 +227,7 @@
                   <span class="tag blue">归属混乱</span>
                 </div>
                 <p><b>线网现状：</b>右侧 7 个图标混放通知铃铛、CodeGenie、HiLog、Previewer 与真机镜像，既没有体现 Agent 执行轨迹/产物，又和左侧栏的工程工具窗重名冲突。</p>
-                <div class="diag-fix"><b>8.0 规划：</b>右侧 44px 工具轨重编为 3 组语义分区：<b>Agent 执行域（4）+ 8.0 核心研发场景（5）+ Studio 工程工具窗（3）+ 贴底「打开 IDE」（1）</b>。</div>
+                <div class="diag-fix"><b>8.0 规划：</b>右侧 44px 工具轨仅外露 <b>6 项 8.0 规划必要视角</b>（Subagent 轨迹 / 代码批注 / Diff / 投屏⇄Inspector / 三形态验证 / 构建调优），其余 6 项（产物/终端/日志/Problems/Git/服务TODO）收进「更多」弹层，全员支持左侧 Hover Tooltip。</div>
               </article>
 
               <article class="diag-card" data-diag="7">
@@ -636,7 +636,7 @@
               <div class="flow-pair">
                 <div class="flow-old"><b>线网 Studio</b>左轨下 7 项往底部弹，右轨 7 项往右侧弹，三面夹击，中间可读面积瞬间腰斩。</div>
                 <div class="flow-arrow"><svg width="16" height="16"><use href="#i-arrow-right"/></svg></div>
-                <div class="flow-new"><b>DevEco 8.0</b>右侧 44px 单轨 3 组扁平入口（Agent 4 + 核心 5 + Studio 3）全部在同一右画布槽位互斥切换，顶部 <code>.nx-pane__bar</code> 40px 永不折行。</div>
+                <div class="flow-new"><b>DevEco 8.0</b>右侧 44px 单轨外露 6 项 8.0 核心视角，其余 6 项收进「更多」按钮弹层，Hover 即时显示左侧功能名 Tooltip；全部在同一右画布槽位互斥切换，<code>.nx-pane__bar</code> 40px 永不折行。</div>
               </div>
             </article>
 
@@ -996,9 +996,9 @@
                 </tr>
                 <tr data-cat="center">
                   <td><span class="tag good">主对话区</span></td>
-                  <td><b>Composer 焦点框规范</b></td>
-                  <td>多层容器嵌套易出现外框套内框双层高亮</td>
-                  <td>外框 <code>:focus-within</code> 承载 <code>1px solid var(--border-focus)</code>，内部 textarea 禁轮廓</td>
+                  <td><b>Composer 鸿蒙特征与焦点框</b></td>
+                  <td>多层容器嵌套易出现双层高亮，缺少平台原生 AI 识别基因</td>
+                  <td>输入区背景融入淡雅的<b>鸿蒙双环与 <code>O_</code> 圆圈下加横杠暗纹水印、极柔环境光韵及底缘微光短横杠</b>；外框 <code>:focus-within</code> 承载焦点，内部 textarea 禁轮廓</td>
                   <td><span class="tag good">单层焦点</span></td>
                 </tr>
                 <tr data-cat="center">
@@ -1018,9 +1018,9 @@
                 </tr>
                 <tr data-cat="right">
                   <td><span class="tag warn">右画布与轨</span></td>
-                  <td><b>工具轨 4+5+3+1 分组</b></td>
-                  <td>工具图标按底层技术组件罗列，未区分 Agent 过程与研发结果</td>
-                  <td><b>Agent 执行域（4）</b>轨迹/产物/终端/日志 + <b>8.0 核心场景（5）</b>源码批注/Diff/投屏⇄Inspector/三形态验证/4 轨性能 + <b>Studio 工具窗（3）</b>Problems/Git/服务TODO + 贴底「打开 IDE」</td>
+                  <td><b>工具轨 6+更多+1 精简收纳</b></td>
+                  <td>工具图标按底层技术组件罗列，13 项铺满边轨造成扫视负担</td>
+                  <td>仅外露 8.0 核心 <b>6 项</b>（轨迹 / 代码 / Diff / 投屏⇄Inspector / 三形态 / 调优），其余 <b>6 项</b>（产物/终端/日志/Problems/Git/服务TODO）收进「更多」按钮弹层，全轨配 Hover Tooltip 与贴底「打开 IDE」</td>
                   <td><span class="tag purple">语义重组</span></td>
                 </tr>
                 <tr data-cat="right">

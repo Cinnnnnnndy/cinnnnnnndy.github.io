@@ -7510,6 +7510,260 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
 .nx-ic-left { transform: rotate(-90deg); }
 .nx-ic-right { transform: rotate(-90deg); }
 
+
+/* === Right Rail More Popover + Instant Left Hover Tooltip + Subtle Background HarmonyOS Features === */
+.nx-rtool-more-pop {
+  position: fixed;
+  z-index: 95;
+  width: 244px;
+  padding: 8px;
+  border-radius: 12px;
+  border: 1px solid var(--nx-line-strong, var(--line));
+  background: var(--nx-s2, var(--surface-menu));
+  box-shadow: 0 12px 32px rgb(0 0 0 / 22%);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.nx-rtool-more-pop[hidden] { display: none; }
+[data-theme="dark"] .nx-rtool-more-pop {
+  background: var(--nx-s3, #23262F);
+  box-shadow: 0 16px 40px rgb(0 0 0 / 55%);
+}
+.nx-more-group-label {
+  padding: 4px 8px 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-tertiary);
+}
+.nx-more-sep {
+  height: 1px;
+  margin: 4px 6px;
+  background: var(--nx-line, var(--line));
+}
+.nx-more-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 32px;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--motion-fast, 120ms) var(--ease-standard, ease);
+}
+.nx-more-item:hover { background: var(--surface-hover); }
+.nx-more-item[aria-current="true"] {
+  background: var(--nx-s4, var(--surface-field));
+  font-weight: 600;
+}
+.nx-more-item__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nx-more-item__badge {
+  font-size: 11px;
+  line-height: 16px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--surface-banner-warn);
+  color: var(--color-warning);
+  font-weight: 600;
+  flex: none;
+}
+
+.nx-rail-tooltip {
+  position: fixed;
+  z-index: 120;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: #1B1E26;
+  color: #F7F9FC;
+  border: 1px solid rgb(255 255 255 / 14%);
+  box-shadow: 0 8px 22px rgb(0 0 0 / 28%);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(4px);
+  transition: opacity 110ms ease, transform 110ms ease;
+}
+.nx-rail-tooltip.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+.nx-rail-tooltip::after {
+  content: "";
+  position: absolute;
+  right: -5px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  background: inherit;
+  border-top: 1px solid rgb(255 255 255 / 14%);
+  border-right: 1px solid rgb(255 255 255 / 14%);
+  transform: translateY(-50%) rotate(45deg);
+}
+.nx-rail-tooltip__sub {
+  font-size: 11px;
+  color: #9DA6BA;
+  padding-left: 6px;
+  border-left: 1px solid rgb(255 255 255 / 16%);
+}
+[data-theme="dark"] .nx-rail-tooltip {
+  background: #2C303C;
+  color: #FFFFFF;
+  border-color: rgb(255 255 255 / 18%);
+  box-shadow: 0 10px 26px rgb(0 0 0 / 56%);
+}
+
+/* Composer Subtle Background HarmonyOS Features (淡雅背景鸿蒙双环 + O_ 水印 + 柔光微杠) */
+.nx-composer-wrap .de-composer {
+  position: relative;
+  overflow: visible;
+  transition: border-color 200ms ease, box-shadow 220ms ease;
+}
+.nx-composer-wrap .de-composer > .de-composer__ctx,
+.nx-composer-wrap .de-composer > .de-composer__input,
+.nx-composer-wrap .de-composer > .de-composer__bar {
+  position: relative;
+  z-index: 1;
+}
+.nx-composer-wrap .de-composer:focus-within,
+.nx-composer-wrap .de-composer.is-hm-focus {
+  border-color: rgba(10, 89, 247, 0.34);
+  box-shadow:
+    0 0 0 1px rgba(10, 89, 247, 0.14),
+    0 0 18px -4px rgba(34, 195, 230, 0.14);
+}
+[data-theme="dark"] .nx-composer-wrap .de-composer:focus-within,
+[data-theme="dark"] .nx-composer-wrap .de-composer.is-hm-focus {
+  border-color: rgba(88, 166, 255, 0.38);
+  box-shadow:
+    0 0 0 1px rgba(88, 166, 255, 0.18),
+    0 0 20px -4px rgba(34, 195, 230, 0.18);
+}
+.nx-hm-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.nx-hm-ambient {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(210px 88px at 88% 58%, rgba(10, 89, 247, 0.042), transparent 72%),
+    radial-gradient(150px 72px at 74% 26%, rgba(34, 195, 230, 0.032), transparent 70%);
+  transition: opacity 220ms ease;
+}
+[data-theme="dark"] .nx-hm-ambient {
+  background:
+    radial-gradient(220px 94px at 88% 58%, rgba(88, 166, 255, 0.075), transparent 72%),
+    radial-gradient(160px 76px at 74% 26%, rgba(34, 195, 230, 0.05), transparent 70%);
+}
+.nx-hm-watermark {
+  position: absolute;
+  right: 34px;
+  top: 10px;
+  width: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  opacity: 0.15;
+  transition: opacity 240ms ease, transform 280ms ease;
+}
+[data-theme="dark"] .nx-hm-watermark {
+  opacity: 0.21;
+}
+.nx-composer-wrap .de-composer:focus-within .nx-hm-watermark,
+.nx-composer-wrap .de-composer.is-hm-focus .nx-hm-watermark {
+  opacity: 0.25;
+  transform: scale(1.03);
+}
+[data-theme="dark"] .nx-composer-wrap .de-composer:focus-within .nx-hm-watermark,
+[data-theme="dark"] .nx-composer-wrap .de-composer.is-hm-focus .nx-hm-watermark {
+  opacity: 0.32;
+}
+.nx-hm-wm-rings {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  display: block;
+}
+.nx-hm-wm-outer {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 200deg, #0A59F7 0deg, #22C3E6 140deg, #6B5CFF 260deg, #0A59F7 360deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1.2px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1.2px));
+}
+.nx-hm-wm-inner {
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  background: conic-gradient(from 40deg, rgba(34, 195, 230, 0.85), rgba(10, 89, 247, 0.65), rgba(107, 92, 255, 0.7), rgba(34, 195, 230, 0.85));
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 1.2px), #000 calc(100% - 1px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 1.2px), #000 calc(100% - 1px));
+  opacity: 0.72;
+}
+.nx-hm-wm-bar {
+  width: 22px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0A59F7, #22C3E6);
+}
+.nx-hm-toparc {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: -0.5px;
+  height: 1px;
+  border-radius: 999px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 0%, rgba(10, 89, 247, 0.20) 32%, rgba(34, 195, 230, 0.30) 54%, rgba(107, 92, 255, 0.20) 76%, transparent 100%);
+  opacity: 0.55;
+  transition: opacity 200ms ease;
+}
+.nx-composer-wrap .de-composer:focus-within .nx-hm-toparc,
+.nx-composer-wrap .de-composer.is-hm-focus .nx-hm-toparc {
+  opacity: 0.92;
+}
+.nx-hm-horizon {
+  position: absolute;
+  left: 50%;
+  bottom: -1px;
+  transform: translateX(-50%);
+  width: 28px;
+  height: 1.5px;
+  border-radius: 999px;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(10, 89, 247, 0.65) 0%, rgba(34, 195, 230, 0.8) 55%, rgba(107, 92, 255, 0.65) 100%);
+  opacity: 0.24;
+  transition: width 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease;
+}
+.nx-composer-wrap .de-composer:focus-within .nx-hm-horizon,
+.nx-composer-wrap .de-composer.is-hm-focus .nx-hm-horizon {
+  width: 48px;
+  opacity: 0.48;
+}
+.nx-token-ring {
+  background: conic-gradient(rgba(10, 89, 247, 0.78) 0%, rgba(34, 195, 230, 0.78) var(--pct, 0%), var(--nx-ring-track, rgb(255 255 255 / 18%)) 0);
+}
+
 </style>
 </head>
 <body>
@@ -7542,6 +7796,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
 <symbol id="hm-ic-ide-file" viewBox="0 0 24 24"><path d="M4 0L11.09 0C11.35 0 11.61 0.11 11.79 0.29L17.71 6.21C17.89 6.39 18 6.65 18 6.91L18 18C18 20.21 16.21 22 14 22L4 22C1.79 22 0 20.21 0 18L0 4C0 1.79 1.79 0 4 0ZM11.5 2.12L11.5 4C11.5 5.38 12.62 6.5 14 6.5L15.88 6.5L11.5 2.12ZM16.5 8L14 8C11.79 8 10 6.21 10 4L10 1.5L4 1.5C3.8 1.5 3.61 1.52 3.42 1.57C3.29 1.6 3.16 1.64 3.03 1.7C2.89 1.75 2.76 1.82 2.64 1.9C2.5 1.99 2.36 2.11 2.23 2.23C2.11 2.36 1.99 2.5 1.9 2.64C1.82 2.76 1.75 2.89 1.7 3.03C1.64 3.16 1.6 3.29 1.57 3.42C1.52 3.61 1.5 3.8 1.5 4L1.5 18C1.5 18.2 1.52 18.39 1.57 18.58C1.6 18.71 1.64 18.84 1.7 18.97C1.75 19.11 1.82 19.24 1.9 19.36C1.99 19.5 2.11 19.64 2.23 19.77C2.36 19.89 2.5 20.01 2.64 20.1C2.76 20.18 2.89 20.25 3.03 20.3C3.16 20.36 3.29 20.4 3.42 20.43C3.61 20.48 3.8 20.5 4 20.5L14 20.5C14.2 20.5 14.39 20.48 14.58 20.43C14.71 20.4 14.84 20.36 14.97 20.3C15.11 20.25 15.24 20.18 15.36 20.1C15.5 20.01 15.64 19.89 15.77 19.77C15.89 19.64 16.01 19.5 16.1 19.36C16.18 19.24 16.25 19.11 16.3 18.97C16.36 18.84 16.4 18.71 16.43 18.58C16.48 18.39 16.5 18.2 16.5 18L16.5 8ZM8.75 12L4.25 12C3.84 12 3.5 12.34 3.5 12.75C3.5 13.16 3.84 13.5 4.25 13.5L8.75 13.5C9.16 13.5 9.5 13.16 9.5 12.75C9.5 12.34 9.16 12 8.75 12ZM4.25 15.5L13.75 15.5C14.16 15.5 14.5 15.84 14.5 16.25C14.5 16.66 14.16 17 13.75 17L4.25 17C3.84 17 3.5 16.66 3.5 16.25C3.5 15.84 3.84 15.5 4.25 15.5Z" fill="currentColor" fill-rule="evenodd" fill-opacity="0.9" transform="translate(3 1)"/></symbol>
 <symbol id="hm-ic-ide-image" viewBox="0 0 24 24"><path d="M6.51 5.25C6.03 5.25 5.62 5.42 5.27 5.76C4.93 6.11 4.75 6.52 4.75 7C4.75 7.48 4.93 7.9 5.27 8.24C5.62 8.58 6.03 8.75 6.51 8.75C6.99 8.75 7.4 8.58 7.74 8.24C8.09 7.9 8.26 7.48 8.26 7C8.26 6.52 8.09 6.11 7.74 5.76C7.4 5.42 6.99 5.25 6.51 5.25ZM3.94 0C3.23 0 2.58 0.18 1.97 0.53C1.36 0.88 0.88 1.36 0.53 1.97C0.18 2.57 0 3.23 0 3.94L0 16.04C0 16.76 0.18 17.43 0.53 18.03C0.88 18.64 1.36 19.12 1.97 19.47C2.58 19.82 3.23 20 3.94 20L16.09 20C16.8 20 17.45 19.82 18.05 19.47C18.65 19.12 19.13 18.64 19.48 18.03C19.83 17.43 20 16.76 20 16.04L20 3.94C20 3.23 19.83 2.57 19.48 1.97C19.13 1.36 18.65 0.88 18.05 0.53C17.45 0.18 16.8 0 16.09 0L3.94 0ZM1.51 3.94C1.51 3.25 1.75 2.67 2.22 2.21C2.69 1.74 3.27 1.51 3.94 1.51L16.09 1.51C16.76 1.51 17.34 1.74 17.81 2.22C18.28 2.69 18.52 3.26 18.52 3.94L18.52 12.35L14.72 9.11C14.27 8.71 13.75 8.5 13.16 8.48C12.57 8.45 12.04 8.62 11.56 8.97L1.51 16.28L1.51 16.04L1.51 3.94ZM3.94 18.49C3.59 18.49 3.25 18.42 2.94 18.27C2.63 18.13 2.36 17.93 2.14 17.69L12.44 10.19C12.65 10.05 12.88 9.98 13.12 9.99C13.36 10 13.56 10.08 13.74 10.24L18.52 14.32L18.52 16.04C18.52 16.72 18.28 17.29 17.81 17.77C17.34 18.25 16.76 18.49 16.09 18.49L3.94 18.49Z" fill="currentColor" fill-opacity="0.9" transform="translate(2 2)"/></symbol>
 <symbol id="hm-ic-ide-mic" viewBox="0 0 24 24"><path d="M11.5 9.37C11.5 11.58 9.71 13.37 7.5 13.37C5.29 13.37 3.5 11.58 3.5 9.37L3.5 4C3.5 1.79 5.29 0 7.5 0C9.71 0 11.5 1.79 11.5 4L11.5 9.37ZM10 9.37C10 10.75 8.88 11.87 7.5 11.87C6.12 11.87 5 10.75 5 9.37L5 4C5 2.62 6.12 1.5 7.5 1.5C8.88 1.5 10 2.62 10 4L10 9.37ZM0.28 11.29C0.09 10.63 0 9.96 0 9.25C0 9.04 0.08 8.86 0.23 8.72C0.38 8.57 0.56 8.5 0.77 8.5C0.88 8.5 0.98 8.52 1.07 8.56C1.15 8.6 1.22 8.65 1.29 8.72C1.44 8.86 1.51 9.04 1.51 9.25C1.51 9.84 1.59 10.4 1.75 10.94C1.88 11.38 2.07 11.8 2.31 12.21C2.56 12.64 2.86 13.02 3.2 13.36C3.58 13.75 4.01 14.09 4.5 14.37C5.42 14.9 6.42 15.17 7.51 15.17C8.6 15.17 9.6 14.9 10.52 14.37C11.44 13.84 12.17 13.12 12.71 12.21C12.95 11.8 13.14 11.38 13.27 10.94C13.43 10.4 13.51 9.84 13.51 9.25C13.51 9.04 13.58 8.86 13.73 8.72C13.87 8.57 14.04 8.5 14.25 8.5C14.46 8.5 14.64 8.57 14.78 8.72C14.93 8.86 15 9.04 15 9.25C15 9.99 14.9 10.71 14.69 11.39C14.55 11.86 14.35 12.32 14.11 12.76C13.52 13.84 12.71 14.72 11.69 15.41C11.23 15.72 10.74 15.98 10.23 16.18C9.61 16.42 8.96 16.57 8.28 16.64L8.28 19.23C8.28 19.32 8.26 19.41 8.23 19.49C8.2 19.59 8.14 19.69 8.06 19.77C7.92 19.92 7.74 20 7.53 20C7.43 20 7.33 19.98 7.25 19.94C7.16 19.91 7.08 19.85 7.01 19.77C6.86 19.62 6.79 19.44 6.79 19.23L6.79 16.66C6.02 16.59 5.3 16.42 4.62 16.14C4.18 15.95 3.76 15.72 3.35 15.45C2.84 15.11 2.39 14.72 1.99 14.29C1.57 13.83 1.21 13.33 0.9 12.77C0.64 12.29 0.43 11.8 0.28 11.29Z" fill="currentColor" fill-rule="evenodd" fill-opacity="0.9" transform="translate(4.49 2)"/></symbol>
+<symbol id="hm-ic-ide-more" viewBox="0 0 24 24"><path d="M1.75 0C2.72 0 3.5 0.78 3.5 1.75C3.5 2.72 2.72 3.5 1.75 3.5C0.78 3.5 0 2.72 0 1.75C0 0.78 0.78 0 1.75 0ZM13.25 0C14.22 0 15 0.78 15 1.75C15 2.72 14.22 3.5 13.25 3.5C12.28 3.5 11.5 2.72 11.5 1.75C11.5 0.78 12.28 0 13.25 0ZM1.75 10.5C2.72 10.5 3.5 11.28 3.5 12.25C3.5 13.22 2.72 14 1.75 14C0.78 14 0 13.22 0 12.25C0 11.28 0.78 10.5 1.75 10.5ZM13.25 10.5C14.22 10.5 15 11.28 15 12.25C15 13.22 14.22 14 13.25 14C12.28 14 11.5 13.22 11.5 12.25C11.5 11.28 12.28 10.5 13.25 10.5Z" fill="currentColor" fill-rule="evenodd" fill-opacity="0.9" transform="translate(4.5 5)"/></symbol>
 <symbol id="hm-ic-ide-projectstructure" viewBox="0 0 24 24"><path d="M11.11 0.77C11.11 0.56 11.04 0.38 10.9 0.23C10.75 0.08 10.58 0 10.37 0C10.16 0 9.98 0.08 9.83 0.23C9.68 0.38 9.6 0.56 9.6 0.77L9.6 2.81C9.06 2.97 8.61 3.28 8.25 3.75C7.89 4.21 7.71 4.74 7.71 5.33C7.71 5.92 7.88 6.45 8.23 6.91C8.58 7.38 9.04 7.7 9.6 7.87L9.6 19.25C9.6 19.46 9.68 19.63 9.83 19.78C9.98 19.92 10.16 19.99 10.37 19.99C10.58 19.99 10.75 19.92 10.9 19.78C11.04 19.63 11.11 19.46 11.11 19.25L11.11 7.87C11.67 7.7 12.13 7.38 12.49 6.93C12.85 6.47 13.03 5.94 13.03 5.33C13.03 4.74 12.85 4.21 12.49 3.75C12.13 3.28 11.67 2.97 11.11 2.81L11.11 0.77ZM10.37 6.51C10.05 6.51 9.78 6.39 9.55 6.16C9.33 5.93 9.22 5.65 9.22 5.33C9.22 5.01 9.33 4.74 9.55 4.51C9.78 4.29 10.05 4.18 10.37 4.18C10.69 4.18 10.96 4.29 11.19 4.51C11.41 4.74 11.52 5.01 11.52 5.33C11.52 5.65 11.41 5.93 11.19 6.16C10.96 6.39 10.69 6.51 10.37 6.51ZM20.74 14.67C20.74 14.08 20.56 13.55 20.21 13.08C19.86 12.62 19.39 12.3 18.82 12.12L18.82 0.77C18.82 0.56 18.75 0.38 18.6 0.23C18.46 0.08 18.28 0 18.07 0C17.88 0 17.71 0.08 17.56 0.23C17.41 0.38 17.33 0.56 17.33 0.77L17.33 12.12C16.78 12.3 16.33 12.62 15.97 13.08C15.61 13.55 15.43 14.08 15.43 14.67C15.43 15.26 15.61 15.78 15.96 16.25C16.31 16.72 16.77 17.04 17.33 17.21L17.33 19.25C17.33 19.46 17.41 19.63 17.56 19.78C17.71 19.92 17.88 19.99 18.07 19.99C18.28 19.99 18.46 19.92 18.6 19.78C18.75 19.63 18.82 19.46 18.82 19.25L18.82 17.21C19.39 17.04 19.86 16.72 20.21 16.26C20.56 15.81 20.74 15.28 20.74 14.67ZM18.07 15.82C17.75 15.82 17.48 15.71 17.26 15.48C17.03 15.26 16.92 14.99 16.92 14.67C16.92 14.35 17.03 14.08 17.26 13.85C17.48 13.62 17.75 13.51 18.07 13.51C18.39 13.51 18.67 13.62 18.9 13.85C19.13 14.08 19.25 14.35 19.25 14.67C19.25 14.99 19.13 15.26 18.9 15.48C18.67 15.71 18.39 15.82 18.07 15.82ZM3.39 0.77C3.39 0.56 3.32 0.38 3.17 0.23C3.02 0.08 2.85 0 2.64 0C2.43 0 2.26 0.08 2.11 0.23C1.97 0.38 1.9 0.56 1.9 0.77L1.9 12.12C1.34 12.3 0.88 12.62 0.53 13.08C0.18 13.55 0 14.08 0 14.67C0 15.28 0.18 15.81 0.53 16.26C0.88 16.72 1.34 17.04 1.9 17.21L1.9 19.25C1.9 19.46 1.97 19.63 2.11 19.78C2.26 19.92 2.43 19.99 2.64 19.99C2.85 19.99 3.02 19.92 3.17 19.78C3.32 19.63 3.39 19.46 3.39 19.25L3.39 17.21C3.95 17.04 4.41 16.72 4.77 16.26C5.13 15.81 5.31 15.28 5.31 14.67C5.31 14.08 5.13 13.55 4.77 13.08C4.41 12.62 3.95 12.3 3.39 12.12L3.39 0.77ZM2.64 15.82C2.32 15.82 2.05 15.71 1.83 15.48C1.6 15.26 1.49 14.99 1.49 14.67C1.49 14.35 1.6 14.08 1.83 13.85C2.05 13.62 2.32 13.51 2.64 13.51C2.96 13.51 3.24 13.62 3.47 13.85C3.7 14.08 3.82 14.35 3.82 14.67C3.82 14.99 3.7 15.26 3.47 15.48C3.24 15.71 2.96 15.82 2.64 15.82Z" fill="currentColor" fill-opacity="0.9" transform="translate(1.63 1.99)"/></symbol>
 <symbol id="hm-ic-ide-send" viewBox="0 0 24 24"><path d="M0.23 4.67C0.49 4.2 0.94 3.87 1.46 3.76L19.83 0.04C20.81 -0.16 21.77 0.49 21.96 1.49C22.05 1.95 21.97 2.42 21.74 2.81L12.02 19.11C11.5 19.98 10.38 20.26 9.52 19.73C9.06 19.45 8.75 18.98 8.67 18.44L7.47 10.91L0.93 7.19C0.06 6.69 -0.26 5.57 0.23 4.67ZM1.77 5.32C1.69 5.33 1.63 5.38 1.59 5.45C1.52 5.57 1.57 5.74 1.69 5.81L7.88 9.33L18.24 2.83C18.37 2.75 18.53 2.78 18.61 2.91C18.7 3.03 18.67 3.19 18.56 3.29L9.06 10.94L10.21 18.19C10.22 18.24 10.24 18.29 10.27 18.32C10.39 18.4 10.61 18.41 10.69 18.28L20.4 1.99C20.44 1.93 20.45 1.87 20.44 1.8C20.41 1.66 20.27 1.56 20.13 1.59L1.77 5.32Z" fill="currentColor" fill-opacity="0.9" transform="translate(1 2)"/></symbol>
 <symbol id="hm-ic-ide-skill" viewBox="0 0 24 24"><path d="M1 0L3.5 0C4.05 0 4.5 0.45 4.5 1L4.5 8.9C4.5 9.13 4.42 9.35 4.27 9.53L2.64 11.53C2.44 11.77 2.06 11.77 1.86 11.53L0.23 9.53C0.08 9.35 0 9.13 0 8.9L0 1C0 0.45 0.45 0 1 0ZM1.5 1.5L3 1.5L3 8.72L2.25 9.63L1.5 8.72L1.5 1.5Z" fill="currentColor" fill-rule="evenodd" transform="matrix(-0.71 -0.71 -0.71 0.71 23.14 15.18)"/><path d="M20 4C20 1.79 18.21 0 16 0L4 0C1.79 0 0 1.79 0 4L0 16C0 18.21 1.79 20 4 20L10 20L10 18.5L4 18.5C3.65 18.5 3.33 18.44 3.04 18.32C2.75 18.19 2.48 18.01 2.23 17.77C1.99 17.52 1.81 17.25 1.68 16.96C1.56 16.67 1.5 16.35 1.5 16L1.5 4C1.5 3.65 1.56 3.33 1.68 3.04L1.68 3.04L1.68 3.04C1.81 2.75 1.99 2.48 2.23 2.23C2.48 1.99 2.75 1.81 3.04 1.68C3.33 1.56 3.65 1.5 4 1.5L6.37 1.5L6.37 1.99C6.37 2.55 6.82 2.99 7.37 2.99L12.63 2.99C13.18 2.99 13.63 2.55 13.63 1.99L13.63 1.5L16 1.5C16.35 1.5 16.67 1.56 16.96 1.68C17.25 1.81 17.52 1.99 17.77 2.23C18.01 2.48 18.19 2.75 18.32 3.04L18.32 3.04C18.44 3.33 18.5 3.65 18.5 4L18.5 10L20 10L20 4Z" fill="currentColor" fill-rule="evenodd" transform="translate(2 2)"/><path d="M4.82 9.93C4.78 9.9 4.75 9.85 4.73 9.79C4.61 9.26 4.43 8.75 4.18 8.28C3.91 7.77 3.56 7.29 3.13 6.85C2.76 6.48 2.36 6.16 1.91 5.91C1.39 5.6 0.81 5.38 0.18 5.25C0.12 5.23 0.07 5.2 0.04 5.16C0.04 5.15 0.03 5.14 0.03 5.13C0.01 5.09 0 5.05 0 5C0 4.95 0.01 4.9 0.04 4.86C0.04 4.86 0.04 4.86 0.04 4.86C0.05 4.85 0.05 4.84 0.06 4.84C0.09 4.8 0.13 4.78 0.18 4.76C0.71 4.66 1.21 4.48 1.67 4.25C2.2 3.98 2.68 3.62 3.12 3.18C3.52 2.78 3.86 2.33 4.13 1.85C4.4 1.34 4.6 0.8 4.73 0.21C4.74 0.19 4.75 0.16 4.77 0.14C4.78 0.11 4.81 0.09 4.83 0.07C4.87 0.03 4.91 0.01 4.95 0.01C4.96 0 4.98 0 5 0C5.04 0 5.07 0.01 5.1 0.03C5.12 0.04 5.14 0.05 5.15 0.07C5.19 0.11 5.22 0.16 5.24 0.21C5.37 0.82 5.57 1.38 5.86 1.89C6.12 2.36 6.44 2.79 6.83 3.18C7.22 3.58 7.65 3.9 8.11 4.16C8.63 4.44 9.19 4.64 9.79 4.76C9.83 4.77 9.87 4.79 9.9 4.82C9.91 4.83 9.93 4.84 9.94 4.86C9.96 4.87 9.97 4.89 9.98 4.91C9.99 4.94 10 4.97 10 5C10 5.03 10 5.06 9.99 5.09C9.98 5.11 9.96 5.14 9.94 5.16C9.9 5.2 9.85 5.23 9.79 5.25C9.26 5.36 8.76 5.54 8.3 5.78C7.77 6.06 7.29 6.41 6.85 6.85C6.4 7.31 6.03 7.8 5.75 8.34C5.52 8.8 5.35 9.28 5.24 9.79C5.23 9.83 5.21 9.86 5.19 9.88C5.17 9.9 5.16 9.92 5.14 9.93C5.09 9.96 5.04 9.98 5 9.98C4.92 9.98 4.86 9.96 4.82 9.93Z" fill="currentColor" fill-rule="evenodd" transform="translate(7 7.01)"/></symbol>
@@ -7841,6 +8096,17 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
           </div>
           </div>
           <div class="de-composer">
+            <div class="nx-hm-bg" aria-hidden="true">
+              <span class="nx-hm-ambient"></span>
+              <span class="nx-hm-watermark">
+                <span class="nx-hm-wm-rings">
+                  <span class="nx-hm-wm-outer"></span>
+                  <span class="nx-hm-wm-inner"></span>
+                </span>
+                <span class="nx-hm-wm-bar"></span>
+              </span>
+            </div>
+            <span class="nx-hm-toparc" aria-hidden="true"></span>
             <div class="de-composer__ctx" id="ctx-bar">
               <button type="button" class="nx-ctx-trigger" id="btn-ctx-trigger">@ Add Contexts</button>
               <span id="ctx-chips" style="display:contents"></span>
@@ -7874,6 +8140,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
                 </button>
               </div>
             </div>
+            <span class="nx-hm-horizon" aria-hidden="true"></span>
           </div>
           <div class="de-composer__disclaimer">
             <span>Content generated by AI is for reference only.</span>
@@ -8556,23 +8823,18 @@ I  Ability: foldStatus expanded</pre>
     <!-- 最右侧 44px 垂直工具条（点击切换右侧画布 4 大视角，再点当前项可折叠） -->
     <nav class="de-stripe nx-right-stripe" aria-label="右侧工作画布工具条">
       <div class="de-stripe__group">
-        <button type="button" class="de-icon-button de-icon-button--m" data-rtool="pane-subagent" aria-pressed="false" title="Subagent 轨迹"><svg class="de-svg-icon" aria-hidden="true"><use href="#hm-ic-ide-skill"/></svg><span class="nx-rslot"><span class="nx-rdot nx-rdot--pulse" title="后台任务运行中"></span></span></button>
-        <button type="button" class="de-icon-button de-icon-button--m" data-rtool="pane-artifacts" aria-pressed="false" title="文件与产物"><svg class="de-svg-icon" aria-hidden="true"><use href="#hm-ic-ide-file"/></svg></button>
-        <button type="button" class="de-icon-button de-icon-button--m" data-rtool="pane-terminal" aria-pressed="false" title="终端"><svg class="de-svg-icon" aria-hidden="true"><use href="#hm-工具栏-ic-ide-terminal"/></svg></button>
-        <button type="button" class="de-icon-button de-icon-button--m" data-rtool="pane-logs" aria-pressed="false" title="日志"><svg class="de-svg-icon" aria-hidden="true"><use href="#hm-工具栏-ic-ide-log"/></svg></button>
+        <button type="button" class="de-icon-button de-icon-button--m" data-rtool="pane-subagent" aria-pressed="false" data-tip="Subagent 轨迹" data-tip-sub="后台任务运行中" aria-label="Subagent 轨迹"><svg class="de-svg-icon" aria-hidden="true"><use href="#hm-ic-ide-skill"/></svg><span class="nx-rslot"><span class="nx-rdot nx-rdot--pulse"></span></span></button>
         <span class="nx-stripe-sep"></span>
-        <button type="button" class="de-icon-button de-icon-button--m" data-rtool="pane-code" aria-pressed="true" title="代码与工程"><svg class="de-svg-icon" aria-hidden="true"><use href="#hm-工具栏-ic-ide-folder"/></svg></button>
-        <button type="button" class="de-icon-button de-icon-button--m" data-rtool="pane-diff" aria-pressed="false" title="变更审阅"><svg class="de-svg-icon" aria-hidden="true"><use href="#hm-ic-ide-diff"/></svg></button>
-        <button type="button" class="de-icon-button de-icon-button--m" data-rtool="pane-device" aria-pressed="false" title="投屏与轻量 Inspector"><svg class="de-svg-icon" aria-hidden="true"><use href="#hm-工具栏-inspector"/></svg></button>
-        <button type="button" class="de-icon-button de-icon-button--m" data-rtool="pane-verify" aria-pressed="false" title="多形态自验证 · 有失败项"><svg class="de-svg-icon" aria-hidden="true"><use href="#hm-ic-ide-有效性检查"/></svg><span class="nx-rslot"><span class="nx-rdot nx-rdot--error" title="有失败项"></span></span></button>
-        <button type="button" class="de-icon-button de-icon-button--m" data-rtool="pane-perf" aria-pressed="false" title="构建与调优"><svg class="de-svg-icon" aria-hidden="true"><use href="#hm-调优-ic-ide-cpu"/></svg></button>
+        <button type="button" class="de-icon-button de-icon-button--m" data-rtool="pane-code" aria-pressed="true" data-tip="代码与工程" aria-label="代码与工程"><svg class="de-svg-icon" aria-hidden="true"><use href="#hm-工具栏-ic-ide-folder"/></svg></button>
+        <button type="button" class="de-icon-button de-icon-button--m" data-rtool="pane-diff" aria-pressed="false" data-tip="变更审阅 Diff" aria-label="变更审阅"><svg class="de-svg-icon" aria-hidden="true"><use href="#hm-ic-ide-diff"/></svg></button>
+        <button type="button" class="de-icon-button de-icon-button--m" data-rtool="pane-device" aria-pressed="false" data-tip="投屏与轻量 Inspector" aria-label="投屏与轻量 Inspector"><svg class="de-svg-icon" aria-hidden="true"><use href="#hm-工具栏-inspector"/></svg></button>
+        <button type="button" class="de-icon-button de-icon-button--m" data-rtool="pane-verify" aria-pressed="false" data-tip="多形态自验证" data-tip-sub="有失败项" aria-label="多形态自验证"><svg class="de-svg-icon" aria-hidden="true"><use href="#hm-ic-ide-有效性检查"/></svg><span class="nx-rslot"><span class="nx-rdot nx-rdot--error"></span></span></button>
+        <button type="button" class="de-icon-button de-icon-button--m" data-rtool="pane-perf" aria-pressed="false" data-tip="构建与调优" aria-label="构建与调优"><svg class="de-svg-icon" aria-hidden="true"><use href="#hm-调优-ic-ide-cpu"/></svg></button>
         <span class="nx-stripe-sep"></span>
-        <button type="button" class="de-icon-button de-icon-button--m" data-rtool="pane-problems" aria-pressed="false" title="问题诊断 Problems · 3 告警"><svg class="de-svg-icon" aria-hidden="true"><use href="#hm-工具栏-ic-ide-syntax-alarm"/></svg><span class="nx-rslot"><span class="nx-rdot nx-rdot--warn" title="3 项诊断告警"></span></span></button>
-        <button type="button" class="de-icon-button de-icon-button--m" data-rtool="pane-git" aria-pressed="false" title="Git 版本控制"><svg class="de-svg-icon" aria-hidden="true"><use href="#hm-工具栏-ic-ide-git"/></svg></button>
-        <button type="button" class="de-icon-button de-icon-button--m" data-rtool="pane-services" aria-pressed="false" title="服务与 TODO 清单"><svg class="de-svg-icon" aria-hidden="true"><use href="#hm-工具栏-ic-ide-build-anylzer"/></svg></button>
+        <button type="button" class="de-icon-button de-icon-button--m" id="btn-rtool-more" aria-haspopup="menu" aria-expanded="false" aria-pressed="false" data-tip="更多工具" data-tip-sub="产物 / 终端 / 日志 / Studio 工具窗" aria-label="更多工具"><svg class="de-svg-icon" aria-hidden="true"><use href="#hm-ic-ide-more"/></svg><span class="nx-rslot"><span class="nx-rdot nx-rdot--warn"></span></span></button>
       </div>
-          <div class="de-stripe__group nx-stripe-bottom">
-        <button type="button" class="de-icon-button de-icon-button--m" id="btn-open-ide" title="在独立窗口中打开完整 DevEco Studio IDE" aria-label="打开 IDE"><svg class="de-svg-icon" aria-hidden="true"><use href="#hm-调优-icon-进入详情"/></svg></button>
+      <div class="de-stripe__group nx-stripe-bottom">
+        <button type="button" class="de-icon-button de-icon-button--m" id="btn-open-ide" data-tip="打开完整 IDE" data-tip-sub="独立窗口跳出" aria-label="打开 IDE"><svg class="de-svg-icon" aria-hidden="true"><use href="#hm-调优-icon-进入详情"/></svg></button>
       </div>
     </nav>
   </div>
@@ -8619,6 +8881,40 @@ I  Ability: foldStatus expanded</pre>
     <span style="font-size:12.5px;color:var(--text-secondary)">模拟器在线 · 可热切换</span>
   </div>
 </div>
+
+<!-- 右侧工具轨「更多」收纳弹层与即时 Hover Tooltip -->
+<div class="nx-rtool-more-pop" id="rtool-more-popover" role="menu" aria-label="更多工程工具视角" hidden>
+  <div class="nx-more-group-label">Agent 执行产物</div>
+  <button type="button" class="nx-more-item" role="menuitem" data-rtool-more="pane-artifacts">
+    <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-file"/></svg>
+    <span class="nx-more-item__label">文件与产物</span>
+  </button>
+  <button type="button" class="nx-more-item" role="menuitem" data-rtool-more="pane-terminal">
+    <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-工具栏-ic-ide-terminal"/></svg>
+    <span class="nx-more-item__label">终端</span>
+  </button>
+  <button type="button" class="nx-more-item" role="menuitem" data-rtool-more="pane-logs">
+    <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-工具栏-ic-ide-log"/></svg>
+    <span class="nx-more-item__label">构建与 Hilog 日志</span>
+  </button>
+  <div class="nx-more-sep"></div>
+  <div class="nx-more-group-label">DevEco Studio 工具窗</div>
+  <button type="button" class="nx-more-item" role="menuitem" data-rtool-more="pane-problems">
+    <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-工具栏-ic-ide-syntax-alarm"/></svg>
+    <span class="nx-more-item__label">问题诊断 Problems</span>
+    <span class="nx-more-item__badge">3 告警</span>
+  </button>
+  <button type="button" class="nx-more-item" role="menuitem" data-rtool-more="pane-git">
+    <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-工具栏-ic-ide-git"/></svg>
+    <span class="nx-more-item__label">Git 版本控制</span>
+  </button>
+  <button type="button" class="nx-more-item" role="menuitem" data-rtool-more="pane-services">
+    <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-工具栏-ic-ide-build-anylzer"/></svg>
+    <span class="nx-more-item__label">服务与 TODO 清单</span>
+  </button>
+</div>
+<div class="nx-rail-tooltip" id="nx-rail-tooltip" role="tooltip" hidden></div>
+
 <div class="nx-config-dialog" id="settings-dialog" role="dialog" aria-label="设置" hidden>
   <div class="nx-modal-title">
     <strong>工作台设置</strong>
@@ -9173,6 +9469,30 @@ I  Ability: foldStatus expanded</pre>
   var rightExpanded = true;
   var lastRightPane = 'pane-code';
   var rtoolBtns = document.querySelectorAll('[data-rtool]');
+  var morePanes = {
+    'pane-artifacts': '文件与产物',
+    'pane-terminal': '终端',
+    'pane-logs': '构建与 Hilog 日志',
+    'pane-problems': '问题诊断 Problems',
+    'pane-git': 'Git 版本控制',
+    'pane-services': '服务与 TODO 清单'
+  };
+  var btnRtoolMore = document.getElementById('btn-rtool-more');
+  var rtoolMorePopover = document.getElementById('rtool-more-popover');
+  var railTooltip = document.getElementById('nx-rail-tooltip');
+  function syncMoreButtonState() {
+    var activeMore = !!(rightExpanded && morePanes[lastRightPane]);
+    if (btnRtoolMore) {
+      btnRtoolMore.setAttribute('aria-pressed', activeMore ? 'true' : 'false');
+      btnRtoolMore.setAttribute('data-tip', activeMore ? ('更多工具 · ' + morePanes[lastRightPane]) : '更多工具');
+    }
+    if (rtoolMorePopover) {
+      rtoolMorePopover.querySelectorAll('[data-rtool-more]').forEach(function(item){
+        var pid = item.getAttribute('data-rtool-more');
+        item.setAttribute('aria-current', (rightExpanded && pid === lastRightPane) ? 'true' : 'false');
+      });
+    }
+  }
   var activeCodeFile = 'CartFooter.ets';
   var mqCompactLeft = window.matchMedia('(max-width: 1199px)');
   var mqNarrowDual = window.matchMedia('(max-width: 959px)');
@@ -9305,6 +9625,7 @@ I  Ability: foldStatus expanded</pre>
       setTabsPopover(false);
       rtoolBtns.forEach(function(b){ b.setAttribute('aria-pressed', 'false'); });
     }
+    syncMoreButtonState();
   }
 
   function switchRightTab(tabId, subView) {
@@ -9679,6 +10000,88 @@ I  Ability: foldStatus expanded</pre>
   if (btnOpenIde) btnOpenIde.addEventListener('click', function(){
     showToast('已以独立窗口跳出完整 DevEco Studio IDE（' + currentProjectName() + ' · ' + currentBranch + '）');
   });
+
+  // 右侧工具轨「更多」收纳弹层 + 即时左侧功能名 Tooltip
+  function hideRailTooltip() {
+    if (!railTooltip) return;
+    railTooltip.classList.remove('is-visible');
+    railTooltip.hidden = true;
+  }
+
+  function showRailTooltip(btn) {
+    if (!railTooltip || !btn) return;
+    if (rtoolMorePopover && !rtoolMorePopover.hidden && btn === btnRtoolMore) return;
+    var tip = btn.getAttribute('data-tip');
+    if (!tip) return;
+    var sub = btn.getAttribute('data-tip-sub');
+    railTooltip.innerHTML = '<span>' + tip + '</span>' + (sub ? '<span class="nx-rail-tooltip__sub">' + sub + '</span>' : '');
+    railTooltip.hidden = false;
+    var r = btn.getBoundingClientRect();
+    var tw = railTooltip.offsetWidth;
+    var th = railTooltip.offsetHeight;
+    var left = Math.max(8, r.left - tw - 10);
+    var top = Math.max(8, Math.min(window.innerHeight - th - 8, r.top + (r.height - th) / 2));
+    railTooltip.style.left = Math.round(left) + 'px';
+    railTooltip.style.top = Math.round(top) + 'px';
+    requestAnimationFrame(function(){ railTooltip.classList.add('is-visible'); });
+  }
+
+  function setMorePopover(open) {
+    if (!rtoolMorePopover || !btnRtoolMore) return;
+    var isOpen = !!open;
+    rtoolMorePopover.hidden = !isOpen;
+    btnRtoolMore.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    if (isOpen) {
+      hideRailTooltip();
+      var r = btnRtoolMore.getBoundingClientRect();
+      var pw = rtoolMorePopover.offsetWidth || 244;
+      var ph = rtoolMorePopover.offsetHeight || 260;
+      var left = Math.max(8, r.left - pw - 10);
+      var top = Math.max(8, Math.min(window.innerHeight - ph - 12, r.top - 8));
+      rtoolMorePopover.style.left = Math.round(left) + 'px';
+      rtoolMorePopover.style.top = Math.round(top) + 'px';
+    }
+  }
+
+  document.querySelectorAll('.nx-right-stripe [data-tip]').forEach(function(btn){
+    btn.addEventListener('mouseenter', function(){ showRailTooltip(btn); });
+    btn.addEventListener('focusin', function(){ showRailTooltip(btn); });
+    btn.addEventListener('mouseleave', hideRailTooltip);
+    btn.addEventListener('focusout', hideRailTooltip);
+    btn.addEventListener('click', hideRailTooltip);
+  });
+
+  if (btnRtoolMore) {
+    btnRtoolMore.addEventListener('click', function(e){
+      e.stopPropagation();
+      setMorePopover(rtoolMorePopover && rtoolMorePopover.hidden);
+    });
+  }
+  if (rtoolMorePopover) {
+    rtoolMorePopover.addEventListener('click', function(e){
+      var item = e.target.closest('[data-rtool-more]');
+      if (!item) return;
+      var paneId = item.getAttribute('data-rtool-more');
+      setMorePopover(false);
+      switchRightTab(paneId);
+      syncMoreButtonState();
+    });
+  }
+  document.addEventListener('click', function(e){
+    if (rtoolMorePopover && !rtoolMorePopover.hidden) {
+      if (!rtoolMorePopover.contains(e.target) && (!btnRtoolMore || !btnRtoolMore.contains(e.target))) {
+        setMorePopover(false);
+      }
+    }
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') {
+      setMorePopover(false);
+      hideRailTooltip();
+    }
+  });
+  syncMoreButtonState();
+
 
   // Subagent 执行轨迹面板按钮联动
   document.getElementById('btn-subagent-to-inspector').addEventListener('click', function(){
@@ -10738,6 +11141,20 @@ I  Ability: foldStatus expanded</pre>
     if (qs.get('left') === 'closed') {
       setLeftVisible(false);
     }
+
+    if (qs.get('more') === '1') {
+      setMorePopover(true);
+    }
+    var qTip = qs.get('tip');
+    if (qTip) {
+      var tipBtn = document.querySelector('.nx-right-stripe [data-rtool="' + qTip + '"]') || document.getElementById(qTip);
+      if (tipBtn) setTimeout(function(){ showRailTooltip(tipBtn); }, 80);
+    }
+    if (qs.get('focus') === '1') {
+      var compBox = document.querySelector('.nx-composer-wrap .de-composer');
+      if (compBox) compBox.classList.add('is-hm-focus');
+    }
+
   } catch (err) {}
 
 })();

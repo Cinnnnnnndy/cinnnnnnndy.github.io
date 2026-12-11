@@ -2518,6 +2518,273 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
 .nx-ic-left { transform: rotate(-90deg); }
 .nx-ic-right { transform: rotate(-90deg); }
 
+
+/* === Right Rail More Popover + Instant Left Hover Tooltip + Subtle Background HarmonyOS Features === */
+.nx-rtool-more-pop {
+  position: fixed;
+  z-index: 95;
+  width: 244px;
+  padding: 8px;
+  border-radius: 12px;
+  border: 1px solid var(--nx-line-strong, var(--line));
+  background: var(--nx-s2, var(--surface-menu));
+  box-shadow: 0 12px 32px rgb(0 0 0 / 22%);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.nx-rtool-more-pop[hidden] { display: none; }
+[data-theme="dark"] .nx-rtool-more-pop {
+  background: var(--nx-s3, #23262F);
+  box-shadow: 0 16px 40px rgb(0 0 0 / 55%);
+}
+.nx-more-group-label {
+  padding: 4px 8px 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-tertiary);
+}
+.nx-more-sep {
+  height: 1px;
+  margin: 4px 6px;
+  background: var(--nx-line, var(--line));
+}
+.nx-more-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 32px;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--motion-fast, 120ms) var(--ease-standard, ease);
+}
+.nx-more-item:hover { background: var(--surface-hover); }
+.nx-more-item[aria-current="true"] {
+  background: var(--nx-s4, var(--surface-field));
+  font-weight: 600;
+}
+.nx-more-item__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nx-more-item__badge {
+  font-size: 11px;
+  line-height: 16px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--surface-banner-warn);
+  color: var(--color-warning);
+  font-weight: 600;
+  flex: none;
+}
+
+.nx-rail-tooltip {
+  position: fixed;
+  z-index: 120;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: #1B1E26;
+  color: #F7F9FC;
+  border: 1px solid rgb(255 255 255 / 14%);
+  box-shadow: 0 8px 22px rgb(0 0 0 / 28%);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(4px);
+  transition: opacity 110ms ease, transform 110ms ease;
+}
+.nx-rail-tooltip.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+.nx-rail-tooltip::after {
+  content: "";
+  position: absolute;
+  right: -5px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  background: inherit;
+  border-top: 1px solid rgb(255 255 255 / 14%);
+  border-right: 1px solid rgb(255 255 255 / 14%);
+  transform: translateY(-50%) rotate(45deg);
+}
+.nx-rail-tooltip__sub {
+  font-size: 11px;
+  color: #9DA6BA;
+  padding-left: 6px;
+  border-left: 1px solid rgb(255 255 255 / 16%);
+}
+[data-theme="dark"] .nx-rail-tooltip {
+  background: #2C303C;
+  color: #FFFFFF;
+  border-color: rgb(255 255 255 / 18%);
+  box-shadow: 0 10px 26px rgb(0 0 0 / 56%);
+}
+
+/* Composer Subtle Background HarmonyOS Features (淡雅背景鸿蒙双环 + O_ 水印 + 柔光微杠) */
+.nx-composer-wrap .de-composer {
+  position: relative;
+  overflow: visible;
+  transition: border-color 200ms ease, box-shadow 220ms ease;
+}
+.nx-composer-wrap .de-composer > .de-composer__ctx,
+.nx-composer-wrap .de-composer > .de-composer__input,
+.nx-composer-wrap .de-composer > .de-composer__bar {
+  position: relative;
+  z-index: 1;
+}
+.nx-composer-wrap .de-composer:focus-within,
+.nx-composer-wrap .de-composer.is-hm-focus {
+  border-color: rgba(10, 89, 247, 0.34);
+  box-shadow:
+    0 0 0 1px rgba(10, 89, 247, 0.14),
+    0 0 18px -4px rgba(34, 195, 230, 0.14);
+}
+[data-theme="dark"] .nx-composer-wrap .de-composer:focus-within,
+[data-theme="dark"] .nx-composer-wrap .de-composer.is-hm-focus {
+  border-color: rgba(88, 166, 255, 0.38);
+  box-shadow:
+    0 0 0 1px rgba(88, 166, 255, 0.18),
+    0 0 20px -4px rgba(34, 195, 230, 0.18);
+}
+.nx-hm-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.nx-hm-ambient {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(210px 88px at 88% 58%, rgba(10, 89, 247, 0.042), transparent 72%),
+    radial-gradient(150px 72px at 74% 26%, rgba(34, 195, 230, 0.032), transparent 70%);
+  transition: opacity 220ms ease;
+}
+[data-theme="dark"] .nx-hm-ambient {
+  background:
+    radial-gradient(220px 94px at 88% 58%, rgba(88, 166, 255, 0.075), transparent 72%),
+    radial-gradient(160px 76px at 74% 26%, rgba(34, 195, 230, 0.05), transparent 70%);
+}
+.nx-hm-watermark {
+  position: absolute;
+  right: 34px;
+  top: 10px;
+  width: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  opacity: 0.15;
+  transition: opacity 240ms ease, transform 280ms ease;
+}
+[data-theme="dark"] .nx-hm-watermark {
+  opacity: 0.21;
+}
+.nx-composer-wrap .de-composer:focus-within .nx-hm-watermark,
+.nx-composer-wrap .de-composer.is-hm-focus .nx-hm-watermark {
+  opacity: 0.25;
+  transform: scale(1.03);
+}
+[data-theme="dark"] .nx-composer-wrap .de-composer:focus-within .nx-hm-watermark,
+[data-theme="dark"] .nx-composer-wrap .de-composer.is-hm-focus .nx-hm-watermark {
+  opacity: 0.32;
+}
+.nx-hm-wm-rings {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  display: block;
+}
+.nx-hm-wm-outer {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 200deg, #0A59F7 0deg, #22C3E6 140deg, #6B5CFF 260deg, #0A59F7 360deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1.2px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1.2px));
+}
+.nx-hm-wm-inner {
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  background: conic-gradient(from 40deg, rgba(34, 195, 230, 0.85), rgba(10, 89, 247, 0.65), rgba(107, 92, 255, 0.7), rgba(34, 195, 230, 0.85));
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 1.2px), #000 calc(100% - 1px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 1.2px), #000 calc(100% - 1px));
+  opacity: 0.72;
+}
+.nx-hm-wm-bar {
+  width: 22px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0A59F7, #22C3E6);
+}
+.nx-hm-toparc {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: -0.5px;
+  height: 1px;
+  border-radius: 999px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 0%, rgba(10, 89, 247, 0.20) 32%, rgba(34, 195, 230, 0.30) 54%, rgba(107, 92, 255, 0.20) 76%, transparent 100%);
+  opacity: 0.55;
+  transition: opacity 200ms ease;
+}
+.nx-composer-wrap .de-composer:focus-within .nx-hm-toparc,
+.nx-composer-wrap .de-composer.is-hm-focus .nx-hm-toparc {
+  opacity: 0.92;
+}
+.nx-hm-horizon {
+  position: absolute;
+  left: 50%;
+  bottom: -1px;
+  transform: translateX(-50%);
+  width: 28px;
+  height: 1.5px;
+  border-radius: 999px;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(10, 89, 247, 0.65) 0%, rgba(34, 195, 230, 0.8) 55%, rgba(107, 92, 255, 0.65) 100%);
+  opacity: 0.24;
+  transition: width 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease;
+}
+.nx-composer-wrap .de-composer:focus-within .nx-hm-horizon,
+.nx-composer-wrap .de-composer.is-hm-focus .nx-hm-horizon {
+  width: 48px;
+  opacity: 0.48;
+}
+.nx-token-ring {
+  background: conic-gradient(rgba(10, 89, 247, 0.78) 0%, rgba(34, 195, 230, 0.78) var(--pct, 0%), var(--nx-ring-track, rgb(255 255 255 / 18%)) 0);
+}
+
+/* V1-S Nature: 低饱和素石青蓝调和鸿蒙背景暗纹 */
+.nx-hm-wm-outer {
+  background: conic-gradient(from 200deg, #3C6396 0deg, #4B8D9E 145deg, #6A76B2 260deg, #3C6396 360deg);
+}
+.nx-hm-wm-inner {
+  background: conic-gradient(from 40deg, rgba(75, 141, 158, 0.8), rgba(60, 99, 150, 0.6), rgba(106, 118, 178, 0.65), rgba(75, 141, 158, 0.8));
+}
+.nx-hm-wm-bar, .nx-hm-horizon {
+  background: linear-gradient(90deg, rgba(60, 99, 150, 0.65) 0%, rgba(75, 141, 158, 0.75) 60%, rgba(106, 118, 178, 0.6) 100%);
+}
+.nx-hm-watermark { opacity: 0.12; }
+[data-theme="dark"] .nx-hm-watermark { opacity: 0.18; }
+
 </style>
 </head>
 <body>
@@ -2787,6 +3054,17 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
           </div>
           </div>
           <div class="de-composer">
+            <div class="nx-hm-bg" aria-hidden="true">
+              <span class="nx-hm-ambient"></span>
+              <span class="nx-hm-watermark">
+                <span class="nx-hm-wm-rings">
+                  <span class="nx-hm-wm-outer"></span>
+                  <span class="nx-hm-wm-inner"></span>
+                </span>
+                <span class="nx-hm-wm-bar"></span>
+              </span>
+            </div>
+            <span class="nx-hm-toparc" aria-hidden="true"></span>
             <div class="de-composer__ctx" id="ctx-bar">
               <button type="button" class="nx-ctx-trigger" id="btn-ctx-trigger">@ Add Contexts</button>
               <span id="ctx-chips" style="display:contents"></span>
@@ -2820,6 +3098,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
                 </button>
               </div>
             </div>
+            <span class="nx-hm-horizon" aria-hidden="true"></span>
           </div>
           <div class="de-composer__disclaimer">
             <span>Content generated by AI is for reference only.</span>
@@ -3502,23 +3781,18 @@ I  Ability: foldStatus expanded</pre>
     <!-- 最右侧 44px 垂直工具条（点击切换右侧画布 4 大视角，再点当前项可折叠） -->
     <nav class="de-stripe nx-right-stripe" aria-label="右侧工作画布工具条">
       <div class="de-stripe__group">
-        <button type="button" class="de-icon-button de-icon-button--m" data-rtool="pane-subagent" aria-pressed="false" title="Subagent 轨迹"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-skill"/></svg><span class="nx-rslot"><span class="nx-rdot nx-rdot--pulse" title="后台任务运行中"></span></span></button>
-        <button type="button" class="de-icon-button de-icon-button--m" data-rtool="pane-artifacts" aria-pressed="false" title="文件与产物"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-file"/></svg></button>
-        <button type="button" class="de-icon-button de-icon-button--m" data-rtool="pane-terminal" aria-pressed="false" title="终端"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-terminal"/></svg></button>
-        <button type="button" class="de-icon-button de-icon-button--m" data-rtool="pane-logs" aria-pressed="false" title="日志"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-log"/></svg></button>
+        <button type="button" class="de-icon-button de-icon-button--m" data-rtool="pane-subagent" aria-pressed="false" data-tip="Subagent 轨迹" data-tip-sub="后台任务运行中" aria-label="Subagent 轨迹"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-skill"/></svg><span class="nx-rslot"><span class="nx-rdot nx-rdot--pulse"></span></span></button>
         <span class="nx-stripe-sep"></span>
-        <button type="button" class="de-icon-button de-icon-button--m" data-rtool="pane-code" aria-pressed="true" title="代码与工程"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-folder"/></svg></button>
-        <button type="button" class="de-icon-button de-icon-button--m" data-rtool="pane-diff" aria-pressed="false" title="变更审阅"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-diff"/></svg></button>
-        <button type="button" class="de-icon-button de-icon-button--m" data-rtool="pane-device" aria-pressed="false" title="投屏与轻量 Inspector"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-inspector"/></svg></button>
-        <button type="button" class="de-icon-button de-icon-button--m" data-rtool="pane-verify" aria-pressed="false" title="多形态自验证 · 有失败项"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-有效性检查"/></svg><span class="nx-rslot"><span class="nx-rdot nx-rdot--error" title="有失败项"></span></span></button>
-        <button type="button" class="de-icon-button de-icon-button--m" data-rtool="pane-perf" aria-pressed="false" title="构建与调优"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-调优-ic-ide-cpu"/></svg></button>
+        <button type="button" class="de-icon-button de-icon-button--m" data-rtool="pane-code" aria-pressed="true" data-tip="代码与工程" aria-label="代码与工程"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-folder"/></svg></button>
+        <button type="button" class="de-icon-button de-icon-button--m" data-rtool="pane-diff" aria-pressed="false" data-tip="变更审阅 Diff" aria-label="变更审阅"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-diff"/></svg></button>
+        <button type="button" class="de-icon-button de-icon-button--m" data-rtool="pane-device" aria-pressed="false" data-tip="投屏与轻量 Inspector" aria-label="投屏与轻量 Inspector"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-inspector"/></svg></button>
+        <button type="button" class="de-icon-button de-icon-button--m" data-rtool="pane-verify" aria-pressed="false" data-tip="多形态自验证" data-tip-sub="有失败项" aria-label="多形态自验证"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-有效性检查"/></svg><span class="nx-rslot"><span class="nx-rdot nx-rdot--error"></span></span></button>
+        <button type="button" class="de-icon-button de-icon-button--m" data-rtool="pane-perf" aria-pressed="false" data-tip="构建与调优" aria-label="构建与调优"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-调优-ic-ide-cpu"/></svg></button>
         <span class="nx-stripe-sep"></span>
-        <button type="button" class="de-icon-button de-icon-button--m" data-rtool="pane-problems" aria-pressed="false" title="问题诊断 Problems · 3 告警"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-syntax-alarm"/></svg><span class="nx-rslot"><span class="nx-rdot nx-rdot--warn" title="3 项诊断告警"></span></span></button>
-        <button type="button" class="de-icon-button de-icon-button--m" data-rtool="pane-git" aria-pressed="false" title="Git 版本控制"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-git"/></svg></button>
-        <button type="button" class="de-icon-button de-icon-button--m" data-rtool="pane-services" aria-pressed="false" title="服务与 TODO 清单"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-build-anylzer"/></svg></button>
+        <button type="button" class="de-icon-button de-icon-button--m" id="btn-rtool-more" aria-haspopup="menu" aria-expanded="false" aria-pressed="false" data-tip="更多工具" data-tip-sub="产物 / 终端 / 日志 / Studio 工具窗" aria-label="更多工具"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-more"/></svg><span class="nx-rslot"><span class="nx-rdot nx-rdot--warn"></span></span></button>
       </div>
-          <div class="de-stripe__group nx-stripe-bottom">
-        <button type="button" class="de-icon-button de-icon-button--m" id="btn-open-ide" title="在独立窗口中打开完整 DevEco Studio IDE" aria-label="打开 IDE"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-调优-icon-进入详情"/></svg></button>
+      <div class="de-stripe__group nx-stripe-bottom">
+        <button type="button" class="de-icon-button de-icon-button--m" id="btn-open-ide" data-tip="打开完整 IDE" data-tip-sub="独立窗口跳出" aria-label="打开 IDE"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-调优-icon-进入详情"/></svg></button>
       </div>
     </nav>
   </div>
@@ -3572,6 +3846,40 @@ I  Ability: foldStatus expanded</pre>
     <span style="font-size:12.5px;color:var(--text-secondary)">模拟器在线 · 可热切换</span>
   </div>
 </div>
+
+<!-- 右侧工具轨「更多」收纳弹层与即时 Hover Tooltip -->
+<div class="nx-rtool-more-pop" id="rtool-more-popover" role="menu" aria-label="更多工程工具视角" hidden>
+  <div class="nx-more-group-label">Agent 执行产物</div>
+  <button type="button" class="nx-more-item" role="menuitem" data-rtool-more="pane-artifacts">
+    <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-file"/></svg>
+    <span class="nx-more-item__label">文件与产物</span>
+  </button>
+  <button type="button" class="nx-more-item" role="menuitem" data-rtool-more="pane-terminal">
+    <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-terminal"/></svg>
+    <span class="nx-more-item__label">终端</span>
+  </button>
+  <button type="button" class="nx-more-item" role="menuitem" data-rtool-more="pane-logs">
+    <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-log"/></svg>
+    <span class="nx-more-item__label">构建与 Hilog 日志</span>
+  </button>
+  <div class="nx-more-sep"></div>
+  <div class="nx-more-group-label">DevEco Studio 工具窗</div>
+  <button type="button" class="nx-more-item" role="menuitem" data-rtool-more="pane-problems">
+    <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-syntax-alarm"/></svg>
+    <span class="nx-more-item__label">问题诊断 Problems</span>
+    <span class="nx-more-item__badge">3 告警</span>
+  </button>
+  <button type="button" class="nx-more-item" role="menuitem" data-rtool-more="pane-git">
+    <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-git"/></svg>
+    <span class="nx-more-item__label">Git 版本控制</span>
+  </button>
+  <button type="button" class="nx-more-item" role="menuitem" data-rtool-more="pane-services">
+    <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-build-anylzer"/></svg>
+    <span class="nx-more-item__label">服务与 TODO 清单</span>
+  </button>
+</div>
+<div class="nx-rail-tooltip" id="nx-rail-tooltip" role="tooltip" hidden></div>
+
 <div class="nx-config-dialog" id="settings-dialog" role="dialog" aria-label="设置" hidden>
   <div class="nx-modal-title">
     <strong>工作台设置</strong>
@@ -4126,6 +4434,30 @@ I  Ability: foldStatus expanded</pre>
   var rightExpanded = true;
   var lastRightPane = 'pane-code';
   var rtoolBtns = document.querySelectorAll('[data-rtool]');
+  var morePanes = {
+    'pane-artifacts': '文件与产物',
+    'pane-terminal': '终端',
+    'pane-logs': '构建与 Hilog 日志',
+    'pane-problems': '问题诊断 Problems',
+    'pane-git': 'Git 版本控制',
+    'pane-services': '服务与 TODO 清单'
+  };
+  var btnRtoolMore = document.getElementById('btn-rtool-more');
+  var rtoolMorePopover = document.getElementById('rtool-more-popover');
+  var railTooltip = document.getElementById('nx-rail-tooltip');
+  function syncMoreButtonState() {
+    var activeMore = !!(rightExpanded && morePanes[lastRightPane]);
+    if (btnRtoolMore) {
+      btnRtoolMore.setAttribute('aria-pressed', activeMore ? 'true' : 'false');
+      btnRtoolMore.setAttribute('data-tip', activeMore ? ('更多工具 · ' + morePanes[lastRightPane]) : '更多工具');
+    }
+    if (rtoolMorePopover) {
+      rtoolMorePopover.querySelectorAll('[data-rtool-more]').forEach(function(item){
+        var pid = item.getAttribute('data-rtool-more');
+        item.setAttribute('aria-current', (rightExpanded && pid === lastRightPane) ? 'true' : 'false');
+      });
+    }
+  }
   var activeCodeFile = 'CartFooter.ets';
   var mqCompactLeft = window.matchMedia('(max-width: 1199px)');
   var mqNarrowDual = window.matchMedia('(max-width: 959px)');
@@ -4258,6 +4590,7 @@ I  Ability: foldStatus expanded</pre>
       setTabsPopover(false);
       rtoolBtns.forEach(function(b){ b.setAttribute('aria-pressed', 'false'); });
     }
+    syncMoreButtonState();
   }
 
   function switchRightTab(tabId, subView) {
@@ -4632,6 +4965,88 @@ I  Ability: foldStatus expanded</pre>
   if (btnOpenIde) btnOpenIde.addEventListener('click', function(){
     showToast('已以独立窗口跳出完整 DevEco Studio IDE（' + currentProjectName() + ' · ' + currentBranch + '）');
   });
+
+  // 右侧工具轨「更多」收纳弹层 + 即时左侧功能名 Tooltip
+  function hideRailTooltip() {
+    if (!railTooltip) return;
+    railTooltip.classList.remove('is-visible');
+    railTooltip.hidden = true;
+  }
+
+  function showRailTooltip(btn) {
+    if (!railTooltip || !btn) return;
+    if (rtoolMorePopover && !rtoolMorePopover.hidden && btn === btnRtoolMore) return;
+    var tip = btn.getAttribute('data-tip');
+    if (!tip) return;
+    var sub = btn.getAttribute('data-tip-sub');
+    railTooltip.innerHTML = '<span>' + tip + '</span>' + (sub ? '<span class="nx-rail-tooltip__sub">' + sub + '</span>' : '');
+    railTooltip.hidden = false;
+    var r = btn.getBoundingClientRect();
+    var tw = railTooltip.offsetWidth;
+    var th = railTooltip.offsetHeight;
+    var left = Math.max(8, r.left - tw - 10);
+    var top = Math.max(8, Math.min(window.innerHeight - th - 8, r.top + (r.height - th) / 2));
+    railTooltip.style.left = Math.round(left) + 'px';
+    railTooltip.style.top = Math.round(top) + 'px';
+    requestAnimationFrame(function(){ railTooltip.classList.add('is-visible'); });
+  }
+
+  function setMorePopover(open) {
+    if (!rtoolMorePopover || !btnRtoolMore) return;
+    var isOpen = !!open;
+    rtoolMorePopover.hidden = !isOpen;
+    btnRtoolMore.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    if (isOpen) {
+      hideRailTooltip();
+      var r = btnRtoolMore.getBoundingClientRect();
+      var pw = rtoolMorePopover.offsetWidth || 244;
+      var ph = rtoolMorePopover.offsetHeight || 260;
+      var left = Math.max(8, r.left - pw - 10);
+      var top = Math.max(8, Math.min(window.innerHeight - ph - 12, r.top - 8));
+      rtoolMorePopover.style.left = Math.round(left) + 'px';
+      rtoolMorePopover.style.top = Math.round(top) + 'px';
+    }
+  }
+
+  document.querySelectorAll('.nx-right-stripe [data-tip]').forEach(function(btn){
+    btn.addEventListener('mouseenter', function(){ showRailTooltip(btn); });
+    btn.addEventListener('focusin', function(){ showRailTooltip(btn); });
+    btn.addEventListener('mouseleave', hideRailTooltip);
+    btn.addEventListener('focusout', hideRailTooltip);
+    btn.addEventListener('click', hideRailTooltip);
+  });
+
+  if (btnRtoolMore) {
+    btnRtoolMore.addEventListener('click', function(e){
+      e.stopPropagation();
+      setMorePopover(rtoolMorePopover && rtoolMorePopover.hidden);
+    });
+  }
+  if (rtoolMorePopover) {
+    rtoolMorePopover.addEventListener('click', function(e){
+      var item = e.target.closest('[data-rtool-more]');
+      if (!item) return;
+      var paneId = item.getAttribute('data-rtool-more');
+      setMorePopover(false);
+      switchRightTab(paneId);
+      syncMoreButtonState();
+    });
+  }
+  document.addEventListener('click', function(e){
+    if (rtoolMorePopover && !rtoolMorePopover.hidden) {
+      if (!rtoolMorePopover.contains(e.target) && (!btnRtoolMore || !btnRtoolMore.contains(e.target))) {
+        setMorePopover(false);
+      }
+    }
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') {
+      setMorePopover(false);
+      hideRailTooltip();
+    }
+  });
+  syncMoreButtonState();
+
 
   // Subagent 执行轨迹面板按钮联动
   document.getElementById('btn-subagent-to-inspector').addEventListener('click', function(){
@@ -5691,6 +6106,20 @@ I  Ability: foldStatus expanded</pre>
     if (qs.get('left') === 'closed') {
       setLeftVisible(false);
     }
+
+    if (qs.get('more') === '1') {
+      setMorePopover(true);
+    }
+    var qTip = qs.get('tip');
+    if (qTip) {
+      var tipBtn = document.querySelector('.nx-right-stripe [data-rtool="' + qTip + '"]') || document.getElementById(qTip);
+      if (tipBtn) setTimeout(function(){ showRailTooltip(tipBtn); }, 80);
+    }
+    if (qs.get('focus') === '1') {
+      var compBox = document.querySelector('.nx-composer-wrap .de-composer');
+      if (compBox) compBox.classList.add('is-hm-focus');
+    }
+
   } catch (err) {}
 
 })();
