@@ -2638,23 +2638,23 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
 .nx-composer-wrap .de-composer {
   position: relative;
   overflow: visible;
-  --nx-hm-core: rgba(116, 166, 236, 0.68);
-  --nx-hm-glow: rgba(78, 144, 236, 0.36);
-  --nx-hm-halo: rgba(56, 189, 248, 0.20);
-  --nx-hm-wave: rgba(96, 152, 232, 0.14);
-  --nx-hm-seam: rgba(98, 160, 244, 0.52);
-  --nx-hm-op: 0.22;
-  --nx-hm-op-focus: 0.33;
+  --nx-hm-core: rgba(98, 152, 240, 0.78);
+  --nx-hm-glow: rgba(68, 138, 242, 0.44);
+  --nx-hm-halo: rgba(52, 184, 244, 0.28);
+  --nx-hm-wave: rgba(92, 148, 232, 0.18);
+  --nx-hm-seam: rgba(86, 154, 244, 0.62);
+  --nx-hm-op: 0.31;
+  --nx-hm-op-focus: 0.43;
   transition: border-color 220ms ease, box-shadow 240ms ease;
 }
 [data-theme="dark"] .nx-composer-wrap .de-composer {
-  --nx-hm-core: rgba(214, 232, 255, 0.80);
-  --nx-hm-glow: rgba(66, 140, 255, 0.56);
-  --nx-hm-halo: rgba(45, 195, 245, 0.28);
-  --nx-hm-wave: rgba(118, 174, 255, 0.20);
-  --nx-hm-seam: rgba(116, 178, 255, 0.70);
-  --nx-hm-op: 0.27;
-  --nx-hm-op-focus: 0.40;
+  --nx-hm-core: rgba(220, 236, 255, 0.86);
+  --nx-hm-glow: rgba(62, 140, 255, 0.62);
+  --nx-hm-halo: rgba(44, 196, 248, 0.36);
+  --nx-hm-wave: rgba(122, 178, 255, 0.23);
+  --nx-hm-seam: rgba(116, 182, 255, 0.76);
+  --nx-hm-op: 0.36;
+  --nx-hm-op-focus: 0.49;
 }
 .nx-composer-wrap .de-composer > .de-composer__ctx,
 .nx-composer-wrap .de-composer > .de-composer__input,
@@ -2686,10 +2686,10 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
   left: 78%;
   top: 51%;
   transform: translate(-50%, -50%);
-  width: 310px;
-  height: 118px;
-  -webkit-mask-image: radial-gradient(ellipse 64% 86% at 50% 52%, #000 28%, transparent 95%);
-  mask-image: radial-gradient(ellipse 64% 86% at 50% 52%, #000 28%, transparent 95%);
+  width: 320px;
+  height: 120px;
+  -webkit-mask-image: radial-gradient(ellipse 66% 88% at 50% 52%, #000 32%, transparent 96%);
+  mask-image: radial-gradient(ellipse 66% 88% at 50% 52%, #000 32%, transparent 96%);
 }
 .nx-hm-upper {
   position: absolute;
@@ -2703,18 +2703,20 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
   position: absolute;
   left: 50%;
   bottom: -62px;
-  width: 224px;
+  width: 228px;
   height: 124px;
   transform: translateX(-50%);
   border-radius: 50%;
   background: repeating-radial-gradient(
     circle at 50% 50%,
     transparent 0 4.5px,
-    var(--nx-hm-wave) 4.5px 5.6px
+    var(--nx-hm-wave) 4.5px 5.8px
   );
-  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent 44px, #000 52px, transparent 106px);
-  mask-image: radial-gradient(circle at 50% 50%, transparent 44px, #000 52px, transparent 106px);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent 44px, #000 52px, transparent 108px);
+  mask-image: radial-gradient(circle at 50% 50%, transparent 44px, #000 52px, transparent 108px);
   filter: blur(0.8px);
+  will-change: transform, opacity;
+  animation: nx-hm-wave-drift 10s ease-in-out infinite;
 }
 .nx-hm-arc {
   position: absolute;
@@ -2726,85 +2728,35 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
   border-radius: 50%;
   border: 10px solid var(--nx-hm-core);
   box-shadow:
-    0 0 18px 2px var(--nx-hm-glow),
-    0 0 36px 4px var(--nx-hm-halo),
+    0 0 18px 3px var(--nx-hm-glow),
+    0 0 38px 6px var(--nx-hm-halo),
     inset 0 0 14px var(--nx-hm-glow);
-  filter: blur(6px);
+  filter: blur(5px);
+  will-change: transform, opacity;
+  animation: nx-hm-arc-breathe 7.5s ease-in-out infinite;
 }
-.nx-hm-seam {
-  position: absolute;
-  left: 12%;
-  right: 12%;
-  top: 54%;
-  height: 2px;
-  transform: translateY(-50%);
-  border-radius: 999px;
-  background: linear-gradient(90deg, transparent 0%, var(--nx-hm-seam) 36%, var(--nx-hm-core) 50%, var(--nx-hm-seam) 64%, transparent 100%);
-  box-shadow: 0 0 12px 2px var(--nx-hm-glow);
-  filter: blur(2.8px);
-}
-.nx-hm-lower {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 54%;
-  bottom: 0;
-  overflow: hidden;
-  filter: url(#nx-hm-ripple) blur(4px);
-  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.90) 0%, rgba(0, 0, 0, 0.46) 56%, transparent 100%);
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.90) 0%, rgba(0, 0, 0, 0.46) 56%, transparent 100%);
-}
-.nx-hm-reflect-waves {
+.nx-hm-sheen {
   position: absolute;
   left: 50%;
-  top: -62px;
-  width: 234px;
-  height: 124px;
-  transform: translateX(-50%);
+  bottom: -54px;
+  width: 108px;
+  height: 108px;
+  margin-left: -54px;
   border-radius: 50%;
-  background: repeating-radial-gradient(
-    circle at 50% 50%,
-    transparent 0 4.2px,
-    var(--nx-hm-wave) 4.2px 5.4px
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 205deg,
+    var(--nx-hm-glow) 255deg,
+    var(--nx-hm-core) 292deg,
+    var(--nx-hm-glow) 330deg,
+    transparent 360deg
   );
-  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent 38px, #000 48px, transparent 108px);
-  mask-image: radial-gradient(circle at 50% 50%, transparent 38px, #000 48px, transparent 108px);
-}
-.nx-hm-reflect-arc {
-  position: absolute;
-  left: 50%;
-  top: -50px;
-  width: 104px;
-  height: 100px;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  border: 11px solid var(--nx-hm-seam);
-  box-shadow:
-    0 0 22px 4px var(--nx-hm-glow),
-    0 0 40px 8px var(--nx-hm-halo);
-  opacity: 0.80;
-}
-
-@keyframes nx-hm-arc-breathe {
-  0%, 100% { transform: translateX(-50%) translateY(2px) scale(0.96); opacity: 0.78; }
-  50% { transform: translateX(-50%) translateY(-2px) scale(1.04); opacity: 1; }
-}
-@keyframes nx-hm-pulse-out {
-  0% { transform: translateX(-50%) scale(0.92); opacity: 0; }
-  28% { opacity: 0.52; }
-  100% { transform: translateX(-50%) scale(1.48); opacity: 0; }
-}
-@keyframes nx-hm-seam-glide {
-  0%, 100% { transform: translateY(-50%) scaleX(0.84); opacity: 0.65; }
-  50% { transform: translateY(-50%) scaleX(1.12); opacity: 1; }
-}
-@keyframes nx-hm-wave-drift {
-  0%, 100% { transform: translateX(-50%) scale(0.94); opacity: 0.55; }
-  50% { transform: translateX(-50%) scale(1.08); opacity: 1; }
-}
-@keyframes nx-hm-reflect-float {
-  0%, 100% { transform: translateX(-50%) translateY(-1px) scaleX(0.95); opacity: 0.65; }
-  50% { transform: translateX(-50%) translateY(3px) scaleX(1.06); opacity: 0.95; }
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 14px), #000 calc(100% - 10px), #000 calc(100% - 2px), transparent 100%);
+  mask: radial-gradient(farthest-side, transparent calc(100% - 14px), #000 calc(100% - 10px), #000 calc(100% - 2px), transparent 100%);
+  filter: blur(3.5px);
+  will-change: transform;
+  animation: nx-hm-sheen-orbit 8.5s linear infinite;
 }
 .nx-hm-pulse {
   position: absolute;
@@ -2813,18 +2765,141 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
   width: 102px;
   height: 102px;
   border-radius: 50%;
-  border: 5px solid var(--nx-hm-halo);
-  box-shadow: 0 0 18px 2px var(--nx-hm-glow);
-  filter: blur(6px);
+  border: 6px solid var(--nx-hm-core);
+  box-shadow: 0 0 18px 4px var(--nx-hm-glow);
+  filter: blur(5px);
   pointer-events: none;
-  animation: nx-hm-pulse-out 9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+  animation: nx-hm-pulse-out 7.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
-.nx-hm-arc { animation: nx-hm-arc-breathe 10s ease-in-out infinite; }
-.nx-hm-seam { animation: nx-hm-seam-glide 9s ease-in-out infinite; }
-.nx-hm-waves { animation: nx-hm-wave-drift 14s ease-in-out infinite; }
-.nx-hm-reflect-arc { animation: nx-hm-reflect-float 11s ease-in-out infinite; }
+.nx-hm-pulse--2 {
+  animation-delay: -3.75s;
+}
+.nx-hm-seam {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 54%;
+  height: 3px;
+  transform: translateY(-50%);
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent 0%, var(--nx-hm-seam) 34%, var(--nx-hm-core) 50%, var(--nx-hm-seam) 66%, transparent 100%);
+  box-shadow: 0 0 14px 3px var(--nx-hm-glow);
+  filter: blur(2.6px);
+  will-change: transform, opacity;
+  animation: nx-hm-seam-glide 8s ease-in-out infinite;
+}
+.nx-hm-seam-glint {
+  position: absolute;
+  top: 50%;
+  left: 10%;
+  width: 96px;
+  height: 8px;
+  border-radius: 999px;
+  background: radial-gradient(ellipse at 50% 50%, var(--nx-hm-core) 0%, var(--nx-hm-glow) 56%, transparent 100%);
+  filter: blur(2.8px);
+  will-change: transform, opacity;
+  animation: nx-hm-glint-sweep 6.8s ease-in-out infinite alternate;
+}
+.nx-hm-lower {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 54%;
+  bottom: 0;
+  overflow: hidden;
+  filter: url(#nx-hm-ripple) blur(3.2px);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.50) 58%, transparent 100%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.50) 58%, transparent 100%);
+}
+.nx-hm-reflect-waves {
+  position: absolute;
+  left: 50%;
+  top: -62px;
+  width: 238px;
+  height: 124px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle at 50% 50%,
+    transparent 0 4.2px,
+    var(--nx-hm-wave) 4.2px 5.6px
+  );
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent 38px, #000 48px, transparent 108px);
+  mask-image: radial-gradient(circle at 50% 50%, transparent 38px, #000 48px, transparent 108px);
+  will-change: transform, opacity;
+  animation: nx-hm-reflect-wave 9.5s ease-in-out infinite;
+}
+.nx-hm-reflect-arc {
+  position: absolute;
+  left: 50%;
+  top: -50px;
+  width: 106px;
+  height: 100px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  border: 11px solid var(--nx-hm-seam);
+  box-shadow:
+    0 0 22px 4px var(--nx-hm-glow),
+    0 0 40px 8px var(--nx-hm-halo);
+  will-change: transform, opacity;
+  animation: nx-hm-reflect-sway 7s ease-in-out infinite;
+}
+.nx-hm-shimmer {
+  position: absolute;
+  left: 50%;
+  top: 2px;
+  width: 184px;
+  height: 36px;
+  margin-left: -92px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 40%, var(--nx-hm-core) 0%, var(--nx-hm-glow) 48%, transparent 78%);
+  filter: blur(4px);
+  will-change: transform, opacity;
+  animation: nx-hm-shimmer-drift 7.6s ease-in-out infinite alternate;
+}
+
+@keyframes nx-hm-arc-breathe {
+  0%, 100% { transform: translateX(-50%) translateY(3px) scale(0.95); opacity: 0.72; }
+  50% { transform: translateX(-50%) translateY(-4px) scale(1.06); opacity: 1; }
+}
+@keyframes nx-hm-sheen-orbit {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes nx-hm-pulse-out {
+  0% { transform: translateX(-50%) scale(0.92); opacity: 0; }
+  24% { opacity: 0.80; }
+  100% { transform: translateX(-50%) scale(1.72); opacity: 0; }
+}
+@keyframes nx-hm-seam-glide {
+  0%, 100% { transform: translateY(-50%) scaleX(0.84); opacity: 0.68; }
+  50% { transform: translateY(-50%) scaleX(1.16); opacity: 1; }
+}
+@keyframes nx-hm-glint-sweep {
+  0% { transform: translate(0px, -50%) scaleX(0.85); opacity: 0.55; }
+  50% { opacity: 1; }
+  100% { transform: translate(118px, -50%) scaleX(1.15); opacity: 0.65; }
+}
+@keyframes nx-hm-wave-drift {
+  0%, 100% { transform: translateX(-50%) scale(0.93); opacity: 0.48; }
+  50% { transform: translateX(-50%) scale(1.10); opacity: 0.95; }
+}
+@keyframes nx-hm-reflect-sway {
+  0%, 100% { transform: translateX(calc(-50% - 10px)) translateY(-2px) scaleX(0.92); opacity: 0.62; }
+  50% { transform: translateX(calc(-50% + 10px)) translateY(5px) scaleX(1.14); opacity: 0.98; }
+}
+@keyframes nx-hm-reflect-wave {
+  0%, 100% { transform: translateX(calc(-50% + 14px)) scale(0.94); opacity: 0.50; }
+  50% { transform: translateX(calc(-50% - 14px)) scale(1.10); opacity: 0.92; }
+}
+@keyframes nx-hm-shimmer-drift {
+  0% { transform: translateX(-54px) scaleX(0.88); opacity: 0.45; }
+  50% { opacity: 0.88; }
+  100% { transform: translateX(54px) scaleX(1.12); opacity: 0.52; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .nx-hm-pulse, .nx-hm-arc, .nx-hm-seam, .nx-hm-waves, .nx-hm-reflect-arc { animation: none; }
+  .nx-hm-pulse, .nx-hm-arc, .nx-hm-sheen, .nx-hm-seam, .nx-hm-seam-glint, .nx-hm-waves, .nx-hm-reflect-arc, .nx-hm-reflect-waves, .nx-hm-shimmer { animation: none; }
 }
 .nx-token-ring {
   background: conic-gradient(var(--nx-hm-seam) 0%, var(--nx-hm-glow) var(--pct, 0%), var(--nx-ring-track, rgb(255 255 255 / 18%)) 0);
@@ -2832,22 +2907,22 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
 
 /* V1-S Nature: 素纸暖石雾青灰 */
 .nx-composer-wrap .de-composer {
-  --nx-hm-core: rgba(132, 162, 168, 0.66);
-  --nx-hm-glow: rgba(102, 146, 158, 0.32);
-  --nx-hm-halo: rgba(144, 164, 158, 0.19);
-  --nx-hm-wave: rgba(118, 144, 150, 0.13);
-  --nx-hm-seam: rgba(112, 152, 162, 0.46);
-  --nx-hm-op: 0.21;
-  --nx-hm-op-focus: 0.31;
+  --nx-hm-core: rgba(112, 148, 172, 0.78);
+  --nx-hm-glow: rgba(94, 142, 166, 0.44);
+  --nx-hm-halo: rgba(128, 162, 168, 0.28);
+  --nx-hm-wave: rgba(108, 140, 154, 0.18);
+  --nx-hm-seam: rgba(98, 146, 168, 0.62);
+  --nx-hm-op: 0.32;
+  --nx-hm-op-focus: 0.44;
 }
 [data-theme="dark"] .nx-composer-wrap .de-composer {
-  --nx-hm-core: rgba(220, 218, 206, 0.64);
-  --nx-hm-glow: rgba(112, 154, 166, 0.44);
-  --nx-hm-halo: rgba(146, 174, 168, 0.22);
-  --nx-hm-wave: rgba(164, 182, 184, 0.15);
-  --nx-hm-seam: rgba(142, 180, 188, 0.56);
-  --nx-hm-op: 0.25;
-  --nx-hm-op-focus: 0.36;
+  --nx-hm-core: rgba(224, 224, 214, 0.76);
+  --nx-hm-glow: rgba(110, 158, 174, 0.52);
+  --nx-hm-halo: rgba(146, 178, 174, 0.30);
+  --nx-hm-wave: rgba(168, 186, 190, 0.20);
+  --nx-hm-seam: rgba(146, 184, 196, 0.66);
+  --nx-hm-op: 0.35;
+  --nx-hm-op-focus: 0.48;
 }
 </style>
 </head>
@@ -2856,12 +2931,8 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
   <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
     <defs>
       <filter id="nx-hm-ripple" x="-25%" y="-25%" width="150%" height="150%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.014 0.075" numOctaves="2" seed="9" result="noise">
-          <animate attributeName="baseFrequency" values="0.014 0.075; 0.026 0.135; 0.018 0.115; 0.024 0.088; 0.014 0.075" dur="12s" repeatCount="indefinite"/>
-        </feTurbulence>
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale="15" xChannelSelector="R" yChannelSelector="G">
-          <animate attributeName="scale" values="12; 22; 16; 20; 12" dur="10s" repeatCount="indefinite"/>
-        </feDisplacementMap>
+        <feTurbulence type="fractalNoise" baseFrequency="0.018 0.11" numOctaves="2" seed="9" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="16" xChannelSelector="R" yChannelSelector="G"/>
       </filter>
     </defs>
   </svg>
@@ -3135,12 +3206,15 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
                 <div class="nx-hm-upper">
                   <span class="nx-hm-waves"></span>
                   <span class="nx-hm-pulse"></span>
+                  <span class="nx-hm-pulse nx-hm-pulse--2"></span>
                   <span class="nx-hm-arc"></span>
+                  <span class="nx-hm-sheen"></span>
                 </div>
-                <span class="nx-hm-seam"></span>
+                <span class="nx-hm-seam"><span class="nx-hm-seam-glint"></span></span>
                 <div class="nx-hm-lower">
                   <span class="nx-hm-reflect-waves"></span>
                   <span class="nx-hm-reflect-arc"></span>
+                  <span class="nx-hm-shimmer"></span>
                 </div>
               </div>
             </div>
