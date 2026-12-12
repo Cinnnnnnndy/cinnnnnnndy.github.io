@@ -16,13 +16,25 @@ function applyEPCopper(root, selector) {
   var svg = root.tagName && root.tagName.toLowerCase() === 'svg' ? root : root.querySelector('svg');
   if (!svg) return;
   var uid = (svg.closest('[id]') ? svg.closest('[id]').id : 'sdm') + '-ep';
+  /* 两段式：先把要量的东西（getBBox / getComputedStyle）全量完，再动 DOM。
+     原来一边量一边插 <defs> / overlay——每插一次就把布局打脏，下一颗的 getBBox 又要重排整张 svg
+     （4096 格那层量一次约 8 ms，17 根线就是 130 ms 以上）。读写分开后整套只重排一次。 */
+  var items = [];
+  paths.forEach(function (source, index) {
+    var b;
+    try { b = source.getBBox(); } catch (e) { return; }
+    var cs = getComputedStyle(source);
+    items.push({
+      source: source, index: index, b: b,
+      markers: ['start', 'end'].filter(function (end) { return cs.getPropertyValue('marker-' + end) !== 'none'; })
+    });
+  });
   var defs = document.createElementNS(NS, 'defs');
   defs.setAttribute('data-ep-copper-defs', '');
   svg.insertBefore(defs, svg.firstChild);
   defs.innerHTML = '<marker id="' + uid + '-port" viewBox="-3 -3 6 6" markerWidth="6" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto-start-reverse" refX="0" refY="0"><circle r="1.2" fill="#B87952"/></marker>';
-  paths.forEach(function (source, index) {
-    var b;
-    try { b = source.getBBox(); } catch (e) { return; }
+  items.forEach(function (it) {
+    var source = it.source, index = it.index, b = it.b;
     var id = uid + '-g-' + index;
     var g = document.createElementNS(NS, 'linearGradient');
     g.id = id;
@@ -34,10 +46,7 @@ function applyEPCopper(root, selector) {
     g.innerHTML = '<stop offset="0" stop-color="#C58B65"/><stop offset=".18" stop-color="#B97B54"/><stop offset=".48" stop-color="#C98F69"/><stop offset=".72" stop-color="#AF704A"/><stop offset="1" stop-color="#9F623F"/>';
     defs.appendChild(g);
 
-    var cs = getComputedStyle(source);
-    var markers = ['start', 'end'].filter(function (end) {
-      return cs.getPropertyValue('marker-' + end) !== 'none';
-    });
+    var markers = it.markers;
     var overlay = document.createElementNS(NS, 'g');
     overlay.setAttribute('data-ep-copper-overlay', '');
     overlay.setAttribute('aria-hidden', 'true');
@@ -78,7 +87,9 @@ function applyEPCopper(root, selector) {
       }
       n.style.setProperty('fill', 'none');
       n.style.setProperty('stroke', stroke, 'important');
-      n.style.setProperty('stroke-width', (width * scaleW) + 'px', 'important');
+      /* 除以画布缩放（--zk2，由宿主的 apply() 写）：这两层是「再叠一根更粗的线」，宽度必须是屏幕像素，
+         不然放大后它按本地单位一起变粗——4× 时是 4 倍粗，10× 就是一根管子 */
+      n.style.setProperty('stroke-width', 'calc(' + (width * scaleW) + 'px / var(--zk2, 1))', 'important');
       n.style.setProperty('stroke-opacity', String(opacity), 'important');
       n.style.setProperty('vector-effect', 'none', 'important');
       n.style.setProperty('stroke-linecap', 'butt');

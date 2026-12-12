@@ -13,7 +13,7 @@
 <!-- 图里的英文与数字一律 JetBrains Mono（代码字体）：字体文件随页面放在 ./fonts/（@font-face 见 pattern.css 顶部），
      不走 Google Fonts——国内网络常常拿不到，拿不到就退回各机器自己的等宽字 / 黑体，数字看着就不是代码字体了 -->
 <link rel="preload" href="./fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="./pattern.css?v=10.34.0" />
+<link rel="stylesheet" href="./pattern.css?v=10.37.0" />
 <!--
   shard-device-map —— 一条下钻链 + 三张常驻悬浮卡 + 一块可缩放的画布。
   默认预置 moe504b32k（tp4·cp8·pp8·dp16·ep16，world=4096，参考训练工程
@@ -61,6 +61,9 @@
   <iframe id="matrixFrame" class="stage-frame is-hidden" title="矩阵引擎 · 借来算数（brief=1），不显示"></iframe>
   <iframe id="detailFrame" class="stage-frame is-hidden" title="矩阵引擎 · NPU 详情（选中即预载）"></iframe>
   <iframe id="hwFrame" class="stage-frame is-hidden" title="集群 2.5D / 3D · 硬件图元库 立体图元"></iframe>
+  <!-- 单卡层的第三个视角：片内 MTE 数据搬运拓扑（GM → MTE2 → L1/UB → MTE1 → L0 → Cube → FixPipe → MTE3 → GM）。
+       DP.vtab = 'mte' 时替掉 detailFrame，工具条「片内 MTE」进、3D / 顶视 出；数据来自 data-movement-model.js -->
+  <div id="mteStage" class="stage-frame is-hidden mte-stage" role="img" aria-label="片内 MTE 数据搬运拓扑：GM / L1 / UB / L0A·L0B·L0C 与 MTE1·MTE2·MTE3·Cube·Vector·FixPipe，含同步边与瓶颈时序"></div>
 
   <div class="screen-header" id="screenHeader">
     <header id="topbar" class="topbar is-hidden">
@@ -113,10 +116,13 @@
     <button type="button" data-screen-panel="right" aria-expanded="false" aria-controls="dataCol">数据卡</button>
   </nav>
 
-  <script src="./hw-glyphs-v2.js?v=10.34.0"></script>
-  <script src="./hw-icons.js?v=10.34.0"></script>
-  <script src="./ep-copper.js?v=10.34.0"></script>
+  <script src="./hw-glyphs-v2.js?v=10.37.0"></script>
+  <script src="./hw-icons.js?v=10.37.0"></script>
+  <script src="./ep-copper.js?v=10.37.0"></script>
+  <script src="./data-movement-model.js?v=10.37.0"></script>
+  <script src="./urma-layer.js?v=10.37.0"></script>
+  <script src="./mte-stage.js?v=10.37.0"></script>
   <script src="./vendor/swimlane-task/pattern.js"></script>
-  <script src="./pattern.js?v=10.34.0"></script>
+  <script src="./pattern.js?v=10.37.0"></script>
 </body>
 </html>

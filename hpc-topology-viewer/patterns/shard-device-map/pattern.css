@@ -1639,3 +1639,142 @@ body.is-compact #leftCard > * + .gcard { margin-top: 6px; }
 .board-stage .device-active { opacity: 1; }
 /* 路由失衡等告警场景保留状态色优先 */
 .board-stage svg.st-ep .b-fan.is-hot { stroke: #FAB219 !important; }
+
+/* ── URMA 逻辑访问面（urma-layer.js 画进 physStage / boardStage 的 svg）──────────────
+   与物理布线分开一层：物理线说明「哪些口连得通」，这一层只画当前算子实际活跃的
+   Rank → Endpoint → Link → Remote GM。铜色沿用 ep-copper 的 EP 选中链路材质；
+   跨板的那几根用虚线（配置拓扑，非实测路径），板内实线。字号 / 线宽跟其它画布标签
+   同一套写法（--zfs 由缩放样式表抵掉、calc(px / var(--zk)) 保屏幕宽度）。 */
+.urma-layer { pointer-events: none; }
+.urma-layer .urma-link { fill: none; stroke: #B97B54; stroke-width: calc(1.4px / var(--zk, 1)); stroke-opacity: .9; stroke-dasharray: 5 3; pointer-events: stroke; cursor: pointer; }
+.urma-layer .urma-link.is-near { stroke-dasharray: none; }
+.urma-layer .urma-link.is-warn { stroke: var(--warn); stroke-opacity: .95; }
+.urma-layer .urma-link:hover { stroke: #D8A381; stroke-opacity: 1; }
+.urma-layer .urma-end { fill: #C58B65; stroke: #111111; stroke-width: calc(.8px / var(--zk, 1)); pointer-events: none; }
+.urma-layer .urma-end.is-near { fill: #D8A381; }
+.urma-layer .urma-leader { stroke: #B97B54; stroke-width: calc(.8px / var(--zk, 1)); fill: none; stroke-opacity: .8; }
+.urma-layer .urma-lbl { --zfs: 9; font-size: 9px; fill: #D8A381; paint-order: stroke fill; stroke: #111111; stroke-width: calc(2.4px / var(--zk, 1)); stroke-linejoin: round; }
+.urma-layer .urma-lbl.is-local { fill: #D8A381; }
+.urma-layer .urma-lbl.is-far { fill: #C58B65; }
+.urma-layer .urma-lbl.is-target { pointer-events: none; }
+.urma-layer .urma-ring { fill: none; stroke: #FFFFFF; stroke-width: calc(1.2px / var(--zk, 1)); }
+.urma-layer .urma-cfg-dot { fill-opacity: .85; stroke: #111111; stroke-width: calc(.8px / var(--zk, 1)); pointer-events: none; }
+.urma-layer .urma-cfg { fill: none; stroke-width: calc(.9px / var(--zk, 1)); stroke-opacity: .55; stroke-dasharray: 2 4; pointer-events: stroke; cursor: pointer; }
+.urma-layer .urma-cfg:hover { stroke-opacity: .9; }
+.urma-layer .urma-cfg-lbl { --zfs: 8; font-size: 8px; fill-opacity: .8; paint-order: stroke fill; stroke: #111111; stroke-width: calc(2px / var(--zk, 1)); stroke-linejoin: round; pointer-events: none; }
+.urma-layer .urma-foot { --zfs: 9; font-size: 9px; fill: #7A7A7A; }
+/* 底牌：9px 的字压在一整片板框与出线上读不出来，给一块暗底 + 铜色细边（和卡片同一套材质，不用新颜色） */
+.urma-layer .urma-plate rect { fill: #121212; fill-opacity: .92; stroke: #3A3A3A; stroke-width: calc(.8px / var(--zk, 1)); }
+.urma-layer .urma-plate text { font-size: 9px; fill: #D8A381; }
+/* URMA 层打开时物理线让位：这一屏要读的是「谁在跟谁传」，不是「哪些口连着」。
+   只压板视图那几十根 b-mesh / b-fan：集群层的 .p-links 是几千根，给整组挂 opacity 会让浏览器
+   把这一大坨单独合成一层，缩放时明显掉帧——那一层改用格子本身已退后的灰度来让位。 */
+body.st-urma .b-mesh, body.st-urma .b-fan { opacity: .34; }
+body.st-urma .b-mesh.is-hot, body.st-urma .b-fan.is-hot { opacity: .85; }
+body.st-urma .phys-stage .p-npu:not(.is-sel):not(.g-ep) { opacity: .42; }
+body.st-urma .board-stage .b-npug:not(.is-selected) { opacity: .35; }
+
+/* ── 片内 MTE 数据搬运拓扑（mte-stage.js）────────────────────────────────────────
+   单卡层的第三个视角：右进左出（GM 在右、片内在左），底部一条通道时序。
+   颜色仍然只表示状态：默认白 / 灰，铜色只给「在搬的那条路」，瓶颈段用琥珀，
+   超容红留给容量本身（UB > 90%）。所有字号用 px（这一层不缩放）。 */
+.mte-stage { overflow: auto; padding: 62px 300px 88px 320px; }   /* 让开左卡（24+288）、右列数据卡（272+16）与底部工具条：这一层不铺到它们底下 */
+/* 片内 MTE 这一屏的左列内容（模型 / 切分 / 落位）在头部与面包屑里都有，左卡让位给画布：
+   多出来的 290px 全部给拓扑，1280 宽的设计稿因此按接近 1:1 铺开（正文 12px 才读得清） */
+body.mte-view .side-left { display: none !important; }
+body.mte-view .mte-stage { padding-left: 24px; }
+.mte-stage .mte-hd { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; max-width: 1280px; margin: 0 auto; padding: 20px 0 6px; }
+.mte-stage .mte-hd-l { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.mte-stage .mte-hd-l b { font-size: 15px; font-weight: 600; letter-spacing: .01em; }
+.mte-stage .mte-hd-sub { font-size: 11px; color: #8A8A8A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mte-stage .mte-hd-r { display: flex; align-items: center; gap: 10px; flex: none; }
+.mte-stage .mte-scen { display: flex; gap: 2px; padding: 2px; border-radius: 999px; background: rgba(255, 255, 255, .04); }
+.mte-stage .mte-sb { height: 26px; padding: 0 10px; border: 0; border-radius: 999px; background: transparent; color: #A0A0A0; font: inherit; font-size: 11px; cursor: pointer; white-space: nowrap; }
+.mte-stage .mte-sb:hover { color: #E8E8E8; background: rgba(255, 255, 255, .06); }
+.mte-stage .mte-sb.is-on { background: rgba(255, 255, 255, .10); color: #FFFFFF; }
+.mte-stage .mte-ev { font-size: 10px; color: #A8A8A8; border: 1px solid rgba(255, 255, 255, .10); border-radius: 999px; padding: 4px 9px; white-space: nowrap; }
+.mte-stage .mte-wrap { max-width: 1280px; margin: 0 auto; padding-bottom: 18px; }
+.mte-stage .mte-svg { display: block; width: 100%; height: auto; max-height: calc(100vh - 268px); }   /* 抬头 + 面包屑 + 底部工具条都要让出来，否则时序那一条压在工具条底下 */
+.mte-stage .mte-svg text { font-family: var(--mono); fill: #C8C8C8; }
+.mte-stage .mte-zone { font-size: 11px; fill: #7A7A7A; letter-spacing: .04em; }
+.mte-stage .mte-zone-r { text-anchor: end; }
+.mte-stage .mte-chip { fill: #141414; stroke: #2E2E2E; stroke-width: 1; }
+.mte-stage .mte-node > rect { fill: #1A1A1A; stroke: #3A3A3A; stroke-width: 1; }
+.mte-stage .mte-node { cursor: pointer; }
+.mte-stage .mte-node:hover > rect { stroke: #6E6E6E; fill: #1F1F1F; }
+.mte-stage .mte-node.is-pick > rect { stroke: #E8E8E8; }
+.mte-stage .mte-node.is-ub > rect { stroke: #4A4A4A; }
+.mte-stage .mte-node > text.mte-l { font-size: 13px; fill: #E8E8E8; }
+.mte-stage .mte-node > text.mte-sub { font-size: 10.5px; fill: #8A8A8A; }
+.mte-stage .mte-node > text.is-warn, .mte-stage .mte-sub.is-warn { fill: var(--warn); }
+.mte-stage .mte-ubbar { fill: rgba(255, 255, 255, .07); }
+.mte-stage .mte-ubfill { fill: #9A9A9A; }
+.mte-stage .mte-ubfill.is-warn { fill: var(--warn); }
+.mte-stage .mte-tensor > rect { fill: rgba(185, 123, 84, .22); stroke: #9F623F; stroke-width: .8; }
+.mte-stage .mte-tensor > text { font-size: 8.5px; fill: #D8A381; }
+.mte-stage .mte-tensor:hover > rect { fill: rgba(185, 123, 84, .4); }
+.mte-stage .mte-tensor.is-pick > rect { stroke: #D8A381; stroke-width: 1.4; }
+.mte-stage .mte-flow { fill: none; }
+.mte-stage .mte-flows .mte-flow { stroke: #6E6E6E; stroke-width: 1.2; }
+.mte-stage .mte-flows .mte-flow.is-hot { stroke: #C58B65; stroke-width: 1.8; }
+.mte-stage .mte-flows .mte-flow.is-copper { stroke: #B97B54; stroke-width: 2; }
+.mte-stage .mte-flows .mte-flow.is-return { stroke: #9F623F; }
+.mte-stage .mte-flow-l { font-size: 10px; fill: #B97B54; }
+.mte-stage .mte-sync path { fill: none; stroke: #6E6E6E; stroke-width: 1; stroke-dasharray: 4 3; }
+.mte-stage .mte-sync text { font-size: 10px; fill: #8A8A8A; }
+.mte-stage .mte-sync rect { fill: #161616; stroke: #333; }
+.mte-stage .mte-sync.is-stall path { stroke: var(--warn); stroke-dasharray: none; }
+.mte-stage .mte-sync.is-stall text { fill: var(--warn); }
+.mte-stage .mte-sync.is-stall rect { stroke: #5A4418; }
+.mte-stage .mte-eng { cursor: pointer; }
+.mte-stage .mte-eng > rect { fill: #1D1D1D; stroke: #4A4A4A; stroke-width: 1; }
+.mte-stage .mte-eng:hover > rect { stroke: #8A8A8A; }
+.mte-stage .mte-eng.is-pick > rect { stroke: #E8E8E8; }
+.mte-stage .mte-eng.is-stall > rect { stroke: var(--warn); }
+.mte-stage .mte-eng-n { font-size: 13px; fill: #E8E8E8; font-weight: 600; }
+.mte-stage .mte-eng-s { font-size: 10px; fill: #8A8A8A; }
+.mte-stage .mte-eng.is-stall .mte-eng-s { fill: var(--warn); }
+.mte-stage .mte-eng-sm text { font-size: 9.5px; }
+.mte-stage .mte-gm > rect { fill: #181818; stroke: #3E3E3E; stroke-width: 1; }
+.mte-stage .mte-gm > line { stroke: rgba(255, 255, 255, .10); stroke-width: 1; }
+.mte-stage .mte-gm text.mte-l { font-size: 12px; fill: #E8E8E8; }
+.mte-stage .mte-gm text.mte-sub { font-size: 10px; fill: #8A8A8A; }
+.mte-stage .mte-tl .mte-grid { stroke: rgba(255, 255, 255, .07); stroke-width: 1; }
+.mte-stage .mte-tl .mte-tl-l { font-size: 10.5px; fill: #8A8A8A; text-anchor: end; }
+.mte-stage .mte-ev > rect { fill: rgba(255, 255, 255, .16); stroke: none; }
+.mte-stage .mte-ev > text { font-size: 10px; fill: #C8C8C8; }
+.mte-stage .mte-ev.is-warn > rect { fill: rgba(250, 178, 25, .30); }
+.mte-stage .mte-ev.is-bn > rect { fill: rgba(250, 178, 25, .55); }
+.mte-stage .mte-ev.is-bn > text { fill: #111111; }
+.mte-stage .mte-ev:hover > rect { fill: rgba(255, 255, 255, .30); }
+.mte-stage .mte-bn > rect { fill: rgba(250, 178, 25, .06); stroke: rgba(250, 178, 25, .28); }
+.mte-stage .mte-bn-t { font-size: 10.5px; fill: #D6B77B; }
+
+body.st-urma .dock [data-dv="lnk"] .dv-b.is-on { color: #D8A381; }
+
+/* ── 泳道下半：选中那张卡的 L3 / L4 时序（与片内 MTE 页同一份 trace）── */
+.sw-trace { margin: 10px 0 2px; padding: 10px 0 0; border-top: 1px solid rgba(255, 255, 255, .07); }
+.sw-trace:empty { display: none; }
+.sw-tr-hd { display: flex; align-items: center; gap: 10px; font-size: 10px; color: #8A8A8A; margin: 0 2px 7px; }
+.sw-tr-hd b { font-size: 11px; font-weight: 600; color: #E8E8E8; }
+.sw-tr-hd .sw-tr-kv { color: #B8B8B8; }
+.sw-tr-hd .sw-tr-go { margin-left: auto; display: flex; gap: 4px; }
+/* 与页里其它按钮同一套：无线框、浅底胶囊（见 dock 的 .dv-b / rank 卡的 .brief-cta） */
+.sw-tr-hd .sw-tr-go button { height: 22px; padding: 0 10px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, .07); color: #C8C8C8; font: inherit; font-size: 10px; cursor: pointer; }
+.sw-tr-hd .sw-tr-go button:hover { background: rgba(255, 255, 255, .13); color: #FFFFFF; }
+.sw-tr-r { display: flex; align-items: center; gap: 8px; height: 20px; }
+.sw-tr-l { width: 56px; flex: none; font-size: 9.5px; color: #8A8A8A; display: flex; align-items: baseline; gap: 4px; }
+.sw-tr-l em { font-style: normal; font-size: 8.5px; color: #5E5E5E; }
+.sw-tr-t { position: relative; flex: 1; height: 12px; border-radius: 3px; background: rgba(255, 255, 255, .04); }
+.sw-tr-b { position: absolute; top: 0; height: 12px; border-radius: 3px; background: #5C5C5C; overflow: hidden; text-indent: 4px; font-style: normal; font-size: 8.5px; line-height: 12px; color: #111111; white-space: nowrap; }
+.sw-tr-b.is-warn { background: var(--warn); }
+.sw-tr-b:hover { filter: brightness(1.25); }
+.dcard .dc-warn, .dc-r .dc-warn { color: var(--warn); }
+/* 片内 MTE 页：小屏（卡片变成抽屉）时把让位收回来 */
+@media (max-width: 1280px) { .mte-stage { padding: 58px 16px 0 300px; } }
+@media (max-width: 1024px) { .mte-stage { padding: 56px 16px 0; } }
+@media (max-width: 760px) { .mte-stage { padding: 52px 10px 0; } .mte-stage .mte-hd { flex-wrap: wrap; gap: 8px; } .mte-stage .mte-hd-sub { display: none; } }
+
+/* 卡片里的「跳层」按钮：按钮本体用页里已有的 .brief-cta（实底胶囊、无线框），这里只管排一行与说明字 */
+.dc-jump-row { display: flex; gap: 6px; margin: 2px 0 8px; }
+.dc-jump-row .brief-cta { flex: 1; margin: 0; }

@@ -152,11 +152,22 @@
      卡会飞出画面、整屏空白），所以不开放；老链接 cam=front|side 退回 3D。 */
   /* 单卡层：机位、通信连线总闸与逐维开关（commk3=tp,ep… 只列开着的）、兄弟 rank 显示档
      （sibs=on 展开，缺省 ghost 隐约——超大集群里兄弟可能上百张，默认不全放） */
-  var DV = { vtab: qs.get('cam') === 'top' ? 'top' : '3d', comm: qs.get('comm3') === '1',
+  var DV = { vtab: /^(top|mte)$/.test(qs.get('cam') || '') ? qs.get('cam') : '3d', comm: qs.get('comm3') === '1',
     commk: (function () { var o = {}, h = qs.has('commk3') ? String(qs.get('commk3')).split(',') : null; ['tp', 'cp', 'ep', 'pp', 'dp'].forEach(function (k) { o[k] = !h || h.indexOf(k) >= 0; }); return o; })(),
     sibs: qs.get('sibs') === 'on' ? 'on' : 'ghost',
     /* 单卡里画什么：显存板（mem）/ 整网里这张卡拿走哪一片（net）/ 逐层算子块（comp） */
     rv: qs.get('rv3') === 'net' || qs.get('rv3') === 'comp' ? qs.get('rv3') : 'mem' };
+  /* ── 10.35 逻辑层与片内视角的宿主状态（反馈「我理解核心是 mte 拓扑和 urma 拓扑，以及和多级泳道的映射关系」）──
+     LAYER    板 / 集群视图画哪一层：物理布线 phys（默认）｜URMA 逻辑访问面 urma。两层分开而不是叠在一起：
+              物理线回答「哪些口连得通」，URMA 层回答「这一次算子实际在谁和谁之间搬了多少」；
+     TRACE_SCEN 样例用例 A–D（远端慢 / 本地搬运慢 / 计算空转 / 写回堵），URMA 层、单卡 MTE 页、右列卡、泳道读同一份，
+              切一处四处一起变（不然四个视图各说各的，比不联动更糟）；
+     MTE_PICK 片内 MTE 页上点选的引擎 / 存储 / tensor，只影响高亮与右列卡。
+     三个都是 URL 即状态：?layer=urma&scen=B&cam=mte。 */
+  var LAYER = qs.get('layer') === 'urma' ? 'urma' : 'phys';
+  var TRACE_SCEN = /^[ABCD]$/.test(qs.get('scen') || '') ? qs.get('scen') : 'A';
+  var MTE_PICK = null;
+  var mteStage = document.getElementById('mteStage');
   /* ?obj 下标按这一维的组数折回（10.29 调整：?obj=tp:9 在 TP=4 时原样收下，没有一组被点亮、4096 张全退后，像是画面坏了）；只有一组的维当作无 */
   var OBJ = (function () { var m = /^(tp|cp|ep|dp|pp):(\d+)$/.exec(qs.get('obj') || ''), n = m ? objSize(m[1]) : 0, o = m && n > 1 ? { dim: m[1], idx: +m[2] % n } : { dim: null, idx: 0 };
     if (qs.has('obj') && (o.dim ? o.dim + ':' + o.idx : '') !== qs.get('obj')) { var u = new URLSearchParams(location.search); if (o.dim) u.set('obj', o.dim + ':' + o.idx); else u.delete('obj'); history.replaceState(null, '', location.pathname + (u.toString() ? '?' + u.toString() : '') + location.hash); }   // 地址跟着改成折回后的那一组
@@ -516,6 +527,33 @@
     for (i = 0; i < PS.pp; i++) g.pp.push(rankOfCoord({ tp: c.tp, cp: c.cp, dp: c.dp, pp: i }));
     return g;
   }
+  /* ── 跨视图样例轨迹（data-movement-model.js）────────────────────────────────
+     一处算、四处用：板 / 集群的 URMA 逻辑层、单卡 MTE 页、右列数据卡、泳道。同一 rank + 同一用例缓存一份，
+     同一屏上不会出现两个页面说不同的话。mapping_type / confidence 也跟着记录走：拓扑是 configured，
+     耗时和带宽是 demo-model（页面上标 sample），真实 profiler 接进来只换 PtoDataMovement 的数据源。 */
+  var traceCache = {};
+  function hwProfileId() { var q = qs.get('hw'); return q === 'ascend910' || q === 'a2a3' ? q : 'ascend950'; }
+  function dmCtx(r) {
+    var p = physOf(r), c = coordOfRank(r), m = lastCluster && lastCluster.model;
+    return {
+      rank: r, world: world, tp: PS.tp, cp: PS.cp, dp: PS.dp, ep: PS.ep, pp: c.pp,
+      peers: epMembers(r), board: p.board, pod: p.pod, sp: p.sp, slot: p.slot, physOf: physOf,
+      layers: m ? m.layers : 61, profile: hwProfileId()
+    };
+  }
+  function dmTrace(r) {
+    if (r == null || !window.PtoDataMovement) return null;
+    var sig = [PS.tp, PS.cp, PS.pp, PS.dp, PS.ep, hwProfileId()].join('x'), k = r + '|' + TRACE_SCEN + '|' + sig;
+    if (!traceCache[k]) traceCache[k] = window.PtoDataMovement.trace(dmCtx(r), TRACE_SCEN);
+    return traceCache[k];
+  }
+  function dmReset() { traceCache = {}; }
+  function setScenario(id) {
+    if (!/^[ABCD]$/.test(id || '')) return;
+    TRACE_SCEN = id; setQS('scen', id === 'A' ? '' : id);
+    MTE_PICK = null;
+    renderMteStage(); renderDataCards(); renderSwim(); syncUrmaLayer();
+  }
   /* 10.17 术语：SuperPoD 一律 SuperPoD——「SP」在 Network Graph 里是序列并行（Sequence Parallel），同一个缩写不能指两件事 */
   var LINK_LEVELS = ['Board', 'Rack', 'SuperPoD', 'Cross-SuperPoD'];   // 10.29 第二级界面上叫 Rack（机柜，8 块 Board · 64 NPU）：原来写 POD，业内 POD 指更大的一组机柜（反馈「这个是一个板吗还是一个机柜呀」）；代码里的变量仍叫 pod
   /* 同一套四级闭合的中文名（板内 / Rack / SuperPoD / 跨 SuperPoD），连线悬停与右卡的通信组两处共用：
@@ -636,8 +674,12 @@
   function renderDockViews() {
     var el = document.getElementById('dockViews'); if (!el) return;
     var t3 = document.body.classList.contains('t3'), h = '';
-    if (t3) h = dvSeg('npu', [['3d', '3D'], ['top', '顶视']], DV.vtab, 'NPU');
-    else h = dvSeg('clu', [['flat', '平面'], ['iso', '2.5D'], ['3d', '3D']], CV, 'Cluster');
+    /* 单卡层三个视角并列：3D / 顶视 是矩阵本体的机位，片内 MTE 是本页自己的第三张图（换台到 #mteStage） */
+    if (t3) h = dvSeg('npu', [['3d', '3D'], ['top', '顶视'], ['mte', '片内 MTE']], DV.vtab, 'NPU');
+    /* 板 / 集群层：物理布线 | URMA 逻辑访问面。分成两个视角而不是叠层开关——同一根线在两个视角里
+       表达的是两件事（「连得通」/「这次真的在传」），叠在一起读者会当成一条 */
+    else h = dvSeg('clu', [['flat', '平面'], ['iso', '2.5D'], ['3d', '3D']], CV, 'Cluster')
+      + '<i class="dv-sep"></i>' + dvSeg('lnk', [['phys', '物理'], ['urma', 'URMA']], LAYER, 'Topology');
     if (drawerOpen === 'rubik' && !t3) {
       var al = CUBE_MODES[CUBE.mode][1];
       h += (h ? '<i class="dv-sep"></i>' : '') + '<span class="dv-lbl">Logical Cube</span>'
@@ -646,6 +688,78 @@
         + (CUBE.menu ? '<span class="dv-menu">' + CUBE_MODES.map(function (m, i) { return '<button type="button" class="dv-b' + (i === CUBE.mode ? ' is-on' : '') + '" data-dv="cube-mode" data-v="' + i + '">' + m[0] + '</button>'; }).join('') + '</span>' : '') + '</span>';
     }
     el.innerHTML = h; el.classList.toggle('is-empty', !h);
+  }
+  /* ── 10.35 逻辑层切换：物理布线 ↔ URMA 逻辑访问面 ──────────────────────────
+     物理图不重画（它是「可达」的底图），只在它上面加 / 收一层 urma-layer：选中一颗 NPU 时，
+     URMA 层只铺当前 EP Token Dispatch 实际活跃的 Rank → Endpoint → Link → Remote GM，
+     别的线保持原样、整张图退一档（body.st-urma）。没选中时给一句提示，不假装有流量。 */
+  function setLayer(v) {
+    LAYER = v === 'urma' ? 'urma' : 'phys';
+    setQS('layer', LAYER === 'urma' ? 'urma' : '');
+    renderDockViews(); physApplySelection(); renderDataCards();
+  }
+  var urmaDrawn = false, urmaSig = '';
+  /* 铺 / 撤 URMA 叠层。这一层只在「选中、层、板、用例、硬件档」这几个输入变了才需要重画：
+     每铺一次都要对十几颗格子 getBBox（强制回流），所以先把输入串成一个签名，
+     缩放、换标注、换数据卡这类同一次交互里的顺带调用直接返回。 */
+  function syncUrmaLayer() {
+    var on = LAYER === 'urma';
+    document.body.classList.toggle('st-urma', on);
+    var stg = level === 'board' && curBoard != null ? boardStage : physStage;
+    if (!on) {
+      if (urmaDrawn) {
+        [physStage, boardStage].forEach(function (st) { st.querySelectorAll('.urma-layer').forEach(function (n) { n.remove(); }); });
+        urmaDrawn = false; urmaSig = '';
+      }
+      return;
+    }
+    if (curSel == null) return;   // 没选中就不画：这一层不假装有流量，也不弹提示
+    var tr = dmTrace(curSel);
+    if (!tr || !window.PtoUrmaLayer) return;
+    var sig = [curSel, level, curBoard, TRACE_SCEN, hwProfileId(), stg.id].join('|');
+    if (urmaDrawn && sig === urmaSig) return;
+    [physStage, boardStage].forEach(function (st) { st.querySelectorAll('.urma-layer').forEach(function (n) { n.remove(); }); });
+    var svg = stg.querySelector('.zp-box svg'); if (!svg) { urmaDrawn = false; return; }
+    /* 集群图的图元都在 .iso-g 里（2.5D 的投影也写在这一层），叠层必须挂进同一个坐标系；
+       板视图没有投影组，直接挂 svg 根 */
+    var mount = stg === physStage ? (svg.querySelector('.iso-g') || svg) : svg;
+    window.PtoUrmaLayer.draw(mount, svg, {
+      selected: curSel, trace: tr, profile: tr.profile, mode: stg === boardStage ? 'board' : 'cluster',
+      fmtBytes: window.PtoDataMovement.fmtBytes,
+      pos: function (r) {
+        var el9 = stg.querySelector('.p-npu[data-rank="' + r + '"]'); if (!el9) return null;
+        var b; try { b = el9.getBBox(); } catch (e) { return null; }
+        return { x: b.x, y: b.y, w: b.width, h: b.height };
+      },
+      groups: commGroups(curSel), boardOf: function (r9) { return physOf(r9).board; },
+      levelOf: function (r9) { return levelBetween(curSel, r9); },
+      onPick: function (r9) { if (r9 !== curSel) showTier2(r9, coordLine(r9)); }
+    });
+    urmaDrawn = true; urmaSig = sig;
+  }
+  /* 片内 MTE 页：单卡层的第三个视角（数据来自同一份 trace，切机位不换数据） */
+  function renderMteStage() {
+    if (!mteStage || tier !== 3 || curSel == null || DV.vtab !== 'mte') return;
+    if (!window.PtoMteStage) { mteStage.innerHTML = '<div class="mte-wait">片内 MTE 视图未加载</div>'; return; }
+    window.PtoMteStage.render(mteStage, {
+      trace: dmTrace(curSel), pick: MTE_PICK, coord: coordLine(curSel),
+      onScenario: setScenario,
+      onPick: function (kind, id) {
+        MTE_PICK = MTE_PICK && MTE_PICK.kind === kind && MTE_PICK.id === id ? null : { kind: kind, id: id };
+        renderMteStage(); renderDataCards();
+      }
+    });
+  }
+  /* 单卡层换视角：3D / 顶视 走引擎（贴 pto:zoom / 换地址），片内 MTE 走本页的 #mteStage。
+     引擎那一边只是藏起来、不卸载——切回 3D 不用再等 1.4 万行重新首渲 */
+  function npuViewChanged() {
+    if (tier !== 3) { renderDockViews(); return; }
+    if (DV.vtab === 'mte') { renderMteStage(); showStage(mteStage); renderCrumb(); return; }
+    /* 回 3D / 顶视：引擎就绪就直接显出来（它一直在后台预载）；没就绪就等它报 pto:tier=3 再淡入 */
+    if (detailReady && detailSrc === matrixSrcFor(curSel)) { showStage(detailFrame); pauseDetail(false); renderCrumb(); return; }
+    detailReady = false; document.body.classList.add('is-loading');
+    clearTimeout(detailRevealT); detailRevealT = setTimeout(revealDetail, 5000);
+    refreshDetail(true); scheduleReveal();
   }
   /* ── 10.27 集群 2.5D / 3D = 硬件图元库 的立体图元（反馈「用我做的一系列 node 里的节点」「2D 和 2.5D/3D 要保持一致」）──────
      平面图用的是那个库 icon-defs.js 的 2D 图元，立体用同一提交的 entity-builders.js（engine/hw3d），颜色两边都照搬图元库原色。
@@ -993,9 +1107,13 @@
       + '</g>';
   }
   function showRelations(b) {
-    if (b === relBoard) return;
+    var svgEl0 = physStage.querySelector('.zp-box svg');
+    /* 缓存的是「这块板的关系已经画好了」，不是「这块板」本身：换预置 / 换世界时整张 svg 被重建，
+       旧节点随 svg 一起没了，而 relBoard 还等于这个板号——只按板号提前返回，之后在这块板上划来划去
+       就再也画不出关系层（同一块板、同一个 b，条件永远成立）。所以这里多问一句「那一层还在不在」。 */
+    if (b === relBoard && svgEl0 && svgEl0.querySelector('g.rel')) return;
     relBoard = b;
-    var svgEl = physStage.querySelector('.zp-box svg'); if (!svgEl) return;
+    var svgEl = svgEl0; if (!svgEl) return;
     var old = svgEl.querySelector('g.rel'); if (old) old.remove();
     if (b == null) return;
     var tmp = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -1109,6 +1227,7 @@
   function renderPhys() {
     if (physBuilt) return;
     physStage.innerHTML = '<div class="zp-box">' + svgTips(buildPhysSvg()) + '</div>';
+    relBoard = null;   // 整张图重建了，关系层跟着 svg 一起没了，缓存也要清（见 showRelations 的说明）
     isoApply();
     podDetailDone = {};
     physBuilt = true;
@@ -1204,6 +1323,8 @@
       el.classList.toggle('al-warn', al9 && AH.sev === 'warn'); el.classList.toggle('al-crit', al9 && AH.sev === 'crit');
     });
     physStage.querySelectorAll('.p-sp').forEach(function (el) { el.classList.toggle('is-on', here != null && +el.getAttribute('data-sp') === here.sp); });
+    if (LAYER === 'urma') syncUrmaLayer();   // 逻辑层跟着同一次选中 / 换板 / 换层重铺（物理层不动）
+    if (tier === 3 && DV.vtab === 'mte') renderMteStage();   // 片内 MTE 页跟着换选中重画（同一份 trace）
     hwSync();   // 10.27：立体跟着同一次选中 / 聚焦变化（读的就是上面刚写好的格子 class）
   }
   /* 选中一颗 NPU 时它那 7 根 fullmesh 的层距要一致（反馈「间距不一致」）：全局排层时这 7 根散在不同层、间隔忽大忽小。
@@ -1794,8 +1915,14 @@
       var sp = 24 * st.k; while (sp >= 40) sp /= 2; while (sp < 20) sp *= 2;
       var bx = ((st.tx % sp) + sp) % sp, by = ((st.ty % sp) + sp) % sp;
       stage.style.setProperty('--dot-s', sp.toFixed(2) + 'px'); stage.style.setProperty('--dot-x', bx.toFixed(1) + 'px'); stage.style.setProperty('--dot-y', by.toFixed(1) + 'px');
+      /* 缩放倍数也给到 CSS：黄铜覆盖层（ep-copper.js 写的是行内 stroke-width）靠它折算成屏幕像素，
+         否则放大到 4× 以上，那几根线会跟着画布一起变粗，成了横穿画面的「大白管」 */
+      stage.style.setProperty('--zk2', st.k.toFixed(3));
       clearTimeout(strokeT);
-      if (st.gesture) strokeT = setTimeout(function () { st.gesture = false; setZoomStroke(stage, st.k); if (stage === physStage) { ensurePodDetail(st); if (curSel != null) markSelFrame(stage); } }, 120);
+      if (st.gesture) strokeT = setTimeout(function () {
+        st.gesture = false; setZoomStroke(stage, st.k);
+        if (stage === physStage) { ensurePodDetail(st); if (curSel != null) markSelFrame(stage); }
+      }, 120);
       else setZoomStroke(stage, st.k);
       /* 飞行途中细节档取起止两端里较低的那一档：拉远一起飞就换成轻的画法（逐帧画的是轻图），推近则保持轻的画法到落地再加细节。
          中途不切档——切一次就是四万个图元重算样式 */
@@ -1932,7 +2059,9 @@
   var DRAWER_POS = { netgraph: 'bottom', swimlane: 'bottom', rubik: 'right', hier: 'right' };
   var PANEL_W0 = { rubik: 0.4, hier: 372 };
   /* 下方面板各自的默认高度：泳道只有几条道，矮一点；整网图要看层结构，高一点 */
-  var PANEL_H0 = { swimlane: 270, netgraph: 0.46 };
+  /* 10.35：泳道下面多了一条「这一段里数据在搬什么」的 L3/L4 时序（swTraceHtml），270 只够铺上面那几条道，
+     选中一张卡后那一条会被挤到折叠线以下——默认高度加 102（4 行 × 20 + 抬头 + 分隔）。读者自己拖过的高度仍优先。 */
+  var PANEL_H0 = { swimlane: 404, netgraph: 0.46 };
   var drawerOpen = null;
   function openDrawer(key) {
     ['at-left', 'at-right', 'at-bottom'].forEach(function (c) { drawer.classList.remove(c); });
@@ -2027,7 +2156,8 @@
     if (dv9) {
       var k9 = dv9.getAttribute('data-dv'), v9 = dv9.getAttribute('data-v');
       if (k9 === 'clu') setCV(v9);
-      else if (k9 === 'npu') { if (DV.vtab !== v9) { DV.vtab = v9; setQS('cam', v9 === '3d' ? '' : v9); refreshDetail(true); } }
+      else if (k9 === 'npu') { if (DV.vtab !== v9) { DV.vtab = v9; setQS('cam', v9 === '3d' ? '' : v9); npuViewChanged(); } }
+      else if (k9 === 'lnk') setLayer(v9);
       else if (k9 === 'cube') { CUBE.view = +v9; CUBE.menu = false; cubeCmd('view', +v9); }
       else if (k9 === 'cube-menu') CUBE.menu = !CUBE.menu;
       else if (k9 === 'cube-mode') { CUBE.mode = +v9; CUBE.menu = false; if (CUBE_MODES[CUBE.mode][1].indexOf(CUBE.view) < 0) CUBE.view = 0; cubeCmd('mode', +v9); }
@@ -2035,8 +2165,8 @@
     }
     var b = ev.target.closest('[data-zoom]'); if (!b) return;
     var a = b.getAttribute('data-zoom');
-    /* NPU 页：画布是引擎的 3D 场景，缩放 / 复位转给它（引擎自己的缩放 HUD 已收起） */
-    if (document.body.classList.contains('t3')) { try { detailFrame.contentWindow.postMessage({ type: 'pto:zoom', v: a }, '*'); } catch (e) {} return; }
+    /* NPU 页：画布是引擎的 3D 场景，缩放 / 复位转给它（引擎自己的缩放 HUD 已收起）；片内 MTE 页不接缩放 */
+    if (tier === 3) { if (DV.vtab === 'mte') return; try { detailFrame.contentWindow.postMessage({ type: 'pto:zoom', v: a }, '*'); } catch (e) {} return; }
     if (hwOn()) {
       if (a === 'reset' && level !== 'board') { physZP.reset(false); hwSync(); }   // 10.29 同平面图的复位：取景的 POD / SuperPoD 一起作废，不然下一次同步镜头又飞回去
       /* 板层的复位 = 重新取景这块板（同平面板视图的「板镜头复位」）：10.29 调整，原来拉到整个集群、层级却还是 Board，下一次同步镜头又飞回板 */
@@ -2099,7 +2229,8 @@
     var bCr = mid === 'board' && curBoard != null ? curBoard : curSel != null ? physOf(curSel).board : null;
     if (bCr != null) parts.push(level === 'board' && curSel == null ? '<span class="cr is-cur">Board ' + bCr + '</span>' : '<button type="button" class="cr" data-cr="board" data-b="' + bCr + '">Board ' + bCr + '</button>');
     if (curSel != null) parts.push(tier === 3 ? '<button type="button" class="cr" data-cr="rank">rank ' + curSel + '</button>' : '<span class="cr is-cur">rank ' + curSel + '</span>');
-    if (tier === 3) parts.push('<span class="cr is-cur">NPU</span>');   // 10.17：「单卡」统一叫 NPU（同 4096 NPU、8 NPU + 2 CPU）
+    /* 10.35：第三档现在有「片内 MTE」这个视角，面包屑跟着视角改词，否则顶部写 NPU、画面里是片内搬运图 */
+    if (tier === 3) parts.push('<span class="cr is-cur">' + (DV.vtab === 'mte' ? '片内 MTE' : 'NPU') + '</span>');   // 10.17：「单卡」统一叫 NPU（同 4096 NPU、8 NPU + 2 CPU）
     crumbEl.innerHTML = parts.join('<i>/</i>');
     var sq9 = tier === 3 && curSel != null ? String(curSel) : '';
     if (sq9 !== selQS) { selQS = sq9; setQS('sel', sq9); }
@@ -2108,7 +2239,8 @@
     // 往下走了一级：新出现的那一段从左边滑进来；往回退不播
     if (parts.length > crumbN && !REDUCED) { var last9 = crumbEl.querySelector('.cr:last-child'); if (last9) last9.classList.add('cr-new'); }
     crumbN = parts.length;
-    document.body.classList.toggle('t3', tier === 3 && !detailFrame.classList.contains('is-hidden'));
+    document.body.classList.toggle('t3', tier === 3 && !(detailFrame.classList.contains('is-hidden') && mteStage && mteStage.classList.contains('is-hidden')));
+    document.body.classList.toggle('mte-view', tier === 3 && DV.vtab === 'mte');
     syncWarm();
     // 每一屏只留对这一屏有意义的东西（见 README「每一屏讲什么」）：板与单卡不看整个集群的段峰值、超容名单与故障复盘链
     document.body.classList.toggle('lv-board', level === 'board' && tier !== 3);
@@ -2173,7 +2305,17 @@
     if (ev.target.closest('[data-act="worst"]') && lastCluster && lastCluster.worst != null) { locateRank(lastCluster.worst); return; }
     if (ev.target.closest('[data-act="drill"]') && pendingMatrixSel != null) { showDetail(pendingMatrixSel); return; }
     if (ev.target.closest('[data-act="board"]') && curSel != null) { goBoard(physOf(curSel).board, true); return; }
-    if (ev.target.closest('[data-act="cmp-clear"]')) { BASE = null; renderDataCards(); return; }   // 改前 / 改后卡 10.20 起在左列
+    if (ev.target.closest('[data-act="cmp-clear"]')) { BASE = null; renderDataCards(); return; }
+    /* 片内 → 跨卡 / 时间线：同一颗卡换一层看，选中对象不变（curSel 不动，只换视图与叠层） */
+    if (ev.target.closest('[data-act="to-urma"]')) {
+      /* 片内 → 板：先把档位退到第二档（第三档的 detailFrame 还盖着），再让镜头飞到这块板；
+         叠层要等 boardStage 铺好才有得画，goBoard 收尾会走一次 physApplySelection → syncUrmaLayer */
+      setLayer('urma');
+      if (tier === 3) showTier2(curSel, coordLine(curSel));
+      if (level !== 'board') goBoard(physOf(curSel).board, true);
+      return;
+    }
+    if (ev.target.closest('[data-act="to-swim"]')) { openDrawer('swimlane'); return; }   // 改前 / 改后卡 10.20 起在左列
     var wr = ev.target.closest('[data-dact="sel"]'); if (wr) { locateRank(+wr.getAttribute('data-r')); return; }   // Peak rank：选中并放大到它的 Rack（同告警清单里那一行）
     // PP 段按钮：原地聚焦这一段（其余段压暗），再点一次取消；不再换到段视图（段视图已归档）
     var b = ev.target.closest('.pb'); if (!b) return;
@@ -2396,7 +2538,7 @@
     var p = new URLSearchParams(splitParams({
       embed: '1', theme: 'dark', zero: String(ZERO), fastcard: '1', solo: '1', memcards: '0', plate: '0', comm: DV.comm ? '1' : '0', solozoom: DV.sibs === 'on' ? '9' : '44',
       sibs: DV.sibs, clbl: '0', lstyle: 'flow', capln: 'reach', slabgap: '1', ggap: '1', notitle: '1', rankview: DV.rv, commk: ['tp', 'cp', 'ep', 'pp', 'dp'].filter(function (k) { return DV.commk[k]; }).join(','),
-      view: 'chain', card: '1', vtab: DV.vtab, sel: String(matrixSel),
+      view: 'chain', card: '1', vtab: DV.vtab === 'mte' ? '3d' : DV.vtab, sel: String(matrixSel),
       stitle: PS.modelName + ' / ' + TIER2_LABEL + ' / rank ' + matrixSel
     }));
     return engineSrc(ENG_3D, p);
@@ -2477,7 +2619,7 @@
   }
   var stageHideT = 0;
   function showStage(el) {
-    var all = [physStage, boardStage, detailFrame, hwFrame];
+    var all = [physStage, boardStage, detailFrame, hwFrame, mteStage];
     hideTip();
     clearTimeout(stageHideT);
     all.forEach(function (s9) { s9.classList.toggle('is-top', s9 === el); });
@@ -2607,12 +2749,23 @@
      否则隐藏 iframe 的首渲和选中动画抢同一条主线程，逐帧看就是 100–150ms 的连续长帧。
      真正下钻（showDetail）不等，直接装。 */
   var preloadT = 0;
+  /* 10.36：预载单卡页的等待从 650 ms 放到 1.2 s（反馈「整体有点卡顿」）。
+     单卡页是整个矩阵本体（1.4 万行），每换一次选中就换一次地址 —— 一次点击要背一整页的
+     解析与首渲，CPU profile 里那 3 s 的空转基本都在这儿。读者在集群里连点时，那些预载
+     十有八九用不上；停留 1.2 s（或滚轮 / 按下别的格子）才算「可能要看这一张」。
+     真下钻不受影响：showDetail 里的 loadDetail 是同步调的，骨架照旧先顶上。 */
+  var PRELOAD_DWELL = 1200;
+  function cancelPreload() { clearTimeout(preloadT); }
+  /* 还在浏览就别预载：滚轮缩放、按下另一颗、按 Esc 都算「人还在动」 */
+  document.addEventListener('wheel', cancelPreload, { passive: true });
+  document.addEventListener('pointerdown', cancelPreload, true);
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') cancelPreload(); });
   function preloadDetail(sel) {
     clearTimeout(preloadT);
     preloadT = setTimeout(function () {
       var go = function () { if (tier === 2 && curSel === sel) loadDetail(sel); };
-      if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 1200 }); else go();
-    }, 650);
+      if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 900 }); else go();
+    }, PRELOAD_DWELL);
   }
   function loadDetail(sel) {
     clearTimeout(preloadT);
@@ -2627,9 +2780,11 @@
     pauseDetail(true);   // 显出来之前再停一次：停的同时把还悬着的入场动画走到终态，淡入时画面已经是完整的
     /* 落地编排：壳（玻璃框）随淡入出现，里面的显存板先藏着；淡入走完、放开动画的那一刻，板自下而上逐档码上去 */
     cueDetail('stack');
-    showStage(detailFrame);
+    /* 10.35：片内 MTE 视角不换到引擎那一屏——同一档位、第三张图（引擎在后台继续预载，切回 3D 时已经在） */
+    if (DV.vtab === 'mte') { renderMteStage(); showStage(mteStage); }
+    else showStage(detailFrame);
     // 放开动画放到淡入走完之后：放开那一下 NPU 页整页重算样式、重绘，赶在淡入中间做就是一两帧空白
-    setTimeout(function () { if (tier === 3) pauseDetail(false); }, 360);
+    if (DV.vtab !== 'mte') setTimeout(function () { if (tier === 3) pauseDetail(false); }, 360);
     renderCrumb();
   }
   function showDetail(matrixSel) {
@@ -2643,7 +2798,9 @@
     if (focusPP == null) { focusPP = coordOfRank(matrixSel).pp; autoPP = true; }
     if (level !== 'card') backLevel = level;
     level = 'card';
-    loadDetail(matrixSel);
+    /* 片内 MTE 视角不需要矩阵本体：它是另一张图，进来时不去加载那 1.4 万行（切回 3D / 顶视时再装） */
+    if (DV.vtab === 'mte') { clearTimeout(preloadT); }
+    else loadDetail(matrixSel);
     if (engTier != null && (engTier !== 3 || engSel !== matrixSel)) {   // 地址没变、引擎却不在这张卡的 NPU 页：叫它回来，回报 tier 3 后照常等它静下来再淡入
       detailReady = false;
       try { detailFrame.contentWindow.postMessage({ type: 'pto:tier', tier: 3, sel: matrixSel }, '*'); } catch (e) {}
@@ -2654,6 +2811,7 @@
     openDrawer(null);
     if (detailReady) scheduleReveal();
     else { document.body.classList.add('is-loading'); clearTimeout(detailRevealT); detailRevealT = setTimeout(revealDetail, 5000); }
+    if (DV.vtab === 'mte') { clearTimeout(detailRevealT); document.body.classList.remove('is-loading'); revealDetail(); }   // 片内 MTE 不等引擎首渲（它自己的一张图，188 个图元）
     if (lastBrief && lastBrief.rank === matrixSel) renderBrief(lastBrief);
     else renderDrillInvite(matrixSel, pendingSubLine || coordLine(matrixSel), null, true);
     renderLeftCard(); renderCrumb();
@@ -3258,7 +3416,7 @@
     var fp = curSel != null ? coordOfRank(curSel).pp : focusPP, H = HEAD + P * RH + 2;
     var cv = drawerBody.querySelector('canvas.sw-cv');
     if (!cv) {
-      drawerBody.innerHTML = '<div class="sw-wrap"><canvas class="sw-cv"></canvas><div class="sw-legend"></div><div class="sw-tip" hidden></div></div>';
+      drawerBody.innerHTML = '<div class="sw-wrap"><canvas class="sw-cv"></canvas><div class="sw-legend"></div><div class="sw-tip" hidden></div><div class="sw-trace"></div></div>';
       cv = drawerBody.querySelector('canvas.sw-cv');
     }
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -3333,7 +3491,7 @@
     if (INF) { var mx = Math.round(X(S.prefillEnd)) + .5; ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,.35)';   /* 虚线一律改实线（10.12） */ ctx.beginPath(); ctx.moveTo(mx, HEAD - 6); ctx.lineTo(mx, H); ctx.stroke(); ctx.restore(); }
     // 分隔：对象列与时间轴之间一根竖线（工作台同款）
     ctx.strokeStyle = 'rgba(255,255,255,.10)'; ctx.beginPath(); ctx.moveTo(GUT - 6.5, 0); ctx.lineTo(GUT - 6.5, H); ctx.stroke();
-    swimGeo = { HEAD: HEAD, RH: RH, P: P, bars: bars, W: W };
+    swimGeo = { HEAD: HEAD, RH: RH, P: P, bars: bars, W: W, GUT: GUT };
     // 图例（工作台 .legend：色块 + 名称；前向 / 反向色块带 chevron 纹理）
     var busy = M * 3, idle = T - busy, lg = drawerBody.querySelector('.sw-legend');
     lg.innerHTML = (INF
@@ -3344,6 +3502,38 @@
         + '<span><i style="--legend-color:' + SW_COL.comm + '"></i>P2P</span><span><i style="--legend-color:' + SW_COL.dp + '"></i>DP AllReduce</span><span><i class="is-idle">›‹</i>Idle</span>'
         + '<span class="sw-kv">Bubble <b>' + pct(idle / busy) + '</b> · μb ' + M + '</span>')
       + '<em title="' + (INF ? 'prefill 一块按 3 格、decode 一个 token 过一段按 1 格：相对时长；TTFT/TPOT 取自盘古 Pro MoE 技术报告，只当量级参考' : '时间以一个 μb 的前向为 1、反向按 2 计：相对时长，不是实测') + '">' + (INF ? 'In-flight = PP' : 'Backward = 2× Forward') + '</em>';
+    renderSwTrace();
+  }
+  /* ── 10.35 泳道下半：选中那张卡的 URMA / MTE 时序（L3 · L4）────────────────────
+     上面那几条道是「哪一段在跑前向 / 反向」（L1 · L2），这里接一层「这一段里数据在搬什么」：
+     与单卡 MTE 页、板视图 URMA 层读同一份 trace（data-movement-model.js），用例 A–D 也同一份。
+     两根时间轴刻度不同（上面是 μb 格数，这里是 step 内 µs），所以单独画一条、不硬塞进上面的 canvas：
+     同一张图混两种时间单位，读者只会看错。点行首的 PP 标签 = 选中该段的一张卡，与画布选中双向。 */
+  function swTraceHtml() {
+    if (curSel == null) return '';
+    var T = dmTrace(curSel); if (!T) return '';
+    var D = window.PtoDataMovement, span = Math.max(1, T.step_us);
+    var rows = [
+      ['URMA', 'L3', function (e) { return e.engine === 'URMA'; }],
+      ['MTE2', 'L4', function (e) { return e.engine === 'MTE2'; }],
+      ['Compute', 'L4', function (e) { return e.engine === 'Vector/Cube' || e.engine === 'Sync'; }],
+      ['MTE3', 'L4', function (e) { return e.engine === 'MTE3'; }]
+    ];
+    var body = rows.map(function (row) {
+      var segs = T.timeline.filter(row[2]).map(function (e) {
+        var l = (e.start_ts / span) * 100, w = Math.max(1.2, ((e.end_ts - e.start_ts) / span) * 100);
+        return '<i class="sw-tr-b' + (e.tone === 'warn' ? ' is-warn' : '') + '" style="left:' + l.toFixed(2) + '%;width:' + Math.min(100 - l, w).toFixed(2) + '%" title="'
+          + esc(e.label + ' · ' + D.fmtUs(e.start_ts) + ' → ' + D.fmtUs(e.end_ts) + (e.note ? '\n' + e.note : '')) + '">' + (w > 12 ? esc(e.engine) : '') + '</i>';
+      }).join('');
+      return '<div class="sw-tr-r"><span class="sw-tr-l">' + row[0] + '<em>' + row[1] + '</em></span><span class="sw-tr-t">' + segs + '</span></div>';
+    }).join('');
+    return '<div class="sw-tr-hd"><b>rank ' + curSel + '</b><span>' + esc(T.scenario.id + ' · ' + T.scenario.label) + '</span>'
+      + '<span class="sw-tr-kv">' + D.fmtUs(T.step_us) + ' · ' + esc(T.bottleneck.who) + '</span>'
+      + '<span class="sw-tr-go"><button type="button" data-sw="mte">片内 MTE →</button><button type="button" data-sw="urma">URMA 层 →</button></span></div>' + body;
+  }
+  function renderSwTrace() {
+    var el = drawerBody && drawerBody.querySelector('.sw-trace'); if (!el) return;
+    el.innerHTML = swTraceHtml();
   }
   function swimHit(ev) {
     var cv = drawerBody.querySelector('canvas.sw-cv'); if (!cv || !swimGeo) return null;
@@ -3355,11 +3545,28 @@
   function swimClick(ev) {
     var h9 = swimHit(ev); if (!h9 || h9.row < 0) return;
     var p = h9.row;
+    /* 行首的对象标签（PP0 · L0–5）：点它 = 选中这一段的一张卡，与画布选中双向；
+       点条本身仍是原来的「聚焦这一段」。两件事分开，才不会一点就把画面换掉 */
+    if (h9.x < (swimGeo.GUT || 150)) { swimPickRank(p); return; }
     if (curSel != null && coordOfRank(curSel).pp === p) return;
     if (curSel == null && focusPP === p) { focusSegment(null); return; }
     if (curSel != null) showOverview(true);
     focusSegment(p);
   }
+  /* 泳道 → 拓扑：沿用当前选中的 tp / cp / dp，只换 pp，选到的正是「这一段、同一个并行坐标」的那张卡 */
+  function swimPickRank(p) {
+    var c = curSel != null ? coordOfRank(curSel) : { tp: 0, cp: 0, dp: 0, pp: p };
+    var r = rankOfCoord({ tp: c.tp, cp: c.cp, dp: c.dp, pp: p });
+    if (r < 0 || r >= world) return;
+    showTier2(r, coordLine(r));
+  }
+  /* 泳道下半那两行按钮：跳到「这一张卡的片内 MTE 页」/「它的 URMA 逻辑层」——同一张卡、同一份 trace */
+  drawerBody && drawerBody.addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-sw]'); if (!b || curSel == null) return;
+    var k = b.getAttribute('data-sw');
+    if (k === 'mte') { DV.vtab = 'mte'; setQS('cam', 'mte'); showDetail(curSel); }
+    else if (k === 'urma') { setLayer('urma'); openDrawer(null); showTier2(curSel, coordLine(curSel)); }
+  });
   drawerBody && drawerBody.addEventListener('mousemove', function (ev) {
     if (drawerOpen !== 'swimlane') return;
     var h9 = swimHit(ev), tip = drawerBody.querySelector('.sw-tip'); if (!h9 || !tip) return;
@@ -3511,6 +3718,9 @@
      （之后 loadDetail 同一张 NPU 不会因为地址变了再加载一遍）；还没就绪就走地址。 */
   function refreshDetail(camOnly) {
     if (tier !== 3 && !detailSrc) return;
+    /* 片内 MTE 视角：画布是本页自己的 SVG，不是引擎的 3D 场景——三个开关（兄弟 / Comm / 显存口径）对它无意义，
+       只重画 MTE 页，不把 pto:solo 发给看不见的引擎 */
+    if (DV.vtab === 'mte') { renderMteStage(); syncSoloDock(); return; }
     if (detailReady && !camOnly && detailFrame.contentWindow) {
       detailFrame.contentWindow.postMessage({ type: 'pto:solo', sibs: DV.sibs, comm: DV.comm, commk: DV.commk, rankview: DV.rv }, '*');
       detailSrc = matrixSrcFor(curSel); ghostGuard();
@@ -4255,12 +4465,85 @@
   }
   function t3SideCards() {
     var B = lastBrief && lastBrief.rank === curSel ? lastBrief : null, Dt = B && B.detail, R = [];
-    if (tier !== 3 || !Dt) return R;
+    if (tier !== 3) return R;
+    /* 片内 MTE 视角：这一屏的右列换成「这一段的瓶颈 + 两条搬运通道 + UB」，读数与画布同一份 trace
+       （点 MTE2 / MTE3 / UB / tensor 时再叠一张点选卡）。不等矩阵那份显存明细——那是 3D 卡的数 */
+    if (DV.vtab === 'mte') return mteCardsHtml();
+    if (!Dt) return R;
     // 同第二档：信号（Training Health → MoE）在上，Pipeline、Group 在下；rank 抬头在左列
-    if (Dt.perf) { var sc9 = 'L' + Dt.perf.health.l0 + '–L' + Dt.perf.health.l1; R.push(healthCard(Dt.perf, sc9)); R.push(moeCard(Dt.perf, sc9)); }
+    if (Dt.perf) { var sc9 = 'L' + Dt.perf.health.l0 + '–' + Dt.perf.health.l1; R.push(healthCard(Dt.perf, sc9)); R.push(moeCard(Dt.perf, sc9)); }
     if (MODE !== 'infer') R.push(pipeCardRank(Dt, true));   // 推理没有 GA / 流水气泡（同第二档）
     R.push(groupCardHtml());
     return R;
+  }
+  /* 片内 MTE 页的右列卡：口径跟着 trace 走（样例模型标 sample），点选的引擎 / 存储 / tensor 各一张 */
+  var MTE_MEM_DOC = {
+    L1: ['L1 · 512 KB', 'MTE2 自 GM 搬入的第一站；MTE1 从这里取数去 L0A/L0B', '3 路 bank · 按 512 B 对齐最省趟数'],
+    L0A: ['L0A · 64 KB', 'Cube 的左矩阵输入，MTE1 从 L1 搬进来', '只被 Cube 读'],
+    L0B: ['L0B · 64 KB', 'Cube 的右矩阵输入，MTE1 从 L1 搬进来', '只被 Cube 读'],
+    L0C: ['L0C · 128 KB', 'Cube 的累加结果，fp32 驻留', 'FixPipe 取走后写回 UB / L1'],
+    UB: ['UB', 'Vector 直接读写；MTE2 的落点、MTE3 的起点', '容量与占用决定 DataCopy 能不能一趟搬完'],
+    Vector: ['Vector', 'SwiGLU / token 归一这类逐元素算子，直读 UB', '不与 Cube 抢 L0'],
+    Cube: ['Cube', 'MMAD：L0A × L0B → L0C', 'MTE1 供数，FixPipe 取结果'],
+    GM: ['GM · HBM', '跨卡访问的落点：远端经 URMA 写进来，本卡结果经 MTE3 写回', '容量 128 GB · 与 URMA 共用']
+  };
+  function mteCardsHtml() {
+    var T = dmTrace(curSel); if (!T) return [];
+    var out = [], D = window.PtoDataMovement, E = T.mte.engines;
+    /* 卡面只放两条通道的忙时与搬运量；Stall / 对齐这类「为什么慢」收在悬停里，单独一行给合计 */
+    var engRow = function (e) {
+      return dcRow(e.engine_id + ' · ' + e.label, D.fmtUs(e.busy_us), '', (e.stall_us ? 'Stall ' + D.fmtUs(e.stall_us) + ' · ' : '') + '对齐 ' + e.align + ' · ' + D.fmtBytes(e.bytes));
+    };
+    var stallTot = E.reduce(function (a, e) { return a + (e.stall_us || 0); }, 0);
+    out.push('<section class="dcard"><div class="dc-h"><span class="dc-t">瓶颈 · ' + esc(T.bottleneck.stage) + '</span><b class="dc-v">' + esc(T.scenario.id) + '</b></div>'
+      + '<div class="dc-big">' + D.fmtUs(T.step_us) + '<small>/ step</small></div>'
+      + '<div class="dc-open">' + dcRow('用例', esc(T.scenario.label)) + dcRow('归属', esc(T.bottleneck.root), '', esc(T.bottleneck.who))
+      + dcRow('证据', '样例模型 · sample', '', T.evidence.note) + '</div></section>');
+    out.push('<section class="dcard is-open"><div class="dc-h"><span class="dc-t">MTE · 两条搬运通道</span></div><div class="dc-open">'
+      + engRow(E[0]) + engRow(E[3]) + dcRow('Stall 合计', stallTot ? '<span class="dc-warn">' + D.fmtUs(stallTot) + '</span>' : '—', '', '这一段的搬运空等时间（MTE2 / MTE1 / MTE3 合计）')
+      + dcRow('UB', T.mte.ub_used_kb + ' / ' + T.mte.ub_kb + ' KB', '', '占用超过 90% 时 DataCopy 会被迫拆趟')
+      + dcRow('对齐', esc(T.mte.align), T.mte.align.indexOf('128') === 0 ? 'dc-warn' : '') + '</div></section>');
+    var pick = MTE_PICK;
+    if (pick) {
+      if (pick.kind === 'engine') {
+        var e9 = E.filter(function (x) { return x.engine_id === pick.id; })[0];
+        if (pick.id === 'SYNC') {
+          var sy = T.timeline.filter(function (x) { return x.engine === 'Sync'; })[0];
+          out.push('<section class="dcard is-open"><div class="dc-h"><span class="dc-t">同步边</span><b class="dc-v">Sync</b></div><div class="dc-open">'
+            + dcRow('SetFlag → WaitFlag', sy ? D.fmtUs(sy.end_ts - sy.start_ts) : '0 µs', sy ? 'dc-warn' : '')
+            + dcRow('说明', sy ? '数据已就绪，计算侧未放行' : '本用例没有 Sync 空转') + '</div></section>');
+        } else if (e9) {
+          out.push('<section class="dcard is-open"><div class="dc-h"><span class="dc-t">' + e9.engine_id + ' · ' + esc(e9.label) + '</span><b class="dc-v">' + (e9.state === 'stall' ? 'Stall' : 'Busy') + '</b></div><div class="dc-open">'
+            + dcRow('Busy', D.fmtUs(e9.busy_us)) + dcRow('Stall', e9.stall_us ? D.fmtUs(e9.stall_us) : '—', e9.stall_us ? 'dc-warn' : '')
+            + dcRow('搬运量', D.fmtBytes(e9.bytes)) + dcRow('对齐', esc(e9.align), e9.align.indexOf('128') === 0 ? 'dc-warn' : '')
+            + dcRow('输入 / 输出', e9.engine_id === 'MTE2' ? 'GM → L1 / UB' : e9.engine_id === 'MTE3' ? 'UB → GM' : e9.engine_id === 'MTE1' ? 'L1 → L0A / L0B' : 'L0C → UB')
+            + '</div></section>');
+        }
+      } else if (pick.kind === 'tensor') {
+        var tn = T.mte.tensors.filter(function (x) { return x.tensor_id === pick.id; })[0];
+        if (tn) out.push('<section class="dcard is-open"><div class="dc-h"><span class="dc-t">Tensor</span><b class="dc-v">' + esc(tn.name) + '</b></div><div class="dc-open">'
+          + dcRow('id', esc(tn.tensor_id)) + dcRow('Bytes', D.fmtBytes(tn.bytes)) + dcRow('路径', esc(tn.buffer))
+          + dcRow('引擎', esc(tn.engine)) + dcRow('窗口', D.fmtUs(tn.start_ts) + ' → ' + D.fmtUs(tn.end_ts)) + '</div></section>');
+      } else if (pick.kind === 'mem') {
+        var doc = MTE_MEM_DOC[pick.id];
+        if (doc) out.push('<section class="dcard is-open"><div class="dc-h"><span class="dc-t">' + esc(doc[0]) + '</span></div><div class="dc-open">'
+          + dcRow('作用', esc(doc[1])) + dcRow('口径', esc(doc[2]))
+          + (pick.id === 'UB' ? dcRow('占用', T.mte.ub_used_kb + ' / ' + T.mte.ub_kb + ' KB', T.mte.ub_used_kb / T.mte.ub_kb > .9 ? 'dc-warn' : '') : '')
+          + '</div></section>');
+      }
+    }
+    out.push('<section class="dcard"><div class="dc-h"><span class="dc-t">URMA · 跨卡</span><b class="dc-v">' + esc(T.local.transport) + '</b></div><div class="dc-open">'
+      + dcRow('端点', esc('EID ' + T.local.eid + ' · Jetty ' + T.local.jetty)) + dcRow('Doorbell', esc(T.local.doorbell + ' · ' + T.local.port))
+      + dcRow('对端', T.urma.peers + ' peer · ' + esc(T.urma.level)) + dcRow('量', D.fmtBytes(T.urma.bytes) + ' · ' + D.fmtGBs(T.urma.bw_gbs))
+      + dcRow('排队', D.fmtUs(T.urma.avg_queue_us), T.urma.avg_queue_us > 60 ? 'dc-warn' : '') + '</div></section>');
+    /* 层级串联：这一屏只讲片内，但同一颗卡的跨卡段与时间线在别处——给两个入口，
+       免得读者以为「片内 MTE」是另一套数据（三处读的都是 data-movement-model.js 里同一份 trace） */
+    out.push('<section class="dcard is-open dc-jump"><div class="dc-h"><span class="dc-t">同一颗卡的其它层</span><b class="dc-v">rank ' + T.rank + '</b></div>'
+      + '<div class="dc-open"><div class="dc-jump-row">'
+      + '<button type="button" data-act="to-urma">板视图</button>'
+      + '<button type="button" data-act="to-swim">泳道</button></div>'
+      + '</div></section>');
+    return out;
   }
   var dcQueued = false;
   var dcCtx = null, dcEnterT = 0;
@@ -4355,6 +4638,16 @@
   dataCol.addEventListener('click', function (ev) {
     if (dcFoldClick(ev)) return;
     if (ev.target.closest('[data-act="cmp-clear"]')) { BASE = null; renderDataCards(); return; }
+    /* 片内 → 跨卡 / 时间线：同一颗卡换一层看，选中对象不变（curSel 不动，只换视图与叠层） */
+    if (ev.target.closest('[data-act="to-urma"]')) {
+      /* 片内 → 板：先把档位退到第二档（第三档的 detailFrame 还盖着），再让镜头飞到这块板；
+         叠层要等 boardStage 铺好才有得画，goBoard 收尾会走一次 physApplySelection → syncUrmaLayer */
+      setLayer('urma');
+      if (tier === 3) showTier2(curSel, coordLine(curSel));
+      if (level !== 'board') goBoard(physOf(curSel).board, true);
+      return;
+    }
+    if (ev.target.closest('[data-act="to-swim"]')) { openDrawer('swimlane'); return; }
     var b = ev.target.closest('[data-dact="sel"]'); if (!b) return;
     locateRank(+b.getAttribute('data-r'));
   });
