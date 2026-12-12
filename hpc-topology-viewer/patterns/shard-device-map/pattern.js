@@ -589,6 +589,84 @@
     return out.join(' · ');
   }
 
+  /* ── 一组的通信图读数（10.33）────────────────────────────────────────────
+     10.32 之前，这张卡只答「这个组闭合在哪一级」；读者接着会问的是「那它到底怎么走、
+     走多久」——NCCL 的 Ring / 树在跨节点时不是画个圆圈，而是把逻辑 rank 关系拼到
+     节点内拓扑和节点间网络上，代价分两半：**步数**（串行层数，乘每步启动时延 α）
+     和**搬量**（每张卡要发多少字节，除带宽）。这里把这两半分着给出来，四条都只用
+     页内已有的数，不引入新假设：
+       步数  Ring = 2(N−1)      ReduceScatter 的 N−1 步 + AllGather 的 N−1 步
+             树  = 2⌈log₂N⌉   上行归约 log₂N 层 + 下行广播 log₂N 层
+       搬量  Ring 每卡共发 2(N−1)/N 份 S（S = 卡上那一格的字节，来自矩阵本体
+             commLoad9）；树 ≈ 1 份 S——环多搬、树多不了
+       时间  只给**带宽项下界** = 搬量 ÷ 带宽。没算每步启动时延 α、没算树的扇出
+             效率（层数少但父节点要等所有子分支）、没算拥塞与 ECMP、不分 Channel
+             ——所以一律写「≥」，不是实测耗时。
+     带宽与矩阵本体 engine/matrix.html 的 FABRIC9 / UB_TIERS9 是同一张表：
+     SuperPoD 内 196 GB/s 单向/卡；跨 SuperPoD 走 400 Gbps = 50 GB/s，比 UB 低
+     约四倍，这才是真正的换挡点（引擎里就这么写的，这里不另编一档）。
+     UB 三档（板内 / 板间 / 机架间）当前给同一档 196 GB/s——「板间、机架间是否降速
+     待灵衢确认」这句也在引擎里，沿用。 */
+  var LEVEL_BPS = [196e9, 196e9, 196e9, 50e9];
+  /* 五个维度各是**哪一种**集合形态——引擎 commKindOf 写在算子块上的就是这几种，这里不再
+     自己编：TP / DP 是 AllReduce（可以走环，也可以退成双二叉树）· CP 是 AllGather 环
+     （环上每步取回一块 KV）· EP 是 All-to-All（每轮与一个 peer 换 1/N）· PP 是段间 P2P。
+     步数与搬量倍数按各自的形态给，不拿 AllReduce 的公式硬套 EP：
+       AllReduce  环 2(N−1) 步、搬 2(N−1)/N 份（ReduceScatter + AllGather 各一趟）；树 2⌈log₂N⌉ 层
+       AllGather  环 N−1 步、搬 (N−1)/N 份
+       All-to-All N−1 轮、搬 1 份（每轮换 1/N，合计仍是自己那一份）
+       P2P        链 N−1 跳、搬 1 份 */
+  var COLL_KIND = { tp: 'ar', dp: 'ar', cp: 'ag', ep: 'a2a', pp: 'p2p' };
+  function ringSteps(n) { return n > 1 ? 2 * (n - 1) : 0; }
+  function treeSteps(n) { return n > 1 ? 2 * Math.max(1, Math.ceil(Math.log(n) / Math.LN2)) : 0; }
+  function ringFactor(n) { return n > 1 ? 2 * (n - 1) / n : 0; }
+  function msTxt(ms) { return (ms >= 10 ? Math.round(ms) : ms >= 1 ? Math.round(ms * 10) / 10 : Math.round(ms * 100) / 100) + ' ms'; }
+  /* 环上逐条边落在哪一级——按组内顺序连成一圈（含收尾那条边），返回
+     [板内, Rack, SuperPoD, 跨 SuperPoD] 各有多少条。这一列回答的是「这一圈里有几步
+     要出门」：板内那几步走 UB fullmesh，跨 SuperPoD 的那一步掉到 50 GB/s。
+     chain = true（PP）时不成环，收尾那条边不存在——段间是有向的相邻传递，不是集合通信。
+     allPairs = true（EP 的 All-to-All）时数的是**全部 peer 对**：A2A 的 N−1 轮里每个 rank
+     要和其余 N−1 个各换一次，流量分布按对数而不是环上相邻的 N 条——否则 16 个 rank 落在
+     两块板上，跨板的对明明是 8×8=64 条，环相邻只能数出 2 条，会把 A2A 说小。 */
+  function ringLevels(ranks, chain, allPairs) {
+    var c = [0, 0, 0, 0], n = ranks.length, i, j;
+    if (allPairs) {
+      for (i = 0; i < n; i++) for (j = i + 1; j < n; j++) c[levelBetween(ranks[i], ranks[j])]++;
+      return c;
+    }
+    for (i = 0; i < n && n > 1; i++) {
+      if (chain && i === n - 1) break;
+      c[levelBetween(ranks[i], ranks[(i + 1) % n])]++;
+    }
+    return c;
+  }
+  /* 卡上那一格是格式化过的一句话（「64MB ×2/层」「7.7GB/步」）——这里按同一口径读回
+     数、倍数、单位。读不回来（CP 的「每跳一块 KV」、EP 的「各边不等」）就返回 null，
+     宁缺毋误：不给时间比给一个假装精确的数好。 */
+  function volOf(txt) {
+    var s = String(txt || ''), m = /([\d.]+)\s*(TB|GB|MB|KB)/.exec(s);
+    if (!m) return null;
+    var x = /×\s*(\d+)/.exec(s), U = { KB: Math.pow(2, 10), MB: Math.pow(2, 20), GB: Math.pow(2, 30), TB: Math.pow(2, 40) };
+    return { bytes: parseFloat(m[1]) * U[m[2]], mult: x ? +x[1] : 1,
+             per: /\/步/.test(s) ? 'step' : /\/层/.test(s) ? 'layer' : /\/μb/.test(s) ? 'μb' : /\/跳/.test(s) ? 'hop' : '' };
+  }
+  /* 一个组的三件事：步数（按它的集合形态）/ 一圈上每条边落在哪一级 / 有字节时给下界 */
+  function commRead(ranks, dim, c) {
+    var n = ranks.length, k = COLL_KIND[dim] || 'ar', v = c && c.exact ? volOf(c.txt) : null;
+    var R = { n: n, kind: k, lv: linkLevel(ranks, k === 'p2p'), edges: ringLevels(ranks, k === 'p2p', k === 'a2a'), v: v, ms: null };
+    R.ring = k === 'ar' ? ringSteps(n) : (n > 1 ? n - 1 : 0);   // 环 / 轮 / 跳都按「串行几趟」算
+    R.tree = k === 'ar' ? treeSteps(n) : 0;                     // 只有 AllReduce 有树的形态
+    R.f = k === 'ar' ? ringFactor(n) : k === 'ag' ? (n - 1) / n : 1;
+    if (v) R.ms = R.f * v.bytes * v.mult / LEVEL_BPS[R.lv] * 1000;
+    return R;
+  }
+  /* 步数那一格的写法：不同形态说不同的话，别让 EP 看起来也能「走环」 */
+  function stepTxt(R) {
+    return R.kind === 'ar' ? '环 ' + R.ring + ' · 树 ' + R.tree
+         : R.kind === 'ag' ? '环 ' + R.ring
+         : R.kind === 'a2a' ? R.ring + ' 轮'
+         : '链 ' + R.ring;
+  }
   /* 一块板（Server 形态：8 NPU + 2 CPU，直播第二页）画成 POD 里的一行：
      [CPU CPU][8 颗 NPU][DPU][NIC×4]。CPU/DPU 各自一条 UB 上联到 L1 SW（第三页：
      CPU —UB— L1，DPU —PCIe— CPU、—UB— L1），NIC 走 RoCE 出到参数面（第二页
@@ -2983,25 +3061,85 @@
     rows.push(['ep', 'EP', g.ep]); rows.push(['dp', 'DP', g.dp]);
     rows.push(['pp', 'PP', g.pp]);
     /* 并行组与「Comm」合成一张表（原来右卡一份 group、下面数据卡再一份 Comm，五维列两遍）：
-       维 ×组大小 · 闭合在哪一级 · 一次搬多少（CP/EP 由路由与切法当场决定，写「—」） */
+       维 ×组大小 · 闭合在哪一级 · 一次搬多少（CP/EP 由路由与切法当场决定，写「—」）；步数与
+       时间下界在卡尾那块 Ring / Tree（10.33），卡只有 224px 宽，挤不进这张三列表 */
     var cm = {}, B9 = DCK.comm && lastBrief && lastBrief.rank === r && lastBrief.detail;   // 设置里关掉「Comm」这一类就不带量
     if (B9 && B9.comm) B9.comm.forEach(function (c) { cm[c.dim] = c; });
-    var html = (inCard ? '' : '<div class="brief-k">Group</div>') + rows.filter(function (x) { return x[2].length > 1; }).map(function (x) {
-      var lv = linkLevel(x[2], x[0] === 'pp'), c = x[0] === 'dp' && MODE === 'infer' ? null : cm[x[0]];   // 推理没有 DP 梯度同步：同 Communication 卡，不给量
-      var vol = B9 ? '<b class="' + (c && c.exact ? '' : 'is-na') + '"' + (c && c.how ? ' title="' + esc(c.how) + '"' : '') + '>' + (c && c.exact ? esc(unitEN(c.txt)) : '—') + '</b>' : '';
-      return '<div class="brief-row brief-row3"><span><i class="gc" style="background:' + GC[x[0]] + '"></i>' + x[1] + ' ×' + x[2].length + '</span><em>' + LINK_LEVELS[lv] + '</em>' + vol + '</div>';
-    }).join('');
+    var list = rows.filter(function (x) { return x[2].length > 1; }).map(function (x) {
+      var c = x[0] === 'dp' && MODE === 'infer' ? null : cm[x[0]];   // 推理没有 DP 梯度同步：同 Communication 卡，不给量
+      return { dim: x[0], name: x[1], c: c, lv: linkLevel(x[2], x[0] === 'pp'), R: commRead(x[2], x[0], c) };
+    });
+    var html = (inCard ? '' : '<div class="brief-k">Group</div>')
+      + list.map(function (x) { return grpRow(x, B9); }).join('') + ringSummary(list);
     // 这颗 NPU 自己的物理链路（直播第二/四页的 Server/机柜关系，槽位 → CPU/NIC 是
     // 板视图里同一套配对：CPU 各带 4 卡、NIC 各带相邻 2 卡）
     // 小屏（is-compact）：四行链路收成一行
     var phy = '<div class="brief-links"><div class="brief-k">Link</div>'
       + '<div class="brief-row"><span>fullmesh</span><b>×7</b></div>'
       + '<div class="brief-row"><span>Clos</span><b>L1 ×8</b></div>'
+      /* 10.33：8 个平面各自一颗 L1、平面之间不互联——这是「8 条 Rail 并行」在页内的说法。
+         补这一行是因为读者看到 ×8 会以为是一颗 L1 的 8 个口，而它其实是 8 个互不相通的平面 */
+      + '<div class="brief-row" title="' + esc('8 个平面各自一颗 L1、平面之间不互联：一趟 Clos 流量只落在一个平面里，8 条并行就是 8 条 Rail。\n本页的时间按每卡 196 GB/s（SuperPoD 内）/ 50 GB/s（跨 SuperPoD）算，不乘平面数。') + '"><span>Plane</span><b>8 · Rail 并行</b></div>'
       + '<div class="brief-row"><span>H2D</span><b>CPU' + (p.slot < 4 ? 0 : 1) + '</b></div>'
       + '<div class="brief-row"><span>RoCE</span><b>NIC' + Math.floor(p.slot / 2) + '</b></div></div>'
       + '<div class="brief-row brief-link1"><span>Link</span><b>mesh×7 · L1×8 · CPU' + (p.slot < 4 ? 0 : 1) + ' · NIC' + Math.floor(p.slot / 2) + '</b></div>';
     if (inCard) return html + phy;
     return '<div class="brief-k brief-loc" title="落位为假设：rank 连续摆放">SuperPoD ' + p.sp + ' · Rack ' + p.pod + ' · Board ' + p.board + ' · Slot ' + p.slot + '<sup>*</sup></div>' + html + phy;
+  }
+  /* 组表的一行：维 ×组大小 · 闭合在哪一级 · 一次搬多少。悬停把整张图说完（环/树的步数、
+     一圈上每条边落在哪一级、搬量与带宽项下界）——卡只有 224px 宽，三列已经贴着边，
+     步数再挤一列就换行，所以步数落在卡尾那块「Ring / Tree」里，行上只带悬停 */
+  function grpRow(x, B9) {
+    var c = x.c;
+    var vol = B9 ? '<b class="' + (c && c.exact ? '' : 'is-na') + '"' + (c && c.how ? ' title="' + esc(c.how) + '"' : '') + '>' + (c && c.exact ? esc(unitEN(c.txt)) : '—') + '</b>' : '';
+    return '<div class="brief-row brief-row3" title="' + esc(commReadTip(x)) + '">'
+      + '<span><i class="gc" style="background:' + GC[x.dim] + '"></i>' + x.name + ' ×' + x.R.n + '</span>'
+      + '<em>' + LINK_LEVELS[x.lv] + '</em>' + vol + '</div>';
+  }
+  /* 组行的悬停：环/树的步数、一圈上每条边落在哪一级、搬量与带宽项下界，一次说完。
+     原生 title 保留换行，与卡上其它数字的悬停同一套做法（不另起浮层） */
+  function commReadTip(x) {
+    var R = x.R, L = [];
+    L.push(x.name + ' ×' + R.n + ' · ' + LEVEL_ZH[R.lv] + '（组里最远的一对）');
+    L.push(R.kind === 'ar' ? '步数　环 ' + R.ring + '（2(N−1)）· 树 ' + R.tree + '（2⌈log₂N⌉）'
+         : R.kind === 'ag' ? '步数　环 ' + R.ring + '（N−1，每步取回一段）'
+         : R.kind === 'a2a' ? '步数　' + R.ring + ' 轮（N−1，每轮与一个 peer 换 1/N）'
+         : '步数　链 ' + R.ring + ' 跳（段间 P2P 一收一发，不成环）');
+    L.push('边　　' + R.edges.map(function (k, i) { return LEVEL_ZH[i] + ' ' + k; }).filter(function (s) { return !/ 0$/.test(s); }).join(' · '));
+    if (R.v) {
+      var gb = R.f * R.v.bytes * R.v.mult / Math.pow(2, 30);
+      L.push('搬量　' + (R.kind === 'ar' ? '环 ' : '') + (Math.round(R.f * 100) / 100) + '×S = ' + (gb >= 10 ? gb.toFixed(0) : gb >= 1 ? gb.toFixed(1) : gb.toFixed(2)) + ' GB（S = ' + unitEN(x.c.txt) + '）');
+      L.push('下界　≥ ' + msTxt(R.ms) + '/' + (R.v.per || '次') + '（搬量 ÷ ' + (LEVEL_BPS[R.lv] / 1e9) + ' GB/s）');
+    } else {
+      L.push('搬量　' + (x.c && x.c.txt ? unitEN(x.c.txt).replace(/\s*\/跳$/, '') : '这一维不给字节') + '——不给时间');
+    }
+    L.push('不含　每步启动时延 α · 树的扇出 · 拥塞/ECMP · Channel 数');
+    L.push('* ' + (R.kind === 'p2p' ? '链序按 rank 连续（与落位同一假设）'
+                : R.kind === 'a2a' ? '落位为假设：rank 连续摆放'
+                : '环序按 rank 连续（与落位同一假设）'));
+    return L.join('\n');
+  }
+  /* 卡尾那块「Ring / Tree」：摆带宽项最大的那一组，三行——步数、边落在哪一级、时间下界。
+     为什么只摆一组：一轮训练里每一组各走一次，卡面放不下五条；逐组的数在行悬停里。
+     「最大」的口径要写清：TP 按 /layer、PP 按 /μb、DP 按 /step，**单位不同**——它只是同一行里
+     字节÷带宽 的比值最大，不是「整步谁最慢」的结论（整步还要看发生次数与每步启动时延，页内不给）；
+     卡只有 224px 宽，一行摆不下三件事，就拆成「标签左、值右」三行 */
+  function ringSummary(list) {
+    var w = null;
+    list.forEach(function (x) { if (x.R.ms != null && (!w || x.R.ms > w.R.ms)) w = x; });
+    if (!w) return '';
+    var R = w.R, per = R.v.per || '次', tip = commReadTip(w);
+    var edge = R.edges.map(function (k, i) { return LEVEL_ZH[i] + ' ' + k; }).filter(function (s) { return !/ 0$/.test(s); }).join(' · ');
+    var head = R.kind === 'ar' ? 'Ring / Tree' : R.kind === 'p2p' ? 'Chain' : R.kind === 'a2a' ? 'A2A' : 'Ring';
+    return '<div class="brief-k" title="' + esc('带宽项最大的一组：' + w.name + ' ×' + R.n + ' 走 ' + LEVEL_ZH[R.lv] + '（组里最远的一对决定走哪一级，那一级决定带宽）。\n'
+        + (R.kind === 'ar' ? '环用更多步换稳定流水（每步一收一发，链路喂得满）；树用更少层换启动时延，但父节点要等所有子分支。谁快取决于每步启动时延 α 与树的扇出效率——这两个量页内没有，所以只摆步数、不判胜负。'
+          : R.kind === 'p2p' ? 'PP 是段间有向传递，不是集合通信：' + R.ring + ' 跳，每跳把一份 S 交给下一段。'
+          : '这一维不是 AllReduce（' + (R.kind === 'ag' ? 'AllGather 环' : 'All-to-All') + '），步数与搬量按它自己的形态算，没有树的形态。')
+        + '\n注意：各组口径不同（TP 按 /layer、PP 按 /μb、DP 按 /step），「最大」只是同一行里字节÷带宽的比值最大，不是「整步谁最慢」的结论——整步还要看每步启动时延与发生次数，页内不给。') + '">'
+      + head + ' · ' + w.name + ' ×' + R.n + '</div>'
+      + '<div class="brief-row" title="' + esc(tip) + '"><span>步数</span><b>' + stepTxt(R) + '<sup>*</sup></b></div>'
+      + '<div class="brief-row" title="' + esc(tip) + '"><span>边</span><b>' + edge + '</b></div>'
+      + '<div class="brief-row" title="' + esc(tip) + '"><span>时间</span><b>≥ ' + msTxt(R.ms) + '/' + per + '</b></div>';
   }
 
   /* rank 详情卡的正文（容量徽标 + 坐标/层区间 + 显存构成 + 合计）——第二档

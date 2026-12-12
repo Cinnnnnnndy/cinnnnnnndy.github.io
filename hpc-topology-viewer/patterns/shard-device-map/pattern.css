@@ -118,6 +118,9 @@ iframe#hwFrame { filter: none; background: #111111; }
 .brief-row3 { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; }
 .brief-row3 em { font-style: normal; color: #6A6A6A; text-align: right; }
 .brief-row3 b.is-na { color: #4A4A4A; }
+/* 10.33：卡尾那块「Ring / Tree」的 sup*（环序踩在「rank 连续摆放」那条假设上）。
+   整块复用 brief-k + brief-row 的做法，不另立版式——数据卡只有 224px 宽，四列一挤就换行 */
+.brief-row sup { font-size: 8px; margin-left: 1px; vertical-align: super; }
 .brief-total { margin-top: 4px; padding-top: 4px; border-top: 1px solid #282828; }
 .brief-total b { font-weight: 500; }
 .brief-card.is-cta { padding-bottom: 0; }
