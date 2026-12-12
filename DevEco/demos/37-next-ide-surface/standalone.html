@@ -7867,7 +7867,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
 }
 .nx-hm-scene {
   position: absolute;
-  left: 69%;
+  left: 78%;
   top: 51%;
   transform: translate(-50%, -50%);
   width: 310px;
@@ -7970,29 +7970,46 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
 }
 
 @keyframes nx-hm-arc-breathe {
-  0%, 100% { transform: translateX(-50%) scale(0.985); opacity: 0.88; }
-  50% { transform: translateX(-50%) scale(1.018); opacity: 1; }
+  0%, 100% { transform: translateX(-50%) translateY(2px) scale(0.96); opacity: 0.78; }
+  50% { transform: translateX(-50%) translateY(-2px) scale(1.04); opacity: 1; }
+}
+@keyframes nx-hm-pulse-out {
+  0% { transform: translateX(-50%) scale(0.92); opacity: 0; }
+  28% { opacity: 0.52; }
+  100% { transform: translateX(-50%) scale(1.48); opacity: 0; }
 }
 @keyframes nx-hm-seam-glide {
-  0%, 100% { transform: translateY(-50%) scaleX(0.94); opacity: 0.84; }
-  50% { transform: translateY(-50%) scaleX(1.04); opacity: 1; }
+  0%, 100% { transform: translateY(-50%) scaleX(0.84); opacity: 0.65; }
+  50% { transform: translateY(-50%) scaleX(1.12); opacity: 1; }
 }
 @keyframes nx-hm-wave-drift {
-  0%, 100% { transform: translateX(-50%) scale(0.97); opacity: 0.86; }
-  50% { transform: translateX(-50%) scale(1.03); opacity: 1; }
+  0%, 100% { transform: translateX(-50%) scale(0.94); opacity: 0.55; }
+  50% { transform: translateX(-50%) scale(1.08); opacity: 1; }
 }
 @keyframes nx-hm-reflect-float {
-  0%, 100% { transform: translateX(-50%) translateY(0px) scale(0.99); opacity: 0.76; }
-  50% { transform: translateX(-50%) translateY(2px) scale(1.02); opacity: 0.90; }
+  0%, 100% { transform: translateX(-50%) translateY(-1px) scaleX(0.95); opacity: 0.65; }
+  50% { transform: translateX(-50%) translateY(3px) scaleX(1.06); opacity: 0.95; }
 }
-.nx-hm-arc { animation: nx-hm-arc-breathe 14s ease-in-out infinite; }
-.nx-hm-seam { animation: nx-hm-seam-glide 12s ease-in-out infinite; }
-.nx-hm-waves { animation: nx-hm-wave-drift 22s ease-in-out infinite; }
-.nx-hm-reflect-arc { animation: nx-hm-reflect-float 15s ease-in-out infinite; }
+.nx-hm-pulse {
+  position: absolute;
+  left: 50%;
+  bottom: -51px;
+  width: 102px;
+  height: 102px;
+  border-radius: 50%;
+  border: 5px solid var(--nx-hm-halo);
+  box-shadow: 0 0 18px 2px var(--nx-hm-glow);
+  filter: blur(6px);
+  pointer-events: none;
+  animation: nx-hm-pulse-out 9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.nx-hm-arc { animation: nx-hm-arc-breathe 10s ease-in-out infinite; }
+.nx-hm-seam { animation: nx-hm-seam-glide 9s ease-in-out infinite; }
+.nx-hm-waves { animation: nx-hm-wave-drift 14s ease-in-out infinite; }
+.nx-hm-reflect-arc { animation: nx-hm-reflect-float 11s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) {
-  .nx-hm-arc, .nx-hm-seam, .nx-hm-waves, .nx-hm-reflect-arc { animation: none; }
+  .nx-hm-pulse, .nx-hm-arc, .nx-hm-seam, .nx-hm-waves, .nx-hm-reflect-arc { animation: none; }
 }
-
 .nx-token-ring {
   background: conic-gradient(var(--nx-hm-seam) 0%, var(--nx-hm-glow) var(--pct, 0%), var(--nx-ring-track, rgb(255 255 255 / 18%)) 0);
 }
@@ -8086,11 +8103,11 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
   <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
     <defs>
       <filter id="nx-hm-ripple" x="-25%" y="-25%" width="150%" height="150%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.018 0.095" numOctaves="2" seed="9" result="noise">
-          <animate attributeName="baseFrequency" values="0.018 0.092; 0.024 0.118; 0.016 0.104; 0.018 0.092" dur="18s" repeatCount="indefinite"/>
+        <feTurbulence type="fractalNoise" baseFrequency="0.014 0.075" numOctaves="2" seed="9" result="noise">
+          <animate attributeName="baseFrequency" values="0.014 0.075; 0.026 0.135; 0.018 0.115; 0.024 0.088; 0.014 0.075" dur="12s" repeatCount="indefinite"/>
         </feTurbulence>
         <feDisplacementMap in="SourceGraphic" in2="noise" scale="15" xChannelSelector="R" yChannelSelector="G">
-          <animate attributeName="scale" values="13; 18; 14; 13" dur="16s" repeatCount="indefinite"/>
+          <animate attributeName="scale" values="12; 22; 16; 20; 12" dur="10s" repeatCount="indefinite"/>
         </feDisplacementMap>
       </filter>
     </defs>
@@ -8367,6 +8384,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
               <div class="nx-hm-scene">
                 <div class="nx-hm-upper">
                   <span class="nx-hm-waves"></span>
+                  <span class="nx-hm-pulse"></span>
                   <span class="nx-hm-arc"></span>
                 </div>
                 <span class="nx-hm-seam"></span>
