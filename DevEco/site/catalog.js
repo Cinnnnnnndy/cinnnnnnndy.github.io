@@ -553,13 +553,14 @@ window.DEVECO_CATALOG = {
       note: '鸿蒙开发者是谁、要什么：用户研究、AI 开发准备、生态位与舆情、三端差异。',
       items: [
         {
-          title: '鸿蒙开发者用户旅程图（总）', subtitle: 'HarmonyOS Developer Journey Map · Two Batches · 19 Interviews',
-          desc: '合并两批访谈 19 位受访者（第一批 6 月 J01–J13，第二批 11–12 月 I01–I06，含首位鸿蒙 PC 版与内置 DevEco Code 深度样本 I06 汪洋）的总用户旅程：8 大阶段、32 小阶段，按 6 类角色分泳道，544 条证据，标出批次和低价值样本；含角色画像、情绪曲线、鸿蒙差异与机会点、证据覆盖，可只看某一批。',
-          view: 'doc', date: '2026-12-03', href: 'analysis/user-research-2026/journey-map.html',
+          title: '鸿蒙开发者用户旅程图（总）', subtitle: 'HarmonyOS Developer & Designer Journey Map · 7 Roles · 572 Evidences',
+          desc: '合并两批访谈 19 位开发者（J01–J13、I01–I06）与体验设计师（R10，基于设计需求协作流程 + Figma / Pixso）的总旅程：8 大阶段、32 小阶段，按 7 类角色分泳道，572 条证据；含角色画像、行为倾向、情绪曲线、鸿蒙差异与机会点、证据覆盖，支持按批次筛选。',
+          view: 'doc', date: '2026-12-12', href: 'analysis/user-research-2026/journey-map.html',
           links: [
             { label: '用户分析与原声汇总', href: 'analysis/user-research-2026/user-analysis.html' },
+            { label: '设计需求协作流程', href: 'design/workflow/index.html' },
           ],
-          tags: ['用户旅程', '用户研究', '角色画像', '两批访谈', 'J01–J13', 'I01–I06', '机会点'],
+          tags: ['用户旅程', '设计旅程', 'Figma', 'Pixso', '角色画像', '两批访谈', 'I01–I06', 'R10'],
           thumb: { type: 'doc', kind: 'HTML' },
         },
         {
