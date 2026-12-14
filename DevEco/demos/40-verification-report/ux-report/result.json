@@ -1,0 +1,1621 @@
+{
+  "fixture": true,
+  "bundleName": "invalid.example.parcelboard.mock",
+  "generateTime": "2026-12-01T02:43:00Z",
+  "deviceInfo": {
+    "deviceId": "MOCK-EMU-01",
+    "deviceModel": "ParcelBoard viewport 390 × 696",
+    "apiVersion": 19
+  },
+  "uxIssues": [
+    {
+      "scene": "Truncation",
+      "result": "failed",
+      "testSeq": 1,
+      "ruleName": "Truncation 检测规则 01",
+      "page": "pages/Dashboard",
+      "details": [
+        {
+          "componentType": "Text",
+          "componentId": 200,
+          "pageState": "初始状态",
+          "issueAttribute": "mock-truncation",
+          "location": [
+            20,
+            200,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-001.jpeg",
+          "errorMsg": "MOCK UX 001 · 概览页面在 Truncation 场景暴露的示例问题。"
+        },
+        {
+          "componentType": "Button",
+          "componentId": 201,
+          "pageState": "筛选后",
+          "issueAttribute": "mock-truncation",
+          "location": [
+            21,
+            201,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-002.jpeg",
+          "errorMsg": "MOCK UX 002 · 概览页面在 Truncation 场景暴露的示例问题。"
+        }
+      ]
+    },
+    {
+      "scene": "Large Image",
+      "result": "failed",
+      "testSeq": 3,
+      "ruleName": "Large Image 检测规则 02",
+      "page": "pages/Shipments",
+      "details": [
+        {
+          "componentType": "Image",
+          "componentId": 202,
+          "pageState": "详情展开",
+          "issueAttribute": "mock-large-image",
+          "location": [
+            22,
+            202,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-003.jpeg",
+          "errorMsg": "MOCK UX 003 · 运单页面在 Large Image 场景暴露的示例问题。"
+        },
+        {
+          "componentType": "Column",
+          "componentId": 203,
+          "pageState": "初始状态",
+          "issueAttribute": "mock-large-image",
+          "location": [
+            23,
+            203,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-004.jpeg",
+          "errorMsg": "MOCK UX 004 · 运单页面在 Large Image 场景暴露的示例问题。"
+        }
+      ]
+    },
+    {
+      "scene": "White Space",
+      "result": "failed",
+      "testSeq": 5,
+      "ruleName": "White Space 检测规则 03",
+      "page": "pages/Search",
+      "details": [
+        {
+          "componentType": "Text",
+          "componentId": 204,
+          "pageState": "筛选后",
+          "issueAttribute": "mock-white-space",
+          "location": [
+            24,
+            204,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-005.jpeg",
+          "errorMsg": "MOCK UX 005 · 搜索页面在 White Space 场景暴露的示例问题。"
+        },
+        {
+          "componentType": "Button",
+          "componentId": 205,
+          "pageState": "详情展开",
+          "issueAttribute": "mock-white-space",
+          "location": [
+            25,
+            205,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-006.jpeg",
+          "errorMsg": "MOCK UX 006 · 搜索页面在 White Space 场景暴露的示例问题。"
+        }
+      ]
+    },
+    {
+      "scene": "Avoid Area",
+      "result": "failed",
+      "testSeq": 7,
+      "ruleName": "Avoid Area 检测规则 04",
+      "page": "pages/Alerts",
+      "details": [
+        {
+          "componentType": "Image",
+          "componentId": 206,
+          "pageState": "初始状态",
+          "issueAttribute": "mock-avoid-area",
+          "location": [
+            26,
+            206,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-007.jpeg",
+          "errorMsg": "MOCK UX 007 · 通知页面在 Avoid Area 场景暴露的示例问题。"
+        },
+        {
+          "componentType": "Column",
+          "componentId": 207,
+          "pageState": "筛选后",
+          "issueAttribute": "mock-avoid-area",
+          "location": [
+            27,
+            207,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-008.jpeg",
+          "errorMsg": "MOCK UX 008 · 通知页面在 Avoid Area 场景暴露的示例问题。"
+        }
+      ]
+    },
+    {
+      "scene": "Foundation",
+      "result": "failed",
+      "testSeq": 9,
+      "ruleName": "Foundation 检测规则 05",
+      "page": "pages/Tracking",
+      "details": [
+        {
+          "componentType": "Text",
+          "componentId": 208,
+          "pageState": "详情展开",
+          "issueAttribute": "mock-foundation",
+          "location": [
+            28,
+            208,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-009.jpeg",
+          "errorMsg": "MOCK UX 009 · 轨迹页面在 Foundation 场景暴露的示例问题。"
+        },
+        {
+          "componentType": "Button",
+          "componentId": 209,
+          "pageState": "初始状态",
+          "issueAttribute": "mock-foundation",
+          "location": [
+            29,
+            209,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-010.jpeg",
+          "errorMsg": "MOCK UX 010 · 轨迹页面在 Foundation 场景暴露的示例问题。"
+        }
+      ]
+    },
+    {
+      "scene": "Touch Target",
+      "result": "failed",
+      "testSeq": 11,
+      "ruleName": "Touch Target 检测规则 06",
+      "page": "pages/Warehouse",
+      "details": [
+        {
+          "componentType": "Image",
+          "componentId": 210,
+          "pageState": "筛选后",
+          "issueAttribute": "mock-touch-target",
+          "location": [
+            30,
+            210,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-011.jpeg",
+          "errorMsg": "MOCK UX 011 · 库存页面在 Touch Target 场景暴露的示例问题。"
+        },
+        {
+          "componentType": "Column",
+          "componentId": 211,
+          "pageState": "详情展开",
+          "issueAttribute": "mock-touch-target",
+          "location": [
+            31,
+            211,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-012.jpeg",
+          "errorMsg": "MOCK UX 012 · 库存页面在 Touch Target 场景暴露的示例问题。"
+        }
+      ]
+    },
+    {
+      "scene": "Contrast",
+      "result": "failed",
+      "testSeq": 13,
+      "ruleName": "Contrast 检测规则 07",
+      "page": "pages/Accounts",
+      "details": [
+        {
+          "componentType": "Text",
+          "componentId": 212,
+          "pageState": "初始状态",
+          "issueAttribute": "mock-contrast",
+          "location": [
+            32,
+            212,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-013.jpeg",
+          "errorMsg": "MOCK UX 013 · 账户页面在 Contrast 场景暴露的示例问题。"
+        },
+        {
+          "componentType": "Button",
+          "componentId": 213,
+          "pageState": "筛选后",
+          "issueAttribute": "mock-contrast",
+          "location": [
+            33,
+            213,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-014.jpeg",
+          "errorMsg": "MOCK UX 014 · 账户页面在 Contrast 场景暴露的示例问题。"
+        }
+      ]
+    },
+    {
+      "scene": "Text Scaling",
+      "result": "failed",
+      "testSeq": 15,
+      "ruleName": "Text Scaling 检测规则 08",
+      "page": "pages/Settings",
+      "details": [
+        {
+          "componentType": "Image",
+          "componentId": 214,
+          "pageState": "详情展开",
+          "issueAttribute": "mock-text-scaling",
+          "location": [
+            34,
+            214,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-015.jpeg",
+          "errorMsg": "MOCK UX 015 · 设置页面在 Text Scaling 场景暴露的示例问题。"
+        },
+        {
+          "componentType": "Column",
+          "componentId": 215,
+          "pageState": "初始状态",
+          "issueAttribute": "mock-text-scaling",
+          "location": [
+            35,
+            215,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-016.jpeg",
+          "errorMsg": "MOCK UX 016 · 设置页面在 Text Scaling 场景暴露的示例问题。"
+        }
+      ]
+    },
+    {
+      "scene": "Keyboard Overlap",
+      "result": "failed",
+      "testSeq": 17,
+      "ruleName": "Keyboard Overlap 检测规则 09",
+      "page": "pages/Reports",
+      "details": [
+        {
+          "componentType": "Text",
+          "componentId": 216,
+          "pageState": "筛选后",
+          "issueAttribute": "mock-keyboard-overlap",
+          "location": [
+            36,
+            216,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-017.jpeg",
+          "errorMsg": "MOCK UX 017 · 报表页面在 Keyboard Overlap 场景暴露的示例问题。"
+        },
+        {
+          "componentType": "Button",
+          "componentId": 217,
+          "pageState": "详情展开",
+          "issueAttribute": "mock-keyboard-overlap",
+          "location": [
+            37,
+            217,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-018.jpeg",
+          "errorMsg": "MOCK UX 018 · 报表页面在 Keyboard Overlap 场景暴露的示例问题。"
+        }
+      ]
+    },
+    {
+      "scene": "Scroll Boundary",
+      "result": "failed",
+      "testSeq": 19,
+      "ruleName": "Scroll Boundary 检测规则 10",
+      "page": "pages/Exports",
+      "details": [
+        {
+          "componentType": "Image",
+          "componentId": 218,
+          "pageState": "初始状态",
+          "issueAttribute": "mock-scroll-boundary",
+          "location": [
+            38,
+            218,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-019.jpeg",
+          "errorMsg": "MOCK UX 019 · 导出页面在 Scroll Boundary 场景暴露的示例问题。"
+        },
+        {
+          "componentType": "Column",
+          "componentId": 219,
+          "pageState": "筛选后",
+          "issueAttribute": "mock-scroll-boundary",
+          "location": [
+            39,
+            219,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-020.jpeg",
+          "errorMsg": "MOCK UX 020 · 导出页面在 Scroll Boundary 场景暴露的示例问题。"
+        }
+      ]
+    },
+    {
+      "scene": "Empty State",
+      "result": "failed",
+      "testSeq": 21,
+      "ruleName": "Empty State 检测规则 11",
+      "page": "pages/Billing",
+      "details": [
+        {
+          "componentType": "Text",
+          "componentId": 220,
+          "pageState": "详情展开",
+          "issueAttribute": "mock-empty-state",
+          "location": [
+            40,
+            220,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-021.jpeg",
+          "errorMsg": "MOCK UX 021 · 账单页面在 Empty State 场景暴露的示例问题。"
+        },
+        {
+          "componentType": "Button",
+          "componentId": 221,
+          "pageState": "初始状态",
+          "issueAttribute": "mock-empty-state",
+          "location": [
+            41,
+            221,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-022.jpeg",
+          "errorMsg": "MOCK UX 022 · 账单页面在 Empty State 场景暴露的示例问题。"
+        }
+      ]
+    },
+    {
+      "scene": "Focus Order",
+      "result": "failed",
+      "testSeq": 23,
+      "ruleName": "Focus Order 检测规则 12",
+      "page": "pages/Support",
+      "details": [
+        {
+          "componentType": "Image",
+          "componentId": 222,
+          "pageState": "筛选后",
+          "issueAttribute": "mock-focus-order",
+          "location": [
+            42,
+            222,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-023.jpeg",
+          "errorMsg": "MOCK UX 023 · 帮助页面在 Focus Order 场景暴露的示例问题。"
+        },
+        {
+          "componentType": "Column",
+          "componentId": 223,
+          "pageState": "详情展开",
+          "issueAttribute": "mock-focus-order",
+          "location": [
+            43,
+            223,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-024.jpeg",
+          "errorMsg": "MOCK UX 024 · 帮助页面在 Focus Order 场景暴露的示例问题。"
+        }
+      ]
+    },
+    {
+      "scene": "Motion Reduction",
+      "result": "failed",
+      "testSeq": 25,
+      "ruleName": "Motion Reduction 检测规则 13",
+      "page": "pages/Favorites",
+      "details": [
+        {
+          "componentType": "Text",
+          "componentId": 224,
+          "pageState": "初始状态",
+          "issueAttribute": "mock-motion-reduction",
+          "location": [
+            44,
+            224,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-025.jpeg",
+          "errorMsg": "MOCK UX 025 · 收藏页面在 Motion Reduction 场景暴露的示例问题。"
+        },
+        {
+          "componentType": "Button",
+          "componentId": 225,
+          "pageState": "筛选后",
+          "issueAttribute": "mock-motion-reduction",
+          "location": [
+            45,
+            225,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-026.jpeg",
+          "errorMsg": "MOCK UX 026 · 收藏页面在 Motion Reduction 场景暴露的示例问题。"
+        }
+      ]
+    },
+    {
+      "scene": "Localization",
+      "result": "failed",
+      "testSeq": 27,
+      "ruleName": "Localization 检测规则 14",
+      "page": "pages/Devices",
+      "details": [
+        {
+          "componentType": "Image",
+          "componentId": 226,
+          "pageState": "详情展开",
+          "issueAttribute": "mock-localization",
+          "location": [
+            46,
+            226,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-027.jpeg",
+          "errorMsg": "MOCK UX 027 · 设备页面在 Localization 场景暴露的示例问题。"
+        },
+        {
+          "componentType": "Column",
+          "componentId": 227,
+          "pageState": "初始状态",
+          "issueAttribute": "mock-localization",
+          "location": [
+            47,
+            227,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-028.jpeg",
+          "errorMsg": "MOCK UX 028 · 设备页面在 Localization 场景暴露的示例问题。"
+        }
+      ]
+    },
+    {
+      "scene": "Truncation",
+      "result": "failed",
+      "testSeq": 29,
+      "ruleName": "Truncation 检测规则 15",
+      "page": "pages/Dashboard",
+      "details": [
+        {
+          "componentType": "Text",
+          "componentId": 228,
+          "pageState": "筛选后",
+          "issueAttribute": "mock-truncation",
+          "location": [
+            48,
+            228,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-029.jpeg",
+          "errorMsg": "MOCK UX 029 · 概览页面在 Truncation 场景暴露的示例问题。"
+        },
+        {
+          "componentType": "Button",
+          "componentId": 229,
+          "pageState": "详情展开",
+          "issueAttribute": "mock-truncation",
+          "location": [
+            49,
+            229,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-030.jpeg",
+          "errorMsg": "MOCK UX 030 · 概览页面在 Truncation 场景暴露的示例问题。"
+        }
+      ]
+    },
+    {
+      "scene": "Large Image",
+      "result": "failed",
+      "testSeq": 31,
+      "ruleName": "Large Image 检测规则 16",
+      "page": "pages/Shipments",
+      "details": [
+        {
+          "componentType": "Image",
+          "componentId": 230,
+          "pageState": "初始状态",
+          "issueAttribute": "mock-large-image",
+          "location": [
+            50,
+            230,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-031.jpeg",
+          "errorMsg": "MOCK UX 031 · 运单页面在 Large Image 场景暴露的示例问题。"
+        },
+        {
+          "componentType": "Column",
+          "componentId": 231,
+          "pageState": "筛选后",
+          "issueAttribute": "mock-large-image",
+          "location": [
+            20,
+            231,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-032.jpeg",
+          "errorMsg": "MOCK UX 032 · 运单页面在 Large Image 场景暴露的示例问题。"
+        }
+      ]
+    },
+    {
+      "scene": "White Space",
+      "result": "failed",
+      "testSeq": 33,
+      "ruleName": "White Space 检测规则 17",
+      "page": "pages/Search",
+      "details": [
+        {
+          "componentType": "Text",
+          "componentId": 232,
+          "pageState": "详情展开",
+          "issueAttribute": "mock-white-space",
+          "location": [
+            21,
+            232,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-033.jpeg",
+          "errorMsg": "MOCK UX 033 · 搜索页面在 White Space 场景暴露的示例问题。"
+        },
+        {
+          "componentType": "Button",
+          "componentId": 233,
+          "pageState": "初始状态",
+          "issueAttribute": "mock-white-space",
+          "location": [
+            22,
+            233,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-034.jpeg",
+          "errorMsg": "MOCK UX 034 · 搜索页面在 White Space 场景暴露的示例问题。"
+        }
+      ]
+    },
+    {
+      "scene": "Avoid Area",
+      "result": "failed",
+      "testSeq": 35,
+      "ruleName": "Avoid Area 检测规则 18",
+      "page": "pages/Alerts",
+      "details": [
+        {
+          "componentType": "Image",
+          "componentId": 234,
+          "pageState": "筛选后",
+          "issueAttribute": "mock-avoid-area",
+          "location": [
+            23,
+            234,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-035.jpeg",
+          "errorMsg": "MOCK UX 035 · 通知页面在 Avoid Area 场景暴露的示例问题。"
+        },
+        {
+          "componentType": "Column",
+          "componentId": 235,
+          "pageState": "详情展开",
+          "issueAttribute": "mock-avoid-area",
+          "location": [
+            24,
+            235,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-036.jpeg",
+          "errorMsg": "MOCK UX 036 · 通知页面在 Avoid Area 场景暴露的示例问题。"
+        }
+      ]
+    },
+    {
+      "scene": "Foundation",
+      "result": "failed",
+      "testSeq": 37,
+      "ruleName": "Foundation 检测规则 19",
+      "page": "pages/Tracking",
+      "details": [
+        {
+          "componentType": "Text",
+          "componentId": 236,
+          "pageState": "初始状态",
+          "issueAttribute": "mock-foundation",
+          "location": [
+            25,
+            236,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-037.jpeg",
+          "errorMsg": "MOCK UX 037 · 轨迹页面在 Foundation 场景暴露的示例问题。"
+        },
+        {
+          "componentType": "Button",
+          "componentId": 237,
+          "pageState": "筛选后",
+          "issueAttribute": "mock-foundation",
+          "location": [
+            26,
+            237,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-038.jpeg",
+          "errorMsg": "MOCK UX 038 · 轨迹页面在 Foundation 场景暴露的示例问题。"
+        }
+      ]
+    },
+    {
+      "scene": "Touch Target",
+      "result": "failed",
+      "testSeq": 39,
+      "ruleName": "Touch Target 检测规则 20",
+      "page": "pages/Warehouse",
+      "details": [
+        {
+          "componentType": "Image",
+          "componentId": 238,
+          "pageState": "详情展开",
+          "issueAttribute": "mock-touch-target",
+          "location": [
+            27,
+            238,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-039.jpeg",
+          "errorMsg": "MOCK UX 039 · 库存页面在 Touch Target 场景暴露的示例问题。"
+        },
+        {
+          "componentType": "Column",
+          "componentId": 239,
+          "pageState": "初始状态",
+          "issueAttribute": "mock-touch-target",
+          "location": [
+            28,
+            239,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-040.jpeg",
+          "errorMsg": "MOCK UX 040 · 库存页面在 Touch Target 场景暴露的示例问题。"
+        }
+      ]
+    },
+    {
+      "scene": "Contrast",
+      "result": "failed",
+      "testSeq": 41,
+      "ruleName": "Contrast 检测规则 21",
+      "page": "pages/Accounts",
+      "details": [
+        {
+          "componentType": "Text",
+          "componentId": 240,
+          "pageState": "筛选后",
+          "issueAttribute": "mock-contrast",
+          "location": [
+            29,
+            240,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-041.jpeg",
+          "errorMsg": "MOCK UX 041 · 账户页面在 Contrast 场景暴露的示例问题。"
+        },
+        {
+          "componentType": "Button",
+          "componentId": 241,
+          "pageState": "详情展开",
+          "issueAttribute": "mock-contrast",
+          "location": [
+            30,
+            241,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-042.jpeg",
+          "errorMsg": "MOCK UX 042 · 账户页面在 Contrast 场景暴露的示例问题。"
+        }
+      ]
+    },
+    {
+      "scene": "Text Scaling",
+      "result": "failed",
+      "testSeq": 43,
+      "ruleName": "Text Scaling 检测规则 22",
+      "page": "pages/Settings",
+      "details": [
+        {
+          "componentType": "Image",
+          "componentId": 242,
+          "pageState": "初始状态",
+          "issueAttribute": "mock-text-scaling",
+          "location": [
+            31,
+            242,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-043.jpeg",
+          "errorMsg": "MOCK UX 043 · 设置页面在 Text Scaling 场景暴露的示例问题。"
+        },
+        {
+          "componentType": "Column",
+          "componentId": 243,
+          "pageState": "筛选后",
+          "issueAttribute": "mock-text-scaling",
+          "location": [
+            32,
+            243,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-044.jpeg",
+          "errorMsg": "MOCK UX 044 · 设置页面在 Text Scaling 场景暴露的示例问题。"
+        }
+      ]
+    },
+    {
+      "scene": "Keyboard Overlap",
+      "result": "failed",
+      "testSeq": 45,
+      "ruleName": "Keyboard Overlap 检测规则 23",
+      "page": "pages/Reports",
+      "details": [
+        {
+          "componentType": "Text",
+          "componentId": 244,
+          "pageState": "详情展开",
+          "issueAttribute": "mock-keyboard-overlap",
+          "location": [
+            33,
+            244,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-045.jpeg",
+          "errorMsg": "MOCK UX 045 · 报表页面在 Keyboard Overlap 场景暴露的示例问题。"
+        },
+        {
+          "componentType": "Button",
+          "componentId": 245,
+          "pageState": "初始状态",
+          "issueAttribute": "mock-keyboard-overlap",
+          "location": [
+            34,
+            245,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-046.jpeg",
+          "errorMsg": "MOCK UX 046 · 报表页面在 Keyboard Overlap 场景暴露的示例问题。"
+        }
+      ]
+    },
+    {
+      "scene": "Scroll Boundary",
+      "result": "failed",
+      "testSeq": 47,
+      "ruleName": "Scroll Boundary 检测规则 24",
+      "page": "pages/Exports",
+      "details": [
+        {
+          "componentType": "Image",
+          "componentId": 246,
+          "pageState": "筛选后",
+          "issueAttribute": "mock-scroll-boundary",
+          "location": [
+            35,
+            246,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-047.jpeg",
+          "errorMsg": "MOCK UX 047 · 导出页面在 Scroll Boundary 场景暴露的示例问题。"
+        },
+        {
+          "componentType": "Column",
+          "componentId": 247,
+          "pageState": "详情展开",
+          "issueAttribute": "mock-scroll-boundary",
+          "location": [
+            36,
+            247,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-048.jpeg",
+          "errorMsg": "MOCK UX 048 · 导出页面在 Scroll Boundary 场景暴露的示例问题。"
+        }
+      ]
+    },
+    {
+      "scene": "Empty State",
+      "result": "failed",
+      "testSeq": 49,
+      "ruleName": "Empty State 检测规则 25",
+      "page": "pages/Billing",
+      "details": [
+        {
+          "componentType": "Text",
+          "componentId": 248,
+          "pageState": "初始状态",
+          "issueAttribute": "mock-empty-state",
+          "location": [
+            37,
+            248,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-049.jpeg",
+          "errorMsg": "MOCK UX 049 · 账单页面在 Empty State 场景暴露的示例问题。"
+        },
+        {
+          "componentType": "Button",
+          "componentId": 249,
+          "pageState": "筛选后",
+          "issueAttribute": "mock-empty-state",
+          "location": [
+            38,
+            249,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-050.jpeg",
+          "errorMsg": "MOCK UX 050 · 账单页面在 Empty State 场景暴露的示例问题。"
+        }
+      ]
+    },
+    {
+      "scene": "Focus Order",
+      "result": "failed",
+      "testSeq": 51,
+      "ruleName": "Focus Order 检测规则 26",
+      "page": "pages/Support",
+      "details": [
+        {
+          "componentType": "Image",
+          "componentId": 250,
+          "pageState": "详情展开",
+          "issueAttribute": "mock-focus-order",
+          "location": [
+            39,
+            250,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-051.jpeg",
+          "errorMsg": "MOCK UX 051 · 帮助页面在 Focus Order 场景暴露的示例问题。"
+        },
+        {
+          "componentType": "Column",
+          "componentId": 251,
+          "pageState": "初始状态",
+          "issueAttribute": "mock-focus-order",
+          "location": [
+            40,
+            251,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-052.jpeg",
+          "errorMsg": "MOCK UX 052 · 帮助页面在 Focus Order 场景暴露的示例问题。"
+        }
+      ]
+    },
+    {
+      "scene": "Motion Reduction",
+      "result": "failed",
+      "testSeq": 53,
+      "ruleName": "Motion Reduction 检测规则 27",
+      "page": "pages/Favorites",
+      "details": [
+        {
+          "componentType": "Text",
+          "componentId": 252,
+          "pageState": "筛选后",
+          "issueAttribute": "mock-motion-reduction",
+          "location": [
+            41,
+            252,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-053.jpeg",
+          "errorMsg": "MOCK UX 053 · 收藏页面在 Motion Reduction 场景暴露的示例问题。"
+        },
+        {
+          "componentType": "Button",
+          "componentId": 253,
+          "pageState": "详情展开",
+          "issueAttribute": "mock-motion-reduction",
+          "location": [
+            42,
+            253,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-054.jpeg",
+          "errorMsg": "MOCK UX 054 · 收藏页面在 Motion Reduction 场景暴露的示例问题。"
+        }
+      ]
+    },
+    {
+      "scene": "Localization",
+      "result": "failed",
+      "testSeq": 55,
+      "ruleName": "Localization 检测规则 28",
+      "page": "pages/Devices",
+      "details": [
+        {
+          "componentType": "Image",
+          "componentId": 254,
+          "pageState": "初始状态",
+          "issueAttribute": "mock-localization",
+          "location": [
+            43,
+            254,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-055.jpeg",
+          "errorMsg": "MOCK UX 055 · 设备页面在 Localization 场景暴露的示例问题。"
+        },
+        {
+          "componentType": "Column",
+          "componentId": 255,
+          "pageState": "筛选后",
+          "issueAttribute": "mock-localization",
+          "location": [
+            44,
+            255,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-056.jpeg",
+          "errorMsg": "MOCK UX 056 · 设备页面在 Localization 场景暴露的示例问题。"
+        }
+      ]
+    },
+    {
+      "scene": "Truncation",
+      "result": "failed",
+      "testSeq": 57,
+      "ruleName": "Truncation 检测规则 29",
+      "page": "pages/Dashboard",
+      "details": [
+        {
+          "componentType": "Text",
+          "componentId": 256,
+          "pageState": "详情展开",
+          "issueAttribute": "mock-truncation",
+          "location": [
+            45,
+            256,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-057.jpeg",
+          "errorMsg": "MOCK UX 057 · 概览页面在 Truncation 场景暴露的示例问题。"
+        },
+        {
+          "componentType": "Button",
+          "componentId": 257,
+          "pageState": "初始状态",
+          "issueAttribute": "mock-truncation",
+          "location": [
+            46,
+            257,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-058.jpeg",
+          "errorMsg": "MOCK UX 058 · 概览页面在 Truncation 场景暴露的示例问题。"
+        }
+      ]
+    },
+    {
+      "scene": "Large Image",
+      "result": "failed",
+      "testSeq": 59,
+      "ruleName": "Large Image 检测规则 30",
+      "page": "pages/Shipments",
+      "details": [
+        {
+          "componentType": "Image",
+          "componentId": 258,
+          "pageState": "筛选后",
+          "issueAttribute": "mock-large-image",
+          "location": [
+            47,
+            258,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-059.jpeg",
+          "errorMsg": "MOCK UX 059 · 运单页面在 Large Image 场景暴露的示例问题。"
+        },
+        {
+          "componentType": "Column",
+          "componentId": 259,
+          "pageState": "详情展开",
+          "issueAttribute": "mock-large-image",
+          "location": [
+            48,
+            259,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-060.jpeg",
+          "errorMsg": "MOCK UX 060 · 运单页面在 Large Image 场景暴露的示例问题。"
+        }
+      ]
+    },
+    {
+      "scene": "White Space",
+      "result": "failed",
+      "testSeq": 61,
+      "ruleName": "White Space 检测规则 31",
+      "page": "pages/Search",
+      "details": [
+        {
+          "componentType": "Text",
+          "componentId": 260,
+          "pageState": "初始状态",
+          "issueAttribute": "mock-white-space",
+          "location": [
+            49,
+            260,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-061.jpeg",
+          "errorMsg": "MOCK UX 061 · 搜索页面在 White Space 场景暴露的示例问题。"
+        },
+        {
+          "componentType": "Button",
+          "componentId": 261,
+          "pageState": "筛选后",
+          "issueAttribute": "mock-white-space",
+          "location": [
+            50,
+            261,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-062.jpeg",
+          "errorMsg": "MOCK UX 062 · 搜索页面在 White Space 场景暴露的示例问题。"
+        }
+      ]
+    },
+    {
+      "scene": "Avoid Area",
+      "result": "failed",
+      "testSeq": 63,
+      "ruleName": "Avoid Area 检测规则 32",
+      "page": "pages/Alerts",
+      "details": [
+        {
+          "componentType": "Image",
+          "componentId": 262,
+          "pageState": "详情展开",
+          "issueAttribute": "mock-avoid-area",
+          "location": [
+            20,
+            262,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-063.jpeg",
+          "errorMsg": "MOCK UX 063 · 通知页面在 Avoid Area 场景暴露的示例问题。"
+        },
+        {
+          "componentType": "Column",
+          "componentId": 263,
+          "pageState": "初始状态",
+          "issueAttribute": "mock-avoid-area",
+          "location": [
+            21,
+            263,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-064.jpeg",
+          "errorMsg": "MOCK UX 064 · 通知页面在 Avoid Area 场景暴露的示例问题。"
+        }
+      ]
+    },
+    {
+      "scene": "Foundation",
+      "result": "failed",
+      "testSeq": 65,
+      "ruleName": "Foundation 检测规则 33",
+      "page": "pages/Tracking",
+      "details": [
+        {
+          "componentType": "Text",
+          "componentId": 264,
+          "pageState": "筛选后",
+          "issueAttribute": "mock-foundation",
+          "location": [
+            22,
+            264,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-065.jpeg",
+          "errorMsg": "MOCK UX 065 · 轨迹页面在 Foundation 场景暴露的示例问题。"
+        },
+        {
+          "componentType": "Button",
+          "componentId": 265,
+          "pageState": "详情展开",
+          "issueAttribute": "mock-foundation",
+          "location": [
+            23,
+            265,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-066.jpeg",
+          "errorMsg": "MOCK UX 066 · 轨迹页面在 Foundation 场景暴露的示例问题。"
+        }
+      ]
+    },
+    {
+      "scene": "Touch Target",
+      "result": "failed",
+      "testSeq": 67,
+      "ruleName": "Touch Target 检测规则 34",
+      "page": "pages/Warehouse",
+      "details": [
+        {
+          "componentType": "Image",
+          "componentId": 266,
+          "pageState": "初始状态",
+          "issueAttribute": "mock-touch-target",
+          "location": [
+            24,
+            266,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-067.jpeg",
+          "errorMsg": "MOCK UX 067 · 库存页面在 Touch Target 场景暴露的示例问题。"
+        },
+        {
+          "componentType": "Column",
+          "componentId": 267,
+          "pageState": "筛选后",
+          "issueAttribute": "mock-touch-target",
+          "location": [
+            25,
+            267,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-068.jpeg",
+          "errorMsg": "MOCK UX 068 · 库存页面在 Touch Target 场景暴露的示例问题。"
+        }
+      ]
+    },
+    {
+      "scene": "Contrast",
+      "result": "failed",
+      "testSeq": 69,
+      "ruleName": "Contrast 检测规则 35",
+      "page": "pages/Accounts",
+      "details": [
+        {
+          "componentType": "Text",
+          "componentId": 268,
+          "pageState": "详情展开",
+          "issueAttribute": "mock-contrast",
+          "location": [
+            26,
+            268,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-069.jpeg",
+          "errorMsg": "MOCK UX 069 · 账户页面在 Contrast 场景暴露的示例问题。"
+        },
+        {
+          "componentType": "Button",
+          "componentId": 269,
+          "pageState": "初始状态",
+          "issueAttribute": "mock-contrast",
+          "location": [
+            27,
+            269,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-070.jpeg",
+          "errorMsg": "MOCK UX 070 · 账户页面在 Contrast 场景暴露的示例问题。"
+        }
+      ]
+    },
+    {
+      "scene": "Text Scaling",
+      "result": "failed",
+      "testSeq": 71,
+      "ruleName": "Text Scaling 检测规则 36",
+      "page": "pages/Settings",
+      "details": [
+        {
+          "componentType": "Image",
+          "componentId": 270,
+          "pageState": "筛选后",
+          "issueAttribute": "mock-text-scaling",
+          "location": [
+            28,
+            270,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-071.jpeg",
+          "errorMsg": "MOCK UX 071 · 设置页面在 Text Scaling 场景暴露的示例问题。"
+        },
+        {
+          "componentType": "Column",
+          "componentId": 271,
+          "pageState": "详情展开",
+          "issueAttribute": "mock-text-scaling",
+          "location": [
+            29,
+            271,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-072.jpeg",
+          "errorMsg": "MOCK UX 072 · 设置页面在 Text Scaling 场景暴露的示例问题。"
+        }
+      ]
+    },
+    {
+      "scene": "Keyboard Overlap",
+      "result": "failed",
+      "testSeq": 73,
+      "ruleName": "Keyboard Overlap 检测规则 37",
+      "page": "pages/Reports",
+      "details": [
+        {
+          "componentType": "Text",
+          "componentId": 272,
+          "pageState": "初始状态",
+          "issueAttribute": "mock-keyboard-overlap",
+          "location": [
+            30,
+            272,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-073.jpeg",
+          "errorMsg": "MOCK UX 073 · 报表页面在 Keyboard Overlap 场景暴露的示例问题。"
+        },
+        {
+          "componentType": "Button",
+          "componentId": 273,
+          "pageState": "筛选后",
+          "issueAttribute": "mock-keyboard-overlap",
+          "location": [
+            31,
+            273,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-074.jpeg",
+          "errorMsg": "MOCK UX 074 · 报表页面在 Keyboard Overlap 场景暴露的示例问题。"
+        }
+      ]
+    },
+    {
+      "scene": "Scroll Boundary",
+      "result": "failed",
+      "testSeq": 75,
+      "ruleName": "Scroll Boundary 检测规则 38",
+      "page": "pages/Exports",
+      "details": [
+        {
+          "componentType": "Image",
+          "componentId": 274,
+          "pageState": "详情展开",
+          "issueAttribute": "mock-scroll-boundary",
+          "location": [
+            32,
+            274,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-075.jpeg",
+          "errorMsg": "MOCK UX 075 · 导出页面在 Scroll Boundary 场景暴露的示例问题。"
+        },
+        {
+          "componentType": "Column",
+          "componentId": 275,
+          "pageState": "初始状态",
+          "issueAttribute": "mock-scroll-boundary",
+          "location": [
+            33,
+            275,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-076.jpeg",
+          "errorMsg": "MOCK UX 076 · 导出页面在 Scroll Boundary 场景暴露的示例问题。"
+        }
+      ]
+    },
+    {
+      "scene": "Empty State",
+      "result": "failed",
+      "testSeq": 77,
+      "ruleName": "Empty State 检测规则 39",
+      "page": "pages/Billing",
+      "details": [
+        {
+          "componentType": "Text",
+          "componentId": 276,
+          "pageState": "筛选后",
+          "issueAttribute": "mock-empty-state",
+          "location": [
+            34,
+            276,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-077.jpeg",
+          "errorMsg": "MOCK UX 077 · 账单页面在 Empty State 场景暴露的示例问题。"
+        },
+        {
+          "componentType": "Button",
+          "componentId": 277,
+          "pageState": "详情展开",
+          "issueAttribute": "mock-empty-state",
+          "location": [
+            35,
+            277,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-078.jpeg",
+          "errorMsg": "MOCK UX 078 · 账单页面在 Empty State 场景暴露的示例问题。"
+        }
+      ]
+    },
+    {
+      "scene": "Focus Order",
+      "result": "failed",
+      "testSeq": 79,
+      "ruleName": "Focus Order 检测规则 40",
+      "page": "pages/Support",
+      "details": [
+        {
+          "componentType": "Image",
+          "componentId": 278,
+          "pageState": "初始状态",
+          "issueAttribute": "mock-focus-order",
+          "location": [
+            36,
+            278,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-079.jpeg",
+          "errorMsg": "MOCK UX 079 · 帮助页面在 Focus Order 场景暴露的示例问题。"
+        },
+        {
+          "componentType": "Column",
+          "componentId": 279,
+          "pageState": "筛选后",
+          "issueAttribute": "mock-focus-order",
+          "location": [
+            37,
+            279,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-080.jpeg",
+          "errorMsg": "MOCK UX 080 · 帮助页面在 Focus Order 场景暴露的示例问题。"
+        }
+      ]
+    },
+    {
+      "scene": "Motion Reduction",
+      "result": "failed",
+      "testSeq": 81,
+      "ruleName": "Motion Reduction 检测规则 41",
+      "page": "pages/Favorites",
+      "details": [
+        {
+          "componentType": "Text",
+          "componentId": 280,
+          "pageState": "详情展开",
+          "issueAttribute": "mock-motion-reduction",
+          "location": [
+            38,
+            280,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-081.jpeg",
+          "errorMsg": "MOCK UX 081 · 收藏页面在 Motion Reduction 场景暴露的示例问题。"
+        },
+        {
+          "componentType": "Button",
+          "componentId": 281,
+          "pageState": "初始状态",
+          "issueAttribute": "mock-motion-reduction",
+          "location": [
+            39,
+            281,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-082.jpeg",
+          "errorMsg": "MOCK UX 082 · 收藏页面在 Motion Reduction 场景暴露的示例问题。"
+        }
+      ]
+    },
+    {
+      "scene": "Localization",
+      "result": "failed",
+      "testSeq": 83,
+      "ruleName": "Localization 检测规则 42",
+      "page": "pages/Devices",
+      "details": [
+        {
+          "componentType": "Image",
+          "componentId": 282,
+          "pageState": "筛选后",
+          "issueAttribute": "mock-localization",
+          "location": [
+            40,
+            282,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-083.jpeg",
+          "errorMsg": "MOCK UX 083 · 设备页面在 Localization 场景暴露的示例问题。"
+        },
+        {
+          "componentType": "Column",
+          "componentId": 283,
+          "pageState": "详情展开",
+          "issueAttribute": "mock-localization",
+          "location": [
+            41,
+            283,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-084.jpeg",
+          "errorMsg": "MOCK UX 084 · 设备页面在 Localization 场景暴露的示例问题。"
+        }
+      ]
+    },
+    {
+      "scene": "Truncation",
+      "result": "failed",
+      "testSeq": 85,
+      "ruleName": "Truncation 检测规则 43",
+      "page": "pages/Dashboard",
+      "details": [
+        {
+          "componentType": "Text",
+          "componentId": 284,
+          "pageState": "初始状态",
+          "issueAttribute": "mock-truncation",
+          "location": [
+            42,
+            284,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-085.jpeg",
+          "errorMsg": "MOCK UX 085 · 概览页面在 Truncation 场景暴露的示例问题。"
+        },
+        {
+          "componentType": "Button",
+          "componentId": 285,
+          "pageState": "筛选后",
+          "issueAttribute": "mock-truncation",
+          "location": [
+            43,
+            285,
+            320,
+            58
+          ],
+          "screenshot": "screenshots/ux-086.jpeg",
+          "errorMsg": "MOCK UX 086 · 概览页面在 Truncation 场景暴露的示例问题。"
+        }
+      ]
+    },
+    {
+      "scene": "Offline State",
+      "result": "unexecuted",
+      "details": [
+        {
+          "errorMsg": "当前模拟设备不支持该形态"
+        }
+      ]
+    },
+    {
+      "scene": "Dark Mode",
+      "result": "unexecuted",
+      "details": [
+        {
+          "errorMsg": "测试运行达到耗时上限，场景尚未采集"
+        }
+      ]
+    }
+  ]
+}

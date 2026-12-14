@@ -366,6 +366,13 @@ window.DEVECO_CATALOG = {
       note: '不是创新方向 deck 里的假设点，是对着已有真机报告 / 已知问题提出的具体版本需求，直接对应一次迭代能排的活。',
       items: [
         {
+          title: '验证报告：总览下钻静态检查、编译、UI 与 UX 证据', subtitle: 'Quick-Verify Report · Overview to Stage Evidence',
+          desc: '一次 quick-verify 的多阶段报告：总览先看结论与通过率，左侧切换静态检查、编译、UI 功能验证、UX 规范检测与代码变更；问题可继续下钻到用例步骤、截图与场景报告。',
+          view: 'ready', date: '2026-12-14', href: 'demos/40-verification-report/index.html',
+          links: [{ label: '报告源文件', href: 'demos/40-verification-report/verification-report.html' }],
+          tags: ['验证报告', 'Quick Verify', 'UI 功能验证', 'UX 规范检测'], note: '对齐鸿蒙原生端视觉的验证报告 mock', thumb: { type: 'image', src: 'site/thumbs/40-verification-report.jpg' },
+        },
+        {
           title: '子 Agent 并行协作与 AI 结构化输出', subtitle: 'Subagent Orchestration & Structured AI Output · DevEco Code',
           desc: '基于 DevEco 设计系统（#agent-orchestration）与 Codex / Claude 简洁中性范式，按 L1 计数入口 / L2 对话流行 / L3 侧面板三层重构子 Agent 展示，覆盖 5 场景 × 6 状态与停止边界，并将 AI 正文优化为无卡片轻量化结构排版，附区域标注与交互说明。',
           view: 'ready', date: '2026-11-30', href: 'demos/34-subagent-chat/standalone-new.html',
