@@ -164,6 +164,19 @@
 [data-theme="light"] .md-opgraph-host .opv-pass-ir-capsule-node[data-lv="bad"] .op-pill-latency { color: #c81e5b; font-weight: 700; }
 [data-theme="light"] .md-opgraph-host .opv-pass-ir-capsule-node[data-lv="mid"] .op-pill-latency { color: #9a5b00; font-weight: 600; }
 
+/* 热力模式：Turbo 深色渐变胶囊统一使用高对比白字，避免浅色主题反色看不清 */
+.md-opgraph-host .opv-pass-ir-capsule-node.is-performance-heatmap-node .op-pill-name,
+[data-theme="light"] .md-opgraph-host .opv-pass-ir-capsule-node.is-performance-heatmap-node .op-pill-name {
+  color: #fff !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+.md-opgraph-host .opv-pass-ir-capsule-node.is-performance-heatmap-node .op-pill-latency,
+[data-theme="light"] .md-opgraph-host .opv-pass-ir-capsule-node.is-performance-heatmap-node .op-pill-latency {
+  color: rgba(255, 255, 255, 0.94) !important;
+  font-weight: 600;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
+}
+
 /* 选中态：命中层 2.5px 描边，无蓝色光晕 */
 .md-opgraph-host .opv-pass-ir-capsule-node.is-model-selected > rect.opv-pass-ir-capsule-hit,
 .md-opgraph-host .pto-model-graphviz-node.is-model-selected > rect.opv-pass-ir-capsule-hit {

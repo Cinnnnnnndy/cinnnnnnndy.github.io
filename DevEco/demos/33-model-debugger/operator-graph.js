@@ -437,7 +437,27 @@
       tensor: { name: 'receipt_result', shape: '1×200×512', dtype: 'float32', bytes: 409600 }
     });
 
-    return { width: STAGE_W, height: outY + 34, nodes: nodes, edges: edges, clusters: clusters, nodeById: nodeById, evidenceMap: evidenceMap };
+    /* 6. 归一化画布包围盒：避免负坐标或超宽节点被 SVG viewBox 裁切 */
+    var minX = Infinity, maxX = -Infinity;
+    nodes.forEach(function (n) {
+      minX = Math.min(minX, n.x - n.width / 2);
+      maxX = Math.max(maxX, n.x + n.width / 2);
+    });
+    clusters.forEach(function (c) {
+      minX = Math.min(minX, c.x);
+      maxX = Math.max(maxX, c.x + c.width);
+    });
+    edges.forEach(function (e) {
+      (e.waypoints || []).forEach(function (p) { minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x); });
+    });
+    var shiftX = Math.round(24 - minX);
+    if (shiftX !== 0) {
+      nodes.forEach(function (n) { n.x += shiftX; });
+      clusters.forEach(function (c) { c.x += shiftX; });
+      edges.forEach(function (e) { (e.waypoints || []).forEach(function (p) { p.x += shiftX; }); });
+    }
+    var stageWidth = Math.ceil(maxX - minX + 48);
+    return { width: stageWidth, height: outY + 34, nodes: nodes, edges: edges, clusters: clusters, nodeById: nodeById, evidenceMap: evidenceMap };
   }
 
   /* 上游因果路径：fpn.conv3 → Concat 0x203D → Reshape 0x205D → Concat 0x2078 */
@@ -566,7 +586,7 @@
         else if (cid === 'mod-head') cid = 'cl-head';
         state.collapsed[cid] = !state.collapsed[cid];
         state.traceMode = false;
-        render(true);
+        render(!state.userMoved);
         state.opts.onGraphChange();
       },
       onRepeatInstanceChange: function (info) {
