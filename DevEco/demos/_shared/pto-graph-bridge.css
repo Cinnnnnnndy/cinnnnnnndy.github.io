@@ -1,6 +1,303 @@
-/* 正交算子原理图（L→R Schematic）→ DevEco HDesign 2.0 / PTO 语义 Token 桥接层
+/* 宏观模块架构图（PTO model-graphviz / capsule / pass-ir）Token 桥接层
  * 作用域严格限定在 .md-opgraph-host 内，不污染外部 .de-* 组件。
  */
+.md-opgraph-host {
+  --background: var(--surface-editor);
+  --background-elevated: var(--surface-window);
+  --surface-1: var(--surface-window);
+  --surface-2: var(--surface-sidebar);
+  --surface-3: var(--surface-hover);
+  --surface-4: var(--surface-selected);
+  --panel-shell-bg: var(--surface-window);
+  --foreground: var(--text-primary);
+  --foreground-secondary: var(--text-secondary);
+  --foreground-muted: var(--text-tertiary);
+  --foreground-disabled: var(--text-disabled);
+  --border-subtle: var(--line);
+  --border-default: var(--line);
+  --border-strong: color-mix(in srgb, var(--text-tertiary) 48%, var(--line));
+  --state-focus: var(--surface-hover);
+  --state-muted: var(--surface-sidebar);
+  --state-selected: var(--surface-selected);
+  --success: var(--color-success);
+  --warning: var(--color-warning);
+  --danger: var(--color-error);
+  --accent: var(--text-link);
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 999px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --font-sans: var(--font-ui);
+  --font-size-body-md: 13px;
+  --font-size-label-sm: 11px;
+  --font-size-title-sm: 14px;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --text-display: 700 20px/1.2 var(--font-ui);
+  --text-body-sm: 400 12px/1.5 var(--font-ui);
+  --text-label: 600 11px/1.3 var(--font-ui);
+  --text-mono: 500 12px/1.4 var(--font-mono);
+  --type-display: var(--text-display);
+  --type-body-sm: var(--text-body-sm);
+  --type-label: var(--text-label);
+  --type-mono: var(--text-mono);
+  --tag-padding-x: 8px;
+  --tag-radius: 999px;
+  --comp-tag-bg: var(--surface-tag);
+  --comp-tag-border: var(--line);
+  --comp-tag-fg: var(--text-secondary);
+  --highlight-copy-blue-300: var(--text-link);
+  --highlight-copy-blue-700: var(--text-link);
+  --highlight-l0a-violet-300: var(--de-ai-violet);
+  --highlight-l0a-violet-700: var(--de-ai-violet);
+  --shadow-md: none;
+  --shadow-lg: none;
+  --z-overlay: 8;
+  --duration-fast: 120ms;
+  --easing-default: ease;
+
+  --model-graphviz-stage-bg: var(--surface-editor);
+  --model-graphviz-line: color-mix(in srgb, var(--text-primary) 62%, transparent);
+  --model-graphviz-line-soft: color-mix(in srgb, var(--text-secondary) 42%, transparent);
+  --model-graphviz-node-label: #FFFFFF;
+  --model-graphviz-node-type: rgba(255, 255, 255, 0.74);
+  --model-graphviz-cluster-label: var(--text-secondary);
+  --model-graphviz-toggle-bg: var(--surface-primary);
+  --model-graphviz-toggle-border: var(--surface-primary);
+  --model-graphviz-toggle-icon: var(--text-on-primary);
+  --model-graphviz-tensor-fill: color-mix(in srgb, var(--surface-sidebar) 82%, var(--text-tertiary));
+  --model-graphviz-tensor-stroke: color-mix(in srgb, var(--text-tertiary) 46%, transparent);
+  --model-graphviz-node-shadow: none;
+  --model-graphviz-parent-shadow: none;
+  --model-graphviz-hover-bg: var(--surface-menu);
+  --model-graphviz-hover-border: var(--line);
+  --model-graphviz-hover-shadow: var(--shadow-popover);
+  --model-graphviz-active-stroke: #FFFFFF;
+  --model-graphviz-related-stroke: rgba(255, 255, 255, 0.42);
+  --model-graphviz-selected: #FFFFFF;
+  --model-architecture-selected-stroke: #FFFFFF;
+  --model-graphviz-edge-tag-bg: color-mix(in srgb, var(--surface-window) 94%, var(--surface-editor));
+  --model-graphviz-edge-tag-fg: var(--text-secondary);
+  --model-graphviz-edge-tag-border: var(--line);
+  /* PTO 报告优先级数据色（Data-viz 豁免，与上游 pattern.css 保持一致） */
+  --model-graphviz-report-p0: #FF2D7A;
+  --model-graphviz-report-p1: #FF9D00;
+  --model-graphviz-report-p2: #FFE600;
+  --model-graphviz-report-priority-on-dark: #FFFFFF;
+  --model-graphviz-report-priority-on-light: #101010;
+}
+
+:root[data-theme="light"] .md-opgraph-host,
+[data-theme="light"] .md-opgraph-host {
+  --background: var(--surface-editor);
+  --background-elevated: var(--surface-window);
+  --surface-1: var(--surface-editor);
+  --surface-2: var(--surface-sidebar);
+  --surface-3: var(--surface-hover);
+  --surface-4: var(--surface-selected);
+  --model-graphviz-line: rgba(37, 47, 63, 0.56);
+  --model-graphviz-line-soft: rgba(37, 47, 63, 0.24);
+  --model-graphviz-node-label: #FFFFFF;
+  --model-graphviz-node-type: rgba(255, 255, 255, 0.82);
+  --model-graphviz-tensor-fill: #D1D1D1;
+  --model-graphviz-tensor-stroke: #B8B8B8;
+  --model-graphviz-active-stroke: #111827;
+  --model-graphviz-related-stroke: rgba(17, 24, 39, 0.32);
+  --model-graphviz-selected: #111827;
+  --model-architecture-selected-stroke: #111827;
+}
+
+:root[data-theme="light"] .md-opgraph-host .pto-model-graphviz-node.is-tensor .pto-model-graphviz-node-label,
+[data-theme="light"] .md-opgraph-host .pto-model-graphviz-node.is-tensor .pto-model-graphviz-node-label {
+  fill: #30343b;
+}
+:root[data-theme="light"] .md-opgraph-host .pto-model-graphviz-node.is-tensor .pto-model-graphviz-node-type,
+[data-theme="light"] .md-opgraph-host .pto-model-graphviz-node.is-tensor .pto-model-graphviz-node-type {
+  fill: #5f656d;
+}
+
+/* PTO 语义色胶囊：由 modelArchitectureColormap 驱动，深浅主题均保持高对比可读 */
+.md-opgraph-host .opv-pass-ir-capsule-node .op-pill {
+  gap: 6px;
+  margin: 3px 4px;
+  padding: 4px 8px;
+  min-height: 40px;
+  height: 40px;
+  justify-content: flex-start;
+  border-radius: 999px;
+  border: 0;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--node-accent, #3577f6) 88%, #fff) 0%, color-mix(in srgb, var(--node-accent, #3577f6) 76%, #000) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 1px 2px rgba(0, 0, 0, 0.14);
+}
+.md-opgraph-host .opv-pass-ir-capsule-node .op-pill-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #fff;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+}
+.md-opgraph-host .opv-pass-ir-capsule-node .op-pill-icon { width: 22px; height: 22px; flex-basis: 22px; }
+.md-opgraph-host .opv-pass-ir-capsule-collapsible .op-pill { padding-right: 30px; }
+.md-opgraph-host .opv-pass-ir-capsule-node .op-pill-latency {
+  max-width: 74px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.9);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.md-opgraph-host .opv-pass-ir-capsule-node[data-lv="bad"] .op-pill-latency { color: #FFE0EC; font-weight: 700; }
+.md-opgraph-host .opv-pass-ir-capsule-node[data-lv="mid"] .op-pill-latency { color: #FFF1C2; font-weight: 600; }
+[data-theme="light"] .md-opgraph-host .opv-pass-ir-capsule-node .op-pill {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--node-accent, #3577f6) 48%, #fff) 0%, color-mix(in srgb, var(--node-accent, #3577f6) 64%, #fff) 100%);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--node-accent, #3577f6) 34%, transparent), 0 1px 2px rgba(16, 24, 40, 0.06);
+}
+[data-theme="light"] .md-opgraph-host .opv-pass-ir-capsule-node .op-pill-name { color: #1c1c1e; text-shadow: none; }
+[data-theme="light"] .md-opgraph-host .opv-pass-ir-capsule-node .op-pill-latency { color: #48484a; }
+[data-theme="light"] .md-opgraph-host .opv-pass-ir-capsule-node[data-lv="bad"] .op-pill-latency { color: #c81e5b; font-weight: 700; }
+[data-theme="light"] .md-opgraph-host .opv-pass-ir-capsule-node[data-lv="mid"] .op-pill-latency { color: #9a5b00; font-weight: 600; }
+
+/* 热力模式：Turbo 深色渐变胶囊统一使用高对比白字，避免浅色主题反色看不清 */
+.md-opgraph-host .opv-pass-ir-capsule-node.is-performance-heatmap-node .op-pill-name,
+[data-theme="light"] .md-opgraph-host .opv-pass-ir-capsule-node.is-performance-heatmap-node .op-pill-name {
+  color: #fff !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+.md-opgraph-host .opv-pass-ir-capsule-node.is-performance-heatmap-node .op-pill-latency,
+[data-theme="light"] .md-opgraph-host .opv-pass-ir-capsule-node.is-performance-heatmap-node .op-pill-latency {
+  color: rgba(255, 255, 255, 0.94) !important;
+  font-weight: 600;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
+}
+
+/* 选中态：命中层 2.5px 描边，无蓝色光晕 */
+.md-opgraph-host .opv-pass-ir-capsule-node.is-model-selected > rect.opv-pass-ir-capsule-hit,
+.md-opgraph-host .pto-model-graphviz-node.is-model-selected > rect.opv-pass-ir-capsule-hit {
+  stroke: var(--model-graphviz-active-stroke) !important;
+  stroke-width: 2.5px !important;
+  filter: none !important;
+}
+
+/* 缩略时只保留图标 */
+.md-opgraph-host[data-zoom-low="true"] .op-pill-name,
+.md-opgraph-host[data-zoom-low="true"] .op-pill-latency { display: none !important; }
+.md-opgraph-host[data-zoom-low="true"] .op-pill { justify-content: center; padding-left: 0; padding-right: 0; }
+.md-opgraph-host[data-zoom-low="true"] .op-pill-icon { width: 20px; height: 20px; flex-basis: 20px; }
+.md-opgraph-host[data-zoom-low="true"] .op-pill-icon img { width: 13px; height: 13px; }
+
+.md-opgraph-host {
+  position: relative;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  background-color: var(--surface-editor);
+}
+.md-opgraph-host.is-panning { cursor: grabbing; }
+.md-opgraph-host > svg { display: block; transform-origin: 0 0; will-change: transform; }
+.md-opgraph-host [tabindex]:focus,
+.md-opgraph-host [tabindex]:focus-visible { outline: none; }
+
+/* 展开的模块簇：强制透明底 + 16px 圆角，仅保留细描边 */
+.md-opgraph-host .pto-model-graphviz-cluster > rect:first-child {
+  fill: transparent !important;
+  fill-opacity: 0 !important;
+  filter: none !important;
+}
+.md-opgraph-host .pto-model-graphviz-node rect { filter: none; }
+.md-opgraph-host .pto-model-graphviz-cluster-label {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+}
+.md-opgraph-host .pto-model-graphviz-toggle-control { cursor: pointer; }
+.md-opgraph-host .pto-model-graphviz-toggle {
+  fill: var(--model-graphviz-toggle-bg);
+  stroke: var(--model-graphviz-toggle-border);
+  stroke-width: 0.8px;
+}
+.md-opgraph-host .pto-model-graphviz-toggle-icon {
+  stroke: var(--text-on-primary);
+  stroke-width: 1.6px;
+  stroke-linecap: round;
+}
+.md-opgraph-host .pto-model-graphviz-node.is-tensor.is-model-selected > rect,
+.md-opgraph-host .pto-model-graphviz-node.is-tensor.is-selected > rect {
+  stroke: var(--model-architecture-selected-stroke) !important;
+  stroke-width: 3px !important;
+}
+.md-opgraph-host .pto-model-graphviz-node.is-cause rect {
+  stroke: var(--color-error) !important;
+  stroke-width: 2.6px !important;
+}
+.md-opgraph-host .pto-model-graphviz-cluster.is-model-selected > rect:first-child,
+.md-opgraph-host .pto-model-graphviz-cluster.is-model-related > rect:first-child {
+  fill: transparent !important;
+  fill-opacity: 0 !important;
+}
+
+
+/* ────────────────────────────────────────────
+ * 双模式补充：PTO 胶囊模块簇 / 溯源连线
+ * ──────────────────────────────────────────── */
+.md-opgraph-host > svg { display: block; transform-origin: 0 0; will-change: transform; }
+/* 展开的模块簇：强制透明底 + 16px 圆角，仅保留细描边 */
+.md-opgraph-host .pto-model-graphviz-cluster > rect:first-child {
+  fill: transparent !important;
+  fill-opacity: 0 !important;
+  filter: none !important;
+}
+.md-opgraph-host .pto-model-graphviz-node rect { filter: none; }
+.md-opgraph-host .pto-model-graphviz-cluster-label {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+}
+.md-opgraph-host .pto-model-graphviz-toggle-control { cursor: pointer; }
+.md-opgraph-host .pto-model-graphviz-toggle {
+  fill: var(--model-graphviz-toggle-bg);
+  stroke: var(--model-graphviz-toggle-border);
+  stroke-width: 0.8px;
+}
+.md-opgraph-host .pto-model-graphviz-toggle-icon {
+  stroke: var(--text-on-primary);
+  stroke-width: 1.6px;
+  stroke-linecap: round;
+}
+.md-opgraph-host .pto-model-graphviz-node.is-tensor.is-model-selected > rect,
+.md-opgraph-host .pto-model-graphviz-node.is-tensor.is-selected > rect {
+  stroke: var(--model-architecture-selected-stroke) !important;
+  stroke-width: 3px !important;
+}
+.md-opgraph-host .pto-model-graphviz-node.is-cause rect {
+  stroke: var(--color-error) !important;
+  stroke-width: 2.6px !important;
+}
+.md-opgraph-host .pto-model-graphviz-cluster.is-model-selected > rect:first-child,
+.md-opgraph-host .pto-model-graphviz-cluster.is-model-related > rect:first-child {
+  fill: transparent !important;
+  fill-opacity: 0 !important;
+}
+
+
+/* 溯源因果路径连线高亮 */
+.md-opgraph-host .pto-model-graphviz-edge.is-cause-edge {
+  stroke: var(--color-error) !important;
+  stroke-width: 2.4px !important;
+  opacity: 1 !important;
+}
+
+
+/* ────────────────────────────────────────────
+ * 精密算子原理图（L→R Schematic）专属样式
+ * ──────────────────────────────────────────── */
 .md-opgraph-host {
   --sc-canvas-bg: var(--surface-editor);
   --sc-node-bg: #FFFFFF;

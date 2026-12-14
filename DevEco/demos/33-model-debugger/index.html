@@ -6,6 +6,9 @@
 <title>33 · 端侧模型调试台（Immerse 底座）：以应用能力为对象 · DevEco</title>
 <meta name="description" content="基于 DevEco Immerse 浸屿底座与 PTO model-graphviz 视觉语言，对标 Apple Core AI Debugger 的端侧模型调试台。">
 <link rel="stylesheet" href="../../design-system/tokens/index.css?v=20261210f">
+<link rel="stylesheet" href="../_shared/pto-pass-ir-graph-node.css">
+<link rel="stylesheet" href="../_shared/pto-model-graphviz.css">
+<link rel="stylesheet" href="../_shared/pto-model-graphviz-capsule.css">
 <link rel="stylesheet" href="../_shared/pto-graph-bridge.css">
 <style>
 
@@ -3745,6 +3748,56 @@ html, body { height: 100%; }
 }
 
 .md-hide { display: none !important; }
+
+/* 画布右上角：原理图 / 宏观架构 分段切换（对标 Apple 分段控件） */
+.md-view-switch {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 26px;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--surface-menu) 86%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+.md-view-switch button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.md-view-switch button:hover { color: var(--text-primary); background: var(--surface-hover); }
+.md-view-switch button.is-active {
+  color: var(--text-primary);
+  background: var(--sc-node-bg, var(--surface-window));
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14), 0 0 0 0.5px var(--line);
+}
+[data-theme="dark"] .md-view-switch button.is-active { background: #3A3A3C; color: #FFFFFF; }
+.md-view-switch .de-svg-icon { width: 12px; height: 12px; }
+@container nxpane (max-width: 560px) {
+  .md-view-switch button span { display: none; }
+  .md-view-switch button { padding: 0 6px; }
+}
+
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 
 </style>
@@ -4103,7 +4156,11 @@ html, body { height: 100%; }
                   <!-- 算子图 + 源码 -->
                   <div class="md-pane-main">
                     <div class="md-graph-wrap">
-                      <div class="md-graph md-opgraph-host" id="graph" role="application" aria-label="ReceiptOCR 算子图"></div>
+                      <div class="md-graph md-opgraph-host" id="graph" role="application" aria-label="ReceiptOCR 算子图" data-engine="schematic"></div>
+                      <div class="md-view-switch" role="group" aria-label="算子图视图模式">
+                        <button type="button" data-view-mode="schematic" class="is-active" aria-pressed="true" title="精密算子原理图（默认，对标 Apple Core AI Debugger）"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-commit节点"/></svg><span>原理图</span></button>
+                        <button type="button" data-view-mode="macro" aria-pressed="false" title="宏观模块架构图（PTO 胶囊风格，支持模块折叠与展开）"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-hierarchy"/></svg><span>架构图</span></button>
+                      </div>
                       <div class="md-graph-toast" id="graph-toast" hidden></div>
                       <div class="md-graph-floatbar">
                         <button type="button" class="de-icon-button de-icon-button--s" data-gact="out" aria-label="缩小" title="缩小"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-minus"/></svg></button>
@@ -4397,7 +4454,11 @@ html, body { height: 100%; }
 </div>
 
 <script src="../_shared/pto-swimlane-task.js"></script>
-<script src="./operator-graph.js?v=20261214a"></script>
+<script src="../_shared/pto-pass-ir-graph-node.js"></script>
+<script src="../_shared/pto-model-graphviz.js"></script>
+<script src="../_shared/pto-model-graphviz-capsule.js"></script>
+<script src="./macro-graph.js?v=20261214a"></script>
+<script src="./operator-graph.js?v=20261214b"></script>
 <script>
 
 (function(){
@@ -5425,6 +5486,70 @@ html, body { height: 100%; }
   var spec = { device:'mate80-npu', specialized:true, fn:'main (recognize)', input:'captured', mixed:false };
   var nanSim = false, fusedSel = false, logicalSel = null, running = false;
   var tmode = 'image', sliceRow = 0, sliceCol = 0, graphReady = false;
+
+  /* ==================== 双引擎视图门面（schematic / macro） ==================== */
+  var GraphManager = (function(){
+    var activeMode = 'schematic';
+    var baseOpts = null;
+    var engines = { schematic: window.ReceiptSchematicGraph, macro: window.ReceiptMacroGraph };
+    var inited = { schematic: false, macro: false };
+    var causeId = null;
+    function makeOpts(engineKey){
+      var o = {};
+      Object.keys(baseOpts).forEach(function(k){ o[k] = baseOpts[k]; });
+      o.isActive = function(){ return activeMode === engineKey; };
+      return o;
+    }
+    function ensureInit(engineKey){
+      if (!inited[engineKey] && baseOpts) {
+        engines[engineKey].init(makeOpts(engineKey));
+        inited[engineKey] = true;
+      }
+    }
+    function restoreSelection(){
+      var eng = engines[activeMode];
+      eng.setColorMode(colorMode);
+      if (fusedSel) eng.selectFused();
+      else if (logicalSel) eng.selectLogical(logicalSel);
+      else eng.select(selSp, false);
+      if (causeId) eng.setCause(causeId);
+    }
+    return {
+      getMode: function(){ return activeMode; },
+      init: function(opts){ baseOpts = opts; ensureInit(activeMode); },
+      setViewMode: function(next){
+        if ((next !== 'schematic' && next !== 'macro') || next === activeMode || !baseOpts) return;
+        var prevEng = engines[activeMode];
+        activeMode = next;
+        ensureInit(activeMode);
+        if (prevEng && prevEng.clear) prevEng.clear();
+        else baseOpts.mount.innerHTML = '';
+        baseOpts.mount.setAttribute('data-engine', activeMode);
+        document.querySelectorAll('[data-view-mode]').forEach(function(b){
+          var on = b.getAttribute('data-view-mode') === activeMode;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', String(on));
+        });
+        engines[activeMode].rebuild();
+        restoreSelection();
+        if (baseOpts.onExtraChange) baseOpts.onExtraChange(false);
+        showGraphToast(activeMode === 'schematic' ? '视图：精密算子原理图（对标 Apple）' : '视图：宏观模块架构图（PTO 胶囊风格 · 模块右上角 ± 可折叠/展开）', 2600);
+      },
+      rebuild: function(){ engines[activeMode].rebuild(); },
+      onShow: function(){ engines[activeMode].onShow(); },
+      select: function(i, c){ engines[activeMode].select(i, c); },
+      selectNodeById: function(id, c){ engines[activeMode].selectNodeById(id, c); },
+      selectModule: function(m){ engines[activeMode].selectModule(m); },
+      selectFused: function(){ engines[activeMode].selectFused(); },
+      selectLogical: function(k, n){ engines[activeMode].selectLogical(k, n); },
+      setColorMode: function(m){ engines[activeMode].setColorMode(m); },
+      setCause: function(n){ causeId = n; engines[activeMode].setCause(n); },
+      clearCause: function(){ causeId = null; engines[activeMode].clearCause(); },
+      fit: function(){ engines[activeMode].fit(); },
+      refreshTheme: function(){ if (inited[activeMode]) engines[activeMode].refreshTheme(); }
+    };
+  })();
+  window.ReceiptOperatorGraph = GraphManager;
   var ROW_SLICES = ['1 → 6','33 → 38','97 → 102','180 → 185'];
   var COL_SLICES = ['1 → 8','65 → 72','129 → 136','449 → 456'];
   var MIXED_PSNR = { '0x2021':34.8, '0x202F':33.6, '0x203D':32.4, '0x204B':35.1, '0x204D':31.6, '0x205D':33.2, '0x2067':34.0, '0x2078':36.4 };
@@ -5894,6 +6019,9 @@ html, body { height: 100%; }
     ReceiptOperatorGraph.setCause(nanSim ? 'fpn-conv3' : null);
     renderSp();
     if (nanSim) ReceiptOperatorGraph.setCause('fpn-conv3');
+  });
+  document.querySelectorAll('[data-view-mode]').forEach(function(b){
+    b.addEventListener('click', function(){ GraphManager.setViewMode(b.getAttribute('data-view-mode')); });
   });
   $('cmode-btn').addEventListener('click', function(){
     var order = ['semantic', 'error', 'time'], idx = (order.indexOf(colorMode) + 1) % order.length;

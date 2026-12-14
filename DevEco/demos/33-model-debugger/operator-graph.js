@@ -587,6 +587,7 @@
     if (!state.opts.toolbar) return;
     state.opts.toolbar.addEventListener('click', function (e) {
       var b = e.target.closest('[data-gact]');
+      if (state.opts.isActive && !state.opts.isActive()) return;
       if (!b) return;
       var act = b.getAttribute('data-gact');
       if (act === 'in') zoomAt(state.mount.clientWidth / 2, state.mount.clientHeight / 2, 1.18);
@@ -623,7 +624,7 @@
     applyTransform();
   }
 
-  global.ReceiptOperatorGraph = {
+  global.ReceiptSchematicGraph = {
     init: function (opts) {
       state.opts = opts;
       state.mount = typeof opts.mount === 'string' ? document.querySelector(opts.mount) : opts.mount;
@@ -676,6 +677,11 @@
     },
     clearCause: function () { state.causeId = null; state.traceMode = false; applyVisualState(); },
     fit: function () { fitGraph(); },
-    refreshTheme: function () { applyVisualState(); }
+    refreshTheme: function () { applyVisualState(); },
+    clear: function () {
+      state.svg = null; state.nodes = {}; state.edges = []; state.groups = [];
+      state.userMoved = false;
+      if (state.mount) state.mount.innerHTML = '';
+    }
   };
 })(window);
