@@ -48,6 +48,9 @@
   function render(el, o) {
     if (!el) return;
     var t = o.trace, prof = t.profile, pick = o.pick || null, sc = t.scenario;
+    /* 10.39（任务书 P1-8）：点选闭环——存储块（mem）原来没有 is-pick 态（只有 engine / tensor 有），
+       选中一个块只有描边变化那一套里漏了它；统一一个 pk()，每个节点都补上 */
+    var pk = function (kind, id) { return pick && pick.kind === kind && pick.id === id ? ' is-pick' : ''; };
     var scen = (dm() && dm().SCENARIOS) || [];
     var fmtB = dm().fmtBytes, fmtU = dm().fmtUs;
     var ubPct = Math.round(t.mte.ub_used_kb / t.mte.ub_kb * 100);
@@ -63,7 +66,7 @@
       + '<span class="mte-scen">' + scen.map(function (s) {
         return '<button type="button" class="mte-sb' + (s.id === sc.id ? ' is-on' : '') + '" data-mte="scen" data-id="' + s.id + '" title="' + esc(s.desc) + '">' + s.id + ' · ' + esc(s.short) + '</button>';
       }).join('') + '</span>'
-      + '<span class="mte-ev" title="' + esc(t.evidence.note) + '">' + esc(b.who) + ' · sample</span>'
+      + '<span class="mte-ev" title="' + esc(t.evidence.note) + '">' + esc(String(b.who).replace(/URMA/g, prof.cross)) + ' · sample</span>'
       + '</div></div>';
 
     /* ── 版式锚点（一处定义，线跟着块走）── */
@@ -90,21 +93,21 @@
 
       /* 存储层级 */
       + '<g class="mte-mem">'
-      + '<g class="mte-node" data-mte="mem" data-id="L1"><rect x="' + L1.x + '" y="' + L1.y + '" width="' + L1.w + '" height="' + L1.h + '" rx="5"/>'
+      + '<g class="mte-node' + pk('mem', 'L1') + '" data-mte="mem" data-id="L1"><rect x="' + L1.x + '" y="' + L1.y + '" width="' + L1.w + '" height="' + L1.h + '" rx="5"/>'
       + lbl(L1.x + 12, L1.y + 24, 'L1 · 512 KB') + lbl(L1.x + 12, L1.y + 44, 'MTE2 落点 / MTE1 取数', 'mte-sub') + lbl(L1.x + 12, L1.y + 62, '3 路 bank · 512 B 对齐', 'mte-sub')
       + '<title>L1：MTE2 自 GM 搬入的第一站；MTE1 从这里取数去 L0A/L0B</title></g>'
-      + '<g class="mte-node" data-mte="mem" data-id="L0A"><rect x="' + L0A.x + '" y="' + L0A.y + '" width="' + L0A.w + '" height="' + L0A.h + '" rx="4"/>' + lbl(L0A.x + 12, L0A.y + 22, 'L0A · 64 KB') + '</g>'
-      + '<g class="mte-node" data-mte="mem" data-id="L0B"><rect x="' + L0B.x + '" y="' + L0B.y + '" width="' + L0B.w + '" height="' + L0B.h + '" rx="4"/>' + lbl(L0B.x + 12, L0B.y + 22, 'L0B · 64 KB') + '</g>'
-      + '<g class="mte-node" data-mte="mem" data-id="Cube"><rect x="' + CU.x + '" y="' + CU.y + '" width="' + CU.w + '" height="' + CU.h + '" rx="5"/>'
+      + '<g class="mte-node' + pk('mem', 'L0A') + '" data-mte="mem" data-id="L0A"><rect x="' + L0A.x + '" y="' + L0A.y + '" width="' + L0A.w + '" height="' + L0A.h + '" rx="4"/>' + lbl(L0A.x + 12, L0A.y + 22, 'L0A · 64 KB') + '</g>'
+      + '<g class="mte-node' + pk('mem', 'L0B') + '" data-mte="mem" data-id="L0B"><rect x="' + L0B.x + '" y="' + L0B.y + '" width="' + L0B.w + '" height="' + L0B.h + '" rx="4"/>' + lbl(L0B.x + 12, L0B.y + 22, 'L0B · 64 KB') + '</g>'
+      + '<g class="mte-node' + pk('mem', 'Cube') + '" data-mte="mem" data-id="Cube"><rect x="' + CU.x + '" y="' + CU.y + '" width="' + CU.w + '" height="' + CU.h + '" rx="5"/>'
       + lbl(CU.x + 12, CU.y + 24, 'Cube') + lbl(CU.x + 12, CU.y + 44, 'MMAD') + lbl(CU.x + 12, CU.y + 62, 'L0A × L0B', 'mte-sub') + lbl(CU.x + 12, CU.y + 80, '→ L0C', 'mte-sub') + '</g>'
-      + '<g class="mte-node" data-mte="mem" data-id="L0C"><rect x="' + L0C.x + '" y="' + L0C.y + '" width="' + L0C.w + '" height="' + L0C.h + '" rx="5"/>'
+      + '<g class="mte-node' + pk('mem', 'L0C') + '" data-mte="mem" data-id="L0C"><rect x="' + L0C.x + '" y="' + L0C.y + '" width="' + L0C.w + '" height="' + L0C.h + '" rx="5"/>'
       + lbl(L0C.x + 12, L0C.y + 24, 'L0C · 128 KB') + lbl(L0C.x + 12, L0C.y + 44, 'fp32 累加', 'mte-sub') + lbl(L0C.x + 12, L0C.y + 64, '→ FixPipe', 'mte-sub') + '</g>'
-      + '<g class="mte-node mte-fixpie" data-mte="engine" data-id="FixPipe" role="button" tabindex="0"><rect x="' + FP.x + '" y="' + FP.y + '" width="' + FP.w + '" height="' + FP.h + '" rx="4"/>'
+      + '<g class="mte-node mte-fixpie' + pk('engine', 'FixPipe') + '" data-mte="engine" data-id="FixPipe" role="button" tabindex="0"><rect x="' + FP.x + '" y="' + FP.y + '" width="' + FP.w + '" height="' + FP.h + '" rx="4"/>'
       + lbl(FP.x + 12, FP.y + 21, 'FixPipe') + lbl(FP.x + FP.w - 12, FP.y + 21, 'L0C → UB', 'mte-sub', 'end') + '<title>FixPipe：把 L0C 的累加结果搬到 UB / L1</title></g>'
-      + '<g class="mte-node" data-mte="mem" data-id="Vector"><rect x="' + VE.x + '" y="' + VE.y + '" width="' + VE.w + '" height="' + VE.h + '" rx="5"/>'
+      + '<g class="mte-node' + pk('mem', 'Vector') + '" data-mte="mem" data-id="Vector"><rect x="' + VE.x + '" y="' + VE.y + '" width="' + VE.w + '" height="' + VE.h + '" rx="5"/>'
       + lbl(VE.x + 14, VE.y + 26, 'Vector') + lbl(VE.x + 14, VE.y + 46, 'SwiGLU · token 归一') + lbl(VE.x + 14, VE.y + 64, '↔ UB 直读直写', 'mte-sub') + '</g>'
       /* UB：容量与占用是这张图最该读的一个数 */
-      + '<g class="mte-node is-ub" data-mte="mem" data-id="UB"><rect x="' + UB.x + '" y="' + UB.y + '" width="' + UB.w + '" height="' + UB.h + '" rx="6"/>'
+      + '<g class="mte-node is-ub' + pk('mem', 'UB') + '" data-mte="mem" data-id="UB"><rect x="' + UB.x + '" y="' + UB.y + '" width="' + UB.w + '" height="' + UB.h + '" rx="6"/>'
       + lbl(UB.x + 14, UB.y + 26, 'UB · ' + t.mte.ub_kb + ' KB') + lbl(UB.x + UB.w - 14, UB.y + 26, ubPct + '% 占用', ubPct > 90 ? 'mte-sub is-warn' : 'mte-sub', 'end')
       + '<rect class="mte-ubbar" x="' + (UB.x + 14) + '" y="' + (UB.y + 36) + '" width="' + (UB.w - 28) + '" height="9" rx="2"/>'
       + '<rect class="mte-ubfill' + (ubPct > 90 ? ' is-warn' : '') + '" x="' + (UB.x + 14) + '" y="' + (UB.y + 36) + '" width="' + ((UB.w - 28) * ubPct / 100) + '" height="9" rx="2"/>'
@@ -141,7 +144,7 @@
       + '</g>'
 
       /* 同步边：最上面一条独立轨（SetFlag / WaitFlag），不横穿存储块 */
-      + '<g class="mte-sync' + (t.timeline.some(function (e) { return e.engine === 'Sync'; }) ? ' is-stall' : '') + '" data-mte="engine" data-id="SYNC" role="button" tabindex="0">'
+      + '<g class="mte-sync' + (t.timeline.some(function (e) { return e.engine === 'Sync'; }) ? ' is-stall' : '') + pk('engine', 'SYNC') + '" data-mte="engine" data-id="SYNC" role="button" tabindex="0">'
       + '<path d="M752,' + (E2.y + 8) + ' V88 H' + (CU.x + 40) + ' V' + (CU.y - 4) + '" marker-end="url(#mte-arrow)"/>'
       + '<rect x="' + (CU.x + 130) + '" y="74" width="150" height="24" rx="4"/>'
       + '<text x="' + (CU.x + 205) + '" y="90" text-anchor="middle">SetFlag · WaitFlag</text>'
@@ -152,21 +155,25 @@
       + engBox(E3.x, E3.y, E3.w, E3.h, 'MTE3', 'MTE3', t.mte.engines[3] ? [fmtU(t.mte.engines[3].busy_us), fmtB(t.mte.engines[3].bytes)] : [], t.mte.engines[3] && t.mte.engines[3].state === 'stall' ? 'stall' : '', pick)
       + engBox(M1.x, M1.y, M1.w, M1.h, 'MTE1', 'MTE1', t.mte.engines[1] ? fmtU(t.mte.engines[1].busy_us) : '', '', pick)
 
-      /* GM（右侧） */
-      + '<g class="mte-gm" data-mte="mem" data-id="GM"><rect x="' + GM.x + '" y="' + GM.y + '" width="' + GM.w + '" height="' + GM.h + '" rx="8"/>'
+      /* GM（右侧）。10.39（任务书 P1-9）：跨卡这一节按代际取名字——950 是 URMA 的 EID / Jetty / Doorbell /
+         Port / UMMU；910 / A2-A3 没有 URMA，换成 profile.endpoints 的 HCCL Rank / QP（HCCS / RoCE） */
+      + '<g class="mte-gm' + pk('mem', 'GM') + '" data-mte="mem" data-id="GM"><rect x="' + GM.x + '" y="' + GM.y + '" width="' + GM.w + '" height="' + GM.h + '" rx="8"/>'
       + lbl(GM.x + 16, GM.y + 28, 'GM · HBM')
       + lbl(GM.x + 16, GM.y + 48, '128 GB · dispatch tokens', 'mte-sub')
       + '<line x1="' + (GM.x + 16) + '" y1="' + (GM.y + 62) + '" x2="' + (GM.x + GM.w - 16) + '" y2="' + (GM.y + 62) + '"/>'
-      + lbl(GM.x + 16, GM.y + 88, '远端写入（URMA）', 'mte-sub')
+      + lbl(GM.x + 16, GM.y + 88, '远端写入（' + esc(prof.cross) + '）', 'mte-sub')
       + lbl(GM.x + 16, GM.y + 110, fmtB(t.urma.bytes) + ' · ' + t.urma.peers + ' 个 peer')
       + lbl(GM.x + 16, GM.y + 138, '本卡写回（MTE3）', 'mte-sub')
       + lbl(GM.x + 16, GM.y + 160, fmtB(t.mte.tensors[1] ? t.mte.tensors[1].bytes : 0))
       + '<line x1="' + (GM.x + 16) + '" y1="' + (GM.y + 180) + '" x2="' + (GM.x + GM.w - 16) + '" y2="' + (GM.y + 180) + '"/>'
-      + lbl(GM.x + 16, GM.y + 204, 'URMA · ' + t.local.transport + ' · ' + dm().fmtGBs(t.urma.bw_gbs))
-      + lbl(GM.x + 16, GM.y + 226, 'EID ' + t.local.eid + ' · Jetty ' + t.local.jetty, 'mte-sub')
-      + lbl(GM.x + 16, GM.y + 246, 'Doorbell ' + t.local.doorbell + ' · Port ' + t.local.port, 'mte-sub')
-      + lbl(GM.x + 16, GM.y + 266, 'UMMU · ' + esc(t.urma.level) + ' 级', 'mte-sub')
-      + '<title>GM：跨卡访问的落点。远端经 URMA 写进来，本卡结果经 MTE3 写回后再由 URMA 发走</title></g>';
+      + lbl(GM.x + 16, GM.y + 204, esc(prof.cross) + ' · ' + t.local.transport + ' · ' + dm().fmtGBs(t.urma.bw_gbs))
+      + (prof.hasUrma
+        ? lbl(GM.x + 16, GM.y + 226, 'EID ' + t.local.eid + ' · Jetty ' + t.local.jetty, 'mte-sub')
+        + lbl(GM.x + 16, GM.y + 246, 'Doorbell ' + t.local.doorbell + ' · Port ' + t.local.port, 'mte-sub')
+        + lbl(GM.x + 16, GM.y + 266, 'UMMU · ' + esc(t.urma.level) + ' 级', 'mte-sub')
+        : lbl(GM.x + 16, GM.y + 226, (prof.endpoints.rank || 'HCCL Rank') + ' ' + t.local.eid, 'mte-sub')
+        + lbl(GM.x + 16, GM.y + 246, (prof.endpoints.qp || 'QP') + ' ' + t.local.jetty.replace(/^J/, '') + ' · ' + esc(t.urma.level) + ' 级', 'mte-sub'))
+      + '<title>GM：跨卡访问的落点。远端经 ' + esc(prof.cross) + ' 写进来，本卡结果经 MTE3 写回后再由 ' + esc(prof.cross) + ' 发走</title></g>';
 
     /* ── 时间轴 ── */
     var AX = { x: 112, y: 520, w: 1000, h: 130 };
@@ -180,14 +187,15 @@
     }
     CH.forEach(function (ch, i) {
       var ry = AX.y + 10 + i * 24;
-      svg += lbl(AX.x - 14, ry + 12, ch.label, 'mte-tl-l', 'end');
+      /* 通道名按代际换（10.39）：引擎名在 trace 里统一叫 URMA，显示名用 profile.cross（950 URMA / 910 HCCS / A2-A3 RoCE） */
+      svg += lbl(AX.x - 14, ry + 12, ch.id === 'URMA' ? prof.cross : ch.label, 'mte-tl-l', 'end');
       svg += '<line class="mte-grid" x1="' + AX.x + '" y1="' + (ry + 16) + '" x2="' + (AX.x + AX.w) + '" y2="' + (ry + 16) + '"/>';
       t.timeline.filter(ch.match).forEach(function (e) {
         var x1 = xOf(e.start_ts), x2 = Math.max(x1 + 2, xOf(e.end_ts));
         var hot = b.at && b.at.label === e.label;
-        svg += '<g class="mte-ev' + (e.tone === 'warn' ? ' is-warn' : '') + (hot ? ' is-bn' : '') + '" data-mte="ev" data-id="' + esc(e.label) + '">'
+        svg += '<g class="mte-ev' + (e.tone === 'warn' ? ' is-warn' : '') + (hot ? ' is-bn' : '') + pk('ev', e.label) + '" data-mte="ev" data-id="' + esc(e.label) + '">'
           + '<rect x="' + x1 + '" y="' + ry + '" width="' + (x2 - x1) + '" height="16" rx="3"/>'
-          + (x2 - x1 > 64 ? '<text x="' + (x1 + 6) + '" y="' + (ry + 11) + '">' + esc(e.engine) + '</text>' : '')
+          + (x2 - x1 > 64 ? '<text x="' + (x1 + 6) + '" y="' + (ry + 11) + '">' + esc(e.engine === 'URMA' ? prof.cross : e.engine) + '</text>' : '')
           + '<title>' + esc(e.label) + ' · ' + fmtU(e.start_ts) + ' → ' + fmtU(e.end_ts) + (e.note ? '\n' + esc(e.note) : '') + '</title></g>';
       });
     });
@@ -195,7 +203,7 @@
 
     /* 瓶颈一句话 */
     svg += '<g class="mte-bn"><rect x="' + AX.x + '" y="680" width="' + AX.w + '" height="30" rx="5"/>'
-      + lbl(AX.x + 14, 700, '瓶颈 · ' + esc(b.who) + '：' + esc(sc.desc) + '　（' + fmtU(t.step_us) + ' / step · 样例模型）', 'mte-bn-t')
+      + lbl(AX.x + 14, 700, '瓶颈 · ' + esc(b.who) + '：' + esc(sc.desc.replace(/URMA/g, prof.cross)) + '　（' + fmtU(t.step_us) + ' / step · 样例模型）', 'mte-bn-t')
       + '</g>';
 
     svg += '</svg>';
@@ -205,7 +213,8 @@
       var n = ev.target.closest('[data-mte]'); if (!n) return;
       var kind = n.getAttribute('data-mte'), id = n.getAttribute('data-id');
       if (kind === 'scen') { o.onScenario && o.onScenario(id); return; }
-      if (kind === 'ev') return;
+      /* 10.39（任务书 P1-8）：时间线事件条（ev）也交给宿主——原来 return 掉，事件条点了没反应。
+         事件本身没有对应块，宿主（pattern.js）把它映射到所在通道的引擎 / 存储块 / URMA 逻辑层 */
       o.onPick && o.onPick(kind, id);
     };
     el.onkeydown = function (ev) {

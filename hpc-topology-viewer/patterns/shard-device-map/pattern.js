@@ -532,7 +532,9 @@
      同一屏上不会出现两个页面说不同的话。mapping_type / confidence 也跟着记录走：拓扑是 configured，
      耗时和带宽是 demo-model（页面上标 sample），真实 profiler 接进来只换 PtoDataMovement 的数据源。 */
   var traceCache = {};
-  function hwProfileId() { var q = qs.get('hw'); return q === 'ascend910' || q === 'a2a3' ? q : 'ascend950'; }
+  /* 硬件代际要读「此刻的地址栏」，不能读 qs——qs 是加载时的快照，setQS 只改地址栏不改它，
+     用 qs 的话配置浮层里切硬件永远切不动（trace 缓存键、dock 标签、GM 块全部停在加载那一档） */
+  function hwProfileId() { var q = new URLSearchParams(location.search).get('hw'); return q === 'ascend910' || q === 'a2a3' ? q : 'ascend950'; }
   function dmCtx(r) {
     var p = physOf(r), c = coordOfRank(r), m = lastCluster && lastCluster.model;
     return {
@@ -673,7 +675,16 @@
      Server 图里 NIC 挂在 NPU 下面、RoCE 出框），不进 L1——所以 NIC 那条线是
      另一种颜色、往上穿过 SW1 行。每 Board 1 颗 DPU / 4 张 NIC 是按第二页 Server
      图数的（4 个 NIC 框），直播没给每 Board DPU 的确切数，这一项是示意。 */
-  var GEO = { sw1: {}, sw2: {}, board: {} }, PITCH_ = 9, ROWP_ = 9, PODW_ = 126;
+  var GEO = { sw1: {}, sw2: {}, board: {}, npu: {} }, PITCH_ = 9, ROWP_ = 9, PODW_ = 126;
+  /* 10.39：两张 rank → 图元矩形坐标表（GEO.npu 集群画布、BGEO.npu 板视图），建图时顺手记。
+     URMA 叠层的 pos 回调原来逐个 querySelector + getBBox（每次选中 / 换板 / 换层都对十几颗格子强制回流），
+     改查这两张表——坐标本来就是建图时算好的，量 DOM 是把同一个数再读一遍 */
+  var BGEO = { npu: {} };
+  /* 10.39：.p-npu 元素缓存（{el,rank,pp,slot}），renderPhys / renderBoard 各建一次。
+     physApplySelection / applyAlerts 每次选中、告警、聚焦都全量扫这两组（document.querySelectorAll
+     '.phys-stage .p-npu' 命中两个舞台共 4104 个 + 逐个 getAttribute），换成缓存数组遍历，
+     不查选择器、不读属性 */
+  var NPU_CACHE = { phys: [], board: [] };
   /* ── 10.23 集群 2.5D（反馈「整体集群的视角再给一个 2.5D 可以切换，切换放在下面的工具栏」）──────────────
      同 硬件图元库 的 iso 预设（镜头方向 [1, .82, 1]：俯角 ≈30°、方位 45°）：整张平面图在 SVG 里套一层正交轴测投影
      （g.iso-g 的 transform，平移缩放仍在外层 <svg> 上），SuperPoD / POD 垫一层板厚。取景、POD 懒建的可见范围、选中框、
@@ -755,9 +766,10 @@
     /* 单卡层三个视角并列：3D / 顶视 是矩阵本体的机位，片内 MTE 是本页自己的第三张图（换台到 #mteStage） */
     if (t3) h = dvSeg('npu', [['3d', '3D'], ['top', '顶视'], ['mte', '片内 MTE']], DV.vtab, 'NPU');
     /* 板 / 集群层：物理布线 | URMA 逻辑访问面。分成两个视角而不是叠层开关——同一根线在两个视角里
-       表达的是两件事（「连得通」/「这次真的在传」），叠在一起读者会当成一条 */
+       表达的是两件事（「连得通」/「这次真的在传」），叠在一起读者会当成一条。
+       10.39（任务书 P1-9）：标签按代际——950 是 URMA，910 是 HCCS，A2/A3 是 RoCE（profile.cross） */
     else h = dvSeg('clu', [['flat', '平面'], ['iso', '2.5D'], ['3d', '3D']], CV, 'Cluster')
-      + '<i class="dv-sep"></i>' + dvSeg('lnk', [['phys', '物理'], ['urma', 'URMA']], LAYER, 'Topology');
+      + '<i class="dv-sep"></i>' + dvSeg('lnk', [['phys', '物理'], ['urma', window.PtoDataMovement ? window.PtoDataMovement.profile(hwProfileId()).cross : 'URMA']], LAYER, 'Topology');
     if (drawerOpen === 'rubik' && !t3) {
       var al = CUBE_MODES[CUBE.mode][1];
       h += (h ? '<i class="dv-sep"></i>' : '') + '<span class="dv-lbl">Logical Cube</span>'
@@ -791,7 +803,15 @@
       }
       return;
     }
-    if (curSel == null) return;   // 没选中就不画：这一层不假装有流量，也不弹提示
+    /* 10.39（任务书 P0-4 残留缺陷）：没选中也要把已铺的那层清掉——原来这里直接 return，
+       选中撤掉后 URMA 弧还钉在画布上（层开着、格不亮，弧成了无主的线） */
+    if (curSel == null) {
+      if (urmaDrawn) {
+        [physStage, boardStage].forEach(function (st) { st.querySelectorAll('.urma-layer').forEach(function (n) { n.remove(); }); });
+        urmaDrawn = false; urmaSig = '';
+      }
+      return;   // 没选中就不画：这一层不假装有流量，也不弹提示
+    }
     var tr = dmTrace(curSel);
     if (!tr || !window.PtoUrmaLayer) return;
     var sig = [curSel, level, curBoard, TRACE_SCEN, hwProfileId(), stg.id].join('|');
@@ -801,13 +821,15 @@
     /* 集群图的图元都在 .iso-g 里（2.5D 的投影也写在这一层），叠层必须挂进同一个坐标系；
        板视图没有投影组，直接挂 svg 根 */
     var mount = stg === physStage ? (svg.querySelector('.iso-g') || svg) : svg;
+    /* 10.39：pos 查建图时记好的坐标表（GEO.npu / BGEO.npu），不再逐个 querySelector + getBBox——
+       原来每铺一次都要对十几颗格子强制回流，选中 / 换板 / 换层各来一遍 */
+    var table = stg === physStage ? GEO.npu : BGEO.npu;
     window.PtoUrmaLayer.draw(mount, svg, {
       selected: curSel, trace: tr, profile: tr.profile, mode: stg === boardStage ? 'board' : 'cluster',
       fmtBytes: window.PtoDataMovement.fmtBytes,
       pos: function (r) {
-        var el9 = stg.querySelector('.p-npu[data-rank="' + r + '"]'); if (!el9) return null;
-        var b; try { b = el9.getBBox(); } catch (e) { return null; }
-        return { x: b.x, y: b.y, w: b.width, h: b.height };
+        var g9 = table[r]; if (!g9) return null;
+        return { x: g9.x, y: g9.y, w: g9.w, h: g9.h };
       },
       groups: commGroups(curSel), boardOf: function (r9) { return physOf(r9).board; },
       levelOf: function (r9) { return levelBetween(curSel, r9); },
@@ -823,6 +845,18 @@
       trace: dmTrace(curSel), pick: MTE_PICK, coord: coordLine(curSel),
       onScenario: setScenario,
       onPick: function (kind, id) {
+        /* 10.39（任务书 P1-8）：时间线事件条（ev）也进点选闭环——事件不是对象，落到它所在的通道上：
+           引擎同名（MTE1/2/3、FixPipe）→ engine；Vector·Cube / AIC → mem Vector；Sync → engine SYNC；
+           URMA → 跳出这张图，去拓扑的 URMA 逻辑层（它在片内没有对应块） */
+        if (kind === 'ev') {
+          var tr9 = dmTrace(curSel), e9 = tr9 && tr9.timeline.find(function (q9) { return q9.label === id; });
+          if (!e9) return;
+          var g9 = e9.engine;
+          if (g9 === 'URMA') { setLayer('urma'); showTier2(curSel, coordLine(curSel)); return; }
+          if (g9 === 'Sync') { kind = 'engine'; id = 'SYNC'; }
+          else if (g9 === 'Vector/Cube' || g9 === 'AIC') { kind = 'mem'; id = 'Vector'; }
+          else { kind = 'engine'; id = g9; }   // MTE1 / MTE2 / MTE3 / FixPipe：引擎块与引擎同名——id 要用引擎名，不是事件标签（原来留下 label，is-pick 永远挂不上）
+        }
         MTE_PICK = MTE_PICK && MTE_PICK.kind === kind && MTE_PICK.id === id ? null : { kind: kind, id: id };
         renderMteStage(); renderDataCards();
       }
@@ -995,7 +1029,7 @@
         var px = sx + PAD + pl * (planeW + 8), sw2w = (planeW - 12) / 4;
         panels.push('<rect class="p-plane" data-sp="' + s + '" style="--pc:' + PLANE_C[pl] + '" x="' + px + '" y="' + py + '" width="' + planeW + '" height="' + PLANEH + '"><title>平面 ' + (pl + 1) + ' · 4×SW2 · 与平面内每颗 L1 成 Clos · 平面间无互联</title></rect>'
           + '<text class="p-planelabel" x="' + (px + planeW / 2) + '" y="' + (py + 13) + '" text-anchor="middle">P' + (pl + 1) + '</text>');
-        for (var q = 0; q < 4; q++) panels.push('<use class="p-sw2" data-sp="' + s + '" href="#hw-sw" x="' + (px + 6 + q * sw2w) + '" y="' + (py + PLANEH - 14) + '" width="' + (sw2w - 3) + '" height="10"/>');
+        for (var q = 0; q < 4; q++) panels.push('<use class="p-sw2" data-sp="' + s + '" href="#hw-sw-lite" x="' + (px + 6 + q * sw2w) + '" y="' + (py + PLANEH - 14) + '" width="' + (sw2w - 3) + '" height="10"/>');
         (GEO.sw2[s] = GEO.sw2[s] || [])[pl] = [0, 1, 2, 3].map(function (q9) { return { x: px + 6 + q9 * sw2w + (sw2w - 3) / 2, y: py + PLANEH - 4 }; });
         planeC.push({ x: px + planeW / 2, y: py + PLANEH });
       }
@@ -1007,7 +1041,7 @@
           var swx = gx + k * (sw1w + 4);
           (GEO.sw1[gBase / PHYS.group] = GEO.sw1[gBase / PHYS.group] || [])[k] = { x: swx + sw1w / 2, top: gy, bot: gy + SW1H };
           panels.push('<rect class="p-sw1" data-sp="' + s + '" style="--pc:' + PLANE_C[k] + '" x="' + swx + '" y="' + gy + '" width="' + sw1w + '" height="' + SW1H + '"><title>L1 SW · 平面 ' + (k + 1) + ' · 下接 2 个 Rack 每颗 NPU 1 口 · 上接本平面 4×SW2（4 口）</title></rect>');
-          panels.push('<use class="p-swicon" data-sp="' + s + '" href="#hw-sw" x="' + (swx + 1) + '" y="' + (gy + 1) + '" width="' + (sw1w - 2) + '" height="' + (SW1H - 2) + '"/>');
+          panels.push('<use class="p-swicon" data-sp="' + s + '" href="#hw-sw-lite" x="' + (swx + 1) + '" y="' + (gy + 1) + '" width="' + (sw1w - 2) + '" height="' + (SW1H - 2) + '"/>');
           l2s.push({ g: g, k: k, x: swx + sw1w / 2, top: gy, col: g % GRPCOLS, row: Math.floor(g / GRPCOLS) });
         }
         if (g === 0) panels.push('<text class="p-sw1label" x="' + (gx + GRPW / 2) + '" y="' + (gy + SW1H - 4) + '" text-anchor="middle">L1 ×8</text>');
@@ -1035,14 +1069,15 @@
                其余都是空心轮廓——CPU 方框、DPU 菱形、NIC 四根端口短竖线。 */
             // 图形直接用 硬件图元库 的 2D 图元（hw-icons.js 里的 <symbol>）：CPU 鲲鹏、DPU、NIC 擎天
             // data-board：选中 / 聚焦时别的板上的 CPU / DPU / NIC 按板一起退到 --recede（见 syncDimCtx）
-            panels.push('<use class="p-cpu" data-board="' + bIdx + '" href="#hw-cpu" x="' + (pdx + 4.6) + '" y="' + (ry - 2.6) + '" width="6.2" height="5.2"/>'
-              + '<use class="p-cpu" data-board="' + bIdx + '" href="#hw-cpu" x="' + (pdx + 11) + '" y="' + (ry - 2.6) + '" width="6.2" height="5.2"/>'
-              + '<use class="p-dpu" data-board="' + bIdx + '" href="#hw-dpu" x="' + (pdx + 97.4) + '" y="' + (ry - 3) + '" width="8" height="6"/>');
-            for (var ni = 0; ni < 4; ni++) panels.push('<use class="p-nic" data-board="' + bIdx + '" href="#hw-nic" x="' + (pdx + 107.2 + (ni % 2) * 6.8) + '" y="' + (ry - 3.4 + Math.floor(ni / 2) * 3.4) + '" width="6.4" height="3.2"/>');
+            panels.push('<use class="p-cpu" data-board="' + bIdx + '" href="#hw-cpu-lite" x="' + (pdx + 4.6) + '" y="' + (ry - 2.6) + '" width="6.2" height="5.2"/>'
+              + '<use class="p-cpu" data-board="' + bIdx + '" href="#hw-cpu-lite" x="' + (pdx + 11) + '" y="' + (ry - 2.6) + '" width="6.2" height="5.2"/>'
+              + '<use class="p-dpu" data-board="' + bIdx + '" href="#hw-dpu-lite" x="' + (pdx + 97.4) + '" y="' + (ry - 3) + '" width="8" height="6"/>');
+            for (var ni = 0; ni < 4; ni++) panels.push('<use class="p-nic" data-board="' + bIdx + '" href="#hw-nic-lite" x="' + (pdx + 107.2 + (ni % 2) * 6.8) + '" y="' + (ry - 3.4 + Math.floor(ni / 2) * 3.4) + '" width="6.4" height="3.2"/>');
             if (b > 0) panels.push('<line class="p-bdiv lod1" x1="' + (pdx + 3) + '" y1="' + (ry - ROWP / 2) + '" x2="' + (pdx + PODW - 3) + '" y2="' + (ry - ROWP / 2) + '"/>');
             for (var n = 0; n < 8; n++) {
               var r = pBase + b * 8 + n; if (r >= world) break;
               var c = coordOfRank(r);
+              GEO.npu[r] = { x: pdx + 22 + n * PITCH + 1, y: ry - 3.5, w: 7, h: 7 };   // 10.39：URMA 叠层 pos 查表用（见 GEO 上的注释）
               nodes.push('<rect class="p-npu" data-rank="' + r + '" data-pp="' + c.pp + '" data-pod="' + podIdx + '"'
                 + ' x="' + (pdx + 22 + n * PITCH + 1) + '" y="' + (ry - 3.5) + '" width="7" height="7">'
                 + '<title>格子　rank ' + r + ' · ' + coordLine(r) + '\n落位　SuperPoD ' + s + ' · Rack ' + podIdx + ' · Board ' + bIdx + ' · Slot ' + n + ' *'
@@ -1251,7 +1286,7 @@
         var ex = +el.getAttribute('x'), ey = +el.getAttribute('y');
         // 图标收一号（7→6 宽）让出一截：rank 号完整落在图标与占用条的**下方**居中，不再贴着占用条
         el.insertAdjacentHTML('afterend', '<text class="p-npunum lod2" x="' + (ex + 3.5) + '" y="' + (ey + 7.35) + '" text-anchor="middle">' + el.getAttribute('data-rank') + '</text>'
-          + '<use class="p-npupkg lod1" href="#hw-npu" x="' + (ex + 0.5) + '" y="' + ey + '" width="6" height="4.5"/>'
+          + '<use class="p-npupkg lod1" href="#hw-npu-lite" x="' + (ex + 0.5) + '" y="' + ey + '" width="6" height="4.5"/>'
           + '<rect class="p-npustrip lod1" x="' + (ex + 1.25) + '" y="' + (ey + 4.75) + '" width="4.5" height="0.4"/>');
       });
     });
@@ -1309,6 +1344,12 @@
     isoApply();
     podDetailDone = {};
     physBuilt = true;
+    /* 10.39：4096 颗 NPU 的元素缓存建一次，physApplySelection / applyAlerts 每次选中、聚焦、告警遍历它，
+       不再全量 querySelectorAll + getAttribute（rank / pp / slot 都在建图时已知，见 NPU_CACHE 上的注释） */
+    NPU_CACHE.phys = [];
+    physStage.querySelectorAll('.p-npu').forEach(function (el) {
+      NPU_CACHE.phys.push({ el: el, rank: +el.getAttribute('data-rank'), pp: +el.getAttribute('data-pp'), slot: null });
+    });
     if (typeof physZP !== 'undefined' && physZP) physZP.reset();
     applyAlerts();
   }
@@ -1319,6 +1360,10 @@
      --recede（聚焦一段 / 并行对象时没有「那一块」，全部退），并撤掉展开关系的底（各自已经退过一档）。一条样式、不逐个改 class，4096 卡也只是一次重算。
      DIMCTX：null = 没有压暗；-1 = 全部退；≥0 = 留下这块板。2.5D / 3D 同一个口径（hwSync 带给引擎） */
   var DIMCTX = null, dimCtxSheet = document.createElement('style'); document.head.appendChild(dimCtxSheet);
+  /* 10.39（任务书 P1-7）：右卡通信组表的「组高亮」状态——点哪一维（data-gh），画布只描那一组的成员、
+     其余压暗，并在集群画布上画出选中卡到该组成员的连通弧（syncGrpHi）。选中变了就清（showTier2 /
+     showOverview 里），再点同一维取消 */
+  var GRP_HI = null;
   function syncDimCtx(v) {
     DIMCTX = v;
     var keep = v != null && v >= 0 ? ':not([data-board="' + v + '"])' : '';
@@ -1329,25 +1374,48 @@
     if (!physBuilt) return;
     var g = curSel != null && ANN.grp ? commGroups(curSel) : null, cls = {};
     if (g) ['pp', 'dp', 'ep', 'cp', 'tp'].forEach(function (k) { g[k].forEach(function (r) { cls[r] = 'g-' + k; }); });
+    /* 组高亮（GRP_HI，10.39）：右卡组表点了哪一维，只描那一组的成员，其余照旧压暗——与「选中 + 标注组」
+       那套同一读法（g-<dim> 描边色、is-dim 压暗），只是对象从五个组缩到一个组 */
+    else if (GRP_HI && curSel != null) (commGroups(curSel)[GRP_HI] || []).forEach(function (r) { cls[r] = 'g-' + GRP_HI; });
     if (curSel != null) cls[curSel] = 'is-sel';
     var here = curSel != null ? physOf(curSel) : null;
     /* 点告警定位到的对象用这条告警的状态色（反馈「这里点击告警的高亮不明显，这种可以用状体色」）：告警琥珀 al-warn / 超容红 al-crit，
        一段告警 = 这一段的卡、一张卡的告警 = 那张卡。只在这条告警还是「当前那条」时亮——聚焦撤了、换了段 / 选中 / 并行对象就失效 */
     var AH = alertHi && (alertGoing || (alertHi.rank != null ? curSel === alertHi.rank : curSel == null && !OBJ.dim && focusPP === alertHi.pp)) ? alertHi : null;
     if (alertHi && !AH) { alertHi = null; alertAt = -1; alertKey = null; renderJourney(); }   // 清单里那一行的 is-on 一起撤
-    document.querySelectorAll('.phys-stage .p-npu').forEach(function (el) {
-      var r = +el.getAttribute('data-rank'), extra;
-      if (g) extra = cls[r] ? ' ' + cls[r] : ' is-dim';
+    /* 10.39：遍历 renderPhys / renderBoard 建好的元素缓存（NPU_CACHE），不再全量选择器扫两个舞台 */
+    NPU_CACHE.phys.concat(NPU_CACHE.board).forEach(function (c9) {
+      var r = c9.rank, p9 = c9.pp, extra;
+      if (g || GRP_HI) extra = cls[r] ? ' ' + cls[r] : ' is-dim';
       else if (curSel != null) extra = cls[r] ? ' ' + cls[r] : '';
       else if (OBJ.dim) extra = objVal(r, OBJ.dim) !== OBJ.idx ? ' is-dim' : '';
-      else extra = focusPP != null && +el.getAttribute('data-pp') !== focusPP ? ' is-dim' : '';
+      else extra = focusPP != null && p9 !== focusPP ? ' is-dim' : '';
       /* 琥珀的告警不把一张超容（c3）的卡降成琥珀：那张卡自己的红更要紧，照旧按红画 */
-      if (AH && (AH.rank != null ? r === AH.rank : AH.pps ? AH.pps.indexOf(+el.getAttribute('data-pp')) >= 0 : +el.getAttribute('data-pp') === AH.pp)) extra += ' al-' + (AH.sev === 'warn' && capClass(r) === 'c3' ? 'crit' : AH.sev);
-      var nc = 'p-npu' + (el.hasAttribute('data-slot') ? ' p-bnpu' : '') + extra + ' ' + capClass(r);
-      if (el.getAttribute('class') !== nc) el.setAttribute('class', nc);
+      if (AH && (AH.rank != null ? r === AH.rank : AH.pps ? AH.pps.indexOf(p9) >= 0 : p9 === AH.pp)) extra += ' al-' + (AH.sev === 'warn' && capClass(r) === 'c3' ? 'crit' : AH.sev);
+      var nc = 'p-npu' + (c9.slot != null ? ' p-bnpu' : '') + extra + ' ' + capClass(r);
+      if (c9.el.getAttribute('class') !== nc) c9.el.setAttribute('class', nc);
     });
-    syncDimCtx(g ? physOf(curSel).board : curSel == null && (OBJ.dim || focusPP != null) ? -1 : null);
+    syncDimCtx(g || (GRP_HI && curSel != null) ? physOf(curSel).board : curSel == null && (OBJ.dim || focusPP != null) ? -1 : null);
     [physStage, boardStage].forEach(markSelFrame);
+    /* 组高亮的连通弧（10.39 任务书 P1-7）：从选中卡到 GRP_HI 那一组的每个成员，按 GEO.npu 坐标表画
+       虚线弧（组色 --c-<dim>）——「逻辑上谁和谁一组」在画布上看得见，不必只读右卡的表 */
+    (function () {
+      var svg9 = physStage.querySelector('.zp-box svg'), g9 = svg9 && isoRoot(svg9).querySelector(':scope > g.grp-hi');
+      if (g9) g9.remove();
+      if (GRP_HI == null || curSel == null || !svg9) return;
+      var P9 = GEO.npu[curSel]; if (!P9) return;
+      var cx9 = P9.x + P9.w / 2, cy9 = P9.y + P9.h / 2, h9 = [];
+      (commGroups(curSel)[GRP_HI] || []).forEach(function (r9) {
+        if (r9 === curSel) return;
+        var q9 = GEO.npu[r9]; if (!q9) return;
+        var tx9 = q9.x + q9.w / 2, ty9 = q9.y + q9.h / 2, mx9 = (cx9 + tx9) / 2, my9 = Math.min(cy9, ty9) - Math.max(12, Math.abs(tx9 - cx9) * 0.12);
+        h9.push('<path class="grp-hi-a" style="stroke:var(--c-' + GRP_HI + ')" d="M' + cx9 + ',' + cy9 + ' Q' + mx9 + ',' + my9 + ' ' + tx9 + ',' + ty9 + '"/>');
+      });
+      if (!h9.length) return;
+      var tmp9 = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      tmp9.innerHTML = '<g class="grp-hi">' + h9.join('') + '</g>';
+      isoRoot(svg9).appendChild(tmp9.firstChild);
+    })();
     if (curSel != null) { relBoard = null; showRelations(physOf(curSel).board); }   // 选中变了就重画：选中 / 连带选中的标记画在关系图里
     renderPanel();
     setTimeout(placeSelLabel, 0);
@@ -1387,9 +1455,12 @@
     if (slot != null) commGroups(curSel).tp.forEach(function (r9) { var q9 = physOf(r9); if (q9.board === curBoard && r9 !== curSel) tpSlots[q9.slot] = 1; });
     boardStage.querySelectorAll('.b-mesh').forEach(function (el) { var ab = el.getAttribute('data-m').split(','); el.classList.toggle('is-tp', !!(slot != null && ((+ab[0] === slot && tpSlots[+ab[1]]) || (+ab[1] === slot && tpSlots[+ab[0]])))); });
     markHot(physStage, here != null ? here.slot : null);
+    /* 10.39：黄铜覆盖层只铺看得见的那一台——原来两台都调一遍，藏起来的那台也逐个设样式；
+       URMA 层在台上时两台都关掉（铜覆盖层与 URMA 的铜弧同色，两层叠着分不清「哪根在传」） */
     if (typeof applyEPCopper === 'function') {
-      applyEPCopper(boardStage, slot != null ? '.b-mesh.is-hot,.b-fan.is-hot' : null);
-      applyEPCopper(physStage, here != null ? '.rel .is-hot' : null);
+      if (LAYER === 'urma') { applyEPCopper(boardStage, null); applyEPCopper(physStage, null); }
+      else if (level === 'board') applyEPCopper(boardStage, slot != null ? '.b-mesh.is-hot,.b-fan.is-hot' : null);
+      else applyEPCopper(physStage, here != null ? '.rel .is-hot' : null);
     }
     flowDots(slot);
     /* 段告警：这一段的 Rack 外缘一起描状态色（10.29 调整：ZeRO 0 下 3959 张超容、整片都是红，点 Amax / Routing Imbalance 后格子的琥珀几乎看不出是哪一段） */
@@ -1401,7 +1472,9 @@
       el.classList.toggle('al-warn', al9 && AH.sev === 'warn'); el.classList.toggle('al-crit', al9 && AH.sev === 'crit');
     });
     physStage.querySelectorAll('.p-sp').forEach(function (el) { el.classList.toggle('is-on', here != null && +el.getAttribute('data-sp') === here.sp); });
-    if (LAYER === 'urma') syncUrmaLayer();   // 逻辑层跟着同一次选中 / 换板 / 换层重铺（物理层不动）
+    /* 10.39（任务书 P0-4）：不再只在「层开着」时调——撤选中时 physApplySelection 也会走到这里，
+       而 syncUrmaLayer 自己在 off / 无选中两个分支里负责清理。原来选中撤掉后这行根本不执行，层清不掉 */
+    syncUrmaLayer();   // 逻辑层跟着同一次选中 / 换板 / 换层重铺或清理（物理层不动）
     if (tier === 3 && DV.vtab === 'mte') renderMteStage();   // 片内 MTE 页跟着换选中重画（同一份 trace）
     hwSync();   // 10.27：立体跟着同一次选中 / 聚焦变化（读的就是上面刚写好的格子 class）
   }
@@ -1801,6 +1874,7 @@
     // NPU 行 + 板内 fullmesh（弧在行上方）：图标居中，rank 号放在图标下方
     for (var i = 0; i < 8; i++) {
       var r = base + i; if (r >= world) break;
+      BGEO.npu[r] = { x: NX(i) - 32, y: NPUY, w: 64, h: NPUH };   // 10.39：板视图那份 rank → 矩形（GEO.npu 是集群那份）
       nodes.push('<g class="b-npug"><rect class="p-npu p-bnpu" data-rank="' + r + '" data-slot="' + i + '" data-pp="' + coordOfRank(r).pp + '" x="' + (NX(i) - 32) + '" y="' + NPUY + '" width="64" height="' + NPUH + '"><title>格子　NPU' + i + ' · rank ' + r + ' · ' + coordLine(r) + '</title></rect>'
         + '<use class="b-npuicon" href="#hw-npu" x="' + (NX(i) - 18) + '" y="' + (NPUY + 4) + '" width="36" height="27"/>'
         + '<rect class="b-npustrip" x="' + (NX(i) - 14) + '" y="' + (NPUY + 34) + '" width="28" height="3"/>'
@@ -1895,6 +1969,11 @@
     if (boardBuilt === bIdx) return;
     boardStage.innerHTML = '<div class="zp-box">' + svgTips(buildBoardSvg(bIdx)) + '</div>';
     boardBuilt = bIdx;
+    /* 10.39：这一板的 8 颗 NPU 建一次元素缓存（GEO.npu 集群那份在 renderPhys 建） */
+    NPU_CACHE.board = [];
+    boardStage.querySelectorAll('.p-npu').forEach(function (el) {
+      NPU_CACHE.board.push({ el: el, rank: +el.getAttribute('data-rank'), pp: +el.getAttribute('data-pp'), slot: +el.getAttribute('data-slot') });
+    });
     applyAlerts();
   }
   boardStage.addEventListener('click', function (ev) {
@@ -1942,6 +2021,9 @@
     var kk = Math.pow(1.15, Math.round(Math.log(k) / Math.log(1.15)));   // ×1.15 一档：同一档内不重写样式表
     if (zkLast[stage.id] === kk) return;
     zkLast[stage.id] = kk;
+    /* --zk2 跟着同一档写（10.39 从 apply 挪进来的）：黄铜覆盖层与 CSS 里 calc(.../var(--zk2)) 的描边按它折算屏幕像素，
+       量化到档位上，缩放途中不逐帧改自定义属性 */
+    stage.style.setProperty('--zk2', kk.toFixed(3));
     if (!ZK_RULES) collectZkRules();
     zkText[stage.id] = ZK_RULES.map(function (r) {
       var sel = r.sel.split(',').map(function (x) { return '#' + stage.id + ' ' + x.trim(); }).join(', ');
@@ -1987,15 +2069,25 @@
     var strokeT = 0, frameQ = false;
     function apply() {
       var s = svg(); if (!s) return;
+      /* 10.39：平移 / 缩放进行中给 body 挂 is-panning，停手 150ms 撤——CSS 靠它暂时关掉悬浮卡的
+         backdrop-filter（每张毛玻璃卡逐帧把身后整张 4096 卡画布重新合成，是 wheel / drag 期间的大项开销）。
+         apply 每帧进一次，classList.add 在已有时是无操作；飞行（fly）同样走这条路，镜头飞完 150ms 后自动撤 */
+      document.body.classList.add('is-panning');
+      clearTimeout(panT); panT = setTimeout(function () { document.body.classList.remove('is-panning'); }, 150);
       s.style.transformOrigin = '0 0'; s.style.transform = 'translate(' + st.tx + 'px,' + st.ty + 'px) scale(' + st.k + ')';
-      /* 无限画布的点阵底（反馈「无限画布加点状背景，淡一些」）：点跟着画布平移 / 缩放一起走；间距 = 24px × 缩放，
-         按 2 的幂折回 [20, 40) 之间——放大、缩小都不会糊成一片或稀到看不见（Figma 那种画法） */
+    /* 无限画布的点阵底（反馈「无限画布加点状背景，淡一些」）：点跟着画布平移 / 缩放一起走；间距 = 24px × 缩放，
+       按 2 的幂折回 [20, 40) 之间——放大、缩小都不会糊成一片或稀到看不见（Figma 那种画法）。
+       10.39：三个变量写到独立兄弟层 .dot-bg（懒建、垫在 .zp-box 底下），不再写在舞台上——自定义属性变化会让
+       舞台下四万个 SVG 图元全部标脏重算样式，平移一帧一次全量重算；写到空 div 上，重算只有它自己。 */
       var sp = 24 * st.k; while (sp >= 40) sp /= 2; while (sp < 20) sp *= 2;
       var bx = ((st.tx % sp) + sp) % sp, by = ((st.ty % sp) + sp) % sp;
-      stage.style.setProperty('--dot-s', sp.toFixed(2) + 'px'); stage.style.setProperty('--dot-x', bx.toFixed(1) + 'px'); stage.style.setProperty('--dot-y', by.toFixed(1) + 'px');
+      var db = st.dotBg;
+      if (!db) { db = st.dotBg = document.createElement('div'); db.className = 'dot-bg'; stage.insertBefore(db, stage.firstChild); }
+      db.style.setProperty('--dot-s', sp.toFixed(2) + 'px'); db.style.setProperty('--dot-x', bx.toFixed(1) + 'px'); db.style.setProperty('--dot-y', by.toFixed(1) + 'px');
       /* 缩放倍数也给到 CSS：黄铜覆盖层（ep-copper.js 写的是行内 stroke-width）靠它折算成屏幕像素，
-         否则放大到 4× 以上，那几根线会跟着画布一起变粗，成了横穿画面的「大白管」 */
-      stage.style.setProperty('--zk2', st.k.toFixed(3));
+         否则放大到 4× 以上，那几根线会跟着画布一起变粗，成了横穿画面的「大白管」。
+         10.39：不再逐帧写——它和描边一样是「按屏幕像素定」的东西，挪进 setZoomStroke 跟 ×1.15 同一档量化，
+         缩放期间只在换档时写一次（逐帧写一个变化中的自定义属性 = 每帧全量样式重算，同上） */
       clearTimeout(strokeT);
       if (st.gesture) strokeT = setTimeout(function () {
         st.gesture = false; setZoomStroke(stage, st.k);
@@ -2117,6 +2209,7 @@
     return st;
   }
   var physZP = attachZoomPan(physStage), boardZP = attachZoomPan(boardStage);
+  var panT = 0;   // is-panning 的停手表：两个舞台共用（同一时刻只有一个舞台在动），见 attachZoomPan.apply
   (function () { var r0 = physZP.reset; physZP.reset = function (anim, done) { fitPod = null; if (trail && trail.zp === physZP) trail = null; physStage.querySelectorAll('.p-pod.is-fit').forEach(function (el) { el.classList.remove('is-fit'); }); r0(anim, done); if (typeof renderDataCards === 'function') renderDataCards(); }; })();
   function curZP() { return level === 'board' ? boardZP : physZP; }
 
@@ -2235,7 +2328,12 @@
       var k9 = dv9.getAttribute('data-dv'), v9 = dv9.getAttribute('data-v');
       if (k9 === 'clu') setCV(v9);
       else if (k9 === 'npu') { if (DV.vtab !== v9) { DV.vtab = v9; setQS('cam', v9 === '3d' ? '' : v9); npuViewChanged(); } }
-      else if (k9 === 'lnk') setLayer(v9);
+      else if (k9 === 'lnk') {
+        /* 10.39（任务书 P0-4）：点 URMA 层时还没选中任何卡，这一层什么都画不出来（静默像坏了一样）。
+           先自动选中一张「有看头」的卡（当前集群里最差的那颗），让层一打开就有内容 */
+        if (v9 === 'urma' && curSel == null) showTier2(typeof lastCluster !== 'undefined' && lastCluster && lastCluster.worst != null ? lastCluster.worst : 0, coordLine(typeof lastCluster !== 'undefined' && lastCluster && lastCluster.worst != null ? lastCluster.worst : 0));
+        setLayer(v9);
+      }
       else if (k9 === 'cube') { CUBE.view = +v9; CUBE.menu = false; cubeCmd('view', +v9); }
       else if (k9 === 'cube-menu') CUBE.menu = !CUBE.menu;
       else if (k9 === 'cube-mode') { CUBE.mode = +v9; CUBE.menu = false; if (CUBE_MODES[CUBE.mode][1].indexOf(CUBE.view) < 0) CUBE.view = 0; cubeCmd('mode', +v9); }
@@ -2584,9 +2682,10 @@
   function applyAlerts() {
     boardLinkLabels();
     if (!oomSet) return;
-    document.querySelectorAll('.phys-stage .p-npu').forEach(function (el) {
-      var c = capClass(+el.getAttribute('data-rank'));
-      ['c0', 'c1', 'c2', 'c3'].forEach(function (k) { el.classList.toggle(k, k === c); });
+    /* 10.39：同 physApplySelection——走元素缓存，不扫选择器 */
+    NPU_CACHE.phys.concat(NPU_CACHE.board).forEach(function (c9) {
+      var c = capClass(c9.rank);
+      ['c0', 'c1', 'c2', 'c3'].forEach(function (k) { c9.el.classList.toggle(k, k === c); });
     });
     renderLeftCard();
     hwSync();
@@ -2725,6 +2824,7 @@
      （段层就还在段里）；否则回到集群层、清掉段聚焦。 */
   function showOverview(keepLevel) {
     tier = 1; curSel = null; pendingMatrixSel = null; pendingSubLine = null; rankTipOpen = true;
+    GRP_HI = null;   // 10.39：选中撤掉，组高亮跟着撤（连通弧与描边是「这张卡的这一组」，卡没了弧就是无主的线）
     if (!keepLevel) { level = 'cluster'; focusPP = null; }
     if (autoPP) { focusPP = null; autoPP = false; }   // 选中带出来的段聚焦跟着选中一起撤；读者自己点过的段留着
     showTier1Visual();
@@ -2739,6 +2839,7 @@
      各来路按自己手上的坐标格式拼好再传进来）。 */
   function showTier2(matrixSel, subLine) {
     tier = 2; curSel = matrixSel; pendingMatrixSel = matrixSel; pendingSubLine = subLine;
+    GRP_HI = null;   // 10.39：换选中，组高亮跟着撤（它跟着「这张卡」走，不属于下一张卡）
     var pp9 = coordOfRank(matrixSel).pp; if (focusPP !== pp9) { focusPP = pp9; autoPP = true; }   // 读者聚焦的正是这一段就仍算读者的
     if (level === 'card') level = backLevel;
     /* 板视图里选中了别的板上的卡（立体板层点邻板、Network Graph / Logical Cube / 泳道里点的）：换到那块板（连同它的 Rack），面包屑、左列、画面与选中是同一块
@@ -3092,7 +3193,9 @@
   function grpRow(x, B9) {
     var c = x.c;
     var vol = B9 ? '<b class="' + (c && c.exact ? '' : 'is-na') + '"' + (c && c.how ? ' title="' + esc(c.how) + '"' : '') + '>' + (c && c.exact ? esc(unitEN(c.txt)) : '—') + '</b>' : '';
-    return '<div class="brief-row brief-row3" title="' + esc(commReadTip(x)) + '">'
+    /* 10.39（任务书 P1-7）：组行可点（data-gh = 维度），点 = 画布高亮这一组（连通弧 + 格子描边），
+       再点取消；is-on 是当前正高亮的那一行 */
+    return '<div class="brief-row brief-row3' + (GRP_HI === x.dim ? ' is-on' : '') + '" data-gh="' + x.dim + '" title="' + esc(commReadTip(x)) + '">'
       + '<span><i class="gc" style="background:' + GC[x.dim] + '"></i>' + x.name + ' ×' + x.R.n + '</span>'
       + '<em>' + LINK_LEVELS[x.lv] + '</em>' + vol + '</div>';
   }
@@ -3126,12 +3229,15 @@
      卡只有 224px 宽，一行摆不下三件事，就拆成「标签左、值右」三行 */
   function ringSummary(list) {
     var w = null;
-    list.forEach(function (x) { if (x.R.ms != null && (!w || x.R.ms > w.R.ms)) w = x; });
+    /* 组高亮时（10.39 任务书 P1-7）：这块 Ring/Tree 改摆被选中的那一组（它才是读者此刻在看的那一组），
+       标题口径跟着写明「所选组」，不再「带宽项最大」 */
+    if (GRP_HI) list.forEach(function (x) { if (x.dim === GRP_HI && x.R.ms != null) w = x; });
+    if (!w) list.forEach(function (x) { if (x.R.ms != null && (!w || x.R.ms > w.R.ms)) w = x; });
     if (!w) return '';
     var R = w.R, per = R.v.per || '次', tip = commReadTip(w);
     var edge = R.edges.map(function (k, i) { return LEVEL_ZH[i] + ' ' + k; }).filter(function (s) { return !/ 0$/.test(s); }).join(' · ');
     var head = R.kind === 'ar' ? 'Ring / Tree' : R.kind === 'p2p' ? 'Chain' : R.kind === 'a2a' ? 'A2A' : 'Ring';
-    return '<div class="brief-k" title="' + esc('带宽项最大的一组：' + w.name + ' ×' + R.n + ' 走 ' + LEVEL_ZH[R.lv] + '（组里最远的一对决定走哪一级，那一级决定带宽）。\n'
+    return '<div class="brief-k" title="' + esc((GRP_HI ? '所选组（组表点选）：' : '带宽项最大的一组：') + w.name + ' ×' + R.n + ' 走 ' + LEVEL_ZH[R.lv] + '（组里最远的一对决定走哪一级，那一级决定带宽）。\n'
         + (R.kind === 'ar' ? '环用更多步换稳定流水（每步一收一发，链路喂得满）；树用更少层换启动时延，但父节点要等所有子分支。谁快取决于每步启动时延 α 与树的扇出效率——这两个量页内没有，所以只摆步数、不判胜负。'
           : R.kind === 'p2p' ? 'PP 是段间有向传递，不是集合通信：' + R.ring + ' 跳，每跳把一份 S 交给下一段。'
           : '这一维不是 AllReduce（' + (R.kind === 'ag' ? 'AllGather 环' : 'All-to-All') + '），步数与搬量按它自己的形态算，没有树的形态。')
@@ -3236,6 +3342,10 @@
     if (ev.target.closest('[data-act="drill"]') && pendingMatrixSel != null) { showDetail(pendingMatrixSel); return; }
     if (ev.target.closest('[data-act="board"]') && curSel != null) { goBoard(physOf(curSel).board, true); return; }
     if (ev.target.closest('[data-act="worst"]') && lastCluster && lastCluster.worst != null) showTier2(lastCluster.worst, coordLine(lastCluster.worst));
+    /* 10.39：左列 rank 卡里的通信组行与右列同一份（data-gh），左右两处点的效果要一致——
+       之前只有 dataCol 挂了监听，左列点了没反应 */
+    var gh9 = ev.target.closest('[data-gh]');
+    if (gh9 && curSel != null) { var d9 = gh9.getAttribute('data-gh'); GRP_HI = GRP_HI === d9 ? null : d9; physApplySelection(); renderDataCards(); renderLeftCard(); return; }
   });
 
   /* 第三档的浮卡：不再留"下钻"按钮（已经在这一档了），正文跟第二档升级后
@@ -3652,7 +3762,9 @@
     var T = dmTrace(curSel); if (!T) return '';
     var D = window.PtoDataMovement, span = Math.max(1, T.step_us);
     var rows = [
-      ['URMA', 'L3', function (e) { return e.engine === 'URMA'; }],
+      /* 10.39（任务书 P1-9）：行名按代际（950 是 URMA，910 是 HCCS，A2/A3 是 RoCE）；trace 里
+         引擎名仍统一叫 'URMA'（数据模型内部命名），这里只换显示名 */
+      [T.profile && T.profile.cross ? T.profile.cross : 'URMA', 'L3', function (e) { return e.engine === 'URMA'; }],
       ['MTE2', 'L4', function (e) { return e.engine === 'MTE2'; }],
       ['Compute', 'L4', function (e) { return e.engine === 'Vector/Cube' || e.engine === 'Sync'; }],
       ['MTE3', 'L4', function (e) { return e.engine === 'MTE3'; }]
@@ -3660,14 +3772,20 @@
     var body = rows.map(function (row) {
       var segs = T.timeline.filter(row[2]).map(function (e) {
         var l = (e.start_ts / span) * 100, w = Math.max(1.2, ((e.end_ts - e.start_ts) / span) * 100);
-        return '<i class="sw-tr-b' + (e.tone === 'warn' ? ' is-warn' : '') + '" style="left:' + l.toFixed(2) + '%;width:' + Math.min(100 - l, w).toFixed(2) + '%" title="'
-          + esc(e.label + ' · ' + D.fmtUs(e.start_ts) + ' → ' + D.fmtUs(e.end_ts) + (e.note ? '\n' + e.note : '')) + '">' + (w > 12 ? esc(e.engine) : '') + '</i>';
+        /* 10.39（任务书 P1-8）：事件条可点（data-sw="tr"），点 = 跳到这一事件所在的通道——
+           URMA 去拓扑的逻辑层，引擎去片内 MTE 页的对应块（映射见下面 drawerBody 的 click） */
+        return '<i class="sw-tr-b' + (e.tone === 'warn' ? ' is-warn' : '') + '" data-sw="tr" data-eng="' + esc(e.engine) + '" style="left:' + l.toFixed(2) + '%;width:' + Math.min(100 - l, w).toFixed(2) + '%" title="'
+          + esc(e.label + ' · ' + D.fmtUs(e.start_ts) + ' → ' + D.fmtUs(e.end_ts) + (e.note ? '\n' + e.note : '')) + '">' + (w > 12 ? esc(e.engine === 'URMA' ? T.profile.cross : e.engine) : '') + '</i>';
       }).join('');
       return '<div class="sw-tr-r"><span class="sw-tr-l">' + row[0] + '<em>' + row[1] + '</em></span><span class="sw-tr-t">' + segs + '</span></div>';
     }).join('');
-    return '<div class="sw-tr-hd"><b>rank ' + curSel + '</b><span>' + esc(T.scenario.id + ' · ' + T.scenario.label) + '</span>'
-      + '<span class="sw-tr-kv">' + D.fmtUs(T.step_us) + ' · ' + esc(T.bottleneck.who) + '</span>'
-      + '<span class="sw-tr-go"><button type="button" data-sw="mte">片内 MTE →</button><button type="button" data-sw="urma">URMA 层 →</button></span></div>' + body;
+    /* 用例切换（10.39 任务书 P1-8）：A–D 四个样例工况，与片内 MTE 页头同一组按钮、同一个 setScenario */
+    var scenBtns = ((window.PtoDataMovement.SCENARIOS) || []).map(function (s) {
+      return '<button type="button" data-sw="scen" data-id="' + s.id + '"' + (s.id === T.scenario.id ? ' class="is-on"' : '') + ' title="' + esc(s.desc) + '">' + s.id + ' · ' + esc(s.short) + '</button>';
+    }).join('');
+    return '<div class="sw-tr-hd"><b>rank ' + curSel + '</b><span>' + esc(T.scenario.id + ' · ' + T.scenario.label.replace(/URMA/g, T.profile.cross)) + '</span>'
+      + '<span class="sw-tr-kv">' + D.fmtUs(T.step_us) + ' · ' + esc(String(T.bottleneck.who).replace(/URMA/g, T.profile.cross)) + '</span>'
+      + '<span class="sw-tr-go">' + scenBtns + '<button type="button" data-sw="mte">片内 MTE →</button><button type="button" data-sw="urma">URMA 层 →</button></span></div>' + body;
   }
   function renderSwTrace() {
     var el = drawerBody && drawerBody.querySelector('.sw-trace'); if (!el) return;
@@ -3702,8 +3820,20 @@
   drawerBody && drawerBody.addEventListener('click', function (ev) {
     var b = ev.target.closest('[data-sw]'); if (!b || curSel == null) return;
     var k = b.getAttribute('data-sw');
+    /* 用例 A–D（10.39 任务书 P1-8）：setScenario 自己会重画泳道 / 数据卡 / MTE / URMA（同一份 trace） */
+    if (k === 'scen') { setScenario(b.getAttribute('data-id')); return; }
     if (k === 'mte') { DV.vtab = 'mte'; setQS('cam', 'mte'); showDetail(curSel); }
-    else if (k === 'urma') { setLayer('urma'); openDrawer(null); showTier2(curSel, coordLine(curSel)); }
+    /* 10.39（任务书 P0-5）：从片内 MTE 页开泳道、再点「URMA 层 →」，原来 DV.vtab 还停在 mte、
+       ?cam=mte 还留在地址里——下一帧 npuViewChanged 又把画面拉回 MTE，URMA 层看着像点了没反应 */
+    else if (k === 'urma') { if (DV.vtab === 'mte') { DV.vtab = '3d'; setQS('cam', ''); } setLayer('urma'); openDrawer(null); showTier2(curSel, coordLine(curSel)); }
+    /* 事件条（10.39 任务书 P1-8）：事件不是对象，它所在的通道才是对象——URMA 事件跳拓扑的逻辑层；
+       引擎事件（MTE1/2/3、FixPipe）跳片内 MTE 页的同名引擎块；Vector·Cube / AIC 落到 Vector；Sync 落到同步边 */
+    else if (k === 'tr') {
+      var g9 = b.getAttribute('data-eng');
+      if (g9 === 'URMA') { if (DV.vtab === 'mte') { DV.vtab = '3d'; setQS('cam', ''); } setLayer('urma'); openDrawer(null); showTier2(curSel, coordLine(curSel)); return; }
+      MTE_PICK = g9 === 'Sync' ? { kind: 'engine', id: 'SYNC' } : (g9 === 'Vector/Cube' || g9 === 'AIC') ? { kind: 'mem', id: 'Vector' } : { kind: 'engine', id: g9 };
+      DV.vtab = 'mte'; setQS('cam', 'mte'); showDetail(curSel);
+    }
   });
   drawerBody && drawerBody.addEventListener('mousemove', function (ev) {
     if (drawerOpen !== 'swimlane') return;
@@ -3836,6 +3966,9 @@
       + [['occ', 'Usage'], ['num', 'rank'], ['rel', 'On-board'], ['grp', 'Comm Group']].map(function (x) { return '<label class="cf-chk"><input type="checkbox" data-ann="' + x[0] + '"' + (ANN[x[0]] ? ' checked' : '') + '><span>' + x[1] + '</span></label>'; }).join('') + '</div>'
       + '<div class="cf-sec"><div class="cf-k">数据卡</div>'
       + '<div class="cf-line"><span>工况</span>' + segBtns('mode', [['train', 'Train'], ['infer', 'Inference']], MODE) + '</div>'
+      /* 硬件代际（10.39 任务书 P1-9）：HW_PROFILE 三档早就在数据模型里（?hw=，trace 缓存键也带它），
+         只是页面上没有开关——URMA 层 / MTE GM 块 / 泳道行名 / dock 标签都按它换 */
+      + '<div class="cf-line"><span>硬件</span>' + segBtns('hw', [['ascend950', 'Ascend 950 · URMA'], ['ascend910', '910B · HCCS'], ['a2a3', 'A2/A3 · RoCE']], hwProfileId()) + '</div>'
       /* 不在当前场景卡单里的项置灰并写明（10.29 调整：勾着也不出现，浮层里看不出原因）——勾选仍然有效，换到用得上它的场景就出现 */
       + '<div class="cf-grid">' + DCT.map(function (x) { var na9 = STAGE && !stageShows(x[0]) && x[0] !== 'inc'; return '<label class="cf-chk' + (na9 ? ' is-na' : '') + '"' + (na9 ? ' title="「' + esc(STAGE.n) + '」不摆这张卡（换到用得上它的场景就出现）"' : '') + '><input type="checkbox" data-dk="' + x[0] + '"' + (DCK[x[0]] ? ' checked' : '') + '><span>' + x[1] + '</span></label>'; }).join('') + '</div>'
       + '<div class="cf-line cf-all"><button type="button" data-dall="1">全开</button><button type="button" data-dall="0">全关</button></div></div>'
@@ -3920,6 +4053,9 @@
     if ((b = ev.target.closest('[data-odim]'))) { var d = b.getAttribute('data-odim') || null; OBJ = { dim: d, idx: 0 }; setQS('obj', d ? d + ':0' : ''); if (d && curSel != null) showOverview(true); physApplySelection(); renderCfg(); return; }
     if ((b = ev.target.closest('[data-ostep]')) && OBJ.dim) { var n = objSize(OBJ.dim); OBJ.idx = (OBJ.idx + +b.getAttribute('data-ostep') + n) % n; setQS('obj', OBJ.dim + ':' + OBJ.idx); physApplySelection(); renderCfg(); return; }
     if ((b = ev.target.closest('[data-mode]'))) { setMode(b.getAttribute('data-mode')); return; }
+    /* 硬件代际（10.39 任务书 P1-9）：写进 ?hw= 不换页（trace 缓存键带 profile，旧键自然作废）；
+       受它影响的视图逐个重画——数据卡 / URMA 层 / MTE 页 / 泳道时序 */
+    if ((b = ev.target.closest('[data-hw]'))) { setQS('hw', b.getAttribute('data-hw') === 'ascend950' ? '' : b.getAttribute('data-hw')); renderCfg(); renderDataCards(); syncUrmaLayer(); renderMteStage(); renderSwim(); renderDockViews(); return; }
     if ((b = ev.target.closest('[data-dall]'))) { var on9 = b.getAttribute('data-dall') === '1'; DCT.forEach(function (x) { DCK[x[0]] = on9; }); saveDCK(); renderCfg(); return; }
     if ((b = ev.target.closest('[data-sp]'))) { var d8 = b.getAttribute('data-sp'), v8 = Math.floor(SPD[d8] * +b.getAttribute('data-sx')); if (v8 >= 1 && v8 <= 4096) SPD[d8] = v8; renderCfg(); return; }   // ÷2 向下取整（5 → 2，原来四舍五入成 3）
     if ((b = ev.target.closest('[data-spfix]'))) { var f8 = b.getAttribute('data-spfix').split(':'); SPD[f8[0]] = +f8[1]; renderCfg(); return; }
@@ -4625,9 +4761,13 @@
     Cube: ['Cube', 'MMAD：L0A × L0B → L0C', 'MTE1 供数，FixPipe 取结果'],
     GM: ['GM · HBM', '跨卡访问的落点：远端经 URMA 写进来，本卡结果经 MTE3 写回', '容量 128 GB · 与 URMA 共用']
   };
+  /* 跨卡对象的显示名按代际换（10.39）：数据模型里统一叫 URMA，界面按 profile.cross 显示
+     （950 URMA / 910 HCCS / A2-A3 RoCE）；端点名也是 950 的 EID/Jetty/Doorbell 与
+     910 的 HCCL Rank/QP 两套 */
+  function mteCrossName(s) { var T = dmTrace(curSel); return T && T.profile ? String(s).replace(/URMA/g, T.profile.cross) : String(s); }
   function mteCardsHtml() {
     var T = dmTrace(curSel); if (!T) return [];
-    var out = [], D = window.PtoDataMovement, E = T.mte.engines;
+    var out = [], D = window.PtoDataMovement, E = T.mte.engines, X = mteCrossName;
     /* 卡面只放两条通道的忙时与搬运量；Stall / 对齐这类「为什么慢」收在悬停里，单独一行给合计 */
     var engRow = function (e) {
       return dcRow(e.engine_id + ' · ' + e.label, D.fmtUs(e.busy_us), '', (e.stall_us ? 'Stall ' + D.fmtUs(e.stall_us) + ' · ' : '') + '对齐 ' + e.align + ' · ' + D.fmtBytes(e.bytes));
@@ -4635,7 +4775,7 @@
     var stallTot = E.reduce(function (a, e) { return a + (e.stall_us || 0); }, 0);
     out.push('<section class="dcard"><div class="dc-h"><span class="dc-t">瓶颈 · ' + esc(T.bottleneck.stage) + '</span><b class="dc-v">' + esc(T.scenario.id) + '</b></div>'
       + '<div class="dc-big">' + D.fmtUs(T.step_us) + '<small>/ step</small></div>'
-      + '<div class="dc-open">' + dcRow('用例', esc(T.scenario.label)) + dcRow('归属', esc(T.bottleneck.root), '', esc(T.bottleneck.who))
+      + '<div class="dc-open">' + dcRow('用例', esc(X(T.scenario.label))) + dcRow('归属', esc(X(T.bottleneck.root)), '', esc(X(T.bottleneck.who)))
       + dcRow('证据', '样例模型 · sample', '', T.evidence.note) + '</div></section>');
     out.push('<section class="dcard is-open"><div class="dc-h"><span class="dc-t">MTE · 两条搬运通道</span></div><div class="dc-open">'
       + engRow(E[0]) + engRow(E[3]) + dcRow('Stall 合计', stallTot ? '<span class="dc-warn">' + D.fmtUs(stallTot) + '</span>' : '—', '', '这一段的搬运空等时间（MTE2 / MTE1 / MTE3 合计）')
@@ -4664,14 +4804,21 @@
           + dcRow('引擎', esc(tn.engine)) + dcRow('窗口', D.fmtUs(tn.start_ts) + ' → ' + D.fmtUs(tn.end_ts)) + '</div></section>');
       } else if (pick.kind === 'mem') {
         var doc = MTE_MEM_DOC[pick.id];
+        /* GM 那一条也按代际换（10.39）：静态文案里写的是 URMA，显示时换成 profile.cross */
+        if (pick.id === 'GM') doc = ['GM · HBM', '跨卡访问的落点：远端经 ' + T.profile.cross + ' 写进来，本卡结果经 MTE3 写回', '容量 128 GB · 与 ' + T.profile.cross + ' 共用'];
         if (doc) out.push('<section class="dcard is-open"><div class="dc-h"><span class="dc-t">' + esc(doc[0]) + '</span></div><div class="dc-open">'
           + dcRow('作用', esc(doc[1])) + dcRow('口径', esc(doc[2]))
           + (pick.id === 'UB' ? dcRow('占用', T.mte.ub_used_kb + ' / ' + T.mte.ub_kb + ' KB', T.mte.ub_used_kb / T.mte.ub_kb > .9 ? 'dc-warn' : '') : '')
           + '</div></section>');
       }
     }
-    out.push('<section class="dcard"><div class="dc-h"><span class="dc-t">URMA · 跨卡</span><b class="dc-v">' + esc(T.local.transport) + '</b></div><div class="dc-open">'
-      + dcRow('端点', esc('EID ' + T.local.eid + ' · Jetty ' + T.local.jetty)) + dcRow('Doorbell', esc(T.local.doorbell + ' · ' + T.local.port))
+    /* 跨卡数据卡（10.39）：标题与端点名按代际——950 是 URMA 的 EID / Jetty / Doorbell / Port；
+       910 / A2-A3 没有 URMA，端点换成 profile.endpoints 的 HCCL Rank / QP（与 MTE 页 GM 块同一套） */
+    var P9 = T.profile, ep9 = P9.hasUrma
+      ? [dcRow('端点', esc('EID ' + T.local.eid + ' · Jetty ' + T.local.jetty)), dcRow('Doorbell', esc(T.local.doorbell + ' · ' + T.local.port))]
+      : [dcRow('端点', esc((P9.endpoints.rank || 'HCCL Rank') + ' ' + T.local.eid)), dcRow(P9.endpoints.qp || 'QP', esc(T.local.jetty.replace(/^J/, '') + ' · ' + T.local.port))];
+    out.push('<section class="dcard"><div class="dc-h"><span class="dc-t">' + esc(P9.cross) + ' · 跨卡</span><b class="dc-v">' + esc(T.local.transport) + '</b></div><div class="dc-open">'
+      + ep9[0] + ep9[1]
       + dcRow('对端', T.urma.peers + ' peer · ' + esc(T.urma.level)) + dcRow('量', D.fmtBytes(T.urma.bytes) + ' · ' + D.fmtGBs(T.urma.bw_gbs))
       + dcRow('排队', D.fmtUs(T.urma.avg_queue_us), T.urma.avg_queue_us > 60 ? 'dc-warn' : '') + '</div></section>');
     /* 层级串联：这一屏只讲片内，但同一颗卡的跨卡段与时间线在别处——给两个入口，
@@ -4786,6 +4933,10 @@
       return;
     }
     if (ev.target.closest('[data-act="to-swim"]')) { openDrawer('swimlane'); return; }
+    /* 组表点选（10.39 任务书 P1-7）：点哪一维 = 高亮那一组（连通弧 + 格子描边 + 卡尾的 Ring/Tree 换摆它），
+       再点取消。不走 showTier2 / showOverview（那两个会清 GRP_HI），只重画选中态与数据卡 */
+    var gh9 = ev.target.closest('[data-gh]');
+    if (gh9) { var d9 = gh9.getAttribute('data-gh'); GRP_HI = GRP_HI === d9 ? null : d9; physApplySelection(); renderDataCards(); return; }
     var b = ev.target.closest('[data-dact="sel"]'); if (!b) return;
     locateRank(+b.getAttribute('data-r'));
   });

@@ -37,18 +37,21 @@
   }
 
   /* opts = { selected, trace, pos(rank), mode: 'cluster'|'board', onPick(rank), hint }
-     pos 返回同一坐标系里的 {x,y,w,h}；返回 null 表示这颗卡不在这一屏（板视图里换到别的板了） */
+     pos 返回同一坐标系里的 {x,y,w,h}；返回 null 表示这颗卡不在这一屏（板视图里换到别的板了）
+     10.39：整层先在 document 外（detached）建好、最后一次挂上去——原来是先挂载再逐个 appendChild，
+     集群层 20+ 个图元每个都触发一次「svg 子树变了」的重排，选中一颗卡重铺一次层就排二十几次 */
   function draw(mount, svg, opts) {
     if (!mount || !svg) return;
     var old = mount.querySelector(':scope > .urma-layer'); if (old) old.remove();
     var layer = el('g', { 'class': 'urma-layer', 'aria-hidden': 'true' });
     var uid = (svg.closest('[id]') ? svg.closest('[id]').id : 'sdm') + '-urma';
     layer.appendChild(defs(uid));
-    mount.appendChild(layer);
     pickOn(layer, opts.onPick);
 
     var vb = svg.viewBox.baseVal, T = opts.trace, sel = opts.selected;
     var P = opts.pos(sel);
+    /* 10.39：选中格不在这一屏就整个不挂（原来会挂一个只有 defs 的空壳层）。
+       画完统一挂载（末尾的 mount.appendChild），这里没有提前返回的空壳要清 */
     if (!P) return;
     var cx = P.x + P.w / 2, cy = P.y + P.h / 2;
 
@@ -77,9 +80,16 @@
       return { x: gx, y: gy, w: w, h: h };
     }
     /* 牌上只留「这是哪颗卡的哪个端点」三样：EID / Jetty / Doorbell。Port 与 UMMU 级、队列深度都在右列
-       「URMA · 跨卡」卡里，画布上不重复——板层一排 8 颗格子本来就挤，牌子多一行就压到 CPU/NIC 行。 */
-    var callout = ['EID ' + T.local.eid + ' · J' + String(T.local.jetty).replace(/^J/, '')
-      + ' · DB' + String(T.local.doorbell).replace(/^DB/, '')];
+       「URMA · 跨卡」卡里，画布上不重复——板层一排 8 颗格子本来就挤，牌子多一行就压到 CPU/NIC 行。
+       10.39（任务书 P1-9）：端点名按代际取——950 是 URMA 的 EID / Jetty / Doorbell；910 / A2-A3 没有
+       URMA，跨卡是 HCCS / RoCE，端点按 profile.endpoints 换成 HCCL Rank / QP */
+    var prof9 = opts.profile || T.profile || null;
+    /* 悬停长句里的「URMA」是数据模型的内部名，显示时按代际换成 profile.cross（同 MTE 页 GM 块 / 数据卡） */
+    var X = function (s) { return String(s).replace(/URMA/g, prof9 ? prof9.cross : 'URMA'); };
+    var callout = prof9 && !prof9.hasUrma
+      ? [(prof9.endpoints.rank || 'HCCL Rank') + ' ' + T.local.eid + ' · ' + (prof9.endpoints.qp || 'QP') + ' ' + String(T.local.jetty).replace(/^J/, '')]
+      : ['EID ' + T.local.eid + ' · J' + String(T.local.jetty).replace(/^J/, '')
+        + ' · DB' + String(T.local.doorbell).replace(/^DB/, '')];
     /* 牌的高度与对端那条「4.3 MB」的标注同一行：板层一排 8 颗，牌子挂在格子正上方才不压 CPU / NIC 行与出板扇出；
        集群层格子只有几像素高，改挂在格子下面那道板间隙里，靠铜环指认是哪一颗 */
     var board0 = opts.mode === 'board';
@@ -98,14 +108,17 @@
       if (Math.abs(tx - cx) < 1.5 && Math.abs(ty - cy) < 1.5) return;
       /* 曲线：控制点抬高，避开板内 fullmesh 与出板 Clos 的直角走线 */
       var mx = (cx + tx) / 2, my = Math.min(cy, ty) - Math.max(24, Math.abs(tx - cx) * 0.16);
-      var near = level === 'board';
+      var near = level === 'board', dd = 'M' + cx + ',' + cy + ' Q' + mx + ',' + my + ' ' + tx + ',' + ty;
+      /* 10.39（任务书 P1-9）：线型按传输语义分——RTP（板内，无连接）一条实线（is-near）；
+         CTP（出板，有排队）双线：同一弧度垂直偏移再画一根淡一档的 */
       var path = el('path', {
         'class': 'urma-link' + (near ? ' is-near' : '') + (T.bottleneck.stage === 'URMA' ? ' is-warn' : ''),
-        d: 'M' + cx + ',' + cy + ' Q' + mx + ',' + my + ' ' + tx + ',' + ty, 'data-peer': peer
+        d: dd, 'data-peer': peer
       });
       path.appendChild(el('title', {}));
       path.firstChild.textContent = title;
       layer.appendChild(path);
+      if (!near) layer.appendChild(el('path', { 'class': 'urma-link is-ctp2' + (T.bottleneck.stage === 'URMA' ? ' is-warn' : ''), d: dd, style: 'transform:translateY(' + (2.2 * u) + 'px)' }));
       layer.appendChild(el('circle', { 'class': 'urma-end' + (near ? ' is-near' : ''), cx: tx, cy: ty, r: (near ? 2.4 : 3.2) * u, 'data-peer': peer }));
       /* 板层不再给每个对端挂「4.3 MB」：一排 8 颗格子本来就挤，字号再小也会压在 rank 号上，
          字节数与带宽都在悬停里（<title>）和右列卡里，画布上只留弧线本身 */
@@ -120,9 +133,40 @@
         var q = opts.pos(op.peer_rank);
         if (!q) { offBoard.push(op); return; }
         arc(q.x + q.w / 2, q.y + q.h / 2, op.peer_rank, op.bytes, op.level, op.queue_us, fmtB(op.bytes),
-          'URMA ' + op.kind + ' · rank ' + op.peer_rank + ' · ' + fmtB(op.bytes) + ' · ' + op.bw_gbs + ' GB/s'
+          X(prof9 ? prof9.cross : 'URMA') + ' ' + op.kind + ' · rank ' + op.peer_rank + ' · ' + fmtB(op.bytes) + ' · ' + op.bw_gbs + ' GB/s'
           + ' · 排队 ' + op.queue_us + ' µs\n' + op.level + ' 级链路 · ' + op.transport + ' · 配置拓扑（非实测路径）');
       });
+      /* 10.39（任务书 P1-6）：跨出这块板的 peer 原来 push 进 offBoard 就丢了——板视图里 URMA 层
+         只画得出「板内那几根」，读者会问「剩下的流量去哪了」。现在按目标 Board 聚合，沿画布下沿
+         排一排「出口桩」：肘形线从本卡下落到桩位，桩上写目标 Board · peer 数 · 字节 · 链路级；
+         点桩 = 点首个 peer（showTier2 自己会切过去那块板） */
+      if (offBoard.length) {
+        var obG = {}, obK = [];
+        offBoard.forEach(function (op) {
+          var k9 = op.peer_board;
+          if (!obG[k9]) { obG[k9] = { board: k9, peers: [], bytes: 0, bw: op.bw_gbs, level: op.level, queue: 0 }; obK.push(k9); }
+          var g9 = obG[k9]; g9.peers.push(op.peer_rank); g9.bytes += op.bytes; g9.queue += op.queue_us;
+          g9.bw = Math.min(g9.bw, op.bw_gbs);
+        });
+        obK.sort(function (a, b) { return a - b; });
+        var sy9 = vb.y + vb.height - 12 * u, my9 = sy9 - 26 * u;
+        obK.forEach(function (bk, i9) {
+          var grp = obG[bk], sx9 = vb.x + vb.width * (i9 + 1) / (obK.length + 1);
+          var pw = el('path', { 'class': 'urma-link urma-stub-l' + (T.bottleneck.stage === 'URMA' ? ' is-warn' : ''),
+            d: 'M' + cx + ',' + cy + ' V' + my9 + ' H' + sx9 + ' V' + sy9, 'data-peer': grp.peers[0] });
+          pw.appendChild(el('title', {}));
+          pw.firstChild.textContent = X('URMA · ' + grp.peers.length + ' peer · ' + fmtB(grp.bytes) + ' · ' + grp.bw + ' GB/s'
+            + '\n出板 → 目标 Board ' + bk + ' · ' + grp.level + ' 级链路 · 配置拓扑（非实测路径）'
+            + (T.bottleneck.stage === 'URMA' ? '\n当前用例：远端 URMA 慢' : ''));
+          layer.appendChild(pw);
+          layer.appendChild(el('circle', { 'class': 'urma-end', cx: sx9, cy: sy9, r: 2.6 * u, 'data-peer': grp.peers[0] }));
+          var sp = plate(sx9, sy9 + 4 * u, ['Board ' + bk + ' · ' + grp.peers.length + ' peer · ' + fmtB(grp.bytes) + ' · ' + grp.level], 'urma-stub');
+          layer.lastChild.setAttribute('data-peer', grp.peers[0]);   // 桩也可点（plate 刚 append 的 g 就是 lastChild）
+          var st = el('title', {}); st.textContent = pw.firstChild.textContent;
+          layer.lastChild.insertBefore(st, layer.lastChild.firstChild);
+          void sp;
+        });
+      }
     } else {
       var groups = {}, order = [];
       T.urma.ops.forEach(function (op) {
@@ -139,9 +183,9 @@
         var y1 = Math.min.apply(null, pts.map(function (q) { return q.y; })), y2 = Math.max.apply(null, pts.map(function (q) { return q.y + q.h; }));
         arc((x1 + x2) / 2, (y1 + y2) / 2, grp.peers[0], grp.bytes, grp.level, grp.queue / grp.peers.length,
           (opts.mode === 'board' ? 'B' + bk + ' · ' + fmtB(grp.bytes) : 'B' + bk + ' · ' + fmtB(grp.bytes)),
-          'URMA · ' + grp.peers.length + ' peer · ' + fmtB(grp.bytes) + ' · ' + grp.bw + ' GB/s · 平均排队 '
+          X('URMA · ' + grp.peers.length + ' peer · ' + fmtB(grp.bytes) + ' · ' + grp.bw + ' GB/s · 平均排队 '
           + Math.round(grp.queue / grp.peers.length) + ' µs\n目标 Board ' + bk + ' · ' + grp.level + ' 级链路 · 配置拓扑（非实测路径）'
-          + (T.bottleneck.stage === 'URMA' ? '\n当前用例：远端 URMA 慢' : ''));
+          + (T.bottleneck.stage === 'URMA' ? '\n当前用例：远端 URMA 慢' : '')));
       });
     }
 
@@ -185,6 +229,10 @@
     }
 
     /* 页脚长句已去掉：这一层的口径改由页面自己的「sample」标注承担，画布上不再挂操作说明 */
+
+    /* 10.39：整层在 document 外建好，这里一次挂上（见 draw 开头的注释）——
+       原来挂在开头，集群层 20+ 个图元逐个 append 各排一次 */
+    mount.appendChild(layer);
   }
 
   window.PtoUrmaLayer = { draw: draw };

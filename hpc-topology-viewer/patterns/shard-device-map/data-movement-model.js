@@ -152,7 +152,9 @@
       ops.push({
         peer_rank: pr, peer_eid: '0x' + hx(0x1a00 + pr), peer_board: q ? q.board : Math.floor(pr / 8),
         level: ['board', 'rack', 'sp', 'cross'][lv9], bytes: perPeer, kind: 'Write',
-        bw_gbs: round1(b / skew), queue_us: Math.round(queue), tx_us: Math.round(tx * skew), transport: 'CTP'
+        /* 10.39（任务书 P1-9）：传输语义分档——板内是 RTP（无连接、无排队队列），出板才排队走 CTP。
+           URMA 层的弧按它区分（RTP 实线 / CTP 双线），原来全写 CTP，板内那几根的画法是错的 */
+        bw_gbs: round1(b / skew), queue_us: Math.round(queue), tx_us: Math.round(tx * skew), transport: lv9 === 0 ? 'RTP' : 'CTP'
       });
       lv = Math.max(lv, lv9);
     });
