@@ -6780,42 +6780,55 @@ button.de-tree__row {
   fill: #5f656d;
 }
 
-/* Apple Comparison 默认低干扰 schematic：PTO 交互与热力模式保留，默认语义态采用中性节点。 */
-.md-opgraph-host[data-work-mode="compare"][data-graph-mode="semantic"] .op-pill {
-  background: linear-gradient(180deg, #ffffff 0%, #f1f1f4 100%) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 1px 2px rgba(60,60,67,.12) !important;
+/* PTO 语义色胶囊：由 modelArchitectureColormap 驱动，深浅主题均保持高对比可读 */
+.md-opgraph-host .opv-pass-ir-capsule-node .op-pill {
+  gap: 6px;
+  margin: 3px 4px;
+  padding: 4px 8px;
+  min-height: 40px;
+  height: 40px;
+  justify-content: flex-start;
+  border-radius: 999px;
+  border: 0;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--node-accent, #3577f6) 88%, #fff) 0%, color-mix(in srgb, var(--node-accent, #3577f6) 76%, #000) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 1px 2px rgba(0, 0, 0, 0.14);
 }
-.md-opgraph-host[data-work-mode="compare"][data-graph-mode="semantic"] .op-pill-name { color: #3a3a3c !important; }
-.md-opgraph-host[data-work-mode="compare"][data-graph-mode="semantic"] .op-pill-latency { color: #8e8e93 !important; }
-.md-opgraph-host[data-work-mode="compare"][data-graph-mode="semantic"] .is-selected .op-pill {
-  box-shadow: 0 0 0 2px #0a84ff, 0 1px 3px rgba(10,132,255,.18) !important;
+.md-opgraph-host .opv-pass-ir-capsule-node .op-pill-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #fff;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
 }
-.md-opgraph-host[data-work-mode="compare"][data-graph-mode="semantic"] .is-selected .op-pill-name { color: #0a84ff !important; }
-:root[data-theme="light"] .md-opgraph-host .pto-model-graphviz-cluster[data-node-id="cl-backbone"] > rect:first-child,
-[data-theme="light"] .md-opgraph-host .pto-model-graphviz-cluster[data-node-id="cl-backbone"] > rect:first-child {
-  fill: #f6f2fb !important; fill-opacity: .72 !important;
+.md-opgraph-host .opv-pass-ir-capsule-node .op-pill-icon { width: 22px; height: 22px; flex-basis: 22px; }
+.md-opgraph-host .opv-pass-ir-capsule-collapsible .op-pill { padding-right: 30px; }
+.md-opgraph-host .opv-pass-ir-capsule-node .op-pill-latency {
+  max-width: 74px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.9);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
-:root[data-theme="light"] .md-opgraph-host .pto-model-graphviz-cluster[data-node-id="cl-fpn"] > rect:first-child,
-[data-theme="light"] .md-opgraph-host .pto-model-graphviz-cluster[data-node-id="cl-fpn"] > rect:first-child {
-  fill: #fff1f7 !important; fill-opacity: .72 !important;
+.md-opgraph-host .opv-pass-ir-capsule-node[data-lv="bad"] .op-pill-latency { color: #FFE0EC; font-weight: 700; }
+.md-opgraph-host .opv-pass-ir-capsule-node[data-lv="mid"] .op-pill-latency { color: #FFF1C2; font-weight: 600; }
+[data-theme="light"] .md-opgraph-host .opv-pass-ir-capsule-node .op-pill {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--node-accent, #3577f6) 48%, #fff) 0%, color-mix(in srgb, var(--node-accent, #3577f6) 64%, #fff) 100%);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--node-accent, #3577f6) 34%, transparent), 0 1px 2px rgba(16, 24, 40, 0.06);
 }
-:root[data-theme="light"] .md-opgraph-host .pto-model-graphviz-cluster[data-node-id="cl-head"] > rect:first-child,
-[data-theme="light"] .md-opgraph-host .pto-model-graphviz-cluster[data-node-id="cl-head"] > rect:first-child {
-  fill: #f0f8f1 !important; fill-opacity: .72 !important;
+[data-theme="light"] .md-opgraph-host .opv-pass-ir-capsule-node .op-pill-name { color: #1c1c1e; text-shadow: none; }
+[data-theme="light"] .md-opgraph-host .opv-pass-ir-capsule-node .op-pill-latency { color: #48484a; }
+[data-theme="light"] .md-opgraph-host .opv-pass-ir-capsule-node[data-lv="bad"] .op-pill-latency { color: #c81e5b; font-weight: 700; }
+[data-theme="light"] .md-opgraph-host .opv-pass-ir-capsule-node[data-lv="mid"] .op-pill-latency { color: #9a5b00; font-weight: 600; }
+
+/* 选中态：命中层 2.5px 描边，无蓝色光晕 */
+.md-opgraph-host .opv-pass-ir-capsule-node.is-model-selected > rect.opv-pass-ir-capsule-hit,
+.md-opgraph-host .pto-model-graphviz-node.is-model-selected > rect.opv-pass-ir-capsule-hit {
+  stroke: var(--model-graphviz-active-stroke) !important;
+  stroke-width: 2.5px !important;
+  filter: none !important;
 }
 
-/* 全图缩略时只显示图标，避免名称 / 指标互相遮挡；放大到 62% 以上自动恢复。 */
-:root[data-theme="light"] .md-opgraph-host[data-work-mode="compare"][data-graph-mode="semantic"] .op-pill,
-[data-theme="light"] .md-opgraph-host[data-work-mode="compare"][data-graph-mode="semantic"] .op-pill {
-  background: linear-gradient(180deg, #ffffff 0%, #eef0f4 100%) !important;
-  border: 1px solid rgba(60, 60, 67, 0.24) !important;
-  box-shadow: 0 1px 3px rgba(60, 60, 67, 0.10) !important;
-}
-:root[data-theme="light"] .md-opgraph-host[data-work-mode="compare"][data-graph-mode="semantic"] .is-selected .op-pill,
-[data-theme="light"] .md-opgraph-host[data-work-mode="compare"][data-graph-mode="semantic"] .is-selected .op-pill {
-  border-color: #0a84ff !important;
-  box-shadow: 0 0 0 2px rgba(10, 132, 255, 0.35) !important;
-}
+/* 缩略时只保留图标 */
 .md-opgraph-host[data-zoom-low="true"] .op-pill-name,
 .md-opgraph-host[data-zoom-low="true"] .op-pill-latency { display: none !important; }
 .md-opgraph-host[data-zoom-low="true"] .op-pill { justify-content: center; padding-left: 0; padding-right: 0; }
@@ -6829,8 +6842,6 @@ button.de-tree__row {
   user-select: none;
   touch-action: none;
   background-color: var(--surface-editor);
-  background-image: radial-gradient(circle, color-mix(in srgb, var(--text-tertiary) 20%, transparent) 1px, transparent 1.2px);
-  background-size: 20px 20px;
 }
 .md-opgraph-host.is-panning { cursor: grabbing; }
 .md-opgraph-host > svg { display: block; transform-origin: 0 0; will-change: transform; }
@@ -6887,53 +6898,33 @@ button.de-tree__row {
 }
 .md-graph-wrap .md-opgraph-host { flex: 1; min-height: 0; border-bottom: 0; }
 
-/* 浮动在画布右上角的轻量工具条 */
+/* 右下角单行半透明悬浮控制胶囊（28px） */
 .md-graph-floatbar {
   position: absolute;
-  top: 8px;
-  right: 10px;
+  right: 12px;
+  bottom: 10px;
   z-index: 5;
   display: flex;
   align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  max-width: calc(100% - 20px);
-}
-.md-graph-floatbar .de-segmented { background: var(--surface-window); border: 1px solid var(--line); }
-.md-graph-floatbar .md-graph-tools {
+  gap: 2px;
+  height: 28px;
   padding: 2px 4px;
   border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--surface-window);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface-menu) 84%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
-/* 左下角单行极简图例 */
-.md-graph-legend {
-  position: absolute;
-  left: 10px;
-  bottom: 8px;
-  z-index: 4;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  max-width: calc(100% - 20px);
-  padding: 4px 10px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--surface-window);
-  font-size: 11px;
-  color: var(--text-secondary);
-  white-space: nowrap;
-  pointer-events: none;
+/* 溯源因果路径连线高亮 */
+.md-opgraph-host .pto-model-graphviz-edge.is-cause-edge {
+  stroke: var(--color-error) !important;
+  stroke-width: 2.4px !important;
+  opacity: 1 !important;
 }
-.md-graph-legend i { display: inline-flex; align-items: center; gap: 4px; font-style: normal; }
-.md-gl-pill { width: 14px; height: 8px; border-radius: 999px; background: var(--de-ai-violet); }
-.md-gl-rect { width: 12px; height: 8px; border-radius: 2px; background: var(--surface-hover); border: 1px solid var(--text-tertiary); }
-.md-gl-line { width: 16px; height: 0; border-top: 1.5px solid var(--text-secondary); }
-.md-gl-dash { width: 16px; height: 0; border-top: 1.5px dashed var(--text-secondary); }
 
-/* 画布右上角运行态 / 溯源提示 */
+/* 画布顶部运行态 / 溯源提示 */
 .md-graph-toast {
   position: absolute;
   left: 50%;
@@ -6941,7 +6932,7 @@ button.de-tree__row {
   z-index: 6;
   transform: translateX(-50%);
   max-width: calc(100% - 32px);
-  padding: 6px 12px;
+  padding: 5px 12px;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: var(--surface-menu);
@@ -10370,95 +10361,150 @@ html, body { height: 100%; }
 .md-diff-line--del { background: color-mix(in srgb, var(--color-error) 10%, transparent); }
 .md-diff-line--del code { color: var(--color-error); }
 
-/* ==================== 排版、字号与信息密度收敛 ==================== */
-/* 覆盖 harmony 模式偏大的默认控件字号，统一为三档：13px 标题 / 12px 正文控件 / 11px 辅助信息 */
+/* ==================== 极简去层级 · 排版与布局收敛 ==================== */
+/* 三档字号：13px 标题 / 12px 正文控件 / 11px 辅助信息 */
 #pane-model,
 #pane-trace,
 #pane-diff,
 #pane-agent,
 #pane-perf,
 #pane-verify { font-size: 12px; line-height: 18px; }
-#pane-model .de-toolbar__title,
-#pane-model .de-nav__item { font-size: 12px; }
-#pane-model .de-nav__item { height: 30px; min-height: 30px; }
+#pane-model .de-nav__item,
 #pane-model .de-button,
 #pane-model .de-chip,
 #pane-model .de-select select { font-size: 12px !important; }
-#pane-model .de-toolbar__title { font-size: 13px; font-weight: 600; }
 #pane-model .md-nav-meta { font-size: 11px; }
 #pane-model .md-pane-bar,
 #pane-trace .md-pane-bar,
 #pane-diff .md-pane-bar,
 #pane-agent .md-pane-bar,
 #pane-perf .md-pane-bar,
-#pane-verify .md-pane-bar { min-height: 36px !important; height: 36px; gap: 4px !important; }
+#pane-verify .md-pane-bar { min-height: 36px !important; height: 36px; gap: 4px !important; padding: 0 8px !important; }
 #pane-model .md-pane-bar .de-segmented__item,
-#pane-model .md-pane-bar #session-ctrl .de-chip,
-#pane-model .md-pane-bar #metric-select select,
-#pane-model .md-pane-bar #nan-btn,
-#pane-model .md-pane-bar #model-btn,
 .nx-app #pane-model #run-btn.de-button--primary { font-size: 12px !important; }
-#pane-model .md-pane-bar #session-ctrl .de-chip { padding: 0 7px !important; }
-#pane-model #metric-select { width: 102px !important; }
-#pane-model .md-schemebar { gap: 6px; padding: 3px 10px; min-height: 32px; font-size: 12px; }
-#pane-model .md-schemebar .de-select { background: var(--nx-s3); border-radius: 6px; height: 24px; padding-left: 6px; }
-#pane-model .md-schemebar select { font-size: 12px !important; padding-right: 20px !important; height: 24px !important; min-height: 24px !important; }
-#pane-model .de-nav__item.md-sp { height: auto; min-height: 44px; padding-top: 5px; padding-bottom: 5px; }
+#pane-model #metric-select { width: 96px !important; flex: none; }
+#pane-model #metric-select select { font-size: 12px !important; border: 0 !important; background: transparent !important; box-shadow: none !important; height: 24px !important; min-height: 24px !important; padding-right: 18px !important; color: var(--text-secondary); }
+.nx-app #pane-model #run-btn.de-button--primary { height: 24px; padding: 0 9px !important; border: 1px solid var(--line) !important; background: var(--nx-s3) !important; color: var(--text-primary) !important; box-shadow: none !important; }
+.nx-app #pane-model #run-btn.de-button--primary:hover:not(:disabled) { background: var(--surface-hover) !important; filter: none; }
 
-/* 左侧同步点列表：收窄列宽，单行分组头，弱化重复路径 */
+/* 顶栏唯一辅助控件：执行方案汇总胶囊 + 更多弹层 */
+.md-scheme-pill { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 8px; border: 0; border-radius: 999px; background: var(--nx-s3); color: var(--text-primary); font: inherit; font-size: 12px; white-space: nowrap; cursor: pointer; }
+.md-scheme-pill:hover { background: var(--surface-hover); }
+.md-scheme-pill .md-caret { width: 10px; height: 10px; color: var(--text-tertiary); transform: rotate(90deg); }
+.md-scheme-pop { width: 292px; }
+.md-scheme-grid { display: grid; grid-template-columns: 88px minmax(0, 1fr); align-items: center; gap: 8px 10px; font-size: 12px; }
+.md-scheme-grid .md-scheme-label { color: var(--text-tertiary); font-size: 11px; }
+.md-scheme-grid .de-select { width: 100%; min-width: 0; }
+.md-scheme-grid .de-select select { width: 100%; height: 26px; min-height: 26px; padding: 0 20px 0 6px !important; font-size: 12px !important; background: var(--nx-s3) !important; border: 0 !important; border-radius: 6px; }
+.md-scheme-grid #session-ctrl .de-chip { height: 24px; padding: 0 10px !important; font-size: 12px !important; border: 0 !important; background: var(--nx-s3) !important; }
+.md-scheme-grid #session-ctrl .de-chip[aria-pressed="true"] { background: var(--surface-selected) !important; color: var(--text-primary); }
+.md-scheme-pop #scheme-note { margin: 8px 0 0; font-size: 11px; }
+.md-more-pop { width: 248px; padding: 8px; }
+.md-more-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 4px; font-size: 12px; }
+.md-more-row .de-chip { height: 22px; padding: 0 8px !important; font-size: 11px !important; border: 0 !important; background: var(--nx-s3) !important; }
+.md-more-sep { height: 1px; margin: 6px 0; background: var(--line); }
+.md-more-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 28px; padding: 0 4px; border: 0; border-radius: 5px; background: transparent; color: var(--text-primary); font: inherit; font-size: 12px; cursor: pointer; text-align: left; }
+.md-more-item:hover { background: var(--surface-hover); }
+
+/* 左侧 Navigator：2 层头（搜索 + 筛选 / 可点击排序表头） */
 .md-nav-col { width: 238px; flex-basis: 238px; }
-.md-sp-colhead { padding: 5px 12px 4px; font-size: 11px; font-weight: 600; color: var(--text-secondary); }
-.md-legend { padding: 0 12px 5px; gap: 10px; font-size: 11px; color: var(--text-tertiary); }
-.md-mod-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 9px 12px 3px; font-size: 12px; opacity: 1; white-space: nowrap; }
-.md-mod-head__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--text-secondary); font-weight: 600; }
+.md-nav-top { display: flex; align-items: center; gap: 4px; height: 38px; padding: 6px 8px; flex: none; }
+.md-nav-top .de-search { flex: 1; min-width: 0; height: 26px; min-height: 26px; border-radius: 999px; background: var(--nx-s3); }
+.md-nav-top .de-search input { font-size: 12px; }
+.md-filter-select { flex: none; width: 74px; background: var(--nx-s3); border-radius: 6px; height: 26px; padding-left: 4px; }
+.md-filter-select select { font-size: 12px !important; padding-right: 18px !important; height: 26px !important; min-height: 26px !important; background: transparent !important; border: 0 !important; }
+.md-sp-colhead { display: flex; align-items: center; justify-content: space-between; height: 28px; padding: 0 12px; border-bottom: 1px solid var(--line); flex: none; }
+.md-sort-btn { display: inline-flex; align-items: center; gap: 3px; height: 22px; padding: 0; border: 0; background: transparent; color: var(--text-secondary); font: inherit; font-size: 11px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.md-sort-btn:hover, .md-sort-btn[aria-pressed="true"] { color: var(--text-primary); }
+.md-sort-ind { font-size: 11px; color: var(--text-tertiary); }
+.md-sort-btn[data-sort="sim"][aria-pressed="true"] .md-sort-ind { color: var(--text-link); }
+.md-mod-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 8px 12px 2px; font-size: 12px; white-space: nowrap; }
+.md-mod-head__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--text-secondary); font-size: 11px; font-weight: 500; }
 .md-mod-head__line { flex: none; font-family: var(--font-mono); font-size: 11px; color: var(--text-tertiary); }
+#sp-list .de-nav__item.md-sp { height: auto; min-height: 42px; padding: 4px 8px 4px 12px; border-radius: 5px; }
+#sp-list .de-nav__item.md-sp[aria-current="page"] { background: var(--nx-s4) !important; }
 .md-sp .md-sp__a { font-size: 12px; font-weight: 500; }
 .md-sp .md-sp__b { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .md-sp .md-nav-meta { font-size: 11px; margin-top: 3px; }
 .md-expand-all { display: block; width: 100%; height: 26px; border: 0; border-radius: 6px; background: transparent; color: var(--text-secondary); font: inherit; font-size: 12px; cursor: pointer; }
 .md-expand-all:hover { background: var(--surface-hover); color: var(--text-primary); }
 
-/* 中间算子图：去掉冗余标题，紧凑悬浮图例 */
-.md-graph-floatbar { justify-content: flex-end; gap: 4px; padding: 4px 8px; min-height: 34px; }
-.md-graph-floatbar::before { content: none; }
-.md-graph-floatbar .de-segmented__item { font-size: 12px !important; padding: 0 8px !important; }
-.md-graph-floatbar .md-graph-tools .de-button { font-size: 12px; padding: 0 6px; height: 22px; }
-.md-graph-floatbar .md-graph-tools .de-icon-button { width: 22px; height: 22px; }
-.md-graph-legend { left: 10px; bottom: auto; top: 6px; transform: none; max-width: calc(100% - 20px); gap: 12px; padding: 3px 8px; border: 0; background: transparent; backdrop-filter: none; font-size: 11px; color: var(--text-tertiary); }
-.md-gl-pill { background: var(--text-tertiary); }
-.md-gl-rect { border-color: var(--text-tertiary); }
-#src-pane { flex-basis: 184px; }
-.md-src-bar { min-height: 30px; padding: 0 12px; }
-.md-src-tab { font-size: 12px; }
-.md-src-tab--sub { font-size: 12px; }
+/* 中间算子图：右下角 28px 悬浮胶囊内部控件 */
+.md-graph-floatbar { height: 28px !important; min-height: 28px !important; padding: 2px 4px !important; gap: 2px !important; overflow: visible !important; }
+.md-graph-floatbar::before { content: none !important; }
+.md-graph-floatbar .de-select select { border: 0 !important; background: transparent !important; box-shadow: none !important; height: 22px !important; min-height: 22px !important; padding: 0 16px 0 6px !important; font-size: 12px !important; color: var(--text-primary); }
+.md-float-btn { height: 22px; padding: 0 7px; border: 0; border-radius: 999px; background: transparent; color: var(--text-secondary); font: inherit; font-size: 12px; cursor: pointer; white-space: nowrap; }
+.md-float-btn:hover { background: var(--surface-hover); color: var(--text-primary); }
+.md-float-btn[aria-pressed="true"] { color: var(--color-error); background: color-mix(in srgb, var(--color-error) 10%, transparent); }
+.md-graph-floatbar .md-graph-sep { width: 1px; height: 12px; margin: 0 2px; background: var(--line); }
+.md-graph-floatbar .de-icon-button { width: 22px; height: 22px; }
+.md-graph-zoom { min-width: 34px; font-size: 11px; }
 
-/* 右侧 Inspector：前置张量清单，紧凑行布局 */
+/* 源码区：28px 单行页签 + 右对齐面包屑 */
+#src-pane { flex-basis: 180px; }
+.md-src-bar { min-height: 28px; height: 28px; padding: 0 12px; gap: 10px; border-bottom: 0; }
+.md-src-tab { font-size: 12px; height: 22px; }
+.md-src-tab--sub { font-size: 12px; }
+#src-crumb { max-width: 46%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; text-align: right; }
+
+/* 右侧 Inspector：4 段无框流式排版 */
 .md-inspector-col { width: 282px; flex-basis: 282px; padding-bottom: 12px; }
-.md-inspector-col .md-sec { padding: 10px 12px; }
+.md-inspector-col .md-sec { padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.md-inspector-col .md-sec:last-child { border-bottom: 0; }
+.md-inspector-col h4 { margin: 0 0 6px; font-size: 12px; font-weight: 600; color: var(--text-primary); }
 .md-insp-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
-.md-insp-head h4 { margin: 0; font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--text-primary); }
+.md-insp-head h4 { margin: 0; font-family: var(--font-mono); font-size: 13px; font-weight: 600; }
 .md-lv-pill { flex: none; padding: 1px 7px; border-radius: 999px; font-family: var(--font-mono); font-size: 11px; line-height: 16px; font-variant-numeric: tabular-nums; }
 .md-lv-pill[data-lv="bad"] { color: var(--color-error); background: color-mix(in srgb, var(--color-error) 12%, transparent); }
 .md-lv-pill[data-lv="mid"] { color: var(--color-warning); background: color-mix(in srgb, var(--color-warning) 14%, transparent); }
 .md-lv-pill[data-lv="ok"] { color: var(--color-success); background: color-mix(in srgb, var(--color-success) 12%, transparent); }
-.md-op-desc { margin: 0 0 8px; font-size: 12px; line-height: 1.5; color: var(--text-secondary); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.md-kv { grid-template-columns: 44px minmax(0, 1fr); gap: 3px 8px; font-size: 12px; line-height: 18px; }
-.md-kv code, .md-attrs dd { font-size: 11px; }
-.md-attrs dt { font-size: 11px; }
-.md-tlist { gap: 4px; }
-.md-titem { padding: 5px 8px; background: var(--surface-field); display: flex; flex-direction: column; gap: 2px; }
-.md-titem__row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; min-width: 0; }
-.md-titem__role { font-size: 11px; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.md-titem__row code { font-family: var(--font-mono); font-size: 11px; color: var(--text-primary); white-space: nowrap; }
-.md-titem__row em { font-style: normal; font-family: var(--font-mono); font-size: 11px; color: var(--text-tertiary); white-space: nowrap; }
-.md-titem__row .md-tensor-source { margin-top: 0; font-size: 11px; }
-.md-tensor-source { margin-top: 2px; font-size: 11px; }
-.md-metric { gap: 2px 8px; font-size: 12px; line-height: 18px; }
-.md-ai { padding: 8px 10px; font-size: 12px; line-height: 18px; }
+.md-meta-line { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; font-size: 11px; color: var(--text-secondary); font-family: var(--font-mono); }
+.md-meta-line i { font-style: normal; color: var(--text-tertiary); }
+.md-meta-line .md-warn { color: var(--color-warning); }
+.md-inline-link { padding: 0; border: 0; background: transparent; color: var(--text-link); font: inherit; cursor: pointer; }
+.md-inline-link:hover { text-decoration: underline; }
+.md-pair { margin-top: 4px; font-size: 11px; color: var(--text-secondary); overflow-wrap: anywhere; }
+.md-attrs-det { margin-top: 6px; font-size: 11px; color: var(--text-secondary); }
+.md-attrs-det summary { cursor: pointer; user-select: none; color: var(--text-tertiary); font-size: 11px; list-style-position: inside; }
+.md-attrs-det .md-attrs { margin: 6px 0 0; grid-template-columns: auto minmax(0, 1fr); gap: 3px 10px; }
+.md-attrs-det .md-attrs dt { font-size: 11px; }
+.md-attrs-det .md-attrs dd { font-size: 11px; margin: 0; }
+.md-sec-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px; }
+.md-sec-head h4 { margin: 0; }
+.md-mini-tabs { display: inline-flex; gap: 2px; padding: 1px; border-radius: 999px; background: var(--nx-s3); }
+.md-mini-tabs button { height: 20px; padding: 0 8px; border: 0; border-radius: 999px; background: transparent; color: var(--text-secondary); font: inherit; font-size: 11px; cursor: pointer; }
+.md-mini-tabs button[aria-pressed="true"] { background: var(--surface-window); color: var(--text-primary); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.md-slice { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; font-size: 11px; color: var(--text-tertiary); }
+.md-slice .md-row { flex: 1; }
+.md-slice .de-select { width: auto; min-width: 0; flex: 1; }
+.md-slice select { width: 100%; font-size: 11px; height: 22px; min-height: 22px; padding-right: 16px !important; background: transparent !important; border: 0 !important; }
+.md-heat { display: grid; grid-template-columns: 1fr; gap: 6px; }
+.md-heat figure { margin: 0; padding: 4px 0 0; border-radius: 6px; background: var(--surface-field); overflow: hidden; }
+.md-heat figcaption { display: flex; justify-content: space-between; padding: 0 6px; margin-bottom: 3px; font-size: 11px; color: var(--text-secondary); }
+.md-heat canvas { display: block; width: 100%; height: 48px; background: var(--surface-field); }
+.md-tlist { display: flex; flex-direction: column; margin-top: 8px; border-top: 1px solid var(--line); padding-top: 4px; }
+.md-trow { display: grid; grid-template-columns: 38px minmax(0, auto) 1fr auto; align-items: baseline; gap: 4px; min-height: 22px; font-size: 11px; }
+.md-trow__role { color: var(--text-secondary); white-space: nowrap; }
+.md-trow code { font-family: var(--font-mono); font-size: 11px; color: var(--text-primary); white-space: nowrap; }
+.md-trow em { font-style: normal; font-family: var(--font-mono); font-size: 11px; color: var(--text-tertiary); white-space: nowrap; text-align: right; }
+.md-trow .md-tensor-source { margin: 0; font-size: 11px; white-space: nowrap; }
+.md-metric { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; font-size: 12px; line-height: 18px; }
+.md-ai { border-radius: 8px; padding: 8px 10px; background: var(--de-ai-tint, var(--surface-selected)); font-size: 12px; line-height: 18px; color: var(--text-primary); }
+.md-ai header { display: flex; align-items: center; gap: 5px; font-weight: 600; margin-bottom: 3px; color: var(--de-ai-ink, var(--text-link)); font-size: 12px; }
+.md-ai p { margin: 0; }
+.md-ai .md-row { margin-top: 6px; gap: 6px; flex-wrap: wrap; }
+.md-ai .de-button { height: 24px; padding: 0 8px !important; font-size: 12px !important; }
 
 @media (max-width: 1400px) {
   .md-nav-col { width: 224px; flex-basis: 224px; }
   .md-inspector-col { width: 264px; flex-basis: 264px; }
+}
+@container nxpane (max-width: 680px) {
+  #pane-model #btn-toggle-insp, #pane-model #btn-focus-model { display: none !important; }
+}
+@container nxpane (max-width: 560px) {
+  #pane-model #metric-select { display: none !important; }
+  #pane-model .md-scheme-pill #scheme-summary { max-width: 108px; overflow: hidden; text-overflow: ellipsis; }
 }
 
 /* 能力链路窄宽保护：防止标题与按钮重叠折行 */
@@ -10774,35 +10820,66 @@ html, body { height: 100%; }
 
               <!-- ============ 视角 A：模型调试台（算子图） ============ -->
               <div class="nx-pane md-pane-fill" id="pane-model" data-active="true" role="tabpanel" aria-label="模型调试台">
-                <div class="de-toolbar nx-pane__bar md-pane-bar" style="flex-wrap:nowrap;gap:6px;padding:0 8px;min-height:38px">
+                <div class="de-toolbar nx-pane__bar md-pane-bar">
                   <button type="button" class="de-icon-button de-icon-button--s md-spnav-toggle" id="btn-toggle-spnav" title="同步点 / 模块导航" aria-label="同步点导航"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-hierarchy"/></svg><span class="nx-rslot"><span class="nx-rdot nx-rdot--error"></span></span></button>
-                  <span class="md-pane-bar-title">ReceiptOCR</span>
-                  <span class="de-tag de-tag--danger" id="p0-badge">4 P0</span>
                   <div class="de-segmented" role="tablist" aria-label="工作模式" style="flex:none">
                     <button type="button" class="de-segmented__item" aria-selected="true" data-wmode="compare" title="逐算子比对参考与配置">比对</button>
                     <button type="button" class="de-segmented__item" aria-selected="false" data-wmode="inspect" title="单跑结构与张量统计">单跑</button>
                   </div>
-                  <div class="md-row md-session" id="session-ctrl" style="gap:2px;flex:none">
-                    <button type="button" class="de-chip" aria-pressed="true" data-session="ref" title="对照参考运行">参考</button>
-                    <button type="button" class="de-chip" aria-pressed="false" data-session="cfg" title="对照配置运行">配置</button>
-                  </div>
-                  <span class="de-toolbar__spacer"></span>
-                  <span class="de-select" id="metric-select" style="width:112px;flex:none"><select id="metric" aria-label="比对指标">
-                    <option value="psnr">PSNR (dB)</option><option value="mae">MAE</option><option value="mse">MSE</option><option value="maxabs">Max Abs</option><option value="mrel">Mean Rel</option>
-                  </select></span>
-                  <div class="md-pop-wrap">
-                    <button type="button" class="de-button de-button--secondary de-button--s" id="nan-btn">NaN/Inf</button>
-                    <div class="md-popcard" id="nan-pop" hidden>
-                      <h4>NaN / Inf 检查 <button type="button" class="de-icon-button de-icon-button--s" data-close-pop="nan-pop" aria-label="关闭"><svg class="de-svg-icon de-svg-icon--s"><use href="#nu-general-close"/></svg></button></h4>
-                      <p id="nan-status">已扫描 112 个同步点输出：0 NaN · 0 Inf，数值范围正常。</p>
-                      <div class="md-row"><span class="md-sub">模拟 fp16 溢出（fpn.conv3）</span><button type="button" class="de-chip" aria-pressed="false" id="nan-sim">模拟</button></div>
+                  <div class="md-pop-wrap" id="scheme-wrap">
+                    <button type="button" class="md-scheme-pill" id="scheme-btn" aria-expanded="false" aria-haspopup="dialog" title="配置执行方案">
+                      <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-设备运行"/></svg>
+                      <span id="scheme-summary">Mate 80 Pro · NPU · 已特化</span>
+                      <svg class="de-svg-icon de-svg-icon--s md-caret" aria-hidden="true"><use href="#hm-ic-ide-arrow"/></svg>
+                    </button>
+                    <div class="md-popcard md-scheme-pop" id="scheme-pop" hidden>
+                      <h4>执行方案 <button type="button" class="de-icon-button de-icon-button--s" data-close-pop="scheme-pop" aria-label="关闭"><svg class="de-svg-icon de-svg-icon--s"><use href="#nu-general-close"/></svg></button></h4>
+                      <div class="md-scheme-grid">
+                        <span class="md-scheme-label">对照对象</span>
+                        <div class="md-row md-session" id="session-ctrl" style="gap:2px">
+                          <button type="button" class="de-chip" aria-pressed="true" data-session="ref" title="对照参考运行">参考</button>
+                          <button type="button" class="de-chip" aria-pressed="false" data-session="cfg" title="对照配置运行（CPU 回落）">配置</button>
+                        </div>
+                        <span class="md-scheme-label">设备与计算单元</span>
+                        <span class="de-select"><select id="spec-device" aria-label="设备与计算单元">
+                          <option value="mate80-npu">Mate 80 Pro · NPU</option>
+                          <option value="mate80-cpu">Mate 80 Pro · CPU</option>
+                          <option value="matepad-npu">MatePad Pro · NPU</option>
+                          <option value="any">Any Device（未特化）</option>
+                        </select></span>
+                        <span class="md-scheme-label">图可视化状态</span>
+                        <span class="de-select"><select id="spec-graph" aria-label="图可视化状态">
+                          <option value="spec">已特化</option>
+                          <option value="unspec">未特化</option>
+                        </select></span>
+                        <span class="md-scheme-label">推理函数</span>
+                        <span class="de-select"><select id="spec-fn" aria-label="推理函数"><option>main (recognize)</option></select></span>
+                        <span class="md-scheme-label">输入样本</span>
+                        <span class="de-select"><select id="spec-input" aria-label="输入张量源">
+                          <option value="captured">真机样本 10:42:07</option>
+                          <option value="zeros">zeros</option><option value="ones">ones</option><option value="random">random</option><option value="npy">receipt_104207.npy</option>
+                        </select></span>
+                      </div>
+                      <p class="md-sub" id="scheme-note" hidden></p>
                     </div>
                   </div>
-                  <div class="md-pop-wrap">
-                    <button type="button" class="de-button de-button--secondary de-button--s" id="model-btn">概况</button>
-                    <div class="md-popcard" id="model-pop" hidden style="width:310px">
+                  <span class="de-toolbar__spacer"></span>
+                  <span class="de-select" id="metric-select"><select id="metric" aria-label="比对指标">
+                    <option value="psnr">PSNR (dB)</option><option value="mae">MAE</option><option value="mse">MSE</option><option value="maxabs">Max Abs</option><option value="mrel">Mean Rel</option>
+                  </select></span>
+                  <button type="button" class="de-button de-button--primary de-button--s" id="run-btn"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-工具栏-ic-ide-play"/></svg> Run</button>
+                  <div class="md-pop-wrap" id="more-wrap">
+                    <button type="button" class="de-icon-button de-icon-button--s" id="more-btn" aria-expanded="false" aria-haspopup="menu" title="更多操作" aria-label="更多操作"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-more"/></svg></button>
+                    <div class="md-popcard md-more-pop" id="more-pop" hidden>
+                      <div class="md-more-row"><span>NaN / Inf 检查</span><span class="md-sub" id="nan-status">0 NaN · 0 Inf</span></div>
+                      <div class="md-more-row"><span class="md-sub">模拟 fp16 溢出（fpn.conv3）</span><button type="button" class="de-chip" aria-pressed="false" id="nan-sim">模拟</button></div>
+                      <div class="md-more-sep"></div>
+                      <button type="button" class="md-more-item" id="model-btn"><span>模型概况</span><span class="md-sub">8.4 M · int8</span></button>
+                      <button type="button" class="md-more-item" id="btn-expand-all" data-gact="all"><span>展开全部模块</span></button>
+                    </div>
+                    <div class="md-popcard" id="model-pop" hidden style="width:300px">
                       <h4>receipt_ocr_int8.ms <button type="button" class="de-icon-button de-icon-button--s" data-close-pop="model-pop" aria-label="关闭"><svg class="de-svg-icon de-svg-icon--s"><use href="#nu-general-close"/></svg></button></h4>
-                      <dl class="md-kv" style="grid-template-columns:68px 1fr">
+                      <dl class="md-kv" style="grid-template-columns:56px 1fr">
                         <dt>参数量</dt><dd class="md-mono">8.4 M（int8 权重 8.4 MB / 磁盘 6.1 MB）</dd>
                         <dt>精度</dt><dd>存储 <code>int8</code> · 计算 <code>fp16 / int8</code></dd>
                         <dt>函数签名</dt><dd><code>main(image: NDArray&lt;1,3,?,?&gt;) → NDArray&lt;1,200,512&gt;</code></dd>
@@ -10817,102 +10894,55 @@ html, body { height: 100%; }
                       <p style="margin:0">动态维度 <code>?</code> 已按捕获输入 <code>1×3×640×640</code> 特化固定。</p>
                     </div>
                   </div>
-                  <button type="button" class="de-button de-button--primary de-button--s" id="run-btn"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-工具栏-ic-ide-play"/></svg> Run</button>
                   <button type="button" class="de-icon-button de-icon-button--s md-insp-toggle" id="btn-toggle-insp" title="算子检查器" aria-label="算子检查器"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-工具栏-inspector"/></svg></button>
                   <button type="button" class="de-icon-button de-icon-button--s" id="btn-focus-model" title="专注模式：收起对话与左栏，全宽查看算子图" aria-label="专注模式"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-调优-icon-进入详情"/></svg></button>
                 </div>
 
-                <div class="md-cmp-wrap">
-                  <div class="md-schemebar" aria-label="执行方案">
-                    <span class="de-select"><select id="spec-device" aria-label="设备与计算单元">
-                      <option value="mate80-npu">Mate 80 Pro · NPU</option>
-                      <option value="mate80-cpu">Mate 80 Pro · CPU</option>
-                      <option value="matepad-npu">MatePad Pro · NPU</option>
-                      <option value="any">Any Device（未特化）</option>
-                    </select></span>
-                    <span class="de-select"><select id="spec-graph" aria-label="图可视化状态">
-                      <option value="spec">已特化</option>
-                      <option value="unspec">未特化</option>
-                    </select></span>
-                    <span class="de-select"><select id="spec-fn" aria-label="推理函数"><option>main</option></select></span>
-                    <span class="de-select"><select id="spec-input" aria-label="输入张量源">
-                      <option value="captured">真机样本 10:42:07</option>
-                      <option value="zeros">zeros</option><option value="ones">ones</option><option value="random">random</option><option value="npy">receipt_104207.npy</option>
-                    </select></span>
-                    <span class="md-sub" id="scheme-note" style="margin-left:auto;flex:none"></span>
-                  </div>
-                </div>
-
                 <div class="md-pane-body">
-                  <!-- 同步点 / 模块树导航 -->
+                  <!-- 同步点 / 模块树导航：搜索筛选 + 可点击排序表头 -->
                   <div class="md-nav-col" id="md-spnav">
-                    <div class="de-toolbar" style="padding:0 8px;min-height:34px;background:transparent;flex:none">
-                      <span class="de-toolbar__title" id="nav-title">同步点</span>
-                      <span class="de-toolbar__spacer"></span>
-                      <span class="de-tag" id="sp-count">0</span>
+                    <div class="md-nav-top">
+                      <label class="de-search"><span class="de-icon"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#nu-general-search"/></svg></span><input type="search" id="sp-search" placeholder="Filter 算子 / 0x ID…" aria-label="过滤同步点"></label>
+                      <span class="de-select md-filter-select"><select id="sp-filter" aria-label="快速筛选">
+                        <option value="all">全部</option>
+                        <option value="bad">仅异常 4</option>
+                        <option value="cpu">CPU 回落</option>
+                      </select></span>
                     </div>
-                    <div id="cmp-nav-ctrl" class="md-nav-filters">
-                      <div class="md-row" style="gap:4px;justify-content:space-between">
-                        <div class="md-row" style="gap:2px">
-                          <button type="button" class="de-chip" aria-pressed="true" data-filter="all" title="全部同步点">全部</button>
-                          <button type="button" class="de-chip" aria-pressed="false" data-filter="bad" title="仅异常">异常</button>
-                          <button type="button" class="de-chip" aria-pressed="false" data-filter="cpu" title="CPU 回落">CPU</button>
-                        </div>
-                        <div class="md-row" style="gap:2px">
-                          <button type="button" class="de-chip" aria-pressed="false" data-sort="sim" title="按相似度从低到高">相似度</button>
-                          <button type="button" class="de-chip" aria-pressed="true" data-sort="op" title="按执行顺序">顺序</button>
-                        </div>
-                      </div>
+                    <div class="md-sp-colhead" id="sp-colhead">
+                      <button type="button" class="md-sort-btn" data-sort="op" aria-pressed="true" title="按执行顺序排列">Operation (<span id="sp-count">17</span>)</button>
+                      <button type="button" class="md-sort-btn" data-sort="sim" aria-pressed="false" title="按相似度排列（≥35 / 25–35 / <25 dB）">Similarity <span class="md-sort-ind">↕</span></button>
                     </div>
-                    <div class="md-sp-colhead" id="sp-colhead"><span>Operation</span><span>Similarity</span></div>
-                    <div class="md-legend" id="sp-legend" aria-label="相似度阈值" style="flex:none"></div>
                     <div id="sp-list" style="overflow:auto;flex:1;min-height:0"></div>
                     <div id="mod-tree" class="md-mod-tree" style="overflow:auto;flex:1;min-height:0" hidden></div>
-                    <div class="md-spnav-foot">
-                      <label class="de-search"><span class="de-icon"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#nu-general-search"/></svg></span><input type="search" id="sp-search" placeholder="Filter 算子名、0x ID 或模块" aria-label="过滤同步点"></label>
-                    </div>
                   </div>
 
                   <!-- 算子图 + 源码 -->
                   <div class="md-pane-main">
                     <div class="md-graph-wrap">
-                      <div class="md-graph-head">
-                        <span class="md-graph-head__title">Structure Viewer</span>
-                        <span class="md-graph-head__crumb">ReceiptOCR 1 › Neck 1 › FPN 1</span>
-                        <span class="md-graph-head__selection" id="graph-selection">Concat 0x203D · 14.1 dB</span>
-                      </div>
-                      <div class="md-graph-floatbar">
-                        <div class="de-segmented" role="group" aria-label="画布着色模式" id="graph-color-mode">
-                          <button type="button" class="de-segmented__item" aria-selected="true" data-cmode="semantic">语义色</button>
-                          <button type="button" class="de-segmented__item" aria-selected="false" data-cmode="error">误差热力</button>
-                          <button type="button" class="de-segmented__item" aria-selected="false" data-cmode="time">耗时热力</button>
-                        </div>
-                        <div class="md-graph-tools">
-                          <button type="button" class="de-button de-button--quiet de-button--s" data-gact="trace" aria-pressed="false" title="高亮选中算子的上游根因路径">溯源</button>
-                          <button type="button" class="de-button de-button--quiet de-button--s" data-gact="all" title="展开 / 收起全部算子">展开</button>
-                          <span class="md-graph-sep"></span>
-                          <button type="button" class="de-icon-button de-icon-button--s" data-gact="out" aria-label="缩小" title="缩小"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-minus"/></svg></button>
-                          <span class="md-graph-zoom" data-zoom-readout>100%</span>
-                          <button type="button" class="de-icon-button de-icon-button--s" data-gact="in" aria-label="放大" title="放大"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-add"/></svg></button>
-                          <button type="button" class="de-icon-button de-icon-button--s" data-gact="fit" aria-label="适应画布" title="适应画布"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-zoom-to-fix-screen"/></svg></button>
-                        </div>
-                      </div>
                       <div class="md-graph md-opgraph-host" id="graph" role="application" aria-label="ReceiptOCR 算子图"></div>
                       <div class="md-graph-toast" id="graph-toast" hidden></div>
-                      <div class="md-graph-legend" aria-hidden="true">
-                        <i><span class="md-gl-pill"></span>算子</i>
-                        <i><span class="md-gl-rect"></span>张量 / 权重</i>
-                        <i><span class="md-gl-line"></span>数据流</i>
-                        <i><span class="md-gl-dash"></span>跳连</i>
+                      <div class="md-graph-floatbar">
+                        <span class="de-select md-cmode-select"><select id="graph-cmode" aria-label="画布着色模式">
+                          <option value="semantic">语义色</option>
+                          <option value="error">误差热力</option>
+                          <option value="time">耗时热力</option>
+                        </select></span>
+                        <button type="button" class="md-float-btn" data-gact="trace" aria-pressed="false" title="高亮选中算子的上游根因路径">溯源</button>
+                        <span class="md-graph-sep"></span>
+                        <button type="button" class="de-icon-button de-icon-button--s" data-gact="out" aria-label="缩小" title="缩小"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-minus"/></svg></button>
+                        <span class="md-graph-zoom" data-zoom-readout>100%</span>
+                        <button type="button" class="de-icon-button de-icon-button--s" data-gact="in" aria-label="放大" title="放大"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-add"/></svg></button>
+                        <button type="button" class="de-icon-button de-icon-button--s" data-gact="fit" aria-label="适应画布" title="适应画布"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-zoom-to-fix-screen"/></svg></button>
                       </div>
                     </div>
                     <div class="de-splitter de-splitter--h" id="graph-splitter" role="separator" aria-orientation="horizontal" aria-label="调整算子图与源码区高度" style="cursor:row-resize"></div>
                     <section class="de-bottom-pane" id="src-pane">
-                      <div class="de-bottom-pane__bar md-src-bar" style="flex:none;white-space:nowrap;gap:8px">
+                      <div class="de-bottom-pane__bar md-src-bar">
                         <button type="button" class="md-src-tab" aria-pressed="true" data-code="py"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-file"/></svg><strong>receipt_ocr.py</strong></button>
-                        <span class="md-sub" id="src-crumb" style="max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span>
-                        <span class="de-toolbar__spacer"></span>
                         <button type="button" class="md-src-tab md-src-tab--sub" aria-pressed="false" data-code="ets" title="查看 ArKTS 调用处">ReceiptScanPage.ets</button>
+                        <span class="de-toolbar__spacer"></span>
+                        <span class="md-sub" id="src-crumb"></span>
                       </div>
                       <div class="de-code-editor" id="src-code" style="flex:1;padding:4px 0"></div>
                     </section>
@@ -15005,13 +15035,13 @@ html, body { height: 100%; }
 (function initReceiptOperatorGraph(global) {
   'use strict';
 
-  var CX = 480, LX = 130, RX = 830, STAGE_W = 960;
-  var OP_W = 236, OP_H = 46;
+  var CX = 380, LX = 62, RX = 716, STAGE_W = 780;
+  var OP_W = 232, OP_H = 46;
   var TENSOR_W = 196, TENSOR_H = 38;
-  var RANK_STEP = 74;
-  var CLUSTER_TOP = 38;
-  var CLUSTER_BOTTOM = 18;
-  var BAND_GAP = 28;
+  var RANK_STEP = 60;
+  var CLUSTER_TOP = 34;
+  var CLUSTER_BOTTOM = 14;
+  var BAND_GAP = 16;
 
   var SEMANTIC = {
     Conv: 'sem:linear', Conv2d: 'sem:linear', FusedConvBNAct: 'sem:linear', Add: 'sem:act',
@@ -15123,6 +15153,9 @@ html, body { height: 100%; }
         latencyMs: lat != null ? lat : (s ? 2.5 + (s.i % 4) : 1.8),
         errScore: s ? Math.pow(10, -s.psnr / 10) : 0.01
       }, extra || {}));
+      if (node.logical) node.typeLabel = '未融合';
+      if (s) evidenceMap[id] = evidenceFor(s);
+      else if (node.logical) evidenceMap[id] = { what: '未特化逻辑算子 ' + node.logical + '（特化后与相邻算子融合下发）', sources: ['receipt_ocr.py:30–33'] };
       if (s && state.opts.mode() === 'compare' && !spec.mixed && state.colorMode !== 'semantic') {
         var lv = evalRes.level;
         if (lv === 'bad') node.reportPriority = 'P0';
@@ -15139,7 +15172,7 @@ html, body { height: 100%; }
       });
       edges.push({
         source: id, target: targetId, sourceAnchor: isLeft ? 'right' : 'left', targetAnchor: isLeft ? 'left' : 'right',
-        edgeType: 'weight', hover: { title: label, lines: ['角色：模型权重 Parameter', '精度：' + dtype, '来源：receipt_ocr_int8.ms'] }
+        hover: { title: label, lines: ['角色：模型权重 Parameter', '精度：' + dtype, '来源：receipt_ocr_int8.ms'] }
       });
       return n;
     }
@@ -15165,17 +15198,53 @@ html, body { height: 100%; }
       clusters.push(c);
       return c;
     }
+    function autoCluster(id, moduleId, label, memberIds, top, bottom, extra) {
+      var xs = memberIds.map(function (mid) { return nodeById[mid]; }).filter(Boolean);
+      if (!xs.length) return null;
+      var minX = Math.min.apply(null, xs.map(function (n) { return n.x - n.width / 2; }));
+      var maxX = Math.max.apply(null, xs.map(function (n) { return n.x + n.width / 2; }));
+      var left = Math.floor(minX - 28);
+      var width = Math.ceil(maxX - minX + 56);
+      return cluster(id, moduleId, label, left, top, width, bottom - top, extra);
+    }
+    function evidenceFor(s, extra) {
+      if (!s) return null;
+      var ev = state.opts.evaluate(s);
+      var st = parseShape(s.io.out.shape + ' ' + (s.io.out.dtype || 'float32'));
+      return Object.assign({
+        what: OP_DESC[s.kind] || '算子输出张量',
+        metric: state.opts.mode() === 'compare' ? (s.op + ' · ' + ev.text) : null,
+        evidence: [
+          '输出形状 ' + s.io.out.shape + ' · ' + fmtBytes(st.bytes),
+          s.kind === 'Reshape' && sp ? 'NPU 不支持动态 Reshape，回落 CPU 执行' : '计算单元：' + (s.kind === 'Reshape' ? 'CPU 回落' : 'NPU')
+        ],
+        sources: ['receipt_ocr.py:' + s.line]
+      }, extra || {});
+    }
+    var OP_DESC = {
+      Sdpa: '缩放点积注意力，输出各 head 加权结果',
+      Concat: '沿 axis=1 拼接输入张量',
+      Reshape: '重排张量形状，元素数量不变',
+      Pad: '在输入张量边缘填充常量值',
+      FusedConvBNAct: 'Conv2d + BatchNorm2d + SiLU 融合算子',
+      Conv: '二维卷积特征提取',
+      WindowPartition: '将特征图划分为 8×8 局部窗口',
+      RotaryEmb: '注入二维旋转位置编码',
+      Add: '残差连接逐元素相加'
+    };
+    var evidenceMap = {};
 
     /* 0. 输入张量 */
-    addTensor('t-input', 'Input Image', '1×3×640×640 fp16', 'io:input', CX, 48, { width: 224 });
-    var yNext = 48 + 18 + BAND_GAP;
+    addTensor('t-input', 'Input Image', '1×3×640×640 fp16', 'io:input', CX, 30, { width: 216 });
+    var yNext = 30 + 18 + BAND_GAP;
 
     /* 1. Backbone 1（原生纵向 Rank + PTO Layer Pager） */
     var yBb = yNext;
     if (state.collapsed['cl-backbone']) {
       addOp('mod-backbone', null, 'Backbone 1', 'Conv', CX, yBb + 23, null, {
-        kind: 'module', collapsed: true, width: 260, typeLabel: '4 stages'
+        kind: 'module', collapsed: true, width: 232, typeLabel: '4 stages'
       });
+      evidenceMap['mod-backbone'] = { what: 'Backbone 1 · 4 个 Swin Stage（点击右上角 + 展开）', sources: ['receipt_ocr.py:1052'] };
       yNext = yBb + 46 + BAND_GAP;
     } else {
       var bbTop = yBb;
@@ -15191,41 +15260,40 @@ html, body { height: 100%; }
       var addSp = stageSps.filter(function (s) { return s.kind === 'Add'; })[1] || stageSps[stageSps.length - 1];
 
       addOp('bb-win', winSp, 'WindowPartition', 'WindowPartition', CX, winY, 'cl-backbone');
-      addWeight('w-patch', 'patch_embed.weight', 'int8', 'bb-win', winY);
       addOp('bb-rope', ropeSp, 'RotaryEmb', 'RotaryEmb', CX, ropeY, 'cl-backbone');
       addState('st-rope', 'rotary_pos_cache', '1×200×64 fp32', 'bb-rope', ropeY);
 
       var leftSdpa = feats[0] || stageSps[0];
       var rightSdpa = feats[1] || stageSps[1] || leftSdpa;
-      addOp('bb-sdpa-l', leftSdpa, leftSdpa.kind + ' ' + leftSdpa.id, 'Sdpa', CX - 132, sdpaY, 'cl-backbone', { width: 220 });
-      addWeight('w-qkv', 'attn.qkv.weight', 'fp16', 'bb-sdpa-l', sdpaY, 'left', 152);
+      addOp('bb-sdpa-l', leftSdpa, leftSdpa.kind + ' ' + leftSdpa.id, 'Sdpa', CX - 128, sdpaY, 'cl-backbone');
       if (rightSdpa.i !== leftSdpa.i) {
-        addOp('bb-sdpa-r', rightSdpa, rightSdpa.kind + ' ' + rightSdpa.id, 'Sdpa', CX + 132, sdpaY, 'cl-backbone', { width: 220 });
-        addWeight('w-proj', 'attn.proj.weight', 'fp16', 'bb-sdpa-r', sdpaY, 'right', 152);
+        addOp('bb-sdpa-r', rightSdpa, rightSdpa.kind + ' ' + rightSdpa.id, 'Sdpa', CX + 128, sdpaY, 'cl-backbone');
       }
       addOp('bb-add', addSp, 'Add · residual', 'Add', CX, addY, 'cl-backbone');
 
-      edge('t-input', 'bb-win', { tag: '1×3×640×640', tensor: { name: 'input_image', shape: '1×3×640×640', dtype: 'fp16', bytes: 2457600 } });
-      edge('bb-win', 'bb-rope', { tag: '1×200×128 fp32' });
-      edge('bb-rope', 'bb-sdpa-l', { sourceAnchor: 'bottom', targetAnchor: 'top', waypoints: [{ x: CX - 132, y: (ropeY + sdpaY) / 2 }] });
+      edge('t-input', 'bb-win', { tensor: { name: 'input_image', shape: '1×3×640×640', dtype: 'fp16', bytes: 2457600 } });
+      edge('bb-win', 'bb-rope', {});
+      edge('bb-rope', 'bb-sdpa-l', { sourceAnchor: 'bottom', targetAnchor: 'top', waypoints: [{ x: CX - 128, y: (ropeY + sdpaY) / 2 }] });
       if (rightSdpa.i !== leftSdpa.i) {
-        edge('bb-rope', 'bb-sdpa-r', { sourceAnchor: 'bottom', targetAnchor: 'top', waypoints: [{ x: CX + 132, y: (ropeY + sdpaY) / 2 }] });
-        edge('bb-sdpa-l', 'bb-add', { sourceAnchor: 'bottom', targetAnchor: 'top', waypoints: [{ x: CX - 132, y: (sdpaY + addY) / 2 }] });
-        edge('bb-sdpa-r', 'bb-add', { sourceAnchor: 'bottom', targetAnchor: 'top', waypoints: [{ x: CX + 132, y: (sdpaY + addY) / 2 }] });
+        edge('bb-rope', 'bb-sdpa-r', { sourceAnchor: 'bottom', targetAnchor: 'top', waypoints: [{ x: CX + 128, y: (ropeY + sdpaY) / 2 }] });
+        edge('bb-sdpa-l', 'bb-add', { sourceAnchor: 'bottom', targetAnchor: 'top', waypoints: [{ x: CX - 128, y: (sdpaY + addY) / 2 }] });
+        edge('bb-sdpa-r', 'bb-add', { sourceAnchor: 'bottom', targetAnchor: 'top', waypoints: [{ x: CX + 128, y: (sdpaY + addY) / 2 }] });
       } else {
         edge('bb-sdpa-l', 'bb-add', {});
       }
 
-      var extraH = 0;
+      var extraH = 0, bbMemberIds = ['bb-win', 'bb-rope', 'st-rope', 'bb-sdpa-l', 'bb-sdpa-r', 'bb-add'];
       if (state.showExtra) {
         var shown = { 'bb-win': 1, 'bb-rope': 1, 'bb-sdpa-l': 1, 'bb-sdpa-r': 1, 'bb-add': 1 };
         var rest = stageSps.filter(function (s) { return !shown['op-' + s.i] && s.i !== winSp.i && s.i !== ropeSp.i && s.i !== addSp.i; });
         if (rest.length) {
-          var cols = 3, cw = 220, gap = 22, rowH = 66;
+          var cols = 3, cw = 232, gap = 20, rowH = 60;
           var gw = cols * cw + (cols - 1) * gap;
           rest.forEach(function (s, i) {
             var col = i % cols, row = (i / cols) | 0;
-            addOp('op-' + s.i, s, s.kind + ' ' + s.id, s.kind, CX - gw / 2 + cw / 2 + col * (cw + gap), addY + 56 + 23 + row * rowH, 'cl-backbone', { width: cw, height: 42 });
+            var nid = 'op-' + s.i;
+            addOp(nid, s, s.kind + ' ' + s.id, s.kind, CX - gw / 2 + cw / 2 + col * (cw + gap), addY + 52 + 23 + row * rowH, 'cl-backbone', { height: 44 });
+            bbMemberIds.push(nid);
           });
           extraH = Math.ceil(rest.length / cols) * rowH + 12;
           edge('bb-add', 'op-' + rest[0].i, { dashed: true });
@@ -15234,107 +15302,121 @@ html, body { height: 100%; }
 
       var bbBottom = addY + 23 + (extraH ? extraH + 8 : 0) + CLUSTER_BOTTOM;
       var hotBb = stageSps.some(function (s) { return state.opts.evaluate(s).level === 'bad'; });
-      cluster('cl-backbone', 'mod-backbone', 'Backbone 1 · Stage', CX - 440, bbTop, 880, bbBottom - bbTop, {
+      autoCluster('cl-backbone', 'mod-backbone', 'Backbone 1 · Stage', bbMemberIds, bbTop, bbBottom, {
         repeat: true, repeatCount: 4, instanceIndices: [1, 2, 3, 4], selectedInstanceIndex: stage,
         instanceMetrics: [1, 2, 3, 4].map(function (k) { return { instanceIndex: k, timeUs: 7800 + k * 420, heatLevel: k === 1 ? 3 : 2 }; }),
         reportPriority: hotBb && !spec.mixed && state.colorMode !== 'semantic' ? 'P1' : null,
         colorKey: 'module:decoder'
       });
+      evidenceMap['cl-backbone'] = { what: 'Backbone 1 · Stage ' + stage + '（重复 4 层）', relatedNodeIds: bbMemberIds };
       yNext = bbBottom + BAND_GAP;
     }
 
     /* 2. 多尺度特征张量 */
-    addTensor('t-feats', 'Backbone Features', 'c3 · c4 · c5 多尺度', 'io:activation', CX, yNext + 19, { width: 220 });
+    addTensor('t-feats', 'Backbone Features', 'c3 · c4 · c5 多尺度', 'io:activation', CX, yNext + 19, { width: 212 });
     edge(state.collapsed['cl-backbone'] ? 'mod-backbone' : 'bb-add', 't-feats', {
       tag: 'c3/c4/c5', tensor: { name: 'pyramid_feats', shape: '1×256×80×80 / 1×512×40×40 / 1×1024×20×20', dtype: 'fp32' }
     });
     var fpnTop = yNext + TENSOR_H + BAND_GAP;
 
-    /* 3. Neck 1 · FPN 1（双列对称支路 + 独立权重通道） */
+    /* 3. Neck 1 · FPN 1（特化：6 主干 + conv3.weight；未特化：双列纵向串联） */
     var fpnSpsFeatured = sps.filter(function (s) { return s.path.indexOf('FPN 1') >= 0 && s.featured; });
     function spByHex(hex) { return sps.filter(function (s) { return s.id === hex; })[0] || null; }
     var fpnHot = !spec.mixed && fpnSpsFeatured.some(function (s) { return state.opts.evaluate(s).level === 'bad'; });
     if (state.collapsed['cl-fpn']) {
       addOp('mod-fpn', null, 'Neck 1 · FPN 1', 'Concat', CX, fpnTop + 23, null, {
-        kind: 'module', collapsed: true, width: 260, typeLabel: '31 ops',
-        reportPriority: fpnHot && state.colorMode !== 'semantic' ? 'P0' : null
+        kind: 'module', collapsed: true, width: 232, typeLabel: '31 ops',
+        reportPriority: fpnHot ? 'P0' : null
       });
+      evidenceMap['mod-fpn'] = { what: 'Neck 1 · FPN 1 · 多尺度特征融合（31 个算子）', sources: ['receipt_ocr.py:30–36'] };
       yNext = fpnTop + 46 + BAND_GAP;
     } else {
       var cat85 = spByHex('0x2021'), cat86 = spByHex('0x202F'), cat87 = spByHex('0x203D');
       var cat88 = spByHex('0x204B'), mul348 = spByHex('0x205D'), cat89 = spByHex('0x204D');
       var mul349 = spByHex('0x2067'), cat90 = spByHex('0x2078');
-      var rowCount = sp ? 6 : 7;
       var r0 = fpnTop + CLUSTER_TOP + 23;
       function ry(i) { return r0 + i * RANK_STEP; }
+      var LX_COL = sp ? CX - 128 : CX - 150;
+      var RX_COL = sp ? CX + 128 : CX + 150;
+      var featsBottom = yNext + TENSOR_H;
+      var fpnMembers = [];
+      var lastRow = sp ? 5 : 13;
+
+      addOp('op-' + cat88.i, cat88, cat88.kind + ' ' + cat88.id, 'Concat', LX_COL, ry(sp ? 3 : 11), 'cl-fpn');
+      addOp('op-' + mul348.i, mul348, mul348.kind + ' ' + mul348.id, 'Reshape', RX_COL, ry(sp ? 3 : 11), 'cl-fpn');
+      addOp('op-' + cat89.i, cat89, cat89.kind + ' ' + cat89.id, 'Concat', LX_COL, ry(sp ? 4 : 12), 'cl-fpn');
+      addOp('op-' + mul349.i, mul349, mul349.kind + ' ' + mul349.id, 'Reshape', RX_COL, ry(sp ? 4 : 12), 'cl-fpn');
+      addOp('op-' + cat90.i, cat90, cat90.kind + ' ' + cat90.id, 'Concat', CX, ry(lastRow), 'cl-fpn');
 
       if (sp) {
-        addOp('fpn-conv1', null, 'FusedConvBNAct · 1', 'FusedConvBNAct', CX - 132, ry(0), 'cl-fpn', { fused: true, width: 220 });
-        addWeight('w-conv1', 'conv1.weight', 'int8', 'fpn-conv1', ry(0));
-        addOp('fpn-conv2', null, 'FusedConvBNAct · 2', 'FusedConvBNAct', CX - 132, ry(1), 'cl-fpn', { fused: true, width: 220 });
-        addWeight('w-conv2', 'conv2.weight', 'int8', 'fpn-conv2', ry(1));
-        addOp('fpn-conv3', null, 'FusedConvBNAct · 3', 'FusedConvBNAct', CX - 132, ry(2), 'cl-fpn', { fused: true, width: 220 });
-        addWeight('w-conv3', 'conv3.weight', 'int8', 'fpn-conv3', ry(2));
+        addOp('fpn-conv1', null, 'FusedConvBNAct · 1', 'FusedConvBNAct', LX_COL, ry(0), 'cl-fpn', { fused: true });
+        addOp('fpn-conv2', null, 'FusedConvBNAct · 2', 'FusedConvBNAct', LX_COL, ry(1), 'cl-fpn', { fused: true });
+        addOp('fpn-conv3', null, 'FusedConvBNAct · 3', 'FusedConvBNAct', LX_COL, ry(2), 'cl-fpn', { fused: true });
+        addWeight('w-conv3', 'conv3.weight', 'int8', 'fpn-conv3', ry(2), 'left', 128);
+        addOp('op-' + cat85.i, cat85, cat85.kind + ' ' + cat85.id, 'Concat', RX_COL, ry(0), 'cl-fpn');
+        addOp('op-' + cat86.i, cat86, cat86.kind + ' ' + cat86.id, 'Concat', RX_COL, ry(1), 'cl-fpn');
+        addOp('op-' + cat87.i, cat87, cat87.kind + ' ' + cat87.id, 'Concat', RX_COL, ry(2), 'cl-fpn');
+        fpnMembers = ['fpn-conv1', 'fpn-conv2', 'fpn-conv3', 'w-conv3', 'op-' + cat85.i, 'op-' + cat86.i, 'op-' + cat87.i];
+
+        edge('t-feats', 'fpn-conv1', { sourceAnchor: 'bottom', targetAnchor: 'top', waypoints: [{ x: LX_COL, y: fpnTop + 20 }] });
+        edge('t-feats', 'fpn-conv2', { sourceAnchor: 'bottom', targetAnchor: 'left', waypoints: [{ x: 118, y: featsBottom + 10 }, { x: 118, y: ry(1) }] });
+        edge('t-feats', 'fpn-conv3', { sourceAnchor: 'bottom', targetAnchor: 'left', waypoints: [{ x: 110, y: featsBottom + 14 }, { x: 110, y: ry(2) }] });
+        edge('fpn-conv1', 'op-' + cat85.i, { sourceAnchor: 'right', targetAnchor: 'left' });
+        edge('fpn-conv2', 'op-' + cat86.i, { sourceAnchor: 'right', targetAnchor: 'left' });
+        edge('fpn-conv3', 'op-' + cat87.i, { sourceAnchor: 'right', targetAnchor: 'left', tag: '1×200×128', tensor: { name: 'fpn_p3_proj', shape: '1×200×128', dtype: 'float32', bytes: 102400 } });
+        edge('op-' + cat85.i, 'op-' + cat86.i, { dashed: true });
+        edge('op-' + cat86.i, 'op-' + cat87.i, { dashed: true });
+        edge('op-' + cat85.i, 'op-' + cat88.i, { dashed: true, sourceAnchor: 'right', targetAnchor: 'right', waypoints: [{ x: 640, y: ry(0) }, { x: 640, y: ry(3) }] });
+        edge('op-' + cat86.i, 'op-' + cat89.i, { dashed: true, sourceAnchor: 'right', targetAnchor: 'right', waypoints: [{ x: 632, y: ry(1) }, { x: 632, y: ry(4) }] });
       } else {
-        ['conv1', 'conv2', 'conv3'].forEach(function (nm, idx) {
-          var yy = ry(idx);
-          addOp('fpn-' + nm + '-c', stageSps[0] || null, 'Conv2d · ' + nm, 'Conv2d', CX - 315, yy, 'cl-fpn', { width: 168 });
-          addOp('fpn-' + nm + '-b', stageSps[1] || null, 'BatchNorm2d', 'BatchNorm2d', CX - 105, yy, 'cl-fpn', { width: 168 });
-          addOp('fpn-' + nm + '-a', stageSps[2] || null, 'SiLU', 'SiLU', CX + 105, yy, 'cl-fpn', { width: 160 });
-          edge('t-feats', 'fpn-' + nm + '-c', {});
-          edge('fpn-' + nm + '-c', 'fpn-' + nm + '-b', {});
-          edge('fpn-' + nm + '-b', 'fpn-' + nm + '-a', {});
+        ['conv1', 'conv2', 'conv3'].forEach(function (nm, k) {
+          var base = k * 4, cat = [cat85, cat86, cat87][k];
+          var cId = 'fpn-' + nm + '-c', bId = 'fpn-' + nm + '-b', aId = 'fpn-' + nm + '-a';
+          addOp(cId, null, 'Conv2d · ' + nm, 'Conv2d', LX_COL, ry(base), 'cl-fpn', { logical: 'Conv2d' });
+          addOp(bId, null, 'BatchNorm2d · ' + nm, 'BatchNorm2d', LX_COL, ry(base + 1), 'cl-fpn', { logical: 'BatchNorm2d' });
+          addOp(aId, null, 'SiLU · ' + nm, 'SiLU', LX_COL, ry(base + 2), 'cl-fpn', { logical: 'SiLU' });
+          addOp('op-' + cat.i, cat, cat.kind + ' ' + cat.id, 'Concat', RX_COL, ry(base + 2), 'cl-fpn');
+          fpnMembers.push(cId, bId, aId, 'op-' + cat.i);
+          if (k === 0) edge('t-feats', cId, { sourceAnchor: 'bottom', targetAnchor: 'top', waypoints: [{ x: LX_COL, y: fpnTop + 18 }] });
+          else edge('t-feats', cId, { sourceAnchor: 'bottom', targetAnchor: 'left', waypoints: [{ x: k === 1 ? 96 : 88, y: featsBottom + 12 + k * 4 }, { x: k === 1 ? 96 : 88, y: ry(base) }] });
+          edge(cId, bId, { sourceAnchor: 'bottom', targetAnchor: 'top' });
+          edge(bId, aId, { sourceAnchor: 'bottom', targetAnchor: 'top' });
+          edge(aId, 'op-' + cat.i, { sourceAnchor: 'right', targetAnchor: 'left' });
         });
+        edge('op-' + cat85.i, 'op-' + cat86.i, { dashed: true, sourceAnchor: 'right', targetAnchor: 'right', waypoints: [{ x: 664, y: ry(2) }, { x: 664, y: ry(6) }] });
+        edge('op-' + cat86.i, 'op-' + cat87.i, { dashed: true, sourceAnchor: 'right', targetAnchor: 'right', waypoints: [{ x: 664, y: ry(6) }, { x: 664, y: ry(10) }] });
+        edge('op-' + cat85.i, 'op-' + cat88.i, { dashed: true, sourceAnchor: 'right', targetAnchor: 'right', waypoints: [{ x: 656, y: ry(2) }, { x: 656, y: ry(11) }] });
+        edge('op-' + cat86.i, 'op-' + cat89.i, { dashed: true, sourceAnchor: 'right', targetAnchor: 'right', waypoints: [{ x: 664, y: ry(6) }, { x: 664, y: ry(12) }] });
       }
 
-      var concatX = sp ? (CX + 132) : (CX + 315);
-      var concatW = sp ? 220 : 168;
-      addOp('op-' + cat85.i, cat85, cat85.kind + ' ' + cat85.id, 'Concat', concatX, ry(0), 'cl-fpn', { width: concatW });
-      addOp('op-' + cat86.i, cat86, cat86.kind + ' ' + cat86.id, 'Concat', concatX, ry(1), 'cl-fpn', { width: concatW });
-      addOp('op-' + cat87.i, cat87, cat87.kind + ' ' + cat87.id, 'Concat', concatX, ry(2), 'cl-fpn', { width: concatW });
-      addOp('op-' + cat88.i, cat88, cat88.kind + ' ' + cat88.id, 'Concat', CX - 132, ry(3), 'cl-fpn', { width: 220 });
-      addOp('op-' + mul348.i, mul348, mul348.kind + ' ' + mul348.id, 'Reshape', CX + 132, ry(3), 'cl-fpn', { width: 220 });
-      addOp('op-' + cat89.i, cat89, cat89.kind + ' ' + cat89.id, 'Concat', CX - 132, ry(4), 'cl-fpn', { width: 220 });
-      addOp('op-' + mul349.i, mul349, mul349.kind + ' ' + mul349.id, 'Reshape', CX + 132, ry(4), 'cl-fpn', { width: 220 });
-      addOp('op-' + cat90.i, cat90, cat90.kind + ' ' + cat90.id, 'Concat', CX, ry(5), 'cl-fpn', { width: 220 });
-
-      var outConv1 = sp ? 'fpn-conv1' : 'fpn-conv1-a';
-      var outConv2 = sp ? 'fpn-conv2' : 'fpn-conv2-a';
-      var outConv3 = sp ? 'fpn-conv3' : 'fpn-conv3-a';
-      if (sp) {
-        edge('t-feats', 'fpn-conv1', { sourceAnchor: 'bottom', targetAnchor: 'top', waypoints: [{ x: CX - 132, y: (fpnTop + 10 + ry(0)) / 2 }] });
-        edge('t-feats', 'fpn-conv2', {});
-        edge('t-feats', 'fpn-conv3', {});
-      }
-      edge(outConv1, 'op-' + cat85.i, { tensor: { name: 'p5_proj', shape: '1×200×128', dtype: 'float32', bytes: 102400 } });
-      edge(outConv2, 'op-' + cat86.i, {});
-      edge(outConv3, 'op-' + cat87.i, { tensor: { name: 'fpn_p3_cat', shape: '1×200×512', dtype: 'float32', bytes: 409600 } });
-      edge('op-' + cat85.i, 'op-' + cat86.i, { dashed: true });
-      edge('op-' + cat86.i, 'op-' + cat87.i, { dashed: true });
-      edge('op-' + cat85.i, 'op-' + cat88.i, { dashed: true });
-      edge('op-' + cat86.i, 'op-' + cat89.i, { dashed: true });
-      edge('op-' + cat87.i, 'op-' + mul348.i, { tag: sp ? '1×200×512 · CPU' : '1×200×512', tensor: { name: 'reshape_in', shape: '1×200×512', dtype: 'float32', bytes: 409600 } });
-      edge('op-' + cat88.i, 'op-' + mul348.i, {});
-      edge('op-' + cat88.i, 'op-' + mul349.i, {});
-      edge('op-' + mul348.i, 'op-' + cat90.i, {});
-      edge('op-' + mul349.i, 'op-' + cat90.i, {});
+      var rTail1 = sp ? 3 : 11, rTail2 = sp ? 4 : 12, midBus = ry(rTail2) + 32;
+      edge('op-' + cat87.i, 'op-' + mul348.i, { tag: '1×200×512 · CPU', tensor: { name: 'reshape_in', shape: '1×200×512', dtype: 'float32', bytes: 409600 } });
+      edge('op-' + cat88.i, 'op-' + mul348.i, { sourceAnchor: 'right', targetAnchor: 'left' });
+      edge('op-' + cat88.i, 'op-' + mul349.i, { sourceAnchor: 'right', targetAnchor: 'left', waypoints: [{ x: CX, y: ry(rTail1) }, { x: CX, y: ry(rTail2) }] });
+      edge('op-' + cat89.i, 'op-' + mul348.i, { sourceAnchor: 'right', targetAnchor: 'left' });
+      edge('op-' + mul348.i, 'op-' + cat90.i, { sourceAnchor: 'bottom', targetAnchor: 'top', waypoints: [{ x: RX_COL, y: midBus }, { x: CX, y: midBus }] });
+      edge('op-' + mul349.i, 'op-' + cat90.i, { sourceAnchor: 'bottom', targetAnchor: 'top', waypoints: [{ x: RX_COL, y: midBus }] });
 
       var fpnExtraBottom = 0;
       if (state.showExtra && fpnSps.length) {
-        var cols2 = 3, cw2 = 220, gap2 = 22, rowH2 = 66;
+        var cols2 = 2, cw2 = 232, gap2 = 36, rowH2 = 60;
         var gw2 = cols2 * cw2 + (cols2 - 1) * gap2;
         fpnSps.forEach(function (s, i) {
           var col = i % cols2, row = (i / cols2) | 0;
-          addOp('op-' + s.i, s, s.kind + ' ' + s.id, s.kind, CX - gw2 / 2 + cw2 / 2 + col * (cw2 + gap2), ry(5) + 56 + 23 + row * rowH2, 'cl-fpn', { width: cw2, height: 42 });
+          var nid = 'op-' + s.i;
+          addOp(nid, s, s.kind + ' ' + s.id, s.kind, CX - gw2 / 2 + cw2 / 2 + col * (cw2 + gap2), ry(lastRow) + 52 + 23 + row * rowH2, 'cl-fpn', { height: 44 });
+          fpnMembers.push(nid);
         });
         fpnExtraBottom = Math.ceil(fpnSps.length / cols2) * rowH2 + 8;
         edge('op-' + cat90.i, 'op-' + fpnSps[0].i, { dashed: true });
       }
 
-      var fpnBottom = ry(5) + 23 + fpnExtraBottom + CLUSTER_BOTTOM;
-      cluster('cl-fpn', 'mod-fpn', 'Neck 1 · FPN 1', CX - 440, fpnTop, 880, fpnBottom - fpnTop, {
-        reportPriority: fpnHot && state.colorMode !== 'semantic' ? 'P0' : null, colorKey: 'module:ffn'
+      var fpnBottom = ry(lastRow) + 23 + fpnExtraBottom + CLUSTER_BOTTOM;
+      fpnMembers = fpnMembers.concat(['op-' + cat88.i, 'op-' + mul348.i, 'op-' + cat89.i, 'op-' + mul349.i, 'op-' + cat90.i]);
+      autoCluster('cl-fpn', 'mod-fpn', 'Neck 1 · FPN 1', fpnMembers, fpnTop, fpnBottom, {
+        reportPriority: fpnHot ? 'P0' : null, colorKey: 'module:ffn'
       });
+      evidenceMap['cl-fpn'] = { what: 'Neck 1 · FPN 1 · 多尺度特征融合（首个精度跳水点所在模块）', relatedNodeIds: fpnMembers, sources: ['receipt_ocr.py:30–36'] };
       yNext = fpnBottom + BAND_GAP;
     }
 
@@ -15342,52 +15424,55 @@ html, body { height: 100%; }
     var headTop = yNext;
     if (state.collapsed['cl-head']) {
       addOp('mod-head', null, 'Head 1', 'DigitConv', CX, headTop + 23, null, {
-        kind: 'module', collapsed: true, width: 240, typeLabel: '14 ops'
+        kind: 'module', collapsed: true, width: 232, typeLabel: '14 ops'
       });
+      evidenceMap['mod-head'] = { what: 'Head 1 · 数字 / 框体检测头（14 个算子）', sources: ['receipt_ocr.py:40'] };
       yNext = headTop + 46 + BAND_GAP;
     } else {
       var hY = headTop + CLUSTER_TOP + 23;
       var pad28 = spByHex('0x1EEE'), pad29 = spByHex('0x1EEF');
-      addOp('op-' + pad28.i, pad28, pad28.kind + ' ' + pad28.id, 'Pad', CX - 132, hY, 'cl-head', { width: 220 });
-      addOp('op-' + pad29.i, pad29, pad29.kind + ' ' + pad29.id, 'Pad', CX + 132, hY, 'cl-head', { width: 220 });
-      edge(state.collapsed['cl-fpn'] ? 'mod-fpn' : 'op-' + cat90.i, 'op-' + pad28.i, {});
+      addOp('op-' + pad28.i, pad28, pad28.kind + ' ' + pad28.id, 'Pad', CX - 128, hY, 'cl-head');
+      addOp('op-' + pad29.i, pad29, pad29.kind + ' ' + pad29.id, 'Pad', CX + 128, hY, 'cl-head');
+      edge(state.collapsed['cl-fpn'] ? 'mod-fpn' : 'op-' + cat90.i, 'op-' + pad28.i, { sourceAnchor: 'bottom', targetAnchor: 'top', waypoints: [{ x: CX - 128, y: headTop + 18 }] });
       edge(state.collapsed['cl-fpn'] ? 'mod-fpn' : 'op-' + mul348.i, 'op-' + pad29.i, {});
-      addWeight('w-digit', 'digit.weight', 'int8', 'op-' + pad28.i, hY);
-      addState('st-rpb', 'rpb_bias_table', '1×8×201×200 fp32', 'op-' + pad29.i, hY);
 
-      var hExtraH = 0;
+      var hExtraH = 0, headMembers = ['op-' + pad28.i, 'op-' + pad29.i];
       if (state.showExtra && headSps.length) {
-        var cols3 = 3, cw3 = 220, gap3 = 22, rowH3 = 66;
+        var cols3 = 2, cw3 = 232, gap3 = 36, rowH3 = 60;
         var gw3 = cols3 * cw3 + (cols3 - 1) * gap3;
         headSps.forEach(function (s, i) {
           var col = i % cols3, row = (i / cols3) | 0;
-          addOp('op-' + s.i, s, s.kind + ' ' + s.id, s.kind, CX - gw3 / 2 + cw3 / 2 + col * (cw3 + gap3), hY + 56 + 23 + row * rowH3, 'cl-head', { width: cw3, height: 42 });
+          var nid = 'op-' + s.i;
+          addOp(nid, s, s.kind + ' ' + s.id, s.kind, CX - gw3 / 2 + cw3 / 2 + col * (cw3 + gap3), hY + 52 + 23 + row * rowH3, 'cl-head', { height: 44 });
+          headMembers.push(nid);
         });
         hExtraH = Math.ceil(headSps.length / cols3) * rowH3 + 8;
         edge('op-' + pad29.i, 'op-' + headSps[0].i, { dashed: true });
       }
       var hBottom = hY + 23 + hExtraH + CLUSTER_BOTTOM;
       var hotHead = state.opts.evaluate(pad29).level === 'bad';
-      cluster('cl-head', 'mod-head', 'Head 1', CX - 440, headTop, 880, hBottom - headTop, {
+      autoCluster('cl-head', 'mod-head', 'Head 1', headMembers, headTop, hBottom, {
         colorKey: 'module:mtp', reportPriority: hotHead && !spec.mixed && state.colorMode !== 'semantic' ? 'P1' : null
       });
+      evidenceMap['cl-head'] = { what: 'Head 1 · 数字与框体输出头', relatedNodeIds: headMembers };
       yNext = hBottom + BAND_GAP;
     }
 
     /* 5. 输出张量 */
     var outY = yNext + 19;
-    addTensor('t-out', 'Receipt Output', '1×200×512 fp32 · 400 KB', 'io:output', CX, outY, { width: 236 });
+    addTensor('t-out', 'Receipt Output', '1×200×512 fp32 · 400 KB', 'io:output', CX, outY, { width: 220 });
     edge(state.collapsed['cl-head'] ? 'mod-head' : 'op-' + pad28.i, 't-out', {
       tensor: { name: 'receipt_result', shape: '1×200×512', dtype: 'float32', bytes: 409600 }
     });
 
-    return { width: STAGE_W, height: outY + 42, nodes: nodes, edges: edges, clusters: clusters, nodeById: nodeById };
+    return { width: STAGE_W, height: outY + 34, nodes: nodes, edges: edges, clusters: clusters, nodeById: nodeById, evidenceMap: evidenceMap };
   }
 
   /* 上游因果路径：fpn.conv3 → Concat 0x203D → Reshape 0x205D → Concat 0x2078 */
   function applyCausePath() {
     if (!state.svg) return;
     state.svg.querySelectorAll('.is-cause').forEach(function (el) { el.classList.remove('is-cause'); });
+    state.svg.querySelectorAll('.is-cause-edge').forEach(function (el) { el.classList.remove('is-cause-edge'); });
     if (!state.traceMode || !state.controller) return;
     var ids = ['fpn-conv3'];
     var sps = state.opts.getSyncPoints();
@@ -15399,7 +15484,38 @@ html, body { height: 100%; }
       var g = state.svg.querySelector('[data-node-id="' + id + '"]');
       if (g) g.classList.add('is-cause');
     });
+    for (var i = 0; i < ids.length - 1; i++) {
+      var p = state.svg.querySelector('path.pto-model-graphviz-edge[data-source="' + ids[i] + '"][data-target="' + ids[i + 1] + '"]');
+      if (p) p.classList.add('is-cause-edge');
+    }
     state.controller.setFocus({ nodeId: ids[ids.length - 1], relatedNodeIds: ids, source: 'trace' });
+    ensureVisible(ids[0]);
+    ensureVisible(ids[2]);
+  }
+
+  function centerNodeSmooth(nodeId) {
+    if (!state.controller || !state.graph) return;
+    var n = state.graph.nodeById[nodeId];
+    if (!n) return;
+    var r = state.mount.getBoundingClientRect();
+    var t = state.controller.getTransform();
+    var target = { zoom: Math.max(t.zoom, 0.82), tx: 0, ty: 0 };
+    target.tx = r.width / 2 - n.x * target.zoom;
+    target.ty = r.height / 2 - n.y * target.zoom;
+    if (t.tx === target.tx && t.ty === target.ty && t.zoom === target.zoom) return;
+    var t0 = performance.now();
+    function step(now) {
+      var k = Math.min(1, (now - t0) / 220);
+      var e = 1 - Math.pow(1 - k, 3);
+      if (!state.controller) return;
+      state.controller.setTransform({
+        zoom: t.zoom + (target.zoom - t.zoom) * e,
+        tx: t.tx + (target.tx - t.tx) * e,
+        ty: t.ty + (target.ty - t.ty) * e
+      });
+      if (k < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
   }
 
   function applyHeatmapOverlay() {
@@ -15433,11 +15549,12 @@ html, body { height: 100%; }
     var theme = themeHost.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
     state.controller = helper.renderController(state.mount, graph, {
       ariaLabel: 'ReceiptOCR 算子图',
-      viewportPadding: 32,
+      viewportPadding: 24,
       fitMode: 'readable',
       minReadableZoom: 0.68,
       autoFit: false,
       initialTransform: prev,
+      evidenceMap: graph.evidenceMap,
       colormap: helper.modelArchitectureColormap(graph, { theme: theme }),
       performanceHeatmap: { enabled: false },
       interaction: {
@@ -15447,7 +15564,7 @@ html, body { height: 100%; }
         relatedHighlight: true,
         wheelZoomWithoutModifier: false
       },
-      overlays: { evidence: true, edgeTags: !(state.colorMode === 'semantic' && state.opts.mode() === 'compare'), edgeHover: true },
+      overlays: { evidence: true, edgeTags: true, edgeHover: true },
       renderEdgeHover: function (edge) {
         var t = edge.tensor || {};
         var dims = t.shape ? parseShape(t.shape + ' ' + (t.dtype || 'float32')) : null;
@@ -15457,11 +15574,14 @@ html, body { height: 100%; }
       },
       onSelect: function (info) {
         if (info.source !== 'graph') return;
-        if (info.nodeId && info.nodeId.indexOf('op-') === 0) {
+        var picked = info.nodeId ? graph.nodeById[info.nodeId] : null;
+        if (picked && picked.logical) {
+          if (state.opts.onLogicalSelect) state.opts.onLogicalSelect(picked.logical, info.nodeId);
+        } else if (info.nodeId && info.nodeId.indexOf('op-') === 0) {
           var idx = +info.nodeId.slice(3);
           if (!isNaN(idx)) state.opts.onSelect(idx);
-        } else if (info.nodeId === 'fpn-conv3') {
-          state.opts.onFusedSelect('FusedConvBNAct · fpn.conv3');
+        } else if (info.nodeId && info.nodeId.indexOf('fpn-conv') === 0) {
+          state.opts.onFusedSelect('FusedConvBNAct · ' + info.nodeId.replace('fpn-', ''));
         } else if (info.nodeId && info.nodeId.indexOf('cl-') === 0) {
           var cl = graph.clusters.filter(function (c) { return c.id === info.nodeId; })[0];
           if (cl) state.opts.onModuleSelect(cl.moduleId);
@@ -15484,6 +15604,13 @@ html, body { height: 100%; }
     });
     state.svg = state.controller.svg;
     global.PtoModelGraphvizCapsule.apply(state.mount, graph);
+    state.mount.querySelectorAll('.opv-pass-ir-capsule-node[data-node-id]').forEach(function (g) {
+      var n = graph.nodeById[g.getAttribute('data-node-id')];
+      if (n && n.sp != null) {
+        var s = state.opts.getSyncPoints()[n.sp];
+        if (s) g.setAttribute('data-lv', state.opts.evaluate(s).level);
+      }
+    });
     applyHeatmapOverlay();
     applyCausePath();
     if (!prev) requestAnimationFrame(fitGraph);
@@ -15494,8 +15621,9 @@ html, body { height: 100%; }
     if (!state.controller || !state.graph) return;
     var r = state.mount.getBoundingClientRect();
     if (!r.width || !r.height) return;
-    var widthZoom = (r.width - 24) / state.graph.width;
-    var heightZoom = (r.height - 20) / state.graph.height;
+    var widthZoom = (r.width - 20) / state.graph.width;
+    var bottomInset = 38;
+    var heightZoom = (r.height - bottomInset - 10) / state.graph.height;
     var narrow = r.width < 520;
     var zoom = narrow
       ? Math.max(0.62, Math.min(1.0, heightZoom))
@@ -15505,7 +15633,7 @@ html, body { height: 100%; }
     state.controller.setTransform({
       zoom: zoom,
       tx: narrow ? 16 : Math.round((r.width - contentW) / 2),
-      ty: Math.max(12, Math.round((r.height - contentH) / 2))
+      ty: Math.max(8, Math.round((r.height - bottomInset - contentH) / 2))
     });
     updateZoomReadout();
   }
@@ -15564,10 +15692,20 @@ html, body { height: 100%; }
         render(true);
       } else if (act === 'trace') {
         state.traceMode = !state.traceMode;
-        b.setAttribute('aria-pressed', String(state.traceMode));
+        state.opts.toolbar.querySelectorAll('[data-gact="trace"]').forEach(function (x) { x.setAttribute('aria-pressed', String(state.traceMode)); });
         if (state.traceMode) {
+          if (state.collapsed['cl-fpn']) {
+            state.collapsed['cl-fpn'] = false;
+            state.traceMode = true;
+            render(true);
+          }
           applyCausePath();
           state.opts.onTrace(true);
+          var targetSp = state.opts.getSyncPoints().filter(function (x) { return x.id === '0x203D'; })[0];
+          if (targetSp) {
+            state.controller.selectNode('op-' + targetSp.i, { source: 'external' });
+            requestAnimationFrame(function () { centerNodeSmooth('op-' + targetSp.i); });
+          }
         } else {
           render(true);
           state.opts.onTrace(false);
@@ -15606,7 +15744,14 @@ html, body { height: 100%; }
         }).observe(state.mount);
       }
     },
-    rebuild: function () { render(true); },
+    rebuild: function () {
+      if (!state.opts.getGraphSpec().specialized && state.traceMode) {
+        state.traceMode = false;
+        if (state.opts.toolbar) state.opts.toolbar.querySelectorAll('[data-gact="trace"]').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+        if (state.opts.onTrace) state.opts.onTrace(false);
+      }
+      render(true);
+    },
     onShow: function () {
       if (!state.controller) render(false);
       else if (!state.userMoved) fitGraph();
@@ -15636,6 +15781,15 @@ html, body { height: 100%; }
     },
     selectFused: function () {
       if (state.controller && state.graph.nodeById['fpn-conv3']) state.controller.selectNode('fpn-conv3', { source: 'external' });
+    },
+    selectLogical: function (kind, nodeId) {
+      if (!state.controller) return;
+      var id = nodeId;
+      if (!id) {
+        var hit = state.graph.nodes.filter(function (n) { return n.logical === kind; })[0];
+        id = hit && hit.id;
+      }
+      if (id) state.controller.selectNode(id, { source: 'external' });
     },
     setColorMode: function (mode) { state.colorMode = mode; render(true); },
     setCause: function (nodeId) { state.causeNodeId = nodeId; render(true); if (nodeId) ensureVisible(nodeId); },
@@ -15898,11 +16052,12 @@ html, body { height: 100%; }
     if (!e.target.closest('#btn-project-pill') && !e.target.closest('#project-popover')) setProjectMenu(false);
     if (!e.target.closest('#btn-run-menu') && !e.target.closest('#run-menu')) setRunMenu(false);
     if (rtoolMorePopover && !rtoolMorePopover.hidden && !rtoolMorePopover.contains(e.target) && !btnRtoolMore.contains(e.target)) setMorePopover(false);
-    var nanPop = $('nan-pop'), modelPop = $('model-pop');
-    if (nanPop && !nanPop.hidden && !e.target.closest('#nan-btn') && !e.target.closest('#nan-pop')) nanPop.hidden = true;
-    if (modelPop && !modelPop.hidden && !e.target.closest('#model-btn') && !e.target.closest('#model-pop')) modelPop.hidden = true;
+    var schemePop = $('scheme-pop'), morePop = $('more-pop'), modelPop = $('model-pop');
+    if (schemePop && !schemePop.hidden && !e.target.closest('#scheme-wrap')) { schemePop.hidden = true; $('scheme-btn').setAttribute('aria-expanded','false'); }
+    if (morePop && !morePop.hidden && !e.target.closest('#more-wrap')) { morePop.hidden = true; $('more-btn').setAttribute('aria-expanded','false'); }
+    if (modelPop && !modelPop.hidden && !e.target.closest('#more-wrap')) modelPop.hidden = true;
   });
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { closeFlyouts(''); closeConfigModals(); setMorePopover(false); hideRailTooltip(); } });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { closeFlyouts(''); closeConfigModals(); setMorePopover(false); hideRailTooltip(); ['scheme-pop','more-pop','model-pop'].forEach(function(id){ if($(id)) $(id).hidden = true; }); } });
 
   document.querySelectorAll('[data-pick-device]').forEach(function(btn){
     btn.addEventListener('click', function(){
@@ -16669,7 +16824,7 @@ html, body { height: 100%; }
   var metric = 'psnr', sortBy = 'op', selSp = 13, srcMode = 'py', session = 'ref', showAllSp = false;
   var workMode = 'compare', spFilter = 'all', spQuery = '', colorMode = 'semantic';
   var spec = { device:'mate80-npu', specialized:true, fn:'main (recognize)', input:'captured', mixed:false };
-  var nanSim = false, fusedSel = false, running = false;
+  var nanSim = false, fusedSel = false, logicalSel = null, running = false;
   var tmode = 'image', sliceRow = 0, sliceCol = 0, graphReady = false;
   var ROW_SLICES = ['1 → 6','33 → 38','97 → 102','180 → 185'];
   var COL_SLICES = ['1 → 8','65 → 72','129 → 136','449 → 456'];
@@ -16721,22 +16876,18 @@ html, body { height: 100%; }
   }
   function isCpuFallback(s){ return spec.specialized && (s.kind==='Reshape' || spec.device==='mate80-cpu'); }
 
-  function renderLegend(){
-    var t = METRIC[metric].thresh;
-    $('sp-legend').innerHTML = '<i title="相似度 ≥ 35 dB"><span class="md-dot" data-lv="ok"></span>≥35</i><i title="相似度 25–35 dB"><span class="md-dot" data-lv="mid"></span>25–35</i><i title="相似度 < 25 dB"><span class="md-dot" data-lv="bad"></span>&lt;25 dB</i>';
-  }
   function renderScheme(){
-    $('scheme-note').textContent = spec.mixed ? 'fp16+int8 · 最差 31.6 dB' : '';
+    var devTxt = (DEVICE_LABEL[spec.device] || spec.device).replace('（未特化）', '');
+    $('scheme-summary').textContent = devTxt + ' · ' + (spec.mixed ? '混合精度' : (spec.specialized ? '已特化' : '未特化'));
+    $('scheme-note').hidden = !spec.mixed;
+    $('scheme-note').textContent = spec.mixed ? 'fp16 + int8 · 最差同步点 31.6 dB · P0 已消除' : '';
+    var cmp = workMode==='compare' && spec.specialized;
     $('session-ctrl').style.display = workMode==='compare' ? '' : 'none';
     $('metric-select').style.display = workMode==='compare' ? '' : 'none';
-    $('cmp-nav-ctrl').hidden = workMode!=='compare';
-    $('sp-legend').hidden = workMode!=='compare';
-    $('sp-list').hidden = workMode!=='compare';
-      $('mod-tree').hidden = workMode==='compare';
-    $('sp-colhead').hidden = workMode!=='compare';
-    $('nav-title').textContent = workMode==='compare' ? 'Comparison' : 'Group by Module';
-    $('p0-badge').textContent = spec.mixed ? '0 P0' : '4 P0';
-    $('p0-badge').className = 'de-tag ' + (spec.mixed ? 'de-tag--success' : 'de-tag--danger');
+    $('sp-list').hidden = !cmp;
+    $('mod-tree').hidden = cmp;
+    $('sp-colhead').hidden = !cmp;
+    $('sp-filter').value = spFilter;
   }
   function rowHTML(s){
     var bName = session==='cfg' ? (s.kind+' '+s.id+' · CPU') : s.name;
@@ -16756,10 +16907,9 @@ html, body { height: 100%; }
           '<div class="md-tree-ops">'+list.map(function(s){ return '<button type="button" class="de-nav__item" data-sp="'+s.i+'"'+(s.i===selSp?' aria-current="page"':'')+'><i class="md-dot" data-lv="'+lv(s)+'"></i><span class="de-nav__text">'+esc(s.op)+'</span><i class="md-nav-meta">'+fmt(s)+'</i></button>'; }).join('')+'</div></details>';
       }).join('')+'</details>';
   }
-  function renderSp(){
+  function renderSp(opts){
     renderScheme();
     if (workMode==='compare'){
-      renderLegend();
       var list = SPS.slice();
       if (spFilter==='bad') list = list.filter(function(s){ return lv(s)==='bad'; });
       if (spFilter==='cpu') list = list.filter(isCpuFallback);
@@ -16769,42 +16919,42 @@ html, body { height: 100%; }
       $('sp-count').textContent = String(list.length);
       var html = '', last = null;
       list.forEach(function(s){
-        if (sortBy==='op' && s.mod!==last){ last = s.mod; html += '<div class="md-mod-head"><span class="md-mod-head__name" title="'+esc(s.path.join(' › '))+'">'+esc(s.mod)+'</span><span class="md-mod-head__line" title="receipt_ocr.py:'+MOD_LINE(s.path[s.path.length-1])+'">L'+MOD_LINE(s.path[s.path.length-1])+'</span></div>'; }
+        if (sortBy==='op' && s.mod!==last){ last = s.mod; html += '<div class="md-mod-head"><span class="md-mod-head__name" title="'+esc(s.path.join(' › '))+'">'+esc(s.mod)+'</span><span class="md-mod-head__line" title="receipt_ocr.py:'+MOD_LINE(s.path[s.path.length-1])+'">:'+MOD_LINE(s.path[s.path.length-1])+'</span></div>'; }
         html += rowHTML(s);
       });
       if (!html) html = '<p class="md-sub" style="padding:10px">没有匹配的同步点。</p>';
       if (spFilter==='all' && !spQuery) html += '<div style="padding:4px 8px 10px"><button type="button" class="md-expand-all" id="sp-expand">'+(showAllSp?'收起，只看重点 '+RAW.length+' 个':'展开其余 '+(SPS.length-RAW.length)+' 个同步点')+'</button></div>';
       $('sp-list').innerHTML = html;
     } else {
-      $('sp-count').textContent = '112 ops';
       renderModTree();
     }
     if (!graphReady){
       graphReady = true;
       ReceiptOperatorGraph.init({
-        mount: $('graph'), toolbar: document.querySelector('.md-graph-tools'),
+        mount: $('graph'), toolbar: $('pane-model'),
         getSyncPoints: function(){ return SPS; }, getMetric: function(){ return metric; }, getGraphSpec: function(){ return spec; }, mode: function(){ return workMode; }, getSelected: function(){ return selSp; },
         evaluate: function(s){ return { value: metricVal(s), text: fmt(s), level: lv(s) }; },
         onSelect: function(i){ selectSyncPoint(i, { center:false, fromGraph:true }); },
-        onFusedSelect: function(){ fusedSel = true; renderSp(); },
+        onFusedSelect: function(){ fusedSel = true; logicalSel = null; renderSp({ skipGraph:true }); },
+        onLogicalSelect: function(kind){ logicalSel = kind; fusedSel = false; renderSp({ skipGraph:true }); },
         onModuleSelect: function(modId){ ReceiptOperatorGraph.selectModule(modId); },
-        onExtraChange: function(on){ var b=document.querySelector('[data-gact="all"]'); if(b) b.textContent = on?'收起全部':'展开全部'; },
+        onExtraChange: function(on){ var b=document.querySelector('#btn-expand-all span'); if(b) b.textContent = on?'收起全部模块':'展开全部模块'; },
         onZoom: function(pct){ var el=document.querySelector('[data-zoom-readout]'); if(el) el.textContent = pct+'%'; },
         onGraphChange: function(){ renderScheme(); },
         onTrace: function(on){ showTraceNote(on); }
       });
       ReceiptOperatorGraph.rebuild();
       ReceiptOperatorGraph.select(selSp, false);
-    } else {
+    } else if (!opts || !opts.skipGraph) {
       ReceiptOperatorGraph.rebuild();
-      if (!fusedSel) ReceiptOperatorGraph.select(selSp, false);
+      if (!fusedSel && !logicalSel) ReceiptOperatorGraph.select(selSp, false);
     }
     renderSrc();
     renderInspector();
   }
   function selectSyncPoint(i, opts){
-    selSp = i; fusedSel = false;
-    renderSp();
+    selSp = i; fusedSel = false; logicalSel = null;
+    renderSp({ skipGraph:true });
     if (!opts || !opts.fromGraph) ReceiptOperatorGraph.select(i, !opts || opts.center !== false);
     var row = document.querySelector('#sp-list [data-sp="'+i+'"]');
     if (row && opts && opts.scrollList) row.scrollIntoView({ block:'nearest' });
@@ -16828,8 +16978,8 @@ html, body { height: 100%; }
   }
   function setSpFilter(f){
     spFilter = f; showAllSp = f !== 'all';
-    document.querySelectorAll('[data-filter]').forEach(function(x){ x.setAttribute('aria-pressed', x.getAttribute('data-filter')===f); });
-    renderSp();
+    $('sp-filter').value = f;
+    renderSp({ skipGraph:true });
   }
 
   $('btn-toggle-spnav').addEventListener('click', function(){ $('md-spnav').classList.toggle('is-open'); $('md-inspector-col') && $('inspector').classList.remove('is-open'); });
@@ -16886,36 +17036,41 @@ html, body { height: 100%; }
   }
   function tensorListHtml(s){
     var ins = s.io.ins.map(function(x,k){
-      var role = (s.kind==='Sdpa' && k>0) ? 'Cache' : 'Input';
+      var role = (s.kind==='Sdpa' && k>0) ? 'Cache'+k : 'Input'+k;
       var src = SPS[Math.max(0, s.i - 1 - k)];
-      return '<div class="md-titem"><div class="md-titem__row"><span class="md-titem__role">'+role+' · Values'+k+'</span><em>'+x.size+'</em></div>'+
-        '<div class="md-titem__row"><code>'+x.shape+'</code><button type="button" class="md-tensor-source" data-goto-sp="'+src.i+'" title="跳转到来源算子">← '+esc(src.kind)+' '+esc(src.id.toLowerCase())+'</button></div></div>';
+      return '<div class="md-trow"><span class="md-trow__role">'+role+'</span><code>'+esc(shortShapeJs(x.shape))+'</code><em>'+x.size+'</em><button type="button" class="md-tensor-source" data-goto-sp="'+src.i+'" title="来源算子 '+esc(src.op)+'">← '+esc(src.id.toLowerCase())+'</button></div>';
     }).join('');
-    var weight = (s.kind==='Conv' || s.kind==='Pad') ? '<div class="md-titem"><div class="md-titem__row"><span class="md-titem__role">Weight · '+esc(s.name)+'</span><em>144 KB</em></div><div class="md-titem__row"><code>3×3×128×128 int8</code></div></div>' : '';
-    return '<div class="md-sec"><h4>张量清单</h4><div class="md-tlist">'+ins+weight+'<div class="md-titem"><div class="md-titem__row"><span class="md-titem__role">Output · Result</span><em>'+s.io.out.size+'</em></div><div class="md-titem__row"><code>'+s.io.out.shape+'</code></div></div></div></div>';
+    var weight = (s.kind==='Conv' || s.kind==='Pad') ? '<div class="md-trow"><span class="md-trow__role">Weight</span><code>3×3×128×128 int8</code><em>144 KB</em></div>' : '';
+    return '<div class="md-tlist">'+ins+weight+'<div class="md-trow"><span class="md-trow__role">Result</span><code>'+esc(shortShapeJs(s.io.out.shape))+'</code><em>'+s.io.out.size+'</em></div></div>';
   }
+  function shortShapeJs(shape){ return String(shape||'').replace(' float32',' fp32').replace(' float16',' fp16'); }
   function renderInspector(){
     var s = SPS[selSp]; if (!s) return;
-    $('graph-selection').textContent = fusedSel ? 'FusedConvBNAct · fpn.conv3 · 无直接同步点' : (s.op + ' · ' + fmt(s));
-    $('graph-selection').style.color = fusedSel ? 'var(--color-warning)' : (lv(s)==='bad' ? 'var(--color-error)' : lv(s)==='mid' ? 'var(--color-warning)' : 'var(--color-success)');
     var low3 = SPS.filter(function(x){ return x.featured; }).slice().sort(worseFirst).slice(0,3), h = '';
-    if (fusedSel){
-      h += '<div class="md-sec"><h4>FusedConvBNAct · fpn.conv3</h4><dl class="md-kv"><dt>类型</dt><dd>特化融合算子（Conv2d + BatchNorm2d + SiLU）</dd><dt>同步点</dt><dd>特化融合，无一一对应同步点</dd><dt>计算单元</dt><dd>NPU · 7.4 ms · 权重 int8</dd><dt>源码</dt><dd class="md-mono">receipt_ocr.py:33</dd></dl></div>'+
-        '<div class="md-sec"><h4>Attributes</h4><dl class="md-attrs"><dt>kernel</dt><dd>3×3, stride=1, padding=1</dd><dt>fusion</dt><dd>Conv + BN + SiLU（NPU 单算子下发）</dd><dt>quant</dt><dd>int8 per-channel（小字号数字响应被压平）</dd></dl></div>'+
-        '<div class="md-sec"><div class="md-trace-note"><b>首个精度跳水点：</b>上游 Backbone 输出仍正常（PSNR ≥ 25 dB），误差从这里开始向下游 Concat / Reshape 传播。</div>'+
+    if (logicalSel){
+      var lAttrs = { Conv2d:'kernel=3×3, stride=1, padding=1, bias=false', BatchNorm2d:'eps=1e-5, momentum=0.1, fused_into_conv=false', SiLU:'inplace=false, approximate=none' };
+      h += '<div class="md-sec"><div class="md-insp-head"><h4>'+esc(logicalSel)+' · 未特化</h4><span class="md-lv-pill" data-lv="mid">逻辑算子</span></div>'+
+        '<div class="md-meta-line">fp32 · NPU · 未融合 · Neck 1 › FPN 1</div>'+
+        '<details class="md-attrs-det"><summary>Attributes</summary><dl class="md-attrs"><dt>kind</dt><dd>'+esc(logicalSel)+'</dd><dt>params</dt><dd>'+esc(lAttrs[logicalSel]||'')+'</dd></dl></details></div>'+
+        '<div class="md-sec"><div class="md-trace-note">未特化图中 '+esc(logicalSel)+' 独立下发；切换到「已特化」后将与 Conv2d + BatchNorm2d + SiLU 融合为单颗 <b>FusedConvBNAct</b>。</div></div>';
+    } else if (fusedSel){
+      h += '<div class="md-sec"><div class="md-insp-head"><h4>FusedConvBNAct · fpn.conv3</h4><span class="md-lv-pill" data-lv="bad">首个跳水点</span></div>'+
+        '<div class="md-meta-line">int8 · NPU · 7.4 ms · <button type="button" class="md-inline-link" data-jump-line="33">L33</button></div>'+
+        '<div class="md-pair">Conv2d + BatchNorm2d + SiLU（NPU 单算子下发，无一一对应同步点）</div>'+
+        '<details class="md-attrs-det"><summary>Attributes</summary><dl class="md-attrs"><dt>kernel</dt><dd>3×3, stride=1, padding=1</dd><dt>fusion</dt><dd>Conv + BN + SiLU</dd><dt>quant</dt><dd>int8 per-channel</dd></dl></details></div>'+
+        '<div class="md-sec"><div class="md-trace-note">上游 Backbone 输出仍正常（PSNR ≥ 25 dB），误差从这里开始向下游 Concat / Reshape 传播。</div>'+
         '<div class="md-row" style="margin-top:8px"><button type="button" class="de-button de-button--primary de-button--s" data-goto-sp="'+SPS.filter(function(x){return x.id==='0x203D';})[0].i+'">查看下游 Concat 0x203D</button></div></div>';
     } else {
       var pairB = session==='cfg' ? (s.kind+' '+s.id+' · CPU') : s.name, cpu = isCpuFallback(s);
       var curLv = lv(s), curTxt = hasNaN(s) ? 'NaN' : (workMode==='compare' ? fmt(s) : latencyText(s));
-      h += '<div class="md-sec"><div class="md-insp-head"><h4>'+esc(s.op)+'</h4><span class="md-lv-pill" data-lv="'+curLv+'">'+esc(curTxt)+'</span></div><p class="md-op-desc">'+esc(OP_DESCRIPTION[s.kind] || OP_DESCRIPTION.default)+'</p><dl class="md-kv">'+
-        (workMode==='compare' ? '<dt>同步点</dt><dd class="md-mono">A '+esc(s.op)+' ↔ B '+esc(pairB)+'</dd>' : '<dt>运行</dt><dd>'+(spec.specialized?'单次真机执行 · Specialized':'未特化逻辑图 · 未执行')+'</dd>')+
-        '<dt>精度</dt><dd>'+((spec.mixed && MIXED_PSNR[s.id]) ? '<span style="color:var(--color-success)">fp16（混合精度已复跑）</span>' : 'int8 · '+(cpu?'<span style="color:var(--color-warning)">CPU 回落</span>':'NPU'))+'</dd>'+
-        '<dt>耗时</dt><dd class="md-mono">'+latencyText(s)+'</dd><dt>模块</dt><dd>'+esc(s.path.join(' › '))+'</dd><dt>源码</dt><dd class="md-mono">receipt_ocr.py:'+s.line+'</dd></dl></div>'+
-        tensorListHtml(s)+
-        '<div class="md-sec"><h4>Attributes</h4><dl class="md-attrs"><dt>kind</dt><dd>'+esc(s.kind)+'</dd><dt>params</dt><dd>'+esc(OP_ATTRS[s.kind]||'layout=NWHC · dtype=float32')+'</dd></dl></div>';
-      var analysisHtml = '';
+      var metaBits = [((spec.mixed && MIXED_PSNR[s.id]) ? 'fp16' : 'int8'), (cpu ? 'CPU 回落' : 'NPU'), latencyText(s), 'L'+s.line];
+      h += '<div class="md-sec"><div class="md-insp-head"><h4>'+esc(s.op)+'</h4><span class="md-lv-pill" data-lv="'+curLv+'">'+esc(curTxt)+'</span></div>'+
+        '<div class="md-meta-line">'+metaBits.map(function(x,k){ return k===3 ? '<button type="button" class="md-inline-link" data-jump-line="'+s.line+'">'+x+'</button>' : '<span'+(k===1&&cpu?' class="md-warn"':'')+'>'+esc(x)+'</span>'; }).join('<i>·</i>')+'</div>'+
+        (workMode==='compare' ? '<div class="md-pair md-mono">A '+esc(s.op)+' ↔ B '+esc(pairB)+'</div>' : '<div class="md-pair">'+(spec.specialized?'单次真机执行 · Specialized':'未特化逻辑图 · 未执行')+'</div>')+
+        '<details class="md-attrs-det"><summary>Attributes</summary><dl class="md-attrs"><dt>kind</dt><dd>'+esc(s.kind)+'</dd><dt>params</dt><dd>'+esc(OP_ATTRS[s.kind]||'layout=NWHC · dtype=float32')+'</dd><dt>module</dt><dd>'+esc(s.path.join(' › '))+'</dd></dl></details></div>';
+      h += '<div class="md-sec"><div class="md-sec-head"><h4>'+(workMode==='compare'?'张量比对':'张量输出')+' · Result</h4>'+tensorModeChips()+'</div>'+tensorBlock(s)+tensorListHtml(s)+'</div>';
       if (workMode==='compare'){
-        analysisHtml += '<div class="md-sec"><h4>五种指标</h4><div class="md-metric">'+
+        h += '<div class="md-sec"><h4>五种指标</h4><div class="md-metric">'+
           ['psnr','mae','mse','maxabs','mrel'].map(function(k){
             var v=metricVal(s,k), lvl=METRIC[k].good(v);
             if (hasNaN(s)) return '<span'+(k===metric?' data-cur="true"':'')+'>'+METRIC[k].label+'</span><span data-lv="bad">NaN</span>';
@@ -16923,19 +17078,18 @@ html, body { height: 100%; }
           }).join('')+'</div></div>';
       } else {
         var st = tensorStats(s);
-        analysisHtml += '<div class="md-sec"><h4>单次运行 · 输出统计</h4><div class="md-metric"><span>Min / Max</span><span class="md-mono">'+st.min+' / '+st.max+'</span><span>Mean / Std</span><span class="md-mono">'+st.mean+' / '+st.std+'</span><span>零值率</span><span class="md-mono">'+st.zero+'</span><span>NaN / Inf</span><span data-lv="'+(st.nan==='0'?'ok':'bad')+'">'+st.nan+' / 0</span></div></div>';
+        h += '<div class="md-sec"><h4>输出统计</h4><div class="md-metric"><span>Min / Max</span><span class="md-mono">'+st.min+' / '+st.max+'</span><span>Mean / Std</span><span class="md-mono">'+st.mean+' / '+st.std+'</span><span>零值率</span><span class="md-mono">'+st.zero+'</span><span>NaN / Inf</span><span data-lv="'+(st.nan==='0'?'ok':'bad')+'">'+st.nan+' / 0</span></div></div>';
       }
-      h += '<div class="md-sec"><h4>张量预览 · Result</h4>'+tensorBlock(s)+'</div>'+analysisHtml;
     }
-    if (workMode==='compare'){
+    if (workMode==='compare' && spec.specialized && !logicalSel){
       if (!spec.mixed){
-        h += '<div class="md-sec"><div class="md-ai"><header>'+ic('hm-ic-ide-ai填充','','color:inherit')+'相似度最低的模块是 '+esc(low3[0].mod)+'</header>'+
-          '示意：'+low3.map(function(x){ return esc(x.op)+' '+fmt(x,'psnr'); }).join('、')+'。这几个算子在 int8 量化后的响应被压平，和「128.00 识别成 1280.00」一致。'+
-          '<div class="md-row"><button type="button" class="de-button de-button--primary de-button--s" id="mix-run">这 3 个算子改 fp16 并复跑</button><button type="button" class="de-button de-button--secondary de-button--s" data-go="agent">交给 Agent 夜间调优</button></div></div>'+
-          '<p class="md-sub" style="margin:8px 0 0">逐层比对只能说明转换和量化有没有改变输出；识别得准不准，还要看评测集结果。</p></div>';
+        h += '<div class="md-sec"><div class="md-ai"><header>'+ic('hm-ic-ide-ai填充','','color:inherit')+'建议将 '+esc(low3[0].mod)+' 改回 fp16</header>'+
+          '<p>3 层卷积 int8 响应压平（'+low3.map(function(x){ return esc(x.op)+' '+fmt(x,'psnr'); }).join('、')+'），与金额多识别一个 0 一致。</p>'+
+          '<div class="md-row"><button type="button" class="de-button de-button--primary de-button--s" id="mix-run">3 层改 fp16 复跑</button><button type="button" class="de-button de-button--secondary de-button--s" data-go="agent">交给 Agent</button></div></div></div>';
       } else {
-        h += '<div class="md-sec"><div class="md-mix"><b>混合精度复跑完成 · fp16 + int8</b><br>neck.fpn 3 层卷积已切回 fp16：最差同步点 PSNR 从 14.1 dB 升至 31.6 dB，P0 误差聚集已消除，评测准确率 97.0%。'+
-          '<div class="md-row" style="margin-top:8px"><button type="button" class="de-button de-button--secondary de-button--s" id="mix-reset">恢复 int8 基线</button><button type="button" class="de-button de-button--primary de-button--s" data-go="agent">查看夜间调优报告</button></div></div></div>';
+        h += '<div class="md-sec"><div class="md-ai"><header>'+ic('hm-ic-ide-ai填充','','color:inherit')+'混合精度复跑完成 · 最差 31.6 dB</header>'+
+          '<p>neck.fpn 3 层卷积已切回 fp16，P0 误差聚集已消除，评测准确率 97.0%。</p>'+
+          '<div class="md-row"><button type="button" class="de-button de-button--secondary de-button--s" id="mix-reset">恢复 int8 基线</button><button type="button" class="de-button de-button--primary de-button--s" data-go="agent">查看调优报告</button></div></div></div>';
       }
     }
     $('inspector').innerHTML = h;
@@ -16950,25 +17104,26 @@ html, body { height: 100%; }
     }
     return rows;
   }
-  function tensorBlock(s){
-    var modes = workMode==='compare' ? [['image','图像'],['split','并排'],['table','数值表']] : [['image','图像'],['table','数值表']];
+  function tensorModeChips(){
+    var modes = workMode==='compare' ? [['image','图像'],['split','并排'],['table','数值']] : [['image','图像'],['table','数值']];
     if (!modes.some(function(m){ return m[0]===tmode; })) tmode = 'image';
-    var chips = modes.map(function(m){ return '<button type="button" class="de-chip" aria-pressed="'+(tmode===m[0])+'" data-tmode="'+m[0]+'">'+m[1]+'</button>'; }).join('');
+    return '<div class="md-mini-tabs">'+modes.map(function(m){ return '<button type="button" aria-pressed="'+(tmode===m[0])+'" data-tmode="'+m[0]+'">'+m[1]+'</button>'; }).join('')+'</div>';
+  }
+  function tensorBlock(s){
     var bLabel = session==='cfg' ? 'B · 同设备 CPU' : 'B · PyTorch fp32 参考', sliceTag = 'R'+(sliceRow+1)+' · C'+(sliceCol+1);
-    var head = '<dl class="md-kv" style="grid-template-columns:42px 1fr;margin:0 0 8px"><dt>格式</dt><dd class="md-mono">float32</dd><dt>形状</dt><dd class="md-mono">'+s.io.out.shape+'</dd></dl>'+
-      '<div class="md-slice"><span>Slice</span><div class="md-row" style="gap:6px"><span class="de-select"><select data-slice-row aria-label="行切片">'+ROW_SLICES.map(function(t,k){ return '<option value="'+k+'"'+(k===sliceRow?' selected':'')+'>'+t+' (Rows)</option>'; }).join('')+'</select></span><span class="de-select"><select data-slice-col aria-label="列切片">'+COL_SLICES.map(function(t,k){ return '<option value="'+k+'"'+(k===sliceCol?' selected':'')+'>'+t+' (Cols)</option>'; }).join('')+'</select></span></div></div>';
+    var head = '<div class="md-slice"><span>Slice</span><div class="md-row" style="gap:4px"><span class="de-select"><select data-slice-row aria-label="行切片">'+ROW_SLICES.map(function(t,k){ return '<option value="'+k+'"'+(k===sliceRow?' selected':'')+'>'+t+' 行</option>'; }).join('')+'</select></span><span class="de-select"><select data-slice-col aria-label="列切片">'+COL_SLICES.map(function(t,k){ return '<option value="'+k+'"'+(k===sliceCol?' selected':'')+'>'+t+' 列</option>'; }).join('')+'</select></span><span class="md-sub" style="margin-left:auto">'+sliceTag+'</span></div></div>';
     var body, vals = tensorVals(s);
     if (tmode==='table'){
       var rOff = [0,32,96,180][sliceRow], cOff = [0,64,128,448][sliceCol];
       body = '<table class="md-table" style="min-width:0"><thead><tr><th>行 · 列</th><th class="md-num">A · '+(spec.device==='mate80-cpu'?'CPU':'NPU')+'</th>'+(workMode==='compare'?'<th class="md-num">'+esc(bLabel.replace('B · ',''))+'</th><th class="md-num">|A − B|</th>':'')+'</tr></thead><tbody>'+
-        vals.map(function(v,i){ var d = Math.abs(v[0]-v[1]), bad = d>Math.max(0.04, metricVal(s,'maxabs')*0.15); return '<tr'+(bad&&workMode==='compare'?' style="color:var(--color-error)"':'')+'><td class="md-mono">'+(rOff+i+1)+' · '+(cOff+i*3+(s.i%7))+'</td><td class="md-num">'+v[0].toFixed(2)+'</td>'+(workMode==='compare'?'<td class="md-num">'+v[1].toFixed(2)+'</td><td class="md-num">'+d.toFixed(2)+'</td>':'')+'</tr>'; }).join('')+'</tbody></table><p class="md-sub" style="margin:6px 0 0">随选中算子与二维 Slice 实时变化。</p>';
+        vals.map(function(v,i){ var d = Math.abs(v[0]-v[1]), bad = d>Math.max(0.04, metricVal(s,'maxabs')*0.15); return '<tr'+(bad&&workMode==='compare'?' style="color:var(--color-error)"':'')+'><td class="md-mono">'+(rOff+i+1)+' · '+(cOff+i*3+(s.i%7))+'</td><td class="md-num">'+v[0].toFixed(2)+'</td>'+(workMode==='compare'?'<td class="md-num">'+v[1].toFixed(2)+'</td><td class="md-num">'+d.toFixed(2)+'</td>':'')+'</tr>'; }).join('')+'</tbody></table>';
     } else if (tmode==='split'){
-      body = '<div class="md-heat" style="grid-template-columns:1fr 1fr"><figure><figcaption><span>A · 真机 '+(spec.device==='mate80-cpu'?'CPU':'NPU')+' int8</span><span class="md-mono">'+sliceTag+'</span></figcaption><canvas width="560" height="112" data-heat="a"></canvas></figure><figure><figcaption><span>'+esc(bLabel)+'</span><span class="md-mono">'+sliceTag+'</span></figcaption><canvas width="560" height="112" data-heat="b"></canvas></figure></div><div class="md-heat-bar"><span>low</span><span class="md-heat-bar__ramp"></span><span>high</span></div>';
+      body = '<div class="md-heat" style="grid-template-columns:1fr 1fr"><figure><figcaption><span>A · '+(spec.device==='mate80-cpu'?'CPU':'NPU')+' int8</span></figcaption><canvas width="560" height="112" data-heat="a"></canvas></figure><figure><figcaption><span>'+esc(bLabel)+'</span></figcaption><canvas width="560" height="112" data-heat="b"></canvas></figure></div>';
     } else {
-      body = '<div class="md-heat"><figure><figcaption><span>A · 真机 '+(spec.device==='mate80-cpu'?'CPU':'NPU')+' int8</span><span class="md-mono">'+sliceTag+'</span></figcaption><canvas width="560" height="112" data-heat="a"></canvas></figure>'+
-        (workMode==='compare' ? '<figure><figcaption><span>差值 |A − B|</span><span class="md-mono">max '+metricVal(s,'maxabs')+'</span></figcaption><canvas width="560" height="112" data-heat="d"></canvas></figure><figure><figcaption><span>'+esc(bLabel)+'</span><span class="md-mono">'+sliceTag+'</span></figcaption><canvas width="560" height="112" data-heat="b"></canvas></figure>' : '')+'</div><div class="md-heat-bar"><span>low</span><span class="md-heat-bar__ramp"></span><span>high / |Δ|</span></div>';
+      body = '<div class="md-heat"><figure><figcaption><span>A · '+(spec.device==='mate80-cpu'?'CPU':'NPU')+' int8</span></figcaption><canvas width="560" height="112" data-heat="a"></canvas></figure>'+
+        (workMode==='compare' ? '<figure><figcaption><span>差值 |A − B| · max '+metricVal(s,'maxabs')+'</span></figcaption><canvas width="560" height="112" data-heat="d"></canvas></figure>' : '')+'</div>';
     }
-    return head+'<div class="md-row" style="gap:6px;margin:0 0 8px">'+chips+'</div>'+body;
+    return head+body;
   }
   function drawHeat(s){
     var err = cssVar('--color-error'), pri = cssVar('--surface-primary'), bg = cssVar('--surface-field');
@@ -17004,6 +17159,7 @@ html, body { height: 100%; }
   $('inspector').addEventListener('click', function(e){
     var b = e.target.closest('[data-tmode]'); if (b) { tmode = b.getAttribute('data-tmode'); renderInspector(); return; }
     var goSp = e.target.closest('[data-goto-sp]'); if (goSp) { selectSyncPoint(+goSp.getAttribute('data-goto-sp'), { center:true }); return; }
+    if (e.target.closest('[data-jump-line]')) { srcMode = 'py'; document.querySelectorAll('[data-code]').forEach(function(x){ x.setAttribute('aria-pressed', String(x.getAttribute('data-code')==='py')); }); renderSrc(); showToast('已定位到 receipt_ocr.py:' + e.target.closest('[data-jump-line]').getAttribute('data-jump-line')); return; }
     if (e.target.closest('#mix-run')) { applyMixedPrecision(); return; }
     if (e.target.closest('#mix-reset')) { spec.mixed = false; renderSp(); showToast('已恢复全 int8 基线，可重新对比 P0 误差聚集'); }
   });
@@ -17021,11 +17177,11 @@ html, body { height: 100%; }
     if (e.target.closest('[data-pick-fused]')) { fusedSel = true; ReceiptOperatorGraph.selectFused(); renderInspector(); return; }
     var b = e.target.closest('[data-pick-sp]'); if (b) selectSyncPoint(+b.getAttribute('data-pick-sp'), { center:true });
   });
-  document.querySelectorAll('[data-sort]').forEach(function(b){ b.addEventListener('click', function(){ sortBy=b.getAttribute('data-sort'); document.querySelectorAll('[data-sort]').forEach(function(x){x.setAttribute('aria-pressed', x===b);}); renderSp(); }); });
-  document.querySelectorAll('[data-filter]').forEach(function(b){ b.addEventListener('click', function(){ setSpFilter(b.getAttribute('data-filter')); }); });
-  $('sp-search').addEventListener('input', function(e){ spQuery = e.target.value.trim(); renderSp(); });
+  document.querySelectorAll('[data-sort]').forEach(function(b){ b.addEventListener('click', function(){ sortBy=b.getAttribute('data-sort'); document.querySelectorAll('[data-sort]').forEach(function(x){x.setAttribute('aria-pressed', String(x===b));}); renderSp({ skipGraph:true }); }); });
+  $('sp-filter').addEventListener('change', function(){ setSpFilter(this.value); });
+  $('sp-search').addEventListener('input', function(e){ spQuery = e.target.value.trim(); renderSp({ skipGraph:true }); });
   document.querySelectorAll('[data-wmode]').forEach(function(b){ b.addEventListener('click', function(){ workMode=b.getAttribute('data-wmode'); document.querySelectorAll('[data-wmode]').forEach(function(x){x.setAttribute('aria-selected', String(x===b));}); renderSp(); ReceiptOperatorGraph.select(selSp, false); }); });
-  document.querySelectorAll('[data-session]').forEach(function(b){ if (!b.classList.contains('nx-sess-row')) b.addEventListener('click', function(){ session=b.getAttribute('data-session'); document.querySelectorAll('[data-session]').forEach(function(x){ if(!x.classList.contains('nx-sess-row')) x.setAttribute('aria-pressed', x===b); }); renderSp(); }); });
+  document.querySelectorAll('[data-session]').forEach(function(b){ if (!b.classList.contains('nx-sess-row')) b.addEventListener('click', function(){ session=b.getAttribute('data-session'); document.querySelectorAll('[data-session]').forEach(function(x){ if(!x.classList.contains('nx-sess-row')) x.setAttribute('aria-pressed', String(x===b)); }); renderSp(); }); });
   document.querySelectorAll('[data-code]').forEach(function(b){ b.addEventListener('click', function(){ srcMode=b.getAttribute('data-code'); document.querySelectorAll('[data-code]').forEach(function(x){x.setAttribute('aria-pressed', x===b);}); renderSrc(); }); });
   $('metric').addEventListener('change', function(e){ metric = e.target.value; renderSp(); });
   $('spec-device').addEventListener('change', function(e){
@@ -17055,24 +17211,33 @@ html, body { height: 100%; }
       showGraphToast('运行完成 · 112 个中间张量已采集，总耗时 41 ms', 2400);
     }, 600);
   });
-  $('nan-btn').addEventListener('click', function(e){ e.stopPropagation(); var p = $('nan-pop'); p.hidden = !p.hidden; $('model-pop').hidden = true; });
-  $('model-btn').addEventListener('click', function(e){ e.stopPropagation(); var p = $('model-pop'); p.hidden = !p.hidden; $('nan-pop').hidden = true; });
-  document.querySelectorAll('[data-close-pop]').forEach(function(b){ b.addEventListener('click', function(){ $(b.getAttribute('data-close-pop')).hidden = true; }); });
+  $('scheme-btn').addEventListener('click', function(e){
+    e.stopPropagation();
+    var p = $('scheme-pop'), open = p.hidden;
+    p.hidden = !open; $('more-pop').hidden = true; $('model-pop').hidden = true;
+    this.setAttribute('aria-expanded', String(open)); $('more-btn').setAttribute('aria-expanded', 'false');
+  });
+  $('more-btn').addEventListener('click', function(e){
+    e.stopPropagation();
+    var p = $('more-pop'), open = p.hidden;
+    p.hidden = !open; $('scheme-pop').hidden = true; $('model-pop').hidden = true;
+    this.setAttribute('aria-expanded', String(open)); $('scheme-btn').setAttribute('aria-expanded', 'false');
+  });
+  $('model-btn').addEventListener('click', function(e){ e.stopPropagation(); $('more-pop').hidden = true; var p = $('model-pop'); p.hidden = !p.hidden; });
+  document.querySelectorAll('[data-close-pop]').forEach(function(b){ b.addEventListener('click', function(){ $(b.getAttribute('data-close-pop')).hidden = true; $('scheme-btn').setAttribute('aria-expanded','false'); $('more-btn').setAttribute('aria-expanded','false'); }); });
   $('nan-sim').addEventListener('click', function(){
     nanSim = !nanSim;
     this.setAttribute('aria-pressed', String(nanSim));
     this.textContent = nanSim ? '已开启' : '模拟';
-    $('nan-status').innerHTML = nanSim ? '发现 <b style="color:var(--color-error)">128 个 NaN</b>：首个异常算子 <code>fpn.conv3</code>（fp16 溢出），已向下游传播。' : '已扫描 112 个同步点输出：0 NaN · 0 Inf，数值范围正常。';
+    $('nan-status').textContent = nanSim ? '128 NaN · fpn.conv3' : '0 NaN · 0 Inf';
+    $('nan-status').style.color = nanSim ? 'var(--color-error)' : '';
     ReceiptOperatorGraph.setCause(nanSim ? 'fpn-conv3' : null);
     renderSp();
     if (nanSim) ReceiptOperatorGraph.setCause('fpn-conv3');
   });
-  document.querySelectorAll('#graph-color-mode [data-cmode]').forEach(function(b){
-    b.addEventListener('click', function(){
-      colorMode = b.getAttribute('data-cmode');
-      document.querySelectorAll('#graph-color-mode [data-cmode]').forEach(function(x){ x.setAttribute('aria-selected', String(x===b)); });
-      ReceiptOperatorGraph.setColorMode(colorMode);
-    });
+  $('graph-cmode').addEventListener('change', function(){
+    colorMode = this.value;
+    ReceiptOperatorGraph.setColorMode(colorMode);
   });
 
   /* ==================== Diff / 评测回归 / CLI 复制 ==================== */

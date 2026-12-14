@@ -124,42 +124,55 @@
   fill: #5f656d;
 }
 
-/* Apple Comparison 默认低干扰 schematic：PTO 交互与热力模式保留，默认语义态采用中性节点。 */
-.md-opgraph-host[data-work-mode="compare"][data-graph-mode="semantic"] .op-pill {
-  background: linear-gradient(180deg, #ffffff 0%, #f1f1f4 100%) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 1px 2px rgba(60,60,67,.12) !important;
+/* PTO 语义色胶囊：由 modelArchitectureColormap 驱动，深浅主题均保持高对比可读 */
+.md-opgraph-host .opv-pass-ir-capsule-node .op-pill {
+  gap: 6px;
+  margin: 3px 4px;
+  padding: 4px 8px;
+  min-height: 40px;
+  height: 40px;
+  justify-content: flex-start;
+  border-radius: 999px;
+  border: 0;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--node-accent, #3577f6) 88%, #fff) 0%, color-mix(in srgb, var(--node-accent, #3577f6) 76%, #000) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 1px 2px rgba(0, 0, 0, 0.14);
 }
-.md-opgraph-host[data-work-mode="compare"][data-graph-mode="semantic"] .op-pill-name { color: #3a3a3c !important; }
-.md-opgraph-host[data-work-mode="compare"][data-graph-mode="semantic"] .op-pill-latency { color: #8e8e93 !important; }
-.md-opgraph-host[data-work-mode="compare"][data-graph-mode="semantic"] .is-selected .op-pill {
-  box-shadow: 0 0 0 2px #0a84ff, 0 1px 3px rgba(10,132,255,.18) !important;
+.md-opgraph-host .opv-pass-ir-capsule-node .op-pill-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #fff;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
 }
-.md-opgraph-host[data-work-mode="compare"][data-graph-mode="semantic"] .is-selected .op-pill-name { color: #0a84ff !important; }
-:root[data-theme="light"] .md-opgraph-host .pto-model-graphviz-cluster[data-node-id="cl-backbone"] > rect:first-child,
-[data-theme="light"] .md-opgraph-host .pto-model-graphviz-cluster[data-node-id="cl-backbone"] > rect:first-child {
-  fill: #f6f2fb !important; fill-opacity: .72 !important;
+.md-opgraph-host .opv-pass-ir-capsule-node .op-pill-icon { width: 22px; height: 22px; flex-basis: 22px; }
+.md-opgraph-host .opv-pass-ir-capsule-collapsible .op-pill { padding-right: 30px; }
+.md-opgraph-host .opv-pass-ir-capsule-node .op-pill-latency {
+  max-width: 74px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.9);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
-:root[data-theme="light"] .md-opgraph-host .pto-model-graphviz-cluster[data-node-id="cl-fpn"] > rect:first-child,
-[data-theme="light"] .md-opgraph-host .pto-model-graphviz-cluster[data-node-id="cl-fpn"] > rect:first-child {
-  fill: #fff1f7 !important; fill-opacity: .72 !important;
+.md-opgraph-host .opv-pass-ir-capsule-node[data-lv="bad"] .op-pill-latency { color: #FFE0EC; font-weight: 700; }
+.md-opgraph-host .opv-pass-ir-capsule-node[data-lv="mid"] .op-pill-latency { color: #FFF1C2; font-weight: 600; }
+[data-theme="light"] .md-opgraph-host .opv-pass-ir-capsule-node .op-pill {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--node-accent, #3577f6) 48%, #fff) 0%, color-mix(in srgb, var(--node-accent, #3577f6) 64%, #fff) 100%);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--node-accent, #3577f6) 34%, transparent), 0 1px 2px rgba(16, 24, 40, 0.06);
 }
-:root[data-theme="light"] .md-opgraph-host .pto-model-graphviz-cluster[data-node-id="cl-head"] > rect:first-child,
-[data-theme="light"] .md-opgraph-host .pto-model-graphviz-cluster[data-node-id="cl-head"] > rect:first-child {
-  fill: #f0f8f1 !important; fill-opacity: .72 !important;
+[data-theme="light"] .md-opgraph-host .opv-pass-ir-capsule-node .op-pill-name { color: #1c1c1e; text-shadow: none; }
+[data-theme="light"] .md-opgraph-host .opv-pass-ir-capsule-node .op-pill-latency { color: #48484a; }
+[data-theme="light"] .md-opgraph-host .opv-pass-ir-capsule-node[data-lv="bad"] .op-pill-latency { color: #c81e5b; font-weight: 700; }
+[data-theme="light"] .md-opgraph-host .opv-pass-ir-capsule-node[data-lv="mid"] .op-pill-latency { color: #9a5b00; font-weight: 600; }
+
+/* 选中态：命中层 2.5px 描边，无蓝色光晕 */
+.md-opgraph-host .opv-pass-ir-capsule-node.is-model-selected > rect.opv-pass-ir-capsule-hit,
+.md-opgraph-host .pto-model-graphviz-node.is-model-selected > rect.opv-pass-ir-capsule-hit {
+  stroke: var(--model-graphviz-active-stroke) !important;
+  stroke-width: 2.5px !important;
+  filter: none !important;
 }
 
-/* 全图缩略时只显示图标，避免名称 / 指标互相遮挡；放大到 62% 以上自动恢复。 */
-:root[data-theme="light"] .md-opgraph-host[data-work-mode="compare"][data-graph-mode="semantic"] .op-pill,
-[data-theme="light"] .md-opgraph-host[data-work-mode="compare"][data-graph-mode="semantic"] .op-pill {
-  background: linear-gradient(180deg, #ffffff 0%, #eef0f4 100%) !important;
-  border: 1px solid rgba(60, 60, 67, 0.24) !important;
-  box-shadow: 0 1px 3px rgba(60, 60, 67, 0.10) !important;
-}
-:root[data-theme="light"] .md-opgraph-host[data-work-mode="compare"][data-graph-mode="semantic"] .is-selected .op-pill,
-[data-theme="light"] .md-opgraph-host[data-work-mode="compare"][data-graph-mode="semantic"] .is-selected .op-pill {
-  border-color: #0a84ff !important;
-  box-shadow: 0 0 0 2px rgba(10, 132, 255, 0.35) !important;
-}
+/* 缩略时只保留图标 */
 .md-opgraph-host[data-zoom-low="true"] .op-pill-name,
 .md-opgraph-host[data-zoom-low="true"] .op-pill-latency { display: none !important; }
 .md-opgraph-host[data-zoom-low="true"] .op-pill { justify-content: center; padding-left: 0; padding-right: 0; }
@@ -173,8 +186,6 @@
   user-select: none;
   touch-action: none;
   background-color: var(--surface-editor);
-  background-image: radial-gradient(circle, color-mix(in srgb, var(--text-tertiary) 20%, transparent) 1px, transparent 1.2px);
-  background-size: 20px 20px;
 }
 .md-opgraph-host.is-panning { cursor: grabbing; }
 .md-opgraph-host > svg { display: block; transform-origin: 0 0; will-change: transform; }
@@ -231,53 +242,33 @@
 }
 .md-graph-wrap .md-opgraph-host { flex: 1; min-height: 0; border-bottom: 0; }
 
-/* 浮动在画布右上角的轻量工具条 */
+/* 右下角单行半透明悬浮控制胶囊（28px） */
 .md-graph-floatbar {
   position: absolute;
-  top: 8px;
-  right: 10px;
+  right: 12px;
+  bottom: 10px;
   z-index: 5;
   display: flex;
   align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  max-width: calc(100% - 20px);
-}
-.md-graph-floatbar .de-segmented { background: var(--surface-window); border: 1px solid var(--line); }
-.md-graph-floatbar .md-graph-tools {
+  gap: 2px;
+  height: 28px;
   padding: 2px 4px;
   border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--surface-window);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface-menu) 84%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
-/* 左下角单行极简图例 */
-.md-graph-legend {
-  position: absolute;
-  left: 10px;
-  bottom: 8px;
-  z-index: 4;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  max-width: calc(100% - 20px);
-  padding: 4px 10px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--surface-window);
-  font-size: 11px;
-  color: var(--text-secondary);
-  white-space: nowrap;
-  pointer-events: none;
+/* 溯源因果路径连线高亮 */
+.md-opgraph-host .pto-model-graphviz-edge.is-cause-edge {
+  stroke: var(--color-error) !important;
+  stroke-width: 2.4px !important;
+  opacity: 1 !important;
 }
-.md-graph-legend i { display: inline-flex; align-items: center; gap: 4px; font-style: normal; }
-.md-gl-pill { width: 14px; height: 8px; border-radius: 999px; background: var(--de-ai-violet); }
-.md-gl-rect { width: 12px; height: 8px; border-radius: 2px; background: var(--surface-hover); border: 1px solid var(--text-tertiary); }
-.md-gl-line { width: 16px; height: 0; border-top: 1.5px solid var(--text-secondary); }
-.md-gl-dash { width: 16px; height: 0; border-top: 1.5px dashed var(--text-secondary); }
 
-/* 画布右上角运行态 / 溯源提示 */
+/* 画布顶部运行态 / 溯源提示 */
 .md-graph-toast {
   position: absolute;
   left: 50%;
@@ -285,7 +276,7 @@
   z-index: 6;
   transform: translateX(-50%);
   max-width: calc(100% - 32px);
-  padding: 6px 12px;
+  padding: 5px 12px;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: var(--surface-menu);
