@@ -1666,6 +1666,8 @@ body.is-compact #leftCard > * + .gcard { margin-top: 6px; }
 /* 10.39（任务书 P1-9）：线型按传输语义分——RTP（板内，无连接）一条实线；CTP（出板，有排队）双线，
    第二条垂直偏移再画一根、淡一档。原来远的弧是 5 3 虚线，跟「配置拓扑」的 urma-cfg 虚线读法撞了 */
 .urma-layer .urma-link.is-ctp2 { stroke-opacity: .38; pointer-events: none; }
+.urma-layer .urma-link.is-read { stroke-dasharray: 5 3; stroke-opacity: .9; }
+.urma-layer .urma-end.is-read { fill: #8A8A8A; }
 .urma-layer .urma-link.is-warn { stroke: var(--warn); stroke-opacity: .95; }
 .urma-layer .urma-link:hover { stroke: #D8A381; stroke-opacity: 1; }
 .urma-layer .urma-end { fill: #C58B65; stroke: #111111; stroke-width: calc(.8px / var(--zk, 1)); pointer-events: none; }
@@ -1730,11 +1732,11 @@ body.mte-view .side-left { display: none !important; }
    左卡一起藏——它的卡片还浮在 MTE 画布左上，盖在 GM 块与通道时序上。与 side-left 同一规则收掉 */
 body.mte-view .shard-col { display: none !important; }
 body.mte-view .mte-stage { padding-left: 24px; }
-.mte-stage .mte-hd { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; max-width: 1280px; margin: 0 auto; padding: 20px 0 6px; }
-.mte-stage .mte-hd-l { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.mte-stage .mte-hd { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; max-width: 1280px; margin: 0 auto; padding: 20px 0 6px; flex-wrap: wrap; row-gap: 8px; }
+.mte-stage .mte-hd-l { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1 1 220px; }
 .mte-stage .mte-hd-l b { font-size: 15px; font-weight: 600; letter-spacing: .01em; }
 .mte-stage .mte-hd-sub { font-size: 11px; color: #8A8A8A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.mte-stage .mte-hd-r { display: flex; align-items: center; gap: 10px; flex: none; }
+.mte-stage .mte-hd-r { display: flex; align-items: center; gap: 10px; flex: 1 1 280px; flex-wrap: wrap; }
 .mte-stage .mte-scen { display: flex; gap: 2px; padding: 2px; border-radius: 999px; background: rgba(255, 255, 255, .04); }
 .mte-stage .mte-sb { height: 26px; padding: 0 10px; border: 0; border-radius: 999px; background: transparent; color: #A0A0A0; font: inherit; font-size: 11px; cursor: pointer; white-space: nowrap; }
 .mte-stage .mte-sb:hover { color: #E8E8E8; background: rgba(255, 255, 255, .06); }
@@ -1762,10 +1764,16 @@ body.mte-view .mte-stage { padding-left: 24px; }
 .mte-stage .mte-tensor:hover > rect { fill: rgba(185, 123, 84, .4); }
 .mte-stage .mte-tensor.is-pick > rect { stroke: #D8A381; stroke-width: 1.4; }
 .mte-stage .mte-flow { fill: none; }
-.mte-stage .mte-flows .mte-flow { stroke: #6E6E6E; stroke-width: 1.2; }
+.mte-stage .mte-flow-g { cursor: pointer; }
+.mte-stage .mte-flows .mte-flow-hit { fill: none; stroke: transparent; stroke-width: 12; pointer-events: stroke; }
+.mte-stage .mte-flows .mte-flow { stroke: #6E6E6E; stroke-width: 1.2; pointer-events: none; }
+.mte-stage .mte-flow-g:hover .mte-flow { stroke: #A0A0A0; }
 .mte-stage .mte-flows .mte-flow.is-hot { stroke: #C58B65; stroke-width: 1.8; }
 .mte-stage .mte-flows .mte-flow.is-copper { stroke: #B97B54; stroke-width: 2; }
 .mte-stage .mte-flows .mte-flow.is-return { stroke: #9F623F; }
+.mte-stage .mte-life-bg { fill: rgba(255, 255, 255, .08); }
+.mte-stage .mte-life { fill: rgba(185, 123, 84, .55); }
+.urma-ctrl { fill: #C58B65; stroke: #1A1A1A; stroke-width: 1; cursor: pointer; }
 .mte-stage .mte-flow-l { font-size: 10px; fill: #B97B54; }
 .mte-stage .mte-sync path { fill: none; stroke: #6E6E6E; stroke-width: 1; stroke-dasharray: 4 3; }
 .mte-stage .mte-sync text { font-size: 10px; fill: #8A8A8A; }
@@ -1809,10 +1817,10 @@ body.st-urma .dock [data-dv="lnk"] .dv-b.is-on { color: #D8A381; }
 /* ── 泳道下半：选中那张卡的 L3 / L4 时序（与片内 MTE 页同一份 trace）── */
 .sw-trace { margin: 10px 0 2px; padding: 10px 0 0; border-top: 1px solid rgba(255, 255, 255, .07); }
 .sw-trace:empty { display: none; }
-.sw-tr-hd { display: flex; align-items: center; gap: 10px; font-size: 10px; color: #8A8A8A; margin: 0 2px 7px; }
+.sw-tr-hd { display: flex; align-items: center; gap: 10px; font-size: 10px; color: #8A8A8A; margin: 0 2px 7px; flex-wrap: wrap; row-gap: 6px; }
 .sw-tr-hd b { font-size: 11px; font-weight: 600; color: #E8E8E8; }
 .sw-tr-hd .sw-tr-kv { color: #B8B8B8; }
-.sw-tr-hd .sw-tr-go { margin-left: auto; display: flex; gap: 4px; }
+.sw-tr-hd .sw-tr-go { margin-left: auto; display: flex; gap: 4px; flex-wrap: wrap; }
 /* 与页里其它按钮同一套：无线框、浅底胶囊（见 dock 的 .dv-b / rank 卡的 .brief-cta） */
 .sw-tr-hd .sw-tr-go button { height: 22px; padding: 0 10px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, .07); color: #C8C8C8; font: inherit; font-size: 10px; cursor: pointer; }
 .sw-tr-hd .sw-tr-go button:hover { background: rgba(255, 255, 255, .13); color: #FFFFFF; }
@@ -1821,17 +1829,37 @@ body.st-urma .dock [data-dv="lnk"] .dv-b.is-on { color: #D8A381; }
 .sw-tr-b[data-sw="tr"]:hover { outline: 1px solid rgba(255, 255, 255, .4); outline-offset: 0; }
 .sw-tr-hd .sw-tr-go button.is-on { background: rgba(255, 255, 255, .18); color: #FFFFFF; }
 .sw-tr-r { display: flex; align-items: center; gap: 8px; height: 20px; }
-.sw-tr-l { width: 56px; flex: none; font-size: 9.5px; color: #8A8A8A; display: flex; align-items: baseline; gap: 4px; }
+.sw-tr-l { width: 118px; flex: none; font-size: 9.5px; color: #8A8A8A; display: flex; align-items: baseline; justify-content: space-between; gap: 4px; white-space: nowrap; }
 .sw-tr-l em { font-style: normal; font-size: 8.5px; color: #5E5E5E; }
+.sw-tr-r.is-sub { min-height: 16px; }
+.sw-tr-r.is-sub .sw-tr-t { height: 16px; }
+.sw-tr-r.is-sub .sw-tr-b { height: 12px; top: 2px; }
+.sw-tr-clear { margin-left: 4px; height: 18px; width: 18px; padding: 0; border: 0; border-radius: 999px; background: rgba(255,255,255,.08); color: #C8C8C8; cursor: pointer; font-size: 11px; line-height: 18px; }
+.sw-tr-clear:hover { background: rgba(255,255,255,.16); color: #fff; }
 .sw-tr-t { position: relative; flex: 1; height: 12px; border-radius: 3px; background: rgba(255, 255, 255, .04); }
 .sw-tr-b { position: absolute; top: 0; height: 12px; border-radius: 3px; background: #5C5C5C; overflow: hidden; text-indent: 4px; font-style: normal; font-size: 8.5px; line-height: 12px; color: #111111; white-space: nowrap; }
 .sw-tr-b.is-warn { background: var(--warn); }
+.sw-tr-b.is-link-hi { outline: 1px solid #D8A381; outline-offset: 1px; box-shadow: 0 0 0 2px rgba(185, 123, 84, .35); }
 .sw-tr-b:hover { filter: brightness(1.25); }
+.sw-tr-empty { position: absolute; left: 0; top: 0; font-style: normal; font-size: 9px; color: #5A5A5A; }
+.dc-tpath-strip { display: flex; flex-direction: column; gap: 4px; padding: 6px 0 2px; }
+.dc-thop { display: grid; grid-template-columns: 18px 1fr auto; gap: 6px; align-items: center; width: 100%; padding: 6px 8px; border: 1px solid rgba(255,255,255,.08); border-radius: 6px; background: rgba(255,255,255,.03); color: #C8C8C8; font: inherit; font-size: 10px; text-align: left; cursor: pointer; }
+.dc-thop:hover { background: rgba(255,255,255,.07); color: #fff; }
+.dc-thop em { font-style: normal; color: #8A8A8A; }
+.dc-thop b { font-weight: 600; color: #E8E8E8; font-size: 10.5px; }
+.dc-thop span { color: #8A8A8A; white-space: nowrap; }
+.dc-path-btn { margin-top: 6px; width: 100%; height: 26px; border: 0; border-radius: 6px; background: rgba(185,123,84,.18); color: #D8A381; font: inherit; font-size: 11px; cursor: pointer; }
+.dc-path-btn:hover { background: rgba(185,123,84,.28); }
+.dc-badge { font-size: 9px !important; letter-spacing: .02em; padding: 2px 6px; border-radius: 999px; background: rgba(250,178,25,.15); color: #D6B77B !important; }
 .dcard .dc-warn, .dc-r .dc-warn { color: var(--warn); }
 /* 片内 MTE 页：小屏（卡片变成抽屉）时把让位收回来 */
-@media (max-width: 1280px) { .mte-stage { padding: 58px 16px 0 300px; } }
+/* 10.40：1025–1280 区间右卡仍常驻，padding-right 保持 296px，避免 D·MTE3 被 #dataCol 压盖；
+   ≤1024 右卡收成抽屉后再退到 16px */
+@media (max-width: 1280px) { .mte-stage { padding: 58px 296px 0 300px; } body.mte-view .mte-stage { padding-left: 24px; } }
 @media (max-width: 1024px) { .mte-stage { padding: 56px 16px 0; } }
 @media (max-width: 760px) { .mte-stage { padding: 52px 10px 0; } .mte-stage .mte-hd { flex-wrap: wrap; gap: 8px; } .mte-stage .mte-hd-sub { display: none; } }
+/* 10.40：泳道同屏时给 #mteStage 底部让位，避免时序条压在抽屉上 */
+body.panel-bottom.mte-view .mte-stage { padding-bottom: calc(var(--pb, 0px) + 24px); }
 
 /* 卡片里的「跳层」按钮：按钮本体用页里已有的 .brief-cta（实底胶囊、无线框），这里只管排一行与说明字 */
 .dc-jump-row { display: flex; gap: 6px; margin: 2px 0 8px; }

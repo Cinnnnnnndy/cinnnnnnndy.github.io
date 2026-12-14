@@ -1213,6 +1213,39 @@ NPU 格子的悬停同样是分条：`格子`（rank · `tp2 cp6 dp14 pp3`）/`�
   是 `setZoomStroke` 按 ×1.15 分档造成的，和其它描边同一档误差）。曾经额外除掉 viewBox 比，那是重复除：
   板视图落到 10.4px、集群 14.9px，两个画布不一样宽，还随窗口大小变。
 
+**10.40.1：时序对齐 · L2 子行 · 契约折叠 · 链路聚焦打透**
+
+在 10.40.0 之上做精修闭环（不扩新大需求）：
+- L1 Operator 不再推进全局 `t`，在 `step_us` 确定后覆写对齐到 L3/L4 实际区间；`rootEff` 提前到 `peers.forEach` 之前。
+- L2 Rank/Peer 拆独立子行（self + straggler + 次慢 + `SWIM_LINK_HI` 动态追加），`.sw-tr-l` 118px，泳道头允许换行。
+- 拓扑单击任意 peer 弧 → 泳道 L2/L3 `.is-link-hi` + 清除按钮；双击才换选卡。
+- UB `.mte-life` 夹在 tensor 宽内；`rmsnorm` 在飞字节取 tensor；关联契约默认收起走 `dcFold`。
+- 泳道 L1/L2/Memory 点击映射补齐；`MTE_MEM_DOC.L2`、`urmaSig` 含 `OP_MODE`、切 URMA 清 `cam=mte`。
+- access 按 `remotePeers` 连续下标分配；`remote-kv` 以 Read 主导；集群视图同样过滤 Notify；Read 虚线区分。
+- View B 动态跳数与真实耗时；`.mte-flow` 宽命中层；`.mte-hd` 换行；Config 补「算子」切换。
+
+**10.40：P0 七修 · View B 全数据路径 · L1–L4 泳道 · 三类算子形态**
+
+在 10.39 性能与点选闭环之上，先修审查出的 7 个代码级缺陷，再按「CANN MTE × URMA 拓扑与多级泳道」
+补齐尚未落地的核心能力；零构建自包含、深色视觉语言不变。
+
+**P0 七修**——
+1. `GRP_HI` 优先于默认 `ANN.grp`：点右卡 TP/EP/DP 行时其余组正确压暗；右卡点击同步 `renderLeftCard()`。
+2. 泳道与 MTE/URMA 同屏：点泳道事件条 / 进片内 MTE **不再** `openDrawer(null)`；`body.panel-bottom.mte-view` 给 `#mteStage` 底部让位。
+3. 非 `hasUrma` 档位（910B / A2-A3）`local.transport` / `op.transport` 改为 `HCCS` / `RoCE`，严禁 `CTP/RTP`；不画 CTP 双线。
+4. MTE「节点 ↔ 路径 ↔ 时序条」三向同步：时序条按引擎/通道匹配 `MTE_PICK`；15+ 条 `.mte-flow` 带 `data-path` 可点，右卡展示 Source→Dest / Bytes / 对齐 / 耗时。
+5. `1280px` 下 `.mte-stage` `padding-right` 保持 `296px`（≤1024 再退 16px）；板视图 `offBoard` 桩 `sy9` 上移预留端牌；未选中点 URMA 先设层再 `showTier2`，避免双重 `physApplySelection`。
+
+**View B · 跨层 Tensor 全数据路径**——点 UB 内 Tensor 或右卡「查看全数据路径」展开 7 跳条带
+（Operator → Tensor → Source MTE → URMA → Remote GM → Target MTE → Compute → MTE3）；每跳可点聚焦对应视图。
+右卡新增可折叠「关联契约 · 11 字段」，标注 `CORRELATED_WITH`（样例关联 ≠ `CAUSED_BY`）与证据口径提示。
+
+**多级泳道 L1–L4**——同一 μs 轴：L1 算子阶段、L2 本卡 vs straggler peer、L3 `Jetty Submit → Transfer → Completion` + Memory/MR、
+L4 补全 MTE1·FixPipe / Vector·Cube / Sync / MTE2 / MTE3。拓扑 URMA 弧**单击**聚焦泳道对应 peer（`SWIM_LINK_HI`），**双击**才换选卡。
+
+**三类算子形态**——`?op=moe|rmsnorm|remote-kv`：MoE EP 双瓶颈 / RMSNorm 纯片内（URMA 退隐）/ Remote KV 纯跨卡。
+MTE 补画 **L2 Cache**、UB 生命周期小条与 **PyPTO Pass** 标签；URMA 补 **MR**、**Port Type**、`Write/Read` 数据弧与 `Notify` 端点控制标记。
+
 **10.39：点选闭环 · 出口桩 · 组高亮 · URMA 层缺陷 · 硬件代际 · 万卡画布性能**
 
 这一版把「rank 层与芯片层」的关联再往下走一层：原来连线、时序和组表只能看，现在每一类对象点下去都能
@@ -1283,6 +1316,7 @@ NPU 格子的悬停同样是分条：`格子`（rank · `tp2 cp6 dp14 pp3`）/`�
 | `zero` | `0`–`3` | 优化器切分档位，传给矩阵的显存估算；moe504b32k 默认 1（假设），其余预置默认 0 |
 | `hw` | `ascend910` \| `a2a3` | 硬件代际（缺省 Ascend 950 · URMA）：跨卡行名、端点名、GM 块口径、泳道行名跟着换（10.39） |
 | `scen` | `A`–`D` | 样例工况（缺省 A），片内 MTE 页头与泳道下半同一组按钮（10.39） |
+| `op` | `moe`（缺省）\| `rmsnorm` \| `remote-kv` | 算子形态：双瓶颈 MoE / 纯片内 RMSNorm / 纯跨卡 Remote KV（10.40） |
 
 ## 它不回答什么
 

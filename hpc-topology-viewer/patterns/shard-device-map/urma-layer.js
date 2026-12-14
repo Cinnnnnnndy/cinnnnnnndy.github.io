@@ -29,10 +29,11 @@
   }
 
   function pickOn(g, onPick) {
+    /* 10.40：单击 = 聚焦链路（泳道过滤）；双击 = 换选对端卡。detail===2 表示双击 */
     g.addEventListener('click', function (ev) {
       var n = ev.target.closest('[data-peer]'); if (!n || !onPick) return;
       ev.stopPropagation();
-      onPick(+n.getAttribute('data-peer'));
+      onPick(+n.getAttribute('data-peer'), ev.detail >= 2 ? 'select' : 'focus');
     });
   }
 
@@ -104,22 +105,25 @@
 
     /* 对端：集群层按 board 聚合（15 个 peer 逐个画会糊成一团），板层逐个 peer 画（同一块板上看得清） */
     var fmtB = opts.fmtBytes || function (b) { return b + ' B'; };
-    function arc(tx, ty, peer, bytes, level, queueUs, label, title) {
+    function arc(tx, ty, peer, bytes, level, queueUs, label, title, kind) {
       if (Math.abs(tx - cx) < 1.5 && Math.abs(ty - cy) < 1.5) return;
       /* 曲线：控制点抬高，避开板内 fullmesh 与出板 Clos 的直角走线 */
       var mx = (cx + tx) / 2, my = Math.min(cy, ty) - Math.max(24, Math.abs(tx - cx) * 0.16);
+      var isRead = kind === 'Read';
       var near = level === 'board', dd = 'M' + cx + ',' + cy + ' Q' + mx + ',' + my + ' ' + tx + ',' + ty;
-      /* 10.39（任务书 P1-9）：线型按传输语义分——RTP（板内，无连接）一条实线（is-near）；
-         CTP（出板，有排队）双线：同一弧度垂直偏移再画一根淡一档的 */
+      /* 10.40：CTP 双线仅 hasUrma；910/A2-A3 按 HCCL 集合通信边画单线（板内 is-near，出板单弧）
+         10.40.1：Read 用虚线区分 Write */
+      var useCtp = !!(prof9 && prof9.hasUrma) && !near;
+      var bnRemote = T.bottleneck && T.bottleneck.root === 'remote-wait';
       var path = el('path', {
-        'class': 'urma-link' + (near ? ' is-near' : '') + (T.bottleneck.stage === 'URMA' ? ' is-warn' : ''),
+        'class': 'urma-link' + (near ? ' is-near' : '') + (bnRemote ? ' is-warn' : '') + (isRead ? ' is-read' : ''),
         d: dd, 'data-peer': peer
       });
       path.appendChild(el('title', {}));
       path.firstChild.textContent = title;
       layer.appendChild(path);
-      if (!near) layer.appendChild(el('path', { 'class': 'urma-link is-ctp2' + (T.bottleneck.stage === 'URMA' ? ' is-warn' : ''), d: dd, style: 'transform:translateY(' + (2.2 * u) + 'px)' }));
-      layer.appendChild(el('circle', { 'class': 'urma-end' + (near ? ' is-near' : ''), cx: tx, cy: ty, r: (near ? 2.4 : 3.2) * u, 'data-peer': peer }));
+      if (useCtp && !isRead) layer.appendChild(el('path', { 'class': 'urma-link is-ctp2' + (bnRemote ? ' is-warn' : ''), d: dd, style: 'transform:translateY(' + (2.2 * u) + 'px)' }));
+      layer.appendChild(el('circle', { 'class': 'urma-end' + (near ? ' is-near' : '') + (isRead ? ' is-read' : ''), cx: tx, cy: ty, r: (near ? 2.4 : 3.2) * u, 'data-peer': peer }));
       /* 板层不再给每个对端挂「4.3 MB」：一排 8 颗格子本来就挤，字号再小也会压在 rank 号上，
          字节数与带宽都在悬停里（<title>）和右列卡里，画布上只留弧线本身 */
       if (opts.mode === 'board') return;
@@ -130,11 +134,19 @@
     var offBoard = [];
     if (opts.mode === 'board') {
       T.urma.ops.forEach(function (op) {
+        /* Atomic / Notify：无数据量，只在本卡端点旁打控制标记，不画粗数据弧 */
+        if (op.kind === 'Notify' || op.kind === 'Atomic') {
+          var mk = el('circle', { 'class': 'urma-ctrl', cx: cx + 10 * u, cy: cy - 10 * u, r: 3.2 * u, 'data-peer': op.peer_rank });
+          mk.appendChild(el('title', {}));
+          mk.firstChild.textContent = X(op.kind + ' · peer ' + op.peer_rank + ' · 端点控制（无数据弧）');
+          layer.appendChild(mk);
+          return;
+        }
         var q = opts.pos(op.peer_rank);
         if (!q) { offBoard.push(op); return; }
         arc(q.x + q.w / 2, q.y + q.h / 2, op.peer_rank, op.bytes, op.level, op.queue_us, fmtB(op.bytes),
           X(prof9 ? prof9.cross : 'URMA') + ' ' + op.kind + ' · rank ' + op.peer_rank + ' · ' + fmtB(op.bytes) + ' · ' + op.bw_gbs + ' GB/s'
-          + ' · 排队 ' + op.queue_us + ' µs\n' + op.level + ' 级链路 · ' + op.transport + ' · 配置拓扑（非实测路径）');
+          + ' · 排队 ' + op.queue_us + ' µs\n' + op.level + ' 级链路 · ' + op.transport + ' · 配置拓扑（非实测路径）', op.kind);
       });
       /* 10.39（任务书 P1-6）：跨出这块板的 peer 原来 push 进 offBoard 就丢了——板视图里 URMA 层
          只画得出「板内那几根」，读者会问「剩下的流量去哪了」。现在按目标 Board 聚合，沿画布下沿
@@ -149,18 +161,19 @@
           g9.bw = Math.min(g9.bw, op.bw_gbs);
         });
         obK.sort(function (a, b) { return a - b; });
-        var sy9 = vb.y + vb.height - 12 * u, my9 = sy9 - 26 * u;
+        /* 10.40：sy9 上移预留端牌高度，避免 plate 被下边界 Math.min 顶回上方压住 urma-end 圆点 */
+        var plateH = 19 * u, sy9 = vb.y + vb.height - plateH - 10 * u, my9 = sy9 - 26 * u;
         obK.forEach(function (bk, i9) {
           var grp = obG[bk], sx9 = vb.x + vb.width * (i9 + 1) / (obK.length + 1);
-          var pw = el('path', { 'class': 'urma-link urma-stub-l' + (T.bottleneck.stage === 'URMA' ? ' is-warn' : ''),
+          var pw = el('path', { 'class': 'urma-link urma-stub-l' + (T.bottleneck && T.bottleneck.root === 'remote-wait' ? ' is-warn' : ''),
             d: 'M' + cx + ',' + cy + ' V' + my9 + ' H' + sx9 + ' V' + sy9, 'data-peer': grp.peers[0] });
           pw.appendChild(el('title', {}));
-          pw.firstChild.textContent = X('URMA · ' + grp.peers.length + ' peer · ' + fmtB(grp.bytes) + ' · ' + grp.bw + ' GB/s'
+          pw.firstChild.textContent = X((prof9 ? prof9.cross : 'URMA') + ' · ' + grp.peers.length + ' peer · ' + fmtB(grp.bytes) + ' · ' + grp.bw + ' GB/s'
             + '\n出板 → 目标 Board ' + bk + ' · ' + grp.level + ' 级链路 · 配置拓扑（非实测路径）'
-            + (T.bottleneck.stage === 'URMA' ? '\n当前用例：远端 URMA 慢' : ''));
+            + (T.bottleneck && T.bottleneck.root === 'remote-wait' ? '\n当前用例：远端 ' + (prof9 ? prof9.cross : 'URMA') + ' 慢' : ''));
           layer.appendChild(pw);
           layer.appendChild(el('circle', { 'class': 'urma-end', cx: sx9, cy: sy9, r: 2.6 * u, 'data-peer': grp.peers[0] }));
-          var sp = plate(sx9, sy9 + 4 * u, ['Board ' + bk + ' · ' + grp.peers.length + ' peer · ' + fmtB(grp.bytes) + ' · ' + grp.level], 'urma-stub');
+          var sp = plate(sx9, sy9 + 6 * u, ['Board ' + bk + ' · ' + grp.peers.length + ' peer · ' + fmtB(grp.bytes) + ' · ' + grp.level], 'urma-stub');
           layer.lastChild.setAttribute('data-peer', grp.peers[0]);   // 桩也可点（plate 刚 append 的 g 就是 lastChild）
           var st = el('title', {}); st.textContent = pw.firstChild.textContent;
           layer.lastChild.insertBefore(st, layer.lastChild.firstChild);
@@ -168,12 +181,20 @@
         });
       }
     } else {
-      var groups = {}, order = [];
+      /* 10.40.1：集群视图同样过滤 Notify/Atomic，控制点画在本卡端牌旁；不混入 0 字节聚合 */
+      var groups = {}, order = [], ctrlN = 0;
       T.urma.ops.forEach(function (op) {
+        if (op.kind === 'Notify' || op.kind === 'Atomic') {
+          var mk2 = el('circle', { 'class': 'urma-ctrl', cx: cx + (10 + ctrlN * 8) * u, cy: cy - 10 * u, r: 3.2 * u, 'data-peer': op.peer_rank });
+          mk2.appendChild(el('title', {}));
+          mk2.firstChild.textContent = X(op.kind + ' · peer ' + op.peer_rank + ' · 端点控制（无数据弧）');
+          layer.appendChild(mk2); ctrlN++; return;
+        }
         var k = op.peer_board;
-        if (!groups[k]) { groups[k] = { board: k, peers: [], bytes: 0, bw: op.bw_gbs, level: op.level, queue: 0 }; order.push(k); }
+        if (!groups[k]) { groups[k] = { board: k, peers: [], bytes: 0, bw: op.bw_gbs, level: op.level, queue: 0, kind: op.kind }; order.push(k); }
         var g = groups[k]; g.peers.push(op.peer_rank); g.bytes += op.bytes; g.queue += op.queue_us;
         g.bw = Math.min(g.bw, op.bw_gbs);
+        if (op.kind === 'Read') g.kind = 'Read';
       });
       order.sort(function (a, b) { return a - b; });
       order.forEach(function (bk) {
@@ -183,9 +204,9 @@
         var y1 = Math.min.apply(null, pts.map(function (q) { return q.y; })), y2 = Math.max.apply(null, pts.map(function (q) { return q.y + q.h; }));
         arc((x1 + x2) / 2, (y1 + y2) / 2, grp.peers[0], grp.bytes, grp.level, grp.queue / grp.peers.length,
           (opts.mode === 'board' ? 'B' + bk + ' · ' + fmtB(grp.bytes) : 'B' + bk + ' · ' + fmtB(grp.bytes)),
-          X('URMA · ' + grp.peers.length + ' peer · ' + fmtB(grp.bytes) + ' · ' + grp.bw + ' GB/s · 平均排队 '
+          X((prof9 ? prof9.cross : 'URMA') + ' · ' + grp.kind + ' · ' + grp.peers.length + ' peer · ' + fmtB(grp.bytes) + ' · ' + grp.bw + ' GB/s · 平均排队 '
           + Math.round(grp.queue / grp.peers.length) + ' µs\n目标 Board ' + bk + ' · ' + grp.level + ' 级链路 · 配置拓扑（非实测路径）'
-          + (T.bottleneck.stage === 'URMA' ? '\n当前用例：远端 URMA 慢' : '')));
+          + (T.bottleneck && T.bottleneck.root === 'remote-wait' ? '\n当前用例：远端 ' + (prof9 ? prof9.cross : 'URMA') + ' 慢' : '')), grp.kind);
       });
     }
 
