@@ -10370,6 +10370,105 @@ html, body { height: 100%; }
 .md-diff-line--del { background: color-mix(in srgb, var(--color-error) 10%, transparent); }
 .md-diff-line--del code { color: var(--color-error); }
 
+/* ==================== 排版、字号与信息密度收敛 ==================== */
+/* 覆盖 harmony 模式偏大的默认控件字号，统一为三档：13px 标题 / 12px 正文控件 / 11px 辅助信息 */
+#pane-model,
+#pane-trace,
+#pane-diff,
+#pane-agent,
+#pane-perf,
+#pane-verify { font-size: 12px; line-height: 18px; }
+#pane-model .de-toolbar__title,
+#pane-model .de-nav__item { font-size: 12px; }
+#pane-model .de-nav__item { height: 30px; min-height: 30px; }
+#pane-model .de-button,
+#pane-model .de-chip,
+#pane-model .de-select select { font-size: 12px !important; }
+#pane-model .de-toolbar__title { font-size: 13px; font-weight: 600; }
+#pane-model .md-nav-meta { font-size: 11px; }
+#pane-model .md-pane-bar,
+#pane-trace .md-pane-bar,
+#pane-diff .md-pane-bar,
+#pane-agent .md-pane-bar,
+#pane-perf .md-pane-bar,
+#pane-verify .md-pane-bar { min-height: 36px !important; height: 36px; gap: 4px !important; }
+#pane-model .md-pane-bar .de-segmented__item,
+#pane-model .md-pane-bar #session-ctrl .de-chip,
+#pane-model .md-pane-bar #metric-select select,
+#pane-model .md-pane-bar #nan-btn,
+#pane-model .md-pane-bar #model-btn,
+.nx-app #pane-model #run-btn.de-button--primary { font-size: 12px !important; }
+#pane-model .md-pane-bar #session-ctrl .de-chip { padding: 0 7px !important; }
+#pane-model #metric-select { width: 102px !important; }
+#pane-model .md-schemebar { gap: 6px; padding: 3px 10px; min-height: 32px; font-size: 12px; }
+#pane-model .md-schemebar .de-select { background: var(--nx-s3); border-radius: 6px; height: 24px; padding-left: 6px; }
+#pane-model .md-schemebar select { font-size: 12px !important; padding-right: 20px !important; height: 24px !important; min-height: 24px !important; }
+#pane-model .de-nav__item.md-sp { height: auto; min-height: 44px; padding-top: 5px; padding-bottom: 5px; }
+
+/* 左侧同步点列表：收窄列宽，单行分组头，弱化重复路径 */
+.md-nav-col { width: 238px; flex-basis: 238px; }
+.md-sp-colhead { padding: 5px 12px 4px; font-size: 11px; font-weight: 600; color: var(--text-secondary); }
+.md-legend { padding: 0 12px 5px; gap: 10px; font-size: 11px; color: var(--text-tertiary); }
+.md-mod-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 9px 12px 3px; font-size: 12px; opacity: 1; white-space: nowrap; }
+.md-mod-head__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--text-secondary); font-weight: 600; }
+.md-mod-head__line { flex: none; font-family: var(--font-mono); font-size: 11px; color: var(--text-tertiary); }
+.md-sp .md-sp__a { font-size: 12px; font-weight: 500; }
+.md-sp .md-sp__b { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.md-sp .md-nav-meta { font-size: 11px; margin-top: 3px; }
+.md-expand-all { display: block; width: 100%; height: 26px; border: 0; border-radius: 6px; background: transparent; color: var(--text-secondary); font: inherit; font-size: 12px; cursor: pointer; }
+.md-expand-all:hover { background: var(--surface-hover); color: var(--text-primary); }
+
+/* 中间算子图：去掉冗余标题，紧凑悬浮图例 */
+.md-graph-floatbar { justify-content: flex-end; gap: 4px; padding: 4px 8px; min-height: 34px; }
+.md-graph-floatbar::before { content: none; }
+.md-graph-floatbar .de-segmented__item { font-size: 12px !important; padding: 0 8px !important; }
+.md-graph-floatbar .md-graph-tools .de-button { font-size: 12px; padding: 0 6px; height: 22px; }
+.md-graph-floatbar .md-graph-tools .de-icon-button { width: 22px; height: 22px; }
+.md-graph-legend { left: 10px; bottom: auto; top: 6px; transform: none; max-width: calc(100% - 20px); gap: 12px; padding: 3px 8px; border: 0; background: transparent; backdrop-filter: none; font-size: 11px; color: var(--text-tertiary); }
+.md-gl-pill { background: var(--text-tertiary); }
+.md-gl-rect { border-color: var(--text-tertiary); }
+#src-pane { flex-basis: 184px; }
+.md-src-bar { min-height: 30px; padding: 0 12px; }
+.md-src-tab { font-size: 12px; }
+.md-src-tab--sub { font-size: 12px; }
+
+/* 右侧 Inspector：前置张量清单，紧凑行布局 */
+.md-inspector-col { width: 282px; flex-basis: 282px; padding-bottom: 12px; }
+.md-inspector-col .md-sec { padding: 10px 12px; }
+.md-insp-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+.md-insp-head h4 { margin: 0; font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--text-primary); }
+.md-lv-pill { flex: none; padding: 1px 7px; border-radius: 999px; font-family: var(--font-mono); font-size: 11px; line-height: 16px; font-variant-numeric: tabular-nums; }
+.md-lv-pill[data-lv="bad"] { color: var(--color-error); background: color-mix(in srgb, var(--color-error) 12%, transparent); }
+.md-lv-pill[data-lv="mid"] { color: var(--color-warning); background: color-mix(in srgb, var(--color-warning) 14%, transparent); }
+.md-lv-pill[data-lv="ok"] { color: var(--color-success); background: color-mix(in srgb, var(--color-success) 12%, transparent); }
+.md-op-desc { margin: 0 0 8px; font-size: 12px; line-height: 1.5; color: var(--text-secondary); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.md-kv { grid-template-columns: 44px minmax(0, 1fr); gap: 3px 8px; font-size: 12px; line-height: 18px; }
+.md-kv code, .md-attrs dd { font-size: 11px; }
+.md-attrs dt { font-size: 11px; }
+.md-tlist { gap: 4px; }
+.md-titem { padding: 5px 8px; background: var(--surface-field); display: flex; flex-direction: column; gap: 2px; }
+.md-titem__row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; min-width: 0; }
+.md-titem__role { font-size: 11px; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.md-titem__row code { font-family: var(--font-mono); font-size: 11px; color: var(--text-primary); white-space: nowrap; }
+.md-titem__row em { font-style: normal; font-family: var(--font-mono); font-size: 11px; color: var(--text-tertiary); white-space: nowrap; }
+.md-titem__row .md-tensor-source { margin-top: 0; font-size: 11px; }
+.md-tensor-source { margin-top: 2px; font-size: 11px; }
+.md-metric { gap: 2px 8px; font-size: 12px; line-height: 18px; }
+.md-ai { padding: 8px 10px; font-size: 12px; line-height: 18px; }
+
+@media (max-width: 1400px) {
+  .md-nav-col { width: 224px; flex-basis: 224px; }
+  .md-inspector-col { width: 264px; flex-basis: 264px; }
+}
+
+/* 能力链路窄宽保护：防止标题与按钮重叠折行 */
+#pane-trace .md-pane-bar-title { flex: none; }
+#pane-trace #cap-summary { flex: 0 1 auto; min-width: 0; }
+#pane-trace .md-pane-bar .de-button { flex: none; white-space: nowrap; }
+@container nxpane (max-width: 780px) {
+  #pane-trace #cap-summary { display: none !important; }
+}
+
 .md-hide { display: none !important; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 
@@ -10680,12 +10779,12 @@ html, body { height: 100%; }
                   <span class="md-pane-bar-title">ReceiptOCR</span>
                   <span class="de-tag de-tag--danger" id="p0-badge">4 P0</span>
                   <div class="de-segmented" role="tablist" aria-label="工作模式" style="flex:none">
-                    <button type="button" class="de-segmented__item" aria-selected="true" data-wmode="compare">比对 A⇆B</button>
-                    <button type="button" class="de-segmented__item" aria-selected="false" data-wmode="inspect">结构 · 单跑</button>
+                    <button type="button" class="de-segmented__item" aria-selected="true" data-wmode="compare" title="逐算子比对参考与配置">比对</button>
+                    <button type="button" class="de-segmented__item" aria-selected="false" data-wmode="inspect" title="单跑结构与张量统计">单跑</button>
                   </div>
-                  <div class="md-row md-session" id="session-ctrl" style="gap:4px;flex:none">
-                    <button type="button" class="de-chip" aria-pressed="true" data-session="ref">对照参考</button>
-                    <button type="button" class="de-chip" aria-pressed="false" data-session="cfg">对照配置</button>
+                  <div class="md-row md-session" id="session-ctrl" style="gap:2px;flex:none">
+                    <button type="button" class="de-chip" aria-pressed="true" data-session="ref" title="对照参考运行">参考</button>
+                    <button type="button" class="de-chip" aria-pressed="false" data-session="cfg" title="对照配置运行">配置</button>
                   </div>
                   <span class="de-toolbar__spacer"></span>
                   <span class="de-select" id="metric-select" style="width:112px;flex:none"><select id="metric" aria-label="比对指标">
@@ -10725,7 +10824,6 @@ html, body { height: 100%; }
 
                 <div class="md-cmp-wrap">
                   <div class="md-schemebar" aria-label="执行方案">
-                    <span class="md-scheme-label">方案</span>
                     <span class="de-select"><select id="spec-device" aria-label="设备与计算单元">
                       <option value="mate80-npu">Mate 80 Pro · NPU</option>
                       <option value="mate80-cpu">Mate 80 Pro · CPU</option>
@@ -10733,12 +10831,12 @@ html, body { height: 100%; }
                       <option value="any">Any Device（未特化）</option>
                     </select></span>
                     <span class="de-select"><select id="spec-graph" aria-label="图可视化状态">
-                      <option value="spec">特化后 Specialized</option>
-                      <option value="unspec">未特化 Unspecialized</option>
+                      <option value="spec">已特化</option>
+                      <option value="unspec">未特化</option>
                     </select></span>
-                    <span class="de-select"><select id="spec-fn" aria-label="推理函数"><option>main (recognize)</option></select></span>
+                    <span class="de-select"><select id="spec-fn" aria-label="推理函数"><option>main</option></select></span>
                     <span class="de-select"><select id="spec-input" aria-label="输入张量源">
-                      <option value="captured">已捕获真机样本 · 10:42:07</option>
+                      <option value="captured">真机样本 10:42:07</option>
                       <option value="zeros">zeros</option><option value="ones">ones</option><option value="random">random</option><option value="npy">receipt_104207.npy</option>
                     </select></span>
                     <span class="md-sub" id="scheme-note" style="margin-left:auto;flex:none"></span>
@@ -10755,14 +10853,14 @@ html, body { height: 100%; }
                     </div>
                     <div id="cmp-nav-ctrl" class="md-nav-filters">
                       <div class="md-row" style="gap:4px;justify-content:space-between">
-                        <div class="md-row" style="gap:4px">
-                          <button type="button" class="de-chip" aria-pressed="false" data-sort="sim">按相似度</button>
-                          <button type="button" class="de-chip" aria-pressed="true" data-sort="op">按执行顺序</button>
-                        </div>
-                        <div class="md-row" style="gap:4px">
+                        <div class="md-row" style="gap:2px">
                           <button type="button" class="de-chip" aria-pressed="true" data-filter="all" title="全部同步点">全部</button>
                           <button type="button" class="de-chip" aria-pressed="false" data-filter="bad" title="仅异常">异常</button>
                           <button type="button" class="de-chip" aria-pressed="false" data-filter="cpu" title="CPU 回落">CPU</button>
+                        </div>
+                        <div class="md-row" style="gap:2px">
+                          <button type="button" class="de-chip" aria-pressed="false" data-sort="sim" title="按相似度从低到高">相似度</button>
+                          <button type="button" class="de-chip" aria-pressed="true" data-sort="op" title="按执行顺序">顺序</button>
                         </div>
                       </div>
                     </div>
@@ -10790,8 +10888,8 @@ html, body { height: 100%; }
                           <button type="button" class="de-segmented__item" aria-selected="false" data-cmode="time">耗时热力</button>
                         </div>
                         <div class="md-graph-tools">
-                          <button type="button" class="de-button de-button--quiet de-button--s" data-gact="trace" aria-pressed="false">上游溯源</button>
-                          <button type="button" class="de-button de-button--quiet de-button--s" data-gact="all">展开全部</button>
+                          <button type="button" class="de-button de-button--quiet de-button--s" data-gact="trace" aria-pressed="false" title="高亮选中算子的上游根因路径">溯源</button>
+                          <button type="button" class="de-button de-button--quiet de-button--s" data-gact="all" title="展开 / 收起全部算子">展开</button>
                           <span class="md-graph-sep"></span>
                           <button type="button" class="de-icon-button de-icon-button--s" data-gact="out" aria-label="缩小" title="缩小"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-minus"/></svg></button>
                           <span class="md-graph-zoom" data-zoom-readout>100%</span>
@@ -10802,11 +10900,10 @@ html, body { height: 100%; }
                       <div class="md-graph md-opgraph-host" id="graph" role="application" aria-label="ReceiptOCR 算子图"></div>
                       <div class="md-graph-toast" id="graph-toast" hidden></div>
                       <div class="md-graph-legend" aria-hidden="true">
-                        <i><span class="md-gl-pill"></span>Op / Module</i>
-                        <i><span class="md-gl-rect"></span>Tensor / Weight / State</i>
+                        <i><span class="md-gl-pill"></span>算子</i>
+                        <i><span class="md-gl-rect"></span>张量 / 权重</i>
                         <i><span class="md-gl-line"></span>数据流</i>
-                        <i><span class="md-gl-dash"></span>残差 / 跳连</i>
-                        <i><span class="md-dot" data-lv="bad"></span>P0 误差聚集</i>
+                        <i><span class="md-gl-dash"></span>跳连</i>
                       </div>
                     </div>
                     <div class="de-splitter de-splitter--h" id="graph-splitter" role="separator" aria-orientation="horizontal" aria-label="调整算子图与源码区高度" style="cursor:row-resize"></div>
@@ -10815,7 +10912,7 @@ html, body { height: 100%; }
                         <button type="button" class="md-src-tab" aria-pressed="true" data-code="py"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-file"/></svg><strong>receipt_ocr.py</strong></button>
                         <span class="md-sub" id="src-crumb" style="max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span>
                         <span class="de-toolbar__spacer"></span>
-                        <button type="button" class="md-src-tab md-src-tab--sub" aria-pressed="false" data-code="ets">调用处 · ReceiptScanPage.ets</button>
+                        <button type="button" class="md-src-tab md-src-tab--sub" aria-pressed="false" data-code="ets" title="查看 ArKTS 调用处">ReceiptScanPage.ets</button>
                       </div>
                       <div class="de-code-editor" id="src-code" style="flex:1;padding:4px 0"></div>
                     </section>
@@ -10835,7 +10932,7 @@ html, body { height: 100%; }
                   <button type="button" class="md-sum-btn" id="cap-summary" data-bview="events" title="查看推理事件与耗时">ReceiptOCR · NPU · P50 38 ms · 2 次结果被改</button>
                   <span class="de-toolbar__spacer"></span>
                   <button type="button" class="de-button de-button--secondary de-button--s" data-cap-aside-toggle title="本次推理现场">现场</button>
-                  <button type="button" class="de-button de-button--primary de-button--s" data-switch-tab="pane-model"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-hierarchy"/></svg> 带着输入打开算子比对</button>
+                  <button type="button" class="de-button de-button--primary de-button--s" data-switch-tab="pane-model" title="带着输入打开算子比对"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-hierarchy"/></svg> 打开算子比对</button>
                 </div>
                 <div class="md-pane-body">
                   <div class="md-pane-main">
@@ -14911,10 +15008,10 @@ html, body { height: 100%; }
   var CX = 480, LX = 130, RX = 830, STAGE_W = 960;
   var OP_W = 236, OP_H = 46;
   var TENSOR_W = 196, TENSOR_H = 38;
-  var RANK_STEP = 82;
-  var CLUSTER_TOP = 44;
-  var CLUSTER_BOTTOM = 24;
-  var BAND_GAP = 36;
+  var RANK_STEP = 74;
+  var CLUSTER_TOP = 38;
+  var CLUSTER_BOTTOM = 18;
+  var BAND_GAP = 28;
 
   var SEMANTIC = {
     Conv: 'sem:linear', Conv2d: 'sem:linear', FusedConvBNAct: 'sem:linear', Add: 'sem:act',
@@ -15082,7 +15179,7 @@ html, body { height: 100%; }
       yNext = yBb + 46 + BAND_GAP;
     } else {
       var bbTop = yBb;
-      var pagerPad = 104;
+      var pagerPad = 92;
       var winY = bbTop + pagerPad + 23;
       var ropeY = winY + RANK_STEP;
       var sdpaY = ropeY + RANK_STEP;
@@ -15397,9 +15494,9 @@ html, body { height: 100%; }
     if (!state.controller || !state.graph) return;
     var r = state.mount.getBoundingClientRect();
     if (!r.width || !r.height) return;
-    var widthZoom = (r.width - 32) / state.graph.width;
-    var heightZoom = (r.height - 32) / state.graph.height;
-    var narrow = r.width < 700;
+    var widthZoom = (r.width - 24) / state.graph.width;
+    var heightZoom = (r.height - 20) / state.graph.height;
+    var narrow = r.width < 520;
     var zoom = narrow
       ? Math.max(0.62, Math.min(1.0, heightZoom))
       : Math.max(0.42, Math.min(1.0, widthZoom, heightZoom));
@@ -16587,7 +16684,7 @@ html, body { height: 100%; }
   };
   var OP_DESCRIPTION = {
     Sdpa:'Scaled Dot Product Attention 对 query、key、value 执行缩放点积注意力，并输出每个 attention head 的加权结果。',
-    Concat:'沿 axis 按输入顺序拼接张量。除拼接维度外，其余维度的形状必须一致；本算子的 4 个输入均为 1×200×128，输出为 1×200×512。',
+    Concat:'沿 axis 按输入顺序拼接张量，其余维度形状需一致。本算子将 4 个 1×200×128 输入拼接为 1×200×512。',
     Reshape:'将输入张量重排为目标形状，保持元素数量不变。动态维度可从未特化输入推断；目标设备不支持时回落 CPU。',
     Pad:'按指定维度在输入张量边缘填充常量值，不改变原有元素的相对顺序。',
     Conv:'对输入特征图执行卷积。权重采用 int8 per-channel 量化，激活值保留浮点计算。',
@@ -16626,7 +16723,7 @@ html, body { height: 100%; }
 
   function renderLegend(){
     var t = METRIC[metric].thresh;
-    $('sp-legend').innerHTML = '<i><span class="md-dot" data-lv="ok"></span>'+t.ok+'</i><i><span class="md-dot" data-lv="mid"></span>'+t.mid+'</i><i><span class="md-dot" data-lv="bad"></span>'+t.bad+'</i><span class="md-sub">随当前指标着色</span>';
+    $('sp-legend').innerHTML = '<i title="相似度 ≥ 35 dB"><span class="md-dot" data-lv="ok"></span>≥35</i><i title="相似度 25–35 dB"><span class="md-dot" data-lv="mid"></span>25–35</i><i title="相似度 < 25 dB"><span class="md-dot" data-lv="bad"></span>&lt;25 dB</i>';
   }
   function renderScheme(){
     $('scheme-note').textContent = spec.mixed ? 'fp16+int8 · 最差 31.6 dB' : '';
@@ -16643,8 +16740,8 @@ html, body { height: 100%; }
   }
   function rowHTML(s){
     var bName = session==='cfg' ? (s.kind+' '+s.id+' · CPU') : s.name;
-    return '<button type="button" class="de-nav__item md-sp" data-sp="'+s.i+'"'+(s.i===selSp && !fusedSel?' aria-current="page"':'')+' style="padding-left:18px">'+
-      '<i class="md-dot" data-lv="'+lv(s)+'"></i><span class="de-nav__text"><span class="md-sp__a">'+esc(s.op)+'</span><span class="md-sp__b">'+esc(bName)+'</span></span><i class="md-nav-meta">'+fmt(s)+'</i></button>';
+    return '<button type="button" class="de-nav__item md-sp" data-sp="'+s.i+'"'+(s.i===selSp && !fusedSel?' aria-current="page"':'')+' style="padding-left:12px">'+
+      '<i class="md-dot" data-lv="'+lv(s)+'"></i><span class="de-nav__text"><span class="md-sp__a">'+esc(s.op)+'</span><span class="md-sp__b" title="'+esc(bName)+'">'+esc(bName)+'</span></span><i class="md-nav-meta">'+fmt(s)+'</i></button>';
   }
   function renderModTree(){
     var groups = [
@@ -16672,11 +16769,11 @@ html, body { height: 100%; }
       $('sp-count').textContent = String(list.length);
       var html = '', last = null;
       list.forEach(function(s){
-        if (sortBy==='op' && s.mod!==last){ last = s.mod; html += '<div class="md-mod-head"><span class="md-mono">'+esc(s.mod)+'</span> <span class="md-sub">receipt_ocr.py:'+MOD_LINE(s.path[s.path.length-1])+'</span></div>'; }
+        if (sortBy==='op' && s.mod!==last){ last = s.mod; html += '<div class="md-mod-head"><span class="md-mod-head__name" title="'+esc(s.path.join(' › '))+'">'+esc(s.mod)+'</span><span class="md-mod-head__line" title="receipt_ocr.py:'+MOD_LINE(s.path[s.path.length-1])+'">L'+MOD_LINE(s.path[s.path.length-1])+'</span></div>'; }
         html += rowHTML(s);
       });
       if (!html) html = '<p class="md-sub" style="padding:10px">没有匹配的同步点。</p>';
-      if (spFilter==='all' && !spQuery) html += '<div style="padding:8px 10px"><button type="button" class="de-button de-button--secondary de-button--s" id="sp-expand">'+(showAllSp?'只看重点 '+RAW.length+' 个':'展开其余 '+(SPS.length-RAW.length)+' 个同步点')+'</button></div>';
+      if (spFilter==='all' && !spQuery) html += '<div style="padding:4px 8px 10px"><button type="button" class="md-expand-all" id="sp-expand">'+(showAllSp?'收起，只看重点 '+RAW.length+' 个':'展开其余 '+(SPS.length-RAW.length)+' 个同步点')+'</button></div>';
       $('sp-list').innerHTML = html;
     } else {
       $('sp-count').textContent = '112 ops';
@@ -16761,7 +16858,7 @@ html, body { height: 100%; }
     var s = SPS[selSp], crumb = $('src-crumb'), code = $('src-code');
     if (srcMode==='py'){
       var sn = SNIP[s.snip];
-      crumb.textContent = '… › ' + s.path.slice(-3).join(' › ') + ' · receipt_ocr.py:' + s.line;
+      crumb.textContent = s.path.slice(-3).join(' › ') + ' · L' + s.line;
       code.innerHTML = sn.lines.map(function(r){
         var on = r[0]===s.line;
         var same = SPS.filter(function(x){ return x.line===r[0] && x.snip===s.snip && x.featured; });
@@ -16789,13 +16886,13 @@ html, body { height: 100%; }
   }
   function tensorListHtml(s){
     var ins = s.io.ins.map(function(x,k){
-      var role = (s.kind==='Sdpa' && k>0) ? 'Input / Cache' : 'Input';
+      var role = (s.kind==='Sdpa' && k>0) ? 'Cache' : 'Input';
       var src = SPS[Math.max(0, s.i - 1 - k)];
-      return '<div class="md-titem"><header><span>'+role+' · Values'+k+'</span><span class="md-sub">'+x.size+'</span></header><code>'+x.shape+'</code>'+
-        '<br><button type="button" class="md-tensor-source" data-goto-sp="'+src.i+'">'+esc(src.kind)+' ['+esc(src.id.toLowerCase())+'] (Result) · 定位</button></div>';
+      return '<div class="md-titem"><div class="md-titem__row"><span class="md-titem__role">'+role+' · Values'+k+'</span><em>'+x.size+'</em></div>'+
+        '<div class="md-titem__row"><code>'+x.shape+'</code><button type="button" class="md-tensor-source" data-goto-sp="'+src.i+'" title="跳转到来源算子">← '+esc(src.kind)+' '+esc(src.id.toLowerCase())+'</button></div></div>';
     }).join('');
-    var weight = (s.kind==='Conv' || s.kind==='Pad') ? '<div class="md-titem"><header><span>Weight · '+esc(s.name)+'.weight</span><span class="md-sub">int8</span></header><code>3×3×128×128</code> <span class="md-sub">· 144 KB（per-channel scale fp16）</span></div>' : '';
-    return '<div class="md-sec"><h4>张量清单（Inputs / Weight / Output）</h4><div class="md-tlist">'+ins+weight+'<div class="md-titem"><header><span>Output · Result</span><span class="md-sub">float32</span></header><code>'+s.io.out.shape+'</code> <span class="md-sub">· '+s.io.out.size+'</span></div></div></div>';
+    var weight = (s.kind==='Conv' || s.kind==='Pad') ? '<div class="md-titem"><div class="md-titem__row"><span class="md-titem__role">Weight · '+esc(s.name)+'</span><em>144 KB</em></div><div class="md-titem__row"><code>3×3×128×128 int8</code></div></div>' : '';
+    return '<div class="md-sec"><h4>张量清单</h4><div class="md-tlist">'+ins+weight+'<div class="md-titem"><div class="md-titem__row"><span class="md-titem__role">Output · Result</span><em>'+s.io.out.size+'</em></div><div class="md-titem__row"><code>'+s.io.out.shape+'</code></div></div></div></div>';
   }
   function renderInspector(){
     var s = SPS[selSp]; if (!s) return;
@@ -16809,10 +16906,12 @@ html, body { height: 100%; }
         '<div class="md-row" style="margin-top:8px"><button type="button" class="de-button de-button--primary de-button--s" data-goto-sp="'+SPS.filter(function(x){return x.id==='0x203D';})[0].i+'">查看下游 Concat 0x203D</button></div></div>';
     } else {
       var pairB = session==='cfg' ? (s.kind+' '+s.id+' · CPU') : s.name, cpu = isCpuFallback(s);
-      h += '<div class="md-sec"><h4>'+esc(s.op)+'</h4><p class="md-op-desc">'+esc(OP_DESCRIPTION[s.kind] || OP_DESCRIPTION.default)+'</p><dl class="md-kv">'+
+      var curLv = lv(s), curTxt = hasNaN(s) ? 'NaN' : (workMode==='compare' ? fmt(s) : latencyText(s));
+      h += '<div class="md-sec"><div class="md-insp-head"><h4>'+esc(s.op)+'</h4><span class="md-lv-pill" data-lv="'+curLv+'">'+esc(curTxt)+'</span></div><p class="md-op-desc">'+esc(OP_DESCRIPTION[s.kind] || OP_DESCRIPTION.default)+'</p><dl class="md-kv">'+
         (workMode==='compare' ? '<dt>同步点</dt><dd class="md-mono">A '+esc(s.op)+' ↔ B '+esc(pairB)+'</dd>' : '<dt>运行</dt><dd>'+(spec.specialized?'单次真机执行 · Specialized':'未特化逻辑图 · 未执行')+'</dd>')+
         '<dt>精度</dt><dd>'+((spec.mixed && MIXED_PSNR[s.id]) ? '<span style="color:var(--color-success)">fp16（混合精度已复跑）</span>' : 'int8 · '+(cpu?'<span style="color:var(--color-warning)">CPU 回落</span>':'NPU'))+'</dd>'+
-        '<dt>耗时</dt><dd class="md-mono">'+latencyText(s)+'</dd><dt>模块</dt><dd class="md-mono">'+esc(s.path.join(' › '))+'</dd><dt>源码</dt><dd class="md-mono">receipt_ocr.py:'+s.line+'</dd></dl></div>'+
+        '<dt>耗时</dt><dd class="md-mono">'+latencyText(s)+'</dd><dt>模块</dt><dd>'+esc(s.path.join(' › '))+'</dd><dt>源码</dt><dd class="md-mono">receipt_ocr.py:'+s.line+'</dd></dl></div>'+
+        tensorListHtml(s)+
         '<div class="md-sec"><h4>Attributes</h4><dl class="md-attrs"><dt>kind</dt><dd>'+esc(s.kind)+'</dd><dt>params</dt><dd>'+esc(OP_ATTRS[s.kind]||'layout=NWHC · dtype=float32')+'</dd></dl></div>';
       var analysisHtml = '';
       if (workMode==='compare'){
@@ -16821,12 +16920,12 @@ html, body { height: 100%; }
             var v=metricVal(s,k), lvl=METRIC[k].good(v);
             if (hasNaN(s)) return '<span'+(k===metric?' data-cur="true"':'')+'>'+METRIC[k].label+'</span><span data-lv="bad">NaN</span>';
             return '<span'+(k===metric?' data-cur="true"':'')+'>'+METRIC[k].label+'</span><span data-lv="'+lvl+'"'+(k===metric?' data-cur="true"':'')+'>'+(k==='psnr'?Number(v).toFixed(1)+' dB':v)+'</span>';
-          }).join('')+'</div><p class="md-sub" style="margin:6px 0 0">颜色随各指标自身阈值（metric-aware），与左侧圆点一致。</p></div>';
+          }).join('')+'</div></div>';
       } else {
         var st = tensorStats(s);
         analysisHtml += '<div class="md-sec"><h4>单次运行 · 输出统计</h4><div class="md-metric"><span>Min / Max</span><span class="md-mono">'+st.min+' / '+st.max+'</span><span>Mean / Std</span><span class="md-mono">'+st.mean+' / '+st.std+'</span><span>零值率</span><span class="md-mono">'+st.zero+'</span><span>NaN / Inf</span><span data-lv="'+(st.nan==='0'?'ok':'bad')+'">'+st.nan+' / 0</span></div></div>';
       }
-      h += tensorListHtml(s)+'<div class="md-sec"><h4>张量预览 · Result</h4>'+tensorBlock(s)+'</div>'+analysisHtml;
+      h += '<div class="md-sec"><h4>张量预览 · Result</h4>'+tensorBlock(s)+'</div>'+analysisHtml;
     }
     if (workMode==='compare'){
       if (!spec.mixed){

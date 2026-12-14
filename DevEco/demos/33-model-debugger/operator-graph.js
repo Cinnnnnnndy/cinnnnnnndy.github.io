@@ -10,10 +10,10 @@
   var CX = 480, LX = 130, RX = 830, STAGE_W = 960;
   var OP_W = 236, OP_H = 46;
   var TENSOR_W = 196, TENSOR_H = 38;
-  var RANK_STEP = 82;
-  var CLUSTER_TOP = 44;
-  var CLUSTER_BOTTOM = 24;
-  var BAND_GAP = 36;
+  var RANK_STEP = 74;
+  var CLUSTER_TOP = 38;
+  var CLUSTER_BOTTOM = 18;
+  var BAND_GAP = 28;
 
   var SEMANTIC = {
     Conv: 'sem:linear', Conv2d: 'sem:linear', FusedConvBNAct: 'sem:linear', Add: 'sem:act',
@@ -181,7 +181,7 @@
       yNext = yBb + 46 + BAND_GAP;
     } else {
       var bbTop = yBb;
-      var pagerPad = 104;
+      var pagerPad = 92;
       var winY = bbTop + pagerPad + 23;
       var ropeY = winY + RANK_STEP;
       var sdpaY = ropeY + RANK_STEP;
@@ -496,9 +496,9 @@
     if (!state.controller || !state.graph) return;
     var r = state.mount.getBoundingClientRect();
     if (!r.width || !r.height) return;
-    var widthZoom = (r.width - 32) / state.graph.width;
-    var heightZoom = (r.height - 32) / state.graph.height;
-    var narrow = r.width < 700;
+    var widthZoom = (r.width - 24) / state.graph.width;
+    var heightZoom = (r.height - 20) / state.graph.height;
+    var narrow = r.width < 520;
     var zoom = narrow
       ? Math.max(0.62, Math.min(1.0, heightZoom))
       : Math.max(0.42, Math.min(1.0, widthZoom, heightZoom));
