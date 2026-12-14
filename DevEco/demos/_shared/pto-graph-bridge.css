@@ -1,0 +1,299 @@
+/* PTO model-graphviz / capsule / pass-ir → DevEco HDesign 2.0 Token 桥接层
+ * 作用域严格限定在 .md-opgraph-host 内，不污染外部 .de-* 组件。
+ */
+.md-opgraph-host {
+  --background: var(--surface-editor);
+  --background-elevated: var(--surface-window);
+  --surface-1: var(--surface-window);
+  --surface-2: var(--surface-sidebar);
+  --surface-3: var(--surface-hover);
+  --surface-4: var(--surface-selected);
+  --panel-shell-bg: var(--surface-window);
+  --foreground: var(--text-primary);
+  --foreground-secondary: var(--text-secondary);
+  --foreground-muted: var(--text-tertiary);
+  --foreground-disabled: var(--text-disabled);
+  --border-subtle: var(--line);
+  --border-default: var(--line);
+  --border-strong: color-mix(in srgb, var(--text-tertiary) 48%, var(--line));
+  --state-focus: var(--surface-hover);
+  --state-muted: var(--surface-sidebar);
+  --state-selected: var(--surface-selected);
+  --success: var(--color-success);
+  --warning: var(--color-warning);
+  --danger: var(--color-error);
+  --accent: var(--text-link);
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 999px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --font-sans: var(--font-ui);
+  --font-size-body-md: 13px;
+  --font-size-label-sm: 11px;
+  --font-size-title-sm: 14px;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --text-display: 700 20px/1.2 var(--font-ui);
+  --text-body-sm: 400 12px/1.5 var(--font-ui);
+  --text-label: 600 11px/1.3 var(--font-ui);
+  --text-mono: 500 12px/1.4 var(--font-mono);
+  --type-display: var(--text-display);
+  --type-body-sm: var(--text-body-sm);
+  --type-label: var(--text-label);
+  --type-mono: var(--text-mono);
+  --tag-padding-x: 8px;
+  --tag-radius: 999px;
+  --comp-tag-bg: var(--surface-tag);
+  --comp-tag-border: var(--line);
+  --comp-tag-fg: var(--text-secondary);
+  --highlight-copy-blue-300: var(--text-link);
+  --highlight-copy-blue-700: var(--text-link);
+  --highlight-l0a-violet-300: var(--de-ai-violet);
+  --highlight-l0a-violet-700: var(--de-ai-violet);
+  --shadow-md: none;
+  --shadow-lg: none;
+  --z-overlay: 8;
+  --duration-fast: 120ms;
+  --easing-default: ease;
+
+  --model-graphviz-stage-bg: var(--surface-editor);
+  --model-graphviz-line: color-mix(in srgb, var(--text-primary) 62%, transparent);
+  --model-graphviz-line-soft: color-mix(in srgb, var(--text-secondary) 42%, transparent);
+  --model-graphviz-node-label: #FFFFFF;
+  --model-graphviz-node-type: rgba(255, 255, 255, 0.74);
+  --model-graphviz-cluster-label: var(--text-secondary);
+  --model-graphviz-toggle-bg: var(--surface-primary);
+  --model-graphviz-toggle-border: var(--surface-primary);
+  --model-graphviz-toggle-icon: var(--text-on-primary);
+  --model-graphviz-tensor-fill: color-mix(in srgb, var(--surface-sidebar) 82%, var(--text-tertiary));
+  --model-graphviz-tensor-stroke: color-mix(in srgb, var(--text-tertiary) 46%, transparent);
+  --model-graphviz-node-shadow: none;
+  --model-graphviz-parent-shadow: none;
+  --model-graphviz-hover-bg: var(--surface-menu);
+  --model-graphviz-hover-border: var(--line);
+  --model-graphviz-hover-shadow: var(--shadow-popover);
+  --model-graphviz-active-stroke: #FFFFFF;
+  --model-graphviz-related-stroke: rgba(255, 255, 255, 0.42);
+  --model-graphviz-selected: #FFFFFF;
+  --model-architecture-selected-stroke: #FFFFFF;
+  --model-graphviz-edge-tag-bg: color-mix(in srgb, var(--surface-window) 94%, var(--surface-editor));
+  --model-graphviz-edge-tag-fg: var(--text-secondary);
+  --model-graphviz-edge-tag-border: var(--line);
+  /* PTO 报告优先级数据色（Data-viz 豁免，与上游 pattern.css 保持一致） */
+  --model-graphviz-report-p0: #FF2D7A;
+  --model-graphviz-report-p1: #FF9D00;
+  --model-graphviz-report-p2: #FFE600;
+  --model-graphviz-report-priority-on-dark: #FFFFFF;
+  --model-graphviz-report-priority-on-light: #101010;
+}
+
+:root[data-theme="light"] .md-opgraph-host,
+[data-theme="light"] .md-opgraph-host {
+  --background: var(--surface-editor);
+  --background-elevated: var(--surface-window);
+  --surface-1: var(--surface-editor);
+  --surface-2: var(--surface-sidebar);
+  --surface-3: var(--surface-hover);
+  --surface-4: var(--surface-selected);
+  --model-graphviz-line: rgba(37, 47, 63, 0.56);
+  --model-graphviz-line-soft: rgba(37, 47, 63, 0.24);
+  --model-graphviz-node-label: #FFFFFF;
+  --model-graphviz-node-type: rgba(255, 255, 255, 0.82);
+  --model-graphviz-tensor-fill: #D1D1D1;
+  --model-graphviz-tensor-stroke: #B8B8B8;
+  --model-graphviz-active-stroke: #111827;
+  --model-graphviz-related-stroke: rgba(17, 24, 39, 0.32);
+  --model-graphviz-selected: #111827;
+  --model-architecture-selected-stroke: #111827;
+}
+
+:root[data-theme="light"] .md-opgraph-host .pto-model-graphviz-node.is-tensor .pto-model-graphviz-node-label,
+[data-theme="light"] .md-opgraph-host .pto-model-graphviz-node.is-tensor .pto-model-graphviz-node-label {
+  fill: #30343b;
+}
+:root[data-theme="light"] .md-opgraph-host .pto-model-graphviz-node.is-tensor .pto-model-graphviz-node-type,
+[data-theme="light"] .md-opgraph-host .pto-model-graphviz-node.is-tensor .pto-model-graphviz-node-type {
+  fill: #5f656d;
+}
+
+/* Apple Comparison 默认低干扰 schematic：PTO 交互与热力模式保留，默认语义态采用中性节点。 */
+.md-opgraph-host[data-work-mode="compare"][data-graph-mode="semantic"] .op-pill {
+  background: linear-gradient(180deg, #ffffff 0%, #f1f1f4 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 1px 2px rgba(60,60,67,.12) !important;
+}
+.md-opgraph-host[data-work-mode="compare"][data-graph-mode="semantic"] .op-pill-name { color: #3a3a3c !important; }
+.md-opgraph-host[data-work-mode="compare"][data-graph-mode="semantic"] .op-pill-latency { color: #8e8e93 !important; }
+.md-opgraph-host[data-work-mode="compare"][data-graph-mode="semantic"] .is-selected .op-pill {
+  box-shadow: 0 0 0 2px #0a84ff, 0 1px 3px rgba(10,132,255,.18) !important;
+}
+.md-opgraph-host[data-work-mode="compare"][data-graph-mode="semantic"] .is-selected .op-pill-name { color: #0a84ff !important; }
+:root[data-theme="light"] .md-opgraph-host .pto-model-graphviz-cluster[data-node-id="cl-backbone"] > rect:first-child,
+[data-theme="light"] .md-opgraph-host .pto-model-graphviz-cluster[data-node-id="cl-backbone"] > rect:first-child {
+  fill: #f6f2fb !important; fill-opacity: .72 !important;
+}
+:root[data-theme="light"] .md-opgraph-host .pto-model-graphviz-cluster[data-node-id="cl-fpn"] > rect:first-child,
+[data-theme="light"] .md-opgraph-host .pto-model-graphviz-cluster[data-node-id="cl-fpn"] > rect:first-child {
+  fill: #fff1f7 !important; fill-opacity: .72 !important;
+}
+:root[data-theme="light"] .md-opgraph-host .pto-model-graphviz-cluster[data-node-id="cl-head"] > rect:first-child,
+[data-theme="light"] .md-opgraph-host .pto-model-graphviz-cluster[data-node-id="cl-head"] > rect:first-child {
+  fill: #f0f8f1 !important; fill-opacity: .72 !important;
+}
+
+/* 全图缩略时只显示图标，避免名称 / 指标互相遮挡；放大到 62% 以上自动恢复。 */
+:root[data-theme="light"] .md-opgraph-host[data-work-mode="compare"][data-graph-mode="semantic"] .op-pill,
+[data-theme="light"] .md-opgraph-host[data-work-mode="compare"][data-graph-mode="semantic"] .op-pill {
+  background: linear-gradient(180deg, #ffffff 0%, #eef0f4 100%) !important;
+  border: 1px solid rgba(60, 60, 67, 0.24) !important;
+  box-shadow: 0 1px 3px rgba(60, 60, 67, 0.10) !important;
+}
+:root[data-theme="light"] .md-opgraph-host[data-work-mode="compare"][data-graph-mode="semantic"] .is-selected .op-pill,
+[data-theme="light"] .md-opgraph-host[data-work-mode="compare"][data-graph-mode="semantic"] .is-selected .op-pill {
+  border-color: #0a84ff !important;
+  box-shadow: 0 0 0 2px rgba(10, 132, 255, 0.35) !important;
+}
+.md-opgraph-host[data-zoom-low="true"] .op-pill-name,
+.md-opgraph-host[data-zoom-low="true"] .op-pill-latency { display: none !important; }
+.md-opgraph-host[data-zoom-low="true"] .op-pill { justify-content: center; padding-left: 0; padding-right: 0; }
+.md-opgraph-host[data-zoom-low="true"] .op-pill-icon { width: 20px; height: 20px; flex-basis: 20px; }
+.md-opgraph-host[data-zoom-low="true"] .op-pill-icon img { width: 13px; height: 13px; }
+
+.md-opgraph-host {
+  position: relative;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  background-color: var(--surface-editor);
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--text-tertiary) 20%, transparent) 1px, transparent 1.2px);
+  background-size: 20px 20px;
+}
+.md-opgraph-host.is-panning { cursor: grabbing; }
+.md-opgraph-host > svg { display: block; transform-origin: 0 0; will-change: transform; }
+.md-opgraph-host [tabindex]:focus,
+.md-opgraph-host [tabindex]:focus-visible { outline: none; }
+
+/* 展开的模块簇：强制透明底 + 16px 圆角，仅保留细描边 */
+.md-opgraph-host .pto-model-graphviz-cluster > rect:first-child {
+  fill: transparent !important;
+  fill-opacity: 0 !important;
+  filter: none !important;
+}
+.md-opgraph-host .pto-model-graphviz-node rect { filter: none; }
+.md-opgraph-host .pto-model-graphviz-cluster-label {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+}
+.md-opgraph-host .pto-model-graphviz-toggle-control { cursor: pointer; }
+.md-opgraph-host .pto-model-graphviz-toggle {
+  fill: var(--model-graphviz-toggle-bg);
+  stroke: var(--model-graphviz-toggle-border);
+  stroke-width: 0.8px;
+}
+.md-opgraph-host .pto-model-graphviz-toggle-icon {
+  stroke: var(--text-on-primary);
+  stroke-width: 1.6px;
+  stroke-linecap: round;
+}
+.md-opgraph-host .pto-model-graphviz-node.is-tensor.is-model-selected > rect,
+.md-opgraph-host .pto-model-graphviz-node.is-tensor.is-selected > rect {
+  stroke: var(--model-architecture-selected-stroke) !important;
+  stroke-width: 3px !important;
+}
+.md-opgraph-host .pto-model-graphviz-node.is-cause rect {
+  stroke: var(--color-error) !important;
+  stroke-width: 2.6px !important;
+}
+.md-opgraph-host .pto-model-graphviz-cluster.is-model-selected > rect:first-child,
+.md-opgraph-host .pto-model-graphviz-cluster.is-model-related > rect:first-child {
+  fill: transparent !important;
+  fill-opacity: 0 !important;
+}
+
+/* 画布容器（浮动控件与 SVG 挂载点分离，避免 renderController 清空容器时移除工具栏） */
+.md-graph-wrap {
+  position: relative;
+  flex: 1 1 340px;
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+.md-graph-wrap .md-opgraph-host { flex: 1; min-height: 0; border-bottom: 0; }
+
+/* 浮动在画布右上角的轻量工具条 */
+.md-graph-floatbar {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  max-width: calc(100% - 20px);
+}
+.md-graph-floatbar .de-segmented { background: var(--surface-window); border: 1px solid var(--line); }
+.md-graph-floatbar .md-graph-tools {
+  padding: 2px 4px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-window);
+}
+
+/* 左下角单行极简图例 */
+.md-graph-legend {
+  position: absolute;
+  left: 10px;
+  bottom: 8px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(100% - 20px);
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface-window);
+  font-size: 11px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.md-graph-legend i { display: inline-flex; align-items: center; gap: 4px; font-style: normal; }
+.md-gl-pill { width: 14px; height: 8px; border-radius: 999px; background: var(--de-ai-violet); }
+.md-gl-rect { width: 12px; height: 8px; border-radius: 2px; background: var(--surface-hover); border: 1px solid var(--text-tertiary); }
+.md-gl-line { width: 16px; height: 0; border-top: 1.5px solid var(--text-secondary); }
+.md-gl-dash { width: 16px; height: 0; border-top: 1.5px dashed var(--text-secondary); }
+
+/* 画布右上角运行态 / 溯源提示 */
+.md-graph-toast {
+  position: absolute;
+  left: 50%;
+  top: 10px;
+  z-index: 6;
+  transform: translateX(-50%);
+  max-width: calc(100% - 32px);
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-menu);
+  box-shadow: var(--shadow-popover);
+  font-size: 12px;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.md-graph-toast[hidden] { display: none; }
