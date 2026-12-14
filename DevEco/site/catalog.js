@@ -33,7 +33,7 @@
    `python3 site/tools/thumb.py <slug>` 出缩略图；然后在这里把对应条目的 view 改成 'ready'、补 href 与 thumb。
    ===================================================================== */
 window.DEVECO_CATALOG = {
-  updated: '2026-12-11',
+  updated: '2026-12-14',
   title: '鸿蒙开发工具体验',
   lede: '围绕 DevEco Studio / DevEco Code / DevEco CLI 的体验设计：29 条创新点各一个可点的界面稿 demo（其中 9 条是新一轮规划重点），全部按鸿蒙电脑版蓝本与 AI Coding / 多 Agent 场景重做；加上设计系统、分析与汇报材料。全部是本地静态文件，双击即开。',
 
@@ -755,13 +755,13 @@ window.DEVECO_CATALOG = {
       note: '所有 demo 背后的同一套 token 与组件，色值逐 key 取自 DevEco Studio 6.0.2 安装包的主题文件。',
       items: [
         {
-          title: 'DevEco Code · LOGO 评审方案（4 选 1）', subtitle: 'Brand Logo Review · Luminous Flow / Neural Glass C / Liquid Mercury / Top-Layer Particles',
-          desc: 'DevEco Code 图标深化四选一评审页：流光叠片、神经玻璃 C、去色液态水银、最上层交互粒子动态；支持 2×2 / 4 列同框、原版对照、深浅双模、96–16px 多尺寸横向对比与 50px Dock 实景对比。',
-          view: 'ready', date: '2026-12-08', href: 'demos/deveco-code-logo/index.html',
+          title: 'DevEco Code · LOGO 评审方案（鸿蒙环融合 + 7 材质实验台）', subtitle: 'Brand Logo Review · Harmony Ring Fusion · Glass / Particle / Flowlight / Metal / Neon',
+          desc: 'DevEco Code 图标评审与材质实验台：8 个鸿蒙环融合形状 × 7 种材质（精修液态玻璃、新增星尘粒子与极光流光）× 5 配色 × 6 动效，附 64/32/16px 识别度与 50px Dock 同框；下方保留流光叠片、神经玻璃 C、去色液态水银、顶层粒子动态 4 个既有终选方向。',
+          view: 'ready', date: '2026-12-14', href: 'demos/deveco-code-logo/index.html',
           links: [
             { label: '完整探索页', href: 'demos/deveco-code-logo/explore.html' },
           ],
-          tags: ['LOGO 评审', '4 选 1', '多尺寸对比', '粒子动态'],
+          tags: ['LOGO 评审', '鸿蒙环融合', '玻璃 / 粒子 / 流光', '多尺寸对比'],
           thumb: { type: 'image', src: 'site/thumbs/deveco-code-logo-review.jpg' },
         },
         {
