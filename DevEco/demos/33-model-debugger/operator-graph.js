@@ -1,57 +1,31 @@
 /* 场景 ② 算子图（Structure Viewer）
- * 渲染与交互契约：pto-design-system patterns/model-graphviz（renderController + Layer Pager + 语义色板/热力图）
- *                + patterns/model-graphviz/capsule.js（Pass-IR 紧凑胶囊算子）
- *                + patterns/pass-ir-graph-node（fx 图标槽与胶囊几何）
- * 布局：中轴主干（自上而下）+ 左侧 Parameter/Weight 通道 + 右侧 State/Cache 通道。
+ * 高密度左→右（L→R）正交算子原理图引擎（对标 Apple Core AI Debugger 原图精度）
+ * - 28×28px 精密几何符号块（纯 SVG，无 foreignObject）
+ * - 正交圆角导线（水平 + 垂直 + 8px Q 贝塞尔转角）
+ * - 选中节点直接关联导线 1.8px 品牌蓝置顶高亮，其余保持静默淡灰
+ * - 节点 / 左栏 / 源码行联动仅切换 class 与高亮边，零整图重绘闪烁
+ * 视觉 Token 严格消费 DevEco HDesign 2.0 / PTO 语义变量（见 pto-graph-bridge.css）
  */
 (function initReceiptOperatorGraph(global) {
   'use strict';
 
-  var CX = 380, LX = 44, RX = 716, STAGE_W = 780;
-  var OP_W = 232, OP_H = 46;
-  var TENSOR_W = 196, TENSOR_H = 38;
-  var RANK_STEP = 60;
-  var CLUSTER_TOP = 34;
-  var CLUSTER_BOTTOM = 14;
-  var BAND_GAP = 16;
-
-  var SEMANTIC = {
-    Conv: 'sem:linear', Conv2d: 'sem:linear', FusedConvBNAct: 'sem:linear', Add: 'sem:act',
-    Sdpa: 'sem:attention', Concat: 'sem:gate', Reshape: 'sem:norm', Pad: 'sem:norm',
-    BatchNorm2d: 'sem:norm', SiLU: 'sem:act', WindowPartition: 'sem:embedding', RotaryEmb: 'sem:rope',
-    DigitConv: 'sem:head', BoxConv: 'sem:head', Mul: 'sem:act', Relu: 'sem:act'
-  };
-
-  var ATTRS = {
-    Sdpa: 'heads=16, head_dim=64, causal=false, window=8×8',
-    Pad: 'pad=[(0,0),(0,0),(1,0),(0,0)], mode=constant, value=0',
-    Concat: 'axis=1, num_inputs=4, quant=int8 per-channel',
-    Reshape: 'target_shape=[1,200,8,64], allowzero=false',
-    Conv: 'kernel=3×3, stride=1, padding=1, quant=int8 per-channel',
-    Conv2d: 'kernel=3×3, stride=1, padding=1, bias=false',
-    FusedConvBNAct: 'kernel=3×3, stride=1, fused=Conv+BN+SiLU, quant=int8',
-    BatchNorm2d: 'eps=1e-5, momentum=0.1, fused_into_conv=false',
-    SiLU: 'inplace=false, approximate=none',
-    WindowPartition: 'window_size=8, shift_size=0',
-    RotaryEmb: 'dim=64, theta=10000, max_seq_len=2048',
-    DigitConv: 'kernel=1×1, out_channels=10, quant=int8',
-    BoxConv: 'kernel=1×1, out_channels=4, quant=int8'
-  };
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  var NODE_W = 30, NODE_H = 28, CORNER_R = 8;
+  var COL_STEP = 76, ROW_STEP = 58;
 
   var state = {
-    mount: null,
-    opts: null,
-    collapsed: { 'cl-backbone': true, 'cl-fpn': false, 'cl-head': true, 'cl-extra': true },
-    backboneStage: 1,
-    showExtra: false,
+    mount: null, opts: null, svg: null,
+    world: null, wiresBase: null, wiresActive: null, nodesLayer: null,
+    nodes: {}, edges: [], groups: [],
+    width: 1080, height: 640,
     colorMode: 'semantic',
     traceMode: false,
-    controller: null,
-    svg: null,
-    graph: null,
-    fittedOnce: false,
-    causeNodeId: null,
-    userMoved: false
+    selectedId: null,
+    logicalId: null,
+    causeId: null,
+    transform: { zoom: 1, tx: 0, ty: 0 },
+    userMoved: false,
+    hoverCard: null
   };
 
   function esc(s) {
@@ -59,748 +33,649 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
+  function svgEl(tag, attrs) {
+    var el = document.createElementNS(SVG_NS, tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      if (attrs[k] != null) el.setAttribute(k, String(attrs[k]));
+    });
+    return el;
+  }
   function fmtBytes(n) {
     if (n >= 1048576) return (n / 1048576).toFixed(1) + ' MB';
     if (n >= 1024) return Math.round(n / 1024) + ' KB';
     return n + ' B';
   }
-  function parseShape(shape) {
-    var m = String(shape || '').match(/^([\d×?x]+)\s+(\w+)/);
-    if (!m) return { dims: [1], dtype: 'float32', bytes: 4 };
+  function parseBytes(shape, dtype) {
+    var m = String(shape || '').match(/^([\d×x?]+)/);
+    if (!m) return 409600;
     var dims = m[1].split(/[×x]/).map(function (d) { return d === '?' ? 200 : (+d || 1); });
-    var bytes = dims.reduce(function (a, b) { return a * b; }, 1) * (m[2] === 'float16' || m[2] === 'fp16' ? 2 : m[2] === 'int8' ? 1 : 4);
-    return { dims: dims, dtype: m[2], bytes: bytes };
+    return dims.reduce(function (a, b) { return a * b; }, 1) * (dtype === 'int8' ? 1 : dtype === 'fp16' ? 2 : 4);
   }
-  function shortShape(shape) {
-    return String(shape || '').replace(' float32', ' fp32').replace(' float16', ' fp16');
+  function cssVar(name) {
+    return getComputedStyle(document.getElementById('ide-root') || document.documentElement).getPropertyValue(name).trim();
   }
-
-  /* 算子延迟（ms，示意）：与 Inspector 共用同一公式，Reshape 在 NPU 不支持时回落 CPU */
   function latencyOf(s, spec, kind) {
     if (!spec.specialized) return null;
     var k = kind || (s && s.kind);
     if (k === 'FusedConvBNAct') return 7.4;
+    if (k === 'Matmul') return 5.2;
     if (k === 'Reshape') return 4.6 + (s.i % 3) * 0.4;
     if (k === 'Sdpa') return 6.2 + (s.i % 4) * 0.6;
     if (k === 'Concat') return 2.8 + (s.i % 3) * 0.5;
     if (k === 'Pad') return 1.4 + (s.i % 2) * 0.3;
     return 1.8 + ((s ? s.i : 0) % 5) * 0.5;
   }
+  /* PTO Turbo 连续色带采样（热力模式） */
+  var TURBO = [
+    [48, 18, 59], [65, 68, 135], [70, 117, 237], [53, 162, 252],
+    [27, 207, 241], [69, 245, 132], [144, 244, 76], [244, 215, 44],
+    [250, 132, 18], [201, 48, 3], [122, 4, 2]
+  ];
+  function turboColor(t) {
+    t = Math.max(0, Math.min(1, t));
+    var pos = t * (TURBO.length - 1), i = Math.min(TURBO.length - 2, Math.floor(pos)), f = pos - i;
+    var c = TURBO[i].map(function (v, k) { return Math.round(v + (TURBO[i + 1][k] - v) * f); });
+    return 'rgb(' + c[0] + ',' + c[1] + ',' + c[2] + ')';
+  }
 
-  function buildGraph() {
+  /* 几何算子符号（SVG 基础图元动态绘制） */
+  function drawGlyph(g, kind, fused) {
+    var stroke = 'currentColor';
+    function p(d) { g.appendChild(svgEl('path', { d: d, fill: 'none', stroke: stroke, 'stroke-width': 1.35, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })); }
+    function c(cx, cy, r, fill) { g.appendChild(svgEl('circle', { cx: cx, cy: cy, r: r, fill: fill || 'none', stroke: stroke, 'stroke-width': 1.2 })); }
+    function rc(x, y, w, h, rx) { g.appendChild(svgEl('rect', { x: x, y: y, width: w, height: h, rx: rx || 1, fill: 'none', stroke: stroke, 'stroke-width': 1.2 })); }
+    switch (kind) {
+      case 'Sdpa':
+        c(-6, -5, 1.6); c(-6, 5, 1.6); c(5, 0, 2.2);
+        p('M -4.4 -4.4 L 2.8 -0.8 M -4.4 4.4 L 2.8 0.8 M 8 0 L 11 0 M 5 -5.5 L 5 -3.2 M 5 3.2 L 5 5.5');
+        break;
+      case 'Concat':
+        p('M -10 -6 H -4 C -1 -6 0 -2 4 -2 H 10 M -10 0 H 10 M -10 6 H -4 C -1 6 0 2 4 2 H 10');
+        break;
+      case 'Reshape':
+        rc(-9, -5, 18, 10, 2); p('M -5 -2 H 5 M 3 -4 L 5.5 -2 L 3 0.5 M 5 2.5 H -5 M -3 0.5 L -5.5 2.5 L -3 5');
+        break;
+      case 'Add':
+        c(0, 0, 7.5); p('M -3.5 0 H 3.5 M 0 -3.5 V 3.5');
+        break;
+      case 'Mul': case 'Matmul':
+        c(0, 0, 7.5); p('M -3 -3 L 3 3 M 3 -3 L -3 3');
+        break;
+      case 'Pad':
+        rc(-6.5, -6.5, 13, 13, 2); p('M 0 -3 V 3 M -3 0 H 3 M -9 -9 L -6.5 -6.5 M 9 9 L 6.5 6.5');
+        break;
+      case 'FusedConvBNAct':
+        rc(-8, -7, 16, 14, 2.5); p('M -8 -2 H 8 M -8 3 H 8 M -3 -7 V -2');
+        if (fused) c(4, -4.5, 1.4, 'currentColor');
+        break;
+      case 'Conv': case 'Conv2d': case 'DigitConv':
+        rc(-8, -6, 16, 12, 2); p('M -8 -1.5 H 8 M -8 2.5 H 8');
+        break;
+      case 'BatchNorm2d':
+        rc(-8, -6, 16, 12, 2); p('M -2 -6 V 6 M 3 -3 H 6 M 3 0 H 6 M 3 3 H 6');
+        break;
+      case 'SiLU': case 'Relu':
+        p('M -9 5 C -4 5 -3 -5 2 -5 C 6 -5 7 -2 9 -2');
+        break;
+      case 'WindowPartition':
+        rc(-8, -7, 16, 14, 2); p('M 0 -7 V 7 M -8 0 H 8');
+        break;
+      case 'RotaryEmb':
+        c(0, 0, 7.5); p('M -5 1 C -3 -4 -1 4 1 -1 C 3 -5 4 1 5 0');
+        break;
+      case 'Const':
+        g.appendChild(svgEl('rect', { x: -4, y: -4, width: 8, height: 8, rx: 1.5, fill: 'currentColor' }));
+        break;
+      default:
+        c(0, 0, 6); p('M -3 0 H 3');
+    }
+  }
+
+  /* 正交圆角折线（水平 + 垂直 + 8px Q 贝塞尔转角） */
+  function roundedPath(pts, r) {
+    var clean = pts.filter(function (p, i) { return i === 0 || Math.hypot(p.x - pts[i - 1].x, p.y - pts[i - 1].y) > 0.5; });
+    if (clean.length < 2) return '';
+    var d = 'M ' + clean[0].x.toFixed(1) + ' ' + clean[0].y.toFixed(1);
+    for (var i = 1; i < clean.length - 1; i++) {
+      var a = clean[i - 1], b = clean[i], c = clean[i + 1];
+      var len1 = Math.hypot(b.x - a.x, b.y - a.y), len2 = Math.hypot(c.x - b.x, c.y - b.y);
+      var rr = Math.min(r, len1 / 2, len2 / 2);
+      var p1x = b.x + (a.x - b.x) / len1 * rr, p1y = b.y + (a.y - b.y) / len1 * rr;
+      var p2x = b.x + (c.x - b.x) / len2 * rr, p2y = b.y + (c.y - b.y) / len2 * rr;
+      d += ' L ' + p1x.toFixed(1) + ' ' + p1y.toFixed(1) + ' Q ' + b.x.toFixed(1) + ' ' + b.y.toFixed(1) + ' ' + p2x.toFixed(1) + ' ' + p2y.toFixed(1);
+    }
+    d += ' L ' + clean[clean.length - 1].x.toFixed(1) + ' ' + clean[clean.length - 1].y.toFixed(1);
+    return d;
+  }
+
+  function colX(c) { return 76 + Math.max(0.2, c) * COL_STEP; }
+
+  function buildSchematic() {
     var sps = state.opts.getSyncPoints();
     var spec = state.opts.getGraphSpec();
     var sp = spec.specialized;
-    var nodes = [], edges = [], clusters = [], nodeById = {};
-    var stage = state.backboneStage;
-    var stageSps = sps.filter(function (s) { return s.path.indexOf('Backbone 1') >= 0 && s.path[2] === 'Stage ' + stage; });
-    var fpnSps = sps.filter(function (s) { return s.path.indexOf('FPN 1') >= 0 && !s.featured; });
-    var headSps = sps.filter(function (s) { return s.path.indexOf('Head 1') >= 0 && !s.featured; });
-
-    function add(node) {
-      nodeById[node.id] = node;
-      nodes.push(node);
-      return node;
-    }
-    function addTensor(id, label, typeLabel, colorKey, x, y, extra) {
-      return add(Object.assign({
-        id: id, label: label, typeLabel: typeLabel, kind: 'tensor',
-        width: TENSOR_W, height: TENSOR_H, x: x, y: y, colorKey: colorKey || 'io:activation'
-      }, extra || {}));
-    }
-    function addOp(id, s, label, kind, x, y, parent, extra) {
-      var evalRes = s ? state.opts.evaluate(s) : null;
-      var isFused = Boolean(extra && extra.fused);
-      var lat = (s || isFused) ? latencyOf(s, spec, kind) : null;
-      var typeLabel = '';
-      if (!sp) typeLabel = 'PyTorch';
-      else if (s && s.kind === 'Reshape') typeLabel = 'CPU回落';
-      else if (kind === 'Reshape') typeLabel = 'CPU回落';
-      else if (lat != null) typeLabel = lat.toFixed(1) + 'ms';
-      else typeLabel = 'NPU';
-      if (state.colorMode === 'semantic' && s && state.opts.mode() === 'compare') {
-        typeLabel = evalRes.text;
-      } else if (state.colorMode === 'semantic' && isFused && state.opts.mode() === 'compare') {
-        typeLabel = spec.mixed ? 'fp16' : '跳水点';
-      }
-      var ps = s ? (state.opts.getPsnr ? state.opts.getPsnr(s) : s.psnr) : 0;
-      var node = add(Object.assign({
-        id: id, sp: s ? s.i : null, label: label, typeLabel: typeLabel,
-        kind: 'op', opKind: kind, width: OP_W, height: OP_H, x: x, y: y, parent: parent || null,
-        colorKey: SEMANTIC[kind] || 'sem:linear',
-        latencyMs: lat != null ? lat : 1.8,
-        errScore: s ? Math.pow(10, -ps / 10) : (isFused ? 0.06 : 0.01)
-      }, extra || {}));
-      if (node.logical) node.typeLabel = '未融合';
-      if (s) evidenceMap[id] = evidenceFor(s);
-      else if (node.logical) evidenceMap[id] = { what: '未特化逻辑算子 ' + node.logical + '（特化后与相邻算子融合下发）', sources: ['receipt_ocr.py:30–33'] };
-      if (s && state.opts.mode() === 'compare' && !spec.mixed && state.colorMode !== 'semantic') {
-        var lv = evalRes.level;
-        if (lv === 'bad') node.reportPriority = 'P0';
-        else if (lv === 'mid') node.reportPriority = 'P1';
-      }
-      if (state.causeNodeId === id) node.reportPriority = 'P0';
-      return node;
-    }
-    function addWeight(id, label, dtype, targetId, y, side, width) {
-      var isLeft = side !== 'right';
-      var w = width || 168;
-      var n = addTensor(id, label, dtype, 'io:parameter', isLeft ? LX : RX, y, {
-        stateType: 'parameter', isWeight: true, width: w, height: 36
-      });
-      edges.push({
-        source: id, target: targetId, sourceAnchor: isLeft ? 'right' : 'left', targetAnchor: isLeft ? 'left' : 'right',
-        hover: { title: label, lines: ['角色：模型权重 Parameter', '精度：' + dtype, '来源：receipt_ocr_int8.ms'] }
-      });
-      return n;
-    }
-    function addState(id, label, dtype, targetId, y, width) {
-      var n = addTensor(id, label, dtype, 'io:state', RX, y, {
-        stateType: 'state', width: width || 168, height: 36
-      });
-      edges.push({
-        source: id, target: targetId, sourceAnchor: 'left', targetAnchor: 'right',
-        dashed: true,
-        hover: { title: label, lines: ['角色：运行状态 / 只读缓存', 'dtype：' + dtype] }
-      });
-      return n;
-    }
-    function edge(a, b, opts) {
-      opts = opts || {};
-      edges.push(Object.assign({ source: a, target: b }, opts));
-    }
-    function cluster(id, moduleId, label, x, y, w, h, extra) {
-      var c = Object.assign({
-        id: id, moduleId: moduleId, label: label, x: x, y: y, width: w, height: h, collapsible: true
-      }, extra || {});
-      clusters.push(c);
-      return c;
-    }
-    function autoCluster(id, moduleId, label, memberIds, top, bottom, extra) {
-      var xs = memberIds.map(function (mid) { return nodeById[mid]; }).filter(Boolean);
-      if (!xs.length) return null;
-      var minX = Math.min.apply(null, xs.map(function (n) { return n.x - n.width / 2; }));
-      var maxX = Math.max.apply(null, xs.map(function (n) { return n.x + n.width / 2; }));
-      var left = Math.floor(minX - 28);
-      var width = Math.ceil(maxX - minX + 56);
-      return cluster(id, moduleId, label, left, top, width, bottom - top, extra);
-    }
-    function evidenceFor(s, extra) {
-      if (!s) return null;
-      var ev = state.opts.evaluate(s);
-      var st = parseShape(s.io.out.shape + ' ' + (s.io.out.dtype || 'float32'));
-      return Object.assign({
-        what: OP_DESC[s.kind] || '算子输出张量',
-        metric: state.opts.mode() === 'compare' ? (s.op + ' · ' + ev.text) : null,
-        evidence: [
-          '输出形状 ' + s.io.out.shape + ' · ' + fmtBytes(st.bytes),
-          s.kind === 'Reshape' && sp ? 'NPU 不支持动态 Reshape，回落 CPU 执行' : '计算单元：' + (s.kind === 'Reshape' ? 'CPU 回落' : 'NPU')
-        ],
-        sources: ['receipt_ocr.py:' + s.line]
-      }, extra || {});
-    }
-    var OP_DESC = {
-      Sdpa: '缩放点积注意力，输出各 head 加权结果',
-      Concat: '沿 axis=1 拼接输入张量',
-      Reshape: '重排张量形状，元素数量不变',
-      Pad: '在输入张量边缘填充常量值',
-      FusedConvBNAct: 'Conv2d + BatchNorm2d + SiLU 融合算子',
-      Conv: '二维卷积特征提取',
-      WindowPartition: '将特征图划分为 8×8 局部窗口',
-      RotaryEmb: '注入二维旋转位置编码',
-      Add: '残差连接逐元素相加'
-    };
-    var evidenceMap = {};
-
-    /* 0. 输入张量 */
-    addTensor('t-input', 'Input Image', '1×3×640×640 fp16', 'io:input', CX, 30, { width: 216 });
-    var yNext = 30 + 18 + BAND_GAP;
-
-    /* 1. Backbone 1（原生纵向 Rank + PTO Layer Pager） */
-    var yBb = yNext;
-    if (state.collapsed['cl-backbone']) {
-      addOp('mod-backbone', null, 'Backbone 1', 'Conv', CX, yBb + 23, null, {
-        kind: 'module', collapsed: true, width: 232, typeLabel: '4 stages'
-      });
-      evidenceMap['mod-backbone'] = { what: 'Backbone 1 · 4 个 Swin Stage（点击右上角 + 展开）', sources: ['receipt_ocr.py:1052'] };
-      yNext = yBb + 46 + BAND_GAP;
-    } else {
-      var bbTop = yBb;
-      var pagerPad = 92;
-      var winY = bbTop + pagerPad + 23;
-      var ropeY = winY + RANK_STEP;
-      var sdpaY = ropeY + RANK_STEP;
-      var addY = sdpaY + RANK_STEP;
-
-      var winSp = stageSps.filter(function (s) { return s.kind === 'Conv' || s.kind === 'Mul'; })[0] || stageSps[0];
-      var ropeSp = stageSps.filter(function (s) { return s.kind === 'Add' || s.kind === 'Relu'; })[0] || stageSps[1] || stageSps[0];
-      var feats = stageSps.filter(function (s) { return s.featured; });
-      var addSp = stageSps.filter(function (s) { return s.kind === 'Add'; })[1] || stageSps[stageSps.length - 1];
-
-      addOp('bb-win', winSp, 'WindowPartition', 'WindowPartition', CX, winY, 'cl-backbone');
-      addOp('bb-rope', ropeSp, 'RotaryEmb', 'RotaryEmb', CX, ropeY, 'cl-backbone');
-      addTensor('st-rope', 'rotary_pos_cache', '1×200×64 fp32', 'io:state', 60, ropeY, {
-        stateType: 'state', width: 144, height: 36, parent: 'cl-backbone'
-      });
-      edges.push({
-        source: 'st-rope', target: 'bb-rope', sourceAnchor: 'right', targetAnchor: 'left', dashed: true,
-        hover: { title: 'rotary_pos_cache', lines: ['角色：运行状态 / 只读缓存', 'dtype：fp32'] }
-      });
-
-      var leftSdpa = feats[0] || stageSps[0];
-      var rightSdpa = feats[1] || stageSps[1] || leftSdpa;
-      addOp('bb-sdpa-l', leftSdpa, leftSdpa.kind + ' ' + leftSdpa.id, 'Sdpa', CX - 128, sdpaY, 'cl-backbone');
-      if (rightSdpa.i !== leftSdpa.i) {
-        addOp('bb-sdpa-r', rightSdpa, rightSdpa.kind + ' ' + rightSdpa.id, 'Sdpa', CX + 128, sdpaY, 'cl-backbone');
-      }
-      addOp('bb-add', addSp, 'Add · residual', 'Add', CX, addY, 'cl-backbone');
-
-      edge('t-input', 'bb-win', { tensor: { name: 'input_image', shape: '1×3×640×640', dtype: 'fp16', bytes: 2457600 } });
-      edge('bb-win', 'bb-rope', {});
-      edge('bb-rope', 'bb-sdpa-l', { sourceAnchor: 'bottom', targetAnchor: 'top', waypoints: [{ x: CX - 128, y: (ropeY + sdpaY) / 2 }] });
-      if (rightSdpa.i !== leftSdpa.i) {
-        edge('bb-rope', 'bb-sdpa-r', { sourceAnchor: 'bottom', targetAnchor: 'top', waypoints: [{ x: CX + 128, y: (ropeY + sdpaY) / 2 }] });
-        edge('bb-sdpa-l', 'bb-add', { sourceAnchor: 'bottom', targetAnchor: 'top', waypoints: [{ x: CX - 128, y: (sdpaY + addY) / 2 }] });
-        edge('bb-sdpa-r', 'bb-add', { sourceAnchor: 'bottom', targetAnchor: 'top', waypoints: [{ x: CX + 128, y: (sdpaY + addY) / 2 }] });
-      } else {
-        edge('bb-sdpa-l', 'bb-add', {});
-      }
-
-      var extraH = 0, bbMemberIds = ['bb-win', 'bb-rope', 'st-rope', 'bb-sdpa-l', 'bb-sdpa-r', 'bb-add'];
-      if (state.showExtra) {
-        var shown = { 'bb-win': 1, 'bb-rope': 1, 'bb-sdpa-l': 1, 'bb-sdpa-r': 1, 'bb-add': 1 };
-        var rest = stageSps.filter(function (s) { return !shown['op-' + s.i] && s.i !== winSp.i && s.i !== ropeSp.i && s.i !== addSp.i; });
-        if (rest.length) {
-          var cols = 3, cw = 232, gap = 20, rowH = 60;
-          var gw = cols * cw + (cols - 1) * gap;
-          rest.forEach(function (s, i) {
-            var col = i % cols, row = (i / cols) | 0;
-            var nid = 'op-' + s.i;
-            addOp(nid, s, s.kind + ' ' + s.id, s.kind, CX - gw / 2 + cw / 2 + col * (cw + gap), addY + 52 + 23 + row * rowH, 'cl-backbone', { height: 44 });
-            bbMemberIds.push(nid);
-          });
-          extraH = Math.ceil(rest.length / cols) * rowH + 12;
-          edge('bb-add', 'op-' + rest[0].i, { dashed: true });
-        }
-      }
-
-      var bbBottom = addY + 23 + (extraH ? extraH + 8 : 0) + CLUSTER_BOTTOM;
-      var hotBb = stageSps.some(function (s) { return state.opts.evaluate(s).level === 'bad'; });
-      autoCluster('cl-backbone', 'mod-backbone', 'Backbone 1 · Stage', bbMemberIds, bbTop, bbBottom, {
-        repeat: true, repeatCount: 4, instanceIndices: [1, 2, 3, 4], selectedInstanceIndex: stage,
-        instanceMetrics: [1, 2, 3, 4].map(function (k) { return { instanceIndex: k, timeUs: 7800 + k * 420, heatLevel: k === 1 ? 3 : 2 }; }),
-        reportPriority: hotBb && !spec.mixed && state.colorMode !== 'semantic' ? 'P1' : null,
-        colorKey: 'module:decoder'
-      });
-      evidenceMap['cl-backbone'] = { what: 'Backbone 1 · Stage ' + stage + '（重复 4 层）', relatedNodeIds: bbMemberIds };
-      yNext = bbBottom + BAND_GAP;
-    }
-
-    /* 2. 多尺度特征张量 */
-    addTensor('t-feats', 'Backbone Features', 'c3 · c4 · c5 多尺度', 'io:activation', CX, yNext + 19, { width: 212 });
-    edge(state.collapsed['cl-backbone'] ? 'mod-backbone' : 'bb-add', 't-feats', {
-      tag: 'c3/c4/c5', tensor: { name: 'pyramid_feats', shape: '1×256×80×80 / 1×512×40×40 / 1×1024×20×20', dtype: 'fp32' }
-    });
-    var fpnTop = yNext + TENSOR_H + BAND_GAP;
-
-    /* 3. Neck 1 · FPN 1（特化：6 主干 + conv3.weight；未特化：双列纵向串联） */
-    var fpnSpsFeatured = sps.filter(function (s) { return s.path.indexOf('FPN 1') >= 0 && s.featured; });
+    var nodes = {}, edges = [], groups = [];
     function spByHex(hex) { return sps.filter(function (s) { return s.id === hex; })[0] || null; }
-    var fpnHot = !spec.mixed && fpnSpsFeatured.some(function (s) { return state.opts.evaluate(s).level === 'bad'; });
-    if (state.collapsed['cl-fpn']) {
-      addOp('mod-fpn', null, 'Neck 1 · FPN 1', 'Concat', CX, fpnTop + 23, null, {
-        kind: 'module', collapsed: true, width: 232, typeLabel: '31 ops',
-        reportPriority: fpnHot ? 'P0' : null
-      });
-      evidenceMap['mod-fpn'] = { what: 'Neck 1 · FPN 1 · 多尺度特征融合（31 个算子）', sources: ['receipt_ocr.py:30–36'] };
-      yNext = fpnTop + 46 + BAND_GAP;
-    } else {
-      var cat85 = spByHex('0x2021'), cat86 = spByHex('0x202F'), cat87 = spByHex('0x203D');
-      var cat88 = spByHex('0x204B'), mul348 = spByHex('0x205D'), cat89 = spByHex('0x204D');
-      var mul349 = spByHex('0x2067'), cat90 = spByHex('0x2078');
-      var r0 = fpnTop + CLUSTER_TOP + 23;
-      function ry(i) { return r0 + i * RANK_STEP; }
-      var LX_COL = sp ? CX - 128 : CX - 150;
-      var RX_COL = sp ? CX + 128 : CX + 150;
-      var featsBottom = yNext + TENSOR_H;
-      var fpnMembers = [];
-      var lastRow = sp ? 5 : 13;
+    function extraByKind(kind, n) { return sps.filter(function (s) { return !s.featured && s.kind === kind; })[n] || null; }
 
-      addOp('op-' + cat88.i, cat88, cat88.kind + ' ' + cat88.id, 'Concat', LX_COL, ry(sp ? 3 : 11), 'cl-fpn');
-      addOp('op-' + mul348.i, mul348, mul348.kind + ' ' + mul348.id, 'Reshape', RX_COL, ry(sp ? 3 : 11), 'cl-fpn');
-      addOp('op-' + cat89.i, cat89, cat89.kind + ' ' + cat89.id, 'Concat', LX_COL, ry(sp ? 4 : 12), 'cl-fpn');
-      addOp('op-' + mul349.i, mul349, mul349.kind + ' ' + mul349.id, 'Reshape', RX_COL, ry(sp ? 4 : 12), 'cl-fpn');
-      addOp('op-' + cat90.i, cat90, cat90.kind + ' ' + cat90.id, 'Concat', CX, ry(lastRow), 'cl-fpn');
+    function addOp(id, s, kind, col, rowY, opts2) {
+      opts2 = opts2 || {};
+      var ev = s ? state.opts.evaluate(s) : null;
+      var lat = (s || opts2.fused || kind === 'Matmul') ? latencyOf(s, spec, kind) : null;
+      var node = Object.assign({
+        id: id, sp: s ? s.i : null, kind: kind, x: colX(col), y: rowY,
+        label: opts2.label || (s ? s.op : kind),
+        sub: opts2.sub || '',
+        isCpu: Boolean(sp && kind === 'Reshape'),
+        fused: Boolean(opts2.fused),
+        logical: opts2.logical || null,
+        latencyMs: lat != null ? lat : 1.6,
+        level: ev ? ev.level : 'ok',
+        text: ev ? ev.text : (lat != null ? lat.toFixed(1) + 'ms' : ''),
+        group: opts2.group || 'fpn'
+      }, opts2);
+      nodes[id] = node;
+      return node;
+    }
+    function addChip(id, label, sub, col, rowY, group, tone, width) {
+      var n = { id: id, kind: 'chip', label: label, sub: sub, x: colX(col), y: rowY, group: group || 'fpn', tone: tone || 'tensor', w: width || 112, h: 26 };
+      nodes[id] = n;
+      return n;
+    }
+    function wire(src, dst, opts2) {
+      opts2 = opts2 || {};
+      edges.push(Object.assign({ source: src, target: dst, dashed: false, weight: false }, opts2));
+    }
 
+    /* ---- Backbone：多分支注意力 + 残差汇聚 ---- */
+    var bbIds = ['bb-win', 'bb-rope'];
+    addChip('t-input', 'Input Image', '1×3×640×640', 0, 308, 'backbone', 'input', 96);
+    var sdpaHex = ['0x1C2D', '0x1C50', '0x1E63', '0x1E86', '0x1F0C', '0x1F3B', '0x1F7E'];
+    var sdpaY = [76, 134, 192, 250, 308, 366, 424];
+    sdpaHex.forEach(function (hex, k) {
+      var s = spByHex(hex);
+      var id = 'op-' + s.i;
+      addOp(id, s, 'Sdpa', 1.8, sdpaY[k], { group: 'backbone' });
+      bbIds.push(id);
+      if (k < 4) {
+        var pre = extraByKind(k % 2 ? 'Conv' : 'Add', k);
+        addOp('bb-pre-' + k, pre, pre ? pre.kind : 'Conv', 0.9, sdpaY[k], { group: 'backbone', label: pre ? pre.op : 'Conv2d' });
+        bbIds.push('bb-pre-' + k);
+        wire('bb-pre-' + k, id);
+      }
+    });
+    addOp('bb-win', spByHex('0x1C2D'), 'WindowPartition', 0.95, 468, { group: 'backbone', label: 'WindowPartition' });
+    addOp('bb-rope', spByHex('0x1E63'), 'RotaryEmb', 1.85, 478, { group: 'backbone', label: 'RotaryEmb' });
+    addChip('bb-state', 'rotary_pos_cache', '1×200×64 fp32', 1.85, 534, 'backbone', 'state', 108);
+    wire('t-input', 'bb-pre-1'); wire('t-input', 'bb-pre-3');
+    wire('bb-win', 'bb-rope');
+    wire('bb-state', 'bb-rope', { dashed: true });
+    wire('bb-rope', 'op-' + spByHex('0x1C2D').i, { dashed: true });
+    addOp('bb-add-0', extraByKind('Add', 0), 'Add', 2.75, 134, { group: 'backbone', label: 'Add' });
+    addOp('bb-add-1', extraByKind('Add', 1), 'Add', 2.75, 250, { group: 'backbone', label: 'Add' });
+    addOp('bb-add-2', extraByKind('Add', 2), 'Add', 2.75, 366, { group: 'backbone', label: 'Add' });
+    wire('op-' + spByHex('0x1C2D').i, 'bb-add-0'); wire('op-' + spByHex('0x1C50').i, 'bb-add-0');
+    wire('op-' + spByHex('0x1E63').i, 'bb-add-1'); wire('op-' + spByHex('0x1E86').i, 'bb-add-1');
+    wire('op-' + spByHex('0x1F0C').i, 'bb-add-2'); wire('op-' + spByHex('0x1F3B').i, 'bb-add-2');
+    addOp('bb-merge', extraByKind('Add', 3), 'Add', 3.55, 238, { group: 'backbone', label: 'Add' });
+    wire('bb-add-0', 'bb-merge'); wire('bb-add-1', 'bb-merge'); wire('bb-add-2', 'bb-merge'); wire('op-' + spByHex('0x1F7E').i, 'bb-merge');
+    addChip('t-feats', 'Backbone Features', 'c3 · c4 · c5', 4.4, 238, 'backbone', 'tensor', 96);
+    bbIds.push('bb-add-0', 'bb-add-1', 'bb-add-2', 'bb-merge', 't-input', 't-feats', 'bb-state');
+    wire('bb-merge', 't-feats');
+
+    /* ---- Neck · FPN：4 条并行支路 → 4 路汇入 Concat [0x204D] ---- */
+    var fpnIds = ['t-feats', 'w-conv3'];
+    var fpnHex = ['0x2021', '0x202F', '0x203D', '0x204B'];
+    var branchY = [134, 196, 258, 320];
+    var reshapeNames = ['0x2030', '0x2022', '0x203e', '0x204c'];
+    wire('t-feats', 'fpn-c0'); wire('t-feats', 'fpn-c1'); wire('t-feats', 'fpn-c2'); wire('t-feats', 'fpn-c3');
+    fpnHex.forEach(function (hex, k) {
+      var cat = spByHex(hex);
+      var catId = 'op-' + cat.i;
+      var yy = branchY[k];
       if (sp) {
-        addOp('fpn-conv1', null, 'FusedConvBNAct · 1', 'FusedConvBNAct', LX_COL, ry(0), 'cl-fpn', { fused: true });
-        addOp('fpn-conv2', null, 'FusedConvBNAct · 2', 'FusedConvBNAct', LX_COL, ry(1), 'cl-fpn', { fused: true });
-        addOp('fpn-conv3', null, 'FusedConvBNAct · 3', 'FusedConvBNAct', LX_COL, ry(2), 'cl-fpn', { fused: true });
-        addWeight('w-conv3', 'conv3.weight', 'int8', 'fpn-conv3', ry(2), 'left', 112);
-        addOp('op-' + cat85.i, cat85, cat85.kind + ' ' + cat85.id, 'Concat', RX_COL, ry(0), 'cl-fpn');
-        addOp('op-' + cat86.i, cat86, cat86.kind + ' ' + cat86.id, 'Concat', RX_COL, ry(1), 'cl-fpn');
-        addOp('op-' + cat87.i, cat87, cat87.kind + ' ' + cat87.id, 'Concat', RX_COL, ry(2), 'cl-fpn');
-        fpnMembers = ['fpn-conv1', 'fpn-conv2', 'fpn-conv3', 'w-conv3', 'op-' + cat85.i, 'op-' + cat86.i, 'op-' + cat87.i];
-
-        edge('t-feats', 'fpn-conv1', { sourceAnchor: 'bottom', targetAnchor: 'top', waypoints: [{ x: LX_COL, y: fpnTop + 20 }] });
-        edge('t-feats', 'fpn-conv2', { sourceAnchor: 'bottom', targetAnchor: 'left', waypoints: [{ x: 122, y: featsBottom + 10 }, { x: 122, y: ry(1) }] });
-        edge('t-feats', 'fpn-conv3', { sourceAnchor: 'bottom', targetAnchor: 'left', waypoints: [{ x: 114, y: featsBottom + 14 }, { x: 114, y: ry(2) }] });
-        edge('fpn-conv1', 'op-' + cat85.i, { sourceAnchor: 'right', targetAnchor: 'left' });
-        edge('fpn-conv2', 'op-' + cat86.i, { sourceAnchor: 'right', targetAnchor: 'left' });
-        edge('fpn-conv3', 'op-' + cat87.i, { sourceAnchor: 'right', targetAnchor: 'left', tag: '1×200×128', tensor: { name: 'fpn_p3_proj', shape: '1×200×128', dtype: 'float32', bytes: 102400 } });
-        edge('op-' + cat85.i, 'op-' + cat86.i, { dashed: true });
-        edge('op-' + cat86.i, 'op-' + cat87.i, { dashed: true });
-        edge('op-' + cat85.i, 'op-' + cat88.i, { dashed: true, sourceAnchor: 'right', targetAnchor: 'bottom', waypoints: [{ x: 658, y: ry(0) }, { x: 658, y: ry(3) + 30 }, { x: LX_COL, y: ry(3) + 30 }] });
-        edge('op-' + cat86.i, 'op-' + cat89.i, { dashed: true, sourceAnchor: 'right', targetAnchor: 'bottom', waypoints: [{ x: 650, y: ry(1) }, { x: 650, y: ry(4) + 30 }, { x: LX_COL, y: ry(4) + 30 }] });
+        addOp('fpn-c' + k, null, 'FusedConvBNAct', 5.25, yy, { fused: true, group: 'fpn', label: 'FusedConvBNAct · ' + (k + 1), sub: 'Conv+BN+SiLU' });
+        addOp('fpn-r' + k, null, 'Reshape', 6.1, yy, { group: 'fpn', label: 'Reshape [0x' + reshapeNames[k].slice(2) + ']', syntheticHex: '0x' + reshapeNames[k].slice(2) });
+        addOp(catId, cat, 'Concat', 6.95, yy, { group: 'fpn' });
+        wire('fpn-c' + k, 'fpn-r' + k); wire('fpn-r' + k, catId);
+        fpnIds.push('fpn-c' + k, 'fpn-r' + k);
       } else {
-        ['conv1', 'conv2', 'conv3'].forEach(function (nm, k) {
-          var base = k * 4, cat = [cat85, cat86, cat87][k];
-          var cId = 'fpn-' + nm + '-c', bId = 'fpn-' + nm + '-b', aId = 'fpn-' + nm + '-a';
-          addOp(cId, null, 'Conv2d · ' + nm, 'Conv2d', LX_COL, ry(base), 'cl-fpn', { logical: 'Conv2d' });
-          addOp(bId, null, 'BatchNorm2d · ' + nm, 'BatchNorm2d', LX_COL, ry(base + 1), 'cl-fpn', { logical: 'BatchNorm2d' });
-          addOp(aId, null, 'SiLU · ' + nm, 'SiLU', LX_COL, ry(base + 2), 'cl-fpn', { logical: 'SiLU' });
-          addOp('op-' + cat.i, cat, cat.kind + ' ' + cat.id, 'Concat', RX_COL, ry(base + 2), 'cl-fpn');
-          fpnMembers.push(cId, bId, aId, 'op-' + cat.i);
-          if (k === 0) edge('t-feats', cId, { sourceAnchor: 'bottom', targetAnchor: 'top', waypoints: [{ x: LX_COL, y: fpnTop + 18 }] });
-          else edge('t-feats', cId, { sourceAnchor: 'bottom', targetAnchor: 'left', waypoints: [{ x: k === 1 ? 98 : 90, y: featsBottom + 12 + k * 4 }, { x: k === 1 ? 98 : 90, y: ry(base) }] });
-          edge(cId, bId, { sourceAnchor: 'bottom', targetAnchor: 'top' });
-          edge(bId, aId, { sourceAnchor: 'bottom', targetAnchor: 'top' });
-          edge(aId, 'op-' + cat.i, { sourceAnchor: 'right', targetAnchor: 'left' });
-        });
-        edge('op-' + cat85.i, 'op-' + cat86.i, { dashed: true, sourceAnchor: 'right', targetAnchor: 'right', waypoints: [{ x: 672, y: ry(2) }, { x: 672, y: ry(6) }] });
-        edge('op-' + cat86.i, 'op-' + cat87.i, { dashed: true, sourceAnchor: 'right', targetAnchor: 'right', waypoints: [{ x: 672, y: ry(6) }, { x: 672, y: ry(10) }] });
-        edge('op-' + cat85.i, 'op-' + cat88.i, { dashed: true, sourceAnchor: 'right', targetAnchor: 'right', waypoints: [{ x: 664, y: ry(2) }, { x: 664, y: ry(11) }] });
-        edge('op-' + cat86.i, 'op-' + cat89.i, { dashed: true, sourceAnchor: 'right', targetAnchor: 'right', waypoints: [{ x: 672, y: ry(6) }, { x: 672, y: ry(12) }] });
+        addOp('fpn-c' + k, null, 'Conv2d', 5.1, yy, { logical: 'Conv2d', group: 'fpn', label: 'Conv2d · conv' + (k + 1) });
+        addOp('fpn-b' + k, null, 'BatchNorm2d', 5.95, yy, { logical: 'BatchNorm2d', group: 'fpn', label: 'BatchNorm2d' });
+        addOp('fpn-a' + k, null, 'SiLU', 6.8, yy, { logical: 'SiLU', group: 'fpn', label: 'SiLU' });
+        addOp(catId, cat, 'Concat', 7.6, yy, { group: 'fpn' });
+        wire('fpn-c' + k, 'fpn-b' + k); wire('fpn-b' + k, 'fpn-a' + k); wire('fpn-a' + k, catId);
+        fpnIds.push('fpn-c' + k, 'fpn-b' + k, 'fpn-a' + k);
       }
+      fpnIds.push(catId);
+      /* 4 路汇入 Concat [0x204D]（节点 op-13） */
+      wire(catId, 'op-' + spByHex('0x204D').i, { targetPort: k, tag: '1×200×128' });
+    });
+    addChip('w-conv3', 'conv3.weight', 'int8 · 144 KB', 5.3, 376, 'fpn', 'weight', 104);
+    wire('w-conv3', 'fpn-c2', { dashed: true, weight: true });
+    addOp('fpn-const', null, 'Const', 7.0, 376, { group: 'fpn', label: 'Const · axis=1' });
+    wire('fpn-const', 'op-' + spByHex('0x204D').i, { targetPort: 4, tag: 'int32' });
 
-      var rTail1 = sp ? 3 : 11, rTail2 = sp ? 4 : 12, midBus = ry(rTail2) + 32;
-      edge('op-' + cat87.i, 'op-' + mul348.i, { tag: '1×200×512 · CPU', tensor: { name: 'reshape_in', shape: '1×200×512', dtype: 'float32', bytes: 409600 } });
-      edge('op-' + cat88.i, 'op-' + mul348.i, { sourceAnchor: 'right', targetAnchor: 'left' });
-      edge('op-' + cat88.i, 'op-' + mul349.i, { sourceAnchor: 'right', targetAnchor: 'left', waypoints: [{ x: CX, y: ry(rTail1) }, { x: CX, y: ry(rTail2) }] });
-      edge('op-' + cat89.i, 'op-' + mul348.i, { sourceAnchor: 'right', targetAnchor: 'left' });
-      edge('op-' + mul348.i, 'op-' + cat90.i, { sourceAnchor: 'right', targetAnchor: 'top', waypoints: [{ x: sp ? 654 : 672, y: ry(rTail1) }, { x: sp ? 654 : 672, y: midBus }, { x: CX, y: midBus }] });
-      edge('op-' + mul349.i, 'op-' + cat90.i, { sourceAnchor: 'bottom', targetAnchor: 'top', waypoints: [{ x: RX_COL, y: midBus }] });
+    /* 核心 4 路汇聚节点：Concat [0x204D] */
+    var coreCat = spByHex('0x204D');
+    addOp('op-' + coreCat.i, coreCat, 'Concat', sp ? 7.95 : 8.5, 227, { group: 'fpn', multiIn: 5 });
+    fpnIds.push('op-' + coreCat.i, 'fpn-const');
 
-      var fpnExtraBottom = 0;
-      if (state.showExtra && fpnSps.length) {
-        var cols2 = 2, cw2 = 232, gap2 = 36, rowH2 = 60;
-        var gw2 = cols2 * cw2 + (cols2 - 1) * gap2;
-        fpnSps.forEach(function (s, i) {
-          var col = i % cols2, row = (i / cols2) | 0;
-          var nid = 'op-' + s.i;
-          addOp(nid, s, s.kind + ' ' + s.id, s.kind, CX - gw2 / 2 + cw2 / 2 + col * (cw2 + gap2), ry(lastRow) + 52 + 23 + row * rowH2, 'cl-fpn', { height: 44 });
-          fpnMembers.push(nid);
-        });
-        fpnExtraBottom = Math.ceil(fpnSps.length / cols2) * rowH2 + 8;
-        edge('op-' + cat90.i, 'op-' + fpnSps[0].i, { dashed: true });
-      }
+    /* ---- Head：下游 Reshape / Matmul / Pad / 输出 ---- */
+    var headIds = ['op-' + coreCat.i, 't-out'];
+    var r1 = spByHex('0x205D'), r2 = spByHex('0x2067'), cat90 = spByHex('0x2078');
+    var pad28 = spByHex('0x1EEE'), pad29 = spByHex('0x1EEF');
+    addOp('op-' + r1.i, r1, 'Reshape', 8.9, 172, { group: 'head' });
+    addOp('op-' + r2.i, r2, 'Reshape', 8.9, 282, { group: 'head' });
+    addOp('hd-mm', extraByKind('Matmul', 0) || extraByKind('Mul', 0), 'Matmul', 8.9, 376, { group: 'head', label: 'Stitched [0x204e]' });
+    wire('op-' + coreCat.i, 'op-' + r1.i); wire('op-' + coreCat.i, 'op-' + r2.i); wire('op-' + coreCat.i, 'hd-mm');
+    addOp('op-' + cat90.i, cat90, 'Concat', 9.85, 227, { group: 'head' });
+    wire('op-' + r1.i, 'op-' + cat90.i); wire('op-' + r2.i, 'op-' + cat90.i);
+    addOp('hd-add', extraByKind('Add', 4), 'Add', 9.85, 376, { group: 'head', label: 'Add' });
+    wire('hd-mm', 'hd-add'); wire('op-' + cat90.i, 'hd-add');
+    addOp('op-' + pad28.i, pad28, 'Pad', 10.8, 172, { group: 'head' });
+    addOp('op-' + pad29.i, pad29, 'Pad', 10.8, 282, { group: 'head' });
+    wire('op-' + cat90.i, 'op-' + pad28.i); wire('op-' + cat90.i, 'op-' + pad29.i); wire('hd-add', 'op-' + pad29.i);
+    addOp('hd-digit', extraByKind('Conv', 5), 'DigitConv', 11.75, 227, { group: 'head', label: 'Head · Digit / Box' });
+    wire('op-' + pad28.i, 'hd-digit'); wire('op-' + pad29.i, 'hd-digit');
+    addChip('t-out', 'Receipt Output', '1×200×512 fp32', 12.7, 227, 'head', 'output', 108);
+    headIds = headIds.concat(['op-' + r1.i, 'op-' + r2.i, 'hd-mm', 'op-' + cat90.i, 'hd-add', 'op-' + pad28.i, 'op-' + pad29.i, 'hd-digit', 't-out']);
+    wire('hd-digit', 't-out');
 
-      var fpnBottom = ry(lastRow) + 23 + fpnExtraBottom + CLUSTER_BOTTOM;
-      fpnMembers = fpnMembers.concat(['op-' + cat88.i, 'op-' + mul348.i, 'op-' + cat89.i, 'op-' + mul349.i, 'op-' + cat90.i]);
-      autoCluster('cl-fpn', 'mod-fpn', 'Neck 1 · FPN 1', fpnMembers, fpnTop, fpnBottom, {
-        reportPriority: fpnHot ? 'P0' : null, colorKey: 'module:ffn'
+    /* 展开其余同步点：在 Backbone 与 Head 补充辅助算子列 */
+    if (state.showExtra) {
+      var extraList = sps.filter(function (s) { return !s.featured; }).slice(0, 16);
+      extraList.forEach(function (s, k) {
+        var col = k < 8 ? 0.9 : 11.7;
+        var yy = 640 + (k % 8) * 48;
+        var id = 'op-' + s.i;
+        addOp(id, s, s.kind, col, yy, { group: k < 8 ? 'backbone' : 'head' });
+        wire(k < 8 ? 'bb-win' : 'hd-digit', id, { dashed: true });
+        (k < 8 ? bbIds : headIds).push(id);
       });
-      evidenceMap['cl-fpn'] = { what: 'Neck 1 · FPN 1 · 多尺度特征融合（首个精度跳水点所在模块）', relatedNodeIds: fpnMembers, sources: ['receipt_ocr.py:30–36'] };
-      yNext = fpnBottom + BAND_GAP;
     }
 
-    /* 4. Head 1 */
-    var headTop = yNext;
-    if (state.collapsed['cl-head']) {
-      addOp('mod-head', null, 'Head 1', 'DigitConv', CX, headTop + 23, null, {
-        kind: 'module', collapsed: true, width: 232, typeLabel: '14 ops'
-      });
-      evidenceMap['mod-head'] = { what: 'Head 1 · 数字 / 框体检测头（14 个算子）', sources: ['receipt_ocr.py:40'] };
-      yNext = headTop + 46 + BAND_GAP;
-    } else {
-      var hY = headTop + CLUSTER_TOP + 23;
-      var pad28 = spByHex('0x1EEE'), pad29 = spByHex('0x1EEF');
-      addOp('op-' + pad28.i, pad28, pad28.kind + ' ' + pad28.id, 'Pad', CX - 128, hY, 'cl-head');
-      addOp('op-' + pad29.i, pad29, pad29.kind + ' ' + pad29.id, 'Pad', CX + 128, hY, 'cl-head');
-      edge(state.collapsed['cl-fpn'] ? 'mod-fpn' : 'op-' + cat90.i, 'op-' + pad28.i, { sourceAnchor: 'bottom', targetAnchor: 'top', waypoints: [{ x: CX - 128, y: headTop + 18 }] });
-      edge(state.collapsed['cl-fpn'] ? 'mod-fpn' : 'op-' + mul348.i, 'op-' + pad29.i, {});
+    groups.push({ id: 'cl-backbone', label: 'Backbone', members: bbIds });
+    groups.push({ id: 'cl-fpn', label: 'Neck · FPN', members: fpnIds });
+    groups.push({ id: 'cl-head', label: 'Head', members: headIds });
 
-      var hExtraH = 0, headMembers = ['op-' + pad28.i, 'op-' + pad29.i];
-      if (state.showExtra && headSps.length) {
-        var cols3 = 2, cw3 = 232, gap3 = 36, rowH3 = 60;
-        var gw3 = cols3 * cw3 + (cols3 - 1) * gap3;
-        headSps.forEach(function (s, i) {
-          var col = i % cols3, row = (i / cols3) | 0;
-          var nid = 'op-' + s.i;
-          addOp(nid, s, s.kind + ' ' + s.id, s.kind, CX - gw3 / 2 + cw3 / 2 + col * (cw3 + gap3), hY + 52 + 23 + row * rowH3, 'cl-head', { height: 44 });
-          headMembers.push(nid);
-        });
-        hExtraH = Math.ceil(headSps.length / cols3) * rowH3 + 8;
-        edge('op-' + pad29.i, 'op-' + headSps[0].i, { dashed: true });
-      }
-      var hBottom = hY + 23 + hExtraH + CLUSTER_BOTTOM;
-      var hotHead = state.opts.evaluate(pad29).level === 'bad';
-      autoCluster('cl-head', 'mod-head', 'Head 1', headMembers, headTop, hBottom, {
-        colorKey: 'module:mtp', reportPriority: hotHead && !spec.mixed && state.colorMode !== 'semantic' ? 'P1' : null
-      });
-      evidenceMap['cl-head'] = { what: 'Head 1 · 数字与框体输出头', relatedNodeIds: headMembers };
-      yNext = hBottom + BAND_GAP;
-    }
-
-    /* 5. 输出张量 */
-    var outY = yNext + 19;
-    addTensor('t-out', 'Receipt Output', '1×200×512 fp32 · 400 KB', 'io:output', CX, outY, { width: 220 });
-    edge(state.collapsed['cl-head'] ? 'mod-head' : 'op-' + pad28.i, 't-out', {
-      tensor: { name: 'receipt_result', shape: '1×200×512', dtype: 'float32', bytes: 409600 }
+    var maxX = 0, maxY = 0;
+    Object.keys(nodes).forEach(function (id) {
+      var n = nodes[id], hw = (n.w || NODE_W) / 2, hh = (n.h || NODE_H) / 2;
+      maxX = Math.max(maxX, n.x + hw); maxY = Math.max(maxY, n.y + hh);
     });
-
-    /* 6. 归一化画布包围盒：避免负坐标或超宽节点被 SVG viewBox 裁切 */
-    var minX = Infinity, maxX = -Infinity;
-    nodes.forEach(function (n) {
-      minX = Math.min(minX, n.x - n.width / 2);
-      maxX = Math.max(maxX, n.x + n.width / 2);
-    });
-    clusters.forEach(function (c) {
-      minX = Math.min(minX, c.x);
-      maxX = Math.max(maxX, c.x + c.width);
-    });
-    edges.forEach(function (e) {
-      (e.waypoints || []).forEach(function (p) { minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x); });
-    });
-    var shiftX = Math.round(24 - minX);
-    if (shiftX !== 0) {
-      nodes.forEach(function (n) { n.x += shiftX; });
-      clusters.forEach(function (c) { c.x += shiftX; });
-      edges.forEach(function (e) { (e.waypoints || []).forEach(function (p) { p.x += shiftX; }); });
-    }
-    var stageWidth = Math.ceil(maxX - minX + 48);
-    return { width: stageWidth, height: outY + 34, nodes: nodes, edges: edges, clusters: clusters, nodeById: nodeById, evidenceMap: evidenceMap };
+    return { nodes: nodes, edges: edges, groups: groups, width: maxX + 56, height: maxY + 56 };
   }
 
-  /* 上游因果路径：fpn.conv3 → Concat 0x203D → Reshape 0x205D → Concat 0x2078 */
-  function applyCausePath() {
-    if (!state.svg) return;
-    state.svg.querySelectorAll('.is-cause').forEach(function (el) { el.classList.remove('is-cause'); });
-    state.svg.querySelectorAll('.is-cause-edge').forEach(function (el) { el.classList.remove('is-cause-edge'); });
-    if (!state.traceMode || !state.controller) return;
-    var ids = ['fpn-conv3'];
-    var sps = state.opts.getSyncPoints();
-    ['0x203D', '0x205D', '0x2078'].forEach(function (hex) {
-      var s = sps.filter(function (x) { return x.id === hex; })[0];
-      if (s) ids.push('op-' + s.i);
-    });
-    ids.forEach(function (id) {
-      var g = state.svg.querySelector('[data-node-id="' + id + '"]');
-      if (g) g.classList.add('is-cause');
-    });
-    for (var i = 0; i < ids.length - 1; i++) {
-      var p = state.svg.querySelector('path.pto-model-graphviz-edge[data-source="' + ids[i] + '"][data-target="' + ids[i + 1] + '"]');
-      if (p) p.classList.add('is-cause-edge');
+  /* 节点输入端口分配：多输入算子（如 Concat [0x204D]）均匀分布在左侧引脚 */
+  function portY(node, edge, isTarget) {
+    if (isTarget && node.multiIn) {
+      var idx = edge.targetPort || 0, cnt = node.multiIn;
+      return node.y + (idx - (cnt - 1) / 2) * 4.6;
     }
-    state.controller.setFocus({ nodeId: ids[ids.length - 1], relatedNodeIds: ids, source: 'trace' });
-    ensureVisible(ids[0]);
-    ensureVisible(ids[2]);
-  }
-
-  function centerNodeSmooth(nodeId) {
-    if (!state.controller || !state.graph) return;
-    var n = state.graph.nodeById[nodeId];
-    if (!n) return;
-    var r = state.mount.getBoundingClientRect();
-    var t = state.controller.getTransform();
-    var target = { zoom: Math.max(t.zoom, 0.82), tx: 0, ty: 0 };
-    target.tx = r.width / 2 - n.x * target.zoom;
-    target.ty = r.height / 2 - n.y * target.zoom;
-    if (t.tx === target.tx && t.ty === target.ty && t.zoom === target.zoom) return;
-    var t0 = performance.now();
-    function step(now) {
-      var k = Math.min(1, (now - t0) / 220);
-      var e = 1 - Math.pow(1 - k, 3);
-      if (!state.controller) return;
-      state.controller.setTransform({
-        zoom: t.zoom + (target.zoom - t.zoom) * e,
-        tx: t.tx + (target.tx - t.tx) * e,
-        ty: t.ty + (target.ty - t.ty) * e
-      });
-      if (k < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-
-  function applyHeatmapOverlay() {
-    if (!state.svg || !state.controller || state.colorMode === 'semantic') return;
-    var helper = global.PtoModelGraphvizPattern;
-    var graph = state.graph;
-    var isErr = state.colorMode === 'error';
-    var res = helper.applyPerformanceHeatmap(state.svg, graph, {
-      enabled: true,
-      value: function (n) { return isErr ? n.errScore : n.latencyMs; }
-    });
-    if (!res.enabled) return;
-    /* 让 Pass-IR foreignObject 胶囊同步呈现 PTO Turbo 热力色 */
-    state.svg.querySelectorAll('.opv-pass-ir-capsule-node.is-performance-heatmap-node').forEach(function (g) {
-      var pill = g.querySelector('.opv-pass-ir-capsule-host .op-pill');
-      if (!pill) return;
-      var fill = g.style.getPropertyValue('--model-graphviz-performance-fill');
-      pill.style.background = 'linear-gradient(180deg, color-mix(in srgb, ' + fill + ' 88%, white), color-mix(in srgb, ' + fill + ' 88%, black))';
-    });
+    return node.y;
   }
 
   function render(preserveTransform) {
-    var prev = state.controller && preserveTransform ? state.controller.getTransform() : null;
-    if (state.controller) { state.controller.destroy(); state.controller = null; }
-    var graph = buildGraph();
-    state.graph = graph;
-    state.mount.setAttribute('data-graph-mode', state.colorMode);
-    state.mount.setAttribute('data-work-mode', state.opts.mode());
-    var helper = global.PtoModelGraphvizPattern;
-    var themeHost = document.getElementById('ide-root') || document.getElementById('stage') || document.documentElement;
-    var theme = themeHost.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-    state.controller = helper.renderController(state.mount, graph, {
-      ariaLabel: 'ReceiptOCR 算子图',
-      viewportPadding: 24,
-      fitMode: 'readable',
-      minReadableZoom: 0.68,
-      autoFit: false,
-      initialTransform: prev,
-      evidenceMap: graph.evidenceMap,
-      colormap: helper.modelArchitectureColormap(graph, { theme: theme }),
-      performanceHeatmap: { enabled: false },
-      interaction: {
-        panZoom: true,
-        selectable: true,
-        selectableClusters: true,
-        relatedHighlight: true,
-        wheelZoomWithoutModifier: false
-      },
-      overlays: { evidence: true, edgeTags: true, edgeHover: true },
-      renderEdgeHover: function (edge) {
-        var t = edge.tensor || {};
-        var dims = t.shape ? parseShape(t.shape + ' ' + (t.dtype || 'float32')) : null;
-        return '<div class="pto-model-graphviz-hover-title"><div><small>' + esc(edge.edgeType || 'activation') + '</small><strong>' + esc(t.name || edge.tag || 'Tensor') + '</strong></div></div>' +
-          (dims ? '<p>形状 <code>' + esc(t.shape) + '</code> · ' + esc(t.dtype || 'float32') + ' · ' + fmtBytes(dims.bytes) + '</p>' : '') +
-          '<p style="color:var(--text-tertiary);font-size:11px">' + esc(edge.source) + ' → ' + esc(edge.target) + '</p>';
-      },
-      onSelect: function (info) {
-        if (info.source !== 'graph') return;
-        var picked = info.nodeId ? graph.nodeById[info.nodeId] : null;
-        if (picked && picked.logical) {
-          if (state.opts.onLogicalSelect) state.opts.onLogicalSelect(picked.logical, info.nodeId);
-        } else if (info.nodeId && info.nodeId.indexOf('op-') === 0) {
-          var idx = +info.nodeId.slice(3);
-          if (!isNaN(idx)) state.opts.onSelect(idx);
-        } else if (info.nodeId && info.nodeId.indexOf('fpn-conv') === 0) {
-          state.opts.onFusedSelect('FusedConvBNAct · ' + info.nodeId.replace('fpn-', ''));
-        } else if (info.nodeId && info.nodeId.indexOf('cl-') === 0) {
-          var cl = graph.clusters.filter(function (c) { return c.id === info.nodeId; })[0];
-          if (cl) state.opts.onModuleSelect(cl.moduleId);
+    var prev = preserveTransform ? state.transform : null;
+    hideHover();
+    state.mount.innerHTML = '';
+    var data = buildSchematic();
+    state.nodes = data.nodes; state.edges = data.edges; state.groups = data.groups;
+    state.width = data.width; state.height = data.height;
+
+    var svg = svgEl('svg', { class: 'sc-svg', viewBox: '0 0 ' + data.width + ' ' + data.height, role: 'img', 'aria-label': 'ReceiptOCR 正交算子原理图' });
+    var world = svgEl('g', { class: 'sc-world' });
+    var groupLayer = svgEl('g', { class: 'sc-groups' });
+    var wiresBase = svgEl('g', { class: 'sc-wires-base' });
+    var wiresActive = svgEl('g', { class: 'sc-wires-active' });
+    var nodesLayer = svgEl('g', { class: 'sc-nodes' });
+    world.appendChild(groupLayer); world.appendChild(wiresBase); world.appendChild(wiresActive); world.appendChild(nodesLayer);
+    svg.appendChild(world);
+    state.svg = svg; state.world = world; state.wiresBase = wiresBase; state.wiresActive = wiresActive; state.nodesLayer = nodesLayer;
+
+    /* 模块虚线分组框 */
+    data.groups.forEach(function (grp) {
+      var xs = grp.members.map(function (id) { return data.nodes[id]; }).filter(Boolean);
+      if (!xs.length) return;
+      var minX = Math.min.apply(null, xs.map(function (n) { return n.x - (n.w || NODE_W) / 2; }));
+      var maxX = Math.max.apply(null, xs.map(function (n) { return n.x + (n.w || NODE_W) / 2; }));
+      var minY = Math.min.apply(null, xs.map(function (n) { return n.y - (n.h || NODE_H) / 2; }));
+      var maxY = Math.max.apply(null, xs.map(function (n) { return n.y + (n.h || NODE_H) / 2; }));
+      var g = svgEl('g', { class: 'sc-group', 'data-group-id': grp.id });
+      g.appendChild(svgEl('rect', { x: minX - 26, y: minY - 26, width: maxX - minX + 52, height: maxY - minY + 52, rx: 12 }));
+      var label = svgEl('text', { x: minX - 16, y: minY - 12 });
+      label.textContent = grp.label;
+      g.appendChild(label);
+      groupLayer.appendChild(g);
+    });
+
+    /* 正交导线：为同排多输入支路分配外侧正交通道，避免穿模 */
+    var coreId = 'op-13';
+    data.edges.forEach(function (e, idx) {
+      var s = data.nodes[e.source], t = data.nodes[e.target];
+      if (!s || !t) return;
+      var x1 = s.x + (s.w || NODE_W) / 2, x2 = t.x - (t.w || NODE_W) / 2;
+      var y1 = portY(s, e, false), y2 = portY(t, e, true);
+      var pts;
+      if (Math.abs(y1 - y2) < 0.5) {
+        pts = [{ x: x1, y: y1 }, { x: x2, y: y2 }];
+      } else if (e.target === coreId && e.targetPort != null) {
+        /* 4 路汇入 Concat [0x204D]：每条支路使用独立垂直通道，整齐汇聚 */
+        var lane = x2 - 16 - (3 - e.targetPort) * 11;
+        pts = [{ x: x1, y: y1 }, { x: lane, y: y1 }, { x: lane, y: y2 }, { x: x2, y: y2 }];
+      } else if (x2 - x1 < 26) {
+        var mx = (x1 + x2) / 2;
+        pts = [{ x: x1, y: y1 }, { x: mx, y: y1 }, { x: mx, y: y2 }, { x: x2, y: y2 }];
+      } else {
+        var midX = x1 + Math.max(22, Math.min(44, (x2 - x1) / 2));
+        pts = [{ x: x1, y: y1 }, { x: midX, y: y1 }, { x: midX, y: y2 }, { x: x2, y: y2 }];
+      }
+      var p = svgEl('path', {
+        class: 'sc-wire' + (e.dashed ? ' is-dashed' : '') + (e.weight ? ' is-weight' : ''),
+        d: roundedPath(pts, CORNER_R),
+        'data-source': e.source, 'data-target': e.target
+      });
+      e.el = p; e.pts = pts;
+      wiresBase.appendChild(p);
+    });
+
+    /* 算子符号块与张量芯片 */
+    Object.keys(data.nodes).forEach(function (id) {
+      var n = data.nodes[id];
+      var g = svgEl('g', {
+        class: 'sc-node' + (n.kind === 'chip' ? ' is-chip tone-' + n.tone : '') + (n.logical ? ' is-logical' : ''),
+        transform: 'translate(' + n.x + ',' + n.y + ')',
+        'data-node-id': id, tabindex: '0', role: 'button', 'aria-label': n.label
+      });
+      if (n.kind === 'chip') {
+        var w = n.w, h = n.h;
+        g.appendChild(svgEl('rect', { class: 'sc-chip-rect', x: -w / 2, y: -h / 2, width: w, height: h, rx: 6 }));
+        var t1 = svgEl('text', { class: 'sc-chip-title', x: 0, y: -1, 'text-anchor': 'middle' }); t1.textContent = n.label;
+        var t2 = svgEl('text', { class: 'sc-chip-sub', x: 0, y: 10, 'text-anchor': 'middle' }); t2.textContent = n.sub;
+        g.appendChild(t1); g.appendChild(t2);
+      } else {
+        g.appendChild(svgEl('rect', { class: 'sc-hit', x: -NODE_W / 2, y: -NODE_H / 2, width: NODE_W, height: NODE_H, rx: 5 }));
+        var glyph = svgEl('g', { class: 'sc-glyph' });
+        drawGlyph(glyph, n.kind, n.fused);
+        g.appendChild(glyph);
+        if (n.fused) {
+          var fl = svgEl('text', { class: 'sc-fused-tag', x: 0, y: -18, 'text-anchor': 'middle' }); fl.textContent = 'FUSED';
+          g.appendChild(fl);
         }
-      },
-      onToggle: function (info) {
-        var cid = info.nodeId;
-        if (cid === 'mod-backbone') cid = 'cl-backbone';
-        else if (cid === 'mod-fpn') cid = 'cl-fpn';
-        else if (cid === 'mod-head') cid = 'cl-head';
-        state.collapsed[cid] = !state.collapsed[cid];
-        state.traceMode = false;
-        render(!state.userMoved);
-        state.opts.onGraphChange();
-      },
-      onRepeatInstanceChange: function (info) {
-        state.backboneStage = info.instanceIndex;
-        render(true);
+        if (n.isCpu) {
+          var cpu = svgEl('text', { class: 'sc-cpu-tag', x: NODE_W / 2 + 4, y: -NODE_H / 2 + 4 });
+          cpu.textContent = 'CPU';
+          g.appendChild(cpu);
+        }
+        var tag = n.sp != null ? state.opts.getSyncPoints()[n.sp].id : (n.syntheticHex ? '0x' + n.syntheticHex : '');
+        if (tag) {
+          var lbl = svgEl('text', { class: 'sc-node-tag', x: NODE_W / 2 + 4, y: 3 });
+          lbl.textContent = tag.toLowerCase();
+          g.appendChild(lbl);
+        }
       }
+      g.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        if (n.kind === 'chip') return;
+        if (n.logical && state.opts.onLogicalSelect) state.opts.onLogicalSelect(n.logical, id);
+        else if (n.sp != null) state.opts.onSelect(n.sp);
+        else if (state.opts.onFusedSelect) state.opts.onFusedSelect(n.label);
+      });
+      g.addEventListener('dblclick', function (ev) {
+        ev.stopPropagation();
+        if (n.kind !== 'chip') centerNode(id);
+      });
+      g.addEventListener('pointerenter', function (ev) { showHover(n, ev); });
+      g.addEventListener('pointerleave', hideHover);
+      n.el = g;
+      nodesLayer.appendChild(g);
     });
-    state.svg = state.controller.svg;
-    global.PtoModelGraphvizCapsule.apply(state.mount, graph);
-    state.mount.querySelectorAll('.opv-pass-ir-capsule-node[data-node-id]').forEach(function (g) {
-      var n = graph.nodeById[g.getAttribute('data-node-id')];
-      if (n && n.sp != null) {
-        var s = state.opts.getSyncPoints()[n.sp];
-        if (s) g.setAttribute('data-lv', state.opts.evaluate(s).level);
-      } else if (n && n.fused && state.opts.mode() === 'compare' && !state.opts.getGraphSpec().mixed) {
-        g.setAttribute('data-lv', 'bad');
-      }
-    });
-    applyHeatmapOverlay();
-    applyCausePath();
+
+    state.mount.appendChild(svg);
+    applyVisualState();
+    bindPanZoom(svg);
     if (!prev) requestAnimationFrame(fitGraph);
-    updateZoomReadout();
+    else { state.transform = prev; applyTransform(); }
+  }
+
+  function applyVisualState() {
+    if (!state.svg) return;
+    var spec = state.opts.getGraphSpec();
+    var compare = state.opts.mode() === 'compare';
+    var isHeat = state.colorMode !== 'semantic';
+    Object.keys(state.nodes).forEach(function (id) {
+      var n = state.nodes[id];
+      if (!n.el) return;
+      n.el.classList.toggle('is-selected', id === state.selectedId);
+      n.el.classList.toggle('is-cause', id === state.causeId);
+      if (n.kind === 'chip') return;
+      var rect = n.el.querySelector('.sc-hit');
+      var lv = compare && !spec.mixed ? n.level : 'ok';
+      n.el.setAttribute('data-lv', lv);
+      if (n.fused && compare && !spec.mixed) n.el.setAttribute('data-lv', 'bad');
+      if (isHeat) {
+        var t = state.colorMode === 'error'
+          ? 0.14 + 0.86 * Math.max(0, Math.min(1, (42 - (n.sp != null ? state.opts.getPsnr(state.opts.getSyncPoints()[n.sp]) : 18)) / 30))
+          : 0.14 + 0.86 * Math.min(1, (n.latencyMs || 1) / 8);
+        rect.style.fill = turboColor(t);
+        n.el.classList.add('is-heat');
+      } else {
+        rect.style.fill = '';
+        n.el.classList.remove('is-heat');
+      }
+    });
+    updateActiveWires();
+  }
+
+  /* 选中节点关联导线置顶高亮（1.8px 品牌蓝），其余静默淡灰 */
+  function updateActiveWires() {
+    if (!state.wiresActive) return;
+    state.wiresActive.innerHTML = '';
+    var focusId = state.traceMode ? state.causeId : state.selectedId;
+    var related = {};
+    if (state.traceMode) {
+      related['fpn-c2'] = true; related['op-11'] = true; related['op-14'] = true; related['op-13'] = true;
+    } else if (focusId) {
+      related[focusId] = true;
+      state.edges.forEach(function (e) {
+        if (e.source === focusId) related[e.target] = true;
+        if (e.target === focusId) related[e.source] = true;
+      });
+    }
+    state.edges.forEach(function (e) {
+      if (!e.el) return;
+      var active = focusId ? (e.source === focusId || e.target === focusId) : false;
+      if (state.traceMode) active = (e.source === 'fpn-c2' && e.target === 'op-11') || (e.source === 'op-11' && e.target === 'op-14') || (e.source === 'op-14' && e.target === 'op-13');
+      e.el.classList.toggle('is-muted', Boolean(focusId && !active));
+      e.el.classList.toggle('is-trace-dim', Boolean(state.traceMode && !active));
+      if (active) {
+        var clone = e.el.cloneNode(false);
+        clone.classList.remove('is-muted', 'is-trace-dim');
+        clone.classList.add('is-active');
+        state.wiresActive.appendChild(clone);
+      }
+    });
+  }
+
+  function applyTransform() {
+    if (!state.world) return;
+    var t = state.transform;
+    state.world.setAttribute('transform', 'translate(' + t.tx.toFixed(2) + ',' + t.ty.toFixed(2) + ') scale(' + t.zoom.toFixed(4) + ')');
+    if (state.opts.onZoom) state.opts.onZoom(Math.round(t.zoom * 100));
   }
 
   function fitGraph() {
-    if (!state.controller || !state.graph) return;
+    if (!state.svg) return;
     var r = state.mount.getBoundingClientRect();
     if (!r.width || !r.height) return;
-    var widthZoom = (r.width - 20) / state.graph.width;
-    var bottomInset = 38;
-    var heightZoom = (r.height - bottomInset - 10) / state.graph.height;
-    var narrow = r.width < 520;
-    var zoom = narrow
-      ? Math.max(0.62, Math.min(1.0, heightZoom))
-      : Math.max(0.42, Math.min(1.0, widthZoom, heightZoom));
-    var contentW = state.graph.width * zoom;
-    var contentH = state.graph.height * zoom;
-    state.controller.setTransform({
-      zoom: zoom,
-      tx: narrow ? 16 : Math.round((r.width - contentW) / 2),
-      ty: Math.max(8, Math.round((r.height - bottomInset - contentH) / 2))
+    var z = Math.min(1.15, Math.max(0.42, Math.min((r.width - 32) / state.width, (r.height - 40) / state.height)));
+    state.transform = {
+      zoom: z,
+      tx: Math.round((r.width - state.width * z) / 2),
+      ty: Math.max(10, Math.round((r.height - 28 - state.height * z) / 2))
+    };
+    state.userMoved = false;
+    applyTransform();
+  }
+
+  function zoomAt(cx, cy, factor) {
+    var t = state.transform;
+    var z1 = Math.max(0.3, Math.min(2.6, t.zoom * factor));
+    state.transform = {
+      zoom: z1,
+      tx: cx - (cx - t.tx) * (z1 / t.zoom),
+      ty: cy - (cy - t.ty) * (z1 / t.zoom)
+    };
+    state.userMoved = true;
+    applyTransform();
+  }
+
+  function bindPanZoom(svg) {
+    if (svg.dataset.bound === '1') return;
+    svg.dataset.bound = '1';
+    var drag = null;
+    svg.addEventListener('pointerdown', function (e) {
+      if (e.target.closest('.sc-node')) return;
+      drag = { x: e.clientX, y: e.clientY, tx: state.transform.tx, ty: state.transform.ty };
+      svg.classList.add('is-panning');
+      try { svg.setPointerCapture(e.pointerId); } catch (err) {}
     });
-    updateZoomReadout();
+    svg.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      state.transform.tx = drag.tx + (e.clientX - drag.x);
+      state.transform.ty = drag.ty + (e.clientY - drag.y);
+      state.userMoved = true;
+      applyTransform();
+    });
+    function end() { drag = null; svg.classList.remove('is-panning'); }
+    svg.addEventListener('pointerup', end);
+    svg.addEventListener('pointercancel', end);
+    svg.addEventListener('dblclick', function (e) { if (!e.target.closest('.sc-node')) fitGraph(); });
+    svg.addEventListener('wheel', function (e) {
+      e.preventDefault();
+      var rect = svg.getBoundingClientRect();
+      zoomAt(e.clientX - rect.left, e.clientY - rect.top, e.deltaY < 0 ? 1.1 : 1 / 1.1);
+    }, { passive: false });
   }
 
-  function updateZoomReadout() {
-    var t = state.controller && state.controller.getTransform();
-    if (state.opts.onZoom) state.opts.onZoom(t ? Math.round(t.zoom * 100) : 100);
-    if (state.mount) state.mount.setAttribute('data-zoom-low', t && t.zoom < 0.34 ? 'true' : 'false');
-  }
-
-  function ensureVisible(nodeId) {
-    if (!state.controller || !nodeId) return;
-    var n = state.graph.nodeById[nodeId];
-    if (!n) return;
+  function showHover(n, ev) {
+    if (n.kind === 'chip' || !state.mount) return;
+    hideHover();
+    var card = document.createElement('div');
+    card.className = 'pto-model-graphviz-hover md-opgraph-hover';
+    var s = n.sp != null ? state.opts.getSyncPoints()[n.sp] : null;
+    var shape = s ? s.io.out.shape : '1×200×128 float32';
+    card.innerHTML = '<div class="md-hover-head"><small>' + esc(n.syntheticHex || (s ? s.id : n.id)) + '</small><strong>' + esc(n.label) + '</strong></div>' +
+      '<div class="md-hover-chips"><span>' + esc(n.kind) + '</span>' + (n.isCpu ? '<span>CPU 回落</span>' : '<span>NPU</span>') + '</div>' +
+      '<p>形状 <code>' + esc(shape) + '</code> · ' + fmtBytes(parseBytes(shape, 'float32')) + '</p>' +
+      '<p>' + (n.text ? '读数 <b>' + esc(n.text) + '</b> · ' : '') + '耗时 ' + (n.latencyMs || 1.6).toFixed(1) + ' ms</p>' +
+      (s ? '<p class="md-hover-src">receipt_ocr.py:' + s.line + '</p>' : '<p class="md-hover-src">特化融合算子 · 点击查看详情</p>');
+    state.mount.appendChild(card);
+    state.hoverCard = card;
     var r = state.mount.getBoundingClientRect();
-    var t = state.controller.getTransform();
-    var sx = n.x * t.zoom + t.tx, sy = n.y * t.zoom + t.ty;
-    var m = 110, dx = 0, dy = 0;
-    if (sx < m || sx > r.width - m) dx = r.width / 2 - sx;
-    if (sy < m || sy > r.height - m) dy = r.height * 0.45 - sy;
-    if (dx || dy) state.controller.setTransform({ tx: t.tx + dx, ty: t.ty + dy });
+    var x = (ev.clientX || r.left + r.width / 2) - r.left + 16;
+    var y = (ev.clientY || r.top + r.height / 2) - r.top + 14;
+    card.style.left = Math.min(x, r.width - 250) + 'px';
+    card.style.top = Math.min(y, r.height - 150) + 'px';
   }
-
-  function expandForSp(s) {
-    if (!s) return false;
-    var changed = false;
-    if (s.path.indexOf('Backbone 1') >= 0) {
-      var st = +s.path[2].slice(6);
-      if (state.collapsed['cl-backbone']) { state.collapsed['cl-backbone'] = false; changed = true; }
-      if (state.backboneStage !== st) { state.backboneStage = st; changed = true; }
-    } else if (s.path.indexOf('FPN 1') >= 0) {
-      if (state.collapsed['cl-fpn']) { state.collapsed['cl-fpn'] = false; changed = true; }
-      if (!s.featured && !state.showExtra) { state.showExtra = true; changed = true; }
-    } else if (s.path.indexOf('Head 1') >= 0) {
-      if (state.collapsed['cl-head']) { state.collapsed['cl-head'] = false; changed = true; }
-      if (!s.featured && !state.showExtra) { state.showExtra = true; changed = true; }
-    }
-    return changed;
+  function hideHover() {
+    if (state.hoverCard) { state.hoverCard.remove(); state.hoverCard = null; }
   }
 
   function bindToolbar() {
-    var bar = state.opts.toolbar;
-    if (!bar) return;
-    bar.addEventListener('click', function (e) {
+    if (!state.opts.toolbar) return;
+    state.opts.toolbar.addEventListener('click', function (e) {
       var b = e.target.closest('[data-gact]');
-      if (!b || !state.controller) return;
+      if (!b) return;
       var act = b.getAttribute('data-gact');
-      if (act === 'in') zoomStep(1.18);
-      else if (act === 'out') zoomStep(1 / 1.18);
-      else if (act === 'fit') { state.userMoved = false; fitGraph(); }
+      if (act === 'in') zoomAt(state.mount.clientWidth / 2, state.mount.clientHeight / 2, 1.18);
+      else if (act === 'out') zoomAt(state.mount.clientWidth / 2, state.mount.clientHeight / 2, 1 / 1.18);
+      else if (act === 'fit') fitGraph();
       else if (act === 'all') {
-        var anyCollapsed = Object.keys(state.collapsed).some(function (k) { return state.collapsed[k]; }) || !state.showExtra;
-        Object.keys(state.collapsed).forEach(function (k) { state.collapsed[k] = !anyCollapsed; });
-        state.showExtra = anyCollapsed;
-        state.opts.onExtraChange(anyCollapsed);
+        state.showExtra = !state.showExtra;
+        if (state.opts.onExtraChange) state.opts.onExtraChange(state.showExtra);
         render(true);
       } else if (act === 'trace') {
         state.traceMode = !state.traceMode;
         state.opts.toolbar.querySelectorAll('[data-gact="trace"]').forEach(function (x) { x.setAttribute('aria-pressed', String(state.traceMode)); });
         if (state.traceMode) {
-          if (state.collapsed['cl-fpn']) {
-            state.collapsed['cl-fpn'] = false;
-            state.traceMode = true;
-            render(true);
-          }
-          applyCausePath();
-          state.opts.onTrace(true);
-          var targetSp = state.opts.getSyncPoints().filter(function (x) { return x.id === '0x203D'; })[0];
-          if (targetSp) {
-            state.controller.selectNode('op-' + targetSp.i, { source: 'external' });
-            requestAnimationFrame(function () { centerNodeSmooth('op-' + targetSp.i); });
-          }
+          state.causeId = 'fpn-c2';
+          if (state.opts.onSelect) state.opts.onSelect(11);
+          if (state.opts.onTrace) state.opts.onTrace(true);
+          centerNode('fpn-c2');
         } else {
-          render(true);
-          state.opts.onTrace(false);
+          state.causeId = null;
+          if (state.opts.onTrace) state.opts.onTrace(false);
         }
+        applyVisualState();
       }
     });
-    state.mount.addEventListener('wheel', function (e) {
-      if (e.ctrlKey || e.metaKey) state.userMoved = true;
-    }, { passive: true, capture: true });
   }
 
-  function zoomStep(factor) {
-    var t = state.controller.getTransform();
+  function centerNode(id) {
+    var n = state.nodes[id];
+    if (!n) return;
     var r = state.mount.getBoundingClientRect();
-    var z1 = Math.max(0.3, Math.min(2.2, t.zoom * factor));
-    var px = r.width / 2, py = r.height / 2;
-    state.controller.setTransform({
-      zoom: z1,
-      tx: px - (px - t.tx) * (z1 / t.zoom),
-      ty: py - (py - t.ty) * (z1 / t.zoom)
-    });
-    updateZoomReadout();
+    var z = Math.max(state.transform.zoom, 0.9);
+    state.transform = { zoom: z, tx: r.width / 2 - n.x * z, ty: r.height / 2 - n.y * z };
+    state.userMoved = true;
+    applyTransform();
   }
 
   global.ReceiptOperatorGraph = {
     init: function (opts) {
       state.opts = opts;
       state.mount = typeof opts.mount === 'string' ? document.querySelector(opts.mount) : opts.mount;
+      state.showExtra = false;
       bindToolbar();
       if (typeof ResizeObserver !== 'undefined') {
         var timer = null;
         new ResizeObserver(function () {
-          if (!state.controller || !state.mount.clientWidth) return;
+          if (!state.svg || !state.mount.clientWidth) return;
           clearTimeout(timer);
           timer = setTimeout(function () { if (!state.userMoved) fitGraph(); }, 80);
         }).observe(state.mount);
       }
     },
-    rebuild: function () {
-      if (!state.opts.getGraphSpec().specialized && state.traceMode) {
-        state.traceMode = false;
-        if (state.opts.toolbar) state.opts.toolbar.querySelectorAll('[data-gact="trace"]').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
-        if (state.opts.onTrace) state.opts.onTrace(false);
-      }
-      render(true);
-    },
-    onShow: function () {
-      if (!state.controller) render(false);
-      else if (!state.userMoved) fitGraph();
-      var sel = state.opts.getSelected();
-      if (sel != null && state.graph && state.graph.nodeById['op-' + sel]) {
-        state.controller.selectNode('op-' + sel, { source: 'external' });
-        if (state.mount.clientWidth < 700) ensureVisible('op-' + sel);
-      }
-    },
-    select: function (spIndex, center) {
-      var s = state.opts.getSyncPoints()[spIndex];
-      if (!s || !state.controller) return;
-      var changed = expandForSp(s);
-      if (changed) render(true);
+    rebuild: function () { render(true); },
+    onShow: function () { if (!state.svg) render(false); else if (!state.userMoved) fitGraph(); },
+    select: function (spIndex) {
+      state.traceMode = false; state.logicalId = null;
       var id = 'op-' + spIndex;
-      if (state.graph.nodeById[id]) {
-        state.controller.selectNode(id, { source: 'external' });
-        if (center) ensureVisible(id);
-      }
+      if (!state.nodes[id]) return;
+      state.selectedId = id;
+      applyVisualState();
+    },
+    selectNodeById: function (nodeId, center) {
+      if (!state.nodes[nodeId]) return;
+      state.selectedId = nodeId; state.logicalId = null; state.traceMode = false;
+      applyVisualState();
+      if (center) centerNode(nodeId);
     },
     selectModule: function (modId) {
-      if (!state.controller) return;
-      if (modId === 'mod-backbone' && state.collapsed['cl-backbone']) { state.collapsed['cl-backbone'] = false; render(true); }
-      if (modId === 'mod-fpn' && state.collapsed['cl-fpn']) { state.collapsed['cl-fpn'] = false; render(true); }
-      if (modId === 'mod-head' && state.collapsed['cl-head']) { state.collapsed['cl-head'] = false; render(true); }
-      state.controller.selectNode('cl-' + modId.replace(/^mod-/, ''), { source: 'external' });
+      var grp = state.groups.filter(function (g) { return g.id === 'cl-' + modId.replace(/^mod-/, ''); })[0];
+      if (!grp) return;
+      state.selectedId = grp.members.filter(function (id) { return state.nodes[id] && state.nodes[id].sp != null; })[0] || grp.members[0];
+      applyVisualState();
     },
     selectFused: function () {
-      if (state.controller && state.graph.nodeById['fpn-conv3']) state.controller.selectNode('fpn-conv3', { source: 'external' });
+      state.selectedId = 'fpn-c2'; state.logicalId = null;
+      applyVisualState();
     },
     selectLogical: function (kind, nodeId) {
-      if (!state.controller) return;
-      var id = nodeId;
-      if (!id) {
-        var hit = state.graph.nodes.filter(function (n) { return n.logical === kind; })[0];
-        id = hit && hit.id;
-      }
-      if (id) state.controller.selectNode(id, { source: 'external' });
+      state.selectedId = nodeId || ('fpn-c0');
+      state.logicalId = kind;
+      applyVisualState();
     },
-    setColorMode: function (mode) { state.colorMode = mode; render(true); },
-    setCause: function (nodeId) { state.causeNodeId = nodeId; render(true); if (nodeId) ensureVisible(nodeId); },
-    clearCause: function () { state.causeNodeId = null; },
-    fit: function () { if (state.controller) fitGraph(); },
-    refreshTheme: function () { if (state.controller) render(true); }
+    setColorMode: function (mode) { state.colorMode = mode; applyVisualState(); },
+    setCause: function (nodeId) {
+      state.causeId = nodeId === 'fpn-conv3' ? 'fpn-c2' : nodeId;
+      applyVisualState();
+      if (state.causeId) centerNode(state.causeId);
+    },
+    clearCause: function () { state.causeId = null; state.traceMode = false; applyVisualState(); },
+    fit: function () { fitGraph(); },
+    refreshTheme: function () { applyVisualState(); }
   };
 })(window);
