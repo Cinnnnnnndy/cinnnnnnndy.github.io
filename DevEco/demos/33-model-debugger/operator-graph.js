@@ -7,7 +7,7 @@
 (function initReceiptOperatorGraph(global) {
   'use strict';
 
-  var CX = 380, LX = 62, RX = 716, STAGE_W = 780;
+  var CX = 380, LX = 44, RX = 716, STAGE_W = 780;
   var OP_W = 232, OP_H = 46;
   var TENSOR_W = 196, TENSOR_H = 38;
   var RANK_STEP = 60;
@@ -233,7 +233,13 @@
 
       addOp('bb-win', winSp, 'WindowPartition', 'WindowPartition', CX, winY, 'cl-backbone');
       addOp('bb-rope', ropeSp, 'RotaryEmb', 'RotaryEmb', CX, ropeY, 'cl-backbone');
-      addState('st-rope', 'rotary_pos_cache', '1×200×64 fp32', 'bb-rope', ropeY);
+      addTensor('st-rope', 'rotary_pos_cache', '1×200×64 fp32', 'io:state', 60, ropeY, {
+        stateType: 'state', width: 144, height: 36, parent: 'cl-backbone'
+      });
+      edges.push({
+        source: 'st-rope', target: 'bb-rope', sourceAnchor: 'right', targetAnchor: 'left', dashed: true,
+        hover: { title: 'rotary_pos_cache', lines: ['角色：运行状态 / 只读缓存', 'dtype：fp32'] }
+      });
 
       var leftSdpa = feats[0] || stageSps[0];
       var rightSdpa = feats[1] || stageSps[1] || leftSdpa;
@@ -324,22 +330,22 @@
         addOp('fpn-conv1', null, 'FusedConvBNAct · 1', 'FusedConvBNAct', LX_COL, ry(0), 'cl-fpn', { fused: true });
         addOp('fpn-conv2', null, 'FusedConvBNAct · 2', 'FusedConvBNAct', LX_COL, ry(1), 'cl-fpn', { fused: true });
         addOp('fpn-conv3', null, 'FusedConvBNAct · 3', 'FusedConvBNAct', LX_COL, ry(2), 'cl-fpn', { fused: true });
-        addWeight('w-conv3', 'conv3.weight', 'int8', 'fpn-conv3', ry(2), 'left', 128);
+        addWeight('w-conv3', 'conv3.weight', 'int8', 'fpn-conv3', ry(2), 'left', 112);
         addOp('op-' + cat85.i, cat85, cat85.kind + ' ' + cat85.id, 'Concat', RX_COL, ry(0), 'cl-fpn');
         addOp('op-' + cat86.i, cat86, cat86.kind + ' ' + cat86.id, 'Concat', RX_COL, ry(1), 'cl-fpn');
         addOp('op-' + cat87.i, cat87, cat87.kind + ' ' + cat87.id, 'Concat', RX_COL, ry(2), 'cl-fpn');
         fpnMembers = ['fpn-conv1', 'fpn-conv2', 'fpn-conv3', 'w-conv3', 'op-' + cat85.i, 'op-' + cat86.i, 'op-' + cat87.i];
 
         edge('t-feats', 'fpn-conv1', { sourceAnchor: 'bottom', targetAnchor: 'top', waypoints: [{ x: LX_COL, y: fpnTop + 20 }] });
-        edge('t-feats', 'fpn-conv2', { sourceAnchor: 'bottom', targetAnchor: 'left', waypoints: [{ x: 118, y: featsBottom + 10 }, { x: 118, y: ry(1) }] });
-        edge('t-feats', 'fpn-conv3', { sourceAnchor: 'bottom', targetAnchor: 'left', waypoints: [{ x: 110, y: featsBottom + 14 }, { x: 110, y: ry(2) }] });
+        edge('t-feats', 'fpn-conv2', { sourceAnchor: 'bottom', targetAnchor: 'left', waypoints: [{ x: 122, y: featsBottom + 10 }, { x: 122, y: ry(1) }] });
+        edge('t-feats', 'fpn-conv3', { sourceAnchor: 'bottom', targetAnchor: 'left', waypoints: [{ x: 114, y: featsBottom + 14 }, { x: 114, y: ry(2) }] });
         edge('fpn-conv1', 'op-' + cat85.i, { sourceAnchor: 'right', targetAnchor: 'left' });
         edge('fpn-conv2', 'op-' + cat86.i, { sourceAnchor: 'right', targetAnchor: 'left' });
         edge('fpn-conv3', 'op-' + cat87.i, { sourceAnchor: 'right', targetAnchor: 'left', tag: '1×200×128', tensor: { name: 'fpn_p3_proj', shape: '1×200×128', dtype: 'float32', bytes: 102400 } });
         edge('op-' + cat85.i, 'op-' + cat86.i, { dashed: true });
         edge('op-' + cat86.i, 'op-' + cat87.i, { dashed: true });
-        edge('op-' + cat85.i, 'op-' + cat88.i, { dashed: true, sourceAnchor: 'right', targetAnchor: 'right', waypoints: [{ x: 640, y: ry(0) }, { x: 640, y: ry(3) }] });
-        edge('op-' + cat86.i, 'op-' + cat89.i, { dashed: true, sourceAnchor: 'right', targetAnchor: 'right', waypoints: [{ x: 632, y: ry(1) }, { x: 632, y: ry(4) }] });
+        edge('op-' + cat85.i, 'op-' + cat88.i, { dashed: true, sourceAnchor: 'right', targetAnchor: 'bottom', waypoints: [{ x: 658, y: ry(0) }, { x: 658, y: ry(3) + 30 }, { x: LX_COL, y: ry(3) + 30 }] });
+        edge('op-' + cat86.i, 'op-' + cat89.i, { dashed: true, sourceAnchor: 'right', targetAnchor: 'bottom', waypoints: [{ x: 650, y: ry(1) }, { x: 650, y: ry(4) + 30 }, { x: LX_COL, y: ry(4) + 30 }] });
       } else {
         ['conv1', 'conv2', 'conv3'].forEach(function (nm, k) {
           var base = k * 4, cat = [cat85, cat86, cat87][k];
@@ -350,15 +356,15 @@
           addOp('op-' + cat.i, cat, cat.kind + ' ' + cat.id, 'Concat', RX_COL, ry(base + 2), 'cl-fpn');
           fpnMembers.push(cId, bId, aId, 'op-' + cat.i);
           if (k === 0) edge('t-feats', cId, { sourceAnchor: 'bottom', targetAnchor: 'top', waypoints: [{ x: LX_COL, y: fpnTop + 18 }] });
-          else edge('t-feats', cId, { sourceAnchor: 'bottom', targetAnchor: 'left', waypoints: [{ x: k === 1 ? 96 : 88, y: featsBottom + 12 + k * 4 }, { x: k === 1 ? 96 : 88, y: ry(base) }] });
+          else edge('t-feats', cId, { sourceAnchor: 'bottom', targetAnchor: 'left', waypoints: [{ x: k === 1 ? 98 : 90, y: featsBottom + 12 + k * 4 }, { x: k === 1 ? 98 : 90, y: ry(base) }] });
           edge(cId, bId, { sourceAnchor: 'bottom', targetAnchor: 'top' });
           edge(bId, aId, { sourceAnchor: 'bottom', targetAnchor: 'top' });
           edge(aId, 'op-' + cat.i, { sourceAnchor: 'right', targetAnchor: 'left' });
         });
-        edge('op-' + cat85.i, 'op-' + cat86.i, { dashed: true, sourceAnchor: 'right', targetAnchor: 'right', waypoints: [{ x: 664, y: ry(2) }, { x: 664, y: ry(6) }] });
-        edge('op-' + cat86.i, 'op-' + cat87.i, { dashed: true, sourceAnchor: 'right', targetAnchor: 'right', waypoints: [{ x: 664, y: ry(6) }, { x: 664, y: ry(10) }] });
-        edge('op-' + cat85.i, 'op-' + cat88.i, { dashed: true, sourceAnchor: 'right', targetAnchor: 'right', waypoints: [{ x: 656, y: ry(2) }, { x: 656, y: ry(11) }] });
-        edge('op-' + cat86.i, 'op-' + cat89.i, { dashed: true, sourceAnchor: 'right', targetAnchor: 'right', waypoints: [{ x: 664, y: ry(6) }, { x: 664, y: ry(12) }] });
+        edge('op-' + cat85.i, 'op-' + cat86.i, { dashed: true, sourceAnchor: 'right', targetAnchor: 'right', waypoints: [{ x: 672, y: ry(2) }, { x: 672, y: ry(6) }] });
+        edge('op-' + cat86.i, 'op-' + cat87.i, { dashed: true, sourceAnchor: 'right', targetAnchor: 'right', waypoints: [{ x: 672, y: ry(6) }, { x: 672, y: ry(10) }] });
+        edge('op-' + cat85.i, 'op-' + cat88.i, { dashed: true, sourceAnchor: 'right', targetAnchor: 'right', waypoints: [{ x: 664, y: ry(2) }, { x: 664, y: ry(11) }] });
+        edge('op-' + cat86.i, 'op-' + cat89.i, { dashed: true, sourceAnchor: 'right', targetAnchor: 'right', waypoints: [{ x: 672, y: ry(6) }, { x: 672, y: ry(12) }] });
       }
 
       var rTail1 = sp ? 3 : 11, rTail2 = sp ? 4 : 12, midBus = ry(rTail2) + 32;
@@ -366,7 +372,7 @@
       edge('op-' + cat88.i, 'op-' + mul348.i, { sourceAnchor: 'right', targetAnchor: 'left' });
       edge('op-' + cat88.i, 'op-' + mul349.i, { sourceAnchor: 'right', targetAnchor: 'left', waypoints: [{ x: CX, y: ry(rTail1) }, { x: CX, y: ry(rTail2) }] });
       edge('op-' + cat89.i, 'op-' + mul348.i, { sourceAnchor: 'right', targetAnchor: 'left' });
-      edge('op-' + mul348.i, 'op-' + cat90.i, { sourceAnchor: 'bottom', targetAnchor: 'top', waypoints: [{ x: RX_COL, y: midBus }, { x: CX, y: midBus }] });
+      edge('op-' + mul348.i, 'op-' + cat90.i, { sourceAnchor: 'right', targetAnchor: 'top', waypoints: [{ x: sp ? 654 : 672, y: ry(rTail1) }, { x: sp ? 654 : 672, y: midBus }, { x: CX, y: midBus }] });
       edge('op-' + mul349.i, 'op-' + cat90.i, { sourceAnchor: 'bottom', targetAnchor: 'top', waypoints: [{ x: RX_COL, y: midBus }] });
 
       var fpnExtraBottom = 0;
