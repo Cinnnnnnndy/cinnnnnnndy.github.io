@@ -75,14 +75,16 @@
     return String(shape || '').replace(' float32', ' fp32').replace(' float16', ' fp16');
   }
 
-  /* 算子延迟（ms，示意）：Reshape 在 NPU 不支持时回落 CPU，耗时明显抬升 */
-  function latencyOf(s, spec) {
+  /* 算子延迟（ms，示意）：与 Inspector 共用同一公式，Reshape 在 NPU 不支持时回落 CPU */
+  function latencyOf(s, spec, kind) {
     if (!spec.specialized) return null;
-    if (s.kind === 'Reshape') return 4.6 + (s.i % 3) * 0.4;
-    if (s.kind === 'Sdpa') return 6.2 + (s.i % 4) * 0.6;
-    if (s.kind === 'Concat') return 2.8 + (s.i % 3) * 0.5;
-    if (s.kind === 'Pad') return 1.4 + (s.i % 2) * 0.3;
-    return 1.8 + (s.i % 5) * 0.5;
+    var k = kind || (s && s.kind);
+    if (k === 'FusedConvBNAct') return 7.4;
+    if (k === 'Reshape') return 4.6 + (s.i % 3) * 0.4;
+    if (k === 'Sdpa') return 6.2 + (s.i % 4) * 0.6;
+    if (k === 'Concat') return 2.8 + (s.i % 3) * 0.5;
+    if (k === 'Pad') return 1.4 + (s.i % 2) * 0.3;
+    return 1.8 + ((s ? s.i : 0) % 5) * 0.5;
   }
 
   function buildGraph() {
@@ -108,7 +110,8 @@
     }
     function addOp(id, s, label, kind, x, y, parent, extra) {
       var evalRes = s ? state.opts.evaluate(s) : null;
-      var lat = s ? latencyOf(s, spec) : null;
+      var isFused = Boolean(extra && extra.fused);
+      var lat = (s || isFused) ? latencyOf(s, spec, kind) : null;
       var typeLabel = '';
       if (!sp) typeLabel = 'PyTorch';
       else if (s && s.kind === 'Reshape') typeLabel = 'CPU回落';
@@ -117,13 +120,16 @@
       else typeLabel = 'NPU';
       if (state.colorMode === 'semantic' && s && state.opts.mode() === 'compare') {
         typeLabel = evalRes.text;
+      } else if (state.colorMode === 'semantic' && isFused && state.opts.mode() === 'compare') {
+        typeLabel = spec.mixed ? 'fp16' : '跳水点';
       }
+      var ps = s ? (state.opts.getPsnr ? state.opts.getPsnr(s) : s.psnr) : 0;
       var node = add(Object.assign({
         id: id, sp: s ? s.i : null, label: label, typeLabel: typeLabel,
         kind: 'op', opKind: kind, width: OP_W, height: OP_H, x: x, y: y, parent: parent || null,
         colorKey: SEMANTIC[kind] || 'sem:linear',
-        latencyMs: lat != null ? lat : (s ? 2.5 + (s.i % 4) : 1.8),
-        errScore: s ? Math.pow(10, -s.psnr / 10) : 0.01
+        latencyMs: lat != null ? lat : 1.8,
+        errScore: s ? Math.pow(10, -ps / 10) : (isFused ? 0.06 : 0.01)
       }, extra || {}));
       if (node.logical) node.typeLabel = '未融合';
       if (s) evidenceMap[id] = evidenceFor(s);
@@ -607,6 +613,8 @@
       if (n && n.sp != null) {
         var s = state.opts.getSyncPoints()[n.sp];
         if (s) g.setAttribute('data-lv', state.opts.evaluate(s).level);
+      } else if (n && n.fused && state.opts.mode() === 'compare' && !state.opts.getGraphSpec().mixed) {
+        g.setAttribute('data-lv', 'bad');
       }
     });
     applyHeatmapOverlay();

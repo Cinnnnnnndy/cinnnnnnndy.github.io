@@ -3534,6 +3534,8 @@ html, body { height: 100%; }
 #pane-verify .md-pane-bar { min-height: 36px !important; height: 36px; gap: 4px !important; padding: 0 8px !important; }
 #pane-model .md-pane-bar .de-segmented__item,
 .nx-app #pane-model #run-btn.de-button--primary { font-size: 12px !important; }
+.md-ab-switch { height: 24px !important; padding: 1px !important; border: 0 !important; background: var(--nx-s3) !important; box-shadow: none !important; }
+.md-ab-switch .de-segmented__item { height: 22px !important; padding: 0 8px !important; line-height: 22px !important; font-size: 12px !important; }
 #pane-model #metric-select { width: 96px !important; flex: none; }
 #pane-model #metric-select select { font-size: 12px !important; border: 0 !important; background: transparent !important; box-shadow: none !important; height: 24px !important; min-height: 24px !important; padding-right: 18px !important; color: var(--text-secondary); }
 .nx-app #pane-model #run-btn.de-button--primary { height: 24px; padding: 0 9px !important; border: 1px solid var(--line) !important; background: var(--nx-s3) !important; color: var(--text-primary) !important; box-shadow: none !important; }
@@ -3958,6 +3960,10 @@ html, body { height: 100%; }
                     </div>
                   </div>
                   <span class="de-toolbar__spacer"></span>
+                  <div class="de-segmented md-ab-switch" id="ab-switch" role="group" aria-label="对照对象 B" style="flex:none">
+                    <button type="button" class="de-segmented__item" aria-selected="true" data-ab="ref" title="B = PyTorch fp32 参考输出">参考</button>
+                    <button type="button" class="de-segmented__item" aria-selected="false" data-ab="cfg" title="B = 配置侧 CPU 回落输出">配置</button>
+                  </div>
                   <span class="de-select" id="metric-select"><select id="metric" aria-label="比对指标">
                     <option value="psnr">PSNR (dB)</option><option value="mae">MAE</option><option value="mse">MSE</option><option value="maxabs">Max Abs</option><option value="mrel">Mean Rel</option>
                   </select></span>
@@ -5385,14 +5391,20 @@ html, body { height: 100%; }
     return key==='mse' ? +map[key].toFixed(6) : +map[key].toFixed(4);
   }
   function lv(s){ return hasNaN(s) ? 'bad' : METRIC[metric].good(metricVal(s)); }
-  function fmt(s, key){ key = key || metric; if (hasNaN(s)) return 'NaN'; var v = metricVal(s, key); return (key==='psnr'? Number(v).toFixed(1) : v) + METRIC[key].unit; }
+  function fmt(s, key){ key = key || metric; if (hasNaN(s)) return 'NaN'; var v = metricVal(s, key); return (key==='psnr'? Number(v).toFixed(2) : v) + METRIC[key].unit; }
   function worseFirst(a,b){ var av = metricVal(a), bv = metricVal(b); return METRIC[metric].higherBetter ? (av - bv) : (bv - av); }
+  function opLatency(s){
+    if (!spec.specialized) return null;
+    if (s.kind === 'Reshape') return 4.6 + (s.i % 3) * 0.4;
+    if (s.kind === 'Sdpa') return 6.2 + (s.i % 4) * 0.6;
+    if (s.kind === 'Concat') return 2.8 + (s.i % 3) * 0.5;
+    if (s.kind === 'Pad') return 1.4 + (s.i % 2) * 0.3;
+    return 1.8 + (s.i % 5) * 0.5;
+  }
   function latencyText(s){
-    if (!spec.specialized) return '—（未特化）';
-    if (s.kind==='Reshape') return '4.8 ms · CPU 回落';
-    if (s.kind==='Sdpa') return '6.8 ms · NPU';
-    if (s.kind==='Concat') return '3.1 ms · NPU';
-    return '2.2 ms · '+(spec.device==='mate80-cpu'?'CPU':'NPU');
+    var ms = opLatency(s);
+    if (ms == null) return '—（未特化）';
+    return ms.toFixed(1) + ' ms · ' + (isCpuFallback(s) ? 'CPU 回落' : (spec.device==='mate80-cpu'?'CPU':'NPU'));
   }
   function isCpuFallback(s){ return spec.specialized && (s.kind==='Reshape' || spec.device==='mate80-cpu'); }
 
@@ -5403,7 +5415,10 @@ html, body { height: 100%; }
     $('scheme-note').textContent = spec.mixed ? 'fp16 + int8 · 最差同步点 31.6 dB · P0 已消除' : '';
     var cmp = workMode==='compare' && spec.specialized;
     $('session-ctrl').style.display = workMode==='compare' ? '' : 'none';
+    $('ab-switch').style.display = workMode==='compare' ? '' : 'none';
     $('metric-select').style.display = workMode==='compare' ? '' : 'none';
+    document.querySelectorAll('[data-ab]').forEach(function(x){ x.setAttribute('aria-selected', String(x.getAttribute('data-ab')===session)); });
+    document.querySelectorAll('#session-ctrl [data-session]').forEach(function(x){ x.setAttribute('aria-pressed', String(x.getAttribute('data-session')===session)); });
     $('sp-list').hidden = !cmp;
     $('mod-tree').hidden = cmp;
     $('sp-colhead').hidden = !cmp;
@@ -5452,7 +5467,7 @@ html, body { height: 100%; }
       graphReady = true;
       ReceiptOperatorGraph.init({
         mount: $('graph'), toolbar: $('pane-model'),
-        getSyncPoints: function(){ return SPS; }, getMetric: function(){ return metric; }, getGraphSpec: function(){ return spec; }, mode: function(){ return workMode; }, getSelected: function(){ return selSp; },
+        getSyncPoints: function(){ return SPS; }, getMetric: function(){ return metric; }, getPsnr: function(s){ return metricVal(s, 'psnr'); }, getGraphSpec: function(){ return spec; }, mode: function(){ return workMode; }, getSelected: function(){ return selSp; },
         evaluate: function(s){ return { value: metricVal(s), text: fmt(s), level: lv(s) }; },
         onSelect: function(i){ selectSyncPoint(i, { center:false, fromGraph:true }); },
         onFusedSelect: function(){ fusedSel = true; logicalSel = null; renderSp({ skipGraph:true }); },
@@ -5594,7 +5609,7 @@ html, body { height: 100%; }
           ['psnr','mae','mse','maxabs','mrel'].map(function(k){
             var v=metricVal(s,k), lvl=METRIC[k].good(v);
             if (hasNaN(s)) return '<span'+(k===metric?' data-cur="true"':'')+'>'+METRIC[k].label+'</span><span data-lv="bad">NaN</span>';
-            return '<span'+(k===metric?' data-cur="true"':'')+'>'+METRIC[k].label+'</span><span data-lv="'+lvl+'"'+(k===metric?' data-cur="true"':'')+'>'+(k==='psnr'?Number(v).toFixed(1)+' dB':v)+'</span>';
+            return '<span'+(k===metric?' data-cur="true"':'')+'>'+METRIC[k].label+'</span><span data-lv="'+lvl+'"'+(k===metric?' data-cur="true"':'')+'>'+(k==='psnr'?Number(v).toFixed(2)+' dB':Number(v).toFixed(k==='mse'?5:4))+'</span>';
           }).join('')+'</div></div>';
       } else {
         var st = tensorStats(s);
@@ -5617,7 +5632,7 @@ html, body { height: 100%; }
   }
 
   function tensorVals(s){
-    var amp = Math.pow(10, -basePsnr(s)/20), seed = (s.i * 17 + sliceRow * 31 + sliceCol * 13) % 97, rows = [];
+    var amp = Math.pow(10, -metricVal(s, 'psnr')/20), seed = (s.i * 17 + sliceRow * 31 + sliceCol * 13) % 97, rows = [];
     for (var i=0;i<6;i++){
       var b = ((Math.sin((seed+i)*0.7)+1)*1.8 - 0.6), a = b - amp * (0.8 + ((seed+i*3)%5)*0.35) * (i===3||i===1?2.4:1);
       rows.push([+a.toFixed(2), +b.toFixed(2)]);
@@ -5647,7 +5662,7 @@ html, body { height: 100%; }
   }
   function drawHeat(s){
     var err = cssVar('--color-error'), pri = cssVar('--surface-primary'), bg = cssVar('--surface-field');
-    var amp = Math.min(1, Math.pow(10,-basePsnr(s)/20)*14);
+    var amp = Math.min(1, Math.pow(10,-metricVal(s, 'psnr')/20)*14);
     var ox = 220 + (s.i % 7) * 28 + sliceCol * 40, oy = 40 + (s.i % 5) * 8 + sliceRow * 6;
     document.querySelectorAll('canvas[data-heat]').forEach(function(c){
       var k = c.getAttribute('data-heat'), g = c.getContext('2d'), W=c.width, H=c.height, cw=8, ch=8;
@@ -5701,7 +5716,8 @@ html, body { height: 100%; }
   $('sp-filter').addEventListener('change', function(){ setSpFilter(this.value); });
   $('sp-search').addEventListener('input', function(e){ spQuery = e.target.value.trim(); renderSp({ skipGraph:true }); });
   document.querySelectorAll('[data-wmode]').forEach(function(b){ b.addEventListener('click', function(){ workMode=b.getAttribute('data-wmode'); document.querySelectorAll('[data-wmode]').forEach(function(x){x.setAttribute('aria-selected', String(x===b));}); renderSp(); ReceiptOperatorGraph.select(selSp, false); }); });
-  document.querySelectorAll('[data-session]').forEach(function(b){ if (!b.classList.contains('nx-sess-row')) b.addEventListener('click', function(){ session=b.getAttribute('data-session'); document.querySelectorAll('[data-session]').forEach(function(x){ if(!x.classList.contains('nx-sess-row')) x.setAttribute('aria-pressed', String(x===b)); }); renderSp(); }); });
+  document.querySelectorAll('[data-session]').forEach(function(b){ if (!b.classList.contains('nx-sess-row')) b.addEventListener('click', function(){ session=b.getAttribute('data-session'); renderSp(); }); });
+  document.querySelectorAll('[data-ab]').forEach(function(b){ b.addEventListener('click', function(){ session=b.getAttribute('data-ab'); renderSp(); }); });
   document.querySelectorAll('[data-code]').forEach(function(b){ b.addEventListener('click', function(){ srcMode=b.getAttribute('data-code'); document.querySelectorAll('[data-code]').forEach(function(x){x.setAttribute('aria-pressed', x===b);}); renderSrc(); }); });
   $('metric').addEventListener('change', function(e){ metric = e.target.value; renderSp(); });
   $('spec-device').addEventListener('change', function(e){
