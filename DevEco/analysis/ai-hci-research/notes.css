@@ -1,5 +1,6 @@
 /* AI 软件开发人机交互 · 学习笔记系列 —— 与启动页分析报告同一套视觉（见 analysis/user-research-plan） */
 :root{
+  color-scheme:light; /* 笔记默认浅色，不跟随系统深色 */
   --bg:#f5f6f8; --paper:#ffffff; --ink:#15171a; --ink2:#4a4f57; --ink3:#7a808a; --line:#e3e5e9; --line2:#eef0f3;
   --accent:#3574f0; --accent-bg:#edf3ff;
   --ok:#1f8a4c; --ok-bg:#e6f5ec; --warn:#b76e00; --warn-bg:#fdf1e3; --bad:#c7000b; --bad-bg:#fdecec; --mute-bg:#eef0f3;
@@ -7,14 +8,6 @@
   --shadow:0 1px 2px rgba(16,24,40,.06),0 4px 16px rgba(16,24,40,.06);
   /* 三个瓶颈的固定配色：验证=绿，注意力=橙，信任=紫；全系列不变 */
   --c-verify:var(--ok); --c-attn:var(--warn); --c-trust:var(--pur);
-}
-@media (prefers-color-scheme:dark){
-  :root{
-    --bg:#16171a; --paper:#1e2024; --ink:#e6e8eb; --ink2:#b3b8c0; --ink3:#868b94; --line:#30333a; --line2:#272a30;
-    --accent:#6b9bfa; --accent-bg:#233150;
-    --ok:#5fc48a; --ok-bg:#1d3326; --warn:#f0a052; --warn-bg:#3a2d1e; --bad:#ff6b6b; --bad-bg:#3a2224; --mute-bg:#272a30;
-    --pur:#b39af5; --pur-bg:#2d2545; --shadow:none;
-  }
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
