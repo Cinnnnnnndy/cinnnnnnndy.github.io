@@ -88,7 +88,8 @@
   .frame.tab{border-radius:20px}.frame.tab .scr{border-radius:12px}
   .frame.car{border-radius:14px}.frame.car .scr{border-radius:8px}
   .frame.pc{border-radius:10px;padding:22px 6px 6px;background:#d9dbe0}.frame.pc .scr{inset:22px 6px 6px;border-radius:4px}
-  .frame.pc::before{content:'好物 · entry · 本机原生运行';position:absolute;top:4px;left:10px;font-size:10px;color:#4a4d55}
+  .frame.pc::before{content:'毕方 · OpenBitFun · 本机原生运行';position:absolute;top:4px;left:10px;font-size:10px;color:#4a4d55}
+  .frame.pc.dark{background:#23252a}.frame.pc.dark::before{color:#a8adb8}
   .frame .crease{position:absolute;top:9px;bottom:9px;width:0;border-left:1px dashed rgba(0,0,0,.18);z-index:3;pointer-events:none}
   .frame.dark{--screen-bg:#121316;--screen-fg:#E8E9EC;--screen-card:#1F2125;--screen-dim:#8A8F99}
   .frame.flag{box-shadow:0 0 0 2px var(--err),0 10px 30px rgba(0,0,0,.35)}
@@ -97,8 +98,15 @@
   .tag-own{position:absolute;left:0;top:-22px;display:flex;gap:6px;align-items:center;font-size:11px;white-space:nowrap;color:var(--ui-fg-info)}
   .tag-own b{color:var(--ui-fg);font-weight:600}
 
-  /* 屏幕内：模拟的「好物」应用 */
+  /* 屏幕内：毕方 (OpenBitFun) 多尺寸实景预览 + 状态叠层 */
+  .bf-shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;display:block;pointer-events:none;user-select:none;transition:transform .2s ease}
+  .bf-shot.is-pc{object-position:left top}
+  .bf-shot.is-watch{object-position:center center}
+  .frame.dark .bf-shot.is-pc{filter:invert(.91) hue-rotate(180deg) contrast(.96) brightness(.96)}
+  .frame.font-big .bf-shot{transform:scale(1.05);transform-origin:center top}
+  .frame.font-huge .bf-shot{transform:scale(1.1);transform-origin:center top}
   .app{position:absolute;inset:0;display:flex;flex-direction:column;font-family:var(--font-ui);font-size:14px}
+  .app.bf-overlay{background:transparent;pointer-events:none}
   .app .sb{flex:none;height:36px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-size:13px;font-weight:600}
   .app .hd{flex:none;display:flex;align-items:center;gap:12px;padding:6px 16px 12px}
   .app .hd b{font-size:22px}
@@ -1151,28 +1159,30 @@ $('#addBtn').addEventListener('click',function(e){
 });
 
 /* ---------- 屏幕与外框 ---------- */
-var ITEMS=[['无线降噪耳机 Pro','¥899'],['智能手表 5 · 46mm','¥2199'],['便携充电宝 20000','¥199'],['折叠键盘 · 蓝牙','¥329'],['车载支架 · 磁吸','¥69'],['运动耳机 · 挂耳','¥459']];
-function appHTML(d){
-  var cls='app', n=6;
-  if(d.form==='watch'){
-    return '<div class="app watchui"><b>3</b><div>条新消息</div><div style="font-size:10px;color:var(--screen-dim)">降噪耳机 Pro 已发货</div></div>';
+function bifangShot(d){
+  var dark=!!S.dark[d.id], sfx=dark?'-dark':'';
+  if(d.form==='watch') return {src:'assets/bifang-watch'+sfx+'.jpg', cls:'is-watch'};
+  if(d.form==='phone') return {src:'assets/bifang-phone'+sfx+'.jpg', cls:''};
+  if(d.form==='fold'){
+    if(S.fold[d.id]==='FOLDED') return {src:'assets/'+(d.id==='pxm'?'bifang-pura-x-folded':'bifang-phone')+sfx+'.jpg', cls:''};
+    return {src:'assets/'+(d.id==='pxm'?'bifang-pura-x':'bifang-fold-square')+sfx+'.jpg', cls:''};
   }
-  var fold=S.fold[d.id];
-  if(d.form==='fold'&&fold==='FOLDED') cls+='';
-  else if(d.form==='fold'&&fold==='HALF') cls+=' cols2';
-  else if(d.form==='fold'||d.form==='pc') cls+=' cols2';
-  else if(d.form==='tab'||d.form==='tv') cls+=' cols3';
-  else if(d.form==='tri'){var t=S.tri[d.id]||3; cls+=t===3?' cols3'+(S.verdict[d.id]==='flag'?' squeeze':''):t===2?' cols2':'';}
-  else if(d.form==='car') cls+=' carui';
-  if(S.font[d.id]==='大') cls+=' big'; if(S.font[d.id]==='特大') cls+=' huge';
+  if(d.form==='tri'){
+    var t=S.tri[d.id]||3;
+    if(t===1) return {src:'assets/bifang-phone'+sfx+'.jpg', cls:''};
+    if(t===2) return {src:'assets/bifang-tri-2'+sfx+'.jpg', cls:''};
+    return {src:'assets/bifang-trifold'+sfx+'.jpg', cls:''};
+  }
+  if(d.form==='tab') return {src:'assets/bifang-trifold'+sfx+'.jpg', cls:''};
+  if(d.form==='car') return {src:'assets/bifang-car'+sfx+'.jpg', cls:''};
+  return {src:'assets/bifang-pc.jpg', cls:'is-pc'};
+}
+function appHTML(d){
+  var cls='app bf-overlay';
   if(S.cond.net!=='正常' && applies(d.id)) cls+=' isweak';
   if(S.cond.call && applies(d.id)) cls+=' incall';
   if(S.cond.loc && applies(d.id)) cls+=' haveloc';
-  if(/cols[23]/.test(cls)&&!/squeeze/.test(cls)) n=12; else n=9;
-  var ls=ITEMS.concat(ITEMS).slice(0,n).map(function(it){return '<div class="it"><i></i><div><b>'+it[0]+'</b><span>'+it[1]+'</span></div></div>'}).join('');
-  return '<div class="'+cls+'"><div class="sb"><span>9:41</span><span>'+(S.cond.net!=='正常'&&applies(d.id)?S.cond.net:'5G')+' ▮▮▮</span></div>'+
-    '<div class="hd"><b>商品</b><div class="s">搜索</div></div><div class="ls">'+ls+'</div>'+
-    '<div class="nav"><span class="on">首页</span><span>分类</span><span>购物车</span><span>我的</span></div>'+
+  return '<div class="'+cls+'">'+
     '<div class="weak">网络较慢，图片已降级加载（'+S.cond.net+'）</div>'+
     '<div class="call">来电 · 138 **** 0921<em>接听</em></div><div class="loc">'+(S.cond.loc||'')+'</div></div>';
 }
@@ -1257,6 +1267,7 @@ function verdictPill(id){
 function frameHTML(d,scale,inGrid,whFix,k){
   var wh=whFix||dims(d,scale), fcls='frame '+({tab:'tab',watch:'watch',car:'car',pc:'pc',tv:'tab',tri:'tri tri'+(S.tri[d.id]||3),fold:'fold'}[d.form]||'');
   if(S.dark[d.id]) fcls+=' dark';
+  if(S.font[d.id]==='大') fcls+=' font-big'; else if(S.font[d.id]==='特大') fcls+=' font-huge';
   /* 屏内内容一律按设备的逻辑宽度（vp）排版，再整体缩放到画出来的屏幕宽：内容和屏幕的比例永远跟真机一致 */
   var mm=mmOf(d), rotd=S.rot&&S.mode==='one'&&(d.form==='phone'||d.form==='tab'), L=d.form==='tv'?960:(rotd?mm[1]:mm[0])*VPMM;
   k=Math.max(.1,(wh[0]-14)/L).toFixed(4);
@@ -1270,7 +1281,8 @@ function frameHTML(d,scale,inGrid,whFix,k){
     own='<div class="tag-own"><b>'+d.name+'</b><span class="pill'+(o==='你'?'':' ai')+'">'+o+'</span>'+(d.kind==='remote'?'<span class="pill">远端</span>':'')+'</div>';
   }
   var vd='';
-  return '<div class="'+fcls+'" data-id="'+d.id+'" style="width:'+wh[0]+'px;height:'+wh[1]+'px">'+own+'<div class="scr">'+(k?'<div class="phys" style="--k:'+k+'">':'')+appHTML(d)+(k?'</div>':'')+'<i class="shine"></i><div class="flash"></div></div>'+hwHTML(d)+'<i class="halo"></i>'+crease+vd+'</div>';
+  var shot=bifangShot(d);
+  return '<div class="'+fcls+'" data-id="'+d.id+'" style="width:'+wh[0]+'px;height:'+wh[1]+'px">'+own+'<div class="scr"><img class="bf-shot'+(shot.cls?' '+shot.cls:'')+'" src="'+shot.src+'" draggable="false" alt="'+d.name+' 毕方预览">'+(k?'<div class="phys" style="--k:'+k+'">':'')+appHTML(d)+(k?'</div>':'')+'<i class="shine"></i><div class="flash"></div></div>'+hwHTML(d)+'<i class="halo"></i>'+crease+vd+'</div>';
 }
 
 /* ---------- 画布 ---------- */
@@ -1329,7 +1341,7 @@ function tap(e){
 function distHTML(){
   var done=S.distFixed;
   return '<div class="dist">'+
-   '<div class="dist-hd"><b>流转：商品详情 → WATCH 5</b>'+(done?'<span class="pill ok">已修复 · 两端复测通过</span>':'<span class="pill err">断在交接第 2 步</span>')+'<span class="grow"></span><span class="pill">键鼠穿越 · 3 台</span></div>'+
+   '<div class="dist-hd"><b>流转：毕方会话 → WATCH 5</b>'+(done?'<span class="pill ok">已修复 · 两端复测通过</span>':'<span class="pill err">断在交接第 2 步</span>')+'<span class="grow"></span><span class="pill">键鼠穿越 · 3 台</span></div>'+
    (done?'':'<div class="callout ai">'+ic('spark')+' <b>结论先行：</b>手机发出 sendData（seq 2），手表握手回了 OK，但手表端从未触发 onReceive——WatchPage 处在后台待命，没注册数据回调。补丁：在 onCreate 里注册 onReceive，而不是 onForeground。<div class="btns"><button class="btn ai" id="distAccept">接受补丁并两端复测</button><button class="btn">看改动</button></div></div>')+
    '<div class="card"><div class="tl">'+
      '<div class="lbl">'+ic('phone')+'Mate 70 Pro</div><div class="lane"><span class="ev" style="left:2%">startAbility</span><span class="ev" style="left:20%">connect</span><span class="ev" style="left:44%">sendData 1.240s</span><span class="ev wait" style="left:66%">waitAck…</span>'+(done?'':'<span class="cut"></span>')+'</div>'+
@@ -1420,7 +1432,7 @@ var TABS={
     h+='<div class="sec srcwrap"><span class="src" style="right:0;left:auto;top:14px">17·18</span><h4>跨屏流转</h4><div class="chips">'+
       '<button class="chip" data-flow="MatePad Pro 13.2">'+ic('flow')+'流转到平板</button><button class="chip" data-flow="Mate X6">'+ic('flow')+'流转到折叠屏</button><button class="chip" data-flow="WATCH 5">'+ic('flow')+'流转到手表</button></div>'+
       '<div class="row" style="margin-top:6px"><span class="lb">键鼠穿越<small>鼠标从电脑屏移到设备上直接操作</small></span>'+sw(S.kmc,'kmc')+'</div>'+
-      '<div class="dim" style="font-size:11px;margin-top:4px">也可以在画布上把手机里的商品卡直接拖到平板上。</div></div>';
+      '<div class="dim" style="font-size:11px;margin-top:4px">也可以在画布上把手机里的毕方会话直接拖到平板上。</div></div>';
     h+='<div class="sec"><h4>音频</h4><div class="row"><span class="lb">输出</span><select><option>Mac 扬声器</option><option>静音</option></select></div><div class="row"><span class="lb">麦克风输入</span><select><option>Mac 麦克风</option><option>音频文件…</option></select></div></div>';
     return h;
   },
@@ -1466,8 +1478,8 @@ var TABS={
   info:function(d){
     return '<div class="sec"><h4>设备信息</h4><dl class="kv"><dt>型号</dt><dd>'+d.name+'</dd><dt>系统</dt><dd>HarmonyOS 6.0 · API 20</dd><dt>分辨率</dt><dd>'+d.res+' · '+d.bp+'</dd><dt>存储</dt><dd>已用 38.2 / 256 GB</dd><dt>设备 ID</dt><dd>'+(d.kind==='emu'?'emulator-5554':'7WJ0224A13002Q')+'</dd></dl></div>'+
       '<div class="sec"><h4>应用<span class="grow"></span><button class="btn" style="height:22px">安装 .hap…</button></h4>'+
-        '<div class="app-row"><i></i><span>好物 entry<small>com.example.goods · 1.0.3 · debug</small></span><button class="btn" data-act="appmenu">…</button></div>'+
-        '<div class="app-row"><i style="background:linear-gradient(135deg,#2DBB55,#0A59F7)"></i><span>好物 Wear<small>com.example.goods.wear · 1.0.3</small></span><button class="btn">…</button></div></div>'+
+        '<div class="app-row"><i></i><span>毕方 OpenBitFun<small>com.openbitfun.app · 1.0.3 · debug</small></span><button class="btn" data-act="appmenu">…</button></div>'+
+        '<div class="app-row"><i style="background:linear-gradient(135deg,#2DBB55,#0A59F7)"></i><span>毕方 Wear<small>com.openbitfun.wear · 1.0.3</small></span><button class="btn">…</button></div></div>'+
       '<div class="sec srcwrap"><span class="src x" style="right:0;left:auto;top:14px">Xcode</span><h4>应用数据</h4><div class="dim" style="font-size:11.5px">把这个应用的数据存成快照，下次一键回到同一状态复现。</div>'+
         '<div class="rep"><span class="lb">基线 · 未登录空购物车<small>09-24 · 2.1 MB</small></span><button class="btn" data-act="restore">恢复</button></div>'+
         '<div class="rep"><span class="lb">购物车 12 件 · 有优惠券<small>10-02 · 3.4 MB</small></span><button class="btn" data-act="restore">恢复</button></div>'+
