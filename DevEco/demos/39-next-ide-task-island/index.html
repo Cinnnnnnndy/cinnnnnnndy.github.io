@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DevEco Next-Gen V4 · Immerse · 浸屿（HDesign 2.0）</title>
-<meta name="description" content="Immerse · 浸屿。关键词：任务沉浸、调度归底、主岛直切、焦点抬升。面向 Agent-Native 终局形态的单任务沉浸架构。历史会话沉入与外壳同色的 S0 调度底，当前任务浮升为一体主岛并无边距直切右侧工程画布与专属底栏，右侧面板开关就近落于对话区右上角，聚焦单一目标闭环。">
+<meta name="description" content="Immerse · 浸屿。关键词：星海破晓底、任务沉浸、调度归底、主岛直切、焦点抬升。面向 Agent-Native 终局形态的单任务沉浸架构。历史会话沉入呈鸿蒙破晓浅蓝紫（深空靛青）渐变的 S0 调度底，当前任务浮升为一体主岛并无边距直切右侧工程画布与专属底栏，右侧面板开关就近落于对话区右上角，聚焦单一目标闭环。">
 <link rel="stylesheet" href="../../design-system/tokens/index.css?v=20261210f">
 <style>
 /* V4 · Immerse · 浸屿
@@ -1716,18 +1716,61 @@ html, body, .nx-viewport { background: var(--nx-s1); }
 }
 
 
-/* Unified Task Island — device shell is the schedule base, the task lifts. */
+/* Unified Task Island — Dawn Sea chromatic S0 schedule basin, elevated solid island. */
+#ide-root[data-visual-dir="task-island"] {
+  --nx-stage: #05070d;
+  --nx-s0: #0a0f1d;
+  --nx-s1: #131726;
+  --nx-s2: #181b26;
+  --nx-s3: #222635;
+  --nx-island: #171a24;
+  --nx-island-solid: #171a24;
+  --nx-sink: #11141d;
+  --nx-line: rgb(148 184 255 / 12%);
+  --nx-line-strong: rgb(138 176 255 / 20%);
+  --nx-device-border: 1px solid rgb(138 176 255 / 20%);
+  --nx-device-shadow: inset 0 1px 0 rgb(186 214 255 / 14%), 0 24px 64px rgb(0 0 0 / 68%);
+  --nx-island-drop: 0 20px 48px rgb(0 0 0 / 56%), 0 0 0 1px rgb(96 144 255 / 8%);
+  --nx-island-rim: inset 0 1px 0 rgb(186 214 255 / 16%);
+}
+#ide-root[data-visual-dir="task-island"][data-theme="light"] {
+  --nx-stage: #cfd8e8;
+  --nx-s0: #dfe6f5;
+  --nx-s1: #edf2fb;
+  --nx-s2: #ffffff;
+  --nx-s3: #f5f7fc;
+  --nx-island: #ffffff;
+  --nx-island-solid: #ffffff;
+  --nx-sink: #f4f7fc;
+  --nx-line: rgb(30 64 140 / 11%);
+  --nx-line-strong: rgb(49 94 184 / 17%);
+  --nx-device-border: 1px solid rgb(49 94 184 / 16%);
+  --nx-device-shadow: inset 0 1px 0 rgb(255 255 255 / 92%), 0 18px 50px rgb(30 58 138 / 12%);
+  --nx-island-drop: 0 16px 40px rgb(30 58 138 / 11%), 0 2px 8px rgb(15 23 42 / 5%);
+  --nx-island-rim: inset 0 1px 0 rgb(255 255 255 / 98%);
+}
 html, body, .nx-viewport { background: var(--nx-stage); }
 .nx-viewport { padding: 12px; }
 .nx-app {
   border-radius: var(--radius-outer);
-  background: var(--nx-s0);
+  background:
+    radial-gradient(62% 56% at 10% 10%, rgb(54 120 246 / 30%), transparent 60%),
+    radial-gradient(56% 56% at 14% 88%, rgb(120 88 238 / 24%), transparent 58%),
+    radial-gradient(48% 44% at 88% 12%, rgb(44 176 218 / 15%), transparent 62%),
+    linear-gradient(152deg, #0b101d 0%, #0b0d17 52%, #0d0e1a 100%);
   border: var(--nx-device-border);
   overflow: hidden;
   box-shadow: var(--nx-device-shadow);
 }
-.nx-app > .de-titlebar { background: var(--nx-s0); border-bottom: 0; }
-.nx-sidebar { background: var(--nx-s0); border-right: 0; }
+[data-theme="light"] .nx-app {
+  background:
+    radial-gradient(62% 56% at 10% 8%, rgb(148 194 255 / 62%), transparent 58%),
+    radial-gradient(54% 56% at 14% 90%, rgb(186 174 252 / 52%), transparent 56%),
+    radial-gradient(46% 42% at 88% 10%, rgb(255 212 186 / 36%), transparent 60%),
+    linear-gradient(150deg, #dbe6f9 0%, #e3e5f5 50%, #ece7f2 100%);
+}
+.nx-app > .de-titlebar { background: transparent; border-bottom: 0; }
+.nx-sidebar { background: transparent; border-right: 0; }
 .nx-task-island {
   position: relative;
   flex: 1;
@@ -2508,6 +2551,20 @@ html, body, .nx-viewport { background: var(--nx-stage); }
   margin-top: auto; display: flex; flex-direction: column; align-items: center; gap: 4px;
   padding-top: 8px; border-top: 1px solid var(--nx-line, var(--line));
 }
+.nx-ide-glyph {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 17px; padding-left: 0.04em;
+  border-radius: 4.5px;
+  border: 1.35px solid currentColor;
+  background: color-mix(in srgb, currentColor 7%, transparent);
+  font-family: var(--font-ui);
+  font-size: 9px; font-weight: 700; letter-spacing: 0.04em; line-height: 1;
+  white-space: nowrap; user-select: none;
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+#btn-open-ide:hover .nx-ide-glyph {
+  background: color-mix(in srgb, currentColor 13%, transparent);
+}
 
 
 /* === Centered top-frame device/run pill, project home top fix, icon focus & full card drag splitters === */
@@ -3000,24 +3057,69 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
   background: conic-gradient(var(--nx-hm-seam) 0%, var(--nx-hm-glow) var(--pct, 0%), var(--nx-ring-track, rgb(255 255 255 / 18%)) 0);
 }
 
-/* V4 Immerse: 清澈鸿蒙星环破晓 */
+/* V4 Immerse: 星海破晓底与微距色彩点缀 */
+[data-theme="light"] .nx-app .nx-run-split,
+[data-theme="light"] .nx-app .nx-side-search .de-search {
+  background: rgb(255 255 255 / 62%);
+  border: 1px solid rgb(49 94 184 / 14%);
+  box-shadow: 0 1px 3px rgb(30 58 138 / 5%);
+}
+[data-theme="dark"] .nx-app .nx-run-split,
+[data-theme="dark"] .nx-app .nx-side-search .de-search {
+  background: rgb(255 255 255 / 7%);
+  border: 1px solid rgb(148 184 255 / 16%);
+}
+[data-theme="light"] .nx-sidebar .nx-sess-row:hover,
+[data-theme="light"] .nx-sidebar .nx-side-entry:hover {
+  background: rgb(255 255 255 / 44%);
+}
+[data-theme="dark"] .nx-sidebar .nx-sess-row:hover,
+[data-theme="dark"] .nx-sidebar .nx-side-entry:hover {
+  background: rgb(255 255 255 / 7%);
+}
+[data-theme="light"] .nx-sidebar .nx-sess-row[aria-current="page"],
+[data-theme="light"] .nx-sidebar .nx-side-entry[aria-current="page"] {
+  background: rgb(255 255 255 / 74%);
+  box-shadow: inset 0 0 0 1px rgb(49 122 247 / 22%), 0 2px 8px rgb(30 58 138 / 7%);
+}
+[data-theme="dark"] .nx-sidebar .nx-sess-row[aria-current="page"],
+[data-theme="dark"] .nx-sidebar .nx-side-entry[aria-current="page"] {
+  background: rgb(88 136 255 / 16%);
+  box-shadow: inset 0 0 0 1px rgb(130 176 255 / 26%);
+}
+[data-theme="light"] .nx-right-stripe .de-icon-button[aria-pressed="true"] {
+  background: rgb(49 122 247 / 13%);
+  color: #2563eb;
+}
+[data-theme="dark"] .nx-right-stripe .de-icon-button[aria-pressed="true"] {
+  background: rgb(96 165 250 / 18%);
+  color: #93c5fd;
+}
+[data-theme="light"] .nx-hero-chips .de-chip:hover {
+  border-color: rgb(66 133 244 / 38%);
+  background: #edf3ff;
+}
+[data-theme="dark"] .nx-hero-chips .de-chip:hover {
+  border-color: rgb(130 176 255 / 38%);
+  background: rgb(66 133 244 / 16%);
+}
 .nx-composer-wrap .de-composer {
-  --nx-hm-core: rgba(82, 152, 248, 0.82);
-  --nx-hm-glow: rgba(46, 128, 248, 0.48);
-  --nx-hm-halo: rgba(36, 190, 246, 0.30);
-  --nx-hm-wave: rgba(86, 150, 240, 0.19);
-  --nx-hm-seam: rgba(74, 154, 250, 0.66);
-  --nx-hm-op: 0.32;
-  --nx-hm-op-focus: 0.44;
+  --nx-hm-core: rgba(94, 146, 250, 0.86);
+  --nx-hm-glow: rgba(98, 114, 246, 0.54);
+  --nx-hm-halo: rgba(38, 194, 246, 0.36);
+  --nx-hm-wave: rgba(114, 152, 248, 0.24);
+  --nx-hm-seam: rgba(74, 142, 250, 0.72);
+  --nx-hm-op: 0.40;
+  --nx-hm-op-focus: 0.54;
 }
 [data-theme="dark"] .nx-composer-wrap .de-composer {
-  --nx-hm-core: rgba(228, 242, 255, 0.88);
-  --nx-hm-glow: rgba(48, 134, 255, 0.66);
-  --nx-hm-halo: rgba(40, 204, 254, 0.38);
-  --nx-hm-wave: rgba(120, 186, 255, 0.25);
-  --nx-hm-seam: rgba(118, 190, 255, 0.80);
-  --nx-hm-op: 0.36;
-  --nx-hm-op-focus: 0.50;
+  --nx-hm-core: rgba(218, 232, 255, 0.90);
+  --nx-hm-glow: rgba(92, 126, 255, 0.70);
+  --nx-hm-halo: rgba(44, 204, 254, 0.44);
+  --nx-hm-wave: rgba(132, 168, 255, 0.28);
+  --nx-hm-seam: rgba(126, 184, 255, 0.84);
+  --nx-hm-op: 0.44;
+  --nx-hm-op-focus: 0.58;
 }
 </style>
 </head>
@@ -4040,7 +4142,7 @@ I  Ability: foldStatus expanded</pre>
         <button type="button" class="de-icon-button de-icon-button--m" id="btn-rtool-more" aria-haspopup="menu" aria-expanded="false" aria-pressed="false" data-tip="更多工具" data-tip-sub="产物 / 终端 / 日志 / Studio 工具窗" aria-label="更多工具"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-more"/></svg><span class="nx-rslot"><span class="nx-rdot nx-rdot--warn"></span></span></button>
       </div>
       <div class="de-stripe__group nx-stripe-bottom">
-        <button type="button" class="de-icon-button de-icon-button--m" id="btn-open-ide" data-tip="打开完整 IDE" data-tip-sub="独立窗口跳出" aria-label="打开 IDE"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-调优-icon-进入详情"/></svg></button>
+        <button type="button" class="de-icon-button de-icon-button--m" id="btn-open-ide" data-tip="打开完整 IDE" data-tip-sub="独立窗口跳出" aria-label="打开 IDE"><span class="nx-ide-glyph" aria-hidden="true">IDE</span></button>
       </div>
     </nav>
       </div><!-- /.nx-ide-subcard__body -->

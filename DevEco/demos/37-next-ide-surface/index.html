@@ -2575,6 +2575,20 @@ html, body, .nx-viewport { background: var(--nx-stage); }
   margin-top: auto; display: flex; flex-direction: column; align-items: center; gap: 4px;
   padding-top: 8px; border-top: 1px solid var(--nx-line, var(--line));
 }
+.nx-ide-glyph {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 17px; padding-left: 0.04em;
+  border-radius: 4.5px;
+  border: 1.35px solid currentColor;
+  background: color-mix(in srgb, currentColor 7%, transparent);
+  font-family: var(--font-ui);
+  font-size: 9px; font-weight: 700; letter-spacing: 0.04em; line-height: 1;
+  white-space: nowrap; user-select: none;
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+#btn-open-ide:hover .nx-ide-glyph {
+  background: color-mix(in srgb, currentColor 13%, transparent);
+}
 
 
 /* === Centered top-frame device/run pill, project home top fix, icon focus & full card drag splitters === */
@@ -4116,7 +4130,7 @@ I  Ability: foldStatus expanded</pre>
         <button type="button" class="de-icon-button de-icon-button--m" id="btn-rtool-more" aria-haspopup="menu" aria-expanded="false" aria-pressed="false" data-tip="更多工具" data-tip-sub="产物 / 终端 / 日志 / Studio 工具窗" aria-label="更多工具"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-more"/></svg><span class="nx-rslot"><span class="nx-rdot nx-rdot--warn"></span></span></button>
       </div>
       <div class="de-stripe__group nx-stripe-bottom">
-        <button type="button" class="de-icon-button de-icon-button--m" id="btn-open-ide" data-tip="打开完整 IDE" data-tip-sub="独立窗口跳出" aria-label="打开 IDE"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-调优-icon-进入详情"/></svg></button>
+        <button type="button" class="de-icon-button de-icon-button--m" id="btn-open-ide" data-tip="打开完整 IDE" data-tip-sub="独立窗口跳出" aria-label="打开 IDE"><span class="nx-ide-glyph" aria-hidden="true">IDE</span></button>
       </div>
     </nav>
       </div><!-- /.nx-card-ide__main -->
