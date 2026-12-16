@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>当代标准图标 · Beta 通道</title>
+  <link rel="stylesheet" href="../../deveco-intui-kit/src/tokens.css" />
+  <style>
+    * { box-sizing: border-box; }
+    html { height: 100%; scrollbar-gutter: stable; }
+    body {
+      margin: 0;
+      background: var(--ui-bg);
+      color: var(--ui-fg);
+      font-family: var(--font-ui);
+      font-size: 13px;
+      line-height: 20px;
+      -webkit-font-smoothing: antialiased;
+    }
+    :root, :root[data-theme="light"] {
+      --stage: #E8EBF1;
+      --dock: rgba(255,255,255,.82);
+      --dock-edge: rgba(0,0,0,.08);
+    }
+    :root[data-theme="dark"] {
+      --stage: #16171B;
+      --dock: rgba(255,255,255,.06);
+      --dock-edge: rgba(255,255,255,.08);
+    }
+    .page { max-width: 1280px; margin: 0 auto; padding: 0 28px 72px; }
+    .mast {
+      display: flex; align-items: flex-end; gap: 12px;
+      padding: 28px 0 18px; border-bottom: 1px solid var(--ui-border);
+    }
+    .mast h1 { margin: 0; font-size: 26px; line-height: 34px; font-weight: 700; letter-spacing: .01em; }
+    .lede { margin: 6px 0 0; color: var(--ui-fg-info); max-width: 46em; }
+    .grow { flex: 1; }
+    .tbtn {
+      height: 30px; padding: 0 12px; border-radius: 8px;
+      border: 1px solid var(--ui-component-border); background: transparent; color: var(--ui-fg);
+      font: inherit; font-size: 12.5px; cursor: pointer;
+    }
+    .tbtn:hover { background: var(--ui-hover); }
+    .tbtn.on { background: var(--ui-fg); color: var(--ui-editor-bg); border-color: transparent; font-weight: 600; }
+    .seg { display: flex; gap: 6px; }
+    h2 {
+      margin: 36px 0 14px; font-size: 15px; line-height: 22px; font-weight: 650;
+      letter-spacing: .04em;
+    }
+    .board { display: grid; gap: 16px; margin-top: 22px; }
+    .board.fine { grid-template-columns: 1fr 1fr; }
+    .board.wide { grid-template-columns: repeat(4, 1fr); }
+    .card {
+      background: var(--ui-editor-bg); border-radius: 24px; overflow: hidden;
+    }
+    .stage {
+      background: var(--stage);
+      display: flex; align-items: center; justify-content: center;
+      min-height: 280px; padding: 28px;
+    }
+    .board.wide .stage { min-height: 180px; padding: 18px; }
+    .stage img { width: 168px; height: 168px; display: block; }
+    .board.wide .stage img { width: 112px; height: 112px; }
+    .body { padding: 18px 22px 22px; }
+    .card-top {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+    }
+    .dl-svg {
+      font-family: var(--font-code); font-size: 11px; color: var(--ui-fg-info);
+      text-decoration: none; padding: 2px 8px; border-radius: 6px;
+      border: 1px solid var(--ui-border);
+    }
+    .dl-svg:hover { background: var(--ui-hover); color: var(--ui-fg); }
+    .kicker {
+      margin: 0; font-family: var(--font-code); font-size: 11px; letter-spacing: .04em;
+      color: var(--ui-fg-info);
+    }
+    .card h3 { margin: 4px 0 6px; font-size: 18px; line-height: 26px; font-weight: 650; }
+    .card p { margin: 0; color: var(--ui-fg-info); }
+    .matrix {
+      display: grid;
+      grid-template-columns: 52px repeat(5, 1fr);
+      gap: 8px 10px; align-items: center; justify-items: center;
+      background: var(--stage); border-radius: 20px; padding: 18px 16px 20px;
+    }
+    .matrix b, .matrix span {
+      font-size: 11px; font-weight: 600; color: var(--ui-fg-info); letter-spacing: .02em;
+    }
+    .matrix .cell { display: flex; align-items: center; justify-content: center; min-height: 28px; }
+    .matrix img { display: block; }
+    .dock-wrap { display: flex; justify-content: center; }
+    .dock {
+      display: flex; gap: 22px; align-items: flex-start; justify-content: center;
+      padding: 16px 32px 12px; border-radius: 26px;
+      background: var(--dock); border: 1px solid var(--dock-edge);
+      backdrop-filter: blur(18px);
+    }
+    .dock figure { margin: 0; width: 64px; text-align: center; }
+    .dock img { width: 50px; height: 50px; display: block; margin: 0 auto; }
+    .dock figcaption { margin-top: 6px; font-size: 10px; line-height: 14px; color: var(--ui-fg-info); }
+    footer {
+      margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--ui-border);
+      color: var(--ui-fg-info); font-size: 12px;
+    }
+    @media (max-width: 980px) {
+      .board.wide { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 720px) {
+      .page { padding: 0 16px 48px; }
+      .mast { flex-wrap: wrap; }
+      .board.fine, .board.wide { grid-template-columns: 1fr; }
+      .matrix { grid-template-columns: 40px repeat(5, minmax(48px, 1fr)); overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="mast">
+      <div>
+        <h1>当代标准图标 · Beta 通道</h1>
+        <p class="lede">以当代标准图标矢量化去白底为母版，沿用鸿蒙版四条通道语言（色相网格、钛夜冷金、图纸线稿、出厂角标），与正式版并排半秒可辨。</p>
+      </div>
+      <div class="grow"></div>
+      <a class="tbtn" href="assets/stable.svg" download="deveco-contemporary-stable.svg" style="display:inline-flex;align-items:center;text-decoration:none;">↓ 母本矢量 SVG</a>
+      <div class="seg" role="group" aria-label="排布">
+        <button class="tbtn on" type="button" id="fine">精看</button>
+        <button class="tbtn" type="button" id="wide">同框</button>
+      </div>
+      <button class="tbtn" type="button" id="theme">浅色</button>
+    </header>
+
+    <div class="board fine" id="board">
+      <article class="card">
+        <div class="stage"><img src="assets/a.svg?v=2" alt="Channel" /></div>
+        <div class="body">
+          <div class="card-top"><p class="kicker">A</p><a class="dl-svg" href="assets/a.svg" download="deveco-contemporary-channel.svg">↓ SVG</a></div>
+          <h3>Channel</h3>
+          <p>丝带推至潮汐冰蓝绿，底板铺工程网格，靠色相在 Dock 里半秒先被认出来。</p>
+        </div>
+      </article>
+      <article class="card">
+        <div class="stage"><img src="assets/c.svg?v=2" alt="Nightly" /></div>
+        <div class="body">
+          <div class="card-top"><p class="kicker">B</p><a class="dl-svg" href="assets/c.svg" download="deveco-contemporary-nightly.svg">↓ SVG</a></div>
+          <h3>Nightly</h3>
+          <p>底板压成钛夜并暗埋网格，冷金属丝带仅在顶折留一点香槟金，像内部构建的夜班灯。</p>
+        </div>
+      </article>
+      <article class="card">
+        <div class="stage"><img src="assets/d.svg?v=2" alt="Experimental" /></div>
+        <div class="body">
+          <div class="card-top"><p class="kicker">C</p><a class="dl-svg" href="assets/d.svg" download="deveco-contemporary-experimental.svg">↓ SVG</a></div>
+          <h3>Experimental</h3>
+          <p>蓝图工程网格配等粗渐变矢量线稿与轻透折面，保留图纸上的实验通道气质。</p>
+        </div>
+      </article>
+      <article class="card">
+        <div class="stage"><img src="assets/b.svg?v=3" alt="Preview" /></div>
+        <div class="body">
+          <div class="card-top"><p class="kicker">D</p><a class="dl-svg" href="assets/b.svg" download="deveco-contemporary-preview.svg">↓ SVG</a></div>
+          <h3>Preview</h3>
+          <p>标准色与折面原样保留，右下角叠一枚半透磨砂 BETA 玻璃标——色不改，身份先改。</p>
+        </div>
+      </article>
+    </div>
+
+    <h2>尺寸</h2>
+    <div class="matrix" id="matrix">
+      <span></span>
+      <b>Stable</b><b>Channel</b><b>Nightly</b><b>Experimental</b><b>Preview</b>
+    </div>
+
+    <h2>Dock · 50px</h2>
+    <div class="dock-wrap">
+      <div class="dock" id="dock"></div>
+    </div>
+
+    <footer>母本已矢量化并去除白底截图（全部为透明背景无损 SVG，同步导出 512px 透明 PNG）。鸿蒙版（38-studio-beta-logo）四个方案保持不动。</footer>
+  </div>
+  <script>
+    const root = document.documentElement
+    const board = document.getElementById('board')
+    const fine = document.getElementById('fine')
+    const wide = document.getElementById('wide')
+    const theme = document.getElementById('theme')
+    if (new URLSearchParams(location.search).get('theme') === 'light') {
+      root.setAttribute('data-theme', 'light')
+      theme.textContent = '深色'
+    }
+    fine.onclick = () => { board.className = 'board fine'; fine.classList.add('on'); wide.classList.remove('on') }
+    wide.onclick = () => { board.className = 'board wide'; wide.classList.add('on'); fine.classList.remove('on') }
+    theme.onclick = () => {
+      const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light'
+      root.setAttribute('data-theme', next)
+      theme.textContent = next === 'light' ? '深色' : '浅色'
+    }
+
+    const cols = [
+      ['Stable', 'assets/stable.svg?v=2', 'assets/stable.svg?v=2'],
+      ['Channel', 'assets/a.svg?v=2', 'assets/a.svg?v=2'],
+      ['Nightly', 'assets/c.svg?v=2', 'assets/c.svg?v=2'],
+      ['Experimental', 'assets/d.svg?v=2', 'assets/d.svg?v=2'],
+      ['Preview', 'assets/b.svg?v=3', 'assets/b.svg?v=3'],
+    ]
+    const sizes = [96, 64, 32, 24, 16]
+    const matrix = document.getElementById('matrix')
+    for (const size of sizes) {
+      const lab = document.createElement('span')
+      lab.textContent = size
+      matrix.appendChild(lab)
+      for (const [name, full, tiny] of cols) {
+        const cell = document.createElement('div')
+        cell.className = 'cell'
+        const img = document.createElement('img')
+        img.src = size <= 16 ? tiny : full
+        img.width = size
+        img.height = size
+        img.alt = name + ' ' + size + 'px'
+        cell.appendChild(img)
+        matrix.appendChild(cell)
+      }
+    }
+    const dock = document.getElementById('dock')
+    for (const [name, full] of cols) {
+      const fig = document.createElement('figure')
+      const img = document.createElement('img')
+      img.src = full
+      img.width = 50
+      img.height = 50
+      img.alt = name
+      const cap = document.createElement('figcaption')
+      cap.textContent = name
+      fig.append(img, cap)
+      dock.appendChild(fig)
+    }
+  </script>
+</body>
+</html>

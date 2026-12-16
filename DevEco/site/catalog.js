@@ -762,6 +762,13 @@ window.DEVECO_CATALOG = {
       note: '所有 demo 背后的同一套 token 与组件，色值逐 key 取自 DevEco Studio 6.0.2 安装包的主题文件。',
       items: [
         {
+          title: '当代标准图标 · Beta 标志四通道', subtitle: 'Contemporary Beta Mark · Channel / Nightly / Experimental / Preview',
+          desc: '以当代标准图标矢量化去白底为母版，沿用鸿蒙版四条通道（潮汐网格、钛夜点金、蓝图线稿、右下角半透磨砂 BETA 标）；含 96–16px 尺寸矩阵、50px Dock 同框与无损 SVG 下载。',
+          view: 'ready', date: '2026-12-16', href: 'demos/39-contemporary-beta-icon/index.html',
+          tags: ['LOGO 评审', '当代 Beta', 'SVG 矢量'],
+          thumb: { type: 'image', src: 'site/thumbs/39-contemporary-beta-icon.jpg' },
+        },
+        {
           title: 'DevEco Studio · Beta 标志四通道', subtitle: 'Studio Beta Mark · Channel / Nightly / Experimental / Preview',
           desc: '同一枚正式版 D，四条可辨通道：冰蓝潮汐、钛夜点金、线稿营造、浅底 BETA 出厂标；含多尺寸矩阵与 50px Dock 同框。',
           view: 'ready', date: '2026-12-15', href: 'demos/38-studio-beta-logo/index.html',

@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <clipPath id="sq-clip">
+      <path d="M 256 28 C 386 28 424 28 454 58 C 484 88 484 126 484 256 C 484 386 484 424 454 454 C 424 484 386 484 256 484 C 126 484 88 484 58 454 C 28 424 28 386 28 256 C 28 126 28 88 58 58 C 88 28 126 28 256 28 Z"/>
+    </clipPath>
+    <filter id="sq-shadow" x="-10%" y="-10%" width="120%" height="124%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000000" flood-opacity="0.22"/>
+    </filter>
+    <linearGradient id="pr-bg" x1="256" y1="28" x2="256" y2="484" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E7E7E8"/>
+      <stop offset="48%" stop-color="#D4D5D6"/>
+      <stop offset="100%" stop-color="#BEBEC0"/>
+    </linearGradient>
+    <linearGradient id="pr-rim" x1="256" y1="28" x2="256" y2="484" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="40%" stop-color="#FFFFFF" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.52"/>
+    </linearGradient>
+    <linearGradient id="pr-left-diag" x1="256" y1="122" x2="112" y2="325" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4BE1EE"/>
+      <stop offset="52%" stop-color="#2BB5CF"/>
+      <stop offset="100%" stop-color="#137F9E"/>
+    </linearGradient>
+    <linearGradient id="pr-bot-left" x1="85" y1="358" x2="230" y2="358" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1095C8"/>
+      <stop offset="100%" stop-color="#25A8DE"/>
+    </linearGradient>
+    <linearGradient id="pr-right-diag" x1="278" y1="138" x2="405" y2="376" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1F64BB"/>
+      <stop offset="58%" stop-color="#3574D2"/>
+      <stop offset="100%" stop-color="#3B7AE0"/>
+    </linearGradient>
+    <linearGradient id="pr-bot-right" x1="282" y1="358" x2="388" y2="358" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2E86DE"/>
+      <stop offset="72%" stop-color="#2967C4"/>
+      <stop offset="100%" stop-color="#1B4899"/>
+    </linearGradient>
+    <linearGradient id="pr-fold-sh" x1="270" y1="145" x2="310" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0A2760" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#0A2760" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="pr-fold-br" x1="365" y1="358" x2="320" y2="358" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B2358" stop-opacity="0.36"/>
+      <stop offset="100%" stop-color="#0B2358" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="badge-shadow" x="-15%" y="-20%" width="130%" height="160%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0F172A" flood-opacity="0.18"/>
+    </filter>
+    <filter id="pill-blur" x="-30%" y="-40%" width="160%" height="180%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+    <clipPath id="pill-clip">
+      <rect x="244" y="366" width="214" height="72" rx="36"/>
+    </clipPath>
+    <linearGradient id="pill-glass" x1="351" y1="366" x2="351" y2="438" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#EEF2F7" stop-opacity="0.54"/>
+    </linearGradient>
+    <linearGradient id="pill-rim" x1="351" y1="366" x2="351" y2="438" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.36"/>
+    </linearGradient>
+  </defs>
+
+  <g id="Squircle-Base" filter="url(#sq-shadow)">
+    <path d="M 256 28 C 386 28 424 28 454 58 C 484 88 484 126 484 256 C 484 386 484 424 454 454 C 424 484 386 484 256 484 C 126 484 88 484 58 454 C 28 424 28 386 28 256 C 28 126 28 88 58 58 C 88 28 126 28 256 28 Z" fill="url(#pr-bg)"/>
+    <path d="M 256 28 C 386 28 424 28 454 58 C 484 88 484 126 484 256 C 484 386 484 424 454 454 C 424 484 386 484 256 484 C 126 484 88 484 58 454 C 28 424 28 386 28 256 C 28 126 28 88 58 58 C 88 28 126 28 256 28 Z" stroke="url(#pr-rim)" stroke-width="5" clip-path="url(#sq-clip)"/>
+  </g>
+
+  <g id="Ribbon-Mark">
+    <path d="M 282 325 L 344 325 L 388 393 L 282 393 Z" fill="url(#pr-bot-right)"/>
+    <path d="M 344 325 L 388 393 L 348 393 L 318 325 Z" fill="url(#pr-fold-br)"/>
+    <path d="M 298 122 L 427 325 L 388 393 L 256 188 Z" fill="url(#pr-right-diag)"/>
+    <path d="M 298 122 L 256 188 L 282 228 L 318 154 Z" fill="url(#pr-fold-sh)"/>
+    <path d="M 214 122 L 298 122 L 169 325 L 85 325 Z" fill="url(#pr-left-diag)"/>
+    <path d="M 85 325 L 230 325 L 230 393 L 124 393 Z" fill="url(#pr-bot-left)"/>
+  </g>
+
+  <!-- Apple Liquid Glass translucent BETA pill in bottom-right corner -->
+  <g id="Beta-Liquid-Glass-Pill" filter="url(#badge-shadow)">
+    <!-- Refracted blurred ribbon & squircle backdrop clipped inside the pill -->
+    <g clip-path="url(#pill-clip)">
+      <rect x="244" y="366" width="214" height="72" fill="#D4D5D6"/>
+      <g filter="url(#pill-blur)" opacity="0.72">
+        <path d="M 282 325 L 344 325 L 388 393 L 282 393 Z" fill="url(#pr-bot-right)"/>
+        <path d="M 298 122 L 427 325 L 388 393 L 256 188 Z" fill="url(#pr-right-diag)"/>
+        <path d="M 85 325 L 230 325 L 230 393 L 124 393 Z" fill="url(#pr-bot-left)"/>
+      </g>
+    </g>
+    <!-- Translucent frosted white glass overlay & crisp specular rim -->
+    <rect x="244" y="366" width="214" height="72" rx="36"
+          fill="url(#pill-glass)" stroke="url(#pill-rim)" stroke-width="2.2"/>
+    <text x="351" y="416" text-anchor="middle"
+          font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'HarmonyOS Sans SC', 'Helvetica Neue', sans-serif"
+          font-size="40" font-weight="700" letter-spacing="5" fill="#0F172A">BETA</text>
+  </g>
+</svg>

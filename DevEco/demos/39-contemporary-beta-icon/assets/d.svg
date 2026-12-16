@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <clipPath id="sq-clip">
+      <path d="M 256 28 C 386 28 424 28 454 58 C 484 88 484 126 484 256 C 484 386 484 424 454 454 C 424 484 386 484 256 484 C 126 484 88 484 58 454 C 28 424 28 386 28 256 C 28 126 28 88 58 58 C 88 28 126 28 256 28 Z"/>
+    </clipPath>
+    <filter id="sq-shadow" x="-10%" y="-10%" width="120%" height="124%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000000" flood-opacity="0.22"/>
+    </filter>
+    <linearGradient id="ex-bg" x1="256" y1="28" x2="256" y2="484" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EEF3FC"/>
+      <stop offset="55%" stop-color="#DDE7F7"/>
+      <stop offset="100%" stop-color="#CBD9F0"/>
+    </linearGradient>
+    <linearGradient id="ex-rim" x1="256" y1="28" x2="256" y2="484" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#93C5FD" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="ex-stroke" x1="100" y1="120" x2="412" y2="395" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="48%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="ex-tint-l" x1="256" y1="122" x2="112" y2="325" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0284C7" stop-opacity="0.10"/>
+    </linearGradient>
+    <linearGradient id="ex-tint-r" x1="278" y1="138" x2="405" y2="376" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#3B82F6" stop-opacity="0.10"/>
+    </linearGradient>
+  </defs>
+
+  <g id="Squircle-Base" filter="url(#sq-shadow)">
+    <path d="M 256 28 C 386 28 424 28 454 58 C 484 88 484 126 484 256 C 484 386 484 424 454 454 C 424 484 386 484 256 484 C 126 484 88 484 58 454 C 28 424 28 386 28 256 C 28 126 28 88 58 58 C 88 28 126 28 256 28 Z" fill="url(#ex-bg)"/>
+      <g id="Engineering-Grid" clip-path="url(#sq-clip)" stroke="#2563EB" stroke-width="2" opacity="0.14">
+    <line x1="48" y1="28" x2="48" y2="484"/>
+    <line x1="92" y1="28" x2="92" y2="484"/>
+    <line x1="136" y1="28" x2="136" y2="484"/>
+    <line x1="180" y1="28" x2="180" y2="484"/>
+    <line x1="224" y1="28" x2="224" y2="484"/>
+    <line x1="268" y1="28" x2="268" y2="484"/>
+    <line x1="312" y1="28" x2="312" y2="484"/>
+    <line x1="356" y1="28" x2="356" y2="484"/>
+    <line x1="400" y1="28" x2="400" y2="484"/>
+    <line x1="444" y1="28" x2="444" y2="484"/>
+    <line x1="28" y1="48" x2="484" y2="48"/>
+    <line x1="28" y1="92" x2="484" y2="92"/>
+    <line x1="28" y1="136" x2="484" y2="136"/>
+    <line x1="28" y1="180" x2="484" y2="180"/>
+    <line x1="28" y1="224" x2="484" y2="224"/>
+    <line x1="28" y1="268" x2="484" y2="268"/>
+    <line x1="28" y1="312" x2="484" y2="312"/>
+    <line x1="28" y1="356" x2="484" y2="356"/>
+    <line x1="28" y1="400" x2="484" y2="400"/>
+    <line x1="28" y1="444" x2="484" y2="444"/>
+  </g>
+    <g clip-path="url(#sq-clip)" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.22">
+      <line x1="256" y1="28" x2="256" y2="484"/>
+      <line x1="28" y1="325" x2="484" y2="325"/>
+    </g>
+    <path d="M 256 28 C 386 28 424 28 454 58 C 484 88 484 126 484 256 C 484 386 484 424 454 454 C 424 484 386 484 256 484 C 126 484 88 484 58 454 C 28 424 28 386 28 256 C 28 126 28 88 58 58 C 88 28 126 28 256 28 Z" stroke="url(#ex-rim)" stroke-width="5" clip-path="url(#sq-clip)"/>
+  </g>
+
+  <g id="Blueprint-Linework" stroke="url(#ex-stroke)" stroke-width="11" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M 282 325 L 344 325 L 388 393 L 282 393 Z" fill="url(#ex-tint-r)"/>
+    <path d="M 298 122 L 427 325 L 388 393 L 256 188 Z" fill="url(#ex-tint-r)"/>
+    <path d="M 214 122 L 298 122 L 169 325 L 85 325 Z" fill="url(#ex-tint-l)"/>
+    <path d="M 85 325 L 230 325 L 230 393 L 124 393 Z" fill="url(#ex-tint-l)"/>
+  </g>
+</svg>
