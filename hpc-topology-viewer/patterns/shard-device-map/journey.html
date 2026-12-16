@@ -51,7 +51,8 @@ button { font: inherit; color: inherit; }
 .card .dl span.on, .card .dl span:hover { color: #fff; border-color: #fff; }
 .card .shot { position: relative; width: 1200px; height: 750px; border-radius: 14px; overflow: hidden; background: #0c0c0c; box-shadow: 0 0 0 2px var(--bd); cursor: zoom-in; }
 .card .shot img { position: absolute; left: 0; top: 0; display: block; width: 1200px; height: 750px; }
-.card.on .shot { box-shadow: 0 0 0 5px #fff; }
+/* 选中框对齐主 demo：细白框，不要 5px 粗白边；线宽由 --selw 按缩放折算成屏幕像素（全景时略加粗到 3px 保可见） */
+.card.on .shot { box-shadow: 0 0 0 var(--selw, 2px) #fff; }
 .card .hs { list-style: none; margin: 18px 0 0; padding: 0; columns: 2; column-gap: 28px; font-size: 19px; line-height: 30px; }
 .card .hs li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--tx); cursor: pointer; border-radius: 6px; padding: 0 6px; break-inside: avoid; }
 .card .hs li b { font-weight: 500; margin-right: 4px; }
@@ -97,28 +98,32 @@ button { font: inherit; color: inherit; }
 .lbl.col { width: 1980px; word-break: keep-all; font-size: max(44px, calc(11.5px * var(--inv))); transform: translateY(calc(-100% - max(40px, calc(8px * var(--inv))))); }
 .lbl.row { width: max(640px, calc(112px * var(--inv))); word-break: keep-all; font-size: max(38px, calc(11.5px * var(--inv))); text-align: right; transform: translateX(calc(-100% - max(40px, calc(10px * var(--inv))))); }
 
-/* 连线层 */
-#ov { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
-#ov .ln, #ov .cs, #ov .ht { fill: none; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
-#ov .cs { stroke: #0b0b0b; stroke-opacity: .75; stroke-width: 3.6px; }
-#ov .ln { stroke: #B4B4B4; stroke-width: 1.5px; }
-#ov .s-dash .ln { stroke-dasharray: 7 5; }
-#ov .s-dot .ln { stroke-dasharray: 1.2 4.2; stroke-linecap: round; stroke-width: 1.7px; }
-#ov .s-thin .ln { stroke-width: .9px; stroke: #888; }
-#ov .ld .ln { stroke-dasharray: 2 3 !important; stroke-width: 1px !important; }
-#ov .ht { stroke: transparent; stroke-width: 14px; pointer-events: stroke; cursor: pointer; }
+/* 连线层：对齐主 demo 的灰阶细线语言。
+   注意：#ov 在 HTML div#world 里，non-scaling-stroke 管不到外层 div 的 CSS scale()（3% 时 1px 会缩成 0.03px）。
+   所以由 zoomVars 直接按「目标屏幕线宽 / cam.k」反算 --w（世界坐标线宽）：近景 1.1px、全景补偿到 1.75×（约 1.9px），
+   任何缩放级别连线都清晰可见；平时不画黑粗衬边，只在选中/hover 时垫细底勾边 */
+#ov { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; --w: 1.1px; --selw: 2px; }
+#ov .ln, #ov .cs, #ov .ht { fill: none; stroke-linejoin: round; }
+#ov .cs { stroke: #0b0b0b; stroke-opacity: 0; stroke-width: calc(var(--w) * 2.8); }
+#ov .ln { stroke: #8E8E8E; stroke-opacity: .85; stroke-width: var(--w); transition: stroke .12s, stroke-opacity .12s; }
+#ov.s-far .ln { stroke: #B4B4B4; stroke-opacity: .95; }
+#ov .s-dash .ln { stroke-dasharray: calc(var(--w) * 4.5) calc(var(--w) * 3.6); }
+#ov .s-dot .ln { stroke-dasharray: calc(var(--w) * 0.9) calc(var(--w) * 3.2); stroke-linecap: round; }
+#ov .s-thin .ln { stroke: #767676; }
+#ov .ld .ln { stroke-dasharray: calc(var(--w) * 2) calc(var(--w) * 3) !important; stroke-width: calc(var(--w) * .75) !important; }
+#ov .ht { stroke: transparent; stroke-width: calc(var(--w) * 11); pointer-events: stroke; cursor: pointer; }
 #ov .ah { fill: #B4B4B4; transform-box: fill-box; transform-origin: 100% 50%; transform: scale(var(--bs)); }
-#ov .lb { fill: none; stroke: #fff; stroke-width: 1.4px; stroke-dasharray: 5 4; vector-effect: non-scaling-stroke; opacity: .55; }
+#ov .lb { fill: none; stroke: #fff; stroke-width: calc(var(--w) * 1.2); stroke-dasharray: calc(var(--w) * 4) calc(var(--w) * 3.2); opacity: .55; }
 /* 示意落点：目标截图只是同类状态（别的卡 / Rack / 视图 / 场景），框换点划线 */
-#ov .lb.ax { stroke-dasharray: 12 4 2 4; }
+#ov .lb.ax { stroke-dasharray: calc(var(--w) * 9) calc(var(--w) * 3) calc(var(--w) * 1.5) calc(var(--w) * 3); }
 /* 线在源 / 目标截图里面的那一段压在内容上：平时淡，亮起时才全显 */
 #ov .inn .ln { stroke-opacity: .28; }
 #ov .inn .cs { stroke-opacity: .2; }
 #ov .on.inn .ln { stroke-opacity: 1; }
 #ov .on.inn .cs { stroke-opacity: .9; }
-#ov .hb { fill: none; stroke: #fff; stroke-width: 1.6px; vector-effect: non-scaling-stroke; pointer-events: all; cursor: pointer; }
-#ov .hb.area { stroke-dasharray: 3 3; }
-#ov .hp { fill: none; stroke: #fff; stroke-width: 1.8px; vector-effect: non-scaling-stroke; }
+#ov .hb { fill: none; stroke: #fff; stroke-width: calc(var(--w) * 1.4); pointer-events: all; cursor: pointer; }
+#ov .hb.area { stroke-dasharray: calc(var(--w) * 2.5) calc(var(--w) * 2.5); }
+#ov .hp { fill: none; stroke: #fff; stroke-width: calc(var(--w) * 1.5); }
 #ov .bd { pointer-events: all; cursor: pointer; }
 /* 编号圆放在热点框左上角的外面（右下切点贴着框角），放大缩小都绕这个切点，不压热点本身 */
 #ov .bdi { transform-box: fill-box; transform-origin: 100% 100%; transform: scale(var(--bs)); }
@@ -151,14 +156,18 @@ button { font: inherit; color: inherit; }
 .far #ov .chip.pin { display: inline !important; }
 /* 高亮：一条（悬停）或一个场景 */
 #ov.hl [data-e]:not(.on), #ov.sc [data-e]:not(.on) { opacity: .1; }
-#ov.hl .on .ln, #ov.sc .on .ln { stroke: #fff; stroke-width: 3px; }
-#ov.hl .on .cs, #ov.sc .on .cs { stroke-width: 7px; stroke-opacity: .9; }
+/* 选中/hover 的一条：1.6px 细白线 + 3px 深色细衬边（在白色截图上也能读），不再是 3px 白线 + 7px 黑粗管 */
+#ov.hl .on .ln, #ov.sc .on .ln { stroke: #fff; stroke-opacity: 1; stroke-width: calc(var(--w) * 1.45); }
+#ov.hl .on .cs, #ov.sc .on .cs { stroke-width: calc(var(--w) * 2.8); stroke-opacity: .85; }
 #ov.hl .on .ah, #ov.sc .on .ah { fill: #fff; }
-#ov .on .lb, #ov .on.lb { opacity: 1; stroke-width: 2.4px; }
-#ov.hl .chip.on rect, #ov.sc .chip.on rect { stroke: #fff; stroke-width: 2px; }
+#ov .on .lb, #ov .on.lb { opacity: 1; stroke-width: calc(var(--w) * 1.6); }
+#ov.hl .chip.on rect, #ov.sc .chip.on rect { stroke: #fff; stroke-width: 1.5px; }
 #ov.sc .step.on { display: inline; }
-#world.dim .card:not(.on) { opacity: .45; }
-#world.dim .panel:not(.on) { opacity: .5; }
+/* 远景下热点框、落点框在缩略图上太密，退淡一点，把视觉留给连线；选中路径的仍保持清楚 */
+.far #ov .hb, .far #ov .lb { opacity: .3; }
+.far #ov .on.hb, .far #ov .on .hb, .far #ov .on .lb, .far #ov .on.lb { opacity: 1; }
+#world.dim .card:not(.on) { opacity: .35; }
+#world.dim .panel:not(.on) { opacity: .45; }
 #ov [data-e] { transition: opacity .15s; }
 
 /* ── 固定在屏幕上的一小块 */
@@ -265,7 +274,7 @@ button { font: inherit; color: inherit; }
 </div>
 <header id="top" class="ui">
   <h1>交互地图 · 模型分片与训练设备映射</h1>
-  <p id="sub">版本 10.30 · 每条线从源截图上点的位置连到目标截图上落到的位置</p>
+  <p id="sub">版本 10.41.0 · 交互数据 10.30 · 每条线从源截图上点的位置连到目标截图上落到的位置</p>
   <a href="./pattern.html" target="_blank" rel="noopener noreferrer">打开 demo →</a>
 </header>
 <nav id="scn" class="ui" aria-label="场景路径"></nav>
@@ -781,6 +790,14 @@ button { font: inherit; color: inherit; }
     if (lastVarK && Math.abs(lastVarK / cam.k - 1) < .04) return; lastVarK = cam.k;
     world.style.setProperty('--inv', (1 / cam.k).toFixed(3));
     ov.style.setProperty('--bs', Math.min(5, Math.max(1, .3 / cam.k)).toFixed(3));
+    /* 无论如何缩放都要有线的显示：外层 div 的 CSS scale 不吃 non-scaling-stroke，直接按
+       「目标屏幕线宽 / cam.k」反算世界坐标线宽 --w——近景恒定 1.1px 细线，拉远到 35% 以下补偿到
+       最高 1.75×（约 1.9px）屏幕宽并切亮灰，保证 3% 全图下每条交互线仍清楚可辨，放大也不会变粗管 */
+    var scrW = 1.1 * Math.min(1.75, Math.max(1, .35 / cam.k));
+    ov.style.setProperty('--w', (scrW / cam.k).toFixed(2) + 'px');
+    ov.classList.toggle('s-far', cam.k < FAR);
+    /* 截图选中框：近景 2px、远景 3px（写在 world 上，卡片才能继承到） */
+    world.style.setProperty('--selw', (cam.k < FAR ? 3 : 2) + 'px');
     world.classList.toggle('far', cam.k < FAR);
     // 推近到 10% 以上才去拿 1200px 的原图（只拿一次）；远看用小图
     if (!fullOn && cam.k >= FULL) {

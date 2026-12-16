@@ -1353,8 +1353,10 @@ svg.has-sel .lkd { stroke-width: calc(1.3px / var(--zk, 1)); }
 
 /* ── 10.12：集群放大后原地展开的那块板，同板视图的线束画法 ── 底色描边跟 POD 底色走 */
 .rel .lkc { stroke: #1F1F1F; stroke-width: calc(2.6px / var(--zk, 1)); stroke-linecap: butt; }
-.rel line, .rel path { stroke-width: calc(.7px / var(--zk, 1)); }
-.rel-cpu { stroke-width: calc(1px / var(--zk, 1)) !important; }
+/* 10.41：基准线宽对齐板视图 svg.near（.b-mesh / .b-fan 的 .45px）。集群格子小，8 根 Clos 挤在 0.5 格车道里，
+   原来一刀切 .7px，放大后一束糊成粗白带；降到 .45px 让每根线之间留得出黑缝，CPU 干线对齐 .b-bus 的 .7px */
+.rel line, .rel path { stroke-width: calc(.45px / var(--zk, 1)); }
+.rel-cpu { stroke-width: calc(.7px / var(--zk, 1)) !important; }
 /* 10.29：其余板行的底从 97% 改成同 --recede 那一档：别的行和画面上其余退下去的东西一样淡，不再是几乎看不见。
    有选中 / 聚焦时这层底撤掉——那时别的板上的 NPU、CPU / DPU / NIC 已经各自按 class / 动态样式退到这一档，再盖一层就成了两档 */
 .rel .rel-scrim { fill: #1F1F1F; fill-opacity: calc(1 - var(--recede)); stroke: none; }   /* 只是指针划过展开（没有选中）时：其余板行由这层底退到同一档；有选中 / 聚焦时由 syncDimCtx 撤掉 */
@@ -1610,10 +1612,19 @@ body.is-compact #leftCard > * + .gcard { margin-top: 6px; }
 [data-asset-theme="dark"] { display: var(--deployment-glyph-dark); }
 [data-asset-theme="light"] { display: var(--deployment-glyph-light); }
 
-/* 透明中性连线：移除黑底挖空衬边，交叉处自然通透叠加；端点圆点同步半透白 */
+/* 透明中性连线：移除黑底挖空衬边，交叉处自然通透叠加；端点圆点同步半透白。
+   10.41：集群 .rel 不再一刀切 40% 白（原来把 64 根出板 Clos 和 28 根 fullmesh 刷成同一亮度，密束叠成粗白带），
+   改回跟板视图一致的「密线淡、器件线中等、选中/hover 纯白」，且不再误伤 .lk-hits 里的白色高亮线 */
 .phys-stage .lkc, .phys-stage .lkd { display: none !important; }
-.board-stage svg.near .b-links :is(line, path),
-.phys-stage .rel :is(line, path) { stroke: rgba(255, 255, 255, .4) !important; stroke-opacity: 1 !important; }
+.board-stage svg.near .b-links :is(line, path) { stroke: rgba(255, 255, 255, .4) !important; stroke-opacity: 1 !important; }
+.phys-stage .rel > :is(line, path) { stroke: rgba(255, 255, 255, .4) !important; stroke-opacity: 1 !important; }
+.phys-stage .rel > .rel-mesh { stroke: rgba(255, 255, 255, .42) !important; }
+.phys-stage .rel > .rel-clos { stroke: rgba(255, 255, 255, .22) !important; }
+.phys-stage .rel > .rel-l12 { stroke: rgba(255, 255, 255, .28) !important; }
+.phys-stage .rel > :is(.rel-h2d, .rel-nic, .rel-ub, .rel-nsw, .rel-inf, .rel-roce, .rel-pcie) { stroke: rgba(255, 255, 255, .48) !important; }
+.phys-stage .rel > .rel-cpu { stroke: rgba(255, 255, 255, .6) !important; }
+.phys-stage .rel > .rel-mesh.is-hot.is-tp { stroke: #FFFFFF !important; }
+.phys-stage .rel > .rel-mesh.is-hot:not(.is-tp) { stroke: #8E8E8E !important; }
 .board-stage svg.near.has-sel .b-links :is(line, path):not(.is-hot) { stroke: rgba(255, 255, 255, .16) !important; }
 .board-stage svg.near .b-links :is(.b-h2d, .b-nicl).is-hot { stroke: rgba(255, 255, 255, .75) !important; marker-start: url(#b-lkp); marker-end: url(#b-lkp); }
 .phys-stage :is(#b-lkp, #p-lkp, #b-lkj, #p-lkj) circle { fill: rgba(255, 255, 255, .4); fill-opacity: 1; }

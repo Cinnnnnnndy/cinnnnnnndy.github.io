@@ -1263,7 +1263,7 @@
     if (!svgEl || !svgEl.classList.contains('lod1')) return;
     /* 连线热区（.lk-hit）铺在板行之上：指针压着线时透过它找回底下的板行，
        不然一碰到线就不再换行（relAt 冻在当前那块上，划出去也换不回来） */
-    if (target.closest('.lk-hit')) {
+    if (target.closest('.lk-hit') && isFinite(cx) && isFinite(cy)) {
       var list = document.elementsFromPoint(cx, cy), t8 = null;
       for (var j9 = 0; j9 < list.length && !t8; j9++) {
         if (list[j9].closest && !list[j9].closest('.lk-hit')) t8 = list[j9].closest('.p-npu, .p-board');
