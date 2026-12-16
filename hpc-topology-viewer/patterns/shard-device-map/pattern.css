@@ -1353,10 +1353,17 @@ svg.has-sel .lkd { stroke-width: calc(1.3px / var(--zk, 1)); }
 
 /* ── 10.12：集群放大后原地展开的那块板，同板视图的线束画法 ── 底色描边跟 POD 底色走 */
 .rel .lkc { stroke: #1F1F1F; stroke-width: calc(2.6px / var(--zk, 1)); stroke-linecap: butt; }
-/* 10.41：基准线宽对齐板视图 svg.near（.b-mesh / .b-fan 的 .45px）。集群格子小，8 根 Clos 挤在 0.5 格车道里，
-   原来一刀切 .7px，放大后一束糊成粗白带；降到 .45px 让每根线之间留得出黑缝，CPU 干线对齐 .b-bus 的 .7px */
-.rel line, .rel path { stroke-width: calc(.45px / var(--zk, 1)); }
-.rel-cpu { stroke-width: calc(.7px / var(--zk, 1)) !important; }
+/* 10.42：线宽随缩放分两档，始终按屏幕像素折算（setZoomStroke 按 --zk 反算，任何倍率下都不细到消失）。
+   中景（3–6×）：出板 Clos 合并为每卡 1 根汇总干线（1px），其余密线 .8px；近景（≥6×，lod2）：逐根展开，密线 .6px 留缝。
+   选中卡的激活链路与 TP 弧单独加粗，不被密束淹没。注意：选择器不带 .phys-stage 前缀，供 collectZkRules 拼 #physStage */
+.rel line, .rel path { stroke-width: calc(.8px / var(--zk, 1)); }
+svg.lod2 .rel line, svg.lod2 .rel path { stroke-width: calc(.6px / var(--zk, 1)); }
+.rel .rel-x1 > line, .rel .rel-x1 > path { stroke-width: calc(1.15px / var(--zk, 1)); }
+.rel-cpu { stroke-width: calc(1.2px / var(--zk, 1)) !important; }
+.rel .is-hot line, .rel .is-hot path { stroke-width: calc(1.05px / var(--zk, 1)) !important; }
+svg.lod2 .rel .is-hot line, svg.lod2 .rel .is-hot path { stroke-width: calc(.85px / var(--zk, 1)) !important; }
+.rel .rel-mesh.is-hot.is-tp { stroke-width: calc(1.2px / var(--zk, 1)) !important; }
+svg.lod2 .rel .rel-mesh.is-hot.is-tp { stroke-width: calc(1px / var(--zk, 1)) !important; }
 /* 10.29：其余板行的底从 97% 改成同 --recede 那一档：别的行和画面上其余退下去的东西一样淡，不再是几乎看不见。
    有选中 / 聚焦时这层底撤掉——那时别的板上的 NPU、CPU / DPU / NIC 已经各自按 class / 动态样式退到这一档，再盖一层就成了两档 */
 .rel .rel-scrim { fill: #1F1F1F; fill-opacity: calc(1 - var(--recede)); stroke: none; }   /* 只是指针划过展开（没有选中）时：其余板行由这层底退到同一档；有选中 / 聚焦时由 syncDimCtx 撤掉 */
@@ -1624,7 +1631,17 @@ body.is-compact #leftCard > * + .gcard { margin-top: 6px; }
 .phys-stage .rel > :is(.rel-h2d, .rel-nic, .rel-ub, .rel-nsw, .rel-inf, .rel-roce, .rel-pcie) { stroke: rgba(255, 255, 255, .48) !important; }
 .phys-stage .rel > .rel-cpu { stroke: rgba(255, 255, 255, .6) !important; }
 .phys-stage .rel > .rel-mesh.is-hot.is-tp { stroke: #FFFFFF !important; }
-.phys-stage .rel > .rel-mesh.is-hot:not(.is-tp) { stroke: #8E8E8E !important; }
+.phys-stage .rel > .rel-mesh.is-hot:not(.is-tp) { stroke: #A8A8A8 !important; }
+/* 10.42：中景合并干线 / 近景逐根车道；选中某颗卡时无关背景密线退到 10%（markHot 标的 is-cold），只亮选中卡的线 */
+.phys-stage .rel .rel-x8 { display: none; }
+.phys-stage svg.lod2 .rel .rel-x8 { display: inline; }
+.phys-stage svg.lod2 .rel .rel-x1 { display: none; }
+.phys-stage .rel .rel-x1 > .rel-clos { stroke: rgba(255, 255, 255, .48) !important; }
+.phys-stage .rel .rel-x1 > .rel-l12 { stroke: rgba(255, 255, 255, .34) !important; }
+.phys-stage .rel .rel-x1 > .rel-clos.is-hot { stroke: #FFFFFF !important; }
+.phys-stage svg.st-ep .rel .rel-x1 > .rel-clos.is-hot { stroke: #FAB219 !important; }
+.phys-stage svg.lod2 .rel > .rel-clos { stroke: rgba(255, 255, 255, .28) !important; }
+.phys-stage .rel :is(line, path).is-cold { stroke-opacity: .1 !important; }
 .board-stage svg.near.has-sel .b-links :is(line, path):not(.is-hot) { stroke: rgba(255, 255, 255, .16) !important; }
 .board-stage svg.near .b-links :is(.b-h2d, .b-nicl).is-hot { stroke: rgba(255, 255, 255, .75) !important; marker-start: url(#b-lkp); marker-end: url(#b-lkp); }
 .phys-stage :is(#b-lkp, #p-lkp, #b-lkj, #p-lkj) circle { fill: rgba(255, 255, 255, .4); fill-opacity: 1; }

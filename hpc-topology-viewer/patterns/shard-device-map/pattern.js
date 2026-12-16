@@ -1187,7 +1187,16 @@
         var m = laneMap(cx, ks.map(function (k9) { return { key: k9, d: dir(cx, L1[k9].x), f: TY(k9) }; }), pitch);
         ks.forEach(function (k9) { pt(cls, [[m[k9], top], [m[k9], TY(k9)], [L1[k9].x, TY(k9)], [L1[k9].x, L1[k9].bot]], n); });
       };
+      /* 10.42：中景（3–6×，无 lod2）8 根出板 Clos 挤在 0.5 格车道里会糊成一片，合并成「每卡 1 根汇总干线 + 8 平面汇流排」；
+         近景（≥6×，lod2）展开逐根车道（.rel-x8）。汇总干线带 data-n，markHot 与悬停热区自动跟上 */
+      out.push('<g class="rel-x8">');
       for (i = 0; i < 8; i++) up('rel-clos', NX(i), NT, BQ, i);
+      out.push('</g><g class="rel-x1">');
+      var yBus = TY(0) - 0.9;
+      for (i = 0; i < 8; i++) pt('rel-clos', [[NX(i), NT], [NX(i), yBus]], i);
+      pt('rel-l12', [[L1[0].x, yBus], [L1[7].x, yBus]]);
+      for (k = 0; k < 8; k++) pt('rel-clos', [[L1[k].x, yBus], [L1[k].x, L1[k].bot]]);
+      out.push('</g>');
       CPU.forEach(function (cx) { up('rel-ub', cx, ry - 2.6, BQ); });
       up('rel-ub', DPU - 0.8, ry - 3, BQ, null, [7]);
       // ③ L1 → 本平面 4×SW2：L1 顶边一束 4 道，往上到平面行下面各走一条轨道（32 条，层距 0.4），再落到各颗 SW2
