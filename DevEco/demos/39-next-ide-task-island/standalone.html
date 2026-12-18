@@ -7609,7 +7609,7 @@ html, body, .nx-viewport { background: var(--nx-stage); }
 .nx-project-home { justify-content: flex-start; }
 .nx-ph-head { flex: none; }
 
-/* Inter-card / inter-pane smooth drag resizing (keep visual gaps, ensure >=6px hit area) */
+/* Cross-card / cross-pane smooth drag resizing (keep visual gaps, ensure >=6px hit area) */
 .nx-app #left-splitter,
 .nx-app #left-splitter:hover,
 .nx-app #left-splitter.is-dragging {
@@ -8934,6 +8934,245 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
   font-size: 11.5px;
 }
 
+/* NX80_LIGHTWEIGHT_V2_CSS */
+.nx-ide-subcard > .de-statusbar {
+  display: none !important;
+}
+.nx-ide-full__statusbar {
+  flex: none;
+  border-top: 1px solid var(--line);
+  background: var(--nx-s1, var(--surface-card));
+}
+.nx-ide-sync-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--nx-s3, var(--surface-field));
+  font-size: 11px;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+.nx-ide-sync-pill[hidden] { display: none !important; }
+.nx-ide-sync-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-success);
+  flex: none;
+}
+#btn-open-ide[data-popout-active="true"] {
+  color: var(--color-success);
+  background: color-mix(in srgb, var(--color-success) 12%, transparent);
+}
+.nx-right-stripe .de-icon-button.nx-rtool-idle {
+  opacity: 0.52;
+  transition: opacity 140ms ease;
+}
+.nx-right-stripe .de-icon-button.nx-rtool-idle:hover,
+.nx-right-stripe .de-icon-button[aria-pressed="true"] {
+  opacity: 1;
+}
+.nx-center > .nx-center-toggle-right {
+  z-index: 46 !important;
+  width: 28px;
+  height: 28px;
+}
+.nx-float-status {
+  transition: opacity 280ms ease, transform 280ms ease;
+}
+.nx-float-status[hidden] { display: none !important; }
+.nx-float-status.is-dismissed {
+  opacity: 0;
+  transform: scale(0.96);
+  pointer-events: none;
+}
+.nx-center.is-float-hidden .nx-center__head {
+  padding-right: 48px !important;
+}
+.nx-float-card {
+  background: var(--nx-s2, var(--surface-window)) !important;
+  backdrop-filter: none !important;
+}
+.nx-float-card__head-acts {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.nx-float-item.is-resolved {
+  opacity: 0.58;
+}
+.nx-right-primary.is-pinned,
+.nx-right-secondary.is-pinned {
+  box-shadow: inset 0 2px 0 var(--border-focus);
+}
+.nx-pin-btn[aria-pressed="true"] {
+  color: var(--color-info);
+  background: color-mix(in srgb, var(--color-info) 14%, transparent);
+}
+.nx-composer-annot-queue {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 6px 10px 6px;
+  border-bottom: 1px solid var(--line);
+}
+.nx-composer-annot-queue[hidden] { display: none !important; }
+.nx-annot-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--nx-s3, var(--surface-field));
+  font-size: 11px;
+  color: var(--text-primary);
+}
+.nx-annot-chip[data-kind="ui"] {
+  border-color: color-mix(in srgb, var(--color-info) 45%, var(--line));
+}
+.nx-annot-chip__kind {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--color-info);
+  font-weight: 600;
+  flex: none;
+}
+.nx-annot-chip__label {
+  max-width: 210px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.nx-annot-chip__btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  padding: 0 2px;
+  font-size: 11px;
+  line-height: 1;
+  border-radius: 3px;
+}
+.nx-annot-chip__btn:hover {
+  color: var(--text-primary);
+  background: var(--surface-hover);
+}
+.nx-annot-inline-edit {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding-top: 2px;
+}
+.nx-annot-inline-edit input {
+  flex: 1;
+  min-width: 0;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 5px;
+  border: 1px solid var(--border-focus);
+  background: var(--nx-s1, var(--surface-editor));
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 11.5px;
+  outline: none;
+}
+.nx-sim-overlap-bar {
+  background: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, var(--color-error) 16%, transparent) 0 6px,
+    color-mix(in srgb, var(--color-error) 6%, transparent) 6px 12px
+  ) !important;
+}
+.nx-sim-screen[data-inspect="true"] .nx-ui-node[data-occluded="true"] {
+  border: 1.5px dashed var(--color-error);
+}
+.nx-sim-screen[data-inspect="true"] .nx-ui-node[data-occluded="true"][data-selected="true"] {
+  border: 2px solid var(--color-error);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-error) 20%, transparent);
+}
+.nx-sim-screen[data-inspect="true"] .nx-ui-node[data-occluded="false"][data-selected="true"] {
+  border: 1.5px solid var(--color-success);
+}
+.nx-rule-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--color-info) 38%, var(--line));
+  background: var(--nx-s2, var(--surface-card));
+  font-size: 12px;
+  color: var(--text-primary);
+}
+.nx-art-preview { position: relative; }
+.nx-art-quote-pop {
+  position: absolute;
+  z-index: 25;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 6px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--nx-s2, var(--surface-window));
+  box-shadow: var(--shadow-popover);
+}
+.nx-art-quote-pop[hidden] { display: none !important; }
+.nx-composer-inner {
+  container-type: inline-size;
+  container-name: nxcomp;
+}
+@container nxcomp (max-width: 640px) {
+  .nx-composer-toprow .nx-hero-chips { display: none; }
+}
+@container nxcomp (max-width: 560px) {
+  .nx-term-chip-text { display: none; }
+  .nx-composer-chip__branch { max-width: 82px !important; }
+}
+@container nxcomp (max-width: 480px) {
+  #btn-composer-term { display: none; }
+  .nx-proj-pill { max-width: 112px; overflow: hidden; text-overflow: ellipsis; }
+  .nx-composer-chip__branch { max-width: 64px !important; }
+}
+.nx-perm-card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: var(--nx-s2, var(--surface-card));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12px;
+}
+.nx-perm-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.nx-perm-card__list {
+  margin: 0;
+  padding-left: 16px;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 11.5px;
+}
+
 </style>
 </head>
 <body>
@@ -8975,6 +9214,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
 <symbol id="hm-ic-ide-send" viewBox="0 0 24 24"><path d="M0.23 4.67C0.49 4.2 0.94 3.87 1.46 3.76L19.83 0.04C20.81 -0.16 21.77 0.49 21.96 1.49C22.05 1.95 21.97 2.42 21.74 2.81L12.02 19.11C11.5 19.98 10.38 20.26 9.52 19.73C9.06 19.45 8.75 18.98 8.67 18.44L7.47 10.91L0.93 7.19C0.06 6.69 -0.26 5.57 0.23 4.67ZM1.77 5.32C1.69 5.33 1.63 5.38 1.59 5.45C1.52 5.57 1.57 5.74 1.69 5.81L7.88 9.33L18.24 2.83C18.37 2.75 18.53 2.78 18.61 2.91C18.7 3.03 18.67 3.19 18.56 3.29L9.06 10.94L10.21 18.19C10.22 18.24 10.24 18.29 10.27 18.32C10.39 18.4 10.61 18.41 10.69 18.28L20.4 1.99C20.44 1.93 20.45 1.87 20.44 1.8C20.41 1.66 20.27 1.56 20.13 1.59L1.77 5.32Z" fill="currentColor" fill-opacity="0.9" transform="translate(1 2)"/></symbol>
 <symbol id="hm-ic-ide-skill" viewBox="0 0 24 24"><path d="M1 0L3.5 0C4.05 0 4.5 0.45 4.5 1L4.5 8.9C4.5 9.13 4.42 9.35 4.27 9.53L2.64 11.53C2.44 11.77 2.06 11.77 1.86 11.53L0.23 9.53C0.08 9.35 0 9.13 0 8.9L0 1C0 0.45 0.45 0 1 0ZM1.5 1.5L3 1.5L3 8.72L2.25 9.63L1.5 8.72L1.5 1.5Z" fill="currentColor" fill-rule="evenodd" transform="matrix(-0.71 -0.71 -0.71 0.71 23.14 15.18)"/><path d="M20 4C20 1.79 18.21 0 16 0L4 0C1.79 0 0 1.79 0 4L0 16C0 18.21 1.79 20 4 20L10 20L10 18.5L4 18.5C3.65 18.5 3.33 18.44 3.04 18.32C2.75 18.19 2.48 18.01 2.23 17.77C1.99 17.52 1.81 17.25 1.68 16.96C1.56 16.67 1.5 16.35 1.5 16L1.5 4C1.5 3.65 1.56 3.33 1.68 3.04L1.68 3.04L1.68 3.04C1.81 2.75 1.99 2.48 2.23 2.23C2.48 1.99 2.75 1.81 3.04 1.68C3.33 1.56 3.65 1.5 4 1.5L6.37 1.5L6.37 1.99C6.37 2.55 6.82 2.99 7.37 2.99L12.63 2.99C13.18 2.99 13.63 2.55 13.63 1.99L13.63 1.5L16 1.5C16.35 1.5 16.67 1.56 16.96 1.68C17.25 1.81 17.52 1.99 17.77 2.23C18.01 2.48 18.19 2.75 18.32 3.04L18.32 3.04C18.44 3.33 18.5 3.65 18.5 4L18.5 10L20 10L20 4Z" fill="currentColor" fill-rule="evenodd" transform="translate(2 2)"/><path d="M4.82 9.93C4.78 9.9 4.75 9.85 4.73 9.79C4.61 9.26 4.43 8.75 4.18 8.28C3.91 7.77 3.56 7.29 3.13 6.85C2.76 6.48 2.36 6.16 1.91 5.91C1.39 5.6 0.81 5.38 0.18 5.25C0.12 5.23 0.07 5.2 0.04 5.16C0.04 5.15 0.03 5.14 0.03 5.13C0.01 5.09 0 5.05 0 5C0 4.95 0.01 4.9 0.04 4.86C0.04 4.86 0.04 4.86 0.04 4.86C0.05 4.85 0.05 4.84 0.06 4.84C0.09 4.8 0.13 4.78 0.18 4.76C0.71 4.66 1.21 4.48 1.67 4.25C2.2 3.98 2.68 3.62 3.12 3.18C3.52 2.78 3.86 2.33 4.13 1.85C4.4 1.34 4.6 0.8 4.73 0.21C4.74 0.19 4.75 0.16 4.77 0.14C4.78 0.11 4.81 0.09 4.83 0.07C4.87 0.03 4.91 0.01 4.95 0.01C4.96 0 4.98 0 5 0C5.04 0 5.07 0.01 5.1 0.03C5.12 0.04 5.14 0.05 5.15 0.07C5.19 0.11 5.22 0.16 5.24 0.21C5.37 0.82 5.57 1.38 5.86 1.89C6.12 2.36 6.44 2.79 6.83 3.18C7.22 3.58 7.65 3.9 8.11 4.16C8.63 4.44 9.19 4.64 9.79 4.76C9.83 4.77 9.87 4.79 9.9 4.82C9.91 4.83 9.93 4.84 9.94 4.86C9.96 4.87 9.97 4.89 9.98 4.91C9.99 4.94 10 4.97 10 5C10 5.03 10 5.06 9.99 5.09C9.98 5.11 9.96 5.14 9.94 5.16C9.9 5.2 9.85 5.23 9.79 5.25C9.26 5.36 8.76 5.54 8.3 5.78C7.77 6.06 7.29 6.41 6.85 6.85C6.4 7.31 6.03 7.8 5.75 8.34C5.52 8.8 5.35 9.28 5.24 9.79C5.23 9.83 5.21 9.86 5.19 9.88C5.17 9.9 5.16 9.92 5.14 9.93C5.09 9.96 5.04 9.98 5 9.98C4.92 9.98 4.86 9.96 4.82 9.93Z" fill="currentColor" fill-rule="evenodd" transform="translate(7 7.01)"/></symbol>
 <symbol id="hm-ic-ide-stop" viewBox="0 0 24 24"><path d="M18 4L18 14C18 16.21 16.21 18 14 18L4 18C1.79 18 0 16.21 0 14L0 4C0 1.79 1.79 0 4 0L14 0C16.21 0 18 1.79 18 4ZM4 1.75C3.82 1.75 3.64 1.77 3.47 1.81C3.35 1.84 3.24 1.88 3.12 1.93C3 1.98 2.89 2.04 2.78 2.11C2.65 2.19 2.52 2.29 2.41 2.41C2.29 2.52 2.19 2.65 2.11 2.78C2.04 2.89 1.98 3 1.93 3.12C1.88 3.24 1.84 3.35 1.81 3.47C1.77 3.64 1.75 3.82 1.75 4L1.75 14C1.75 14.18 1.77 14.36 1.81 14.53C1.84 14.65 1.88 14.76 1.93 14.88C1.98 15 2.04 15.11 2.11 15.22C2.19 15.35 2.29 15.48 2.41 15.59C2.52 15.71 2.65 15.81 2.78 15.89C2.89 15.96 3.01 16.02 3.12 16.07C3.24 16.12 3.35 16.16 3.47 16.19C3.64 16.23 3.82 16.25 4 16.25L14 16.25C14.18 16.25 14.36 16.23 14.53 16.19C14.65 16.16 14.76 16.12 14.88 16.07C14.99 16.02 15.11 15.96 15.22 15.89C15.35 15.81 15.48 15.71 15.59 15.59C15.71 15.48 15.81 15.35 15.89 15.22C15.96 15.11 16.02 14.99 16.07 14.88C16.12 14.76 16.16 14.65 16.19 14.53C16.23 14.36 16.25 14.18 16.25 14L16.25 4C16.25 3.82 16.23 3.64 16.19 3.47C16.16 3.35 16.12 3.24 16.07 3.12C16.02 3 15.96 2.89 15.89 2.78C15.81 2.65 15.71 2.52 15.59 2.41C15.48 2.29 15.35 2.19 15.22 2.11C15.11 2.04 15 1.98 14.88 1.93C14.76 1.88 14.65 1.84 14.53 1.81C14.36 1.77 14.18 1.75 14 1.75L4 1.75Z" fill="var(--color-error, #D94838)" fill-rule="evenodd" transform="translate(3 3)"/></symbol>
+<symbol id="hm-ic-ide-warning" viewBox="0 0 24 24"><path d="M0.27 16.75L8.68 1.09C8.88 0.72 9.13 0.45 9.43 0.27C9.73 0.09 10.09 0 10.5 0C10.91 0 11.27 0.09 11.57 0.27C11.87 0.45 12.12 0.72 12.32 1.09L20.73 16.75C20.92 17.09 21.01 17.43 21 17.77C20.99 18.11 20.89 18.45 20.69 18.78C20.49 19.11 20.24 19.37 19.94 19.53C19.65 19.7 19.31 19.78 18.92 19.78L2.08 19.78C1.69 19.78 1.35 19.7 1.06 19.53C0.76 19.37 0.51 19.11 0.31 18.78C0.11 18.45 0.01 18.11 0 17.77C-0.01 17.43 0.08 17.09 0.27 16.75ZM1.48 17.4C1.42 17.51 1.39 17.62 1.39 17.74C1.39 17.85 1.43 17.96 1.49 18.07C1.56 18.19 1.64 18.27 1.74 18.33C1.84 18.38 1.95 18.41 2.08 18.41L18.92 18.41C19.05 18.41 19.16 18.38 19.26 18.33C19.36 18.27 19.44 18.19 19.51 18.07C19.57 17.96 19.61 17.85 19.61 17.74C19.61 17.62 19.58 17.51 19.52 17.4L11.11 1.74C11.04 1.62 10.96 1.53 10.86 1.47C10.76 1.41 10.64 1.38 10.5 1.38C10.36 1.38 10.24 1.41 10.14 1.47C10.04 1.53 9.96 1.62 9.89 1.74L1.48 17.4ZM11.57 6.64C11.57 6.05 11.09 5.58 10.5 5.58C9.91 5.62 9.4 6.13 9.44 6.72L9.89 12.8C9.91 13.12 10.18 13.37 10.5 13.37C10.82 13.37 11.09 13.12 11.12 12.8L11.57 6.64ZM11.65 15.43C11.65 14.8 11.13 14.28 10.5 14.28C9.87 14.28 9.35 14.8 9.35 15.43C9.35 16.06 9.87 16.58 10.5 16.58C11.13 16.58 11.65 16.06 11.65 15.43Z" fill="currentColor" fill-rule="evenodd" fill-opacity="0.9" transform="translate(1.5 2.11)"/></symbol>
 <symbol id="hm-ic-ide-上一个" viewBox="0 0 24 24"><path d="M8.69 0.96C8.69 0.43 8.26 0 7.73 0C7.19 0 6.76 0.43 6.76 0.96L6.76 17.24L1.61 12.11C1.23 11.78 0.65 11.79 0.28 12.15C-0.09 12.53 -0.09 13.14 0.28 13.51L6.19 19.4C7.07 20.22 8.46 20.2 9.32 19.34L15.21 13.47C15.55 13.09 15.54 12.51 15.17 12.15C14.79 11.78 14.18 11.78 13.81 12.15L8.69 17.25L8.69 0.96Z" fill="currentColor" fill-rule="evenodd" fill-opacity="0.9" transform="matrix(1 0 0 -1 4.27 22)"/></symbol>
 <symbol id="hm-ic-ide-下一个" viewBox="0 0 24 24"><path d="M8.69 0.96C8.69 0.43 8.26 0 7.73 0C7.19 0 6.76 0.43 6.76 0.96L6.76 17.24L1.61 12.11C1.23 11.78 0.65 11.79 0.28 12.15C-0.09 12.53 -0.09 13.14 0.28 13.51L6.19 19.4C7.07 20.22 8.46 20.2 9.32 19.34L15.21 13.47C15.55 13.09 15.54 12.51 15.17 12.15C14.79 11.78 14.18 11.78 13.81 12.15L8.69 17.25L8.69 0.96Z" fill="currentColor" fill-rule="evenodd" fill-opacity="0.9" transform="translate(4.27 2)"/></symbol>
 <symbol id="hm-ic-ide-有效性检查" viewBox="0 0 24 24"><path d="M19.51 18.36C19.65 18.51 19.73 18.68 19.74 18.89C19.75 19.1 19.67 19.27 19.51 19.42C19.36 19.57 19.19 19.63 18.99 19.62C18.79 19.61 18.61 19.55 18.45 19.42L13.99 14.98C13.22 15.62 12.37 16.12 11.43 16.47C10.5 16.82 9.52 17 8.49 17C6.96 17 5.54 16.62 4.23 15.86C2.93 15.1 1.9 14.07 1.14 12.76C0.38 11.45 0 10.03 0 8.5C0 6.97 0.38 5.55 1.14 4.24C1.9 2.93 2.93 1.9 4.23 1.14C5.54 0.38 6.96 0 8.49 0C10.03 0 11.45 0.38 12.75 1.14C14.06 1.9 15.09 2.93 15.85 4.24C16.61 5.55 16.99 6.97 16.99 8.5C16.99 9.53 16.82 10.49 16.48 11.4C16.15 12.31 15.67 13.15 15.04 13.9L19.51 18.36ZM1.48 8.5C1.48 9.77 1.8 10.93 2.43 12C3.06 13.07 3.92 13.93 4.99 14.56C6.06 15.19 7.23 15.51 8.49 15.51C9.76 15.51 10.93 15.19 12 14.56C13.07 13.93 13.91 13.07 14.54 12C15.17 10.93 15.48 9.77 15.48 8.5C15.48 7.23 15.17 6.07 14.54 5C13.91 3.93 13.07 3.07 12 2.44C10.93 1.81 9.76 1.49 8.49 1.49C7.23 1.49 6.06 1.81 4.99 2.44C3.92 3.07 3.06 3.93 2.43 5C1.8 6.07 1.48 7.23 1.48 8.5Z" fill="currentColor" fill-opacity="0.9" transform="translate(2.14 2.18)"/><path d="M7.49 4.4L8.69 4.4C8.88 4.4 9.04 4.33 9.18 4.2C9.31 4.06 9.38 3.9 9.38 3.71C9.38 3.52 9.31 3.35 9.18 3.21C9.04 3.08 8.88 3.01 8.69 3.01L6.98 3.01C6.87 3.01 6.77 3.04 6.68 3.09C6.59 3.15 6.53 3.22 6.5 3.3L5.71 4.74L4.29 0.35C4.24 0.2 4.15 0.1 4.01 0.05C3.86 -0.01 3.72 -0.02 3.57 0.03C3.43 0.08 3.33 0.18 3.26 0.32L2.09 3.01L0.72 3.01C0.51 3.01 0.34 3.08 0.2 3.21C0.07 3.35 0 3.52 0 3.71C0 3.9 0.07 4.06 0.2 4.2C0.34 4.33 0.51 4.4 0.72 4.4L2.64 4.4C2.75 4.4 2.86 4.37 2.95 4.31C3.04 4.24 3.11 4.16 3.14 4.07L3.67 2.91L5.01 7.07C5.06 7.21 5.16 7.31 5.29 7.38C5.42 7.44 5.56 7.45 5.7 7.41C5.83 7.37 5.94 7.28 6.02 7.14L7.49 4.4Z" fill="currentColor" fill-opacity="0.9" transform="translate(5.93 6.95)"/></symbol>
@@ -9002,6 +9242,8 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
 <symbol id="hm-调优-ic-ide-layout-left" viewBox="0 0 24 24"><path d="M1.5 0L6.5 0L6.5 15L1.5 15C0.67 15 0 14.33 0 13.5L0 1.5C0 0.67 0.67 0 1.5 0Z" fill="currentColor" fill-rule="evenodd" fill-opacity="0.2" transform="translate(3 4.5)"/><path d="M18 0C19.66 0 21 1.34 21 3L21 15C21 16.66 19.66 18 18 18L3 18C1.34 18 0 16.66 0 15L0 3C0 1.34 1.34 0 3 0L18 0ZM9.5 16.5L18 16.5C18.83 16.5 19.5 15.83 19.5 15L19.5 3C19.5 2.17 18.83 1.5 18 1.5L9.5 1.5L9.5 16.5ZM8 1.5L8 16.5L3 16.5C2.17 16.5 1.5 15.83 1.5 15L1.5 3C1.5 2.17 2.17 1.5 3 1.5L8 1.5Z" fill="currentColor" fill-rule="evenodd" fill-opacity="0.9" transform="translate(1.5 3)"/></symbol>
 <symbol id="hm-调优-ic-ide-layout-right" viewBox="0 0 24 24"><path d="M0 0L5 0C5.83 0 6.5 0.67 6.5 1.5L6.5 13.5C6.5 14.33 5.83 15 5 15L0 15L0 0Z" fill="currentColor" fill-rule="evenodd" fill-opacity="0.2" transform="translate(14.5 4.5)"/><path d="M18 0C19.66 0 21 1.34 21 3L21 15C21 16.66 19.66 18 18 18L3 18C1.34 18 0 16.66 0 15L0 3C0 1.34 1.34 0 3 0L18 0ZM13 16.5L18 16.5C18.83 16.5 19.5 15.83 19.5 15L19.5 3C19.5 2.17 18.83 1.5 18 1.5L13 1.5L13 16.5ZM11.5 1.5L11.5 16.5L3 16.5C2.17 16.5 1.5 15.83 1.5 15L1.5 3C1.5 2.17 2.17 1.5 3 1.5L11.5 1.5Z" fill="currentColor" fill-rule="evenodd" fill-opacity="0.9" transform="translate(1.5 3)"/></symbol>
 <symbol id="nu-filetypes-javascript" viewBox="0 0 16 16"><path d="M10 0L2 0C0.9 0 0 0.9 0 2L0 10C0 11.1 0.9 12 2 12L10 12C11.1 12 12 11.1 12 10L12 2C12 0.9 11.1 0 10 0Z" fill="var(--color-warning, #FFAF0F)" transform="translate(2 2)"/><path d="M5.34 5.96C5.67 6.11 6.05 6.19 6.47 6.19C6.89 6.19 7.27 6.11 7.59 5.96C7.92 5.8 8.18 5.58 8.36 5.31C8.54 5.03 8.63 4.72 8.63 4.38C8.63 4.1 8.57 3.83 8.45 3.58C8.32 3.33 8.14 3.12 7.91 2.95C7.68 2.79 7.42 2.68 7.13 2.62L6.13 2.46C5.93 2.43 5.77 2.34 5.64 2.2C5.52 2.06 5.45 1.89 5.45 1.7C5.45 1.53 5.5 1.39 5.58 1.26C5.67 1.14 5.79 1.04 5.94 0.97C6.09 0.9 6.27 0.87 6.47 0.87C6.68 0.87 6.85 0.9 7.01 0.97C7.16 1.05 7.28 1.15 7.37 1.28C7.45 1.41 7.5 1.55 7.5 1.71L8.51 1.71C8.51 1.38 8.42 1.08 8.24 0.83C8.07 0.57 7.83 0.36 7.52 0.22C7.21 0.07 6.86 0 6.46 0C6.07 0 5.73 0.08 5.42 0.23C5.11 0.37 4.87 0.58 4.7 0.85C4.52 1.11 4.44 1.41 4.44 1.74C4.44 2.01 4.5 2.27 4.61 2.5C4.73 2.73 4.89 2.92 5.11 3.08C5.32 3.23 5.57 3.33 5.86 3.39L6.88 3.56C7.1 3.59 7.28 3.69 7.41 3.86C7.54 4.02 7.61 4.21 7.61 4.43C7.61 4.61 7.56 4.76 7.47 4.9C7.38 5.03 7.25 5.14 7.08 5.21C6.91 5.29 6.71 5.32 6.48 5.32C6.25 5.32 6.05 5.28 5.87 5.2C5.69 5.12 5.55 5 5.45 4.86C5.35 4.71 5.3 4.54 5.3 4.35L4.29 4.35C4.29 4.71 4.39 5.03 4.57 5.31C4.76 5.59 5.01 5.8 5.34 5.96Z" fill="#1C1C1E" transform="translate(4.21 5.9)"/><path d="M1.01 5.1L0 5.1L0 6.1L1.11 6.1C1.43 6.1 1.73 6.03 1.98 5.89C2.23 5.76 2.43 5.56 2.57 5.31C2.72 5.07 2.79 4.78 2.79 4.46L2.79 0.1L1.79 0.1L1.79 4.32C1.79 4.48 1.75 4.61 1.69 4.73C1.63 4.85 1.53 4.94 1.42 5.01C1.3 5.07 1.16 5.1 1.01 5.1Z" fill="#1C1C1E" transform="translate(4.21 5.9)"/></symbol>
+<symbol id="nu-general-externallink" viewBox="0 0 16 16"><path d="M1 0.5C1 0.22 1.22 0 1.5 0L7 0L7 5.5C7 5.78 6.78 6 6.5 6C6.22 6 6 5.78 6 5.5L6 1.71L0.85 6.85C0.66 7.05 0.34 7.05 0.15 6.85C-0.05 6.66 -0.05 6.34 0.15 6.15L5.29 1L1.5 1C1.22 1 1 0.78 1 0.5Z" fill="currentColor" fill-rule="evenodd" transform="translate(4 5)"/></symbol>
+<symbol id="nu-general-undo" viewBox="0 0 16 16"><path d="M0.5 4.5C0.5 4.5 4.5 0 8 0C13 0 13 5 13 5M0 2L0 5L3 5" fill="currentColor" transform="translate(1.5 5.5)"/></symbol>
 <symbol id="sa-grad-6" viewBox="0 0 24 24"><g transform="translate(0.6,1.2)" opacity=".13"><circle cx="12" cy="12" r="7.2" fill="none" stroke="#10B981" stroke-width="3.6" stroke-dasharray="7.5 3.8"/><rect x="9.1" y="9.1" width="5.8" height="5.8" rx="1.6" transform="rotate(45 12 12)" fill="#10B981"/></g><g filter="url(#sa-bevel)"><circle cx="12" cy="12" r="7.2" fill="none" stroke="url(#sa-r6)" stroke-width="3.6" stroke-dasharray="7.5 3.8"/><rect x="9.1" y="9.1" width="5.8" height="5.8" rx="1.6" transform="rotate(45 12 12)" fill="url(#sa-r6)"/></g><circle cx="11.2" cy="10.8" r="1.2" fill="#ECFDF5" opacity=".75"/></symbol>
 <symbol id="sa-grad-8" viewBox="0 0 24 24"><path d="M7.2 15.7 14.9 8a3.8 3.8 0 1 1 5.4 5.4l-7.7 7.7a5 5 0 0 1-5.4-5.4Z" fill="#8B5CF6" opacity=".13"/><g filter="url(#sa-bevel)"><path d="M6.5 14.5 14.2 6.8a3.8 3.8 0 1 1 5.4 5.4l-7.7 7.7a5 5 0 0 1-5.4-5.4Z" fill="url(#sa-r8)" opacity=".72"/><circle cx="15.8" cy="9.2" r="4" fill="url(#sa-r8)"/></g><ellipse cx="14.6" cy="7.9" rx="1.6" ry="1" transform="rotate(-35 14.6 7.9)" fill="url(#sa-shine)"/></symbol>
 </defs></svg>
@@ -9028,7 +9270,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
       <button type="button" class="de-icon-button de-icon-button--s" id="btn-toggle-left" aria-pressed="true" title="收起 / 展开左侧 DevEco Code 侧栏" aria-label="切换左侧边栏">
         <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-调优-ic-ide-layout-left"/></svg>
       </button>
-      <button type="button" class="de-icon-button de-icon-button--s" id="btn-side-search" aria-expanded="false" title="搜索会话" aria-label="搜索会话">
+      <button type="button" class="de-icon-button de-icon-button--s" id="btn-side-search" aria-expanded="false" title="全局搜索与会话 (⌘K)" aria-label="全局搜索与会话">
         <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-工具栏-ic-ide-search"/></svg>
       </button>
       <button type="button" class="de-icon-button de-icon-button--s" id="btn-sess-prev" title="上一个会话" aria-label="上一个会话"><svg class="de-svg-icon de-svg-icon--s nx-ic-left" aria-hidden="true"><use href="#hm-ic-ide-上一个"/></svg></button>
@@ -9084,8 +9326,8 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
     </div>
 
     <div class="nx-title-actions">
-      <button type="button" class="de-icon-button de-icon-button--s" id="btn-tb-search" title="全局搜索" aria-label="全局搜索"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-工具栏-ic-ide-search"/></svg></button>
-      <button type="button" class="de-icon-button de-icon-button--s nx-tb-notif" id="btn-notif-center" title="通知中心 · 2 待确认" aria-label="通知中心"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-工具栏-ic-ide-ring"/></svg><span class="nx-tb-dot"></span></button>
+      <button type="button" class="de-icon-button de-icon-button--s" id="btn-tb-search" hidden title="全局搜索" aria-label="全局搜索"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-工具栏-ic-ide-search"/></svg></button>
+      <button type="button" class="de-icon-button de-icon-button--s nx-tb-notif" id="btn-notif-center" hidden title="通知中心 · 2 待确认" aria-label="通知中心"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-工具栏-ic-ide-ring"/></svg><span class="nx-tb-dot"></span></button>
       <button type="button" class="de-icon-button de-icon-button--s" id="btn-tb-settings" title="设置（外观主题 / 模型 / MCP / 技能 / 智能体）" aria-label="设置"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-工具栏-ic-ide-set"/></svg></button>
       <button type="button" class="nx-account-btn" id="btn-tb-account" title="华为开发者账号 · 在线" aria-label="华为开发者账号"><span class="nx-user-avatar">C<span class="nx-user-avatar__dot"></span></span></button>
     </div>
@@ -9196,35 +9438,39 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
         <div class="nx-float-card" id="float-status-card" role="dialog" aria-label="任务态势悬浮卡" hidden>
           <div class="nx-float-card__head">
             <span>后台态势与快捷入口</span>
-            <span class="de-tag">不打断当前操作</span>
+            <span class="nx-float-card__head-acts">
+              <span class="de-tag">不打断</span>
+              <button type="button" class="nx-inline-btn" id="btn-float-read-all">全部已读</button>
+            </span>
           </div>
-          <div class="nx-float-item">
+          <div class="nx-float-item" data-float-idx="0" data-prio="0">
             <div class="nx-float-item__meta">
-              <strong>Verify-Runner · 三形态并行</strong>
+              <strong>P0 · Mate X6 底部遮挡 12vp</strong>
+              <span>CartFooter.ets:L44 · +4/-2 待审批</span>
+            </div>
+            <div class="nx-float-item__acts">
+              <button type="button" class="nx-inline-btn" data-float-action="approve" data-float-resolve="0">批准</button>
+              <button type="button" class="nx-inline-btn" data-float-action="inspect">现场</button>
+            </div>
+          </div>
+          <div class="nx-float-item" data-float-idx="1" data-prio="1">
+            <div class="nx-float-item__meta">
+              <strong>P1 · Verify-Runner 三形态并行</strong>
               <span>2 Pass / 1 Fail · 后台运行中</span>
             </div>
             <div class="nx-float-item__acts">
               <button type="button" class="nx-inline-btn" data-float-action="subagent">轨迹</button>
-              <button type="button" class="nx-inline-btn" data-float-action="stop">停止</button>
+              <button type="button" class="nx-inline-btn" data-float-action="stop" data-float-resolve="1">停止</button>
             </div>
           </div>
-          <div class="nx-float-item">
+          <div class="nx-float-item" data-float-idx="2" data-prio="2">
             <div class="nx-float-item__meta">
-              <strong>Mate X6 底部遮挡 12vp</strong>
-              <span>CartFooter.ets:L44 · +4/-2 待审</span>
-            </div>
-            <div class="nx-float-item__acts">
-              <button type="button" class="nx-inline-btn" data-float-action="diff">Diff</button>
-              <button type="button" class="nx-inline-btn" data-float-action="inspect">现场</button>
-            </div>
-          </div>
-          <div class="nx-float-item">
-            <div class="nx-float-item__meta">
-              <strong>三形态并行验证报告</strong>
+              <strong>P2 · 三形态并行验证报告</strong>
               <span>静态产物 · 本会话可追溯</span>
             </div>
             <div class="nx-float-item__acts">
               <button type="button" class="nx-inline-btn" data-float-action="artifact">预览</button>
+              <button type="button" class="nx-inline-btn" data-float-action="mark-read" data-float-resolve="2">已读</button>
             </div>
           </div>
         </div>
@@ -9354,6 +9600,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
               <button type="button" class="nx-ctx-trigger" id="btn-ctx-trigger">@ Add Contexts</button>
               <span id="ctx-chips" style="display:contents"></span>
             </div>
+            <div class="nx-composer-annot-queue" id="composer-annot-queue" hidden aria-label="待发送多模态批注队列"></div>
             <textarea class="de-composer__input" id="composer-input" rows="2" placeholder="输入 @ 添加上下文，/ 快速切换功能指令"></textarea>
             <div class="de-composer__bar">
               <div class="de-composer__bar-left">
@@ -9510,9 +9757,9 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
       <!-- 视角 2：投屏与轻量 Inspector -->
       <div class="nx-pane" id="pane-device">
         <div class="nx-pane__bar">
-          <div class="de-segmented" role="group" aria-label="投屏与 Inspector">
-            <button type="button" class="de-segmented__item" data-devview="mirror" aria-selected="false">实时投屏</button>
-            <button type="button" class="de-segmented__item" data-devview="inspector" aria-selected="true">轻量 Inspector</button>
+          <div class="de-segmented" role="group" aria-label="操作真机与拾取组件">
+            <button type="button" class="de-segmented__item" data-devview="mirror" aria-selected="false">操作真机</button>
+            <button type="button" class="de-segmented__item" data-devview="inspector" aria-selected="true">拾取组件</button>
           </div>
           <div class="de-segmented" role="group" aria-label="设备形态">
             <button type="button" class="de-segmented__item" data-form="bar" aria-selected="false">直板</button>
@@ -9524,6 +9771,9 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
             <button type="button" class="de-button de-button--primary de-button--s" id="btn-ui-hotreload">
               <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-工具栏-ic-ide-hotreload"/></svg>
               <span>Hot Reload</span>
+            </button>
+            <button type="button" class="de-icon-button de-icon-button--s nx-pin-btn" id="btn-pin-primary" aria-pressed="false" title="固定当前真机画布，切换会话或点击卡片不覆盖" aria-label="固定当前真机画布">
+              <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-pin"/></svg>
             </button>
             <button type="button" class="de-icon-button de-icon-button--s" id="btn-open-device-manager" title="设备管理" aria-label="设备管理">
               <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-设备运行"/></svg>
@@ -9599,7 +9849,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
                       <span class="nx-sim-cta">去结算</span>
                     </button>
                     <div class="nx-sim-overlap-bar" id="sim-overlap-bar">
-                      <span>⚠ 底部遮挡 12vp</span>
+                      <span style="display:inline-flex;align-items:center;gap:4px"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-warning"/></svg>底部遮挡 12vp</span>
                       <span>CartFooter:L44</span>
                     </div>
                   </div>
@@ -9888,14 +10138,21 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
             <button type="button" class="nx-art-row" data-artifact="arch" data-art-where="project" data-open-artifact="arch"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-projectstructure"/></svg><span class="nx-art-row__main"><strong>架构摘要</strong><span class="nx-art-row__meta">Markdown · 12 KB · 昨天</span></span><span class="nx-art-go">预览</span></button>
           
           <div class="nx-art-preview" id="artifact-preview-box">
+            <div class="nx-art-quote-pop" id="art-quote-pop" hidden>
+              <button type="button" class="de-button de-button--primary de-button--s" id="btn-art-quote-send">引用到对话</button>
+              <button type="button" class="de-button de-button--secondary de-button--s" id="btn-art-quote-jump">定位现场 ↗</button>
+            </div>
             <div class="nx-art-preview__head">
               <strong id="art-preview-title">三形态并行验证报告</strong>
               <span class="de-tag" id="art-preview-meta">PDF · 当前会话</span>
             </div>
             <div class="nx-art-preview__body" id="art-preview-body">直板与三折叠主链路通过；Mate X6 折叠展开态发现底部 12vp SafeArea 遮挡。</div>
             <div class="nx-art-preview__foot">
-              <span style="font-size:11px;color:var(--text-tertiary)">产物区仅展示静态快照，不抢占当前工作面板</span>
-              <button type="button" class="de-button de-button--primary de-button--s" id="btn-art-open-live">打开多形态实时矩阵 ↗</button>
+              <span style="font-size:11px;color:var(--text-tertiary)">划选正文可就地引用回对话修改</span>
+              <div style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap">
+                <button type="button" class="de-button de-button--secondary de-button--s" id="btn-art-quote-demo">引用核心结论</button>
+                <button type="button" class="de-button de-button--primary de-button--s" id="btn-art-open-live">打开多形态实时矩阵 ↗</button>
+              </div>
             </div>
           </div></div>
         </div>
@@ -10159,6 +10416,7 @@ I  Ability: foldStatus expanded</pre>
               <option value="code">对照源码 · EntryAbility.ets</option>
             </select>
             <div class="nx-bar-right">
+              <button type="button" class="de-icon-button de-icon-button--s nx-pin-btn" id="btn-pin-secondary" aria-pressed="false" title="固定副分屏" aria-label="固定副分屏"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-pin"/></svg></button>
               <button type="button" class="de-icon-button de-icon-button--s" id="btn-close-split" title="关闭副分屏" aria-label="关闭副分屏"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-project-close"/></svg></button>
             </div>
           </div>
@@ -10204,7 +10462,7 @@ I  Ability: foldStatus expanded</pre>
       <div class="de-stripe__group nx-stripe-bottom">
         <button type="button" class="de-icon-button de-icon-button--m" id="btn-toggle-split" aria-pressed="false" data-tip="左右双分屏" data-tip-sub="Alt+点击工具可直达副屏" aria-label="左右双分屏"><svg class="de-svg-icon" aria-hidden="true"><use href="#hm-工具栏-ic-ide-layout"/></svg></button>
         <button type="button" class="de-icon-button de-icon-button--m" id="btn-toggle-drawer" aria-pressed="false" data-tip="底部工具抽屉" data-tip-sub="终端 / 日志 / Problems" aria-label="底部工具抽屉"><svg class="de-svg-icon" aria-hidden="true"><use href="#hm-调优-ic-ide-layout-down"/></svg></button>
-        <button type="button" class="de-icon-button de-icon-button--m" id="btn-open-ide" data-tip="打开完整 IDE" data-tip-sub="独立窗口跳出" aria-label="打开 IDE"><span class="nx-ide-glyph" aria-hidden="true">IDE</span></button>
+        <button type="button" class="de-icon-button de-icon-button--m" id="btn-open-ide" data-tip="双屏弹出独立 IDE" data-tip-sub="外接副屏窗口 · 顶栏可同窗切换" aria-label="双屏弹出独立 IDE"><svg class="de-svg-icon" aria-hidden="true"><use href="#nu-general-externallink"/></svg></button>
       </div>
     </nav>
       </div><!-- /.nx-ide-subcard__body -->
@@ -10249,6 +10507,8 @@ I  Ability: foldStatus expanded</pre>
       <div class="nx-ide-full__editor-col">
         <div class="nx-pane__bar">
           <span id="ide-full-crumb" style="font-size:12px;color:var(--text-secondary)">Healthy_life › entry › CartFooter.ets</span>
+          <span class="de-tag de-tag--brand" style="margin-left:6px">完整 IDE 工作台 · 断点调试 / 全量重构</span>
+          <span class="nx-ide-sync-pill" id="ide-sync-badge" hidden><span class="nx-ide-sync-dot"></span><span>已同步 · 独立副屏 IDE</span></span>
           <div class="nx-bar-right">
             <button type="button" class="de-button de-button--secondary de-button--s" id="btn-ide-drawer-toggle">底栏工具</button>
             <button type="button" class="de-button de-button--secondary de-button--s" id="btn-ide-popout">独立窗口弹出 ↗</button>
@@ -10285,6 +10545,16 @@ cindy@deveco Healthy_life % </pre>
         </div>
       </aside>
     </div>
+    <footer class="de-statusbar nx-ide-full__statusbar" id="ide-full-statusbar">
+      <span id="ide-full-branch-label">feat/cart-checkout</span>
+      <span class="de-crumb" id="ide-full-foot-crumb">Healthy_life › entry › src › main › ets › <strong>CartFooter.ets</strong></span>
+      <span class="de-statusbar__group">
+        <span class="de-lsp-pill"><span class="de-lsp-pill__dot"></span>LSP Service</span>
+        <span class="nx-status-extra">UTF-8</span>
+        <span class="nx-status-api">API 22</span>
+        <span class="nx-status-extra">断点调试就绪</span>
+      </span>
+    </footer>
   </div>
 </section>
 
@@ -10524,7 +10794,7 @@ cindy@deveco Healthy_life % </pre>
         '<details class="de-unit-thinking"><summary>' + svgIcon('hm-ic-ide-arrow', 'de-svg-icon de-svg-icon--s de-unit-thinking__arrow') + '<span class="de-unit-thinking__summary">Deep Thinking · 已读取 HDesign 2.0 间距约束与折展态避让规范 (12s)</span></summary><div class="de-unit-thinking__body">仅修改 CartFooter 内部安全区避让逻辑，保持现有价格计算与订单回调接口不变，避免全量重写破坏已有测试。</div></details>',
         '<div class="nx-template-card"><div class="nx-template-card__head"><span>为 AI 设计的边界勾选（确定上下文）</span><span class="de-tag de-tag--brand">无需打字补充</span></div><div class="de-chip-row"><button type="button" class="de-chip nx-tpl-chip" aria-pressed="true">仅增量改 CartFooter</button><button type="button" class="de-chip nx-tpl-chip" aria-pressed="true">白名单 Hot Reload 生效</button><button type="button" class="de-chip nx-tpl-chip" aria-pressed="true">追加三形态后台验证</button><button type="button" class="de-chip nx-tpl-chip" aria-pressed="false">跳过历史依赖升级</button></div></div>',
         '<div class="de-unit-prose"><p>已完成初版重构并保留原数据结构，仅局部调整了 <a class="de-file-link" data-jump-tab="pane-code" data-jump-line="44">CartFooter.ets:44</a> 的按钮宽度与底部安全区。</p><p>你可以在右侧代码区点击任意行加批注，或在 <strong>设备与验证 · 轻量 Inspector</strong> 选中组件发给我做增量微调。</p></div>',
-        '<div class="nx-diff-row"><span><strong>1 个文件待确认</strong> · <span class="de-diff-changes"><span class="de-diff-changes__add">+4</span> <span class="de-diff-changes__del">-2</span></span></span><div style="display:flex;gap:6px"><button type="button" class="de-button de-button--secondary de-button--s" id="btn-diff-reject">拒绝</button><button type="button" class="de-button de-button--primary de-button--s" id="btn-diff-accept">接纳改动</button></div></div>',
+        '<div class="nx-diff-row"><span><strong>1 个文件待确认</strong> · <span class="de-diff-changes"><span class="de-diff-changes__add">+4</span> <span class="de-diff-changes__del">-2</span></span></span><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="nx-inline-btn" data-checkpoint-revert="s1" title="无损回退至本轮修改前快照">' + svgIcon('nu-general-undo') + ' 回退到此轮前</button><button type="button" class="de-button de-button--secondary de-button--s" id="btn-diff-reject">拒绝</button><button type="button" class="de-button de-button--primary de-button--s" id="btn-diff-accept">接纳改动</button></div></div>',
         '<div class="de-next-actions"><button type="button" class="de-next-action" data-switch-tab="pane-device" data-switch-sub="inspector">打开投屏 &amp; Inspector</button><button type="button" class="de-next-action" data-switch-tab="pane-device" data-switch-sub="verify">查看三形态并行验证</button><button type="button" class="de-next-action" data-switch-tab="pane-perf" data-switch-sub="build">检查构建耗时</button></div>'
       ].join('')
     },
@@ -10895,8 +11165,8 @@ cindy@deveco Healthy_life % </pre>
     var hint = document.getElementById('device-mode-hint');
     if (hint) {
       hint.textContent = m === 'mirror'
-        ? '实时投屏：Live Mirror 镜像预览，Hot Reload 直接生效且保留当前三级页状态。'
-        : '轻量 Inspector：点选画面节点高亮源码，局部改写不触发全量重构。';
+        ? '操作真机：支持正常滑动预览；按住 Option 可瞬时拾取组件，Hot Reload 保留三级页状态。'
+        : '拾取组件：点选画面节点加入批注队列，局部改写不触发全量重构。';
     }
   }
 
@@ -11149,7 +11419,7 @@ cindy@deveco Healthy_life % </pre>
     switchRightTab(s.tab, s.sub);
   }
   loadSession('empty');
-  switchRightTab('pane-subagent');
+  setRightVisible(false);
 
   // 顶栏左右布局显隐按钮 & 深浅主题切换
   btnToggleLeft.addEventListener('click', function(){
@@ -11726,17 +11996,19 @@ cindy@deveco Healthy_life % </pre>
     var del = e.target.closest('[data-qdel]');
     if (!del) return;
     annotQueue.splice(parseInt(del.getAttribute('data-qdel'), 10), 1);
-    renderAnnotQueue();
+    if (typeof window.nxRenderUnifiedAnnotQueue === 'function') window.nxRenderUnifiedAnnotQueue();
+    else renderAnnotQueue();
   });
   document.getElementById('btn-add-annot').addEventListener('click', function(){
     if (annotQueue.length > 0) {
       annotQueue.forEach(function(it){
-        addContextChip('@' + it.file + ':L' + it.line + (it.note ? ' (' + it.note.slice(0, 10) + ')' : ''));
+        addContextChip('@' + (it.target || (it.file + ':L' + it.line)) + (it.note ? ' (' + it.note.slice(0, 10) + ')' : ''));
       });
       var n = annotQueue.length;
       annotQueue = [];
-      renderAnnotQueue();
-      showToast('已将队列中的 ' + n + ' 条代码批注批量送入 AI 对话');
+      if (typeof window.nxRenderUnifiedAnnotQueue === 'function') window.nxRenderUnifiedAnnotQueue();
+      else renderAnnotQueue();
+      showToast('已将队列中的 ' + n + ' 条批注批量送入 AI 对话');
     } else {
       var note = (document.getElementById('annot-input').value || '').trim();
       addContextChip('@' + activeCodeFile + ':L' + activeCodeLine + (note ? ' (' + note.slice(0, 12) + '…)' : ''));
@@ -13236,8 +13508,8 @@ cindy@deveco Healthy_life % </pre>
     // Update #btn-open-ide tooltip copy to reflect secondary dual-screen role
     var btnOpenIdeEl = document.getElementById('btn-open-ide');
     if (btnOpenIdeEl) {
-      btnOpenIdeEl.setAttribute('data-tip', '在新窗口打开 IDE');
-      btnOpenIdeEl.setAttribute('data-tip-sub', '双屏独立窗口 · 顶栏可同窗切换');
+      btnOpenIdeEl.setAttribute('data-tip', '双屏弹出独立 IDE');
+      btnOpenIdeEl.setAttribute('data-tip-sub', '外接副屏窗口 · 顶栏可同窗切换');
     }
 
     // Cmd+K Command Palette
@@ -13730,6 +14002,577 @@ cindy@deveco Healthy_life % </pre>
         btnHotReloadMain.click();
       }
     } catch (e71) {}
+  })();
+
+  /* NX80_LIGHTWEIGHT_V2_JS */
+  (function initNx80LightweightV2() {
+    var floatWrap = document.getElementById('float-status-wrap');
+    var floatCard = document.getElementById('float-status-card');
+    var floatPill = document.getElementById('btn-float-card');
+    var floatSummary = document.getElementById('float-card-summary');
+    var floatDot = document.getElementById('float-card-dot');
+    var primarySlot = document.getElementById('right-primary-slot');
+    var secondarySlot = document.getElementById('right-secondary-slot');
+    var btnPinPrimary = document.getElementById('btn-pin-primary');
+    var btnPinSecondary = document.getElementById('btn-pin-secondary');
+    var scopeRight = document.querySelector('#nx-scope-bar .nx-scope-bar__right');
+    var compAnnotQueue = document.getElementById('composer-annot-queue');
+    var ideSyncBadge = document.getElementById('ide-sync-badge');
+    var ideFootBranch = document.getElementById('ide-full-branch-label');
+    var ideFootCrumb = document.getElementById('ide-full-foot-crumb');
+    var btnOpenIde2 = document.getElementById('btn-open-ide');
+    var btnIdePopout2 = document.getElementById('btn-ide-popout');
+    var btnIdeBackCode2 = document.getElementById('btn-ide-back-code');
+    var appShell2 = document.querySelector('.nx-app');
+
+    // === 1. Canvas-on-Demand & Rail Idle State ===
+    var hasRightDeepLink = false;
+    try {
+      var qsInit = new URLSearchParams(window.location.search);
+      hasRightDeepLink = !!(qsInit.get('pane') || qsInit.get('split') === '1' || qsInit.get('drawer') === '1' || qsInit.get('dual') === '1' || qsInit.get('ext') === '1' || qsInit.get('mode') === 'ide');
+    } catch (eInit) {}
+
+    function syncRailIdleState() {
+      var isWelcome = !!(centerPanel && centerPanel.classList.contains('is-welcome'));
+      rtoolBtns.forEach(function(b){
+        var pid = b.getAttribute('data-rtool');
+        var hasData = !isWelcome || (pid === lastRightPane && rightExpanded);
+        b.classList.toggle('nx-rtool-idle', !hasData);
+      });
+    }
+
+    // === 2. Top-Right Float Card Priority, Quick Actions & Auto-Dismiss ===
+    var floatResolved = { '0': false, '1': false, '2': false };
+    var floatDismissed = false;
+    var floatDismissTimer = null;
+
+    function syncFloatVisibility() {
+      var isWelcome = !!(centerPanel && centerPanel.classList.contains('is-welcome'));
+      var hideFloat = isWelcome || floatDismissed;
+      if (floatWrap) floatWrap.hidden = hideFloat;
+      if (centerPanel) centerPanel.classList.toggle('is-float-hidden', hideFloat);
+    }
+
+    function updateFloatSummaryState() {
+      var pending = Object.keys(floatResolved).filter(function(k){ return !floatResolved[k]; });
+      document.querySelectorAll('#float-status-card [data-float-idx]').forEach(function(row){
+        var idx = row.getAttribute('data-float-idx');
+        row.classList.toggle('is-resolved', !!floatResolved[idx]);
+      });
+      if (pending.length === 0) {
+        if (floatDot) floatDot.setAttribute('data-tone', 'ok');
+        if (floatSummary) floatSummary.textContent = '后台全部就绪';
+        if (floatCard) floatCard.hidden = true;
+        if (floatPill) floatPill.setAttribute('aria-expanded', 'false');
+        clearTimeout(floatDismissTimer);
+        floatDismissTimer = setTimeout(function(){
+          if (floatWrap) floatWrap.classList.add('is-dismissed');
+          setTimeout(function(){
+            floatDismissed = true;
+            syncFloatVisibility();
+          }, 300);
+        }, 3000);
+        return;
+      }
+      clearTimeout(floatDismissTimer);
+      floatDismissed = false;
+      if (floatWrap) floatWrap.classList.remove('is-dismissed');
+      syncFloatVisibility();
+      if (!floatResolved['0']) {
+        if (floatDot) floatDot.setAttribute('data-tone', 'err');
+        if (floatSummary) floatSummary.textContent = 'P0 · 遮挡 12vp 待审批 (+' + (pending.length - 1) + ')';
+      } else if (!floatResolved['1']) {
+        if (floatDot) floatDot.setAttribute('data-tone', 'warn');
+        if (floatSummary) floatSummary.textContent = 'P1 · Verify-Runner 运行中 (+' + (pending.length - 1) + ')';
+      } else {
+        if (floatDot) floatDot.setAttribute('data-tone', 'ok');
+        if (floatSummary) floatSummary.textContent = 'P2 · 验证报告已就绪';
+      }
+    }
+
+    window.resetFloatCardDemo = function() {
+      clearTimeout(floatDismissTimer);
+      floatResolved = { '0': false, '1': false, '2': false };
+      floatDismissed = false;
+      if (floatWrap) floatWrap.classList.remove('is-dismissed');
+      updateFloatSummaryState();
+      showToast('已恢复右上角态势浮卡演示');
+    };
+
+    document.querySelectorAll('#float-status-card [data-float-resolve]').forEach(function(btn){
+      btn.addEventListener('click', function(e){
+        e.stopImmediatePropagation();
+        var idx = btn.getAttribute('data-float-resolve');
+        var act = btn.getAttribute('data-float-action');
+        floatResolved[idx] = true;
+        if (act === 'approve') {
+          var hrBtn = document.getElementById('btn-ui-hotreload');
+          if (hrBtn) hrBtn.click();
+          showToast('已批准局部安全区避让补丁并触发热更新');
+        } else if (act === 'stop') {
+          showToast('已停止 Verify-Runner 后台任务');
+        } else {
+          showToast('已标记该通知为已读');
+        }
+        updateFloatSummaryState();
+      }, true);
+    });
+    var btnFloatReadAll = document.getElementById('btn-float-read-all');
+    if (btnFloatReadAll) {
+      btnFloatReadAll.addEventListener('click', function(e){
+        e.stopPropagation();
+        floatResolved = { '0': true, '1': true, '2': true };
+        updateFloatSummaryState();
+        showToast('已处理全部态势，3 秒后自动隐身归还专注区');
+      });
+    }
+
+    // === 3. Pinning (Primary & Secondary) + Non-Disruptive Linked Results + Split Slot Rules ===
+    var primaryPinned = false;
+    var secondaryPinned = false;
+    var scopeGuidanceBtn = null;
+
+    function clearScopeGuidance() {
+      if (scopeGuidanceBtn && scopeGuidanceBtn.parentElement) {
+        scopeGuidanceBtn.parentElement.removeChild(scopeGuidanceBtn);
+      }
+      scopeGuidanceBtn = null;
+    }
+
+    function syncPinUi() {
+      if (primarySlot) primarySlot.classList.toggle('is-pinned', primaryPinned);
+      if (secondarySlot) secondarySlot.classList.toggle('is-pinned', secondaryPinned);
+      if (btnPinPrimary) btnPinPrimary.setAttribute('aria-pressed', primaryPinned ? 'true' : 'false');
+      if (btnPinSecondary) btnPinSecondary.setAttribute('aria-pressed', secondaryPinned ? 'true' : 'false');
+      if (!primaryPinned) clearScopeGuidance();
+    }
+
+    if (btnPinPrimary) {
+      btnPinPrimary.addEventListener('click', function(){
+        primaryPinned = !primaryPinned;
+        syncPinUi();
+        showToast(primaryPinned ? '已固定当前真机画布：切会话与点击卡片不会覆盖' : '已取消固定真机画布');
+      });
+    }
+    if (btnPinSecondary) {
+      btnPinSecondary.addEventListener('click', function(){
+        secondaryPinned = !secondaryPinned;
+        syncPinUi();
+        showToast(secondaryPinned ? '已固定副分屏对照槽' : '已取消固定副分屏');
+      });
+    }
+
+    if (typeof window.openLinkedResult === 'function') {
+      var prevOpenLinkedV2 = window.openLinkedResult;
+      window.openLinkedResult = function(cfg) {
+        if (!cfg) return;
+        clearScopeGuidance();
+        var pinnedLockActive = primaryPinned && lastRightPane === 'pane-device' && cfg.pane && cfg.pane !== 'pane-device' && !cfg.forcePrimary;
+        if (pinnedLockActive) {
+          if (window.innerWidth >= 1200 && !secondaryPinned && typeof window.openSecondarySplit === 'function') {
+            window.openSecondarySplit(cfg.pane);
+            showToast('真机已固定，已在右分屏打开「' + (cfg.pane === 'pane-code' ? '源码' : '关联结果') + '」');
+            return;
+          }
+          if (scopeRight) {
+            scopeGuidanceBtn = document.createElement('button');
+            scopeGuidanceBtn.type = 'button';
+            scopeGuidanceBtn.className = 'nx-inline-btn';
+            scopeGuidanceBtn.textContent = '真机已固定 · 临时查看结果 →';
+            scopeGuidanceBtn.addEventListener('click', function(){
+              primaryPinned = false;
+              syncPinUi();
+              prevOpenLinkedV2(Object.assign({}, cfg, { forcePrimary: true }));
+            });
+            scopeRight.insertBefore(scopeGuidanceBtn, scopeRight.firstChild);
+          }
+          showToast('真机已固定保护现场 · 可点击顶部引导条临时查看');
+          return;
+        }
+        prevOpenLinkedV2(cfg);
+      };
+    }
+
+    // Override right rail click when dual split is open: replace secondary (right comparison) slot by default
+    rtoolBtns.forEach(function(btn){
+      btn.addEventListener('click', function(e){
+        if (e.altKey || e.metaKey) return;
+        var pid = btn.getAttribute('data-rtool');
+        var splitOpen = secondarySlot && !secondarySlot.hidden;
+        if (splitOpen && pid && pid !== lastRightPane && ['pane-device', 'pane-verify', 'pane-diff', 'pane-code'].indexOf(pid) !== -1) {
+          if (!secondaryPinned && typeof window.openSecondarySplit === 'function') {
+            e.stopImmediatePropagation();
+            window.openSecondarySplit(pid);
+            showToast('双分屏已占满：已在右侧对照槽切换视图');
+            return;
+          } else if (secondaryPinned && primaryPinned) {
+            e.stopImmediatePropagation();
+            showToast('双槽均已固定 · 按住 Option 点击可替换右槽，或先取消固定');
+            return;
+          }
+        }
+        syncRailIdleState();
+      }, true);
+    });
+
+    // === 4. Unified Multi-Modal Annotation Queue in Composer ===
+    var editingAnnotIdx = -1;
+    function renderUnifiedAnnotQueue() {
+      if (typeof renderAnnotQueue === 'function') renderAnnotQueue();
+      if (!compAnnotQueue) return;
+      compAnnotQueue.hidden = annotQueue.length === 0;
+      if (annotQueue.length === 0) {
+        compAnnotQueue.innerHTML = '';
+        return;
+      }
+      var listHtml = annotQueue.map(function(it, idx){
+        var isUi = it.kind === 'ui';
+        var kindTag = isUi ? '⊡ UI' : '{ }';
+        var target = it.target || (it.file + ':L' + it.line);
+        var summary = target + (it.note ? ' · ' + it.note : '');
+        return '<span class="nx-annot-chip" data-kind="' + (isUi ? 'ui' : 'code') + '">' +
+          '<span class="nx-annot-chip__kind">' + kindTag + '</span>' +
+          '<span class="nx-annot-chip__label" data-qedit="' + idx + '" title="点击编辑批注：' + summary.replace(/"/g, '&quot;') + '">' + summary.replace(/</g, '&lt;') + '</span>' +
+          '<button type="button" class="nx-annot-chip__btn" data-qup="' + idx + '" title="上移顺序" aria-label="上移">↑</button>' +
+          '<button type="button" class="nx-annot-chip__btn" data-qdown="' + idx + '" title="下移顺序" aria-label="下移">↓</button>' +
+          '<button type="button" class="nx-annot-chip__btn" data-qrm="' + idx + '" title="删除批注" aria-label="删除">×</button>' +
+        '</span>';
+      }).join('');
+      var editHtml = '';
+      if (editingAnnotIdx >= 0 && annotQueue[editingAnnotIdx]) {
+        var cur = annotQueue[editingAnnotIdx];
+        editHtml = '<div class="nx-annot-inline-edit"><input type="text" id="annot-inline-input" value="' + (cur.note || '').replace(/"/g, '&quot;') + '" placeholder="输入修改说明后回车确认..."><button type="button" class="de-button de-button--primary de-button--s" id="btn-annot-inline-save">保存</button></div>';
+      }
+      compAnnotQueue.innerHTML = listHtml + editHtml;
+      var inlineInput = document.getElementById('annot-inline-input');
+      var inlineSave = document.getElementById('btn-annot-inline-save');
+      if (inlineInput) {
+        inlineInput.focus();
+        inlineInput.addEventListener('keydown', function(ev){
+          if (ev.key === 'Enter') {
+            ev.preventDefault();
+            annotQueue[editingAnnotIdx].note = inlineInput.value.trim();
+            editingAnnotIdx = -1;
+            renderUnifiedAnnotQueue();
+          } else if (ev.key === 'Escape') {
+            editingAnnotIdx = -1;
+            renderUnifiedAnnotQueue();
+          }
+        });
+      }
+      if (inlineSave) {
+        inlineSave.addEventListener('click', function(){
+          if (inlineInput && annotQueue[editingAnnotIdx]) annotQueue[editingAnnotIdx].note = inlineInput.value.trim();
+          editingAnnotIdx = -1;
+          renderUnifiedAnnotQueue();
+        });
+      }
+    }
+    window.nxRenderUnifiedAnnotQueue = renderUnifiedAnnotQueue;
+
+    if (compAnnotQueue) {
+      compAnnotQueue.addEventListener('click', function(e){
+        var rm = e.target.closest('[data-qrm]');
+        if (rm) {
+          var i = parseInt(rm.getAttribute('data-qrm'), 10);
+          annotQueue.splice(i, 1);
+          if (editingAnnotIdx === i) editingAnnotIdx = -1;
+          renderUnifiedAnnotQueue();
+          return;
+        }
+        var up = e.target.closest('[data-qup]');
+        if (up) {
+          var ui = parseInt(up.getAttribute('data-qup'), 10);
+          if (ui > 0) {
+            var tmp = annotQueue[ui - 1]; annotQueue[ui - 1] = annotQueue[ui]; annotQueue[ui] = tmp;
+            renderUnifiedAnnotQueue();
+          }
+          return;
+        }
+        var dn = e.target.closest('[data-qdown]');
+        if (dn) {
+          var di = parseInt(dn.getAttribute('data-qdown'), 10);
+          if (di < annotQueue.length - 1) {
+            var tmp2 = annotQueue[di + 1]; annotQueue[di + 1] = annotQueue[di]; annotQueue[di] = tmp2;
+            renderUnifiedAnnotQueue();
+          }
+          return;
+        }
+        var ed = e.target.closest('[data-qedit]');
+        if (ed) {
+          editingAnnotIdx = parseInt(ed.getAttribute('data-qedit'), 10);
+          renderUnifiedAnnotQueue();
+        }
+      });
+    }
+
+    var btnQueueAnnot2 = document.getElementById('btn-queue-annot');
+    if (btnQueueAnnot2) {
+      btnQueueAnnot2.addEventListener('click', function(){
+        setTimeout(function(){
+          if (annotQueue.length) annotQueue[annotQueue.length - 1].kind = 'code';
+          renderUnifiedAnnotQueue();
+        }, 0);
+      });
+    }
+    var btnInspSend2 = document.getElementById('btn-insp-send');
+    if (btnInspSend2) {
+      btnInspSend2.addEventListener('click', function(e){
+        e.stopImmediatePropagation();
+        var meta = (typeof nodeMeta !== 'undefined' && nodeMeta[activeNode]) ? nodeMeta[activeNode] : { title: 'Button#CheckoutBtn', file: 'CartFooter.ets', line: 44 };
+        annotQueue.push({ kind: 'ui', target: meta.title, file: meta.file, line: meta.line, note: '避让底部 12vp 安全区' });
+        renderUnifiedAnnotQueue();
+        showToast('已将组件 ' + meta.title + ' 加入输入区批注队列');
+        if (composerInput) composerInput.focus();
+      }, true);
+    }
+
+    // Option/Alt hold instant pick in 操作真机 mode
+    var altPicking = false;
+    window.addEventListener('keydown', function(e){
+      if (e.key === 'Alt' && !altPicking) {
+        var scr = document.getElementById('sim-screen');
+        var hint = document.getElementById('device-mode-hint');
+        if (scr && scr.getAttribute('data-inspect') === 'false') {
+          altPicking = true;
+          scr.setAttribute('data-inspect', 'true');
+          if (hint) hint.textContent = '按住 Option 瞬时拾取中 · 点击组件加入批注队列，松手恢复操作';
+        }
+      }
+    });
+    window.addEventListener('keyup', function(e){
+      if (e.key === 'Alt' && altPicking) {
+        altPicking = false;
+        var scr = document.getElementById('sim-screen');
+        var hint = document.getElementById('device-mode-hint');
+        if (scr) scr.setAttribute('data-inspect', 'false');
+        if (hint) hint.textContent = '操作真机：支持正常滑动预览；按住 Option 可瞬时拾取组件，Hot Reload 保留三级页状态。';
+      }
+    });
+
+    // === 5. Checkpoint Rollback & Rule Memory Proposal ===
+    var btnHotReloadV2 = document.getElementById('btn-ui-hotreload');
+    if (btnHotReloadV2) {
+      btnHotReloadV2.addEventListener('click', function(){
+        if (feed && !feed.hidden && !feed.querySelector('[data-rule-saved]')) {
+          var ruleCard = document.createElement('div');
+          ruleCard.className = 'nx-rule-banner';
+          ruleCard.setAttribute('data-rule-saved', 'pending');
+          ruleCard.innerHTML = '<span>已通过 Hot Reload 消除 12vp 遮挡，是否沉淀为本项目 ArkUI 安全区规则记忆？</span><button type="button" class="de-button de-button--secondary de-button--s" id="btn-save-arkui-rule">沉淀到项目规则</button>';
+          feed.appendChild(ruleCard);
+          feed.scrollTop = feed.scrollHeight;
+          var saveBtn = document.getElementById('btn-save-arkui-rule');
+          if (saveBtn) {
+            saveBtn.addEventListener('click', function(){
+              ruleCard.setAttribute('data-rule-saved', 'done');
+              saveBtn.textContent = '已沉淀至项目规则';
+              saveBtn.disabled = true;
+              showToast('已沉淀 SafeArea 规则至项目记忆，后续生成代码自动遵守');
+            });
+          }
+        }
+      });
+    }
+    if (feed) {
+      feed.addEventListener('click', function(e){
+        var ck = e.target.closest('[data-checkpoint-revert]');
+        if (!ck) return;
+        simFixed = false;
+        if (typeof setDeviceForm === 'function') setDeviceForm('fold');
+        if (typeof updateInspectorMeta === 'function') updateInspectorMeta('CheckoutBtn');
+        diffHunks.forEach(function(h){ h.accepted = false; });
+        renderDiffPane();
+        showToast('已无损回退至本轮修改前快照 (Checkpoint)');
+      });
+    }
+
+    // === 6. Artifacts Text Selection Quote Micro-Interaction ===
+    var artBody = document.getElementById('art-preview-body');
+    var artPop = document.getElementById('art-quote-pop');
+    var btnArtQuoteSend = document.getElementById('btn-art-quote-send');
+    var btnArtQuoteJump = document.getElementById('btn-art-quote-jump');
+    var btnArtQuoteDemo = document.getElementById('btn-art-quote-demo');
+    var selectedArtText = '';
+
+    function sendArtQuoteToComposer(quoteText) {
+      var q = (quoteText || 'Mate X6 折叠展开态底部 12vp SafeArea 遮挡').trim().slice(0, 34);
+      addContextChip('@验证报告: "' + q + '"');
+      if (artPop) artPop.hidden = true;
+      showToast('已引用报告片段至对话上下文');
+      if (composerInput) composerInput.focus();
+    }
+    if (artBody && artPop) {
+      artBody.addEventListener('mouseup', function(){
+        var sel = window.getSelection ? String(window.getSelection()).trim() : '';
+        if (sel.length >= 3) {
+          selectedArtText = sel;
+          artPop.style.top = '34px';
+          artPop.style.right = '14px';
+          artPop.hidden = false;
+        } else {
+          artPop.hidden = true;
+        }
+      });
+    }
+    if (btnArtQuoteSend) btnArtQuoteSend.addEventListener('click', function(){ sendArtQuoteToComposer(selectedArtText); });
+    if (btnArtQuoteDemo) btnArtQuoteDemo.addEventListener('click', function(){ sendArtQuoteToComposer('Mate X6 折叠展开态发现底部 12vp SafeArea 遮挡'); });
+    if (btnArtQuoteJump) btnArtQuoteJump.addEventListener('click', function(){
+      if (artPop) artPop.hidden = true;
+      var btnLive = document.getElementById('btn-art-open-live');
+      if (btnLive) btnLive.click();
+    });
+
+    // === 7. Unified Search (#btn-side-search -> Cmd+K with sessions) & IDE Sync / Handoff ===
+    if (typeof CMDK_ITEMS !== 'undefined') {
+      CMDK_ITEMS.push(
+        { id: 'sess-s1', title: '会话：购物车结算重构 · 批注与 UI 局部修改', kbd: 'Session', run: function(){ loadSession('s1'); } },
+        { id: 'sess-s3', title: '会话：直板 / 折叠 / 双折叠后台并行自验证', kbd: 'Session', run: function(){ loadSession('s3'); } },
+        { id: 'sess-s4', title: '会话：冷启动端到端性能调优闭环', kbd: 'Session', run: function(){ loadSession('s4'); } },
+        { id: 'float-reset', title: '恢复右上角态势浮卡演示', kbd: 'Demo', run: function(){ window.resetFloatCardDemo(); } }
+      );
+    }
+    var btnSideSearch2 = document.getElementById('btn-side-search');
+    if (btnSideSearch2) {
+      btnSideSearch2.addEventListener('click', function(e){
+        e.stopImmediatePropagation();
+        if (typeof window.setCmdkOpen === 'function') window.setCmdkOpen(true);
+      }, true);
+    }
+
+    var popoutActive = false;
+    function togglePopoutSync(fromIdeBtn) {
+      popoutActive = !popoutActive;
+      if (btnOpenIde2) {
+        btnOpenIde2.setAttribute('data-popout-active', popoutActive ? 'true' : 'false');
+        btnOpenIde2.setAttribute('data-tip', popoutActive ? '已连独立副屏 IDE' : '双屏弹出独立 IDE');
+        btnOpenIde2.setAttribute('data-tip-sub', popoutActive ? '● 已同步主窗会话 · 点击断开' : '外接副屏窗口 · 顶栏可同窗切换');
+      }
+      if (ideSyncBadge) ideSyncBadge.hidden = !popoutActive;
+      showToast(popoutActive
+        ? '已弹出独立副屏 IDE 窗口（● 与主窗会话实时同步）'
+        : '独立 IDE 窗口已关闭，可在顶栏 [Code | IDE] 随时同窗切回');
+      if (fromIdeBtn && popoutActive) {
+        if (ideFootBranch) ideFootBranch.textContent = currentBranch;
+      }
+    }
+    if (btnOpenIde2) {
+      btnOpenIde2.addEventListener('click', function(e){
+        e.stopImmediatePropagation();
+        togglePopoutSync(true);
+      }, true);
+    }
+    if (btnIdePopout2) {
+      btnIdePopout2.addEventListener('click', function(e){
+        e.stopImmediatePropagation();
+        togglePopoutSync(true);
+      }, true);
+    }
+
+    var lastIdeProblemTarget = null;
+    var ideDrawerBody2 = document.getElementById('ide-full-drawer-body');
+    if (ideDrawerBody2) {
+      ideDrawerBody2.addEventListener('click', function(e){
+        var row = e.target.closest('[data-ide-prob]');
+        if (!row) return;
+        lastIdeProblemTarget = {
+          file: row.getAttribute('data-ide-prob') || 'CartFooter.ets',
+          line: parseInt(row.getAttribute('data-ide-pline') || '44', 10)
+        };
+      });
+    }
+    if (btnIdeBackCode2) {
+      btnIdeBackCode2.addEventListener('click', function(){
+        setTimeout(function(){
+          if (lastIdeProblemTarget && typeof window.openLinkedResult === 'function') {
+            window.openLinkedResult({ pane: 'pane-code', file: lastIdeProblemTarget.file, line: lastIdeProblemTarget.line });
+            lastIdeProblemTarget = null;
+          }
+          if (composerInput) composerInput.focus();
+        }, 40);
+      });
+    }
+
+    // === 8. Hook loadSession & sendPrompt for Canvas-on-Demand, Annot Queue & Custom Ext Permission Card ===
+    var prevLoadSessionV2 = loadSession;
+    loadSession = function(key, opts) {
+      prevLoadSessionV2(key, opts);
+      if (key === 'empty') {
+        setRightVisible(false);
+        syncFloatVisibility();
+      } else {
+        updateFloatSummaryState();
+        if (!rightExpanded) setRightVisible(true, (sessions[key] && sessions[key].tab) || 'pane-code');
+      }
+      syncRailIdleState();
+      if (ideFootBranch) ideFootBranch.textContent = currentBranch;
+    };
+
+    var prevSendPromptV2 = sendPrompt;
+    sendPrompt = function() {
+      var rawVal = composerInput ? (composerInput.value || '').trim() : '';
+      if (annotQueue.length > 0) {
+        annotQueue.forEach(function(it){
+          var prefix = it.kind === 'ui' ? '⊡ ' : '';
+          addContextChip(prefix + (it.target || (it.file + ':L' + it.line)) + (it.note ? ' (' + it.note.slice(0, 14) + ')' : ''));
+        });
+        annotQueue = [];
+        editingAnnotIdx = -1;
+        renderUnifiedAnnotQueue();
+      }
+      prevSendPromptV2();
+      if (!rightExpanded) setRightVisible(true, lastRightPane || 'pane-code');
+      syncFloatVisibility();
+      syncRailIdleState();
+
+      if (rawVal.indexOf('/skill') !== -1 || rawVal.indexOf('检查器') !== -1 || rawVal.indexOf('自定义') !== -1) {
+        var perm = document.createElement('div');
+        perm.className = 'nx-perm-card';
+        perm.innerHTML =
+          '<div class="nx-perm-card__head"><strong>自定义面板权限预览确认卡</strong><span class="de-tag de-tag--brand">仅只读检查</span></div>' +
+          '<ul class="nx-perm-card__list">' +
+            '<li>读取权限声明与 module.json5 reason 字段（只读，不自动修改源码）</li>' +
+            '<li>调用 Code Linter / SafeArea CLI 规则校验（作用域：当前工程）</li>' +
+            '<li>默认先收纳至右轨「更多」，需手动点击图钉固定（右轨固定上限 2 个）</li>' +
+          '</ul>' +
+          '<div style="display:flex;gap:8px;justify-content:flex-end">' +
+            '<button type="button" class="de-button de-button--primary de-button--s" data-perm-create>试跑并创建面板</button>' +
+          '</div>';
+        feed.appendChild(perm);
+        feed.scrollTop = feed.scrollHeight;
+        var createBtn = perm.querySelector('[data-perm-create]');
+        if (createBtn) {
+          createBtn.addEventListener('click', function(){
+            createBtn.textContent = '已创建并预览';
+            createBtn.disabled = true;
+            switchRightTab('pane-custom-ext');
+            showToast('已创建自定义检查面板（已收纳至「更多」，可手动固定至右轨）');
+          });
+        }
+      }
+    };
+
+    var origSyncBranchV2 = syncBranchLabels;
+    syncBranchLabels = function() {
+      origSyncBranchV2();
+      if (ideFootBranch) ideFootBranch.textContent = currentBranch;
+    };
+
+    if (typeof selectCodeFile === 'function') {
+      var origSelectFileV2 = selectCodeFile;
+      selectCodeFile = function(fileName, shouldToast) {
+        origSelectFileV2(fileName, shouldToast);
+        if (ideFootCrumb) ideFootCrumb.innerHTML = currentProjectName() + ' › entry › src › main › ets › <strong>' + fileName + '</strong>';
+      };
+    }
+
+    // Apply initial lightweight Canvas-on-Demand state unless URL specifies right-canvas view
+    if (!hasRightDeepLink && (!appShell2 || !appShell2.classList.contains('is-ide-mode'))) {
+      setRightVisible(false);
+    }
+    syncFloatVisibility();
+    syncRailIdleState();
+    renderUnifiedAnnotQueue();
+    updateFloatSummaryState();
   })();
 
 })();
