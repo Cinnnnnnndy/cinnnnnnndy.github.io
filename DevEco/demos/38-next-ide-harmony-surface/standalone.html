@@ -7958,6 +7958,661 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
   --nx-hm-op: 0.35;
   --nx-hm-op-focus: 0.48;
 }
+
+/* NX80_UPGRADE_V2_CSS */
+.nx-mode-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 26px;
+  padding: 2px;
+  margin-left: 8px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--nx-s2, var(--surface-field));
+  flex: none;
+}
+.nx-mode-switch__btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 500;
+  height: 20px;
+  padding: 0 9px;
+  border-radius: 5px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard);
+}
+.nx-mode-switch__btn:hover {
+  color: var(--text-primary);
+}
+.nx-mode-switch__btn[aria-pressed="true"] {
+  background: var(--nx-s4, var(--surface-selected));
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.nx-app.is-ide-mode > .de-window__body,
+.nx-app.is-ide-mode > .de-statusbar {
+  display: none !important;
+}
+
+.nx-ide-full[hidden] { display: none !important; }
+.nx-ide-full {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--nx-s1, var(--surface-editor));
+}
+.nx-ide-full__main {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+}
+.nx-ide-full__tree {
+  width: 224px;
+  min-width: 180px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--line);
+  background: var(--nx-s1, var(--surface-card));
+  overflow-y: auto;
+}
+.nx-ide-full__editor-col {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--nx-s2, var(--surface-editor));
+}
+.nx-ide-full__code {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 12px 16px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--text-primary);
+}
+.nx-ide-full__drawer {
+  height: 170px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+  background: var(--nx-s1, var(--surface-card));
+}
+.nx-ide-full__drawer[hidden] { display: none !important; }
+.nx-ide-full__drawer-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 8px 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.nx-ide-full__ai {
+  width: 316px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--line);
+  background: var(--nx-s2, var(--surface-card));
+  min-height: 0;
+}
+.nx-ide-full__ai[hidden] { display: none !important; }
+.nx-ide-full__ai-feed {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.nx-ide-full__ai-foot {
+  padding: 10px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.nx-ide-full__tree-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  height: 28px;
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+}
+.nx-ide-full__tree-item:hover { background: var(--surface-hover); color: var(--text-primary); }
+.nx-ide-full__tree-item[aria-current="page"] { background: var(--surface-field); color: var(--text-primary); font-weight: 600; }
+
+/* Codex-style composer topbar additions (single-line nowrap enforced) */
+.nx-composer-toprow {
+  flex-wrap: nowrap !important;
+  gap: 6px;
+}
+.nx-composer-toprow .nx-hero-chips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nx-composer-toprow .nx-branch-anchor {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+}
+.nx-composer-chip {
+  flex: none;
+  white-space: nowrap;
+}
+.nx-composer-chip__branch {
+  max-width: 122px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nx-toprow-sep {
+  width: 1px;
+  height: 14px;
+  background: var(--line);
+  flex: none;
+}
+@container (max-width: 560px) {
+  .nx-term-chip-text { display: none; }
+  .nx-composer-chip__branch { max-width: 86px; }
+}
+
+/* Top-right floating status pill & card (07) */
+.nx-float-status {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  z-index: 18;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.nx-float-pill {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--nx-s3, var(--surface-card));
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  backdrop-filter: blur(12px);
+  transition: background-color var(--motion-fast) var(--ease-standard), border-color var(--motion-fast) var(--ease-standard);
+}
+.nx-float-pill:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-focus);
+}
+.nx-float-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-warning);
+  flex: none;
+}
+.nx-float-dot[data-tone="ok"] { background: var(--color-success); }
+.nx-float-dot[data-tone="err"] { background: var(--color-error); }
+.nx-float-card[hidden] { display: none !important; }
+.nx-float-card {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  width: 292px;
+  padding: 10px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--line);
+  background: var(--surface-menu, var(--nx-s3));
+  box-shadow: var(--shadow-popover);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 42;
+}
+.nx-float-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+.nx-float-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--nx-s2, var(--surface-editor));
+  font-size: 12px;
+}
+.nx-float-item__meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.nx-float-item__meta strong {
+  font-size: 12px;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nx-float-item__meta span {
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+.nx-float-item__acts {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+/* Compact center head so float card never collides with title */
+.nx-center__head {
+  padding-right: 210px !important;
+}
+.nx-center__head .de-phase-bar {
+  display: none;
+}
+
+/* Right stage: primary + secondary horizontal split + bottom tool drawer (01 & 05) */
+.nx-right-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+}
+.nx-right-primary {
+  flex: 1 1 54%;
+  min-width: 260px;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.nx-right-secondary[hidden],
+#split-v-splitter[hidden],
+#split-h-splitter[hidden],
+.nx-bottom-drawer[hidden] {
+  display: none !important;
+}
+.nx-right-secondary {
+  flex: 1 1 46%;
+  min-width: 250px;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--line);
+  background: var(--surface-editor);
+}
+.nx-right-secondary__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.nx-bottom-drawer {
+  flex: 0 0 205px;
+  min-height: 120px;
+  max-height: 50%;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+  background: var(--nx-s1, var(--surface-editor));
+}
+.nx-bottom-drawer__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 8px 12px;
+}
+.nx-scope-bar {
+  flex: none;
+  height: 26px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid var(--line);
+  background: var(--nx-s1, var(--surface-card));
+  font-size: 11px;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+.nx-scope-bar__left {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nx-scope-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-success);
+  flex: none;
+}
+.nx-scope-dot[data-scope="session"] {
+  background: var(--surface-primary);
+}
+.nx-inline-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text-link);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 1px 4px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.nx-inline-btn:hover { background: var(--surface-hover); }
+
+/* Artifacts inline preview (04) & link-flash (03) */
+.nx-art-preview {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--line);
+  background: var(--nx-s3, var(--surface-card));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.nx-art-preview__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.nx-art-preview__body {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+.nx-art-preview__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 4px;
+}
+.nx-art-row[data-current="true"] {
+  border-color: var(--border-focus);
+  background: var(--surface-field);
+}
+.is-link-flash {
+  outline: 2px solid var(--border-focus) !important;
+  outline-offset: 1px;
+  transition: outline-color 0.3s ease;
+}
+
+/* Multi-terminal tabs & Dual-device comparison (05) */
+.nx-term-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--nx-s1, var(--surface-card));
+  flex: none;
+}
+.nx-term-tab {
+  appearance: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  padding: 4px 8px 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.nx-term-tab[aria-selected="true"] {
+  color: var(--text-primary);
+  border-bottom-color: var(--text-link);
+  font-weight: 600;
+}
+.nx-dual-devices[hidden] { display: none !important; }
+.nx-dual-devices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.nx-dual-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--nx-s3, var(--surface-card));
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.nx-dual-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+}
+.nx-dual-screen {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px;
+  background: var(--nx-s2, var(--surface-editor));
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 11.5px;
+}
+.nx-dual-cta {
+  margin-top: 4px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--surface-primary);
+  color: var(--text-on-primary);
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 600;
+}
+.nx-dual-warn {
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--color-error);
+  color: var(--color-error);
+  font-size: 11px;
+}
+
+/* Custom extension & Cmd+K Palette (02 & 06) */
+.nx-more-row-wrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.nx-more-row-wrap .nx-more-item { flex: 1; }
+.nx-cmdk[hidden] { display: none !important; }
+.nx-cmdk {
+  position: fixed;
+  top: 16%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(520px, calc(100vw - 32px));
+  border-radius: var(--radius-control);
+  border: 1px solid var(--line);
+  background: var(--surface-menu, var(--nx-s3));
+  box-shadow: var(--shadow-popover);
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.nx-cmdk__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.nx-cmdk__input {
+  flex: 1;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 13.5px;
+}
+.nx-cmdk__list {
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.nx-cmdk__item {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 12.5px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  text-align: left;
+}
+.nx-cmdk__item:hover { background: var(--surface-hover); }
+.nx-cmdk__kbd {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+.nx-ext-card {
+  padding: 10px 12px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--line);
+  background: var(--nx-s3, var(--surface-card));
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.nx-ext-card__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+
+/* NX80_POLISH_V3_CSS */
+.nx-center { position: relative; }
+.nx-center > .nx-float-status {
+  position: absolute !important;
+  top: 8px;
+  right: 14px;
+  z-index: 45 !important;
+}
+.nx-float-pill {
+  max-width: 215px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nx-float-card {
+  background: var(--nx-s2, var(--surface-card)) !important;
+  backdrop-filter: blur(24px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+}
+.nx-cmdk {
+  background: var(--nx-s2, var(--surface-card)) !important;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
+}
+.nx-center__head {
+  min-height: 44px;
+  justify-content: center;
+  padding-right: 228px !important;
+}
+[data-visual-dir="task-island"] .nx-center__head,
+.nx-task-island .nx-center__head {
+  padding-right: 262px !important;
+}
+.nx-inspector-grid[hidden] {
+  display: none !important;
+}
+.nx-composer-toprow {
+  gap: 4px !important;
+}
+.nx-composer-toprow .nx-hero-chips {
+  gap: 4px !important;
+}
+.nx-composer-toprow .de-chip,
+.nx-composer-toprow .nx-proj-pill {
+  height: 24px;
+  padding: 0 6px;
+  font-size: 11px;
+  gap: 3px;
+}
+.nx-composer-chip__branch {
+  max-width: 78px !important;
+}
+.nx-diff-row {
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+}
+.nx-diff-row > span {
+  white-space: nowrap;
+  flex: 0 1 auto;
+}
+
 </style>
 </head>
 <body>
@@ -7985,13 +8640,17 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
 <symbol id="hm-ic-ide-ai填充" viewBox="0 0 24 24"><path d="M10.99 21.98C12.98 21.98 14.81 21.49 16.5 20.51C18.19 19.52 19.53 18.19 20.52 16.5C21.51 14.81 22.01 12.98 22.01 10.99L22.01 10.61C21.99 9.97 21.91 9.33 21.77 8.7C21.62 8.07 21.42 7.44 21.17 6.81C21.1 6.62 20.97 6.48 20.77 6.39C20.57 6.3 20.37 6.3 20.18 6.38C19.97 6.48 19.83 6.62 19.75 6.81C19.67 7 19.67 7.2 19.75 7.39C19.99 7.96 20.17 8.55 20.29 9.15C20.41 9.75 20.47 10.36 20.47 10.99C20.47 12.7 20.05 14.29 19.2 15.74C18.35 17.2 17.2 18.35 15.74 19.2C14.29 20.05 12.7 20.47 10.99 20.47C9.47 20.47 8.02 20.11 6.65 19.39C6.46 19.3 6.26 19.28 6.06 19.34C5.86 19.41 5.7 19.54 5.59 19.73C5.51 19.92 5.5 20.11 5.57 20.31C5.63 20.51 5.76 20.66 5.95 20.76C6.74 21.16 7.55 21.46 8.39 21.67C9.23 21.88 10.1 21.98 10.99 21.98ZM1.82 16.29C1.93 16.29 2.04 16.27 2.13 16.22C2.34 16.13 2.48 15.98 2.54 15.77C2.61 15.56 2.59 15.36 2.49 15.19L2.42 15C2.12 14.37 1.9 13.73 1.75 13.07C1.6 12.4 1.53 11.71 1.53 10.99C1.53 9.28 1.96 7.7 2.81 6.25C3.66 4.8 4.8 3.66 6.25 2.81C7.7 1.96 9.28 1.53 10.99 1.53C12.1 1.53 13.1 1.69 13.99 2.01C14.18 2.08 14.38 2.14 14.57 2.21C14.76 2.3 14.95 2.31 15.15 2.23C15.35 2.15 15.49 2.01 15.57 1.82C15.65 1.61 15.65 1.41 15.57 1.22C15.49 1.03 15.36 0.89 15.17 0.81C14.94 0.72 14.71 0.63 14.47 0.55C13.93 0.37 13.28 0.22 12.71 0.13C12.14 0.04 11.56 0 10.99 0C9 0 7.17 0.49 5.48 1.47C3.79 2.46 2.46 3.79 1.47 5.48C0.49 7.17 0 9 0 10.99C0 11.82 0.08 12.63 0.25 13.4C0.42 14.18 0.68 14.94 1.03 15.67L1.13 15.86C1.19 15.99 1.28 16.09 1.41 16.17C1.54 16.25 1.68 16.29 1.82 16.29Z" fill="currentColor" fill-opacity="0.9" transform="translate(1 1)"/><path d="M2.68 16.46C2.64 16.45 2.51 16.38 2.47 16.39C2.34 16.97 1.99 17.55 1.57 17.98C1.16 18.41 0.65 18.68 0.06 18.79C0.05 18.84 -0.01 18.98 0 19.01C0.59 19.12 1.16 19.43 1.58 19.86C2.01 20.29 2.28 20.79 2.39 21.38C2.43 21.39 2.55 21.47 2.59 21.46C2.72 20.87 3.08 20.29 3.49 19.86C3.91 19.43 4.41 19.17 5 19.06C5.01 19.01 5.09 18.89 5.08 18.85C4.49 18.72 3.91 18.39 3.49 17.98C3.08 17.56 2.81 17.05 2.68 16.46ZM18.5 0.18C18.45 0.08 18.4 0.02 18.34 0.01C18.29 -0.01 18.24 0 18.19 0.04C18.14 0.08 18.11 0.13 18.09 0.18C17.92 1.11 17.49 1.91 16.8 2.59C16.11 3.27 15.29 3.71 14.35 3.92C14.28 3.93 14.24 3.97 14.22 4.04C14.19 4.11 14.2 4.17 14.23 4.22C14.26 4.27 14.3 4.3 14.35 4.3C15.29 4.49 16.11 4.93 16.8 5.62C17.49 6.31 17.92 7.12 18.09 8.05C18.12 8.13 18.17 8.18 18.24 8.2C18.3 8.23 18.35 8.22 18.4 8.19C18.45 8.16 18.49 8.11 18.5 8.05C18.71 7.1 19.15 6.29 19.82 5.61C20.49 4.93 21.3 4.49 22.24 4.3C22.31 4.29 22.36 4.25 22.39 4.2C22.42 4.14 22.42 4.08 22.39 4.03C22.36 3.97 22.31 3.93 22.24 3.92C21.31 3.71 20.51 3.27 19.83 2.59C19.15 1.91 18.71 1.11 18.5 0.18Z" fill="currentColor" fill-opacity="0.9" transform="translate(1 1)"/><path d="M5.36 0.14C5.49 0.23 5.58 0.35 5.65 0.51L9.8 10.54C9.88 10.73 9.88 10.93 9.8 11.12C9.72 11.31 9.58 11.44 9.39 11.52C9.22 11.6 9.03 11.6 8.83 11.52C8.63 11.44 8.49 11.31 8.41 11.12L7.19 8.16L2.7 8.16L1.45 11.12C1.37 11.31 1.23 11.44 1.03 11.52C0.83 11.6 0.65 11.6 0.49 11.52C0.28 11.44 0.14 11.31 0.06 11.12C-0.02 10.93 -0.02 10.73 0.06 10.54L4.21 0.51C4.28 0.36 4.37 0.24 4.5 0.15C4.63 0.05 4.76 0 4.91 0C5.08 0 5.23 0.05 5.36 0.14ZM11.3 2.95C11.5 3.16 11.74 3.26 12.02 3.26C12.14 3.26 12.25 3.25 12.36 3.21C12.5 3.16 12.63 3.07 12.75 2.95C12.87 2.83 12.95 2.69 13 2.55C13.04 2.44 13.06 2.33 13.06 2.21C13.06 2.08 13.03 1.95 12.99 1.83C12.94 1.7 12.86 1.58 12.75 1.47C12.63 1.34 12.5 1.26 12.35 1.2C12.25 1.17 12.14 1.15 12.02 1.15C11.74 1.15 11.5 1.25 11.3 1.47C11.1 1.68 11 1.93 11 2.21C11 2.34 11.02 2.45 11.06 2.56C11.11 2.7 11.19 2.83 11.3 2.95ZM4.93 2.72L3.3 6.65L6.56 6.65L4.93 2.72ZM11.18 5.17L11.18 10.74C11.18 11.2 11.56 11.58 12.02 11.58C12.49 11.58 12.86 11.2 12.86 10.74L12.86 5.17C12.86 4.7 12.49 4.33 12.02 4.33C11.56 4.33 11.18 4.7 11.18 5.17Z" fill="currentColor" fill-rule="evenodd" fill-opacity="0.9" transform="translate(5.47 6.21)"/></symbol>
 <symbol id="hm-ic-ide-arrow" viewBox="0 0 24 12"><path d="M0.19 1.25L5.17 6.23C5.84 6.9 6.91 6.91 7.6 6.27L12.59 1.28C12.72 1.15 12.79 0.99 12.81 0.82C12.8 0.63 12.73 0.36 12.59 0.22C12.31 -0.06 11.86 -0.07 11.57 0.19L6.94 4.82C6.65 5.1 6.2 5.11 5.91 4.85L1.28 0.22C0.99 -0.07 0.51 -0.07 0.22 0.22C0.08 0.36 0.01 0.54 0 0.73C0.01 0.9 0.07 1.11 0.19 1.25Z" fill="currentColor" fill-opacity="0.9" transform="translate(5.59 2.63)"/></symbol>
 <symbol id="hm-ic-ide-chat" viewBox="0 0 24 24"><path d="M0.88 12.36C0.29 11.21 0 10.03 0 8.81C0 8.09 0.09 7.39 0.28 6.71C0.5 5.9 0.86 5.13 1.35 4.4C1.6 4.02 1.87 3.67 2.17 3.33C2.95 2.47 3.89 1.75 4.99 1.18C5.46 0.94 5.94 0.74 6.44 0.57C7.56 0.19 8.74 0 9.99 0C11.23 0 12.41 0.19 13.53 0.57C14.03 0.74 14.51 0.94 14.98 1.18C16.07 1.74 17 2.45 17.77 3.29C18.09 3.64 18.38 4.01 18.64 4.4C19.55 5.74 20 7.22 20 8.81C20 10.41 19.55 11.88 18.64 13.22C18.39 13.59 18.12 13.94 17.82 14.27C17.04 15.13 16.09 15.85 14.98 16.42C13.45 17.21 11.78 17.61 9.99 17.61C9.14 17.61 8.33 17.53 7.57 17.37C7.46 17.39 7.33 17.43 7.17 17.5C7.02 17.57 6.8 17.69 6.65 17.77C6.17 18.02 5.71 18.23 5.26 18.41C4.81 18.58 4.26 18.73 3.61 18.88C3.44 18.91 3.3 18.91 3.2 18.89C3.11 18.86 3.01 18.78 2.9 18.64C2.81 18.54 2.76 18.43 2.76 18.29C2.74 18.15 2.76 18.01 2.81 17.89L2.95 17.56C3.19 16.95 3.35 16.46 3.44 16.09C3.54 15.73 3.49 15.47 3.3 15.33C2.27 14.49 1.47 13.5 0.88 12.36ZM1.74 7.12C1.6 7.67 1.52 8.23 1.52 8.81C1.52 9.17 1.55 9.52 1.61 9.87C1.72 10.51 1.92 11.14 2.23 11.74C2.7 12.68 3.36 13.5 4.22 14.19C4.47 14.37 4.65 14.59 4.77 14.83C4.85 15 4.9 15.19 4.92 15.39C4.97 15.88 4.89 16.48 4.71 17.07C4.98 16.96 5.46 16.74 6.17 16.41C6.56 16.21 6.88 16.07 7.12 15.97C7.38 15.89 7.63 15.88 7.89 15.95C8.58 16.08 9.28 16.15 9.99 16.15C11.52 16.15 12.93 15.82 14.22 15.17C15.51 14.52 16.53 13.62 17.29 12.5C18.05 11.37 18.43 10.14 18.43 8.81C18.43 8.23 18.35 7.67 18.21 7.12C18.02 6.43 17.72 5.76 17.29 5.13C16.53 4.01 15.51 3.12 14.22 2.45C13.88 2.28 13.53 2.13 13.18 2C12.18 1.64 11.12 1.46 9.99 1.46C8.88 1.46 7.83 1.63 6.85 1.98C6.47 2.11 6.1 2.27 5.74 2.45C4.69 2.99 3.82 3.67 3.12 4.51C2.96 4.71 2.8 4.91 2.66 5.13C2.23 5.76 1.93 6.43 1.74 7.12Z" fill="currentColor" fill-rule="evenodd" fill-opacity="0.9" transform="translate(2 2.55)"/></symbol>
+<symbol id="hm-ic-ide-copy" viewBox="0 0 24 24"><path d="M17.44 0.67C16.63 0.23 15.82 0 13.59 0L7.63 0C5.84 0 5.2 0.19 4.55 0.53C4.09 0.78 3.7 1.11 3.39 1.51C3.53 1.5 3.68 1.5 3.85 1.5L13.92 1.5C15.12 1.52 15.76 1.66 16.44 2.02C17.1 2.37 17.63 2.9 17.98 3.56C18.37 4.28 18.5 4.98 18.5 6.35L18.5 16.15C18.5 16.32 18.5 16.47 18.49 16.61C18.89 16.3 19.22 15.91 19.47 15.45C19.81 14.8 20 14.16 20 12.37L20 6.41C20 4.18 19.77 3.37 19.33 2.56C18.9 1.74 18.26 1.1 17.44 0.67ZM15.71 2.97C15.14 2.66 14.57 2.5 13.01 2.5L4.22 2.5C3.03 2.52 2.47 2.64 1.99 2.87L1.79 2.97C1.22 3.27 0.77 3.72 0.47 4.29C0.16 4.86 0 5.43 0 6.99L0 15.51C0 16.89 0.13 17.49 0.37 18.01L0.47 18.21C0.77 18.78 1.22 19.23 1.79 19.53C2.36 19.84 2.93 20 4.49 20L13.01 20C14.39 20 14.99 19.87 15.51 19.63L15.71 19.53C16.28 19.23 16.73 18.78 17.03 18.21C17.34 17.64 17.5 17.07 17.5 15.51L17.5 6.99C17.5 5.61 17.37 5.01 17.13 4.49L17.03 4.29C16.73 3.72 16.28 3.27 15.71 2.97ZM2.5 4.29C2.9 4.08 3.29 4 4.49 4L13.24 4C14.12 4.01 14.51 4.07 14.84 4.21L15 4.29C15.31 4.46 15.54 4.69 15.71 5C15.9 5.35 15.98 5.69 16 6.55L16 6.99L16 15.51L16 15.74C15.99 16.62 15.93 17.01 15.79 17.34L15.71 17.5C15.54 17.81 15.31 18.04 15 18.21C14.65 18.4 14.31 18.48 13.45 18.5L13.01 18.5L4.49 18.5L4.26 18.5C3.38 18.49 2.99 18.43 2.66 18.29L2.5 18.21C2.19 18.04 1.96 17.81 1.79 17.5C1.58 17.1 1.5 16.71 1.5 15.51L1.5 6.76C1.51 5.88 1.57 5.49 1.71 5.16L1.79 5C1.96 4.69 2.19 4.46 2.5 4.29ZM4.5 10.5L8 10.5L8 7C8 6.59 8.34 6.25 8.75 6.25C9.16 6.25 9.5 6.59 9.5 7L9.5 10.5L13 10.5C13.41 10.5 13.75 10.84 13.75 11.25C13.75 11.66 13.41 12 13 12L9.5 12L9.5 15.5C9.5 15.91 9.16 16.25 8.75 16.25C8.34 16.25 8 15.91 8 15.5L8 12L4.5 12C4.09 12 3.75 11.66 3.75 11.25C3.75 10.84 4.09 10.5 4.5 10.5Z" fill="currentColor" fill-rule="evenodd" fill-opacity="0.9" transform="translate(2 2)"/></symbol>
 <symbol id="hm-ic-ide-delete" viewBox="0 0 24 24"><path d="M3.63 5.75L4.73 16.72C4.84 17.85 5.77 18.72 6.9 18.75L13.03 18.75C14.17 18.75 15.12 17.91 15.27 16.79L16.19 7.5L16.37 5.75L17.88 5.75L17.68 7.65L16.77 16.87C16.58 18.76 15.01 20.21 13.12 20.25L6.96 20.25C5.07 20.25 3.47 18.83 3.24 16.96L2.12 5.75L3.63 5.75ZM8.25 10C8.66 10 9 10.34 9 10.75L9 16.75C9 17.16 8.66 17.5 8.25 17.5C7.84 17.5 7.5 17.16 7.5 16.75L7.5 10.75C7.5 10.34 7.84 10 8.25 10ZM11.75 10C12.16 10 12.5 10.34 12.5 10.75L12.5 16.75C12.5 17.16 12.16 17.5 11.75 17.5C11.34 17.5 11 17.16 11 16.75L11 10.75C11 10.34 11.34 10 11.75 10ZM10 0C11.77 0 13.21 1.41 13.25 3.17L19 3.25C19.41 3.25 19.75 3.59 19.75 4C19.75 4.4 19.44 4.73 19.04 4.75L12.5 4.75C12.1 4.75 11.77 4.44 11.75 4.04L11.75 3.25C11.75 2.28 10.97 1.5 10 1.5C9.05 1.5 8.28 2.25 8.25 3.19L8.25 4C8.25 4.4 7.94 4.73 7.54 4.75L0.75 4.75C0.34 4.75 0 4.41 0 4C0 3.6 0.31 3.27 0.71 3.25L6.75 3.25C6.75 1.46 8.21 0 10 0Z" fill="currentColor" fill-opacity="0.9" transform="translate(2.13 1.88)"/></symbol>
 <symbol id="hm-ic-ide-diff" viewBox="0 0 24 24"><path d="M20 3C20 1.34 18.66 0 17 0L3 0C1.34 0 0 1.34 0 3L0 17C0 18.66 1.34 20 3 20L17 20C18.66 20 20 18.66 20 17L20 3ZM10.75 18.5L17 18.5C17.83 18.5 18.5 17.83 18.5 17L18.5 3C18.5 2.17 17.83 1.5 17 1.5L10.75 1.5L10.75 18.5ZM9.25 1.5L3 1.5C2.17 1.5 1.5 2.17 1.5 3L1.5 17C1.5 17.83 2.17 18.5 3 18.5L9.25 18.5L9.25 1.5ZM11.32 6.68L13.44 4.56C13.74 4.26 14.21 4.26 14.5 4.56C14.8 4.86 14.8 5.32 14.5 5.62L13.66 6.46L17.1 6.46C17.52 6.46 17.85 6.8 17.85 7.21C17.85 7.63 17.52 7.96 17.1 7.96L13.66 7.96L14.5 8.8C14.8 9.1 14.8 9.57 14.5 9.86C14.21 10.16 13.74 10.16 13.44 9.86L11.32 7.74C11.17 7.6 11.1 7.42 11.1 7.21C11.1 7.01 11.17 6.83 11.32 6.68ZM8.68 12.25L6.56 10.13C6.26 9.84 5.79 9.84 5.5 10.13C5.2 10.43 5.2 10.9 5.5 11.19L6.34 12.03L2.9 12.03C2.48 12.03 2.15 12.37 2.15 12.78C2.15 13.2 2.48 13.53 2.9 13.53L6.34 13.53L5.5 14.38C5.2 14.67 5.2 15.14 5.5 15.44C5.79 15.73 6.26 15.73 6.56 15.44L8.68 13.32C8.83 13.17 8.9 12.99 8.9 12.78C8.9 12.58 8.83 12.4 8.68 12.25Z" fill="currentColor" fill-rule="evenodd" fill-opacity="0.9" transform="translate(2 2)"/></symbol>
 <symbol id="hm-ic-ide-file" viewBox="0 0 24 24"><path d="M4 0L11.09 0C11.35 0 11.61 0.11 11.79 0.29L17.71 6.21C17.89 6.39 18 6.65 18 6.91L18 18C18 20.21 16.21 22 14 22L4 22C1.79 22 0 20.21 0 18L0 4C0 1.79 1.79 0 4 0ZM11.5 2.12L11.5 4C11.5 5.38 12.62 6.5 14 6.5L15.88 6.5L11.5 2.12ZM16.5 8L14 8C11.79 8 10 6.21 10 4L10 1.5L4 1.5C3.8 1.5 3.61 1.52 3.42 1.57C3.29 1.6 3.16 1.64 3.03 1.7C2.89 1.75 2.76 1.82 2.64 1.9C2.5 1.99 2.36 2.11 2.23 2.23C2.11 2.36 1.99 2.5 1.9 2.64C1.82 2.76 1.75 2.89 1.7 3.03C1.64 3.16 1.6 3.29 1.57 3.42C1.52 3.61 1.5 3.8 1.5 4L1.5 18C1.5 18.2 1.52 18.39 1.57 18.58C1.6 18.71 1.64 18.84 1.7 18.97C1.75 19.11 1.82 19.24 1.9 19.36C1.99 19.5 2.11 19.64 2.23 19.77C2.36 19.89 2.5 20.01 2.64 20.1C2.76 20.18 2.89 20.25 3.03 20.3C3.16 20.36 3.29 20.4 3.42 20.43C3.61 20.48 3.8 20.5 4 20.5L14 20.5C14.2 20.5 14.39 20.48 14.58 20.43C14.71 20.4 14.84 20.36 14.97 20.3C15.11 20.25 15.24 20.18 15.36 20.1C15.5 20.01 15.64 19.89 15.77 19.77C15.89 19.64 16.01 19.5 16.1 19.36C16.18 19.24 16.25 19.11 16.3 18.97C16.36 18.84 16.4 18.71 16.43 18.58C16.48 18.39 16.5 18.2 16.5 18L16.5 8ZM8.75 12L4.25 12C3.84 12 3.5 12.34 3.5 12.75C3.5 13.16 3.84 13.5 4.25 13.5L8.75 13.5C9.16 13.5 9.5 13.16 9.5 12.75C9.5 12.34 9.16 12 8.75 12ZM4.25 15.5L13.75 15.5C14.16 15.5 14.5 15.84 14.5 16.25C14.5 16.66 14.16 17 13.75 17L4.25 17C3.84 17 3.5 16.66 3.5 16.25C3.5 15.84 3.84 15.5 4.25 15.5Z" fill="currentColor" fill-rule="evenodd" fill-opacity="0.9" transform="translate(3 1)"/></symbol>
 <symbol id="hm-ic-ide-image" viewBox="0 0 24 24"><path d="M6.51 5.25C6.03 5.25 5.62 5.42 5.27 5.76C4.93 6.11 4.75 6.52 4.75 7C4.75 7.48 4.93 7.9 5.27 8.24C5.62 8.58 6.03 8.75 6.51 8.75C6.99 8.75 7.4 8.58 7.74 8.24C8.09 7.9 8.26 7.48 8.26 7C8.26 6.52 8.09 6.11 7.74 5.76C7.4 5.42 6.99 5.25 6.51 5.25ZM3.94 0C3.23 0 2.58 0.18 1.97 0.53C1.36 0.88 0.88 1.36 0.53 1.97C0.18 2.57 0 3.23 0 3.94L0 16.04C0 16.76 0.18 17.43 0.53 18.03C0.88 18.64 1.36 19.12 1.97 19.47C2.58 19.82 3.23 20 3.94 20L16.09 20C16.8 20 17.45 19.82 18.05 19.47C18.65 19.12 19.13 18.64 19.48 18.03C19.83 17.43 20 16.76 20 16.04L20 3.94C20 3.23 19.83 2.57 19.48 1.97C19.13 1.36 18.65 0.88 18.05 0.53C17.45 0.18 16.8 0 16.09 0L3.94 0ZM1.51 3.94C1.51 3.25 1.75 2.67 2.22 2.21C2.69 1.74 3.27 1.51 3.94 1.51L16.09 1.51C16.76 1.51 17.34 1.74 17.81 2.22C18.28 2.69 18.52 3.26 18.52 3.94L18.52 12.35L14.72 9.11C14.27 8.71 13.75 8.5 13.16 8.48C12.57 8.45 12.04 8.62 11.56 8.97L1.51 16.28L1.51 16.04L1.51 3.94ZM3.94 18.49C3.59 18.49 3.25 18.42 2.94 18.27C2.63 18.13 2.36 17.93 2.14 17.69L12.44 10.19C12.65 10.05 12.88 9.98 13.12 9.99C13.36 10 13.56 10.08 13.74 10.24L18.52 14.32L18.52 16.04C18.52 16.72 18.28 17.29 17.81 17.77C17.34 18.25 16.76 18.49 16.09 18.49L3.94 18.49Z" fill="currentColor" fill-opacity="0.9" transform="translate(2 2)"/></symbol>
 <symbol id="hm-ic-ide-mic" viewBox="0 0 24 24"><path d="M11.5 9.37C11.5 11.58 9.71 13.37 7.5 13.37C5.29 13.37 3.5 11.58 3.5 9.37L3.5 4C3.5 1.79 5.29 0 7.5 0C9.71 0 11.5 1.79 11.5 4L11.5 9.37ZM10 9.37C10 10.75 8.88 11.87 7.5 11.87C6.12 11.87 5 10.75 5 9.37L5 4C5 2.62 6.12 1.5 7.5 1.5C8.88 1.5 10 2.62 10 4L10 9.37ZM0.28 11.29C0.09 10.63 0 9.96 0 9.25C0 9.04 0.08 8.86 0.23 8.72C0.38 8.57 0.56 8.5 0.77 8.5C0.88 8.5 0.98 8.52 1.07 8.56C1.15 8.6 1.22 8.65 1.29 8.72C1.44 8.86 1.51 9.04 1.51 9.25C1.51 9.84 1.59 10.4 1.75 10.94C1.88 11.38 2.07 11.8 2.31 12.21C2.56 12.64 2.86 13.02 3.2 13.36C3.58 13.75 4.01 14.09 4.5 14.37C5.42 14.9 6.42 15.17 7.51 15.17C8.6 15.17 9.6 14.9 10.52 14.37C11.44 13.84 12.17 13.12 12.71 12.21C12.95 11.8 13.14 11.38 13.27 10.94C13.43 10.4 13.51 9.84 13.51 9.25C13.51 9.04 13.58 8.86 13.73 8.72C13.87 8.57 14.04 8.5 14.25 8.5C14.46 8.5 14.64 8.57 14.78 8.72C14.93 8.86 15 9.04 15 9.25C15 9.99 14.9 10.71 14.69 11.39C14.55 11.86 14.35 12.32 14.11 12.76C13.52 13.84 12.71 14.72 11.69 15.41C11.23 15.72 10.74 15.98 10.23 16.18C9.61 16.42 8.96 16.57 8.28 16.64L8.28 19.23C8.28 19.32 8.26 19.41 8.23 19.49C8.2 19.59 8.14 19.69 8.06 19.77C7.92 19.92 7.74 20 7.53 20C7.43 20 7.33 19.98 7.25 19.94C7.16 19.91 7.08 19.85 7.01 19.77C6.86 19.62 6.79 19.44 6.79 19.23L6.79 16.66C6.02 16.59 5.3 16.42 4.62 16.14C4.18 15.95 3.76 15.72 3.35 15.45C2.84 15.11 2.39 14.72 1.99 14.29C1.57 13.83 1.21 13.33 0.9 12.77C0.64 12.29 0.43 11.8 0.28 11.29Z" fill="currentColor" fill-rule="evenodd" fill-opacity="0.9" transform="translate(4.49 2)"/></symbol>
 <symbol id="hm-ic-ide-more" viewBox="0 0 24 24"><path d="M1.75 0C2.72 0 3.5 0.78 3.5 1.75C3.5 2.72 2.72 3.5 1.75 3.5C0.78 3.5 0 2.72 0 1.75C0 0.78 0.78 0 1.75 0ZM13.25 0C14.22 0 15 0.78 15 1.75C15 2.72 14.22 3.5 13.25 3.5C12.28 3.5 11.5 2.72 11.5 1.75C11.5 0.78 12.28 0 13.25 0ZM1.75 10.5C2.72 10.5 3.5 11.28 3.5 12.25C3.5 13.22 2.72 14 1.75 14C0.78 14 0 13.22 0 12.25C0 11.28 0.78 10.5 1.75 10.5ZM13.25 10.5C14.22 10.5 15 11.28 15 12.25C15 13.22 14.22 14 13.25 14C12.28 14 11.5 13.22 11.5 12.25C11.5 11.28 12.28 10.5 13.25 10.5Z" fill="currentColor" fill-rule="evenodd" fill-opacity="0.9" transform="translate(4.5 5)"/></symbol>
+<symbol id="hm-ic-ide-pin" viewBox="0 0 24 24"><path d="M6.72 0.1L15.81 5.35C16.17 5.56 16.3 6.02 16.09 6.38C15.88 6.74 15.42 6.86 15.06 6.65L14.1 6.09L10.42 12.46C10.22 12.8 10.13 13.19 10.16 13.59L10.27 15.37C10.32 16.17 9.47 16.7 8.77 16.3L5.59 14.46L0.97 21.61C0.82 21.84 0.51 21.92 0.26 21.78C0.02 21.64 -0.07 21.33 0.06 21.08L3.94 13.51L0.76 11.67C0.07 11.27 0.1 10.26 0.81 9.91L2.42 9.12C2.77 8.94 3.06 8.67 3.26 8.32L6.94 1.96L5.97 1.4C5.61 1.19 5.49 0.73 5.69 0.38C5.9 0.02 6.36 -0.11 6.72 0.1ZM8.23 2.71L4.56 9.07C4.47 9.22 4.38 9.36 4.27 9.5C4.17 9.63 4.05 9.76 3.92 9.88C3.8 9.99 3.66 10.1 3.52 10.2C3.38 10.3 3.24 10.38 3.08 10.46L2.32 10.84L8.71 14.53L8.66 13.68C8.65 13.51 8.65 13.34 8.66 13.17C8.68 13 8.71 12.83 8.75 12.66C8.78 12.49 8.84 12.33 8.9 12.17C8.96 12.01 9.04 11.86 9.12 11.71L12.8 5.34L8.23 2.71Z" fill="currentColor" fill-rule="evenodd" fill-opacity="0.9" transform="translate(3.9 1.08)"/></symbol>
+<symbol id="hm-ic-ide-project-close" viewBox="0 0 24 24"><path d="M12.74 0.18L7.61 4.43C7.47 4.55 7.31 4.61 7.13 4.61C6.94 4.61 6.78 4.55 6.64 4.43L1.51 0.18C1.18 -0.09 0.7 -0.05 0.43 0.28C0.16 0.6 0.2 1.07 0.53 1.35L5.66 5.6C5.77 5.69 5.89 5.77 6.01 5.84C6.12 5.9 6.24 5.95 6.36 5.99C6.48 6.04 6.6 6.07 6.72 6.09C6.85 6.11 6.99 6.13 7.13 6.13C7.39 6.13 7.65 6.08 7.89 5.99C8.02 5.95 8.13 5.9 8.24 5.84C8.36 5.77 8.48 5.69 8.59 5.6L13.72 1.35C14.05 1.07 14.09 0.6 13.82 0.28C13.55 -0.05 13.07 -0.09 12.74 0.18ZM12.49 15.82L7.36 11.57C7.29 11.51 7.22 11.47 7.14 11.44C7.05 11.41 6.97 11.39 6.87 11.39C6.78 11.39 6.7 11.41 6.61 11.44C6.53 11.47 6.46 11.51 6.39 11.57L1.26 15.82C0.93 16.09 0.45 16.05 0.18 15.72C-0.09 15.4 -0.05 14.93 0.28 14.65L5.41 10.4C5.52 10.31 5.64 10.23 5.76 10.16C5.87 10.1 5.99 10.05 6.11 10.01C6.23 9.96 6.35 9.93 6.47 9.91C6.6 9.89 6.74 9.87 6.87 9.87C7.01 9.87 7.15 9.89 7.28 9.91C7.4 9.93 7.52 9.96 7.64 10.01C7.76 10.05 7.88 10.1 7.99 10.16C8.11 10.23 8.23 10.31 8.34 10.4L13.47 14.65C13.8 14.93 13.84 15.4 13.57 15.72C13.3 16.05 12.82 16.09 12.49 15.82Z" fill="currentColor" fill-rule="evenodd" fill-opacity="0.9" transform="translate(5 4)"/></symbol>
 <symbol id="hm-ic-ide-projectstructure" viewBox="0 0 24 24"><path d="M11.11 0.77C11.11 0.56 11.04 0.38 10.9 0.23C10.75 0.08 10.58 0 10.37 0C10.16 0 9.98 0.08 9.83 0.23C9.68 0.38 9.6 0.56 9.6 0.77L9.6 2.81C9.06 2.97 8.61 3.28 8.25 3.75C7.89 4.21 7.71 4.74 7.71 5.33C7.71 5.92 7.88 6.45 8.23 6.91C8.58 7.38 9.04 7.7 9.6 7.87L9.6 19.25C9.6 19.46 9.68 19.63 9.83 19.78C9.98 19.92 10.16 19.99 10.37 19.99C10.58 19.99 10.75 19.92 10.9 19.78C11.04 19.63 11.11 19.46 11.11 19.25L11.11 7.87C11.67 7.7 12.13 7.38 12.49 6.93C12.85 6.47 13.03 5.94 13.03 5.33C13.03 4.74 12.85 4.21 12.49 3.75C12.13 3.28 11.67 2.97 11.11 2.81L11.11 0.77ZM10.37 6.51C10.05 6.51 9.78 6.39 9.55 6.16C9.33 5.93 9.22 5.65 9.22 5.33C9.22 5.01 9.33 4.74 9.55 4.51C9.78 4.29 10.05 4.18 10.37 4.18C10.69 4.18 10.96 4.29 11.19 4.51C11.41 4.74 11.52 5.01 11.52 5.33C11.52 5.65 11.41 5.93 11.19 6.16C10.96 6.39 10.69 6.51 10.37 6.51ZM20.74 14.67C20.74 14.08 20.56 13.55 20.21 13.08C19.86 12.62 19.39 12.3 18.82 12.12L18.82 0.77C18.82 0.56 18.75 0.38 18.6 0.23C18.46 0.08 18.28 0 18.07 0C17.88 0 17.71 0.08 17.56 0.23C17.41 0.38 17.33 0.56 17.33 0.77L17.33 12.12C16.78 12.3 16.33 12.62 15.97 13.08C15.61 13.55 15.43 14.08 15.43 14.67C15.43 15.26 15.61 15.78 15.96 16.25C16.31 16.72 16.77 17.04 17.33 17.21L17.33 19.25C17.33 19.46 17.41 19.63 17.56 19.78C17.71 19.92 17.88 19.99 18.07 19.99C18.28 19.99 18.46 19.92 18.6 19.78C18.75 19.63 18.82 19.46 18.82 19.25L18.82 17.21C19.39 17.04 19.86 16.72 20.21 16.26C20.56 15.81 20.74 15.28 20.74 14.67ZM18.07 15.82C17.75 15.82 17.48 15.71 17.26 15.48C17.03 15.26 16.92 14.99 16.92 14.67C16.92 14.35 17.03 14.08 17.26 13.85C17.48 13.62 17.75 13.51 18.07 13.51C18.39 13.51 18.67 13.62 18.9 13.85C19.13 14.08 19.25 14.35 19.25 14.67C19.25 14.99 19.13 15.26 18.9 15.48C18.67 15.71 18.39 15.82 18.07 15.82ZM3.39 0.77C3.39 0.56 3.32 0.38 3.17 0.23C3.02 0.08 2.85 0 2.64 0C2.43 0 2.26 0.08 2.11 0.23C1.97 0.38 1.9 0.56 1.9 0.77L1.9 12.12C1.34 12.3 0.88 12.62 0.53 13.08C0.18 13.55 0 14.08 0 14.67C0 15.28 0.18 15.81 0.53 16.26C0.88 16.72 1.34 17.04 1.9 17.21L1.9 19.25C1.9 19.46 1.97 19.63 2.11 19.78C2.26 19.92 2.43 19.99 2.64 19.99C2.85 19.99 3.02 19.92 3.17 19.78C3.32 19.63 3.39 19.46 3.39 19.25L3.39 17.21C3.95 17.04 4.41 16.72 4.77 16.26C5.13 15.81 5.31 15.28 5.31 14.67C5.31 14.08 5.13 13.55 4.77 13.08C4.41 12.62 3.95 12.3 3.39 12.12L3.39 0.77ZM2.64 15.82C2.32 15.82 2.05 15.71 1.83 15.48C1.6 15.26 1.49 14.99 1.49 14.67C1.49 14.35 1.6 14.08 1.83 13.85C2.05 13.62 2.32 13.51 2.64 13.51C2.96 13.51 3.24 13.62 3.47 13.85C3.7 14.08 3.82 14.35 3.82 14.67C3.82 14.99 3.7 15.26 3.47 15.48C3.24 15.71 2.96 15.82 2.64 15.82Z" fill="currentColor" fill-opacity="0.9" transform="translate(1.63 1.99)"/></symbol>
+<symbol id="hm-ic-ide-replay" viewBox="0 0 24 24"><path d="M0.05 9.43C0.02 9.34 0 9.23 0 9.13L0 0.87C0 0.77 0.02 0.66 0.05 0.57C0.07 0.52 0.1 0.47 0.13 0.42C0.16 0.37 0.2 0.32 0.24 0.28C0.3 0.22 0.38 0.16 0.46 0.12C0.54 0.07 0.63 0.04 0.72 0.02C0.78 0.01 0.84 0 0.91 0C0.96 0 1.02 0 1.08 0.01C1.18 0.03 1.28 0.07 1.38 0.13L8.56 4.25C8.65 4.31 8.73 4.37 8.8 4.45C8.83 4.49 8.86 4.53 8.89 4.58C8.92 4.63 8.94 4.69 8.96 4.74C8.99 4.83 9 4.91 9 5C9 5.09 8.99 5.17 8.96 5.26C8.94 5.31 8.92 5.37 8.89 5.42C8.86 5.47 8.83 5.51 8.8 5.55C8.73 5.63 8.65 5.69 8.56 5.75L1.38 9.87C1.28 9.93 1.18 9.97 1.08 9.99C1.02 10 0.96 10 0.91 10C0.84 10 0.78 9.99 0.72 9.98C0.63 9.96 0.54 9.93 0.46 9.88C0.38 9.84 0.3 9.78 0.24 9.72C0.2 9.68 0.16 9.63 0.13 9.58C0.1 9.53 0.07 9.48 0.05 9.43Z" fill="currentColor" fill-rule="evenodd" fill-opacity="0.9" transform="translate(13.5 12.5)"/><path d="M5.37 3.07C9.53 0.2 15.25 1.2 18.16 5.3L17.09 6.04C16.87 6.19 16.82 6.49 16.97 6.7C17.03 6.78 17.1 6.83 17.18 6.87L20.39 8.23C20.59 8.31 20.81 8.22 20.9 8.03C20.93 7.95 20.94 7.86 20.92 7.78C20.64 6.75 20.19 5.74 19.57 4.8C19.5 4.69 19.43 4.58 19.35 4.48C15.98 -0.27 9.35 -1.43 4.54 1.9C3.92 2.33 3.35 2.82 2.84 3.35C-0.55 6.95 -0.97 12.45 1.92 16.52C3.86 19.25 6.87 20.79 10 20.98L10 19.55C7.33 19.36 4.77 18.03 3.11 15.7C0.61 12.18 0.98 7.43 3.9 4.33C4.34 3.86 4.83 3.44 5.37 3.07ZM10.7 21L10.6 21C10.63 21 10.66 21 10.7 21Z" fill="currentColor" fill-rule="evenodd" fill-opacity="0.9" transform="translate(1.5 1.5)"/></symbol>
 <symbol id="hm-ic-ide-send" viewBox="0 0 24 24"><path d="M0.23 4.67C0.49 4.2 0.94 3.87 1.46 3.76L19.83 0.04C20.81 -0.16 21.77 0.49 21.96 1.49C22.05 1.95 21.97 2.42 21.74 2.81L12.02 19.11C11.5 19.98 10.38 20.26 9.52 19.73C9.06 19.45 8.75 18.98 8.67 18.44L7.47 10.91L0.93 7.19C0.06 6.69 -0.26 5.57 0.23 4.67ZM1.77 5.32C1.69 5.33 1.63 5.38 1.59 5.45C1.52 5.57 1.57 5.74 1.69 5.81L7.88 9.33L18.24 2.83C18.37 2.75 18.53 2.78 18.61 2.91C18.7 3.03 18.67 3.19 18.56 3.29L9.06 10.94L10.21 18.19C10.22 18.24 10.24 18.29 10.27 18.32C10.39 18.4 10.61 18.41 10.69 18.28L20.4 1.99C20.44 1.93 20.45 1.87 20.44 1.8C20.41 1.66 20.27 1.56 20.13 1.59L1.77 5.32Z" fill="currentColor" fill-opacity="0.9" transform="translate(1 2)"/></symbol>
 <symbol id="hm-ic-ide-skill" viewBox="0 0 24 24"><path d="M1 0L3.5 0C4.05 0 4.5 0.45 4.5 1L4.5 8.9C4.5 9.13 4.42 9.35 4.27 9.53L2.64 11.53C2.44 11.77 2.06 11.77 1.86 11.53L0.23 9.53C0.08 9.35 0 9.13 0 8.9L0 1C0 0.45 0.45 0 1 0ZM1.5 1.5L3 1.5L3 8.72L2.25 9.63L1.5 8.72L1.5 1.5Z" fill="currentColor" fill-rule="evenodd" transform="matrix(-0.71 -0.71 -0.71 0.71 23.14 15.18)"/><path d="M20 4C20 1.79 18.21 0 16 0L4 0C1.79 0 0 1.79 0 4L0 16C0 18.21 1.79 20 4 20L10 20L10 18.5L4 18.5C3.65 18.5 3.33 18.44 3.04 18.32C2.75 18.19 2.48 18.01 2.23 17.77C1.99 17.52 1.81 17.25 1.68 16.96C1.56 16.67 1.5 16.35 1.5 16L1.5 4C1.5 3.65 1.56 3.33 1.68 3.04L1.68 3.04L1.68 3.04C1.81 2.75 1.99 2.48 2.23 2.23C2.48 1.99 2.75 1.81 3.04 1.68C3.33 1.56 3.65 1.5 4 1.5L6.37 1.5L6.37 1.99C6.37 2.55 6.82 2.99 7.37 2.99L12.63 2.99C13.18 2.99 13.63 2.55 13.63 1.99L13.63 1.5L16 1.5C16.35 1.5 16.67 1.56 16.96 1.68C17.25 1.81 17.52 1.99 17.77 2.23C18.01 2.48 18.19 2.75 18.32 3.04L18.32 3.04C18.44 3.33 18.5 3.65 18.5 4L18.5 10L20 10L20 4Z" fill="currentColor" fill-rule="evenodd" transform="translate(2 2)"/><path d="M4.82 9.93C4.78 9.9 4.75 9.85 4.73 9.79C4.61 9.26 4.43 8.75 4.18 8.28C3.91 7.77 3.56 7.29 3.13 6.85C2.76 6.48 2.36 6.16 1.91 5.91C1.39 5.6 0.81 5.38 0.18 5.25C0.12 5.23 0.07 5.2 0.04 5.16C0.04 5.15 0.03 5.14 0.03 5.13C0.01 5.09 0 5.05 0 5C0 4.95 0.01 4.9 0.04 4.86C0.04 4.86 0.04 4.86 0.04 4.86C0.05 4.85 0.05 4.84 0.06 4.84C0.09 4.8 0.13 4.78 0.18 4.76C0.71 4.66 1.21 4.48 1.67 4.25C2.2 3.98 2.68 3.62 3.12 3.18C3.52 2.78 3.86 2.33 4.13 1.85C4.4 1.34 4.6 0.8 4.73 0.21C4.74 0.19 4.75 0.16 4.77 0.14C4.78 0.11 4.81 0.09 4.83 0.07C4.87 0.03 4.91 0.01 4.95 0.01C4.96 0 4.98 0 5 0C5.04 0 5.07 0.01 5.1 0.03C5.12 0.04 5.14 0.05 5.15 0.07C5.19 0.11 5.22 0.16 5.24 0.21C5.37 0.82 5.57 1.38 5.86 1.89C6.12 2.36 6.44 2.79 6.83 3.18C7.22 3.58 7.65 3.9 8.11 4.16C8.63 4.44 9.19 4.64 9.79 4.76C9.83 4.77 9.87 4.79 9.9 4.82C9.91 4.83 9.93 4.84 9.94 4.86C9.96 4.87 9.97 4.89 9.98 4.91C9.99 4.94 10 4.97 10 5C10 5.03 10 5.06 9.99 5.09C9.98 5.11 9.96 5.14 9.94 5.16C9.9 5.2 9.85 5.23 9.79 5.25C9.26 5.36 8.76 5.54 8.3 5.78C7.77 6.06 7.29 6.41 6.85 6.85C6.4 7.31 6.03 7.8 5.75 8.34C5.52 8.8 5.35 9.28 5.24 9.79C5.23 9.83 5.21 9.86 5.19 9.88C5.17 9.9 5.16 9.92 5.14 9.93C5.09 9.96 5.04 9.98 5 9.98C4.92 9.98 4.86 9.96 4.82 9.93Z" fill="currentColor" fill-rule="evenodd" transform="translate(7 7.01)"/></symbol>
 <symbol id="hm-ic-ide-stop" viewBox="0 0 24 24"><path d="M18 4L18 14C18 16.21 16.21 18 14 18L4 18C1.79 18 0 16.21 0 14L0 4C0 1.79 1.79 0 4 0L14 0C16.21 0 18 1.79 18 4ZM4 1.75C3.82 1.75 3.64 1.77 3.47 1.81C3.35 1.84 3.24 1.88 3.12 1.93C3 1.98 2.89 2.04 2.78 2.11C2.65 2.19 2.52 2.29 2.41 2.41C2.29 2.52 2.19 2.65 2.11 2.78C2.04 2.89 1.98 3 1.93 3.12C1.88 3.24 1.84 3.35 1.81 3.47C1.77 3.64 1.75 3.82 1.75 4L1.75 14C1.75 14.18 1.77 14.36 1.81 14.53C1.84 14.65 1.88 14.76 1.93 14.88C1.98 15 2.04 15.11 2.11 15.22C2.19 15.35 2.29 15.48 2.41 15.59C2.52 15.71 2.65 15.81 2.78 15.89C2.89 15.96 3.01 16.02 3.12 16.07C3.24 16.12 3.35 16.16 3.47 16.19C3.64 16.23 3.82 16.25 4 16.25L14 16.25C14.18 16.25 14.36 16.23 14.53 16.19C14.65 16.16 14.76 16.12 14.88 16.07C14.99 16.02 15.11 15.96 15.22 15.89C15.35 15.81 15.48 15.71 15.59 15.59C15.71 15.48 15.81 15.35 15.89 15.22C15.96 15.11 16.02 14.99 16.07 14.88C16.12 14.76 16.16 14.65 16.19 14.53C16.23 14.36 16.25 14.18 16.25 14L16.25 4C16.25 3.82 16.23 3.64 16.19 3.47C16.16 3.35 16.12 3.24 16.07 3.12C16.02 3 15.96 2.89 15.89 2.78C15.81 2.65 15.71 2.52 15.59 2.41C15.48 2.29 15.35 2.19 15.22 2.11C15.11 2.04 15 1.98 14.88 1.93C14.76 1.88 14.65 1.84 14.53 1.81C14.36 1.77 14.18 1.75 14 1.75L4 1.75Z" fill="var(--color-error, #D94838)" fill-rule="evenodd" transform="translate(3 3)"/></symbol>
@@ -8005,6 +8664,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
 <symbol id="hm-工具栏-ic-ide-gallery" viewBox="0 0 24 24"><path d="M4.41 0C1.98 0 0 1.98 0 4.41C0 6.55 1.52 8.33 3.53 8.74L3.53 19.12C3.53 19.61 3.92 20 4.41 20C4.91 20 5.29 19.61 5.29 19.12L5.29 16.49C5.29 16.48 5.29 16.48 5.29 16.47L5.29 15.88C5.29 15.77 5.31 15.65 5.33 15.54C5.35 15.46 5.38 15.39 5.41 15.31C5.44 15.23 5.48 15.16 5.53 15.08C5.58 15 5.65 14.92 5.72 14.84C5.8 14.77 5.88 14.7 5.97 14.65C6.04 14.6 6.11 14.56 6.19 14.53C6.27 14.5 6.34 14.47 6.42 14.45C6.53 14.42 6.65 14.41 6.76 14.41L13.24 14.41C13.47 14.41 13.7 14.39 13.93 14.34C14.12 14.3 14.31 14.24 14.49 14.16C14.68 14.08 14.85 13.99 15.02 13.88C15.2 13.76 15.37 13.62 15.52 13.46C15.68 13.31 15.82 13.14 15.94 12.96C16.04 12.8 16.14 12.62 16.22 12.44C16.29 12.25 16.35 12.06 16.4 11.87C16.45 11.64 16.47 11.41 16.47 11.18L16.47 11.09C18.48 10.68 20 8.9 20 6.76C20 4.33 18.02 2.35 15.59 2.35C13.15 2.35 11.18 4.33 11.18 6.76C11.18 8.9 12.69 10.68 14.71 11.09L14.71 11.18C14.71 11.29 14.69 11.41 14.67 11.52C14.65 11.6 14.62 11.67 14.59 11.75C14.56 11.83 14.52 11.9 14.47 11.97C14.42 12.06 14.35 12.14 14.28 12.22C14.2 12.29 14.12 12.36 14.03 12.41C13.96 12.46 13.89 12.5 13.81 12.53C13.73 12.56 13.66 12.59 13.58 12.61C13.47 12.63 13.35 12.65 13.24 12.65L6.76 12.65C6.53 12.65 6.3 12.67 6.07 12.72C5.88 12.76 5.69 12.82 5.51 12.9C5.43 12.93 5.36 12.96 5.29 13L5.29 8.74C7.31 8.33 8.82 6.55 8.82 4.41C8.82 1.98 6.85 0 4.41 0ZM4.41 1.76C2.95 1.76 1.76 2.95 1.76 4.41C1.76 5.87 2.95 7.06 4.41 7.06C5.87 7.06 7.06 5.87 7.06 4.41C7.06 2.95 5.87 1.76 4.41 1.76ZM18.24 6.76C18.24 8.23 17.05 9.41 15.59 9.41C14.13 9.41 12.94 8.23 12.94 6.76C12.94 5.3 14.13 4.12 15.59 4.12C17.05 4.12 18.24 5.3 18.24 6.76Z" fill="currentColor" fill-rule="evenodd" fill-opacity="0.9" transform="translate(2 2)"/></symbol>
 <symbol id="hm-工具栏-ic-ide-git" viewBox="0 0 24 24"><path d="M13.1 0.87L21.13 8.9C22.29 10.06 22.29 11.94 21.13 13.1L13.1 21.13C11.94 22.29 10.06 22.29 8.9 21.13L0.87 13.1C-0.29 11.94 -0.29 10.06 0.87 8.9L4.39 5.38L5.66 6.65L2.14 10.18C2.03 10.29 1.94 10.42 1.89 10.55L1.89 10.55C1.83 10.69 1.8 10.84 1.8 11C1.8 11.16 1.83 11.31 1.89 11.45C1.94 11.58 2.03 11.71 2.14 11.82L10.18 19.86C10.45 20.13 10.73 20.27 11 20.27C11.27 20.27 11.55 20.13 11.82 19.86L19.86 11.82C20.13 11.55 20.27 11.27 20.27 11C20.27 10.73 20.13 10.45 19.86 10.18L11.82 2.14C11.55 1.87 11.27 1.73 11 1.73C10.73 1.73 10.45 1.87 10.18 2.14L8.21 4.11L10.24 6.15C10.48 6.05 10.73 6 11 6C12.1 6 13 6.9 13 8C13 8.27 12.95 8.52 12.85 8.76L14.61 10.52C14.85 10.41 15.12 10.35 15.41 10.35C16.51 10.35 17.41 11.25 17.41 12.35C17.41 13.46 16.51 14.35 15.41 14.35C14.3 14.35 13.41 13.46 13.41 12.35C13.41 12.2 13.42 12.05 13.46 11.91L11.9 10.35L11.9 13.21C12.55 13.54 13 14.22 13 15C13 16.1 12.1 17 11 17C9.9 17 9 16.1 9 15C9 14.22 9.45 13.54 10.1 13.21L10.1 9.79C9.45 9.46 9 8.78 9 8C9 7.83 9.02 7.67 9.06 7.51L5.66 4.11L5.67 4.11L5.66 4.11L8.9 0.87C10.06 -0.29 11.94 -0.29 13.1 0.87Z" fill="currentColor" fill-rule="evenodd" fill-opacity="0.9" transform="translate(1 1)"/></symbol>
 <symbol id="hm-工具栏-ic-ide-hotreload" viewBox="0 0 24 24"><path d="M17.04 9.9C16.54 8.78 16.06 7.82 15.6 7.02C15.41 6.69 15.22 6.39 15.04 6.11C14.98 6.05 14.88 5.97 14.78 5.95C14.7 5.93 14.61 5.92 14.51 5.93C14.41 5.93 14.32 5.95 14.24 5.99C14.13 6.03 14.06 6.1 14.01 6.18C13.87 6.43 13.72 6.68 13.56 6.92C13.37 7.22 13.2 7.46 13.06 7.64C12.85 7.92 12.66 8.13 12.48 8.28C12.43 8.33 12.39 8.37 12.34 8.4C12.41 8.06 12.44 7.72 12.44 7.39C12.44 7.33 12.44 7.27 12.44 7.21C12.43 7.02 12.41 6.82 12.38 6.62C12.24 5.7 11.89 4.77 11.33 3.83C10.61 2.63 9.57 1.45 8.2 0.29C8.01 0.09 7.81 -0.01 7.62 0C7.6 0 7.53 0.01 7.51 0.02C7.36 0.06 7.23 0.16 7.12 0.33C5.37 3.73 3.75 6.15 2.29 7.55C1.9 7.98 1.55 8.45 1.26 8.93C1.01 9.36 0.79 9.8 0.61 10.27C0.43 10.72 0.29 11.18 0.19 11.65L0.19 11.65L0.19 11.65C0.06 12.25 0 12.87 0 13.5C0 14.17 0.07 14.82 0.21 15.46L0.21 15.46C0.33 15.97 0.49 16.47 0.7 16.97C0.91 17.47 1.16 17.94 1.46 18.39C1.79 18.89 2.17 19.36 2.61 19.79C3.04 20.23 3.51 20.61 4.01 20.94C4.46 21.24 4.93 21.49 5.43 21.7C5.93 21.91 6.43 22.07 6.95 22.19C7.58 22.33 8.23 22.4 8.9 22.4C9.3 22.4 9.7 22.37 10.1 22.32L10.1 20.4C9.7 20.47 9.3 20.5 8.9 20.5C8.36 20.5 7.84 20.44 7.33 20.32C6.94 20.23 6.55 20.11 6.17 19.95C5.79 19.79 5.42 19.59 5.07 19.37C4.67 19.1 4.3 18.8 3.95 18.45C3.6 18.1 3.3 17.73 3.03 17.33C2.81 16.98 2.61 16.61 2.45 16.23C2.29 15.85 2.17 15.46 2.08 15.07C1.96 14.56 1.9 14.04 1.9 13.5C1.9 12.99 1.95 12.49 2.06 12.01C2.14 11.65 2.24 11.3 2.38 10.96C2.52 10.6 2.68 10.26 2.88 9.93C3.1 9.56 3.36 9.2 3.65 8.87C5.02 7.55 6.48 5.49 8.01 2.7C8.52 3.21 8.96 3.72 9.33 4.24C9.79 4.89 10.12 5.52 10.32 6.14C10.46 6.59 10.54 7.01 10.54 7.41C10.54 7.64 10.52 7.87 10.46 8.1C10.44 8.17 10.43 8.23 10.42 8.27C10.41 8.33 10.39 8.39 10.38 8.45C10.37 8.52 10.37 8.59 10.37 8.65C10.36 8.71 10.37 8.78 10.37 8.84C10.38 9 10.44 9.2 10.49 9.35C10.55 9.49 10.62 9.62 10.72 9.75C10.78 9.83 10.87 9.92 10.94 9.99C11.01 10.05 11.09 10.11 11.17 10.16C11.27 10.22 11.41 10.28 11.52 10.32C11.63 10.36 11.74 10.39 11.86 10.4C11.99 10.42 12.15 10.42 12.27 10.4C12.76 10.36 13.23 10.14 13.69 9.75C13.94 9.54 14.2 9.26 14.47 8.92C14.74 9.45 15.02 10.03 15.3 10.67C15.43 10.96 15.54 11.25 15.62 11.55C15.7 11.83 15.77 12.11 15.81 12.4L17.73 12.4C17.68 11.97 17.59 11.55 17.48 11.14C17.37 10.72 17.22 10.31 17.04 9.9Z" fill="currentColor" fill-rule="evenodd" fill-opacity="0.9" transform="translate(3.1 0.8)"/><path d="M0.05 9.05C0.02 8.96 0 8.87 0 8.76L0 0.84C0 0.73 0.02 0.64 0.05 0.55C0.07 0.5 0.09 0.45 0.12 0.41C0.15 0.36 0.19 0.31 0.22 0.27C0.28 0.21 0.35 0.15 0.43 0.11C0.51 0.07 0.59 0.04 0.67 0.02C0.73 0.01 0.79 0 0.85 0C0.9 0 0.95 0 1 0.01C1.1 0.03 1.19 0.07 1.28 0.12L7.99 4.08C8.07 4.13 8.15 4.2 8.21 4.27C8.24 4.31 8.27 4.35 8.3 4.4C8.33 4.45 8.35 4.5 8.36 4.55C8.39 4.63 8.4 4.71 8.4 4.8C8.4 4.89 8.39 4.97 8.36 5.05C8.35 5.1 8.33 5.15 8.3 5.2C8.27 5.25 8.24 5.29 8.21 5.33C8.15 5.4 8.07 5.47 7.99 5.52L1.28 9.48C1.19 9.53 1.1 9.57 1 9.59C0.95 9.6 0.9 9.6 0.85 9.6C0.79 9.6 0.73 9.59 0.67 9.58C0.59 9.56 0.51 9.53 0.43 9.49C0.35 9.45 0.28 9.39 0.22 9.33C0.19 9.29 0.15 9.24 0.12 9.19C0.09 9.15 0.07 9.1 0.05 9.05Z" fill="currentColor" fill-rule="evenodd" fill-opacity="0.9" transform="translate(14.4 13.2)"/></symbol>
+<symbol id="hm-工具栏-ic-ide-layout" viewBox="0 0 24 24"><path d="M17 0C18.66 0 20 1.34 20 3L20 17C20 18.66 18.66 20 17 20L3 20C1.34 20 0 18.66 0 17L0 3C0 1.34 1.34 0 3 0L17 0ZM17 1.8C17.66 1.8 18.2 2.34 18.2 3L18.2 6L7.61 6L7.61 6L5.81 6L5.81 6L1.8 6L1.8 3C1.8 2.34 2.34 1.8 3 1.8L17 1.8ZM1.8 7.8L1.8 17C1.8 17.66 2.34 18.2 3 18.2L5.81 18.2L5.81 7.8L1.8 7.8ZM7.61 18.2L17 18.2C17.66 18.2 18.2 17.66 18.2 17L18.2 7.8L7.61 7.8L7.61 18.2Z" fill="currentColor" fill-rule="evenodd" fill-opacity="0.9" transform="translate(2 2)"/></symbol>
 <symbol id="hm-工具栏-ic-ide-log" viewBox="0 0 24 24"><path d="M10.94 0.34C10.73 0.11 10.48 0 10.18 0C9.89 0 9.64 0.11 9.43 0.34L2.15 7.61C2.15 7.61 2.09 7.67 1.96 7.8L1.87 7.92L3.35 9.41C3.46 9.32 3.57 9.22 3.67 9.12L10.94 1.85C11.15 1.62 11.25 1.37 11.25 1.08C11.25 0.79 11.15 0.55 10.94 0.34ZM0.04 10.8C-0.01 10.88 -0.01 10.96 0.02 11.05C0.05 11.14 0.11 11.2 0.2 11.23C0.29 11.26 0.37 11.26 0.45 11.21L2.22 10.2C2.35 10.15 2.47 10.08 2.56 9.99L2.78 9.84L1.41 8.5C1.22 8.77 1.1 8.95 1.05 9.03L0.04 10.8Z" fill="currentColor" fill-opacity="0.9" transform="translate(11.75 7.37)"/><path d="M5.29 1.18L5.29 0.88C5.29 0.4 5.69 0 6.18 0C6.66 0 7.06 0.4 7.06 0.88L7.06 1.18L12.94 1.18L12.94 0.88C12.94 0.4 13.34 0 13.82 0C14.31 0 14.71 0.4 14.71 0.88L14.71 1.18L16.47 1.18C18.04 1.18 19.37 2.2 19.83 3.62L18.24 5.22L18.24 4.71C18.24 3.73 17.45 2.94 16.47 2.94L14.71 2.94L14.71 3.24C14.71 3.72 14.31 4.12 13.82 4.12C13.34 4.12 12.94 3.72 12.94 3.24L12.94 2.94L7.06 2.94L7.06 3.24C7.06 3.72 6.66 4.12 6.18 4.12C5.69 4.12 5.29 3.72 5.29 3.24L5.29 2.94L3.53 2.94C2.55 2.94 1.76 3.73 1.76 4.71L1.76 16.47C1.76 17.44 2.55 18.23 3.53 18.23L16.47 18.23C17.45 18.23 18.24 17.44 18.24 16.47L18.24 10.88L20 9.11L20 16.47C20 18.42 18.42 20 16.47 20L3.53 20C1.58 20 0 18.42 0 16.47L0 4.71C0 2.76 1.58 1.18 3.53 1.18L5.29 1.18Z" fill="currentColor" fill-rule="evenodd" fill-opacity="0.9" transform="translate(2 2)"/><path d="M11 0.75C11 0.34 10.66 0 10.25 0L0.75 0C0.34 0 0 0.34 0 0.75C0 1.16 0.34 1.5 0.75 1.5L10.25 1.5C10.66 1.5 11 1.16 11 0.75ZM3.5 6.25C3.5 5.84 3.16 5.5 2.75 5.5L0.75 5.5C0.34 5.5 0 5.84 0 6.25C0 6.66 0.34 7 0.75 7L2.75 7C3.16 7 3.5 6.66 3.5 6.25Z" fill="currentColor" fill-rule="evenodd" fill-opacity="0.9" transform="translate(6.5 9)"/></symbol>
 <symbol id="hm-工具栏-ic-ide-play" viewBox="0 0 24 24"><path d="M16.71 7.83L6.13 0.68C5.77 0.44 5.39 0.26 4.99 0.15C4.69 0.06 4.39 0.01 4.07 0C3.93 0 3.8 0 3.66 0.01C3.45 0.02 3.25 0.06 3.04 0.1C2.89 0.14 2.75 0.18 2.61 0.23C2.43 0.29 2.26 0.37 2.09 0.46C1.92 0.55 1.75 0.65 1.6 0.77C1.48 0.85 1.37 0.95 1.26 1.05C1.1 1.19 0.96 1.35 0.83 1.51C0.74 1.62 0.67 1.73 0.59 1.84C0.42 2.11 0.29 2.39 0.19 2.68C0.06 3.07 0 3.49 0 3.92L0 16.08C0 16.5 0.06 16.91 0.19 17.29C0.28 17.58 0.41 17.86 0.57 18.13C0.74 18.39 0.93 18.63 1.14 18.85C1.4 19.1 1.69 19.32 2.03 19.51C2.36 19.69 2.7 19.82 3.06 19.9C3.35 19.97 3.66 20 3.97 20C4.28 20 4.59 19.96 4.88 19.88C5.28 19.78 5.65 19.62 6.01 19.4L16.62 12.75C16.86 12.6 17.08 12.42 17.26 12.21C17.41 12.05 17.53 11.87 17.64 11.67C17.75 11.47 17.83 11.27 17.89 11.06C17.96 10.82 18 10.57 18 10.31C18 10.05 17.98 9.8 17.92 9.56C17.87 9.35 17.79 9.14 17.69 8.94C17.59 8.74 17.47 8.56 17.33 8.39C17.15 8.17 16.94 7.99 16.71 7.83ZM4.38 2.01C4.61 2.07 4.82 2.16 5.03 2.3L15.61 9.45C15.7 9.51 15.78 9.59 15.85 9.68C15.88 9.72 15.91 9.77 15.93 9.82C15.96 9.88 15.98 9.93 16 9.99C16.03 10.09 16.04 10.18 16.04 10.28C16.04 10.38 16.02 10.47 15.99 10.56C15.97 10.62 15.95 10.68 15.92 10.73C15.89 10.78 15.86 10.83 15.83 10.87C15.76 10.96 15.68 11.03 15.58 11.09L4.97 17.74C4.77 17.86 4.55 17.95 4.33 18C4.21 18.03 4.08 18.04 3.95 18.04C3.81 18.04 3.67 18.03 3.54 18C3.34 17.96 3.16 17.89 2.98 17.79C2.8 17.69 2.64 17.57 2.5 17.43C2.4 17.33 2.32 17.22 2.25 17.1C2.18 16.99 2.12 16.88 2.08 16.76C2 16.54 1.96 16.32 1.96 16.08L1.96 3.92C1.96 3.68 2 3.44 2.08 3.23C2.13 3.11 2.19 2.99 2.26 2.88C2.33 2.76 2.42 2.65 2.51 2.56C2.66 2.41 2.82 2.29 3.01 2.19C3.19 2.09 3.39 2.03 3.58 1.99C3.72 1.96 3.86 1.95 4 1.96C4.13 1.96 4.26 1.98 4.38 2.01Z" fill="currentColor" fill-rule="evenodd" fill-opacity="0.9" transform="translate(3.5 2)"/></symbol>
 <symbol id="hm-工具栏-ic-ide-ring" viewBox="0 0 24 24"><path d="M7.83 1.27C5.15 2.02 3.07 4.29 2.64 7.18L1.28 16L1 16C0.45 16 0 16.45 0 17C0 17.55 0.45 18 1 18L7.17 18C7.58 19.17 8.69 20 10 20C11.31 20 12.42 19.17 12.83 18L19 18C19.55 18 20 17.55 20 17C20 16.45 19.55 16 19 16L18.73 16L17.36 7.18C16.93 4.29 14.85 2.02 12.17 1.27C11.74 0.51 10.93 0 10 0C9.07 0 8.26 0.51 7.83 1.27ZM16.91 16L15.58 7.46C15.53 7.09 15.44 6.74 15.31 6.39C15.22 6.13 15.1 5.86 14.96 5.61C14.81 5.35 14.65 5.1 14.46 4.87C14.45 4.86 14.44 4.84 14.42 4.82C14.23 4.58 14.01 4.35 13.76 4.14C13.51 3.92 13.23 3.72 12.94 3.55C12.69 3.4 12.43 3.28 12.15 3.17C11.88 3.07 11.61 2.99 11.33 2.93C10.97 2.86 10.61 2.82 10.25 2.82L9.75 2.82C9.39 2.82 9.03 2.86 8.67 2.93C8.39 2.99 8.12 3.07 7.85 3.17C7.57 3.28 7.31 3.4 7.06 3.55C6.77 3.72 6.49 3.92 6.24 4.14C5.98 4.36 5.74 4.61 5.54 4.87C5.35 5.1 5.19 5.35 5.04 5.61C4.9 5.86 4.78 6.13 4.69 6.39C4.56 6.74 4.47 7.09 4.42 7.46L3.1 16L16.91 16ZM10.01 14L10 14L9.99 14L10.01 14Z" fill="currentColor" fill-rule="evenodd" fill-opacity="0.9" transform="translate(2 2)"/></symbol>
@@ -8017,6 +8677,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
 <symbol id="hm-文件类型-树结构-hap" viewBox="0 0 24 24"><path d="M6.4 0L13.6 0C15.84 0 16.96 0 17.82 0.44C18.57 0.82 19.18 1.43 19.56 2.18C20 3.04 20 4.16 20 6.4L20 13.6C20 15.84 20 16.96 19.56 17.82C19.18 18.57 18.57 19.18 17.82 19.56C16.96 20 15.84 20 13.6 20L6.4 20C4.16 20 3.04 20 2.18 19.56C1.43 19.18 0.82 18.57 0.44 17.82C0 16.96 0 15.84 0 13.6L0 6.4C0 4.16 0 3.04 0.44 2.18C0.82 1.43 1.43 0.82 2.18 0.44C3.04 0 4.16 0 6.4 0Z" fill="#3992F1" fill-rule="evenodd" transform="translate(2 2)"/><path d="M0 9.28L0 0.72C0 0.32 0.32 0 0.72 0C1.11 0 1.43 0.32 1.43 0.72L1.43 4.28L3.2 4.28L3.2 0.72C3.2 0.32 3.52 0 3.92 0C4.31 0 4.63 0.32 4.63 0.72L4.63 9.28C4.63 9.68 4.31 10 3.92 10C3.52 10 3.2 9.68 3.2 9.28L3.2 5.55L1.43 5.55L1.43 9.28C1.43 9.68 1.11 10 0.72 10C0.32 10 0 9.68 0 9.28Z" fill="#FFFFFF" transform="translate(4 7.11)"/><path d="M8.87 6.5L8.18 2.88L8.14 2.88L7.44 6.5L8.87 6.5ZM5.52 9.16L7.44 0.58C7.51 0.24 7.82 0 8.17 0C8.52 0 8.82 0.24 8.9 0.58L10.81 9.16C10.91 9.59 10.58 10 10.13 10C9.8 10 9.52 9.77 9.45 9.44L9.14 7.85L7.19 7.85L6.88 9.44C6.82 9.77 6.53 10 6.2 10C5.76 10 5.43 9.59 5.52 9.16Z" fill="#FFFFFF" transform="translate(4 7.11)"/><path d="M11.7 9.28L11.7 0L13.85 0C14.24 0 14.59 0.05 14.89 0.15C15.19 0.26 15.46 0.44 15.7 0.7C15.95 0.96 16.11 1.27 16.21 1.62C16.3 1.97 16.35 2.45 16.35 3.05C16.35 3.5 16.32 3.88 16.27 4.18C16.22 4.49 16.11 4.78 15.94 5.05C15.75 5.38 15.48 5.64 15.15 5.82C14.83 6 14.4 6.09 13.86 6.09L13.13 6.09L13.13 9.28C13.13 9.68 12.81 10 12.42 10C12.02 10 11.7 9.68 11.7 9.28ZM13.13 1.35L13.13 4.75L13.82 4.75C14.11 4.75 14.33 4.7 14.49 4.62C14.65 4.53 14.77 4.42 14.85 4.27C14.92 4.13 14.97 3.95 14.98 3.75C14.99 3.54 15 3.31 15 3.06C15 2.83 15 2.6 14.99 2.39C14.98 2.18 14.93 2 14.86 1.84C14.78 1.68 14.67 1.56 14.52 1.47C14.37 1.39 14.16 1.35 13.88 1.35L13.13 1.35Z" fill="#FFFFFF" transform="translate(4 7.11)"/></symbol>
 <symbol id="hm-文件类型-树结构-json" viewBox="0 0 24 24"><path d="M6.4 0L13.6 0C15.84 0 16.96 0 17.82 0.44C18.57 0.82 19.18 1.43 19.56 2.18C20 3.04 20 4.16 20 6.4L20 13.6C20 15.84 20 16.96 19.56 17.82C19.18 18.57 18.57 19.18 17.82 19.56C16.96 20 15.84 20 13.6 20L6.4 20C4.16 20 3.04 20 2.18 19.56C1.43 19.18 0.82 18.57 0.44 17.82C0 16.96 0 15.84 0 13.6L0 6.4C0 4.16 0 3.04 0.44 2.18C0.82 1.43 1.43 0.82 2.18 0.44C3.04 0 4.16 0 6.4 0Z" fill="#9566FF" fill-rule="evenodd" transform="translate(2 2)"/><path d="M2.64 6.28C2.88 5.89 3 5.34 3 4.61L3 2.78C3 2.19 3.1 1.77 3.29 1.54C3.49 1.3 3.81 1.19 4.28 1.19C4.52 1.19 4.72 0.99 4.72 0.74L4.72 0.35C4.72 0.16 4.56 0 4.37 0C3.44 0 2.76 0.19 2.31 0.58C1.86 0.96 1.63 1.65 1.63 2.65L1.63 4.49C1.63 4.98 1.58 5.36 1.48 5.62C1.37 5.88 1.21 6.07 0.98 6.18C0.89 6.22 0.8 6.26 0.7 6.28C0.32 6.37 0 6.66 0 7.05C0 7.44 0.32 7.73 0.7 7.82C0.79 7.85 0.88 7.88 0.96 7.91C1.19 8.02 1.36 8.2 1.47 8.47C1.58 8.73 1.63 9.11 1.63 9.61L1.63 11.45C1.63 12.45 1.86 13.14 2.31 13.52C2.76 13.91 3.44 14.1 4.37 14.1C4.56 14.1 4.72 13.94 4.72 13.75L4.72 13.36C4.72 13.11 4.52 12.91 4.28 12.91C3.81 12.91 3.49 12.8 3.29 12.56C3.1 12.33 3 11.91 3 11.31L3 9.49C3 8.77 2.88 8.21 2.64 7.82C2.41 7.43 2.05 7.17 1.55 7.05C2.05 6.93 2.41 6.67 2.64 6.28ZM9.86 6.28C9.62 5.89 9.5 5.34 9.5 4.61L9.5 2.78C9.5 2.19 9.41 1.77 9.21 1.54C9.02 1.3 8.69 1.19 8.23 1.19C7.98 1.19 7.78 0.99 7.78 0.74L7.78 0.35C7.78 0.16 7.94 0 8.14 0C9.06 0 9.75 0.19 10.2 0.58C10.65 0.96 10.87 1.65 10.87 2.65L10.87 4.49C10.87 4.98 10.92 5.36 11.03 5.62C11.13 5.88 11.3 6.07 11.53 6.18C11.61 6.22 11.7 6.26 11.81 6.28C12.18 6.37 12.5 6.66 12.5 7.05C12.5 7.44 12.18 7.73 11.81 7.82C11.71 7.85 11.62 7.88 11.54 7.91C11.31 8.02 11.14 8.2 11.04 8.47C10.93 8.73 10.87 9.11 10.87 9.61L10.87 11.45C10.87 12.45 10.65 13.14 10.2 13.52C9.75 13.91 9.06 14.1 8.14 14.1C7.94 14.1 7.78 13.94 7.78 13.75L7.78 13.36C7.78 13.11 7.98 12.91 8.23 12.91C8.69 12.91 9.02 12.8 9.21 12.56C9.41 12.33 9.5 11.91 9.5 11.31L9.5 9.49C9.5 8.77 9.62 8.21 9.86 7.82C10.09 7.43 10.46 7.17 10.95 7.05C10.46 6.93 10.09 6.67 9.86 6.28Z" fill="#FFFFFF" fill-rule="evenodd" transform="translate(5.76 4.95)"/></symbol>
 <symbol id="hm-调优-ic-ide-cpu" viewBox="0 0 24 24"><path d="M4.75 1.9L4.75 0.71C4.75 0.32 5.07 0 5.46 0C5.86 0 6.18 0.32 6.18 0.71L6.18 1.9L8.79 1.9L8.79 0.71C8.79 0.32 9.11 0 9.5 0C9.89 0 10.21 0.32 10.21 0.71L10.21 1.9L12.82 1.9L12.82 0.71C12.82 0.32 13.14 0 13.54 0C13.93 0 14.25 0.32 14.25 0.71L14.25 1.9C15.82 1.9 17.1 3.18 17.1 4.75L18.29 4.75C18.68 4.75 19 5.07 19 5.46C19 5.86 18.68 6.18 18.29 6.18L17.1 6.18L17.1 8.79L18.29 8.79C18.68 8.79 19 9.11 19 9.5C19 9.89 18.68 10.21 18.29 10.21L17.1 10.21L17.1 12.82L18.29 12.82C18.68 12.82 19 13.14 19 13.54C19 13.93 18.68 14.25 18.29 14.25L17.1 14.25C17.1 15.82 15.82 17.1 14.25 17.1L14.25 18.29C14.25 18.68 13.93 19 13.54 19C13.14 19 12.82 18.68 12.82 18.29L12.82 17.1L10.21 17.1L10.21 18.29C10.21 18.68 9.89 19 9.5 19C9.11 19 8.79 18.68 8.79 18.29L8.79 17.1L6.18 17.1L6.18 18.29C6.18 18.68 5.86 19 5.46 19C5.07 19 4.75 18.68 4.75 18.29L4.75 17.1C3.18 17.1 1.9 15.82 1.9 14.25L0.71 14.25C0.32 14.25 0 13.93 0 13.54C0 13.14 0.32 12.82 0.71 12.82L1.9 12.82L1.9 10.21L0.71 10.21C0.32 10.21 0 9.89 0 9.5C0 9.11 0.32 8.79 0.71 8.79L1.9 8.79L1.9 6.18L0.71 6.18C0.32 6.18 0 5.86 0 5.46C0 5.07 0.32 4.75 0.71 4.75L1.9 4.75C1.9 3.18 3.18 1.9 4.75 1.9ZM15.67 4.75C15.67 3.96 15.04 3.32 14.25 3.32L4.75 3.33C3.96 3.33 3.32 3.96 3.32 4.75L3.32 14.25C3.32 15.04 3.96 15.67 4.75 15.67L14.25 15.67C15.04 15.67 15.67 15.04 15.67 14.25L15.67 4.75ZM13.3 7.6C13.3 6.55 12.45 5.7 11.4 5.7L7.6 5.7C6.55 5.7 5.7 6.55 5.7 7.6L5.7 11.4C5.7 12.45 6.55 13.3 7.6 13.3L11.4 13.3C12.45 13.3 13.3 12.45 13.3 11.4L13.3 7.6ZM11.88 7.6C11.88 7.34 11.66 7.13 11.4 7.13L7.6 7.13C7.34 7.13 7.13 7.34 7.13 7.6L7.13 11.4C7.13 11.66 7.34 11.88 7.6 11.88L11.4 11.88C11.66 11.88 11.88 11.66 11.88 11.4L11.88 7.6Z" fill="currentColor" fill-rule="evenodd" fill-opacity="0.9" transform="translate(2.5 2.5)"/></symbol>
+<symbol id="hm-调优-ic-ide-layout-down" viewBox="0 0 24 24"><path d="M0 0L18 0L18 5C18 5.83 17.33 6.5 16.5 6.5L1.5 6.5C0.67 6.5 0 5.83 0 5L0 0Z" fill="currentColor" fill-rule="evenodd" fill-opacity="0.2" transform="translate(3 13)"/><path d="M18 0C19.66 0 21 1.34 21 3L21 15C21 16.66 19.66 18 18 18L3 18C1.34 18 0 16.66 0 15L0 3C0 1.34 1.34 0 3 0L18 0ZM1.5 10L1.5 15C1.5 15.83 2.17 16.5 3 16.5L18 16.5C18.83 16.5 19.5 15.83 19.5 15L19.5 10L1.5 10ZM19.5 8.5L1.5 8.5L1.5 3C1.5 2.17 2.17 1.5 3 1.5L18 1.5C18.83 1.5 19.5 2.17 19.5 3L19.5 8.5Z" fill="currentColor" fill-rule="evenodd" fill-opacity="0.9" transform="translate(1.5 3)"/></symbol>
 <symbol id="hm-调优-ic-ide-layout-left" viewBox="0 0 24 24"><path d="M1.5 0L6.5 0L6.5 15L1.5 15C0.67 15 0 14.33 0 13.5L0 1.5C0 0.67 0.67 0 1.5 0Z" fill="currentColor" fill-rule="evenodd" fill-opacity="0.2" transform="translate(3 4.5)"/><path d="M18 0C19.66 0 21 1.34 21 3L21 15C21 16.66 19.66 18 18 18L3 18C1.34 18 0 16.66 0 15L0 3C0 1.34 1.34 0 3 0L18 0ZM9.5 16.5L18 16.5C18.83 16.5 19.5 15.83 19.5 15L19.5 3C19.5 2.17 18.83 1.5 18 1.5L9.5 1.5L9.5 16.5ZM8 1.5L8 16.5L3 16.5C2.17 16.5 1.5 15.83 1.5 15L1.5 3C1.5 2.17 2.17 1.5 3 1.5L8 1.5Z" fill="currentColor" fill-rule="evenodd" fill-opacity="0.9" transform="translate(1.5 3)"/></symbol>
 <symbol id="hm-调优-ic-ide-layout-right" viewBox="0 0 24 24"><path d="M0 0L5 0C5.83 0 6.5 0.67 6.5 1.5L6.5 13.5C6.5 14.33 5.83 15 5 15L0 15L0 0Z" fill="currentColor" fill-rule="evenodd" fill-opacity="0.2" transform="translate(14.5 4.5)"/><path d="M18 0C19.66 0 21 1.34 21 3L21 15C21 16.66 19.66 18 18 18L3 18C1.34 18 0 16.66 0 15L0 3C0 1.34 1.34 0 3 0L18 0ZM13 16.5L18 16.5C18.83 16.5 19.5 15.83 19.5 15L19.5 3C19.5 2.17 18.83 1.5 18 1.5L13 1.5L13 16.5ZM11.5 1.5L11.5 16.5L3 16.5C2.17 16.5 1.5 15.83 1.5 15L1.5 3C1.5 2.17 2.17 1.5 3 1.5L11.5 1.5Z" fill="currentColor" fill-rule="evenodd" fill-opacity="0.9" transform="translate(1.5 3)"/></symbol>
 <symbol id="nu-filetypes-javascript" viewBox="0 0 16 16"><path d="M10 0L2 0C0.9 0 0 0.9 0 2L0 10C0 11.1 0.9 12 2 12L10 12C11.1 12 12 11.1 12 10L12 2C12 0.9 11.1 0 10 0Z" fill="var(--color-warning, #FFAF0F)" transform="translate(2 2)"/><path d="M5.34 5.96C5.67 6.11 6.05 6.19 6.47 6.19C6.89 6.19 7.27 6.11 7.59 5.96C7.92 5.8 8.18 5.58 8.36 5.31C8.54 5.03 8.63 4.72 8.63 4.38C8.63 4.1 8.57 3.83 8.45 3.58C8.32 3.33 8.14 3.12 7.91 2.95C7.68 2.79 7.42 2.68 7.13 2.62L6.13 2.46C5.93 2.43 5.77 2.34 5.64 2.2C5.52 2.06 5.45 1.89 5.45 1.7C5.45 1.53 5.5 1.39 5.58 1.26C5.67 1.14 5.79 1.04 5.94 0.97C6.09 0.9 6.27 0.87 6.47 0.87C6.68 0.87 6.85 0.9 7.01 0.97C7.16 1.05 7.28 1.15 7.37 1.28C7.45 1.41 7.5 1.55 7.5 1.71L8.51 1.71C8.51 1.38 8.42 1.08 8.24 0.83C8.07 0.57 7.83 0.36 7.52 0.22C7.21 0.07 6.86 0 6.46 0C6.07 0 5.73 0.08 5.42 0.23C5.11 0.37 4.87 0.58 4.7 0.85C4.52 1.11 4.44 1.41 4.44 1.74C4.44 2.01 4.5 2.27 4.61 2.5C4.73 2.73 4.89 2.92 5.11 3.08C5.32 3.23 5.57 3.33 5.86 3.39L6.88 3.56C7.1 3.59 7.28 3.69 7.41 3.86C7.54 4.02 7.61 4.21 7.61 4.43C7.61 4.61 7.56 4.76 7.47 4.9C7.38 5.03 7.25 5.14 7.08 5.21C6.91 5.29 6.71 5.32 6.48 5.32C6.25 5.32 6.05 5.28 5.87 5.2C5.69 5.12 5.55 5 5.45 4.86C5.35 4.71 5.3 4.54 5.3 4.35L4.29 4.35C4.29 4.71 4.39 5.03 4.57 5.31C4.76 5.59 5.01 5.8 5.34 5.96Z" fill="#1C1C1E" transform="translate(4.21 5.9)"/><path d="M1.01 5.1L0 5.1L0 6.1L1.11 6.1C1.43 6.1 1.73 6.03 1.98 5.89C2.23 5.76 2.43 5.56 2.57 5.31C2.72 5.07 2.79 4.78 2.79 4.46L2.79 0.1L1.79 0.1L1.79 4.32C1.79 4.48 1.75 4.61 1.69 4.73C1.63 4.85 1.53 4.94 1.42 5.01C1.3 5.07 1.16 5.1 1.01 5.1Z" fill="#1C1C1E" transform="translate(4.21 5.9)"/></symbol>
@@ -8038,6 +8699,10 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
   <header class="de-titlebar">
     <img class="nx-brand-logo" src="../deveco-code-logo/assets/dir01-user-flow-mark.png" alt="DevEco Code" width="28" height="28">
     <span class="nx-brand-name">DevEco</span>
+    <div class="nx-mode-switch" role="group" aria-label="工作台形态切换">
+      <button type="button" class="nx-mode-switch__btn" id="btn-mode-code" aria-pressed="true">Code</button>
+      <button type="button" class="nx-mode-switch__btn" id="btn-mode-ide" aria-pressed="false">IDE</button>
+    </div>
 
     <span class="de-titlebar__spacer"></span>
 
@@ -8200,6 +8865,51 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
       <button type="button" class="de-icon-button de-icon-button--s nx-center-toggle-left" id="btn-toggle-left-expand" aria-pressed="false" title="展开左侧对话列表" aria-label="展开左侧对话列表">
         <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-调优-ic-ide-layout-left"/></svg>
       </button>
+      
+      <!-- 07 对话右上角悬浮状态卡片 -->
+      <div class="nx-float-status" id="float-status-wrap">
+        <button type="button" class="nx-float-pill" id="btn-float-card" aria-expanded="false" aria-haspopup="dialog" title="查看后台任务与待审状态">
+          <span class="nx-float-dot" id="float-card-dot" data-tone="err"></span>
+          <span id="float-card-summary">Verify-Runner · 1 Fail · +24/-8</span>
+          <span aria-hidden="true">▾</span>
+        </button>
+        <div class="nx-float-card" id="float-status-card" role="dialog" aria-label="任务态势悬浮卡" hidden>
+          <div class="nx-float-card__head">
+            <span>后台态势与快捷入口</span>
+            <span class="de-tag">不打断当前操作</span>
+          </div>
+          <div class="nx-float-item">
+            <div class="nx-float-item__meta">
+              <strong>Verify-Runner · 三形态并行</strong>
+              <span>2 Pass / 1 Fail · 后台运行中</span>
+            </div>
+            <div class="nx-float-item__acts">
+              <button type="button" class="nx-inline-btn" data-float-action="subagent">轨迹</button>
+              <button type="button" class="nx-inline-btn" data-float-action="stop">停止</button>
+            </div>
+          </div>
+          <div class="nx-float-item">
+            <div class="nx-float-item__meta">
+              <strong>Mate X6 底部遮挡 12vp</strong>
+              <span>CartFooter.ets:L44 · +4/-2 待审</span>
+            </div>
+            <div class="nx-float-item__acts">
+              <button type="button" class="nx-inline-btn" data-float-action="diff">Diff</button>
+              <button type="button" class="nx-inline-btn" data-float-action="inspect">现场</button>
+            </div>
+          </div>
+          <div class="nx-float-item">
+            <div class="nx-float-item__meta">
+              <strong>三形态并行验证报告</strong>
+              <span>静态产物 · 本会话可追溯</span>
+            </div>
+            <div class="nx-float-item__acts">
+              <button type="button" class="nx-inline-btn" data-float-action="artifact">预览</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div class="nx-center__head" id="center-head" hidden>
         <div class="nx-center__title-row">
           <span class="nx-center__title" id="center-session-title">购物车结算重构 · 批注与 UI 局部修改</span>
@@ -8291,6 +9001,12 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
                 <button type="button" class="nx-menu__item" data-project-action="struct">项目结构</button>
               </div>
             </div>
+          <span class="nx-toprow-sep" aria-hidden="true"></span>
+          <div class="nx-branch-anchor">
+            <button type="button" class="de-chip nx-composer-chip" id="btn-composer-branch" data-branch-trigger aria-expanded="false" aria-haspopup="menu" title="切换 Git 分支"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-工具栏-ic-ide-git"/></svg><span class="nx-composer-chip__branch" id="composer-branch-label">feat/cart-checkout ▾</span></button>
+          </div>
+          <button type="button" class="de-chip nx-composer-chip" id="btn-composer-diff" title="查看工作区 Diff 变更"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-diff"/></svg><span class="nx-diff-stat"><span class="add">+24</span> <span class="del">-8</span></span></button>
+          <button type="button" class="de-chip nx-composer-chip" id="btn-composer-term" title="打开 / 收起终端"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-工具栏-ic-ide-terminal"/></svg><span class="nx-term-chip-text">终端</span></button>
           <div class="nx-hero-chips" aria-label="推荐快捷起点">
             <button type="button" class="de-chip" data-quick-session="s2"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-工具栏-ic-ide-gallery"/></svg><span>设计稿转ArkTS</span></button>
             <button type="button" class="de-chip" data-quick-session="s4"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-工具栏-ic-ide-codelineter"/></svg><span>问题分析定位</span></button>
@@ -8363,6 +9079,9 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
 
     <!-- 右侧融合画布（无冗余顶部 Tab，由最右侧 44px 垂直工具条直接切换 4 大视角） -->
     <section class="nx-right" id="right-panel" aria-label="右侧工作画布">
+      <div class="nx-scope-bar" id="nx-scope-bar"><span class="nx-scope-bar__left"><span class="nx-scope-dot" id="nx-scope-dot" data-scope="project"></span><span id="nx-scope-label">工程级保活 · Healthy_life（同项目切会话不重载）</span></span><button type="button" class="nx-inline-btn" id="btn-jump-recommended" hidden>直达本会话推荐 →</button></div>
+      <div class="nx-right-stage">
+        <div class="nx-right-primary" id="right-primary-slot">
       
 
       <!-- 视角 1：工程文件 & LSP 批注 -->
@@ -8404,6 +9123,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
             </div>
           </div>
           <div class="nx-tabbar__actions">
+            <button type="button" class="de-icon-button de-icon-button--s" id="btn-code-copy-path" title="复制当前文件路径" aria-label="复制路径"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-copy"/></svg></button>
             <div class="nx-tab-overflow-wrap" id="tab-overflow-anchor">
               <button type="button" class="nx-tab-overflow" id="btn-tabs-overflow" hidden aria-expanded="false" aria-haspopup="menu" title="查看被隐藏的工程页签">+1 ▾</button>
               <div class="nx-tabs-popover" id="code-tabs-popover" role="menu" hidden></div>
@@ -8450,7 +9170,9 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
             <button type="button" class="nx-diff-ftab" data-diff-filter="hvigorfile.ts" aria-selected="false">hvigor</button>
           </div>
           <div class="nx-bar-right">
+            <button type="button" class="de-button de-button--secondary de-button--s" id="btn-diff-revert">还原</button>
             <button type="button" class="de-button de-button--secondary de-button--s" id="btn-diff-accept">全部采纳</button>
+            <button type="button" class="de-button de-button--primary de-button--s" id="btn-diff-commit">暂存提交</button>
           </div>
         </div>
         <div class="nx-pane__body">
@@ -8475,6 +9197,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
             <button type="button" class="de-segmented__item" data-form="tri" aria-selected="false">三折</button>
           </div>
           <div class="nx-bar-right">
+            <button type="button" class="de-button de-button--secondary de-button--s" id="btn-device-dual" aria-pressed="false" title="并排对比直板与折叠屏">双机对比</button>
             <button type="button" class="de-button de-button--primary de-button--s" id="btn-ui-hotreload">
               <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-工具栏-ic-ide-hotreload"/></svg>
               <span>Hot Reload</span>
@@ -8488,6 +9211,25 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
             <div class="nx-sub-hint" id="device-mode-hint">轻量 Inspector：点选画面节点高亮源码，局部改写不触发全量重构。</div>
             <span class="de-tag de-tag--danger" id="device-hr-badge" style="white-space:nowrap">SafeArea 遮挡 12vp</span>
+          </div>
+          <div class="nx-dual-devices" id="device-dual-stage" hidden>
+            <div class="nx-dual-card">
+              <div class="nx-dual-card__head"><strong>Mate 70 Pro · 直板</strong><span class="de-tag de-tag--success">Pass</span></div>
+              <div class="nx-dual-screen">
+                <div style="display:flex;justify-content:space-between;color:var(--text-tertiary)"><span>19:52</span><span>安全区正常</span></div>
+                <div><strong>‹ 确认订单</strong> · ¥4,579</div>
+                <div class="nx-dual-cta"><span>实付 ¥4,579</span><span>去结算</span></div>
+              </div>
+            </div>
+            <div class="nx-dual-card">
+              <div class="nx-dual-card__head"><strong>Mate X6 · 折叠展开态</strong><span class="de-tag de-tag--danger">遮挡 12vp</span></div>
+              <div class="nx-dual-screen">
+                <div style="display:flex;justify-content:space-between;color:var(--text-tertiary)"><span>19:52</span><span>三级页</span></div>
+                <div><strong>‹ 确认订单</strong> · ¥4,579</div>
+                <div class="nx-dual-cta"><span>实付 ¥4,579</span><span>去结算</span></div>
+                <div class="nx-dual-warn">底部遮挡 12vp · CartFooter:L44</div>
+              </div>
+            </div>
           </div>
           <div class="nx-inspector-grid">
             <div class="nx-sim-stage">
@@ -8807,7 +9549,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
       </div>
       <div class="nx-pane" id="pane-artifacts">
         <div class="nx-pane__bar">
-          <strong>文件与产物</strong>
+          <strong>产物 Artifacts</strong><span class="de-tag">静态交付物</span>
           <div class="de-segmented" role="group" aria-label="产物范围">
             <button type="button" class="de-segmented__item" data-art-scope="session" aria-selected="false">当前会话</button>
             <button type="button" class="de-segmented__item" data-art-scope="project" aria-selected="true">整个项目</button>
@@ -8820,14 +9562,35 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
             <button type="button" class="nx-art-row" data-artifact="shot" data-art-where="session" data-open-artifact="shot"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-image"/></svg><span class="nx-art-row__main"><strong>UI 遮挡现场快照 Mate X6</strong><span class="nx-art-row__meta">PNG · 840 KB · 19:36</span></span><span class="nx-art-go">预览</span></button>
             <button type="button" class="nx-art-row" data-artifact="hap" data-art-where="project" data-open-artifact="hap"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-文件类型-树结构-hap"/></svg><span class="nx-art-row__main"><strong>entry-default-signed.hap</strong><span class="nx-art-row__meta">HAP · 18.6 MB · 18:05</span></span><span class="nx-art-go">定位</span></button>
             <button type="button" class="nx-art-row" data-artifact="arch" data-art-where="project" data-open-artifact="arch"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-projectstructure"/></svg><span class="nx-art-row__main"><strong>架构摘要</strong><span class="nx-art-row__meta">Markdown · 12 KB · 昨天</span></span><span class="nx-art-go">预览</span></button>
-          </div>
+          
+          <div class="nx-art-preview" id="artifact-preview-box">
+            <div class="nx-art-preview__head">
+              <strong id="art-preview-title">三形态并行验证报告</strong>
+              <span class="de-tag" id="art-preview-meta">PDF · 当前会话</span>
+            </div>
+            <div class="nx-art-preview__body" id="art-preview-body">直板与三折叠主链路通过；Mate X6 折叠展开态发现底部 12vp SafeArea 遮挡。</div>
+            <div class="nx-art-preview__foot">
+              <span style="font-size:11px;color:var(--text-tertiary)">产物区仅展示静态快照，不抢占当前工作面板</span>
+              <button type="button" class="de-button de-button--primary de-button--s" id="btn-art-open-live">打开多形态实时矩阵 ↗</button>
+            </div>
+          </div></div>
         </div>
       </div>
       <div class="nx-pane" id="pane-terminal">
         <div class="nx-pane__bar">
           <strong>终端</strong>
           <span class="de-tag">hvigor · zsh</span>
-          <button type="button" class="de-icon-button de-icon-button--s" id="btn-term-clear" title="清空" aria-label="清空终端"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-delete"/></svg></button>
+          <div class="nx-bar-right">
+            <button type="button" class="de-icon-button de-icon-button--s" id="btn-term-rerun" title="复跑上次构建命令" aria-label="复跑上次命令"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-replay"/></svg></button>
+            <button type="button" class="de-icon-button de-icon-button--s" id="btn-term-new" title="新建终端实例" aria-label="新建终端实例"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-add"/></svg></button>
+            <button type="button" class="de-icon-button de-icon-button--s" id="btn-term-clear" title="清空" aria-label="清空终端"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-delete"/></svg></button>
+        </div>
+          </div>
+        <div class="nx-term-tabs" id="pane-terminal-tabs" role="tablist" aria-label="终端实例切换">
+          <button type="button" class="nx-term-tab" data-term-tab="t1" aria-selected="true">zsh #1</button>
+          <button type="button" class="nx-term-tab" data-term-tab="t2" aria-selected="false">hvigor-watch #2</button>
+          <button type="button" class="nx-term-tab" data-term-tab="t3" aria-selected="false">hilog #3</button>
+          <button type="button" class="nx-term-tab" id="btn-term-add-tab" title="新建终端">+</button>
         </div>
         <div class="nx-pane__body">
           <pre class="nx-diff-block" id="term-screen">$ hvigorw assembleHap --mode module -p product=default
@@ -9021,6 +9784,80 @@ I  Ability: foldStatus expanded</pre>
         </div>
       </div>
 
+      <!-- 02 自己开发自己：自定义扩展面板 -->
+      <div class="nx-pane" id="pane-custom-ext">
+        <div class="nx-pane__bar">
+          <strong>鸿蒙规范与埋点自检</strong>
+          <span class="de-tag de-tag--brand">AI 自建面板</span>
+          <div class="nx-bar-right">
+            <button type="button" class="de-button de-button--secondary de-button--s" id="btn-pin-ext-pane">固定到右轨</button>
+          </div>
+        </div>
+        <div class="nx-pane__body">
+          <p class="nx-sub-hint">基于底层 Linter CLI + Skill 现场生成的专属检查面板，可直接固定到右侧工具轨反复调用。</p>
+          <div class="nx-ext-card">
+            <div class="nx-ext-card__row">
+              <strong>1. HDesign 2.0 语义 Token 门禁</strong>
+              <span class="de-tag de-tag--success">通过</span>
+            </div>
+            <span style="font-size:12px;color:var(--text-secondary)">dark/color.json 与 CartFooter.ets 均已对齐语义 Token</span>
+          </div>
+          <div class="nx-ext-card">
+            <div class="nx-ext-card__row">
+              <strong>2. 折叠屏 SafeArea 避让规则</strong>
+              <span class="de-tag de-tag--danger">1 告警</span>
+            </div>
+            <span style="font-size:12px;color:var(--text-secondary)">CartFooter.ets:L44 底部手势区遮挡 12vp，建议补全 expandSafeArea</span>
+          </div>
+          <div class="nx-ext-card">
+            <div class="nx-ext-card__row">
+              <strong>3. 端云埋点与隐私 API 合规</strong>
+              <span class="de-tag de-tag--success">通过</span>
+            </div>
+            <span style="font-size:12px;color:var(--text-secondary)">结算页点击上报与权限 reason 声明校验全部通过</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
+            <button type="button" class="de-button de-button--primary de-button--s" id="btn-ext-fix-ai">回传 AI 一键修复</button>
+            <button type="button" class="de-button de-button--secondary de-button--s" id="btn-pane-create-ext">+ 生成新工具面板</button>
+          </div>
+        </div>
+      </div>
+
+        </div><!-- /#right-primary-slot -->
+        <div class="de-splitter" id="split-v-splitter" role="separator" aria-orientation="vertical" aria-label="调整左右分屏比例" hidden></div>
+        <div class="nx-right-secondary" id="right-secondary-slot" hidden aria-label="右侧副分屏">
+          <div class="nx-pane__bar">
+            <select class="de-select" id="secondary-pane-select" aria-label="选择副分屏视角" style="max-width:190px">
+              <option value="device" selected>投屏 · Mate X6 对照</option>
+              <option value="verify">多形态自验证矩阵</option>
+              <option value="diff">Diff · CartFooter.ets</option>
+              <option value="code">对照源码 · EntryAbility.ets</option>
+            </select>
+            <div class="nx-bar-right">
+              <button type="button" class="de-icon-button de-icon-button--s" id="btn-close-split" title="关闭副分屏" aria-label="关闭副分屏"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-project-close"/></svg></button>
+            </div>
+          </div>
+          <div class="nx-right-secondary__body" id="secondary-pane-body"></div>
+        </div>
+      </div><!-- /.nx-right-stage -->
+      <div class="de-splitter de-splitter--h" id="split-h-splitter" role="separator" aria-orientation="horizontal" aria-label="调整底部工具抽屉高度" hidden></div>
+      <div class="nx-bottom-drawer" id="right-bottom-drawer" hidden aria-label="底部工程工具抽屉">
+        <div class="nx-pane__bar">
+          <div class="de-segmented" role="group" aria-label="底部抽屉标签">
+            <button type="button" class="de-segmented__item" data-drawer-tab="term" aria-selected="true">终端</button>
+            <button type="button" class="de-segmented__item" data-drawer-tab="build" aria-selected="false">构建日志</button>
+            <button type="button" class="de-segmented__item" data-drawer-tab="hilog" aria-selected="false">Hilog</button>
+            <button type="button" class="de-segmented__item" data-drawer-tab="problems" aria-selected="false">Problems 3</button>
+          </div>
+          <div class="nx-bar-right">
+            <button type="button" class="de-icon-button de-icon-button--s" id="btn-drawer-new-term" title="新建终端实例" aria-label="新建终端实例"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-add"/></svg></button>
+            <button type="button" class="de-icon-button de-icon-button--s" id="btn-close-drawer" title="收起底部抽屉" aria-label="收起底部抽屉"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-project-close"/></svg></button>
+          </div>
+        </div>
+        <div class="nx-bottom-drawer__body" id="drawer-body-content"></div>
+      </div>
+
+
 
 
 
@@ -9037,9 +9874,12 @@ I  Ability: foldStatus expanded</pre>
         <button type="button" class="de-icon-button de-icon-button--m" data-rtool="pane-verify" aria-pressed="false" data-tip="多形态自验证" data-tip-sub="有失败项" aria-label="多形态自验证"><svg class="de-svg-icon" aria-hidden="true"><use href="#hm-ic-ide-有效性检查"/></svg><span class="nx-rslot"><span class="nx-rdot nx-rdot--error"></span></span></button>
         <button type="button" class="de-icon-button de-icon-button--m" data-rtool="pane-perf" aria-pressed="false" data-tip="构建与调优" aria-label="构建与调优"><svg class="de-svg-icon" aria-hidden="true"><use href="#hm-调优-ic-ide-cpu"/></svg></button>
         <span class="nx-stripe-sep"></span>
+        <button type="button" class="de-icon-button de-icon-button--m" id="btn-rtool-custom-ext" data-rtool="pane-custom-ext" aria-pressed="false" data-tip="鸿蒙规范自检" data-tip-sub="已固定自定义面板" aria-label="鸿蒙规范自检" hidden><svg class="de-svg-icon" aria-hidden="true"><use href="#hm-ic-ide-pin"/></svg></button>
         <button type="button" class="de-icon-button de-icon-button--m" id="btn-rtool-more" aria-haspopup="menu" aria-expanded="false" aria-pressed="false" data-tip="更多工具" data-tip-sub="产物 / 终端 / 日志 / Studio 工具窗" aria-label="更多工具"><svg class="de-svg-icon" aria-hidden="true"><use href="#hm-ic-ide-more"/></svg><span class="nx-rslot"><span class="nx-rdot nx-rdot--warn"></span></span></button>
       </div>
       <div class="de-stripe__group nx-stripe-bottom">
+        <button type="button" class="de-icon-button de-icon-button--m" id="btn-toggle-split" aria-pressed="false" data-tip="左右双分屏" data-tip-sub="Alt+点击工具可直达副屏" aria-label="左右双分屏"><svg class="de-svg-icon" aria-hidden="true"><use href="#hm-工具栏-ic-ide-layout"/></svg></button>
+        <button type="button" class="de-icon-button de-icon-button--m" id="btn-toggle-drawer" aria-pressed="false" data-tip="底部工具抽屉" data-tip-sub="终端 / 日志 / Problems" aria-label="底部工具抽屉"><svg class="de-svg-icon" aria-hidden="true"><use href="#hm-调优-ic-ide-layout-down"/></svg></button>
         <button type="button" class="de-icon-button de-icon-button--m" id="btn-open-ide" data-tip="打开完整 IDE" data-tip-sub="独立窗口跳出" aria-label="打开 IDE"><span class="nx-ide-glyph" aria-hidden="true">IDE</span></button>
       </div>
     </nav>
@@ -9065,6 +9905,58 @@ I  Ability: foldStatus expanded</pre>
     </span>
   </footer>
 
+
+  <!-- 同窗完整 IDE 态视口（决策点 01 主路径：共享顶部外框架与同一 AI 会话） -->
+  <div class="nx-ide-full" id="ide-full-stage" hidden aria-label="DevEco Studio 完整 IDE 视图">
+    <div class="nx-ide-full__main">
+      <aside class="nx-ide-full__tree" id="ide-full-tree" aria-label="工程目录树">
+        <div class="nx-pane__bar">
+          <strong>Project</strong>
+          <span class="de-tag">API 22</span>
+        </div>
+        <button type="button" class="nx-ide-full__tree-item" data-ide-file="CartFooter.ets" aria-current="page"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-文件类型-树结构-arkts"/></svg><span>CartFooter.ets</span></button>
+        <button type="button" class="nx-ide-full__tree-item" data-ide-file="EntryAbility.ets"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-文件类型-树结构-arkts"/></svg><span>EntryAbility.ets</span></button>
+        <button type="button" class="nx-ide-full__tree-item" data-ide-file="hvigorfile.ts"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#nu-filetypes-javascript"/></svg><span>hvigorfile.ts</span></button>
+        <button type="button" class="nx-ide-full__tree-item" data-ide-file="module.json5"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-文件类型-树结构-json"/></svg><span>module.json5</span></button>
+        <button type="button" class="nx-ide-full__tree-item" data-ide-file="oh-package.json5"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-文件类型-树结构-json"/></svg><span>oh-package.json5</span></button>
+      </aside>
+      <div class="nx-ide-full__editor-col">
+        <div class="nx-pane__bar">
+          <span id="ide-full-crumb" style="font-size:12px;color:var(--text-secondary)">Healthy_life › entry › CartFooter.ets</span>
+          <div class="nx-bar-right">
+            <button type="button" class="de-button de-button--secondary de-button--s" id="btn-ide-drawer-toggle">底栏工具</button>
+            <button type="button" class="de-button de-button--secondary de-button--s" id="btn-ide-popout">独立窗口弹出 ↗</button>
+            <button type="button" class="de-icon-button de-icon-button--s" id="btn-ide-ai-toggle" aria-pressed="true" title="折叠 / 展开右侧 AI 侧栏" aria-label="切换 AI 侧栏"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-调优-ic-ide-layout-right"/></svg></button>
+          </div>
+        </div>
+        <div class="nx-ide-full__code" id="ide-full-code"></div>
+        <div class="nx-ide-full__drawer" id="ide-full-drawer">
+          <div class="nx-pane__bar">
+            <div class="de-segmented" role="group" aria-label="IDE 底部工具">
+              <button type="button" class="de-segmented__item" data-ide-dtab="term" aria-selected="true">终端</button>
+              <button type="button" class="de-segmented__item" data-ide-dtab="problems" aria-selected="false">Problems 3</button>
+              <button type="button" class="de-segmented__item" data-ide-dtab="build" aria-selected="false">构建日志</button>
+              <button type="button" class="de-segmented__item" data-ide-dtab="hilog" aria-selected="false">Hilog</button>
+            </div>
+          </div>
+          <pre class="nx-ide-full__drawer-body" id="ide-full-drawer-body">$ hvigorw assembleHap --mode module -p product=default
+&gt; Task :entry:default@CompileArkTS 1.8s
+cindy@deveco Healthy_life % </pre>
+        </div>
+      </div>
+      <aside class="nx-ide-full__ai" id="ide-ai-sidebar" aria-label="IDE 态共享 AI 侧栏">
+        <div class="nx-pane__bar">
+          <strong id="ide-ai-title" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">共享 AI 会话</strong>
+          <button type="button" class="de-button de-button--secondary de-button--s" id="btn-ide-back-code">回 Code 态</button>
+        </div>
+        <div class="nx-ide-full__ai-feed" id="ide-ai-feed"></div>
+        <div class="nx-ide-full__ai-foot">
+          <span class="de-tag de-tag--brand">零上下文丢失</span>
+          <span style="font-size:11.5px;color:var(--text-tertiary)">与 Code 态实时同步同一会话</span>
+        </div>
+      </aside>
+    </div>
+  </div>
 </section>
 
 <!-- 轻提示 Toast -->
@@ -9125,6 +10017,19 @@ I  Ability: foldStatus expanded</pre>
     <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-工具栏-ic-ide-build-anylzer"/></svg>
     <span class="nx-more-item__label">服务与 TODO 清单</span>
   </button>
+  <div class="nx-more-sep"></div>
+  <div class="nx-more-group-label">自定义扩展（自己开发自己）</div>
+  <div class="nx-more-row-wrap">
+    <button type="button" class="nx-more-item" role="menuitem" data-rtool-more="pane-custom-ext">
+      <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-skill"/></svg>
+      <span class="nx-more-item__label">鸿蒙规范与埋点自检</span>
+    </button>
+    <button type="button" class="de-icon-button de-icon-button--s" id="btn-pin-custom-ext" aria-pressed="false" title="固定到右侧工具轨" aria-label="固定到右轨"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-pin"/></svg></button>
+  </div>
+  <button type="button" class="nx-more-item" role="menuitem" id="btn-create-custom-ext">
+    <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-ai填充"/></svg>
+    <span class="nx-more-item__label">+ 用 AI 生成自定义面板</span>
+  </button>
 </div>
 <div class="nx-rail-tooltip" id="nx-rail-tooltip" role="tooltip" hidden></div>
 
@@ -9139,6 +10044,7 @@ I  Ability: foldStatus expanded</pre>
     <button type="button" class="de-segmented__item" data-set-tab="mcp" aria-selected="false">MCP</button>
     <button type="button" class="de-segmented__item" data-set-tab="skill" aria-selected="false">技能 12</button>
     <button type="button" class="de-segmented__item" data-set-tab="agent" aria-selected="false">智能体 7</button>
+    <button type="button" class="de-segmented__item" data-set-tab="ext" aria-selected="false">扩展</button>
   </div>
   <div class="nx-settings-pane" id="set-pane-theme">
     <div class="nx-settings-row">
@@ -9174,7 +10080,22 @@ I  Ability: foldStatus expanded</pre>
     <div class="nx-skill-row"><span>代码重构主控 Agent</span><input type="checkbox" role="switch" class="de-switch" checked aria-label="启用代码重构主控 Agent"></div>
     <div class="nx-skill-row"><span>多形态验证与调优 Subagent</span><input type="checkbox" role="switch" class="de-switch" checked aria-label="启用多形态验证与调优 Subagent"></div>
   </div>
+  <div class="nx-settings-pane" id="set-pane-ext" hidden>
+    <div class="nx-skill-row"><span>鸿蒙规范与埋点自检（固定到右轨）</span><input type="checkbox" role="switch" class="de-switch" id="chk-ext-pin" aria-label="固定自定义扩展到右轨"></div>
+    <div class="nx-skill-row"><span>允许 AI 基于 CLI/MCP 现场生成面板</span><input type="checkbox" role="switch" class="de-switch" checked aria-label="启用生成式扩展面板"></div>
+    <div style="display:flex;justify-content:flex-end;margin-top:6px"><button type="button" class="de-button de-button--primary de-button--s" id="btn-set-create-ext">+ 用 AI 生成新工具面板</button></div>
+  </div>
 </div>
+<!-- Cmd+K 全局快捷命令面板 (06) -->
+<div class="nx-cmdk" id="cmd-palette" role="dialog" aria-label="全局命令面板" hidden>
+  <div class="nx-cmdk__head">
+    <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-工具栏-ic-ide-search"/></svg>
+    <input type="search" class="nx-cmdk__input" id="cmd-palette-input" placeholder="输入命令、分支、面板或工具 (Cmd+K)..." aria-label="搜索命令">
+    <span class="nx-cmdk__kbd">Esc</span>
+  </div>
+  <div class="nx-cmdk__list" id="cmd-palette-list"></div>
+</div>
+
 <div class="nx-toast-wrap" id="toast-wrap" hidden>
   <div class="de-toast-inline" id="toast-msg">已更新</div>
 </div>
@@ -11369,6 +12290,781 @@ I  Ability: foldStatus expanded</pre>
     }
 
   } catch (err) {}
+
+
+  /* NX80_UPGRADE_V2_JS */
+  (function initNx80Upgrades() {
+    var appShell = document.querySelector('.nx-app');
+    var ideFullStage = document.getElementById('ide-full-stage');
+    var btnModeCode = document.getElementById('btn-mode-code');
+    var btnModeIde = document.getElementById('btn-mode-ide');
+    var btnIdeBackCode = document.getElementById('btn-ide-back-code');
+    var btnIdeAiToggle = document.getElementById('btn-ide-ai-toggle');
+    var ideAiSidebar = document.getElementById('ide-ai-sidebar');
+    var ideAiFeed = document.getElementById('ide-ai-feed');
+    var ideAiTitle = document.getElementById('ide-ai-title');
+    var ideFullCode = document.getElementById('ide-full-code');
+    var ideFullCrumb = document.getElementById('ide-full-crumb');
+    var ideFullDrawer = document.getElementById('ide-full-drawer');
+    var ideFullDrawerBody = document.getElementById('ide-full-drawer-body');
+    var btnIdeDrawerToggle = document.getElementById('btn-ide-drawer-toggle');
+
+    function syncIdeFullCode(fileName) {
+      var fname = fileName || activeCodeFile || 'CartFooter.ets';
+      if (ideFullCrumb) ideFullCrumb.textContent = currentProjectName() + ' › entry › ' + fname;
+      if (!ideFullCode) return;
+      var rows = (fileSources && fileSources[fname]) ? fileSources[fname] : (fileSources ? fileSources['CartFooter.ets'] : []);
+      ideFullCode.innerHTML = rows.map(function(r){
+        return '<div style="display:flex;gap:12px"><span style="color:var(--text-tertiary);min-width:28px;text-align:right;user-select:none">' + r.n + '</span><span style="white-space:pre">' + r.html + '</span></div>';
+      }).join('');
+      document.querySelectorAll('#ide-full-tree [data-ide-file]').forEach(function(b){
+        b.setAttribute('aria-current', b.getAttribute('data-ide-file') === fname ? 'page' : 'false');
+      });
+    }
+
+    function syncIdeAiContext() {
+      var sk = typeof currentSessKey !== 'undefined' ? currentSessKey : 'empty';
+      if (ideAiTitle) {
+        ideAiTitle.textContent = (sk !== 'empty' && sessions[sk]) ? sessions[sk].title : '新建对话 · 共享上下文';
+      }
+      if (ideAiFeed) {
+        if (sk !== 'empty' && sessions[sk]) {
+          ideAiFeed.innerHTML = sessions[sk].html;
+        } else {
+          ideAiFeed.innerHTML = '<div class="de-unit-prose"><p>已从 Code 态无缝切入完整 IDE。你可以直接在这里继续当前会话，左侧工程树与底部终端同步保持活跃。</p></div>';
+        }
+      }
+    }
+
+    window.setAppMode = function(mode) {
+      var isIde = mode === 'ide';
+      if (appShell) appShell.classList.toggle('is-ide-mode', isIde);
+      if (ideFullStage) ideFullStage.hidden = !isIde;
+      if (btnModeCode) btnModeCode.setAttribute('aria-pressed', isIde ? 'false' : 'true');
+      if (btnModeIde) btnModeIde.setAttribute('aria-pressed', isIde ? 'true' : 'false');
+      if (isIde) {
+        syncIdeFullCode(activeCodeFile);
+        syncIdeAiContext();
+      } else {
+        requestAnimationFrame(layoutCodeTabs);
+      }
+    };
+
+    if (btnModeCode) btnModeCode.addEventListener('click', function(){ window.setAppMode('code'); showToast('已切换至 Code 对话工作台'); });
+    if (btnModeIde) btnModeIde.addEventListener('click', function(){ window.setAppMode('ide'); showToast('已同窗切入完整 DevEco Studio IDE · 会话上下文已承接'); });
+    if (btnIdeBackCode) btnIdeBackCode.addEventListener('click', function(){ window.setAppMode('code'); });
+    if (btnIdeAiToggle && ideAiSidebar) btnIdeAiToggle.addEventListener('click', function(){
+      ideAiSidebar.hidden = !ideAiSidebar.hidden;
+      btnIdeAiToggle.setAttribute('aria-pressed', ideAiSidebar.hidden ? 'false' : 'true');
+    });
+    if (btnIdeDrawerToggle && ideFullDrawer) btnIdeDrawerToggle.addEventListener('click', function(){
+      ideFullDrawer.hidden = !ideFullDrawer.hidden;
+    });
+    document.querySelectorAll('#ide-full-tree [data-ide-file]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var fn = b.getAttribute('data-ide-file');
+        selectCodeFile(fn, false);
+        syncIdeFullCode(fn);
+      });
+    });
+    document.querySelectorAll('[data-ide-dtab]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var k = b.getAttribute('data-ide-dtab');
+        document.querySelectorAll('[data-ide-dtab]').forEach(function(x){ x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+        if (!ideFullDrawerBody) return;
+        var map = {
+          term: '$ hvigorw assembleHap --mode module -p product=default\n> Task :entry:default@CompileArkTS 1.8s\ncindy@deveco ' + currentProjectName() + ' % ',
+          problems: '[WARN] CartFooter.ets:44  折叠展开态未声明 expandSafeArea (预估遮挡 12vp)\n[WARN] EntryAbility.ets:19 同步读取首选项耗时 420ms\n[INFO] hvigorfile.ts:6 可启用 incrementalBytecode',
+          build: '[12:04:11] incremental 12.4s · feature_pay duplicate scan 5.2s',
+          hilog: 'W  SafeArea: bottom inset 12vp overlaps Button#CheckoutBtn\nI  Ability: foldStatus expanded'
+        };
+        ideFullDrawerBody.textContent = map[k] || '';
+      });
+    });
+    var btnIdePopout = document.getElementById('btn-ide-popout');
+    if (btnIdePopout) btnIdePopout.addEventListener('click', function(){
+      showToast('已在独立双屏窗口打开 DevEco Studio IDE（' + currentProjectName() + ' · ' + currentBranch + '）');
+    });
+
+    // === 决策点 02：分级绑定（会话级 vs 工程级保活） ===
+    var SESSION_SCOPED_PANES = { 'pane-subagent': 1, 'pane-diff': 1, 'pane-artifacts': 1, 'pane-verify': 1, 'pane-perf': 1 };
+    var PANE_TITLES = {
+      'pane-code': '源码编辑器', 'pane-diff': '变更审阅 Diff', 'pane-device': '投屏 & Inspector',
+      'pane-verify': '多形态自验证', 'pane-perf': '构建与调优', 'pane-subagent': 'Subagent 轨迹',
+      'pane-artifacts': '产物 Artifacts', 'pane-terminal': '终端', 'pane-logs': '日志',
+      'pane-problems': 'Problems', 'pane-git': 'Git', 'pane-services': '服务与 TODO',
+      'pane-custom-ext': '鸿蒙规范自检'
+    };
+    var lastLoadedProjectId = currentProjectId;
+    var recommendedTab = 'pane-code';
+    var recommendedSub = null;
+    var scopeDot = document.getElementById('nx-scope-dot');
+    var scopeLabel = document.getElementById('nx-scope-label');
+    var btnJumpRec = document.getElementById('btn-jump-recommended');
+
+    function updateScopeBar() {
+      var isSession = !!SESSION_SCOPED_PANES[lastRightPane];
+      if (scopeDot) scopeDot.setAttribute('data-scope', isSession ? 'session' : 'project');
+      if (scopeLabel) {
+        scopeLabel.textContent = isSession
+          ? ('会话级视图 · 随对话切换自动更新')
+          : ('工程级保活 · ' + currentProjectName() + '（同项目切会话不重载）');
+      }
+      if (btnJumpRec) {
+        var showJump = !isSession && recommendedTab && recommendedTab !== lastRightPane && currentSessKey !== 'empty';
+        btnJumpRec.hidden = !showJump;
+        if (showJump) btnJumpRec.textContent = '直达本会话推荐（' + (PANE_TITLES[recommendedTab] || recommendedTab) + '）→';
+      }
+    }
+    if (btnJumpRec) btnJumpRec.addEventListener('click', function(){
+      switchRightTab(recommendedTab, recommendedSub || undefined);
+      updateScopeBar();
+    });
+
+    // === 07：对话右上角悬浮状态卡 ===
+    var btnFloatCard = document.getElementById('btn-float-card');
+    var floatCard = document.getElementById('float-status-card');
+    var floatSummary = document.getElementById('float-card-summary');
+    var floatDot = document.getElementById('float-card-dot');
+    function setFloatCard(open) {
+      if (!floatCard || !btnFloatCard) return;
+      floatCard.hidden = !open;
+      btnFloatCard.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    function refreshFloatCard(sessKey) {
+      if (!floatSummary) return;
+      if (sessKey === 's2' || sessKey === 's4') {
+        floatSummary.textContent = 'Perf-Pipeline · 2 项待优化 · +24/-8';
+        if (floatDot) floatDot.setAttribute('data-tone', 'warn');
+      } else if (sessKey === 's6' || sessKey === 's8') {
+        floatSummary.textContent = '已就绪 · 0 Fail · +4/-2';
+        if (floatDot) floatDot.setAttribute('data-tone', 'ok');
+      } else {
+        floatSummary.textContent = 'Verify-Runner · 1 Fail · +24/-8';
+        if (floatDot) floatDot.setAttribute('data-tone', 'err');
+      }
+    }
+    if (btnFloatCard) btnFloatCard.addEventListener('click', function(e){
+      e.stopPropagation();
+      setFloatCard(floatCard ? floatCard.hidden : false);
+    });
+    document.addEventListener('click', function(e){
+      if (floatCard && !floatCard.hidden && !floatCard.contains(e.target) && !(btnFloatCard && btnFloatCard.contains(e.target))) {
+        setFloatCard(false);
+      }
+    });
+    document.querySelectorAll('[data-float-action]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var act = b.getAttribute('data-float-action');
+        setFloatCard(false);
+        if (act === 'subagent') openLinkedResult({ pane: 'pane-subagent' });
+        else if (act === 'stop') showToast('已向 Verify-Runner 发送优雅停止指令');
+        else if (act === 'diff') openLinkedResult({ pane: 'pane-diff' });
+        else if (act === 'inspect') { setDeviceForm('fold'); openLinkedResult({ pane: 'pane-device', sub: 'inspector', node: 'CheckoutBtn' }); }
+        else if (act === 'artifact') { openLinkedResult({ pane: 'pane-artifacts', sub: 'report' }); }
+      });
+    });
+
+    // === 03 & 04：产物内嵌预览 + 统一联动分发器 ===
+    var ARTIFACT_DETAILS = {
+      report: {
+        title: '三形态并行验证报告',
+        meta: 'PDF · 当前会话 · 2 Pass / 1 Fail',
+        body: '直板（Mate 70 Pro）与三折叠（虚拟屏）主链路全部通过；Mate X6 折叠展开态在确认订单三级页出现底部按钮 12vp SafeArea 遮挡。',
+        livePane: 'pane-verify',
+        liveSub: null,
+        liveLabel: '打开多形态实时矩阵 ↗'
+      },
+      perf: {
+        title: '冷启动性能画像 760ms',
+        meta: 'Trace 画像 · 整个项目 · 基线 1,180ms',
+        body: 'Top1 瓶颈为 EntryAbility.onCreate 同步读取 prefs.xml（420ms），迁移至 TaskPool 并延后支付 SDK 初始化后预计可降至 760ms。',
+        livePane: 'pane-perf',
+        liveSub: 'lane',
+        liveLabel: '打开 Profiler 泳道 ↗'
+      },
+      shot: {
+        title: 'UI 遮挡现场快照 Mate X6',
+        meta: 'PNG · 840 KB · CartFooter.ets:L44',
+        body: '手势导航条区域与 Button#CheckoutBtn 底部重叠 12vp。已在源码 L44 标记 LSP 告警并生成安全区避让补丁。',
+        livePane: 'pane-device',
+        liveSub: 'inspector',
+        liveLabel: '直达现场 Inspector ↗'
+      },
+      hap: {
+        title: 'entry-default-signed.hap',
+        meta: '构建包 · 18.6 MB · API 22 Release',
+        body: '已完成 Hvigor 增量构建与 AGC 调试签名校验，可直接推送安装至 Mate 70 Pro 真机或模拟器。',
+        livePane: 'pane-perf',
+        liveSub: 'build',
+        liveLabel: '查看构建性能画像 ↗'
+      },
+      arch: {
+        title: '架构摘要与工程边界',
+        meta: 'Markdown · 12 KB · 模块依赖图',
+        body: '包含 entry、feature_pay、common_ui 三模块边界说明及 HDesign 2.0 Token 约束清单。',
+        livePane: 'pane-code',
+        liveSub: null,
+        liveLabel: '在源码中打开 module.json5 ↗'
+      }
+    };
+    var artPreviewTitle = document.getElementById('art-preview-title');
+    var artPreviewMeta = document.getElementById('art-preview-meta');
+    var artPreviewBody = document.getElementById('art-preview-body');
+    var btnArtOpenLive = document.getElementById('btn-art-open-live');
+    var activeArtifactLive = { pane: 'pane-verify', sub: null };
+
+    window.selectArtifactPreview = function(aid) {
+      var info = ARTIFACT_DETAILS[aid] || ARTIFACT_DETAILS.report;
+      focusArtifact(aid || 'report');
+      if (artPreviewTitle) artPreviewTitle.textContent = info.title;
+      if (artPreviewMeta) artPreviewMeta.textContent = info.meta;
+      if (artPreviewBody) artPreviewBody.textContent = info.body;
+      if (btnArtOpenLive) btnArtOpenLive.textContent = info.liveLabel;
+      activeArtifactLive = { pane: info.livePane, sub: info.liveSub };
+    };
+    if (btnArtOpenLive) btnArtOpenLive.addEventListener('click', function(){
+      if (activeArtifactLive.pane === 'pane-code') {
+        openLinkedResult({ pane: 'pane-code', file: 'module.json5', line: 1 });
+      } else {
+        openLinkedResult({ pane: activeArtifactLive.pane, sub: activeArtifactLive.sub });
+      }
+    });
+    document.querySelectorAll('#pane-artifacts [data-open-artifact]').forEach(function(row){
+      row.addEventListener('click', function(e){
+        e.stopImmediatePropagation();
+        window.selectArtifactPreview(row.getAttribute('data-open-artifact'));
+      }, true);
+    });
+    // Override project home artifact buttons to open Artifacts preview or linked live view cleanly
+    document.querySelectorAll('.nx-ph-card[data-open-artifact]').forEach(function(card){
+      card.addEventListener('click', function(e){
+        e.stopImmediatePropagation();
+        var aid = card.getAttribute('data-open-artifact');
+        switchRightTab('pane-artifacts');
+        window.selectArtifactPreview(aid);
+      }, true);
+    });
+    window.selectArtifactPreview('report');
+
+    function flashElement(el) {
+      if (!el) return;
+      el.classList.remove('is-link-flash');
+      void el.offsetWidth;
+      el.classList.add('is-link-flash');
+      setTimeout(function(){ el.classList.remove('is-link-flash'); }, 1200);
+    }
+
+    window.openLinkedResult = function(cfg) {
+      if (!cfg) return;
+      if (cfg.event && (cfg.event.altKey || cfg.event.metaKey) && window.innerWidth >= 1200 && typeof window.openSecondarySplit === 'function') {
+        window.openSecondarySplit(cfg.pane);
+        return;
+      }
+      if (cfg.pane === 'pane-artifacts') {
+        switchRightTab('pane-artifacts');
+        if (cfg.sub) window.selectArtifactPreview(cfg.sub);
+      } else if (cfg.pane === 'pane-code' && cfg.file) {
+        jumpToCodeLocation(cfg.file, cfg.line || 1);
+      } else {
+        switchRightTab(cfg.pane, cfg.sub || undefined);
+      }
+      if (cfg.node) updateInspectorMeta(cfg.node);
+      if (cfg.slice) selectTraceSlice(cfg.slice);
+      updateScopeBar();
+      setTimeout(function(){
+        var target = document.getElementById(cfg.pane);
+        if (cfg.pane === 'pane-code') target = document.getElementById('code-editor-box');
+        if (cfg.pane === 'pane-device') target = document.getElementById('sim-device-shell');
+        flashElement(target);
+      }, 40);
+    };
+
+    // Wrap loadSession with decision-02 keep-alive logic
+    var origLoadSession = loadSession;
+    loadSession = function(key, opts) {
+      var prevProj = lastLoadedProjectId;
+      var nextProj = currentProjectId;
+      var wasRightOpen = rightExpanded;
+      var curPane = lastRightPane;
+      var s = sessions[key];
+      if (key !== 'empty' && s) {
+        recommendedTab = s.tab || 'pane-code';
+        recommendedSub = s.sub || null;
+      }
+      var keepAlive = (key !== 'empty') && (prevProj === nextProj) && wasRightOpen && !!SESSION_SCOPED_PANES[curPane] === false && !(opts && opts.forcePane);
+      if (keepAlive) {
+        // Temporarily override s.tab so origLoadSession keeps curPane untouched
+        var savedTab = s.tab;
+        var savedSub = s.sub;
+        origLoadSession(key);
+        switchRightTab(curPane);
+        if (!opts || !opts.silentToast) {
+          showToast('工程保活中：保持当前「' + (PANE_TITLES[curPane] || curPane) + '」');
+        }
+        s.tab = savedTab;
+        s.sub = savedSub;
+      } else {
+        origLoadSession(key);
+      }
+      lastLoadedProjectId = nextProj;
+      refreshFloatCard(key);
+      updateScopeBar();
+      if (appShell && appShell.classList.contains('is-ide-mode')) syncIdeAiContext();
+    };
+
+    // Override switchRightTab to refresh scope bar
+    var origSwitchRightTab = switchRightTab;
+    switchRightTab = function(tabId, subView) {
+      origSwitchRightTab(tabId, subView);
+      updateScopeBar();
+    };
+
+    // Wrap feed click handler for unified openLinkedResult + Alt-click secondary split
+    feed.addEventListener('click', function(e){
+      var sw = e.target.closest('[data-switch-tab],[data-jump-tab]');
+      if (!sw) return;
+      e.stopImmediatePropagation();
+      var pane = sw.getAttribute('data-switch-tab') || sw.getAttribute('data-jump-tab');
+      var sub = sw.getAttribute('data-switch-sub');
+      var ln = sw.getAttribute('data-jump-line');
+      window.openLinkedResult({
+        pane: pane,
+        sub: sub,
+        file: ln ? 'CartFooter.ets' : null,
+        line: ln ? parseInt(ln, 10) : 1,
+        event: e
+      });
+    }, true);
+
+    // === 01 & 05：右侧受控双分屏 + 底部抽屉 + 多终端实例 + 双设备并排 ===
+    var secondarySlot = document.getElementById('right-secondary-slot');
+    var secondarySelect = document.getElementById('secondary-pane-select');
+    var secondaryBody = document.getElementById('secondary-pane-body');
+    var splitVSplitter = document.getElementById('split-v-splitter');
+    var btnToggleSplit = document.getElementById('btn-toggle-split');
+    var btnCloseSplit = document.getElementById('btn-close-split');
+    var bottomDrawer = document.getElementById('right-bottom-drawer');
+    var splitHSplitter = document.getElementById('split-h-splitter');
+    var btnToggleDrawer = document.getElementById('btn-toggle-drawer');
+    var btnCloseDrawer = document.getElementById('btn-close-drawer');
+    var drawerBody = document.getElementById('drawer-body-content');
+
+    function renderSecondaryPane(kind) {
+      if (!secondaryBody) return;
+      var k = kind || (secondarySelect ? secondarySelect.value : 'device');
+      if (secondarySelect) secondarySelect.value = k;
+      if (k === 'device') {
+        secondaryBody.innerHTML =
+          '<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px"><strong>Mate X6 · 实时投屏对照</strong><span class="de-tag de-tag--danger">遮挡 12vp</span></div>' +
+          '<div class="nx-dual-screen"><div style="display:flex;justify-content:space-between;color:var(--text-tertiary)"><span>19:52</span><span>展开态 · 三级页</span></div>' +
+          '<div style="padding:8px;border:1px solid var(--line);border-radius:6px"><strong>‹ 确认订单</strong><div style="color:var(--text-secondary);margin-top:4px">MatePad Pro 13.2" · ¥4,579</div></div>' +
+          '<div class="nx-dual-cta"><span>实付 ¥4,579</span><span>去结算</span></div>' +
+          '<div class="nx-dual-warn">SafeArea 底部遮挡 12vp (CartFooter:L44)</div></div>' +
+          '<button type="button" class="de-button de-button--primary de-button--s" id="sec-hotreload-btn">推送 Hot Reload 至对照设备</button>';
+        var hb = document.getElementById('sec-hotreload-btn');
+        if (hb) hb.addEventListener('click', function(){ showToast('已同步推送 Hot Reload 至主副双视图'); });
+      } else if (k === 'verify') {
+        secondaryBody.innerHTML =
+          '<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px"><strong>三形态并行矩阵</strong><span class="de-tag de-tag--warning">2/3 Pass</span></div>' +
+          '<div class="nx-ext-card"><div class="nx-ext-card__row"><strong>Mate 70 Pro（直板）</strong><span class="de-tag de-tag--success">Pass</span></div><div style="font-size:11.5px;color:var(--text-secondary)">主链路与安全区避让通过</div></div>' +
+          '<div class="nx-ext-card"><div class="nx-ext-card__row"><strong>Mate X6（折叠展开）</strong><span class="de-tag de-tag--danger">Fail</span></div><div style="font-size:11.5px;color:var(--text-secondary)">CheckoutBtn 底部遮挡 12vp</div></div>' +
+          '<div class="nx-ext-card"><div class="nx-ext-card__row"><strong>三折叠（虚拟屏）</strong><span class="de-tag de-tag--success">Pass</span></div><div style="font-size:11.5px;color:var(--text-secondary)">栅格断点自适应正常</div></div>';
+      } else if (k === 'diff') {
+        secondaryBody.innerHTML =
+          '<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px"><strong>CartFooter.ets 变更对照</strong><span class="nx-diff-stat"><span class="add">+18</span> <span class="del">-6</span></span></div>' +
+          '<pre class="nx-diff-block">@@ -42,4 +42,6 @@\n-  Button("去结算").width(120)\n+  Button("去结算")\n+    .width(this.isExpanded ? 180 : 120)\n+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])</pre>';
+      } else {
+        secondaryBody.innerHTML =
+          '<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px"><strong>EntryAbility.ets (对照阅读)</strong><span class="de-tag">L19 耗时告警</span></div>' +
+          '<pre class="nx-diff-block">17: onCreate(want: Want) {\n18:   // 建议迁移至 TaskPool 异步加载\n19:   const prefs = dataPreferences.getPreferencesSync(this.context, "cart");\n20:   initPaySDK();\n21: }</pre>';
+      }
+    }
+
+    function setRightContainerSplitFlex(enable) {
+      var rightBox = (typeof ideSubcard !== 'undefined' && ideSubcard) ? ideSubcard : ((typeof ideCard !== 'undefined' && ideCard) ? ideCard : rightPanel);
+      if (!rightBox) return;
+      if (enable) {
+        var targetW = Math.min(760, Math.max(580, Math.round(window.innerWidth * 0.52)));
+        rightBox.style.flex = '0 0 ' + targetW + 'px';
+      } else {
+        rightBox.style.flex = '';
+      }
+    }
+
+    window.setSecondarySplit = function(open, kind) {
+      if (open && window.innerWidth < 1200) {
+        window.setBottomDrawer(true, 'term');
+        showToast('当前视口偏窄，已自动降级为底部工具抽屉');
+        return;
+      }
+      if (open && !rightExpanded) setRightVisible(true);
+      if (secondarySlot) secondarySlot.hidden = !open;
+      if (splitVSplitter) splitVSplitter.hidden = !open;
+      if (btnToggleSplit) btnToggleSplit.setAttribute('aria-pressed', open ? 'true' : 'false');
+      setRightContainerSplitFlex(open);
+      if (open) renderSecondaryPane(kind || (secondarySelect ? secondarySelect.value : 'device'));
+      requestAnimationFrame(layoutCodeTabs);
+    };
+
+    window.openSecondarySplit = function(paneId) {
+      var map = { 'pane-device': 'device', 'pane-verify': 'verify', 'pane-diff': 'diff', 'pane-code': 'code' };
+      window.setSecondarySplit(true, map[paneId] || 'device');
+    };
+
+    if (btnToggleSplit) btnToggleSplit.addEventListener('click', function(){
+      window.setSecondarySplit(secondarySlot ? secondarySlot.hidden : true);
+    });
+    if (btnCloseSplit) btnCloseSplit.addEventListener('click', function(){ window.setSecondarySplit(false); });
+    if (secondarySelect) secondarySelect.addEventListener('change', function(){ renderSecondaryPane(secondarySelect.value); });
+
+    // Multi-terminal state shared between #pane-terminal and bottom drawer
+    var termInstances = [
+      { id: 't1', name: 'zsh #1', buf: '$ hvigorw assembleHap --mode module -p product=default\n> Task :entry:default@PackageHap 4.2s\ncindy@deveco Healthy_life % ' },
+      { id: 't2', name: 'hvigor-watch #2', buf: '[watch] watching entry/src/main/ets ...\n[watch] CartFooter.ets changed -> incremental compile 0.8s (READY)\n' },
+      { id: 't3', name: 'hilog #3', buf: '19:52:01.104 I ArkUI: CheckoutOrderPage onPageShow\n19:52:01.118 W SafeArea: bottom inset 12vp overlaps CheckoutBtn\n' }
+    ];
+    var activeTermId = 't1';
+    var activeDrawerTab = 'term';
+
+    function renderTermInstances() {
+      var cur = termInstances.find(function(x){ return x.id === activeTermId; }) || termInstances[0];
+      var mainScreen = document.getElementById('term-screen');
+      if (mainScreen) mainScreen.textContent = cur.buf;
+      document.querySelectorAll('[data-term-tab]').forEach(function(b){
+        b.setAttribute('aria-selected', b.getAttribute('data-term-tab') === activeTermId ? 'true' : 'false');
+      });
+      if (activeDrawerTab === 'term' && drawerBody) {
+        var tabsHtml = '<div style="display:flex;gap:6px;margin-bottom:6px">' + termInstances.map(function(t){
+          return '<button type="button" class="de-chip" data-drawer-term="' + t.id + '" aria-pressed="' + (t.id === activeTermId ? 'true' : 'false') + '">' + t.name + '</button>';
+        }).join('') + '</div>';
+        drawerBody.innerHTML = tabsHtml + '<pre class="nx-diff-block">' + cur.buf.replace(/</g, '&lt;') + '</pre>';
+        drawerBody.querySelectorAll('[data-drawer-term]').forEach(function(b){
+          b.addEventListener('click', function(){ activeTermId = b.getAttribute('data-drawer-term'); renderTermInstances(); });
+        });
+      }
+    }
+    function addTerminalInstance() {
+      var nextNum = termInstances.length + 1;
+      var nid = 't' + nextNum;
+      termInstances.push({ id: nid, name: 'zsh #' + nextNum, buf: 'cindy@deveco ' + currentProjectName() + ' (#' + nextNum + ') % ' });
+      activeTermId = nid;
+      var bar = document.getElementById('pane-terminal-tabs');
+      if (bar) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'nx-term-tab';
+        btn.setAttribute('data-term-tab', nid);
+        btn.textContent = 'zsh #' + nextNum;
+        btn.addEventListener('click', function(){ activeTermId = nid; renderTermInstances(); });
+        var addBtn = document.getElementById('btn-term-add-tab');
+        if (addBtn) bar.insertBefore(btn, addBtn);
+      }
+      renderTermInstances();
+      showToast('已新建终端实例：zsh #' + nextNum);
+    }
+    document.querySelectorAll('[data-term-tab]').forEach(function(b){
+      b.addEventListener('click', function(){ activeTermId = b.getAttribute('data-term-tab'); renderTermInstances(); });
+    });
+    var btnTermAddTab = document.getElementById('btn-term-add-tab');
+    if (btnTermAddTab) btnTermAddTab.addEventListener('click', addTerminalInstance);
+    var btnTermNew = document.getElementById('btn-term-new');
+    if (btnTermNew) btnTermNew.addEventListener('click', addTerminalInstance);
+    var btnTermRerun = document.getElementById('btn-term-rerun');
+    if (btnTermRerun) btnTermRerun.addEventListener('click', function(){
+      var cur = termInstances.find(function(x){ return x.id === activeTermId; }) || termInstances[0];
+      cur.buf += '\n$ hvigorw assembleHap --incremental\n> Build succeeded in 1.9s\ncindy@deveco ' + currentProjectName() + ' % ';
+      renderTermInstances();
+      showToast('已在 ' + cur.name + ' 复跑构建命令');
+    });
+
+    function renderDrawerTab(tab) {
+      activeDrawerTab = tab || activeDrawerTab;
+      document.querySelectorAll('[data-drawer-tab]').forEach(function(b){
+        b.setAttribute('aria-selected', b.getAttribute('data-drawer-tab') === activeDrawerTab ? 'true' : 'false');
+      });
+      if (!drawerBody) return;
+      if (activeDrawerTab === 'term') {
+        renderTermInstances();
+      } else if (activeDrawerTab === 'build') {
+        drawerBody.innerHTML = '<pre class="nx-diff-block">[12:04:11] incremental 12.4s\n[12:04:11] feature_pay duplicate scan 5.2s\n[12:04:12] bytecode cache OFF</pre>';
+      } else if (activeDrawerTab === 'hilog') {
+        drawerBody.innerHTML = '<pre class="nx-diff-block">I  ArkUI: CheckoutOrderPage onPageShow\nW  SafeArea: bottom inset 12vp overlaps Button#CheckoutBtn\nI  Ability: foldStatus expanded</pre>';
+      } else {
+        drawerBody.innerHTML = '<div style="display:flex;flex-direction:column;gap:6px;font-size:12px">' +
+          '<div><strong>[WARN] CartFooter.ets:44</strong> · 折叠展开态未声明 expandSafeArea (12vp)</div>' +
+          '<div><strong>[WARN] EntryAbility.ets:19</strong> · 同步首选项阻塞主线程 420ms</div>' +
+          '<div><strong>[INFO] hvigorfile.ts:6</strong> · 建议开启 incrementalBytecode</div></div>';
+      }
+    }
+
+    window.setBottomDrawer = function(open, tab) {
+      if (open && !rightExpanded) setRightVisible(true);
+      if (bottomDrawer) bottomDrawer.hidden = !open;
+      if (splitHSplitter) splitHSplitter.hidden = !open;
+      if (btnToggleDrawer) btnToggleDrawer.setAttribute('aria-pressed', open ? 'true' : 'false');
+      if (open) renderDrawerTab(tab || activeDrawerTab);
+    };
+    if (btnToggleDrawer) btnToggleDrawer.addEventListener('click', function(){
+      window.setBottomDrawer(bottomDrawer ? bottomDrawer.hidden : true);
+    });
+    if (btnCloseDrawer) btnCloseDrawer.addEventListener('click', function(){ window.setBottomDrawer(false); });
+    var btnDrawerNewTerm = document.getElementById('btn-drawer-new-term');
+    if (btnDrawerNewTerm) btnDrawerNewTerm.addEventListener('click', function(){
+      activeDrawerTab = 'term';
+      addTerminalInstance();
+      renderDrawerTab('term');
+    });
+    document.querySelectorAll('[data-drawer-tab]').forEach(function(b){
+      b.addEventListener('click', function(){ renderDrawerTab(b.getAttribute('data-drawer-tab')); });
+    });
+
+    // Dual-device comparison toggle in #pane-device
+    var btnDeviceDual = document.getElementById('btn-device-dual');
+    var dualStage = document.getElementById('device-dual-stage');
+    var singleStage = document.querySelector('#device-sub-inspector .nx-inspector-grid');
+    window.setDeviceDual = function(on) {
+      if (btnDeviceDual) btnDeviceDual.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (dualStage) dualStage.hidden = !on;
+      if (singleStage) singleStage.hidden = !!on;
+    };
+    if (btnDeviceDual) btnDeviceDual.addEventListener('click', function(){
+      var next = btnDeviceDual.getAttribute('aria-pressed') !== 'true';
+      window.setDeviceDual(next);
+      showToast(next ? '已开启双机并排对比（直板 Mate 70 Pro ⇄ 折叠 Mate X6）' : '已切回单设备 Inspector 视图');
+    });
+
+    // Drag resize for split-v-splitter and split-h-splitter
+    var nxSplitDrag = null;
+    if (splitVSplitter) splitVSplitter.addEventListener('mousedown', function(e){
+      e.preventDefault(); nxSplitDrag = 'v'; document.body.classList.add('nx-is-resizing');
+    });
+    if (splitHSplitter) splitHSplitter.addEventListener('mousedown', function(e){
+      e.preventDefault(); nxSplitDrag = 'h'; document.body.classList.add('nx-is-resizing');
+    });
+    window.addEventListener('mouseup', function(){
+      if (nxSplitDrag) { nxSplitDrag = null; document.body.classList.remove('nx-is-resizing'); }
+    });
+    window.addEventListener('mousemove', function(e){
+      if (!nxSplitDrag) return;
+      if (nxSplitDrag === 'v' && secondarySlot && !secondarySlot.hidden) {
+        var stage = secondarySlot.parentElement;
+        if (!stage) return;
+        var rect = stage.getBoundingClientRect();
+        var secW = Math.max(250, Math.min(rect.width - 260, rect.right - e.clientX));
+        secondarySlot.style.flex = '0 0 ' + Math.round(secW) + 'px';
+      } else if (nxSplitDrag === 'h' && bottomDrawer && !bottomDrawer.hidden) {
+        var rpRect = rightPanel.getBoundingClientRect();
+        var dh = Math.max(120, Math.min(rpRect.height * 0.55, rpRect.bottom - e.clientY));
+        bottomDrawer.style.flex = '0 0 ' + Math.round(dh) + 'px';
+      }
+    });
+
+    // Alt/Option + click on right rail icons opens directly in secondary split
+    rtoolBtns.forEach(function(btn){
+      btn.addEventListener('click', function(e){
+        if (e.altKey || e.metaKey) {
+          e.stopImmediatePropagation();
+          var pid = btn.getAttribute('data-rtool');
+          window.openSecondarySplit(pid);
+          showToast('已在副分屏打开：' + (PANE_TITLES[pid] || pid));
+        }
+      }, true);
+    });
+
+    // === 06：Codex 快捷条、面板动作与 Cmd+K 命令面板 ===
+    var compDiff = document.getElementById('btn-composer-diff');
+    if (compDiff) compDiff.addEventListener('click', function(){ openLinkedResult({ pane: 'pane-diff' }); });
+    var compTerm = document.getElementById('btn-composer-term');
+    if (compTerm) compTerm.addEventListener('click', function(){
+      if (!rightExpanded) {
+        switchRightTab('pane-terminal');
+      } else {
+        window.setBottomDrawer(bottomDrawer ? bottomDrawer.hidden : true, 'term');
+      }
+    });
+    var btnCodeCopy = document.getElementById('btn-code-copy-path');
+    if (btnCodeCopy) btnCodeCopy.addEventListener('click', function(){
+      var p = currentProjectName() + '/entry/src/main/ets/' + (activeCodeFile || 'CartFooter.ets');
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(p).catch(function(){});
+      showToast('已复制文件路径：' + p);
+    });
+    var btnDiffCommit = document.getElementById('btn-diff-commit');
+    if (btnDiffCommit) btnDiffCommit.addEventListener('click', function(){
+      showToast('已暂存并提交至 ' + currentBranch + '（fix(checkout): SafeArea bottom avoid）');
+    });
+    var btnDiffRevert = document.getElementById('btn-diff-revert');
+    if (btnDiffRevert) btnDiffRevert.addEventListener('click', function(){
+      diffHunks.forEach(function(h){ h.accepted = false; });
+      renderDiffPane();
+      showToast('已还原工作区未提交的局部改动');
+    });
+
+    // Sync composer branch label whenever syncBranchLabels runs
+    var origSyncBranchLabels = syncBranchLabels;
+    syncBranchLabels = function() {
+      origSyncBranchLabels();
+      var lbl = document.getElementById('composer-branch-label');
+      if (lbl) lbl.textContent = currentBranch + ' ▾';
+    };
+    syncBranchLabels();
+
+    // Update #btn-open-ide tooltip copy to reflect secondary dual-screen role
+    var btnOpenIdeEl = document.getElementById('btn-open-ide');
+    if (btnOpenIdeEl) {
+      btnOpenIdeEl.setAttribute('data-tip', '在新窗口打开 IDE');
+      btnOpenIdeEl.setAttribute('data-tip-sub', '双屏独立窗口 · 顶栏可同窗切换');
+    }
+
+    // Cmd+K Command Palette
+    var cmdkBox = document.getElementById('cmd-palette');
+    var cmdkInput = document.getElementById('cmd-palette-input');
+    var cmdkList = document.getElementById('cmd-palette-list');
+    var configMask = document.getElementById('config-mask');
+    var CMDK_ITEMS = [
+      { id: 'mode-ide', title: '同窗切换为完整 DevEco Studio IDE', kbd: 'Code / IDE', run: function(){ window.setAppMode('ide'); } },
+      { id: 'mode-code', title: '返回 DevEco Code 对话工作台', kbd: 'Code / IDE', run: function(){ window.setAppMode('code'); } },
+      { id: 'split', title: '开启 / 关闭右侧左右双分屏', kbd: 'Split View', run: function(){ window.setSecondarySplit(secondarySlot ? secondarySlot.hidden : true); } },
+      { id: 'drawer', title: '开启 / 关闭底部终端与日志抽屉', kbd: 'Bottom Drawer', run: function(){ window.setBottomDrawer(bottomDrawer ? bottomDrawer.hidden : true); } },
+      { id: 'dual-dev', title: '切换双机并排对比（Mate 70 Pro ⇄ Mate X6）', kbd: 'Device', run: function(){ switchRightTab('pane-device', 'inspector'); window.setDeviceDual(true); } },
+      { id: 'branch-main', title: '切换 Git 分支为 main', kbd: 'Git', run: function(){ currentBranch = 'main'; syncBranchLabels(); showToast('已切换分支：main'); } },
+      { id: 'branch-feat', title: '切换 Git 分支为 feat/cart-checkout', kbd: 'Git', run: function(){ currentBranch = 'feat/cart-checkout'; syncBranchLabels(); showToast('已切换分支：feat/cart-checkout'); } },
+      { id: 'hotreload', title: '推送 Hot Reload（保留三级结算页状态）', kbd: 'Run', run: function(){ switchRightTab('pane-device', 'inspector'); showToast('Hot Reload 已生效'); } },
+      { id: 'ext', title: '打开自定义扩展面板：鸿蒙规范与埋点自检', kbd: 'Extension', run: function(){ switchRightTab('pane-custom-ext'); } },
+      { id: 'theme', title: '切换深色 / 浅色外观主题', kbd: 'Theme', run: function(){ var cur = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; root.setAttribute('data-theme', cur); syncThemeControls(); } }
+    ];
+    function renderCmdk(q) {
+      if (!cmdkList) return;
+      var kw = (q || '').trim().toLowerCase();
+      var rows = CMDK_ITEMS.filter(function(it){ return !kw || it.title.toLowerCase().indexOf(kw) !== -1 || it.kbd.toLowerCase().indexOf(kw) !== -1; });
+      cmdkList.innerHTML = rows.map(function(it){
+        return '<button type="button" class="nx-cmdk__item" data-cmdk-id="' + it.id + '"><span>' + it.title + '</span><span class="nx-cmdk__kbd">' + it.kbd + '</span></button>';
+      }).join('');
+      cmdkList.querySelectorAll('[data-cmdk-id]').forEach(function(b){
+        b.addEventListener('click', function(){
+          var id = b.getAttribute('data-cmdk-id');
+          window.setCmdkOpen(false);
+          var found = CMDK_ITEMS.find(function(x){ return x.id === id; });
+          if (found) found.run();
+        });
+      });
+    }
+    var origCloseConfigModals = closeConfigModals;
+    closeConfigModals = function() {
+      origCloseConfigModals();
+      if (cmdkBox) cmdkBox.hidden = true;
+    };
+    window.setCmdkOpen = function(open) {
+      if (!cmdkBox) return;
+      origCloseConfigModals();
+      cmdkBox.hidden = !open;
+      if (configMask) configMask.hidden = !open;
+      if (open) {
+        if (cmdkInput) { cmdkInput.value = ''; renderCmdk(''); cmdkInput.focus(); }
+      }
+    };
+    if (configMask) configMask.addEventListener('click', function(){
+      if (cmdkBox && !cmdkBox.hidden) window.setCmdkOpen(false);
+    });
+    if (cmdkInput) cmdkInput.addEventListener('input', function(){ renderCmdk(cmdkInput.value); });
+    var btnSearchTop = document.getElementById('btn-tb-search');
+    if (btnSearchTop) btnSearchTop.addEventListener('click', function(e){
+      e.stopImmediatePropagation();
+      window.setCmdkOpen(true);
+    }, true);
+    document.addEventListener('keydown', function(e){
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        window.setCmdkOpen(cmdkBox ? cmdkBox.hidden : true);
+      } else if (e.key === 'Escape' && cmdkBox && !cmdkBox.hidden) {
+        window.setCmdkOpen(false);
+      }
+    });
+
+    // === 02：自定义扩展（自己开发自己） ===
+    var customRailBtn = document.getElementById('btn-rtool-custom-ext');
+    var btnPinMore = document.getElementById('btn-pin-custom-ext');
+    var btnPinPane = document.getElementById('btn-pin-ext-pane');
+    var extPinned = false;
+    window.setCustomExtPinned = function(pin) {
+      extPinned = !!pin;
+      if (customRailBtn) customRailBtn.hidden = !extPinned;
+      if (btnPinMore) btnPinMore.setAttribute('aria-pressed', extPinned ? 'true' : 'false');
+      if (btnPinPane) btnPinPane.textContent = extPinned ? '已固定到右轨' : '固定到右轨';
+      var sw = document.getElementById('chk-ext-pin');
+      if (sw) sw.checked = extPinned;
+      syncMoreButtonState();
+    };
+    if (btnPinMore) btnPinMore.addEventListener('click', function(e){
+      e.stopPropagation();
+      window.setCustomExtPinned(!extPinned);
+      showToast(extPinned ? '已将「鸿蒙规范自检」固定到右侧工具轨' : '已从右侧工具轨取消固定');
+    });
+    if (btnPinPane) btnPinPane.addEventListener('click', function(){
+      window.setCustomExtPinned(!extPinned);
+      showToast(extPinned ? '已固定到右侧工具轨' : '已取消固定');
+    });
+    var btnCreateExt = document.getElementById('btn-create-custom-ext');
+    var btnPaneCreateExt = document.getElementById('btn-pane-create-ext');
+    var btnSetCreateExt = document.getElementById('btn-set-create-ext');
+    function triggerCreateExt() {
+      setMorePopover(false);
+      closeConfigModals();
+      window.setAppMode('code');
+      if (composerInput) {
+        composerInput.value = '/skill 基于项目现状生成一个「端云埋点与隐私 API 合规检查器」面板并挂载到右轨';
+        composerInput.focus();
+      }
+      showToast('已预填自定义面板生成指令 · 发送即可创建并挂载');
+    }
+    if (btnCreateExt) btnCreateExt.addEventListener('click', triggerCreateExt);
+    if (btnPaneCreateExt) btnPaneCreateExt.addEventListener('click', triggerCreateExt);
+    if (btnSetCreateExt) btnSetCreateExt.addEventListener('click', triggerCreateExt);
+    var btnExtFix = document.getElementById('btn-ext-fix-ai');
+    if (btnExtFix) btnExtFix.addEventListener('click', function(){
+      addContextChip('@CustomExt: SafeArea避让合规告警');
+      showToast('已将自检告警回传至左侧对话上下文');
+      if (composerInput) composerInput.focus();
+    });
+    var chkExtPin = document.getElementById('chk-ext-pin');
+    if (chkExtPin) chkExtPin.addEventListener('change', function(){ window.setCustomExtPinned(chkExtPin.checked); });
+
+    // Add pane-custom-ext to morePanes lookup if exists
+    if (typeof morePanes !== 'undefined') morePanes['pane-custom-ext'] = '鸿蒙规范与埋点自检';
+
+    // New URLSearchParams deep-link hooks
+    try {
+      var qs2 = new URLSearchParams(window.location.search);
+      if (qs2.get('float') === '1') {
+        loadSession('s1', { forcePane: true, silentToast: true });
+        setFloatCard(true);
+      }
+      if (qs2.get('split') === '1') {
+        window.setSecondarySplit(true, qs2.get('splitPane') || 'device');
+      }
+      if (qs2.get('drawer') === '1') {
+        window.setBottomDrawer(true, qs2.get('drawerTab') || 'term');
+      }
+      if (qs2.get('dual') === '1') {
+        switchRightTab('pane-device', 'inspector');
+        window.setDeviceDual(true);
+      }
+      if (qs2.get('ext') === '1') {
+        window.setCustomExtPinned(true);
+        switchRightTab('pane-custom-ext');
+      }
+      if (qs2.get('cmdk') === '1') {
+        window.setCmdkOpen(true);
+      }
+      if (qs2.get('mode') === 'ide') {
+        if (currentSessKey === 'empty') loadSession('s1', { silentToast: true });
+        window.setAppMode('ide');
+      }
+    } catch (err2) {}
+
+    updateScopeBar();
+    refreshFloatCard(typeof currentSessKey !== 'undefined' ? currentSessKey : 'empty');
+  })();
 
 })();
 </script>

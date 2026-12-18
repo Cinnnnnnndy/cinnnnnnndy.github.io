@@ -180,3 +180,27 @@ Dark 石墨阶：S0 `#0A0B0E` 设备壳与顶栏，S1 `#121418` 左栏、Stripe�
 | 构建与调优 `pane-perf` | 无。可优化项不是必须打断 | 构建画像、体检与 Linter、性能泳道、内嵌 HTML 报表、独立 Profiler |
 | 底部 |  | 拆出到副屏、工作台偏好 |
 
+---
+
+## 9. 8.0 双模同窗切换（Code ⇄ IDE）、分级保活、受控分屏与态势悬浮卡规范
+
+1. **同窗双模切换 + 独立窗口副路径（决策 01）**：
+   - 顶栏左上角 `DevEco` 后常驻紧凑分段切换 `[Code | IDE]`（`.nx-mode-switch`），默认处于 `Code` 态；切换至 `IDE` 态时在同一个宿主窗口内展开三栏完整 IDE 视图（`#ide-full-stage`：工程目录树 + 多文件编辑器/底部工具抽屉 + 可折叠 AI 侧栏），与 `Code` 态共享同一当前会话实例，确保零上下文丢失。
+   - 右轨最底部 `#btn-open-ide` 定位为副路径「在新窗口打开 IDE」，用于双屏外接显示器场景的独立窗口跳出。
+2. **右侧工作区分级绑定策略（决策 02）**：
+   - **会话级（Session-Scoped）**：`Subagent 轨迹`、`Diff 审阅`、`产物 Artifacts`、`多形态自验证`、`构建与调优`，切换会话时随会话上下文自动刷新。
+   - **工程级保活（Project-Scoped）**：`源码编辑器`、`投屏 & Inspector`、`终端`、`构建与 Hilog 日志`、`Problems / Git / Services / 自定义扩展`，同项目下切换会话不强制重置或打断真机连接与终端进程，并在 `#nx-scope-bar` 显示保活状态与「直达本会话推荐视图」快捷入口；跨项目切换时整体刷新工程上下文。
+3. **产物区与效果区二分 + 统一结果联动**：
+   - `产物 Artifacts`（`#pane-artifacts`）承载静态可追溯交付物并支持面板内直接预览（`#artifact-preview-box`），通过二级按钮跳转效果区实时视图；对话内的文件/Diff/Inspector/Profiler 链接统一经 `openLinkedResult()` 展开右栏并触发目标脉冲高亮，后台任务变化不抢占用户焦点。
+4. **对话区高频快捷条与 `Cmd+K` 命令面板**：
+   - `.nx-composer-toprow` 严格单行不折行（`flex-wrap: nowrap`），全态常驻 Git 分支切换（与状态栏/项目首页双向同步）、工作区 Diff 统计入口与终端快捷开关，解决右栏收起后丢失分支操作的问题。
+   - 顶栏全局搜索按钮与 `Cmd+K` / `Ctrl+K` 统一唤起全局命令面板（`#cmd-palette`）。
+5. **对话右上角悬浮态势卡**：
+   - `.nx-float-status` 在 V1–V3/Nature 位于对话区右上角（`right: 14px`），在 V4 · Immerse 位于 `.nx-center-toggle-right` 左侧（`right: 48px`）保持零重叠；默认折叠为状态呼吸胶囊，点击展开聚合活跃 Subagent、待审 Diff/遮挡告警与最新会话产物。
+6. **受控双分屏、底部抽屉与高频多实例**：
+   - 仅在视口 `≥ 1200px` 时允许通过右轨 `#btn-toggle-split` 或 `Alt/Meta + 点击` 开启右侧左右 2 槽位分屏（`< 1200px` 自动降级为底部工具抽屉 `#right-bottom-drawer`），严禁无限制自由多窗格。
+   - 同功能多实例聚焦终端（`zsh #1` / `hvigor-watch #2` / `hilog #3` / `+`）与双设备并排对比（`#btn-device-dual`：直板 Mate 70 Pro ⇄ 折叠 Mate X6）。
+7. **自定义扩展轻入口（自己开发自己）**：
+   - 右轨「更多」弹层与设置弹窗「扩展」Tab 提供 AI 生成的自定义检查面板（`#pane-custom-ext`），支持一键固定/取消固定到右侧 44px 工具轨。
+
+
