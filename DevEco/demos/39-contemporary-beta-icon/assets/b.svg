@@ -50,13 +50,13 @@
       <feGaussianBlur stdDeviation="9"/>
     </filter>
     <clipPath id="pill-clip">
-      <rect x="244" y="366" width="214" height="72" rx="36"/>
+      <rect x="54" y="74" width="214" height="72" rx="36"/>
     </clipPath>
-    <linearGradient id="pill-glass" x1="351" y1="366" x2="351" y2="438" gradientUnits="userSpaceOnUse">
+    <linearGradient id="pill-glass" x1="161" y1="74" x2="161" y2="146" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
       <stop offset="100%" stop-color="#EEF2F7" stop-opacity="0.54"/>
     </linearGradient>
-    <linearGradient id="pill-rim" x1="351" y1="366" x2="351" y2="438" gradientUnits="userSpaceOnUse">
+    <linearGradient id="pill-rim" x1="161" y1="74" x2="161" y2="146" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
       <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.55"/>
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.36"/>
@@ -77,21 +77,20 @@
     <path d="M 85 325 L 230 325 L 230 393 L 124 393 Z" fill="url(#pr-bot-left)"/>
   </g>
 
-  <!-- Apple Liquid Glass translucent BETA pill in bottom-right corner -->
+  <!-- Apple Liquid Glass translucent BETA pill in top-left corner -->
   <g id="Beta-Liquid-Glass-Pill" filter="url(#badge-shadow)">
     <!-- Refracted blurred ribbon & squircle backdrop clipped inside the pill -->
     <g clip-path="url(#pill-clip)">
-      <rect x="244" y="366" width="214" height="72" fill="#D4D5D6"/>
+      <rect x="54" y="74" width="214" height="72" fill="#D4D5D6"/>
       <g filter="url(#pill-blur)" opacity="0.72">
-        <path d="M 282 325 L 344 325 L 388 393 L 282 393 Z" fill="url(#pr-bot-right)"/>
         <path d="M 298 122 L 427 325 L 388 393 L 256 188 Z" fill="url(#pr-right-diag)"/>
-        <path d="M 85 325 L 230 325 L 230 393 L 124 393 Z" fill="url(#pr-bot-left)"/>
+        <path d="M 214 122 L 298 122 L 169 325 L 85 325 Z" fill="url(#pr-left-diag)"/>
       </g>
     </g>
     <!-- Translucent frosted white glass overlay & crisp specular rim -->
-    <rect x="244" y="366" width="214" height="72" rx="36"
+    <rect x="54" y="74" width="214" height="72" rx="36"
           fill="url(#pill-glass)" stroke="url(#pill-rim)" stroke-width="2.2"/>
-    <text x="351" y="416" text-anchor="middle"
+    <text x="161" y="124" text-anchor="middle"
           font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'HarmonyOS Sans SC', 'Helvetica Neue', sans-serif"
           font-size="40" font-weight="700" letter-spacing="5" fill="#0F172A">BETA</text>
   </g>
