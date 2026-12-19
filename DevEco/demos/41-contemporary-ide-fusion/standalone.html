@@ -6110,6 +6110,168 @@ button.de-tree__row {
   @media (prefers-reduced-motion: reduce) {
     .ct-device-frame { transition: none; }
   }
+/* === CT_V18_L3_MATURITY_CSS === */
+.ct-left-stripe .de-icon-button {
+  position: relative;
+}
+.ct-left-badge {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  min-width: 13px;
+  height: 13px;
+  padding: 0 3px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-warning);
+  color: #1a1a1a;
+  box-shadow: 0 0 0 1.5px var(--surface-sidebar);
+}
+.ct-tabs-list {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.ct-tabs-list::-webkit-scrollbar { display: none; }
+.ct-code-row[data-error="true"] .ct-code-txt {
+  color: var(--text-primary);
+}
+.ct-left-panel {
+  flex: 1;
+  overflow: auto;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ct-left-panel[hidden] { display: none !important; }
+.ct-left-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  padding: 5px 7px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+.ct-left-row:hover {
+  background: var(--surface-hover);
+  border-color: var(--line);
+}
+.ct-left-row__sub {
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+}
+.ct-left-search {
+  width: 100%;
+  padding: 4px 7px;
+  border-radius: 4px;
+  border: 1px solid var(--border-control);
+  background: var(--surface-editor);
+  color: var(--text-primary);
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+.ct-ai-origin {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 8px;
+  font-size: 10.5px;
+  line-height: 1;
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid color-mix(in srgb, var(--color-info) 45%, var(--line));
+  background: color-mix(in srgb, var(--color-info) 10%, transparent);
+  color: var(--text-link);
+}
+.ct-ai-undo-btn {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 10.5px;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0 2px;
+}
+.ct-db-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  border: 1px solid color-mix(in srgb, var(--color-info) 40%, var(--line));
+  background: color-mix(in srgb, var(--color-info) 10%, var(--surface-card));
+  font-size: 11.5px;
+  color: var(--text-primary);
+}
+.ct-db-bar[hidden] { display: none !important; }
+.ct-qv-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.ct-qv-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: var(--surface-editor);
+  color: var(--text-primary);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.ct-qv-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex: none;
+}
+.ct-qv-pill[data-qv="ok"] .ct-qv-dot { background: var(--color-success); }
+.ct-qv-pill[data-qv="warn"] .ct-qv-dot { background: var(--color-warning); }
+.ct-qv-pill[data-qv="err"] .ct-qv-dot { background: var(--color-error); }
+.ct-ai-sess-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+.ct-ai-sess-sel {
+  flex: 1;
+  min-width: 0;
+  height: 24px;
+  border-radius: 4px;
+  border: 1px solid var(--border-control);
+  background: var(--surface-editor);
+  color: var(--text-primary);
+  font-size: 11.5px;
+  padding: 0 6px;
+}
+.ct-ai-patch-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 4px;
+  border: 1px solid color-mix(in srgb, var(--color-info) 40%, var(--line));
+  background: color-mix(in srgb, var(--color-info) 8%, var(--surface-editor));
+  font-size: 11.5px;
+}
 </style>
 </head>
 <body>
@@ -6143,8 +6305,8 @@ button.de-tree__row {
 <symbol id="nu-filetypes-javascript" viewBox="0 0 16 16"><path d="M10 0L2 0C0.9 0 0 0.9 0 2L0 10C0 11.1 0.9 12 2 12L10 12C11.1 12 12 11.1 12 10L12 2C12 0.9 11.1 0 10 0Z" fill="var(--color-warning, #FFAF0F)" transform="translate(2 2)"/><path d="M5.34 5.96C5.67 6.11 6.05 6.19 6.47 6.19C6.89 6.19 7.27 6.11 7.59 5.96C7.92 5.8 8.18 5.58 8.36 5.31C8.54 5.03 8.63 4.72 8.63 4.38C8.63 4.1 8.57 3.83 8.45 3.58C8.32 3.33 8.14 3.12 7.91 2.95C7.68 2.79 7.42 2.68 7.13 2.62L6.13 2.46C5.93 2.43 5.77 2.34 5.64 2.2C5.52 2.06 5.45 1.89 5.45 1.7C5.45 1.53 5.5 1.39 5.58 1.26C5.67 1.14 5.79 1.04 5.94 0.97C6.09 0.9 6.27 0.87 6.47 0.87C6.68 0.87 6.85 0.9 7.01 0.97C7.16 1.05 7.28 1.15 7.37 1.28C7.45 1.41 7.5 1.55 7.5 1.71L8.51 1.71C8.51 1.38 8.42 1.08 8.24 0.83C8.07 0.57 7.83 0.36 7.52 0.22C7.21 0.07 6.86 0 6.46 0C6.07 0 5.73 0.08 5.42 0.23C5.11 0.37 4.87 0.58 4.7 0.85C4.52 1.11 4.44 1.41 4.44 1.74C4.44 2.01 4.5 2.27 4.61 2.5C4.73 2.73 4.89 2.92 5.11 3.08C5.32 3.23 5.57 3.33 5.86 3.39L6.88 3.56C7.1 3.59 7.28 3.69 7.41 3.86C7.54 4.02 7.61 4.21 7.61 4.43C7.61 4.61 7.56 4.76 7.47 4.9C7.38 5.03 7.25 5.14 7.08 5.21C6.91 5.29 6.71 5.32 6.48 5.32C6.25 5.32 6.05 5.28 5.87 5.2C5.69 5.12 5.55 5 5.45 4.86C5.35 4.71 5.3 4.54 5.3 4.35L4.29 4.35C4.29 4.71 4.39 5.03 4.57 5.31C4.76 5.59 5.01 5.8 5.34 5.96Z" fill="#1C1C1E" transform="translate(4.21 5.9)"/><path d="M1.01 5.1L0 5.1L0 6.1L1.11 6.1C1.43 6.1 1.73 6.03 1.98 5.89C2.23 5.76 2.43 5.56 2.57 5.31C2.72 5.07 2.79 4.78 2.79 4.46L2.79 0.1L1.79 0.1L1.79 4.32C1.79 4.48 1.75 4.61 1.69 4.73C1.63 4.85 1.53 4.94 1.42 5.01C1.3 5.07 1.16 5.1 1.01 5.1Z" fill="#1C1C1E" transform="translate(4.21 5.9)"/></symbol>
 <symbol id="nu-filetypes-json" viewBox="0 0 16 16"><path d="M1.99 7.78C2 7.39 1.87 7.09 1.61 6.86C1.34 6.63 0.98 6.51 0.53 6.51L0 6.51L0 5.43L0.53 5.43C0.98 5.43 1.34 5.32 1.61 5.09C1.87 4.86 2 4.55 1.99 4.16L1.96 2.58C1.95 2.06 2.06 1.61 2.28 1.22C2.51 0.83 2.84 0.53 3.26 0.32C3.69 0.11 4.19 0 4.76 0L5.5 0L5.5 1.01L4.77 1.01C4.25 1.01 3.84 1.15 3.53 1.44C3.23 1.73 3.09 2.11 3.09 2.6L3.12 4.17C3.13 4.68 2.99 5.1 2.71 5.42C2.42 5.74 2.04 5.92 1.55 5.96C2.04 6.05 2.42 6.26 2.71 6.59C2.99 6.91 3.13 7.31 3.12 7.77L3.09 9.55C3.08 9.99 3.21 10.34 3.49 10.6C3.77 10.86 4.15 11 4.62 11L5.5 11L5.5 12L4.61 12C4.08 12 3.61 11.9 3.2 11.7C2.8 11.51 2.49 11.22 2.27 10.85C2.06 10.49 1.95 10.06 1.96 9.57L1.99 7.78Z" fill="#834DF0" transform="translate(2 2)"/><path d="M10.01 7.78C10 7.39 10.13 7.09 10.4 6.86C10.66 6.63 11.02 6.51 11.47 6.51L12 6.51L12 5.43L11.47 5.43C11.02 5.43 10.66 5.32 10.4 5.09C10.13 4.86 10 4.55 10.01 4.16L10.04 2.58C10.05 2.06 9.94 1.61 9.71 1.22C9.49 0.83 9.16 0.53 8.74 0.32C8.31 0.11 7.81 0 7.24 0L6.5 0L6.5 1.01L7.23 1.01C7.75 1.01 8.16 1.15 8.46 1.44C8.77 1.73 8.92 2.11 8.91 2.6L8.88 4.17C8.87 4.68 9.01 5.1 9.29 5.42C9.58 5.74 9.96 5.92 10.45 5.96C9.96 6.05 9.58 6.26 9.29 6.59C9.01 6.91 8.87 7.31 8.88 7.77L8.91 9.55C8.92 9.99 8.79 10.34 8.51 10.6C8.23 10.86 7.86 11 7.38 11L6.5 11L6.5 12L7.39 12C7.92 12 8.39 11.9 8.79 11.7C9.2 11.51 9.51 11.22 9.72 10.85C9.94 10.49 10.05 10.06 10.04 9.57L10.01 7.78Z" fill="#834DF0" transform="translate(2 2)"/></symbol>
 <symbol id="nu-general-close" viewBox="0 0 16 16"><path d="M0 11L11 0M11 11L0 0" fill="currentColor" transform="translate(2.5 2.5)"/></symbol>
+<symbol id="nu-general-externallink" viewBox="0 0 16 16"><path d="M1 0.5C1 0.22 1.22 0 1.5 0L7 0L7 5.5C7 5.78 6.78 6 6.5 6C6.22 6 6 5.78 6 5.5L6 1.71L0.85 6.85C0.66 7.05 0.34 7.05 0.15 6.85C-0.05 6.66 -0.05 6.34 0.15 6.15L5.29 1L1.5 1C1.22 1 1 0.78 1 0.5Z" fill="currentColor" fill-rule="evenodd" transform="translate(4 5)"/></symbol>
 <symbol id="nu-general-locked" viewBox="0 0 16 16"><path d="M8 3L8 4C9.1 4 10 4.9 10 6L10 10C10 11.1 9.1 12 8 12L2 12C0.9 12 0 11.1 0 10L0 6C0 4.9 0.9 4 2 4L2 3C2 2.78 2.02 2.56 2.07 2.35L2.07 2.35C2.11 2.17 2.16 2 2.24 1.83C2.31 1.66 2.39 1.5 2.49 1.35L2.49 1.35C2.61 1.18 2.73 1.02 2.88 0.88C3.02 0.73 3.18 0.61 3.35 0.49C3.5 0.39 3.66 0.31 3.83 0.24C4 0.16 4.17 0.11 4.35 0.07C4.56 0.02 4.78 0 5 0C5.22 0 5.44 0.02 5.65 0.07C5.83 0.11 6 0.16 6.17 0.24C6.34 0.31 6.5 0.39 6.65 0.49C6.82 0.61 6.98 0.73 7.12 0.88C7.27 1.02 7.39 1.18 7.51 1.35C7.61 1.5 7.69 1.66 7.76 1.83C7.84 2 7.89 2.17 7.93 2.35L7.93 2.35C7.98 2.56 8 2.78 8 3ZM7 4L3 4L3 3C3 2.85 3.02 2.7 3.05 2.55C3.08 2.44 3.11 2.33 3.16 2.22C3.2 2.11 3.26 2.01 3.32 1.91L3.32 1.91C3.4 1.79 3.49 1.69 3.59 1.59C3.69 1.49 3.79 1.4 3.91 1.32L3.91 1.32C4.01 1.26 4.11 1.2 4.22 1.16C4.33 1.11 4.44 1.08 4.55 1.05L4.55 1.05C4.7 1.02 4.85 1 5 1C5.15 1 5.3 1.02 5.45 1.05L5.45 1.05L5.45 1.05C5.56 1.08 5.67 1.11 5.78 1.16C5.89 1.2 5.99 1.26 6.09 1.32L6.09 1.32C6.21 1.4 6.31 1.49 6.41 1.59C6.51 1.69 6.6 1.79 6.68 1.91C6.74 2.01 6.8 2.11 6.84 2.22C6.89 2.33 6.92 2.44 6.95 2.55C6.98 2.7 7 2.85 7 3L7 4ZM9 6C9 5.45 8.55 5 8 5L2 5C1.45 5 1 5.45 1 6L1 10C1 10.55 1.45 11 2 11L8 11C8.55 11 9 10.55 9 10L9 6ZM5 6.5C4.72 6.5 4.5 6.72 4.5 7L4.5 9C4.5 9.28 4.72 9.5 5 9.5C5.28 9.5 5.5 9.28 5.5 9L5.5 7C5.5 6.72 5.28 6.5 5 6.5Z" fill="currentColor" fill-rule="evenodd" transform="translate(3 2)"/></symbol>
-<symbol id="nu-general-projectstructure" viewBox="0 0 16 16"><path d="M12 2L7.5 2L5.74 0.28C5.55 0.1 5.3 0 5.04 0L1.75 0C0.78 0 0 0.84 0 1.87L0 10.13C0 11.16 0.78 12 1.75 12L7 12L7 11L1.75 11C1.4 11 1 10.67 1 10.13L1 1.87C1 1.33 1.4 1 1.75 1L5.04 1L7.09 3L12 3C12.55 3 13 3.45 13 4L13 5L14 5L14 4C14 2.9 13.1 2 12 2Z" fill="currentColor" transform="translate(1 2)"/><path d="M4.5 4L6.5 4C6.78 4 7 4.22 7 4.5L7 6.5C7 6.78 6.78 7 6.5 7L4.5 7C4.22 7 4 6.78 4 6.5L4 4.5C4 4.22 4.22 4 4.5 4Z" fill="var(--color-info, #3574F0)" transform="translate(9 8)"/><path d="M0.5 4L2.5 4C2.78 4 3 4.22 3 4.5L3 6.5C3 6.78 2.78 7 2.5 7L0.5 7C0.22 7 0 6.78 0 6.5L0 4.5C0 4.22 0.22 4 0.5 4Z" fill="var(--color-info, #3574F0)" transform="translate(9 8)"/><path d="M4.5 0L6.5 0C6.78 0 7 0.22 7 0.5L7 2.5C7 2.78 6.78 3 6.5 3L4.5 3C4.22 3 4 2.78 4 2.5L4 0.5C4 0.22 4.22 0 4.5 0Z" fill="var(--color-info, #3574F0)" transform="translate(9 8)"/></symbol>
 <symbol id="nu-general-search" viewBox="0 0 16 16"><ellipse cx="5" cy="5" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="1" transform="translate(2 2)"/><path d="M0 0L3.3 3.3" fill="currentColor" transform="translate(10.2 10.2)"/></symbol>
 <symbol id="nu-general-settings" viewBox="0 0 16 16"><path d="M1.79 3.37C1.48 3.77 1.23 4.21 1.03 4.68L1.87 6.09C2.2 6.65 2.2 7.35 1.87 7.91L1.03 9.32C1.23 9.79 1.48 10.23 1.79 10.63L3.43 10.61C4.08 10.61 4.68 10.95 5 11.52L5.81 12.95C6.06 12.98 6.31 13 6.56 13C6.82 13 7.07 12.98 7.32 12.95L8.13 11.52C8.45 10.95 9.05 10.61 9.7 10.61L11.34 10.63C11.65 10.23 11.9 9.79 12.1 9.32L11.26 7.91C10.93 7.35 10.93 6.65 11.26 6.09L12.1 4.68C11.9 4.21 11.65 3.77 11.34 3.37L9.7 3.39C9.05 3.39 8.45 3.05 8.13 2.48L7.32 1.05C7.07 1.02 6.82 1 6.56 1C6.31 1 6.06 1.02 5.81 1.05L5 2.48C4.68 3.05 4.08 3.39 3.43 3.39L1.79 3.37ZM9.22 7C9.22 8.46 8.03 9.65 6.56 9.65C5.1 9.65 3.91 8.46 3.91 7C3.91 5.54 5.1 4.35 6.56 4.35C8.03 4.35 9.22 5.54 9.22 7ZM3.44 2.39C3.73 2.39 3.99 2.24 4.13 1.99L5 0.45C5.11 0.25 5.3 0.11 5.52 0.08C5.86 0.03 6.21 0 6.56 0C6.92 0 7.27 0.03 7.6 0.08C7.83 0.11 8.02 0.25 8.13 0.45L9 1.99C9.14 2.24 9.4 2.39 9.69 2.39L11.45 2.37C11.68 2.37 11.9 2.46 12.04 2.64C12.47 3.18 12.82 3.78 13.08 4.44C13.16 4.65 13.14 4.88 13.02 5.08L12.12 6.6C11.97 6.85 11.97 7.15 12.12 7.4L13.02 8.92C13.14 9.12 13.16 9.35 13.08 9.56C12.82 10.22 12.47 10.82 12.04 11.36C11.9 11.54 11.68 11.63 11.45 11.63L9.69 11.61C9.4 11.61 9.14 11.76 9 12.01L8.13 13.55C8.02 13.75 7.83 13.89 7.6 13.92C7.27 13.97 6.92 14 6.56 14C6.21 14 5.86 13.97 5.52 13.92C5.3 13.89 5.11 13.75 5 13.55L4.13 12.01C3.99 11.76 3.73 11.61 3.44 11.61L1.67 11.63C1.45 11.63 1.23 11.54 1.09 11.36C0.66 10.82 0.31 10.22 0.05 9.56C-0.03 9.35 -0.01 9.11 0.11 8.92L1.01 7.4C1.15 7.15 1.15 6.85 1.01 6.6L0.11 5.08C-0.01 4.89 -0.03 4.65 0.05 4.44C0.31 3.78 0.66 3.18 1.09 2.64C1.23 2.46 1.45 2.37 1.67 2.37L3.44 2.39ZM8.22 7C8.22 7.91 7.48 8.65 6.56 8.65C5.65 8.65 4.91 7.91 4.91 7C4.91 6.09 5.65 5.35 6.56 5.35C7.48 5.35 8.22 6.09 8.22 7Z" fill="currentColor" fill-rule="evenodd" transform="translate(1.44 1)"/></symbol>
 <symbol id="nu-general-tool-windows-aiassistanttoolwindow" viewBox="0 0 16 16"><path d="M7.24 12C3.05 12 0 9.79 0 6.77C0 4.35 2.05 2.61 4.87 2.61C7.27 2.61 9 3.68 9 5.23C9 6.68 7.53 7.44 5.73 6.76L5.98 6C4.82 5.65 4 5.95 4 6.74C4 7.69 5.26 8.45 7.08 8.45C9.24 8.45 11 7.1 11 5.23C11 2.77 8.37 1 4.76 1C3.87 1 2.68 1.21 1.9 1.55C1.35 1.77 1 1.55 1 1.19C1 0.92 1.19 0.73 1.58 0.56C2.35 0.23 3.68 0 4.76 0C8.95 0 12 2.21 12 5.23C12 7.65 9.95 9.39 7.13 9.39C4.73 9.39 3 8.32 3 6.74C3 5.32 4.47 4.6 6.27 5.23L6.02 6C7.18 6.39 8 6.06 8 5.23C8 4.31 6.74 3.55 4.92 3.55C2.68 3.55 1 4.94 1 6.77C1 9.23 3.63 11 7.24 11C8.13 11 9.32 10.79 10.1 10.45C10.65 10.23 11 10.45 11 10.81C11 11.08 10.81 11.27 10.42 11.44C9.65 11.77 8.32 12 7.24 12Z" fill="currentColor" fill-rule="evenodd" transform="translate(2 2)"/></symbol>
@@ -6158,10 +6320,12 @@ button.de-tree__row {
 <symbol id="nu-run-stop" viewBox="0 0 16 16"><rect width="12" height="12" rx="2" fill="currentColor" stroke="var(--color-error, #DB3B4B)" stroke-width="1" transform="translate(2 2)"/></symbol>
 <symbol id="nu-toolwindow-commit" viewBox="0 0 16 16"><path d="M5.04 2.5C5.28 1.08 6.51 0 8 0C9.49 0 10.72 1.08 10.96 2.5L15.5 2.5C15.78 2.5 16 2.72 16 3C16 3.28 15.78 3.5 15.5 3.5L10.96 3.5C10.72 4.92 9.49 6 8 6C6.51 6 5.28 4.92 5.04 3.5L0.5 3.5C0.22 3.5 0 3.28 0 3C0 2.72 0.22 2.5 0.5 2.5L5.04 2.5ZM6 3C6 4.1 6.9 5 8 5C9.1 5 10 4.1 10 3C10 1.9 9.1 1 8 1C6.9 1 6 1.9 6 3Z" fill="currentColor" fill-rule="evenodd" transform="translate(0 5)"/></symbol>
 <symbol id="nu-toolwindow-debug" viewBox="0 0 16 16"><path d="M2.7 0C1.21 0 0 1.21 0 2.7C0 2.98 0.04 3.25 0.12 3.5C0.15 3.5 0.17 3.5 0.2 3.5L1.2 3.5C1.07 3.26 1 2.99 1 2.7C1 1.76 1.76 1 2.7 1C3.64 1 4.4 1.76 4.4 2.7C4.4 2.99 4.33 3.26 4.2 3.5L5.2 3.5C5.23 3.5 5.25 3.5 5.28 3.5C5.36 3.25 5.4 2.98 5.4 2.7C5.4 1.21 4.19 0 2.7 0Z" fill="currentColor" fill-rule="evenodd" transform="translate(5.3 1.5)"/><rect width="8" height="9.5" fill="none" stroke="currentColor" stroke-width="1" transform="translate(4 4.5)"/><path d="M0 0L2.56 0" fill="currentColor" transform="matrix(-0.87 0.5 0.5 0.87 4 11.82)"/><path d="M0 0L2.5 0" fill="currentColor" transform="matrix(-1 0 0 1 3.6 9)"/><path d="M0 0L2.52 0.07" fill="currentColor" transform="matrix(-0.87 -0.5 -0.5 0.87 4 6)"/><path d="M0 0L2.56 0" fill="currentColor" transform="matrix(0.87 0.5 -0.5 0.87 12 11.82)"/><path d="M0 0L2.5 0" fill="currentColor" transform="translate(12.4 9)"/><path d="M0 0L2.52 0.07" fill="currentColor" transform="matrix(0.87 -0.5 0.5 0.87 12 6)"/></symbol>
+<symbol id="nu-toolwindow-find" viewBox="0 0 16 16"><ellipse cx="5" cy="5" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="1" transform="translate(2 2)"/><path d="M0 0L3.3 3.3" fill="currentColor" transform="translate(10.2 10.2)"/></symbol>
 <symbol id="nu-toolwindow-notifications" viewBox="0 0 16 16"><path d="M0 0C0 0.42 0.17 0.83 0.47 1.13C0.77 1.43 1.18 1.6 1.6 1.6C2.02 1.6 2.43 1.43 2.73 1.13C3.03 0.83 3.2 0.42 3.2 0L0 0Z" fill="currentColor" transform="translate(6.4 14)"/><path d="M6.4 0C6.4 0 6.4 0 6.41 0C6.41 0 6.41 0 6.41 0C8.44 0 10.9 1.34 10.9 5L10.9 7L12.7 10.59C13.02 11.24 12.55 12 11.83 12L0.97 12C0.25 12 -0.22 11.24 0.1 10.59L1.9 7L1.9 5C1.9 1.34 4.37 0 6.4 0Z" fill="currentColor" transform="translate(1.6 1)"/></symbol>
 <symbol id="nu-toolwindow-problems" viewBox="0 0 16 16"><ellipse cx="6.5" cy="6.5" rx="6.5" ry="6.5" fill="none" stroke="currentColor" stroke-width="1" transform="translate(1.5 1.5)"/><path d="M0 0L3.8 0" fill="currentColor" transform="matrix(0 1 -1 0 8 4.6)"/><ellipse cx="0.7" cy="0.7" rx="0.7" ry="0.7" fill="currentColor" stroke="currentColor" stroke-width="1" transform="translate(7.3 10)"/></symbol>
 <symbol id="nu-toolwindow-profiler" viewBox="0 0 16 16"><path d="M11.66 4.7C11.92 4.49 11.96 4.12 11.75 3.86C11.54 3.6 11.16 3.56 10.91 3.77L8.43 5.76C8.16 5.59 7.84 5.5 7.5 5.5C6.51 5.5 5.7 6.31 5.7 7.3C5.7 8.29 6.51 9.1 7.5 9.1C8.49 9.1 9.3 8.29 9.3 7.3C9.3 7.08 9.26 6.88 9.19 6.68L11.66 4.7ZM8.3 7.3C8.3 7.74 7.94 8.1 7.5 8.1C7.06 8.1 6.7 7.74 6.7 7.3C6.7 6.86 7.06 6.5 7.5 6.5C7.94 6.5 8.3 6.86 8.3 7.3Z" fill="currentColor" fill-rule="evenodd" transform="translate(0.5 2.5)"/><path d="M7.5 1C3.91 1 1 3.91 1 7.5C1 8.39 1.27 9.59 1.64 10.5L13.36 10.5C13.73 9.59 14 8.39 14 7.5C14 3.91 11.09 1 7.5 1ZM0 7.5C0 3.36 3.36 0 7.5 0C11.64 0 15 3.36 15 7.5C15 8.66 14.62 10.18 14.13 11.23C14.06 11.4 13.88 11.5 13.7 11.5L1.3 11.5C1.12 11.5 0.94 11.4 0.87 11.23C0.38 10.18 0 8.66 0 7.5Z" fill="currentColor" fill-rule="evenodd" transform="translate(0.5 2.5)"/></symbol>
 <symbol id="nu-toolwindow-project" viewBox="0 0 20 20"><path d="M2.25 0L6.64 0C6.87 0 7.1 0.08 7.28 0.23L10 2.5L16 2.5C17.1 2.5 18 3.4 18 4.5L18 12.67C18 13.96 16.99 15 15.75 15L2.25 15C1.01 15 0 13.96 0 12.67L0 2.33C0 1.04 1.01 0 2.25 0Z" fill="currentColor" transform="translate(1 2.5)"/></symbol>
+<symbol id="nu-toolwindow-services" viewBox="0 0 16 16"><path d="M12.5 3.46C12.81 3.64 13 3.97 13 4.33L13 10.67C13 11.03 12.81 11.36 12.5 11.54L7 14.71C6.69 14.89 6.31 14.89 6 14.71L0.5 11.54C0.19 11.36 0 11.03 0 10.67L0 4.33C0 3.97 0.19 3.64 0.5 3.46L6 0.29C6.31 0.11 6.69 0.11 7 0.29L12.5 3.46Z" fill="currentColor" transform="matrix(0 1 -1 0 15.5 1.5)"/></symbol>
 <symbol id="nu-toolwindow-spark" viewBox="0 0 16 16"><path d="M4.23 9.43L5.04 13.44C5.15 14 5.87 14.2 6.25 13.77L9 10.69L13.22 11.17C13.8 11.24 14.2 10.6 13.89 10.1L11.68 6.62L13.41 2.93C13.66 2.4 13.19 1.83 12.63 1.95L8.57 2.85L5.5 0.17C5.07 -0.2 4.4 0.07 4.34 0.63L3.97 4.59L0.36 6.57C-0.15 6.85 -0.11 7.6 0.43 7.83L4.23 9.43Z" fill="currentColor" transform="translate(1 1)"/></symbol>
 <symbol id="nu-toolwindow-terminal" viewBox="0 0 16 16"><rect width="14" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1" transform="translate(1 2)"/><path d="M0 2.8L2.8 2.8L2.8 0" fill="currentColor" transform="matrix(0.71 -0.71 0.71 0.71 2.5 7.5)"/><path d="M0 0L3 0" fill="currentColor" transform="translate(7.5 10.5)"/></symbol>
 <symbol id="nu-vcs-branch" viewBox="0 0 16 16"><path d="M6.71 0.29L0.29 6.71C-0.1 7.1 -0.1 7.73 0.29 8.12L4.88 12.71C5.27 13.1 5.9 13.1 6.29 12.71L12.71 6.29C12.89 6.11 13 5.85 13 5.59L13 1C13 0.45 12.55 0 12 0L7.41 0C7.15 0 6.89 0.11 6.71 0.29ZM1 7.41L7.41 1L12 1L12 5.59L5.59 12L1 7.41Z" fill="currentColor" fill-rule="evenodd" transform="translate(1 2)"/><ellipse cx="2" cy="2" rx="2" ry="2" fill="none" stroke="currentColor" stroke-width="1" transform="translate(8 4)"/></symbol>
@@ -6315,28 +6479,38 @@ button.de-tree__row {
 
     <!-- 主体工作区 -->
     <div class="de-window__body ct-body">
-      <!-- 左侧轨（仅完整工作台或现网对照态显示；8.0 轻量融合态彻底隐去） -->
-      <nav class="de-stripe ct-left-stripe" id="left-stripe" hidden aria-label="左侧工具轨">
+      <!-- 左侧轨（完整工作台 / 现网对照态显示完整 6 槽工程功能栏；8.0 轻量融合态彻底隐去） -->
+      <nav class="de-stripe ct-left-stripe" id="left-stripe" hidden aria-label="左侧工程功能栏">
         <div class="de-stripe__group">
-          <button type="button" class="de-icon-button de-icon-button--m" aria-pressed="true" title="Project (Alt+1)" aria-label="Project">
+          <button type="button" class="de-icon-button de-icon-button--m" data-ct-ltool="project" aria-pressed="true" title="Project (Alt+1)" aria-label="Project">
             <svg class="de-svg-icon" aria-hidden="true"><use href="#nu-toolwindow-project"/></svg>
           </button>
-          <button type="button" class="de-icon-button de-icon-button--m" id="btn-left-commit" title="Commit (Cmd+K)" aria-label="Commit">
+          <button type="button" class="de-icon-button de-icon-button--m" data-ct-ltool="search" aria-pressed="false" title="全局搜索 Find" aria-label="全局搜索">
+            <svg class="de-svg-icon" aria-hidden="true"><use href="#nu-toolwindow-find"/></svg>
+          </button>
+          <button type="button" class="de-icon-button de-icon-button--m" id="btn-left-commit" data-ct-ltool="git" aria-pressed="false" title="Commit &amp; Git (Cmd+K)" aria-label="Commit">
             <svg class="de-svg-icon" aria-hidden="true"><use href="#nu-toolwindow-commit"/></svg>
           </button>
-          <button type="button" class="de-icon-button de-icon-button--m" title="工程结构与多仓签名" aria-label="工程结构">
-            <svg class="de-svg-icon" aria-hidden="true"><use href="#nu-general-projectstructure"/></svg>
+          <button type="button" class="de-icon-button de-icon-button--m" data-ct-ltool="debug" aria-pressed="false" title="断点调试 Debug (Alt+5)" aria-label="断点调试">
+            <svg class="de-svg-icon" aria-hidden="true"><use href="#nu-toolwindow-debug"/></svg>
+          </button>
+          <button type="button" class="de-icon-button de-icon-button--m" data-ct-ltool="problems" aria-pressed="false" title="问题诊断 Problems (Alt+6)" aria-label="问题诊断">
+            <svg class="de-svg-icon" aria-hidden="true"><use href="#nu-toolwindow-problems"/></svg>
+            <span class="ct-left-badge">3</span>
+          </button>
+          <button type="button" class="de-icon-button de-icon-button--m" data-ct-ltool="services" aria-pressed="false" title="工程结构与运行服务" aria-label="工程结构与服务">
+            <svg class="de-svg-icon" aria-hidden="true"><use href="#nu-toolwindow-services"/></svg>
           </button>
         </div>
       </nav>
 
-      <!-- 左侧 Project 文件树（仅完整工作台/现网态展示） -->
-      <aside class="ct-project-pane" id="project-pane" hidden aria-label="Project 目录树">
+      <!-- 左侧工程功能面板（完整工作台 / 现网态随左轨 6 槽切换） -->
+      <aside class="ct-project-pane" id="project-pane" hidden aria-label="左侧工程面板">
         <div class="ct-pane-head">
-          <span>Project · Healthy_life</span>
+          <span id="ct-left-title">Project · Healthy_life</span>
           <span class="de-tag de-tag--brand">完整态</span>
         </div>
-        <div style="flex:1;overflow:auto;padding:4px 0">
+        <div class="ct-left-panel" id="ct-lpanel-project">
           <ul class="de-tree de-tree--compact">
             <li>
               <details class="de-tree__node" open>
@@ -6354,6 +6528,35 @@ button.de-tree__row {
               </details>
             </li>
           </ul>
+        </div>
+        <div class="ct-left-panel" id="ct-lpanel-search" hidden>
+          <input type="search" class="ct-left-search" value="expandSafeArea" aria-label="全局搜索">
+          <button type="button" class="ct-left-row" data-ct-jump="CartFooter.ets" data-ct-ln="44"><strong>CartFooter.ets:44</strong><span class="ct-left-row__sub">未声明底部安全区避让</span></button>
+          <button type="button" class="ct-left-row" data-ct-jump="module.json5" data-ct-ln="12"><strong>module.json5:12</strong><span class="ct-left-row__sub">requestPermissions reason</span></button>
+          <button type="button" class="ct-left-row" data-ct-jump="audio_render.cpp" data-ct-ln="118"><strong>audio_render.cpp:118</strong><span class="ct-left-row__sub">bufPtr 空指针风险</span></button>
+        </div>
+        <div class="ct-left-panel" id="ct-lpanel-git" hidden>
+          <div class="ct-subtext" style="padding:2px 4px">当前分支：<strong>feat/cart-checkout</strong> · 3 个改动</div>
+          <button type="button" class="ct-left-row" data-ct-jump="CartFooter.ets" data-ct-ln="44"><strong>M CartFooter.ets</strong><span class="ct-left-row__sub">+12 -4 · 安全区适配</span></button>
+          <button type="button" class="ct-left-row" data-ct-jump="module.json5" data-ct-ln="12"><strong>M module.json5</strong><span class="ct-left-row__sub">+4 -1 · 权限声明</span></button>
+          <button type="button" class="ct-left-row" data-ct-jump="build-profile.json5" data-ct-ln="8"><strong>M build-profile.json5</strong><span class="ct-left-row__sub">+2 -2 · 签名配置</span></button>
+          <button type="button" class="de-button de-button--primary de-button--s" id="btn-left-open-commit" style="margin-top:4px">打开原生 Commit (Cmd+K)</button>
+        </div>
+        <div class="ct-left-panel" id="ct-lpanel-debug" hidden>
+          <div class="ct-subtext" style="padding:2px 4px">LLDB · 线程挂起 · 1 个崩溃帧</div>
+          <button type="button" class="ct-left-row" data-ct-jump="audio_render.cpp" data-ct-ln="118"><strong>SIGSEGV audio_render.cpp:118</strong><span class="ct-left-row__sub">bufPtr = 0x0000 (null)</span></button>
+          <button type="button" class="ct-left-row" data-ct-jump="CartFooter.ets" data-ct-ln="44"><strong>断点 CartFooter.ets:44</strong><span class="ct-left-row__sub">foldStatus = expanded</span></button>
+        </div>
+        <div class="ct-left-panel" id="ct-lpanel-problems" hidden>
+          <button type="button" class="ct-left-row" data-ct-jump="CartFooter.ets" data-ct-ln="44"><strong>[WARN] SafeArea 遮挡 12vp</strong><span class="ct-left-row__sub">CartFooter.ets:44</span></button>
+          <button type="button" class="ct-left-row" data-ct-jump="CartFooter.ets" data-ct-ln="2"><strong>[WARN] 已淘汰 @ohos.router</strong><span class="ct-left-row__sub">CartFooter.ets:2</span></button>
+          <button type="button" class="ct-left-row" data-ct-jump="module.json5" data-ct-ln="12"><strong>[INFO] 补充权限 reason 文案</strong><span class="ct-left-row__sub">module.json5:12</span></button>
+        </div>
+        <div class="ct-left-panel" id="ct-lpanel-services" hidden>
+          <div class="ct-left-row"><strong>Hvigor 守护进程</strong><span class="ct-left-row__sub">运行中 · 增量 1.1s</span></div>
+          <div class="ct-left-row"><strong>Device Box 多形态池</strong><span class="ct-left-row__sub">3 台设备在线</span></div>
+          <div class="ct-left-row"><strong>ArkTS LSP 索引</strong><span class="ct-left-row__sub">API 22 · V2 就绪</span></div>
+          <button type="button" class="de-button de-button--secondary de-button--s" id="btn-left-pop-db" style="margin-top:4px"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#nu-general-externallink"/></svg><span>跳出 Device Box</span></button>
         </div>
       </aside>
 
@@ -6657,6 +6860,9 @@ button.de-tree__row {
     historyLoaded: false,
     perfApplied: false,
     rejectLoaded: false,
+    deviceBoxPopped: false,
+    activeLeftTool: 'project',
+    activeAiSess: 's1',
     verifyStates: { perm: 'warn', icon: 'reject', sec: 'ok' },
     aiMessages: [
       { role: 'ctx', text: '已挂载工程上下文：Healthy_life · feat/cart-checkout · API 22（Stage / V2 已锁定）' },
@@ -6760,7 +6966,13 @@ button.de-tree__row {
       if (r.warn) attrs += ' data-warn="true"';
       if (r.err) attrs += ' data-error="true"';
       var hintHtml = r.hint ? '<span class="ct-inline-hint ' + r.hint.cls + '">' + escHtml(r.hint.txt) + '</span>' : '';
-      return '<div class="ct-code-row"' + attrs + '><span class="ct-gutter">' + r.ln + '</span><span class="ct-code-txt">' + r.html + hintHtml + '</span></div>';
+      var originHtml = '';
+      if (state.activeFile === 'CartFooter.ets' && r.ln === 2 && state.routerMigrated) {
+        originHtml = '<span class="ct-ai-origin">AI 迁移 · <button type="button" class="ct-ai-undo-btn" data-undo-ai="router">撤销此行</button></span>';
+      } else if (state.activeFile === 'CartFooter.ets' && r.ln === 44 && state.safeAreaFixed) {
+        originHtml = '<span class="ct-ai-origin">AI 修复 · <button type="button" class="ct-ai-undo-btn" data-undo-ai="safearea">撤销此行</button></span>';
+      }
+      return '<div class="ct-code-row"' + attrs + '><span class="ct-gutter">' + r.ln + '</span><span class="ct-code-txt">' + r.html + hintHtml + originHtml + '</span></div>';
     }).join('');
 
     if (state.editorFloat === 'intention') {
@@ -6800,6 +7012,18 @@ button.de-tree__row {
     }
 
     editorWrap.innerHTML = html;
+
+    editorWrap.querySelectorAll('[data-undo-ai]').forEach(function (ub) {
+      ub.addEventListener('click', function () {
+        var kind = ub.getAttribute('data-undo-ai');
+        if (kind === 'router') state.routerMigrated = false;
+        if (kind === 'safearea') state.safeAreaFixed = false;
+        renderEditor();
+        renderRight();
+        updatePreviewDot();
+        toast('已精准撤销该行 AI 改动，未影响其他人工代码');
+      });
+    });
 
     var btnClose = document.getElementById('btn-float-close');
     if (btnClose) btnClose.addEventListener('click', function () { state.editorFloat = null; renderEditor(); });
@@ -6907,7 +7131,7 @@ button.de-tree__row {
         toast('已拉取手机历史崩溃日志 crash-20261218.log');
       });
       document.getElementById('btn-log-ask-ai').addEventListener('click', function () {
-        pushAiContext('已附带 HiLog 崩溃栈（CartFooter.ets:44），建议补全 expandSafeArea 避让参数。');
+        pushAiContext('已附带 HiLog 崩溃栈（CartFooter.ets:44），建议补全 expandSafeArea 避让参数。', 'safearea');
         state.activeFile = 'CartFooter.ets'; syncFileTabs(); renderEditor();
       });
     } else if (state.activeDrawer === 'build') {
@@ -6955,11 +7179,18 @@ button.de-tree__row {
     }
   }
 
-  function pushAiContext(msg) {
-    state.aiMessages.push({ role: 'ctx', text: msg });
+  function pushAiContext(msg, patchType) {
+    state.aiMessages.push({ role: 'ctx', text: msg, patchType: patchType || null });
     state.activeRight = 'ai';
     renderRight();
     toast('已将端侧现场上下文共享至 AI 会话');
+  }
+
+  function launchCtDeviceBox() {
+    try { window.open('../32-device-box/index.html', '_blank', 'noopener,noreferrer'); } catch (e) {}
+    state.deviceBoxPopped = true;
+    renderRight();
+    toast('已在新窗口打开独立 Device Box 模拟器（feat/cart-checkout 同步中）');
   }
 
   /* ================= 右侧单槽位合并工具面板 ================= */
@@ -6976,10 +7207,21 @@ button.de-tree__row {
     if (state.activeRight === 'ai') {
       rightTitle.textContent = '共享 AI 助手（双态实时同步）';
       rightBody.innerHTML =
+        '<div class="ct-ai-sess-row">' +
+          '<select class="ct-ai-sess-sel" id="ct-ai-sess-sel" aria-label="切换工程会话">' +
+            '<option value="s1"' + (state.activeAiSess === 's1' ? ' selected' : '') + '>购物车结算重构 · 待审 1</option>' +
+            '<option value="s2"' + (state.activeAiSess === 's2' ? ' selected' : '') + '>冷启动性能优化 · 760ms</option>' +
+            '<option value="s3"' + (state.activeAiSess === 's3' ? ' selected' : '') + '>音频模块空指针排查 · LLDB</option>' +
+          '</select>' +
+          '<span class="de-tag de-tag--warning">待审 1</span>' +
+        '</div>' +
         '<div class="ct-ai-feed" id="ai-feed">' +
           state.aiMessages.map(function (m) {
             var cls = m.role === 'user' ? 'ct-ai-msg--user' : (m.role === 'ctx' ? 'ct-ai-msg--ctx' : '');
-            return '<div class="ct-ai-msg ' + cls + '">' + escHtml(m.text) + '</div>';
+            var patch = m.patchType === 'safearea'
+              ? '<div class="ct-ai-patch-card"><div><strong>就地修复补丁</strong> · CartFooter.ets:44</div><div class="ct-subtext">补全 expandSafeArea 消除折叠屏 12vp 遮挡</div><button type="button" class="de-button de-button--primary de-button--s" data-apply-chat-patch="safearea">' + (state.safeAreaFixed ? '已应用并复验' : '应用补丁并重建') + '</button></div>'
+              : '';
+            return '<div class="ct-ai-msg ' + cls + '">' + escHtml(m.text) + '</div>' + patch;
           }).join('') +
         '</div>' +
         '<div class="ct-ai-composer">' +
@@ -6990,6 +7232,17 @@ button.de-tree__row {
             '<button type="button" class="de-button de-button--primary de-button--s" id="btn-ai-send"><svg class="de-svg-icon" aria-hidden="true"><use href="#hm-ic-ide-send"/></svg><span>发送</span></button>' +
           '</div>' +
         '</div>';
+      document.getElementById('ct-ai-sess-sel').addEventListener('change', function (e) {
+        state.activeAiSess = e.target.value;
+        toast('已切换共享 AI 会话：' + e.target.options[e.target.selectedIndex].text);
+      });
+      rightBody.querySelectorAll('[data-apply-chat-patch="safearea"]').forEach(function (pb) {
+        pb.addEventListener('click', function () {
+          state.safeAreaFixed = true;
+          renderEditor(); renderRight(); updatePreviewDot();
+          toast('已应用补丁并触发增量重建，告警已消除');
+        });
+      });
       document.getElementById('btn-ai-send').addEventListener('click', function () {
         var inp = document.getElementById('ai-input');
         var v = inp.value.trim();
@@ -7001,8 +7254,12 @@ button.de-tree__row {
     } else if (state.activeRight === 'preview') {
       rightTitle.textContent = '预览与真机（三窗合体）';
       rightBody.innerHTML =
+        '<div class="ct-db-bar" id="ct-db-sync-bar"' + (state.deviceBoxPopped ? '' : ' hidden') + '>' +
+          '<span>已跳出独立 Device Box 窗口 · feat/cart-checkout 同步中</span>' +
+          '<button type="button" class="ct-ed-chip" id="btn-ct-db-recall">召回</button>' +
+        '</div>' +
         '<div class="ct-card">' +
-          '<div class="ct-card__head"><span>断点快切 · 一多防假拉伸</span><span class="de-tag de-tag--success">双列重构正常</span></div>' +
+          '<div class="ct-card__head"><span>断点快切 · 一多防假拉伸</span><button type="button" class="ct-ed-chip" id="btn-ct-pop-db"><svg class="de-svg-icon" aria-hidden="true" style="width:12px;height:12px"><use href="#nu-general-externallink"/></svg><span>跳出 Device Box</span></button></div>' +
           '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px">' +
             '<div class="de-segmented" role="group" aria-label="一多断点快切">' +
               '<button type="button" class="de-segmented__item" data-bp-opt="sm" aria-selected="' + (state.bp === 'sm') + '">SM</button>' +
@@ -7029,6 +7286,10 @@ button.de-tree__row {
           '<div class="ct-card__head"><span>三窗合体说明</span><span class="de-tag">槽位 4</span></div>' +
           '<div class="ct-subtext">Previewer、真机投屏与 Inspector 拾取合并于同一视口；在 Shift×2 检索任意旧名均可 1 秒直达。</div>' +
         '</div>';
+      var btnPopDb = document.getElementById('btn-ct-pop-db');
+      if (btnPopDb) btnPopDb.addEventListener('click', launchCtDeviceBox);
+      var btnRecallDb = document.getElementById('btn-ct-db-recall');
+      if (btnRecallDb) btnRecallDb.addEventListener('click', function () { state.deviceBoxPopped = false; renderRight(); toast('已召回画布内预览视图'); });
       document.querySelectorAll('[data-bp-opt]').forEach(function (b) {
         b.addEventListener('click', function () { state.bp = b.getAttribute('data-bp-opt'); renderRight(); });
       });
@@ -7077,6 +7338,12 @@ button.de-tree__row {
         return '<span class="de-tag de-tag--warning">告警</span>';
       };
       rightBody.innerHTML =
+        '<div class="ct-qv-strip" aria-label="Quick-Verify 四阶段进度">' +
+          '<span class="ct-qv-pill" data-qv="ok"><span class="ct-qv-dot"></span>静态检查 Pass</span>' +
+          '<span class="ct-qv-pill" data-qv="ok"><span class="ct-qv-dot"></span>编译 1.1s</span>' +
+          '<span class="ct-qv-pill" data-qv="' + (state.safeAreaFixed ? 'ok' : 'warn') + '"><span class="ct-qv-dot"></span>UI 三形态 ' + (state.safeAreaFixed ? '3/3' : '2/3') + '</span>' +
+          '<span class="ct-qv-pill" data-qv="' + (state.verifyStates.icon === 'ok' ? 'ok' : 'err') + '"><span class="ct-qv-dot"></span>AGC 预检</span>' +
+        '</div>' +
         '<div class="ct-card">' +
           '<div class="ct-card__head"><span>签名环境一键切换</span><span class="de-tag de-tag--brand">' + (state.signEnv === 'release' ? 'Release' : 'Debug') + '</span></div>' +
           '<div class="de-segmented de-segmented--full" role="group" aria-label="签名环境">' +
@@ -7364,6 +7631,48 @@ button.de-tree__row {
       else if (state.activeDrawer) { state.activeDrawer = null; renderDrawer(); }
     }
   });
+
+  /* 完整工作台左侧 6 槽功能栏切换 */
+  var CT_LEFT_TITLES = {
+    project: 'Project · Healthy_life',
+    search: '全局搜索 Find',
+    git: 'Commit & Git',
+    debug: '断点调试 Debug',
+    problems: '问题诊断 Problems',
+    services: '工程结构与服务'
+  };
+  function switchCtLeftTool(key) {
+    state.activeLeftTool = key;
+    document.querySelectorAll('[data-ct-ltool]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-ct-ltool') === key ? 'true' : 'false');
+    });
+    Object.keys(CT_LEFT_TITLES).forEach(function (k) {
+      var p = document.getElementById('ct-lpanel-' + k);
+      if (p) p.hidden = (k !== key);
+    });
+    var t = document.getElementById('ct-left-title');
+    if (t) t.textContent = CT_LEFT_TITLES[key] || 'Project';
+  }
+  document.querySelectorAll('[data-ct-ltool]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      switchCtLeftTool(b.getAttribute('data-ct-ltool'));
+    });
+  });
+  document.querySelectorAll('[data-ct-jump]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var fn = b.getAttribute('data-ct-jump');
+      var ln = b.getAttribute('data-ct-ln');
+      state.activeFile = fn;
+      syncFileTabs(); renderEditor();
+      var r = ln ? editorWrap.querySelector('[data-ln="' + ln + '"]') : null;
+      if (r) { r.setAttribute('data-flash', 'true'); setTimeout(function () { r.removeAttribute('data-flash'); }, 1200); }
+      toast('已跳转定位至 ' + fn + (ln ? (':' + ln) : ''));
+    });
+  });
+  var btnLeftCommitModal = document.getElementById('btn-left-open-commit');
+  if (btnLeftCommitModal) btnLeftCommitModal.addEventListener('click', function () { commitBackdrop.hidden = false; });
+  var btnLeftPopDb = document.getElementById('btn-left-pop-db');
+  if (btnLeftPopDb) btnLeftPopDb.addEventListener('click', launchCtDeviceBox);
 
   /* 初始化与 URL 深链支持 */
   var qs = new URLSearchParams(window.location.search);

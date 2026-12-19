@@ -1070,6 +1070,168 @@
   @media (prefers-reduced-motion: reduce) {
     .ct-device-frame { transition: none; }
   }
+/* === CT_V18_L3_MATURITY_CSS === */
+.ct-left-stripe .de-icon-button {
+  position: relative;
+}
+.ct-left-badge {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  min-width: 13px;
+  height: 13px;
+  padding: 0 3px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-warning);
+  color: #1a1a1a;
+  box-shadow: 0 0 0 1.5px var(--surface-sidebar);
+}
+.ct-tabs-list {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.ct-tabs-list::-webkit-scrollbar { display: none; }
+.ct-code-row[data-error="true"] .ct-code-txt {
+  color: var(--text-primary);
+}
+.ct-left-panel {
+  flex: 1;
+  overflow: auto;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ct-left-panel[hidden] { display: none !important; }
+.ct-left-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  padding: 5px 7px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+.ct-left-row:hover {
+  background: var(--surface-hover);
+  border-color: var(--line);
+}
+.ct-left-row__sub {
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+}
+.ct-left-search {
+  width: 100%;
+  padding: 4px 7px;
+  border-radius: 4px;
+  border: 1px solid var(--border-control);
+  background: var(--surface-editor);
+  color: var(--text-primary);
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+.ct-ai-origin {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 8px;
+  font-size: 10.5px;
+  line-height: 1;
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid color-mix(in srgb, var(--color-info) 45%, var(--line));
+  background: color-mix(in srgb, var(--color-info) 10%, transparent);
+  color: var(--text-link);
+}
+.ct-ai-undo-btn {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 10.5px;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0 2px;
+}
+.ct-db-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  border: 1px solid color-mix(in srgb, var(--color-info) 40%, var(--line));
+  background: color-mix(in srgb, var(--color-info) 10%, var(--surface-card));
+  font-size: 11.5px;
+  color: var(--text-primary);
+}
+.ct-db-bar[hidden] { display: none !important; }
+.ct-qv-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.ct-qv-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: var(--surface-editor);
+  color: var(--text-primary);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.ct-qv-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex: none;
+}
+.ct-qv-pill[data-qv="ok"] .ct-qv-dot { background: var(--color-success); }
+.ct-qv-pill[data-qv="warn"] .ct-qv-dot { background: var(--color-warning); }
+.ct-qv-pill[data-qv="err"] .ct-qv-dot { background: var(--color-error); }
+.ct-ai-sess-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+.ct-ai-sess-sel {
+  flex: 1;
+  min-width: 0;
+  height: 24px;
+  border-radius: 4px;
+  border: 1px solid var(--border-control);
+  background: var(--surface-editor);
+  color: var(--text-primary);
+  font-size: 11.5px;
+  padding: 0 6px;
+}
+.ct-ai-patch-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 4px;
+  border: 1px solid color-mix(in srgb, var(--color-info) 40%, var(--line));
+  background: color-mix(in srgb, var(--color-info) 8%, var(--surface-editor));
+  font-size: 11.5px;
+}
 </style>
 </head>
 <body>
@@ -1222,28 +1384,38 @@
 
     <!-- 主体工作区 -->
     <div class="de-window__body ct-body">
-      <!-- 左侧轨（仅完整工作台或现网对照态显示；8.0 轻量融合态彻底隐去） -->
-      <nav class="de-stripe ct-left-stripe" id="left-stripe" hidden aria-label="左侧工具轨">
+      <!-- 左侧轨（完整工作台 / 现网对照态显示完整 6 槽工程功能栏；8.0 轻量融合态彻底隐去） -->
+      <nav class="de-stripe ct-left-stripe" id="left-stripe" hidden aria-label="左侧工程功能栏">
         <div class="de-stripe__group">
-          <button type="button" class="de-icon-button de-icon-button--m" aria-pressed="true" title="Project (Alt+1)" aria-label="Project">
+          <button type="button" class="de-icon-button de-icon-button--m" data-ct-ltool="project" aria-pressed="true" title="Project (Alt+1)" aria-label="Project">
             <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-toolwindow-project"/></svg>
           </button>
-          <button type="button" class="de-icon-button de-icon-button--m" id="btn-left-commit" title="Commit (Cmd+K)" aria-label="Commit">
+          <button type="button" class="de-icon-button de-icon-button--m" data-ct-ltool="search" aria-pressed="false" title="全局搜索 Find" aria-label="全局搜索">
+            <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-toolwindow-find"/></svg>
+          </button>
+          <button type="button" class="de-icon-button de-icon-button--m" id="btn-left-commit" data-ct-ltool="git" aria-pressed="false" title="Commit &amp; Git (Cmd+K)" aria-label="Commit">
             <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-toolwindow-commit"/></svg>
           </button>
-          <button type="button" class="de-icon-button de-icon-button--m" title="工程结构与多仓签名" aria-label="工程结构">
-            <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-projectstructure"/></svg>
+          <button type="button" class="de-icon-button de-icon-button--m" data-ct-ltool="debug" aria-pressed="false" title="断点调试 Debug (Alt+5)" aria-label="断点调试">
+            <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-toolwindow-debug"/></svg>
+          </button>
+          <button type="button" class="de-icon-button de-icon-button--m" data-ct-ltool="problems" aria-pressed="false" title="问题诊断 Problems (Alt+6)" aria-label="问题诊断">
+            <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-toolwindow-problems"/></svg>
+            <span class="ct-left-badge">3</span>
+          </button>
+          <button type="button" class="de-icon-button de-icon-button--m" data-ct-ltool="services" aria-pressed="false" title="工程结构与运行服务" aria-label="工程结构与服务">
+            <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-toolwindow-services"/></svg>
           </button>
         </div>
       </nav>
 
-      <!-- 左侧 Project 文件树（仅完整工作台/现网态展示） -->
-      <aside class="ct-project-pane" id="project-pane" hidden aria-label="Project 目录树">
+      <!-- 左侧工程功能面板（完整工作台 / 现网态随左轨 6 槽切换） -->
+      <aside class="ct-project-pane" id="project-pane" hidden aria-label="左侧工程面板">
         <div class="ct-pane-head">
-          <span>Project · Healthy_life</span>
+          <span id="ct-left-title">Project · Healthy_life</span>
           <span class="de-tag de-tag--brand">完整态</span>
         </div>
-        <div style="flex:1;overflow:auto;padding:4px 0">
+        <div class="ct-left-panel" id="ct-lpanel-project">
           <ul class="de-tree de-tree--compact">
             <li>
               <details class="de-tree__node" open>
@@ -1261,6 +1433,35 @@
               </details>
             </li>
           </ul>
+        </div>
+        <div class="ct-left-panel" id="ct-lpanel-search" hidden>
+          <input type="search" class="ct-left-search" value="expandSafeArea" aria-label="全局搜索">
+          <button type="button" class="ct-left-row" data-ct-jump="CartFooter.ets" data-ct-ln="44"><strong>CartFooter.ets:44</strong><span class="ct-left-row__sub">未声明底部安全区避让</span></button>
+          <button type="button" class="ct-left-row" data-ct-jump="module.json5" data-ct-ln="12"><strong>module.json5:12</strong><span class="ct-left-row__sub">requestPermissions reason</span></button>
+          <button type="button" class="ct-left-row" data-ct-jump="audio_render.cpp" data-ct-ln="118"><strong>audio_render.cpp:118</strong><span class="ct-left-row__sub">bufPtr 空指针风险</span></button>
+        </div>
+        <div class="ct-left-panel" id="ct-lpanel-git" hidden>
+          <div class="ct-subtext" style="padding:2px 4px">当前分支：<strong>feat/cart-checkout</strong> · 3 个改动</div>
+          <button type="button" class="ct-left-row" data-ct-jump="CartFooter.ets" data-ct-ln="44"><strong>M CartFooter.ets</strong><span class="ct-left-row__sub">+12 -4 · 安全区适配</span></button>
+          <button type="button" class="ct-left-row" data-ct-jump="module.json5" data-ct-ln="12"><strong>M module.json5</strong><span class="ct-left-row__sub">+4 -1 · 权限声明</span></button>
+          <button type="button" class="ct-left-row" data-ct-jump="build-profile.json5" data-ct-ln="8"><strong>M build-profile.json5</strong><span class="ct-left-row__sub">+2 -2 · 签名配置</span></button>
+          <button type="button" class="de-button de-button--primary de-button--s" id="btn-left-open-commit" style="margin-top:4px">打开原生 Commit (Cmd+K)</button>
+        </div>
+        <div class="ct-left-panel" id="ct-lpanel-debug" hidden>
+          <div class="ct-subtext" style="padding:2px 4px">LLDB · 线程挂起 · 1 个崩溃帧</div>
+          <button type="button" class="ct-left-row" data-ct-jump="audio_render.cpp" data-ct-ln="118"><strong>SIGSEGV audio_render.cpp:118</strong><span class="ct-left-row__sub">bufPtr = 0x0000 (null)</span></button>
+          <button type="button" class="ct-left-row" data-ct-jump="CartFooter.ets" data-ct-ln="44"><strong>断点 CartFooter.ets:44</strong><span class="ct-left-row__sub">foldStatus = expanded</span></button>
+        </div>
+        <div class="ct-left-panel" id="ct-lpanel-problems" hidden>
+          <button type="button" class="ct-left-row" data-ct-jump="CartFooter.ets" data-ct-ln="44"><strong>[WARN] SafeArea 遮挡 12vp</strong><span class="ct-left-row__sub">CartFooter.ets:44</span></button>
+          <button type="button" class="ct-left-row" data-ct-jump="CartFooter.ets" data-ct-ln="2"><strong>[WARN] 已淘汰 @ohos.router</strong><span class="ct-left-row__sub">CartFooter.ets:2</span></button>
+          <button type="button" class="ct-left-row" data-ct-jump="module.json5" data-ct-ln="12"><strong>[INFO] 补充权限 reason 文案</strong><span class="ct-left-row__sub">module.json5:12</span></button>
+        </div>
+        <div class="ct-left-panel" id="ct-lpanel-services" hidden>
+          <div class="ct-left-row"><strong>Hvigor 守护进程</strong><span class="ct-left-row__sub">运行中 · 增量 1.1s</span></div>
+          <div class="ct-left-row"><strong>Device Box 多形态池</strong><span class="ct-left-row__sub">3 台设备在线</span></div>
+          <div class="ct-left-row"><strong>ArkTS LSP 索引</strong><span class="ct-left-row__sub">API 22 · V2 就绪</span></div>
+          <button type="button" class="de-button de-button--secondary de-button--s" id="btn-left-pop-db" style="margin-top:4px"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-externallink"/></svg><span>跳出 Device Box</span></button>
         </div>
       </aside>
 
@@ -1564,6 +1765,9 @@
     historyLoaded: false,
     perfApplied: false,
     rejectLoaded: false,
+    deviceBoxPopped: false,
+    activeLeftTool: 'project',
+    activeAiSess: 's1',
     verifyStates: { perm: 'warn', icon: 'reject', sec: 'ok' },
     aiMessages: [
       { role: 'ctx', text: '已挂载工程上下文：Healthy_life · feat/cart-checkout · API 22（Stage / V2 已锁定）' },
@@ -1667,7 +1871,13 @@
       if (r.warn) attrs += ' data-warn="true"';
       if (r.err) attrs += ' data-error="true"';
       var hintHtml = r.hint ? '<span class="ct-inline-hint ' + r.hint.cls + '">' + escHtml(r.hint.txt) + '</span>' : '';
-      return '<div class="ct-code-row"' + attrs + '><span class="ct-gutter">' + r.ln + '</span><span class="ct-code-txt">' + r.html + hintHtml + '</span></div>';
+      var originHtml = '';
+      if (state.activeFile === 'CartFooter.ets' && r.ln === 2 && state.routerMigrated) {
+        originHtml = '<span class="ct-ai-origin">AI 迁移 · <button type="button" class="ct-ai-undo-btn" data-undo-ai="router">撤销此行</button></span>';
+      } else if (state.activeFile === 'CartFooter.ets' && r.ln === 44 && state.safeAreaFixed) {
+        originHtml = '<span class="ct-ai-origin">AI 修复 · <button type="button" class="ct-ai-undo-btn" data-undo-ai="safearea">撤销此行</button></span>';
+      }
+      return '<div class="ct-code-row"' + attrs + '><span class="ct-gutter">' + r.ln + '</span><span class="ct-code-txt">' + r.html + hintHtml + originHtml + '</span></div>';
     }).join('');
 
     if (state.editorFloat === 'intention') {
@@ -1707,6 +1917,18 @@
     }
 
     editorWrap.innerHTML = html;
+
+    editorWrap.querySelectorAll('[data-undo-ai]').forEach(function (ub) {
+      ub.addEventListener('click', function () {
+        var kind = ub.getAttribute('data-undo-ai');
+        if (kind === 'router') state.routerMigrated = false;
+        if (kind === 'safearea') state.safeAreaFixed = false;
+        renderEditor();
+        renderRight();
+        updatePreviewDot();
+        toast('已精准撤销该行 AI 改动，未影响其他人工代码');
+      });
+    });
 
     var btnClose = document.getElementById('btn-float-close');
     if (btnClose) btnClose.addEventListener('click', function () { state.editorFloat = null; renderEditor(); });
@@ -1814,7 +2036,7 @@
         toast('已拉取手机历史崩溃日志 crash-20261218.log');
       });
       document.getElementById('btn-log-ask-ai').addEventListener('click', function () {
-        pushAiContext('已附带 HiLog 崩溃栈（CartFooter.ets:44），建议补全 expandSafeArea 避让参数。');
+        pushAiContext('已附带 HiLog 崩溃栈（CartFooter.ets:44），建议补全 expandSafeArea 避让参数。', 'safearea');
         state.activeFile = 'CartFooter.ets'; syncFileTabs(); renderEditor();
       });
     } else if (state.activeDrawer === 'build') {
@@ -1862,11 +2084,18 @@
     }
   }
 
-  function pushAiContext(msg) {
-    state.aiMessages.push({ role: 'ctx', text: msg });
+  function pushAiContext(msg, patchType) {
+    state.aiMessages.push({ role: 'ctx', text: msg, patchType: patchType || null });
     state.activeRight = 'ai';
     renderRight();
     toast('已将端侧现场上下文共享至 AI 会话');
+  }
+
+  function launchCtDeviceBox() {
+    try { window.open('../32-device-box/index.html', '_blank', 'noopener,noreferrer'); } catch (e) {}
+    state.deviceBoxPopped = true;
+    renderRight();
+    toast('已在新窗口打开独立 Device Box 模拟器（feat/cart-checkout 同步中）');
   }
 
   /* ================= 右侧单槽位合并工具面板 ================= */
@@ -1883,10 +2112,21 @@
     if (state.activeRight === 'ai') {
       rightTitle.textContent = '共享 AI 助手（双态实时同步）';
       rightBody.innerHTML =
+        '<div class="ct-ai-sess-row">' +
+          '<select class="ct-ai-sess-sel" id="ct-ai-sess-sel" aria-label="切换工程会话">' +
+            '<option value="s1"' + (state.activeAiSess === 's1' ? ' selected' : '') + '>购物车结算重构 · 待审 1</option>' +
+            '<option value="s2"' + (state.activeAiSess === 's2' ? ' selected' : '') + '>冷启动性能优化 · 760ms</option>' +
+            '<option value="s3"' + (state.activeAiSess === 's3' ? ' selected' : '') + '>音频模块空指针排查 · LLDB</option>' +
+          '</select>' +
+          '<span class="de-tag de-tag--warning">待审 1</span>' +
+        '</div>' +
         '<div class="ct-ai-feed" id="ai-feed">' +
           state.aiMessages.map(function (m) {
             var cls = m.role === 'user' ? 'ct-ai-msg--user' : (m.role === 'ctx' ? 'ct-ai-msg--ctx' : '');
-            return '<div class="ct-ai-msg ' + cls + '">' + escHtml(m.text) + '</div>';
+            var patch = m.patchType === 'safearea'
+              ? '<div class="ct-ai-patch-card"><div><strong>就地修复补丁</strong> · CartFooter.ets:44</div><div class="ct-subtext">补全 expandSafeArea 消除折叠屏 12vp 遮挡</div><button type="button" class="de-button de-button--primary de-button--s" data-apply-chat-patch="safearea">' + (state.safeAreaFixed ? '已应用并复验' : '应用补丁并重建') + '</button></div>'
+              : '';
+            return '<div class="ct-ai-msg ' + cls + '">' + escHtml(m.text) + '</div>' + patch;
           }).join('') +
         '</div>' +
         '<div class="ct-ai-composer">' +
@@ -1897,6 +2137,17 @@
             '<button type="button" class="de-button de-button--primary de-button--s" id="btn-ai-send"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-send"/></svg><span>发送</span></button>' +
           '</div>' +
         '</div>';
+      document.getElementById('ct-ai-sess-sel').addEventListener('change', function (e) {
+        state.activeAiSess = e.target.value;
+        toast('已切换共享 AI 会话：' + e.target.options[e.target.selectedIndex].text);
+      });
+      rightBody.querySelectorAll('[data-apply-chat-patch="safearea"]').forEach(function (pb) {
+        pb.addEventListener('click', function () {
+          state.safeAreaFixed = true;
+          renderEditor(); renderRight(); updatePreviewDot();
+          toast('已应用补丁并触发增量重建，告警已消除');
+        });
+      });
       document.getElementById('btn-ai-send').addEventListener('click', function () {
         var inp = document.getElementById('ai-input');
         var v = inp.value.trim();
@@ -1908,8 +2159,12 @@
     } else if (state.activeRight === 'preview') {
       rightTitle.textContent = '预览与真机（三窗合体）';
       rightBody.innerHTML =
+        '<div class="ct-db-bar" id="ct-db-sync-bar"' + (state.deviceBoxPopped ? '' : ' hidden') + '>' +
+          '<span>已跳出独立 Device Box 窗口 · feat/cart-checkout 同步中</span>' +
+          '<button type="button" class="ct-ed-chip" id="btn-ct-db-recall">召回</button>' +
+        '</div>' +
         '<div class="ct-card">' +
-          '<div class="ct-card__head"><span>断点快切 · 一多防假拉伸</span><span class="de-tag de-tag--success">双列重构正常</span></div>' +
+          '<div class="ct-card__head"><span>断点快切 · 一多防假拉伸</span><button type="button" class="ct-ed-chip" id="btn-ct-pop-db"><svg class="de-svg-icon" aria-hidden="true" style="width:12px;height:12px"><use href="../../design-system/icons/sprite.svg#nu-general-externallink"/></svg><span>跳出 Device Box</span></button></div>' +
           '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px">' +
             '<div class="de-segmented" role="group" aria-label="一多断点快切">' +
               '<button type="button" class="de-segmented__item" data-bp-opt="sm" aria-selected="' + (state.bp === 'sm') + '">SM</button>' +
@@ -1936,6 +2191,10 @@
           '<div class="ct-card__head"><span>三窗合体说明</span><span class="de-tag">槽位 4</span></div>' +
           '<div class="ct-subtext">Previewer、真机投屏与 Inspector 拾取合并于同一视口；在 Shift×2 检索任意旧名均可 1 秒直达。</div>' +
         '</div>';
+      var btnPopDb = document.getElementById('btn-ct-pop-db');
+      if (btnPopDb) btnPopDb.addEventListener('click', launchCtDeviceBox);
+      var btnRecallDb = document.getElementById('btn-ct-db-recall');
+      if (btnRecallDb) btnRecallDb.addEventListener('click', function () { state.deviceBoxPopped = false; renderRight(); toast('已召回画布内预览视图'); });
       document.querySelectorAll('[data-bp-opt]').forEach(function (b) {
         b.addEventListener('click', function () { state.bp = b.getAttribute('data-bp-opt'); renderRight(); });
       });
@@ -1984,6 +2243,12 @@
         return '<span class="de-tag de-tag--warning">告警</span>';
       };
       rightBody.innerHTML =
+        '<div class="ct-qv-strip" aria-label="Quick-Verify 四阶段进度">' +
+          '<span class="ct-qv-pill" data-qv="ok"><span class="ct-qv-dot"></span>静态检查 Pass</span>' +
+          '<span class="ct-qv-pill" data-qv="ok"><span class="ct-qv-dot"></span>编译 1.1s</span>' +
+          '<span class="ct-qv-pill" data-qv="' + (state.safeAreaFixed ? 'ok' : 'warn') + '"><span class="ct-qv-dot"></span>UI 三形态 ' + (state.safeAreaFixed ? '3/3' : '2/3') + '</span>' +
+          '<span class="ct-qv-pill" data-qv="' + (state.verifyStates.icon === 'ok' ? 'ok' : 'err') + '"><span class="ct-qv-dot"></span>AGC 预检</span>' +
+        '</div>' +
         '<div class="ct-card">' +
           '<div class="ct-card__head"><span>签名环境一键切换</span><span class="de-tag de-tag--brand">' + (state.signEnv === 'release' ? 'Release' : 'Debug') + '</span></div>' +
           '<div class="de-segmented de-segmented--full" role="group" aria-label="签名环境">' +
@@ -2271,6 +2536,48 @@
       else if (state.activeDrawer) { state.activeDrawer = null; renderDrawer(); }
     }
   });
+
+  /* 完整工作台左侧 6 槽功能栏切换 */
+  var CT_LEFT_TITLES = {
+    project: 'Project · Healthy_life',
+    search: '全局搜索 Find',
+    git: 'Commit & Git',
+    debug: '断点调试 Debug',
+    problems: '问题诊断 Problems',
+    services: '工程结构与服务'
+  };
+  function switchCtLeftTool(key) {
+    state.activeLeftTool = key;
+    document.querySelectorAll('[data-ct-ltool]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-ct-ltool') === key ? 'true' : 'false');
+    });
+    Object.keys(CT_LEFT_TITLES).forEach(function (k) {
+      var p = document.getElementById('ct-lpanel-' + k);
+      if (p) p.hidden = (k !== key);
+    });
+    var t = document.getElementById('ct-left-title');
+    if (t) t.textContent = CT_LEFT_TITLES[key] || 'Project';
+  }
+  document.querySelectorAll('[data-ct-ltool]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      switchCtLeftTool(b.getAttribute('data-ct-ltool'));
+    });
+  });
+  document.querySelectorAll('[data-ct-jump]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var fn = b.getAttribute('data-ct-jump');
+      var ln = b.getAttribute('data-ct-ln');
+      state.activeFile = fn;
+      syncFileTabs(); renderEditor();
+      var r = ln ? editorWrap.querySelector('[data-ln="' + ln + '"]') : null;
+      if (r) { r.setAttribute('data-flash', 'true'); setTimeout(function () { r.removeAttribute('data-flash'); }, 1200); }
+      toast('已跳转定位至 ' + fn + (ln ? (':' + ln) : ''));
+    });
+  });
+  var btnLeftCommitModal = document.getElementById('btn-left-open-commit');
+  if (btnLeftCommitModal) btnLeftCommitModal.addEventListener('click', function () { commitBackdrop.hidden = false; });
+  var btnLeftPopDb = document.getElementById('btn-left-pop-db');
+  if (btnLeftPopDb) btnLeftPopDb.addEventListener('click', launchCtDeviceBox);
 
   /* 初始化与 URL 深链支持 */
   var qs = new URLSearchParams(window.location.search);

@@ -340,8 +340,8 @@ window.DEVECO_CATALOG = {
         {
           title: 'DevEco Next-Gen IDE · 五个视觉方向',
           subtitle: '四栏演进（Zenith · 极序 / Nature · 素境）· 双核双卡（Prism · 棱镜 / Aura · 光韵）· 沉浸浮岛（Immerse · 浸屿）',
-          desc: 'Zenith · 极序与 Nature · 素境为演进态四栏，Prism · 棱镜与 Aura · 光韵为双核双卡，Immerse · 浸屿（星海破晓底）为单任务沉浸浮岛：顶栏支持 [Code | IDE] 同窗无缝切换与独立窗口跳出；右侧采用会话级/工程级分级保活、产物收件箱与效果区联动、受控双分屏/底部抽屉及多终端/双机对比；对话区常驻分支/Diff/终端快捷条、右上角态势悬浮卡与 Cmd+K，并支持 AI 自建扩展面板固定到右轨。',
-          view: 'ready', date: '2026-12-18', href: 'demos/39-next-ide-task-island/standalone.html',
+          desc: 'Zenith · 极序与 Nature · 素境为演进态四栏，Prism · 棱镜与 Aura · 光韵为双核双卡，Immerse · 浸屿（星海破晓底）为单任务沉浸浮岛：左侧 Session 栏支持定时与自动化、技能规则、4 项状态筛选、置顶阻塞条与悬浮收藏/停止/归档；对话流融入 Subagent 并行协作折叠条、Quick-Verify 四阶段证据与风险分级挑步回退；Code 态右轨瘦身为 3 槽验收画布（代码与变更 / 设备与验证 · Device Box / 产物与报告）并强绑定当前对话、支持真实跳出独立 Device Box 模拟器；切入同窗 IDE 完整工作台自动补回左侧 44px 6 槽工程功能栏。',
+          view: 'ready', date: '2026-12-19', href: 'demos/39-next-ide-task-island/standalone.html',
           links: [
             { label: 'V4 · Immerse · 浸屿', href: 'demos/39-next-ide-task-island/standalone.html' },
             { label: 'V3 · Aura · 光韵', href: 'demos/37-next-ide-surface/standalone.html' },
@@ -352,12 +352,12 @@ window.DEVECO_CATALOG = {
           ],
           tags: ['8.0', 'Immerse·浸屿', 'Aura·光韵', 'Prism·棱镜', 'Nature·素境', 'Zenith·极序'],
           note: '默认打开「Immerse · 浸屿（星海破晓底）」。支持 [Code|IDE] 同窗切换、分级保活、受控双分屏与态势悬浮卡',
-          thumb: { type: 'image', src: 'site/thumbs/39-next-ide-task-island.jpg?v=20261219b' },
+          thumb: { type: 'image', src: 'site/thumbs/39-next-ide-task-island.jpg?v=20261219d' },
         },
         {
           title: 'DevEco 8.0 当代版（Win / Mac · NewUI 平滑融合）',
           subtitle: 'Contemporary Desktop Edition · 40px Topbar, 88%+ Viewport & 6 HarmonyOS-Exclusive AI Touchpoints',
-          desc: '基于 pc-mac 当代设计系统（IntelliJ NewUI）搭建的完整可交互演示：双端顶菜单分治（macOS 原生 / Windows 汉堡+Alt）、40px 单顶栏释出 88%+ 视野并可一键对照现网 76% 噪声态；编辑器原地 Alt+Enter API 22 版本守卫、Cmd+I 版本红线锁、ArkTS × 资源 × NAPI 跨语言预测；宽幅底抽屉 HiLog 历史崩溃栈与脱敏诊断包、C++ 断点切完整态；右轨合体预览 SM/MD/LG 防假拉伸与任务命名模拟器、4 轨性能泳道译补丁、验证与签名一键切换/AGC 驳回定位；原生 Cmd+K Commit 鸿蒙高风险置顶审阅与 Shift×2 三级无损路由。',
+          desc: '基于 pc-mac 当代设计系统（IntelliJ NewUI）搭建的完整可交互演示：双端顶菜单分治、40px 单顶栏释出 88%+ 视野并可对照现网 76% 噪声态；完整工作台左侧升级为 6 槽可交互工程功能栏（Project / Search / Git / Debug / Problems / Services）；编辑器原地 Alt+Enter API 22 守卫、Cmd+I 版本红线锁、跨语言预测与 AI 来源单行撤销；宽底抽屉 HiLog 历史栈/诊断包直通 AI 补丁卡片；右轨合体预览支持真实跳出独立 Device Box 模拟器，验证与上架配 Quick-Verify 四阶段进度条、签名切换与 AGC 驳回定位；原生 Cmd+K 高风险提交与 Shift×2 三级无损路由。',
           view: 'ready', date: '2026-12-19', href: 'demos/41-contemporary-ide-fusion/standalone.html',
           links: [
             { label: '浅色融合态', href: 'demos/41-contemporary-ide-fusion/standalone.html?theme=light&right=preview&run=1' },
@@ -368,7 +368,7 @@ window.DEVECO_CATALOG = {
           ],
           tags: ['8.0', '当代版', 'IntelliJ NewUI', 'Win/Mac', '鸿蒙专属', 'Cmd+K 风险分级'],
           note: 'strict pc-mac 设计系统（verify-fidelity.js 0 报错），含深色/浅色/高对比三套主题与双端菜单切换',
-          thumb: { type: 'image', src: 'site/thumbs/41-contemporary-ide-fusion.jpg?v=20261219b' },
+          thumb: { type: 'image', src: 'site/thumbs/41-contemporary-ide-fusion.jpg?v=20261219d' },
         },
       ],
     },
