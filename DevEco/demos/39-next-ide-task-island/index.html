@@ -3468,6 +3468,11 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
   overflow: auto;
   padding: 8px 12px;
 }
+.nx-scope-bar[hidden],
+.nx-devicebox-sync-bar[hidden],
+.nx-empty-guard[hidden] {
+  display: none !important;
+}
 .nx-scope-bar {
   flex: none;
   height: 26px;
@@ -4250,6 +4255,14 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
   border: 1px solid var(--line);
   background: var(--nx-s3, var(--surface-editor));
   color: var(--text-primary);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+.nx-proof-pill:hover {
+  background: var(--surface-hover, var(--nx-s2));
+  border-color: var(--border-strong, var(--line));
 }
 .nx-proof-dot {
   width: 7px;
@@ -5546,9 +5559,8 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
         </button>
         <div class="nx-float-card" id="float-status-card" role="dialog" aria-label="任务态势悬浮卡" hidden>
           <div class="nx-float-card__head">
-            <span>后台态势与快捷入口</span>
+            <span>后台任务</span>
             <span class="nx-float-card__head-acts">
-              <span class="de-tag">不打断</span>
               <button type="button" class="nx-inline-btn" id="btn-float-read-all">全部已读</button>
             </span>
           </div>
@@ -5588,7 +5600,6 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
       <div class="nx-center__head" id="center-head" hidden>
         <div class="nx-center__title-row">
           <span class="nx-center__title" id="center-session-title">购物车结算重构 · 批注与 UI 局部修改</span>
-          <span class="de-tag de-tag--brand">Code 核心流</span>
         </div>
         <div class="de-phase-bar" aria-label="开发旅程进度">
           <span class="de-phase-step" data-state="done">意图对齐</span>
@@ -5603,7 +5614,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
       <div class="nx-center__welcome" id="center-welcome">
         <div class="nx-welcome-hero">
           <h1 class="nx-welcome-title">Let’s build.</h1>
-          <p class="nx-welcome-sub">一站式鸿蒙应用开发AI Agent</p>
+          <p class="nx-welcome-sub">HarmonyOS 应用开发工作台</p>
         </div>
       </div>
 
@@ -5684,11 +5695,11 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
           <div class="nx-api-lock-anchor">
             <button type="button" class="de-chip nx-composer-chip nx-api-lock-chip" id="btn-api-lock" aria-expanded="false" aria-haspopup="dialog" title="API 版本红线锁：防擅改版本与淘汰语法"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-codelineter"/></svg><span class="nx-api-lock-text">API 22 · V2</span></button>
             <div class="nx-menu nx-menu--up nx-api-lock-pop" id="api-lock-popover" role="dialog" aria-label="API 版本红线锁说明" hidden>
-              <div class="nx-api-lock-pop__title"><span>API 版本红线锁已启用</span><span class="de-tag de-tag--success">Stage · V2</span></div>
-              <div class="nx-api-lock-pop__item">已锁定 API 22 · Stage 模型 · 状态管理 V2</div>
-              <div class="nx-api-lock-pop__item">严禁 AI 擅改 build-profile.json5 版本号</div>
-              <div class="nx-api-lock-pop__item">实时拦截 FA 模型 / @ohos.router 淘汰语法</div>
-              <div style="padding-top:6px"><button type="button" class="de-button de-button--primary de-button--s" id="btn-open-harness-from-lock" style="width:100%">打开 Spec 与 Harness 治理中心</button></div>
+              <div class="nx-api-lock-pop__title"><span>API 22 版本锁</span><span class="de-tag de-tag--success">Stage · V2</span></div>
+              <div class="nx-api-lock-pop__item">锁定 API 22 · Stage · V2</div>
+              <div class="nx-api-lock-pop__item">阻止修改 build-profile.json5 版本号</div>
+              <div class="nx-api-lock-pop__item">拦截 FA 模型与 @ohos.router</div>
+              <div style="padding-top:6px"><button type="button" class="de-button de-button--primary de-button--s" id="btn-open-harness-from-lock" style="width:100%">打开 Spec 与 Harness</button></div>
             </div>
           </div>
           <button type="button" class="de-chip nx-composer-chip" id="btn-composer-term" title="打开 / 收起终端"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-terminal"/></svg><span class="nx-term-chip-text">终端</span></button>
@@ -5768,11 +5779,11 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
 <div class="nx-ide-subcard__body">
         <!-- 右侧融合画布（无冗余顶部 Tab，由最右侧 44px 垂直工具条直接切换 6 大视角） -->
         <section class="nx-right" id="right-panel" aria-label="右侧工作画布">
-      <div class="nx-scope-bar" id="nx-scope-bar"><span class="nx-scope-bar__left"><span class="nx-scope-dot" id="nx-scope-dot" data-scope="project"></span><span id="nx-scope-label">工程级保活 · Healthy_life（同项目切会话不重载）</span></span><span class="nx-scope-bar__right"><button type="button" class="nx-inline-btn" id="btn-jump-recommended" hidden>直达本会话推荐 →</button><button type="button" class="nx-scope-policy-btn" id="btn-scope-policy-toggle" data-policy="scoped">策略：分级保活</button></span></div>
+      <div class="nx-scope-bar" id="nx-scope-bar" hidden><span class="nx-scope-bar__left"><span class="nx-scope-dot" id="nx-scope-dot" data-scope="project"></span><span id="nx-scope-label">Healthy_life · 工程视图</span></span><span class="nx-scope-bar__right"><button type="button" class="nx-inline-btn" id="btn-jump-recommended" hidden>打开推荐视图</button><button type="button" class="nx-scope-policy-btn" id="btn-scope-policy-toggle" data-policy="scoped" hidden>分级保活</button></span></div>
       <div class="nx-devicebox-sync-bar" id="nx-devicebox-sync-bar" hidden>
         <span class="nx-devicebox-sync-bar__left">
           <span class="de-dot-status" data-tone="success" aria-hidden="true"></span>
-          <span id="nx-devicebox-sync-txt">已跳出独立 Device Box 模拟器 · Healthy_life / feat/cart-checkout 同步中</span>
+          <span id="nx-devicebox-sync-txt">Device Box 独立窗口同步中 · feat/cart-checkout</span>
         </span>
         <button type="button" class="nx-pane-nav-btn" id="btn-devicebox-recall">召回画布</button>
       </div>
@@ -5780,8 +5791,8 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
         <div class="nx-right-primary" id="right-primary-slot">
           <div class="nx-empty-guard" id="nx-session-empty-guard" hidden>
             <svg class="de-svg-icon de-svg-icon--l" aria-hidden="true" style="color:var(--text-tertiary)"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-chat"/></svg>
-            <div class="nx-empty-guard__title" id="nx-empty-guard-title">当前为新对话，尚无本会话的验收数据</div>
-            <div class="nx-empty-guard__desc">会话级视图（Diff、三形态验证、产物与性能画像）与当前对话强绑定，不会混入其他任务的旧结果。</div>
+            <div class="nx-empty-guard__title" id="nx-empty-guard-title">暂无本会话验收数据</div>
+            <div class="nx-empty-guard__desc">发起构建或设备验证后，变更与结果将在此显示。</div>
             <div class="nx-empty-guard__actions">
               <button type="button" class="de-button de-button--primary de-button--s" id="btn-guard-load-s1">载入示例会话「购物车结算重构」</button>
               <button type="button" class="de-button de-button--secondary de-button--s" id="btn-guard-open-code">查看当前工程源码</button>
@@ -5920,8 +5931,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
           </div>
         </div>
         <div class="nx-pane__body" id="device-sub-inspector">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-            <div class="nx-sub-hint" id="device-mode-hint">轻量 Inspector：点选画面节点高亮源码，局部改写不触发全量重构。</div>
+          <div style="display:flex;align-items:center;justify-content:flex-end;gap:8px">
             <span class="de-tag de-tag--danger" id="device-hr-badge" style="white-space:nowrap">SafeArea 遮挡 12vp</span>
           </div>
           <div class="nx-dual-devices" id="device-dual-stage" hidden>
@@ -5943,15 +5953,15 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
               </div>
             </div>
             <div class="nx-dual-bar">
-              <span>已按分支与会话命名模拟器，避免并发混淆</span>
+              <span>分支通道：feat/cart-checkout</span>
               <div class="nx-dual-bar__actions">
                 <button type="button" class="de-button de-button--secondary de-button--s" id="btn-dual-compare" aria-pressed="false">一多/设计稿比对</button>
-                <button type="button" class="de-button de-button--secondary de-button--s" id="btn-dual-reset">重置遮挡态复演</button>
+                <button type="button" class="de-button de-button--secondary de-button--s" id="btn-dual-reset">重置状态</button>
               </div>
             </div>
             <div class="nx-yiduo-panel" id="yiduo-compare-panel" hidden>
               <div class="nx-yiduo-panel__head">
-                <strong>一多防假拉伸健康度与跨端参考稿比对</strong>
+                <strong>一多布局与参考稿比对</strong>
                 <span class="de-tag de-tag--brand">SM ⇄ MD 断点检核</span>
               </div>
               <div class="nx-yiduo-grid">
@@ -6034,7 +6044,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
             <div class="nx-panel-card" id="insp-card">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
                 <strong id="insp-node-name">Button#CheckoutBtn</strong>
-                <span class="de-tag de-tag--success" title="已屏蔽 3D 视图与冗余堆栈">已屏蔽 3D/栈</span>
+                <span class="de-tag">ArkUI 节点</span>
               </div>
               <div class="nx-insp-tree" id="insp-node-tree">CheckoutOrderPage › Column › CartFooter › <strong>CheckoutBtn</strong></div>
               <div class="nx-insp-kv" id="insp-node-props">
@@ -6044,7 +6054,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
                 <div><span>当前页面状态</span><code>已保留三级结算页</code></div>
               </div>
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-                <button type="button" class="de-button de-button--primary de-button--s" id="btn-insp-send">发给 AI 局部修改</button>
+                <button type="button" class="de-button de-button--primary de-button--s" id="btn-insp-send">引用至对话</button>
                 <button type="button" class="de-button de-button--secondary de-button--s" id="btn-insp-jump">定位源码 L44</button>
               </div>
             </div>
@@ -6088,7 +6098,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
           <!-- 点阵工程舞台 + 严格物理比例大屏 + 鸿蒙专属特征实时演练 -->
           <div class="nx-device-canvas" id="verify-canvas" data-guides="true" data-hover="false" data-livewin="false">
             <div class="nx-canvas-ruler">
-              <span class="nx-canvas-ruler__info" id="verify-ruler-info">Mate X6 · 688×750 vp · MD · /order/checkout (三级页保活)</span>
+              <span class="nx-canvas-ruler__info" id="verify-ruler-info">Mate X6 · 688×750 vp · MD · /order/checkout</span>
               <div class="nx-hm-trait-bar">
                 <button type="button" class="nx-hm-toggle" id="btn-vtrait-guides" aria-pressed="true">安全区/折痕</button>
                 <button type="button" class="nx-hm-toggle" id="btn-vtrait-hover" aria-pressed="false">悬停态</button>
@@ -6108,7 +6118,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
                 <div class="nx-real-app">
                   <div class="nx-real-apphead">
                     <span>‹ 确认订单</span>
-                    <span class="nx-real-apphead__sub" id="verify-page-badge">三级页保活 · 一多双列</span>
+                    <span class="nx-real-apphead__sub" id="verify-page-badge">MD 双列</span>
                   </div>
                   <div class="nx-real-cols">
                     <div class="nx-real-card">
@@ -6148,20 +6158,19 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
           <div class="nx-verify-foot">
             <div class="nx-verify-proof-row">
               <span class="de-tag de-tag--success">API 22 · Stage · V2</span>
-              <span class="de-tag de-tag--brand" id="verify-yiduo-tag">一多：双列重构（非拉伸）</span>
-              <span class="de-tag">60fps · 零掉帧</span>
-              <span class="de-tag">通道：[feat/cart-checkout]</span>
+              <span class="de-tag de-tag--brand" id="verify-yiduo-tag">MD 双列</span>
+              <span class="de-tag">60 fps</span>
+              <span class="de-tag">feat/cart-checkout</span>
             </div>
             <div class="nx-verify-checks">
-              <span class="nx-verify-check" data-dim="func" id="verify-func-msg">✓ 三级下单跳转正常 · 路由栈保活未重置</span>
-              <span class="nx-verify-check" data-dim="ui" id="verify-x6-ui-msg">✕ CheckoutBtn 与底部导航避让区重叠 12vp</span>
+              <span class="nx-verify-check" data-dim="func" id="verify-func-msg">✓ 三级下单跳转正常</span>
+              <span class="nx-verify-check" data-dim="ui" id="verify-x6-ui-msg">✕ CheckoutBtn 底部避让区重叠 12vp</span>
             </div>
-            <div class="nx-verify-foot__bottom">
-              <span style="font-size:11px;color:var(--text-secondary)">区别于通用 Agent 静态截图：真比例折痕、安全区标尺与端侧热更实时联动</span>
+            <div class="nx-verify-foot__bottom" style="justify-content:flex-end">
               <div style="display:flex;gap:6px;flex-wrap:wrap">
-                <button type="button" class="de-button de-button--primary de-button--s" id="btn-jump-fail-scene">直达 Inspector</button>
-                <button type="button" class="de-button de-button--secondary de-button--s" id="btn-verify-snapshot-ai">快照回传 AI</button>
-                <button type="button" class="de-button de-button--secondary de-button--s" data-popout-device="Mate X6"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-externallink"/></svg><span>独立窗 Device Box</span></button>
+                <button type="button" class="de-button de-button--primary de-button--s" id="btn-jump-fail-scene">组件拾取</button>
+                <button type="button" class="de-button de-button--secondary de-button--s" id="btn-verify-snapshot-ai">附带快照提问</button>
+                <button type="button" class="de-button de-button--secondary de-button--s" data-popout-device="Mate X6"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-externallink"/></svg><span>Device Box</span></button>
               </div>
             </div>
           </div>
@@ -6588,7 +6597,6 @@ I  Ability: foldStatus expanded</pre>
           </div>
         </div>
         <div class="nx-pane__body">
-          <p class="nx-sub-hint">基于底层 Linter CLI + Skill 现场生成的专属检查面板，可直接固定到右侧工具轨反复调用。</p>
           <div class="nx-ext-card">
             <div class="nx-ext-card__row">
               <strong>1. HDesign 2.0 语义 Token 门禁</strong>
@@ -6611,25 +6619,25 @@ I  Ability: foldStatus expanded</pre>
             <span style="font-size:12px;color:var(--text-secondary)">结算页点击上报与权限 reason 声明校验全部通过</span>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
-            <button type="button" class="de-button de-button--primary de-button--s" id="btn-ext-fix-ai">回传 AI 一键修复</button>
+            <button type="button" class="de-button de-button--primary de-button--s" id="btn-ext-fix-ai">AI 修复</button>
             <button type="button" class="de-button de-button--secondary de-button--s" id="btn-pane-create-ext">+ 生成新工具面板</button>
           </div>
           <div class="nx-release-card" id="release-delivery-card">
             <div class="nx-release-card__head">
-              <strong>上架交付闭环 · 免跳网页与手改配置</strong>
-              <span class="de-tag de-tag--brand" id="sign-env-badge">当前：Debug</span>
+              <strong>签名与上架</strong>
+              <span class="de-tag de-tag--brand" id="sign-env-badge">Debug</span>
             </div>
             <div class="nx-release-sign-row">
               <span style="font-size:11.5px;color:var(--text-secondary)">签名环境</span>
               <div class="de-segmented" role="group" aria-label="切换签名环境">
-                <button type="button" class="de-segmented__item" data-sign-env="debug" aria-selected="true">调试签名 Debug</button>
-                <button type="button" class="de-segmented__item" data-sign-env="release" aria-selected="false">正式上架 Release</button>
+                <button type="button" class="de-segmented__item" data-sign-env="debug" aria-selected="true">Debug</button>
+                <button type="button" class="de-segmented__item" data-sign-env="release" aria-selected="false">Release</button>
               </div>
             </div>
-            <div class="nx-release-hint" id="sign-env-hint">切换自动写入证书配置，免手改 build-profile.json5。</div>
+            <div class="nx-release-hint" id="sign-env-hint">build-profile.json5 · Debug</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button type="button" class="de-button de-button--secondary de-button--s" id="btn-agc-shots">一键采集三形态 AGC 截图</button>
-              <button type="button" class="de-button de-button--secondary de-button--s" id="btn-agc-reject">导入 AGC 驳回原因定位源码</button>
+              <button type="button" class="de-button de-button--secondary de-button--s" id="btn-agc-shots">采集上架截图</button>
+              <button type="button" class="de-button de-button--secondary de-button--s" id="btn-agc-reject">导入驳回记录</button>
             </div>
             <div class="nx-release-reject-box" id="agc-reject-box" hidden>
               <span>驳回译文：应用图标圆角不符合审核规范（media/app_icon.png）</span>
@@ -6774,8 +6782,7 @@ I  Ability: foldStatus expanded</pre>
       <div class="nx-ide-full__editor-col">
         <div class="nx-pane__bar">
           <span id="ide-full-crumb" style="font-size:12px;color:var(--text-secondary)">Healthy_life › entry › CartFooter.ets</span>
-          <span class="de-tag de-tag--brand" style="margin-left:6px">完整 IDE 工作台 · 断点调试 / 全量重构</span>
-          <span class="nx-ide-sync-pill" id="ide-sync-badge" hidden><span class="nx-ide-sync-dot"></span><span>已同步 · 独立副屏 IDE</span></span>
+          <span class="nx-ide-sync-pill" id="ide-sync-badge" hidden><span class="nx-ide-sync-dot"></span><span>已同步 · 副屏 IDE</span></span>
           <div class="nx-bar-right">
             <button type="button" class="de-button de-button--secondary de-button--s" id="btn-ide-device-box"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-externallink"/></svg><span>跳出 Device Box</span></button>
             <button type="button" class="de-button de-button--secondary de-button--s" id="btn-ide-drawer-toggle">底栏工具</button>
@@ -6806,10 +6813,9 @@ cindy@deveco Healthy_life % </pre>
         <div class="nx-ide-full__ai-feed" id="ide-ai-feed"></div>
         <div class="nx-ide-full__ai-foot">
           <div class="nx-ide-ai-input-row">
-            <input type="text" class="nx-ide-ai-input" id="ide-ai-input" placeholder="在 IDE 态继续对话（与 Code 态双向同步）..." aria-label="IDE 态对话输入">
-            <button type="button" class="de-button de-button--primary de-button--s nx-ide-send-btn" id="btn-ide-ai-send" title="发送并同步至 Code 态" aria-label="发送"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-send"/></svg></button>
+            <input type="text" class="nx-ide-ai-input" id="ide-ai-input" placeholder="输入问题或指令..." aria-label="IDE 态对话输入">
+            <button type="button" class="de-button de-button--primary de-button--s nx-ide-send-btn" id="btn-ide-ai-send" title="发送" aria-label="发送"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-send"/></svg></button>
           </div>
-          <div style="display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--text-tertiary)"><span class="de-tag de-tag--brand">零上下文丢失</span><span>支持与 Code 态双向实时同步</span></div>
         </div>
       </aside>
     </div>
@@ -6827,89 +6833,88 @@ cindy@deveco Healthy_life % </pre>
 </section>
 
 <!-- 工程 Spec 与 Harness 治理中心弹窗（HDesign 2.0 r=16px，不占右侧 3 槽画布） -->
-<div class="nx-harness-modal" id="nx-harness-modal" role="dialog" aria-label="工程 Spec 与 Harness 治理中心" hidden>
+<div class="nx-harness-modal" id="nx-harness-modal" role="dialog" aria-label="Spec 与 Harness" hidden>
   <div class="nx-harness-head">
     <div>
-      <strong style="font-size:15px">工程 Spec 与 Harness 治理中心</strong>
+      <strong style="font-size:15px">Spec 与 Harness</strong>
       <div style="font-size:11.5px;color:var(--text-secondary)">Healthy_life · .deveco/SPEC.md · API 22 (Stage / V2)</div>
     </div>
     <button type="button" class="de-button de-button--secondary de-button--s" id="btn-harness-close">关闭</button>
   </div>
   <div class="nx-harness-tabs" role="tablist" aria-label="Spec 与 Harness 模块">
     <button type="button" class="nx-htab" role="tab" data-htab="spec" aria-selected="true">工程 Spec</button>
-    <button type="button" class="nx-htab" role="tab" data-htab="harness" aria-selected="false">Harness 约束与闭环</button>
-    <button type="button" class="nx-htab" role="tab" data-htab="memory" aria-selected="false">经验沉淀与保鲜</button>
+    <button type="button" class="nx-htab" role="tab" data-htab="harness" aria-selected="false">Harness 门禁</button>
+    <button type="button" class="nx-htab" role="tab" data-htab="memory" aria-selected="false">规则沉淀</button>
   </div>
   <div class="nx-harness-body">
     <div class="nx-harness-panel" id="hpanel-spec">
       <div class="nx-hcard nx-hcard--warn" id="spec-drift-card">
         <div class="nx-hcard__head">
-          <strong id="spec-drift-title">Spec 漂移告警：CartFooter.ets 已改写，SPEC.md §3.2 待同步</strong>
+          <strong id="spec-drift-title">CartFooter.ets 已变更，SPEC.md §3.2 待同步</strong>
           <span class="de-tag de-tag--warning" id="spec-drift-tag">1 待同步</span>
         </div>
-        <div style="font-size:12px;color:var(--text-secondary)" id="spec-drift-desc">代码改动了折叠展开态底栏 SafeArea 避让契约，建议同步回写 .deveco/SPEC.md，避免后续 AI 依据旧规范误改。</div>
+        <div style="font-size:12px;color:var(--text-secondary)" id="spec-drift-desc">同步折叠态底栏 SafeArea 契约至 .deveco/SPEC.md。</div>
         <div style="display:flex;gap:8px;justify-content:flex-end">
-          <button type="button" class="de-button de-button--secondary de-button--s" id="btn-spec-new-task">按 Spec 发起新任务</button>
-          <button type="button" class="de-button de-button--primary de-button--s" id="btn-spec-sync">一键同步更新 Spec</button>
+          <button type="button" class="de-button de-button--secondary de-button--s" id="btn-spec-new-task">按 Spec 发起任务</button>
+          <button type="button" class="de-button de-button--primary de-button--s" id="btn-spec-sync">同步 Spec</button>
         </div>
       </div>
       <div class="nx-hcard">
-        <div class="nx-hcard__head"><strong>§1 · 目标平台与版本基准</strong><span class="de-tag de-tag--success">已锁定</span></div>
-        <span style="color:var(--text-secondary)">HarmonyOS API 22 · Stage 模型 · 状态管理 V2 · 禁改 build-profile.json5 版本号。</span>
+        <div class="nx-hcard__head"><strong>§1 平台基准</strong><span class="de-tag de-tag--success">已锁定</span></div>
+        <span style="color:var(--text-secondary)">HarmonyOS API 22 · Stage · V2</span>
       </div>
       <div class="nx-hcard">
-        <div class="nx-hcard__head"><strong>§2 · 一多响应式栅格契约</strong><span class="de-tag de-tag--success">已校验</span></div>
-        <span style="color:var(--text-secondary)">SM (404×869 vp) 单列 · MD (688×750 vp) 双列且避让中轴折痕 · LG (980×686 vp) 三栏自适应。</span>
+        <div class="nx-hcard__head"><strong>§2 一多响应式栅格</strong><span class="de-tag de-tag--success">已校验</span></div>
+        <span style="color:var(--text-secondary)">SM 404×869 vp 单列 · MD 688×750 vp 双列 · LG 980×686 vp 三栏</span>
       </div>
       <div class="nx-hcard">
-        <div class="nx-hcard__head"><strong>§3.2 · 结算底栏安全区契约</strong><span class="de-tag de-tag--brand">关联 CartFooter.ets:44</span></div>
-        <span style="color:var(--text-secondary)">全形态底栏均须声明 expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])，严禁硬编码 paddingBottom。</span>
+        <div class="nx-hcard__head"><strong>§3.2 结算底栏安全区</strong><span class="de-tag de-tag--brand">CartFooter.ets:44</span></div>
+        <span style="color:var(--text-secondary)">底栏统一使用 expandSafeArea，禁用硬编码 paddingBottom。</span>
       </div>
     </div>
 
     <div class="nx-harness-panel" id="hpanel-harness" hidden>
       <div class="nx-hcard">
-        <div class="nx-hcard__head"><strong>4 环自动反馈闭环（Agent 执行硬门禁）</strong><span class="de-tag de-tag--success">运行中</span></div>
+        <div class="nx-hcard__head"><strong>自动反馈闭环</strong><span class="de-tag de-tag--success">运行中</span></div>
         <div class="nx-hloop">
-          <div class="nx-hloop__step"><span class="nx-hloop__num">01</span><strong>读 Spec / 锁版本</strong><span style="color:var(--text-secondary)">自动挂载规则包</span></div>
+          <div class="nx-hloop__step"><span class="nx-hloop__num">01</span><strong>读 Spec / 锁版本</strong><span style="color:var(--text-secondary)">挂载工程规则</span></div>
           <div class="nx-hloop__step"><span class="nx-hloop__num">02</span><strong>Hvigor 编译门禁</strong><span style="color:var(--text-secondary)">拦截旧 API 语法</span></div>
           <div class="nx-hloop__step"><span class="nx-hloop__num">03</span><strong>Device Box 自验</strong><span style="color:var(--text-secondary)">三形态安全区实测</span></div>
-          <div class="nx-hloop__step"><span class="nx-hloop__num">04</span><strong>失败回传自修</strong><span style="color:var(--text-secondary)">上限 3 轮 · 可介入</span></div>
+          <div class="nx-hloop__step"><span class="nx-hloop__num">04</span><strong>失败回传自修</strong><span style="color:var(--text-secondary)">上限 3 轮</span></div>
         </div>
       </div>
       <div class="nx-hcard">
         <div class="nx-hswitch-row">
-          <div><strong>API 22 · Stage · V2 版本红线锁</strong><div style="font-size:11px;color:var(--text-secondary)">阻止 AI 将 compileSdkVersion 擅自降级至 5.0 / API 12</div></div>
-          <input type="checkbox" class="de-switch" role="switch" checked aria-label="API 22 版本红线锁">
+          <div><strong>API 22 · Stage · V2 版本锁</strong></div>
+          <input type="checkbox" class="de-switch" role="switch" checked aria-label="API 22 版本锁">
         </div>
         <div class="nx-hswitch-row">
-          <div><strong>淘汰 API 实时拦停 Hook</strong><div style="font-size:11px;color:var(--text-secondary)">自动拦截 @ohos.router、FA 模型与旧版 @State 混用</div></div>
-          <input type="checkbox" class="de-switch" role="switch" checked aria-label="淘汰 API 拦停 Hook">
+          <div><strong>淘汰 API 拦截 Hook</strong><div style="font-size:11px;color:var(--text-secondary)">@ohos.router · FA 模型</div></div>
+          <input type="checkbox" class="de-switch" role="switch" checked aria-label="淘汰 API 拦截 Hook">
         </div>
         <div class="nx-hswitch-row">
-          <div><strong>折叠屏折痕与 SafeArea 自动预检</strong><div style="font-size:11px;color:var(--text-secondary)">提交前必跑直板 / 折叠 / 三折安全区越界检查</div></div>
+          <div><strong>折痕与 SafeArea 自动预检</strong></div>
           <input type="checkbox" class="de-switch" role="switch" checked aria-label="折痕与 SafeArea 预检">
         </div>
       </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-        <span style="font-size:11.5px;color:var(--text-secondary)">可将本套规则导出为外部团队通用包（供 Cursor / Codex / CLI 无头门禁复用）</span>
-        <button type="button" class="de-button de-button--primary de-button--s" id="btn-export-rules">导出 AGENTS.md / MCP 规则包</button>
+      <div style="display:flex;justify-content:flex-end;align-items:center;gap:8px">
+        <button type="button" class="de-button de-button--primary de-button--s" id="btn-export-rules">导出规则包</button>
       </div>
     </div>
 
     <div class="nx-harness-panel" id="hpanel-memory" hidden>
       <div class="nx-hcard" id="memory-promote-card">
-        <div class="nx-hcard__head"><strong>待沉淀经验（来自 Mate X6 12vp 排障）</strong><span class="de-tag de-tag--brand" id="memory-promote-tag">可一键固化</span></div>
-        <div style="color:var(--text-secondary)">折叠展开态底部按钮易被手势条遮挡 12vp；生成底栏组件时应默认附带 expandSafeArea 与三级页保活校验。</div>
+        <div class="nx-hcard__head"><strong>折叠展开态底部避让 12vp</strong><span class="de-tag de-tag--brand" id="memory-promote-tag">待固化</span></div>
+        <div style="color:var(--text-secondary)">生成底栏组件时默认声明 expandSafeArea 并保持路由状态。</div>
         <div style="display:flex;justify-content:flex-end">
-          <button type="button" class="de-button de-button--primary de-button--s" id="btn-promote-memory">一键写入 Harness 规则库</button>
+          <button type="button" class="de-button de-button--primary de-button--s" id="btn-promote-memory">写入规则库</button>
         </div>
       </div>
       <div class="nx-hcard nx-hcard--warn" id="memory-stale-card">
-        <div class="nx-hcard__head"><strong id="memory-stale-title">规则保鲜提醒：检测到 1 条 API 12 旧路由规范已过期</strong><span class="de-tag de-tag--warning" id="memory-stale-tag">待升级</span></div>
-        <div style="color:var(--text-secondary)">当前工程已锁定 API 22，建议将 .deveco/rules/router.md 批量升级为 Navigation + NavPathStack 推荐范式。</div>
+        <div class="nx-hcard__head"><strong id="memory-stale-title">1 条 API 12 路由规范待升级</strong><span class="de-tag de-tag--warning" id="memory-stale-tag">待升级</span></div>
+        <div style="color:var(--text-secondary)">.deveco/rules/router.md 建议迁移为 Navigation + NavPathStack。</div>
         <div style="display:flex;justify-content:flex-end">
-          <button type="button" class="de-button de-button--secondary de-button--s" id="btn-upgrade-stale">一键升级至 API 22</button>
+          <button type="button" class="de-button de-button--secondary de-button--s" id="btn-upgrade-stale">升级至 API 22</button>
         </div>
       </div>
     </div>
@@ -7149,15 +7154,12 @@ cindy@deveco Healthy_life % </pre>
       crumb: 'Healthy_life › entry › src › main › ets › <strong>CartFooter.ets</strong>',
       html: [
         '<div class="de-unit-user"><span>重构购物车结算栏，并保证直板和折叠屏展开态底部按钮不被导航区遮挡。</span></div>',
-        '<details class="de-unit-thinking"><summary>' + svgIcon('hm-ic-ide-arrow', 'de-svg-icon de-svg-icon--s de-unit-thinking__arrow') + '<span class="de-unit-thinking__summary">Deep Thinking · 已读取 HDesign 2.0 间距约束与折展态避让规范 (12s)</span></summary><div class="de-unit-thinking__body">仅修改 CartFooter 内部安全区避让逻辑，保持现有价格计算与订单回调接口不变，避免全量重写破坏已有测试。</div></details>',
-        '<div class="nx-template-card"><div class="nx-template-card__head"><span>为 AI 设计的边界勾选（确定上下文）</span><span class="de-tag de-tag--brand">无需打字补充</span></div><div class="de-chip-row"><button type="button" class="de-chip nx-tpl-chip" aria-pressed="true">仅增量改 CartFooter</button><button type="button" class="de-chip nx-tpl-chip" aria-pressed="true">白名单 Hot Reload 生效</button><button type="button" class="de-chip nx-tpl-chip" aria-pressed="true">追加三形态后台验证</button><button type="button" class="de-chip nx-tpl-chip" aria-pressed="false">跳过历史依赖升级</button></div></div>',
-        '<div class="de-unit-prose"><p>已完成初版重构并保留原数据结构，仅局部调整了 <a class="de-file-link" data-jump-tab="pane-code" data-jump-line="44">CartFooter.ets:44</a> 的按钮宽度与底部安全区。</p><p>你可以在右侧代码区点击任意行加批注，或在 <strong>设备与验证 · 轻量 Inspector</strong> 选中组件发给我做增量微调。</p></div>',
-        '<div class="nx-diff-row"><span><strong>1 个文件待确认</strong> · <span class="de-diff-changes"><span class="de-diff-changes__add">+4</span> <span class="de-diff-changes__del">-2</span></span></span><div><button type="button" class="nx-inline-btn" data-checkpoint-revert="s1" title="无损回退至本轮修改前快照">' + svgIcon('nu-general-undo') + ' 回退到此轮前</button><button type="button" class="de-button de-button--secondary de-button--s" id="btn-diff-reject">拒绝</button><button type="button" class="de-button de-button--primary de-button--s" id="btn-diff-accept">接纳改动</button></div></div>',
-        '<div class="nx-risk-summary"><span><strong>风险分级</strong> · 高风险 1 处（SafeArea 布局）· 机械改动 2 处已折叠</span><button type="button" class="nx-inline-btn" data-checkpoint-revert="s1">' + svgIcon('nu-general-undo') + ' 仅回退此步</button></div>',
-        '<details class="nx-inline-subagent"><summary><span class="nx-sess-dot-run" aria-hidden="true"></span><span>并行协作 · 当前对话 · 1 运行中 · 2 已完成</span><span class="nx-inline-subagent__meta">点击展开 / 管理</span></summary><div class="nx-inline-subagent__list"><div class="nx-inline-sa-row"><span class="nx-sess-dot-run" aria-hidden="true"></span><strong>Verify-Runner</strong><span>三形态安全区后台回归（Mate X6 12vp 告警）</span></div><div class="nx-inline-sa-row"><span class="de-dot-status" data-tone="success" aria-hidden="true"></span><strong>API-Guard</strong><span>已锁定 API 22 · Stage · V2，拦截 0 处淘汰语法</span></div><div class="nx-inline-sa-row"><span class="de-dot-status" data-tone="success" aria-hidden="true"></span><strong>Build-Tracer</strong><span>Hvigor 增量编译 4.2s 完成</span></div><div style="display:flex;justify-content:flex-end;gap:6px;margin-top:4px"><button type="button" class="de-button de-button--secondary de-button--s" data-inline-stop-sa="true">一键结束全部</button></div></div></details>',
-        '<div class="nx-qv-strip" aria-label="Quick-Verify 四阶段证据"><button type="button" class="nx-qv-pill" data-qv="ok" data-switch-tab="pane-code"><span class="nx-qv-dot"></span><span>静态检查 Pass</span></button><button type="button" class="nx-qv-pill" data-qv="ok" data-switch-tab="pane-perf" data-switch-sub="build"><span class="nx-qv-dot"></span><span>编译 4.2s</span></button><button type="button" class="nx-qv-pill" data-qv="err" data-switch-tab="pane-device" data-switch-sub="verify"><span class="nx-qv-dot"></span><span>UI 三形态 2/3</span></button><button type="button" class="nx-qv-pill" data-qv="warn" data-switch-tab="pane-device" data-switch-sub="inspector"><span class="nx-qv-dot"></span><span>UX 安全区 1 告警</span></button></div>',
-        '<div class="nx-proof-card" id="proof-card-s1"><div class="nx-proof-card__head"><strong>端侧实证卡 · 底座真实回填</strong><span class="nx-proof-card__sub">防 AI 口头虚报</span></div><div class="nx-proof-grid"><div class="nx-proof-pill" data-state="ok"><span class="nx-proof-dot"></span><span>API 22 规范合规：通过</span></div><div class="nx-proof-pill" data-state="ok"><span class="nx-proof-dot"></span><span>Hvigor 真实编译：通过</span></div><div class="nx-proof-pill" data-state="warn" id="proof-device-pill"><span class="nx-proof-dot"></span><span id="proof-device-text">折叠屏实跑验证：1 处遮挡待修</span></div><div class="nx-proof-pill" data-state="ok"><span class="nx-proof-dot"></span><span>改动边界：未越出勾选文件</span></div></div></div>',
-        '<div class="de-next-actions"><button type="button" class="de-next-action" data-switch-tab="pane-device" data-switch-sub="inspector">打开投屏 &amp; Inspector</button><button type="button" class="de-next-action" data-switch-tab="pane-device" data-switch-sub="verify">查看三形态并行验证</button><button type="button" class="de-next-action" data-switch-tab="pane-perf" data-switch-sub="build">检查构建耗时</button></div>'
+        '<details class="de-unit-thinking"><summary>' + svgIcon('hm-ic-ide-arrow', 'de-svg-icon de-svg-icon--s de-unit-thinking__arrow') + '<span class="de-unit-thinking__summary">Thinking · 已读取 HDesign 2.0 避让规范 (12s)</span></summary><div class="de-unit-thinking__body">仅调整 CartFooter 安全区避让逻辑，保持现有价格计算与回调接口不变。</div></details>',
+        '<div class="nx-template-card"><div class="nx-template-card__head"><span>执行范围</span></div><div class="de-chip-row"><button type="button" class="de-chip nx-tpl-chip" aria-pressed="true">仅改 CartFooter</button><button type="button" class="de-chip nx-tpl-chip" aria-pressed="true">热重载生效</button><button type="button" class="de-chip nx-tpl-chip" aria-pressed="true">三形态自验</button><button type="button" class="de-chip nx-tpl-chip" aria-pressed="false">跳过依赖升级</button></div></div>',
+        '<div class="de-unit-prose"><p>已重构 <a class="de-file-link" data-jump-tab="pane-code" data-jump-line="44">CartFooter.ets:44</a> 结算底栏并保留原有接口。检测到 Mate X6 展开态底部存在 <strong>12vp 遮挡</strong>，可在右侧真机画布定位微调。</p></div>',
+        '<div class="nx-diff-row"><span><strong>1 文件待审</strong> · <span class="de-diff-changes"><span class="de-diff-changes__add">+4</span> <span class="de-diff-changes__del">-2</span></span> · 含 1 项安全区改动</span><div><button type="button" class="nx-inline-btn" data-checkpoint-revert="s1" title="回退至本轮前快照">' + svgIcon('nu-general-undo') + ' 回退</button><button type="button" class="de-button de-button--secondary de-button--s" id="btn-diff-reject">拒绝</button><button type="button" class="de-button de-button--primary de-button--s" id="btn-diff-accept">采纳</button></div></div>',
+        '<details class="nx-inline-subagent"><summary><span class="nx-sess-dot-run" aria-hidden="true"></span><span>并行任务 · 1 运行中 · 2 完成</span></summary><div class="nx-inline-subagent__list"><div class="nx-inline-sa-row"><span class="nx-sess-dot-run" aria-hidden="true"></span><strong>Verify-Runner</strong><span>三形态安全区回归（Mate X6 12vp 告警）</span></div><div class="nx-inline-sa-row"><span class="de-dot-status" data-tone="success" aria-hidden="true"></span><strong>API-Guard</strong><span>API 22 · Stage · V2 校验通过</span></div><div class="nx-inline-sa-row"><span class="de-dot-status" data-tone="success" aria-hidden="true"></span><strong>Build-Tracer</strong><span>Hvigor 增量编译 4.2s</span></div><div style="display:flex;justify-content:flex-end;gap:6px;margin-top:4px"><button type="button" class="de-button de-button--secondary de-button--s" data-inline-stop-sa="true">停止全部</button></div></div></details>',
+        '<div class="nx-proof-card" id="proof-card-s1"><div class="nx-proof-card__head"><strong>运行验证</strong></div><div class="nx-proof-grid"><button type="button" class="nx-proof-pill" data-state="ok" data-switch-tab="pane-code"><span class="nx-proof-dot"></span><span>API 22 规范 · 通过</span></button><button type="button" class="nx-proof-pill" data-state="ok" data-switch-tab="pane-perf" data-switch-sub="build"><span class="nx-proof-dot"></span><span>Hvigor 编译 · 4.2s</span></button><button type="button" class="nx-proof-pill" data-state="warn" id="proof-device-pill" data-switch-tab="pane-device" data-switch-sub="verify"><span class="nx-proof-dot"></span><span id="proof-device-text">折叠屏验证 · 12vp 遮挡</span></button><button type="button" class="nx-proof-pill" data-state="ok" data-switch-tab="pane-device" data-switch-sub="inspector"><span class="nx-proof-dot"></span><span>组件拾取 · CartFooter:L44</span></button></div></div>'
       ].join('')
     },
     s2: {
@@ -7169,7 +7171,7 @@ cindy@deveco Healthy_life % </pre>
         '<div class="de-unit-user"><span>刚做完增量编译感觉偏慢，帮我诊断构建性能。</span></div>',
         '<details class="de-unit-toolcall" open><summary>' + svgIcon('hm-ic-ide-arrow', 'de-svg-icon de-svg-icon--s de-unit-thinking__arrow') + '<span>已调起后台 Hvigor Build Analyzer 与最佳实践 Skill</span></summary><div class="de-unit-toolcall__list"><div class="de-unit-toolcall__item">' + svgIcon('hm-ic-ide-file') + '<span>hvigor-profile-20261202.json (扫描 18 个模块依赖)</span></div></div></details>',
         '<div class="de-unit-prose"><p>检测到当前增量构建耗时 <strong class="nx-mono-num">12.4s</strong>，存在 2 处沉睡在官网最佳实践里的配置项未开启：<code>feature_pay</code> 重复打包与未开启模块级并行缓存。</p></div>',
-        '<div class="de-next-actions"><button type="button" class="de-next-action" data-switch-tab="pane-perf" data-switch-sub="build">打开构建性能画像并一键优化</button></div>'
+        '<div class="de-next-actions"><button type="button" class="de-next-action" data-switch-tab="pane-perf" data-switch-sub="build">打开构建性能画像</button></div>'
       ].join('')
     },
     s3: {
@@ -8465,7 +8467,7 @@ cindy@deveco Healthy_life % </pre>
     btn.addEventListener('click', function(){
       var mode = btn.getAttribute('data-devview');
       switchDeviceSub(mode);
-      showToast('已切换至：' + (mode === 'mirror' ? '实时投屏 (Live Mirror)' : '轻量 Inspector'));
+      showToast('已切换至' + (mode === 'mirror' ? '实时投屏' : '组件拾取'));
     });
   });
   document.querySelectorAll('#sim-screen [data-node]').forEach(function(nodeBtn){
@@ -8747,7 +8749,7 @@ cindy@deveco Healthy_life % </pre>
     var on = this.getAttribute('aria-pressed') !== 'true';
     this.setAttribute('aria-pressed', on ? 'true' : 'false');
     this.textContent = on ? '实时观摩' : '后台静默';
-    showToast(on ? '已切到实时观摩 AI 自验证操作' : '验证回到后台静默');
+    showToast(on ? '已开启实时预览' : '已切回后台运行');
   });
   document.getElementById('btn-verify-rerun').addEventListener('click', function(){
     showToast('三形态并发自验证已重新排队跑测');
@@ -9290,7 +9292,7 @@ cindy@deveco Healthy_life % </pre>
         if (sk !== 'empty' && sessions[sk]) {
           ideAiFeed.innerHTML = sessions[sk].html;
         } else {
-          ideAiFeed.innerHTML = '<div class="de-unit-prose"><p>已从 Code 态无缝切入完整 IDE。你可以直接在这里继续当前会话，左侧工程树与底部终端同步保持活跃。</p></div>';
+          ideAiFeed.innerHTML = '<div class="de-unit-prose"><p>当前会话已同步，可继续提问或调试。</p></div>';
         }
       }
     }
@@ -9309,8 +9311,8 @@ cindy@deveco Healthy_life % </pre>
       }
     };
 
-    if (btnModeCode) btnModeCode.addEventListener('click', function(){ window.setAppMode('code'); showToast('已切换至 Code 对话工作台'); });
-    if (btnModeIde) btnModeIde.addEventListener('click', function(){ window.setAppMode('ide'); showToast('已同窗切入完整 DevEco Studio IDE · 会话上下文已承接'); });
+    if (btnModeCode) btnModeCode.addEventListener('click', function(){ window.setAppMode('code'); showToast('已切换至 Code 视图'); });
+    if (btnModeIde) btnModeIde.addEventListener('click', function(){ window.setAppMode('ide'); showToast('已切换至 IDE 视图'); });
     if (btnIdeBackCode) btnIdeBackCode.addEventListener('click', function(){ window.setAppMode('code'); });
     if (btnIdeAiToggle && ideAiSidebar) btnIdeAiToggle.addEventListener('click', function(){
       ideAiSidebar.hidden = !ideAiSidebar.hidden;
@@ -9363,16 +9365,16 @@ cindy@deveco Healthy_life % </pre>
 
     function updateScopeBar() {
       var isSession = !!SESSION_SCOPED_PANES[lastRightPane];
+      var showJump = !isSession && recommendedTab && recommendedTab !== lastRightPane && currentSessKey !== 'empty';
+      var sBar = document.getElementById('nx-scope-bar');
+      if (sBar) sBar.hidden = !showJump;
       if (scopeDot) scopeDot.setAttribute('data-scope', isSession ? 'session' : 'project');
       if (scopeLabel) {
-        scopeLabel.textContent = isSession
-          ? ('会话级视图 · 随对话切换自动更新')
-          : ('工程级保活 · ' + currentProjectName() + '（同项目切会话不重载）');
+        scopeLabel.textContent = isSession ? '当前会话视图' : (currentProjectName() + ' · 工程视图');
       }
       if (btnJumpRec) {
-        var showJump = !isSession && recommendedTab && recommendedTab !== lastRightPane && currentSessKey !== 'empty';
         btnJumpRec.hidden = !showJump;
-        if (showJump) btnJumpRec.textContent = '直达本会话推荐（' + (PANE_TITLES[recommendedTab] || recommendedTab) + '）→';
+        if (showJump) btnJumpRec.textContent = '打开' + (PANE_TITLES[recommendedTab] || recommendedTab);
       }
     }
     if (btnJumpRec) btnJumpRec.addEventListener('click', function(){
@@ -9417,7 +9419,7 @@ cindy@deveco Healthy_life % </pre>
         var act = b.getAttribute('data-float-action');
         setFloatCard(false);
         if (act === 'subagent') openLinkedResult({ pane: 'pane-subagent' });
-        else if (act === 'stop') showToast('已向 Verify-Runner 发送优雅停止指令');
+        else if (act === 'stop') showToast('已停止 Verify-Runner');
         else if (act === 'diff') openLinkedResult({ pane: 'pane-diff' });
         else if (act === 'inspect') { setDeviceForm('fold'); openLinkedResult({ pane: 'pane-device', sub: 'inspector', node: 'CheckoutBtn' }); }
         else if (act === 'artifact') { openLinkedResult({ pane: 'pane-artifacts', sub: 'report' }); }
@@ -10486,7 +10488,7 @@ cindy@deveco Healthy_life % </pre>
         e.stopPropagation();
         floatResolved = { '0': true, '1': true, '2': true };
         updateFloatSummaryState();
-        showToast('已处理全部态势，3 秒后自动隐身归还专注区');
+        showToast('已全部标记已读');
       });
     }
 
@@ -10547,9 +10549,11 @@ cindy@deveco Healthy_life % </pre>
               syncPinUi();
               prevOpenLinkedV2(Object.assign({}, cfg, { forcePrimary: true }));
             });
-            scopeRight.insertBefore(scopeGuidanceBtn, scopeRight.firstChild);
+          scopeRight.insertBefore(scopeGuidanceBtn, scopeRight.firstChild);
+          var sbPin = document.getElementById('nx-scope-bar');
+          if (sbPin) sbPin.hidden = false;
           }
-          showToast('真机已固定保护现场 · 可点击顶部引导条临时查看');
+          showToast('真机视图已固定');
           return;
         }
         prevOpenLinkedV2(cfg);
@@ -10745,7 +10749,7 @@ cindy@deveco Healthy_life % </pre>
         if (typeof updateInspectorMeta === 'function') updateInspectorMeta('CheckoutBtn');
         diffHunks.forEach(function(h){ h.accepted = false; });
         renderDiffPane();
-        showToast('已无损回退至本轮修改前快照 (Checkpoint)');
+        showToast('已回退至本轮前快照');
       });
     }
 
@@ -10964,7 +10968,7 @@ cindy@deveco Healthy_life % </pre>
       var txt = document.getElementById('proof-device-text');
       if (!pill || !txt) return;
       pill.setAttribute('data-state', fixed ? 'ok' : 'warn');
-      txt.textContent = fixed ? '折叠屏热更通过 · 保持当前页' : '折叠屏实跑验证：1 处遮挡待修';
+      txt.textContent = fixed ? '折叠屏验证 · 已通过' : '折叠屏验证 · 12vp 遮挡';
     }
     var btnHr = document.getElementById('btn-ui-hotreload');
     if (btnHr) btnHr.addEventListener('click', function(){ updateProofDeviceState(true); });
@@ -11003,11 +11007,11 @@ cindy@deveco Healthy_life % </pre>
         document.querySelectorAll('[data-sign-env]').forEach(function(b){
           b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
         });
-        if (signBadge) signBadge.textContent = env === 'release' ? '当前：Release' : '当前：Debug';
+        if (signBadge) signBadge.textContent = env === 'release' ? 'Release' : 'Debug';
         if (signHint) signHint.textContent = env === 'release'
-          ? '已切换为正式上架签名，自动校验发布证书与权限声明。'
-          : '切换自动写入证书配置，免手改 build-profile.json5。';
-        showToast(env === 'release' ? '已切换至正式上架签名（Release）' : '已切换至调试签名（Debug）');
+          ? 'build-profile.json5 · Release'
+          : 'build-profile.json5 · Debug';
+        showToast('已切换签名：' + (env === 'release' ? 'Release' : 'Debug'));
       });
     });
     var btnAgcShots = document.getElementById('btn-agc-shots');
@@ -11045,7 +11049,9 @@ cindy@deveco Healthy_life % </pre>
           if (typeof window.setCustomExtPinned === 'function') window.setCustomExtPinned(true);
           switchRightTab('pane-custom-ext');
         } else if (prevPane && qsV16.get('pane')) {
-          switchRightTab(qsV16.get('pane'), qsV16.get('sub') || undefined);
+          var rawPane16 = qsV16.get('pane');
+          var normPane16 = rawPane16.indexOf('pane-') === 0 ? rawPane16 : ('pane-' + rawPane16);
+          switchRightTab(normPane16, qsV16.get('sub') || undefined);
         }
       }
       if (qsV16.get('dual') === '1' && typeof window.setDeviceDual === 'function') {
@@ -11111,7 +11117,7 @@ cindy@deveco Healthy_life % </pre>
         });
         emptyGuard.hidden = false;
         if (emptyGuardTitle) {
-          emptyGuardTitle.textContent = '当前为新对话，尚无本会话的「' + SESSION_GUARD_PANES[lastRightPane] + '」';
+          emptyGuardTitle.textContent = '暂无本会话的「' + SESSION_GUARD_PANES[lastRightPane] + '」';
         }
       } else {
         emptyGuard.hidden = true;
@@ -11192,7 +11198,7 @@ cindy@deveco Healthy_life % </pre>
     if (btnDbRecall) btnDbRecall.addEventListener('click', function(){
       if (dbSyncBar) dbSyncBar.hidden = true;
       switchRightTab('pane-device', 'inspector');
-      showToast('已召回至画布内轻量 Inspector');
+      showToast('已召回至组件拾取视图');
     });
 
     // 4. Rich Session sidebar: 4-tab filter, waiting bar, automations/rules, hover star/stop/archive
@@ -11270,7 +11276,7 @@ cindy@deveco Healthy_life % </pre>
           if (runDot) runDot.className = 'nx-sess-dot-idle';
           actEl.hidden = true;
           applyRichSessionFilter();
-          showToast('已优雅停止后台任务并保留当前进度');
+          showToast('已停止后台任务');
         } else if (act === 'archive') {
           row.setAttribute('data-archived', 'true');
           applyRichSessionFilter();
@@ -11350,33 +11356,33 @@ cindy@deveco Healthy_life % </pre>
     var FORM_META = {
       bar: {
         name: 'Mate 70 Pro',
-        ruler: 'Mate 70 Pro · 404×869 vp · SM · /order/checkout (三级页保活)',
-        badge: '三级页保活 · 一多单列',
-        yiduo: '一多：单列竖排（SM 基准）',
-        func: '✓ 核心结算链路 4/4 通过 · 路由栈保活未重置',
-        ui: '✓ 底部导航避让 0vp 遮挡 · 符合 API 22 规范',
+        ruler: 'Mate 70 Pro · 404×869 vp · SM · /order/checkout',
+        badge: 'SM 单列',
+        yiduo: 'SM 单列',
+        func: '✓ 核心结算链路 4/4 通过',
+        ui: '✓ 底部导航避让 0vp 遮挡',
         safeOk: true,
-        safeTxt: 'SafeArea 已避让 34vp · 0 遮挡'
+        safeTxt: 'SafeArea 已避让 34vp'
       },
       fold: {
         name: 'Mate X6',
-        ruler: 'Mate X6 · 688×750 vp · MD · /order/checkout (三级页保活)',
-        badge: '三级页保活 · 一多双列',
-        yiduo: '一多：双列重构（非拉伸）',
-        func: '✓ 三级下单跳转正常 · 路由栈保活未重置',
-        ui: '✕ CheckoutBtn 与底部导航避让区重叠 12vp',
+        ruler: 'Mate X6 · 688×750 vp · MD · /order/checkout',
+        badge: 'MD 双列',
+        yiduo: 'MD 双列',
+        func: '✓ 三级下单跳转正常',
+        ui: '✕ CheckoutBtn 底部避让区重叠 12vp',
         safeOk: false,
         safeTxt: 'SafeArea 底部遮挡 12vp · CartFooter.ets:44'
       },
       tri: {
         name: 'Mate XT',
-        ruler: 'Mate XT · 980×686 vp · LG · /order/checkout (三级页保活)',
-        badge: '三级页保活 · 一多三栏',
-        yiduo: '一多：三栏自适应（折痕零跨压）',
-        func: '✓ 商品联动删减 3/3 通过 · 路由栈保活未重置',
-        ui: '✓ LG 三栏栅格 0 越界 · 60fps 零掉帧',
+        ruler: 'Mate XT · 980×686 vp · LG · /order/checkout',
+        badge: 'LG 三栏',
+        yiduo: 'LG 三栏',
+        func: '✓ 商品联动删减 3/3 通过',
+        ui: '✓ LG 三栏栅格 0 越界 · 60 fps',
         safeOk: true,
-        safeTxt: 'SafeArea 已避让 28vp · 双折痕零跨压'
+        safeTxt: 'SafeArea 已避让 28vp'
       }
     };
     var currentVerifyForm = 'fold';
@@ -11439,7 +11445,7 @@ cindy@deveco Healthy_life % </pre>
       verifySafeBar.addEventListener('click', function(){
         setDeviceForm(currentVerifyForm);
         switchRightTab('pane-device', 'inspector');
-        showToast('已直达真比例轻量 Inspector 定位源码');
+        showToast('已定位至组件拾取');
       });
     }
     var btnSnapAi = document.getElementById('btn-verify-snapshot-ai');
@@ -11497,13 +11503,13 @@ cindy@deveco Healthy_life % </pre>
       var tag = document.getElementById('spec-drift-tag');
       var desc = document.getElementById('spec-drift-desc');
       if (card) card.classList.remove('nx-hcard--warn');
-      if (title) title.textContent = '工程 Spec 已与代码 100% 同步';
+      if (title) title.textContent = 'SPEC.md 已与代码同步';
       if (tag) { tag.className = 'de-tag de-tag--success'; tag.textContent = '已对齐'; }
-      if (desc) desc.textContent = '已将 CartFooter.ets:44 的折叠屏 SafeArea 避让契约回写至 .deveco/SPEC.md §3.2。';
+      if (desc) desc.textContent = '已回写 CartFooter.ets:44 折叠屏 SafeArea 契约。';
       btnSpecSync.disabled = true;
       btnSpecSync.textContent = '已同步';
       if (sideHarnessBadge) sideHarnessBadge.hidden = true;
-      showToast('已同步更新 .deveco/SPEC.md §3.2');
+      showToast('已同步 SPEC.md §3.2');
     });
     var btnSpecNewTask = document.getElementById('btn-spec-new-task');
     if (btnSpecNewTask) btnSpecNewTask.addEventListener('click', function(){
@@ -11512,19 +11518,19 @@ cindy@deveco Healthy_life % </pre>
         composerInput.value = '基于 .deveco/SPEC.md §2 与 §3.2，补齐三折叠展开态的 SafeArea 单元测试';
         composerInput.focus();
       }
-      showToast('已按工程 Spec 预填新任务');
+      showToast('已预填任务');
     });
     var btnExportRules = document.getElementById('btn-export-rules');
     if (btnExportRules) btnExportRules.addEventListener('click', function(){
-      showToast('已导出外部规则包：AGENTS.md + deveco-harness.mcp.json（支持 Cursor / Codex / Linux CI 门禁）');
+      showToast('已导出 AGENTS.md 与门禁配置');
     });
     var btnPromoteMem = document.getElementById('btn-promote-memory');
     if (btnPromoteMem) btnPromoteMem.addEventListener('click', function(){
       var tag = document.getElementById('memory-promote-tag');
-      if (tag) { tag.className = 'de-tag de-tag--success'; tag.textContent = '已固化生效'; }
+      if (tag) { tag.className = 'de-tag de-tag--success'; tag.textContent = '已固化'; }
       btnPromoteMem.disabled = true;
-      btnPromoteMem.textContent = '已写入规则库';
-      showToast('已将 SafeArea 排障经验写入 Harness 硬约束库');
+      btnPromoteMem.textContent = '已写入';
+      showToast('已写入规则库');
     });
     var btnUpgradeStale = document.getElementById('btn-upgrade-stale');
     if (btnUpgradeStale) btnUpgradeStale.addEventListener('click', function(){
@@ -11532,11 +11538,11 @@ cindy@deveco Healthy_life % </pre>
       var title = document.getElementById('memory-stale-title');
       var tag = document.getElementById('memory-stale-tag');
       if (card) card.classList.remove('nx-hcard--warn');
-      if (title) title.textContent = '规则保鲜完成：已升级为 Navigation + NavPathStack (API 22)';
+      if (title) title.textContent = '已升级至 Navigation + NavPathStack (API 22)';
       if (tag) { tag.className = 'de-tag de-tag--success'; tag.textContent = '最新'; }
       btnUpgradeStale.disabled = true;
       btnUpgradeStale.textContent = '已升级';
-      showToast('已升级过期路由规范至 API 22');
+      showToast('已升级至 API 22');
     });
 
     // Deep link: ?harness=1&htab=spec|harness|memory

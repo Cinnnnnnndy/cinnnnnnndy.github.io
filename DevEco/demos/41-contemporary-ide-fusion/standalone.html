@@ -6486,6 +6486,32 @@ button.de-tree__row {
   margin: 3px auto 3px;
   flex: none;
 }
+.ct-modal {
+  width: 100%;
+  background: var(--surface-dialog);
+  border: 1px solid var(--border-popup);
+  border-radius: 8px;
+  box-shadow: var(--shadow-dialog);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.ct-modal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--text-primary);
+}
+.ct-modal__body {
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
 .ct-harness-tabs {
   display: flex;
   gap: 10px;
@@ -6605,8 +6631,7 @@ button.de-tree__row {
       <button type="button" class="ct-os-menu-btn" data-os-menu="Help">Help</button>
     </div>
     <div class="ct-os-menubar__right">
-      <button type="button" class="ct-topbar-harness-btn" id="btn-os-harness" title="打开工程 Spec 与 Harness 治理中心">Spec · Harness (1 待同步)</button>
-      <span class="ct-subtext" id="os-menubar-hint">macOS 保留顶菜单 · 100% 可点不置灰</span>
+      <button type="button" class="ct-topbar-harness-btn" id="btn-os-harness" title="工程 Spec 与 Harness">Spec · Harness (1)</button>
     </div>
   </div>
 
@@ -6638,9 +6663,9 @@ button.de-tree__row {
         </button>
         <span class="ct-tb-sep" aria-hidden="true"></span>
         <div class="de-segmented" role="group" aria-label="工作台视图模式">
-          <button type="button" class="de-segmented__item" data-view-mode="light" aria-selected="true">轻量融合 88%+</button>
+          <button type="button" class="de-segmented__item" data-view-mode="light" aria-selected="true">轻量模式</button>
           <button type="button" class="de-segmented__item" data-view-mode="full" aria-selected="false">完整工作台</button>
-          <button type="button" class="de-segmented__item" data-view-mode="legacy" aria-selected="false">现网对照 76%</button>
+          <button type="button" class="de-segmented__item" data-view-mode="legacy" aria-selected="false">经典对照</button>
         </div>
       </div>
 
@@ -6657,9 +6682,9 @@ button.de-tree__row {
           <button type="button" class="de-icon-button de-icon-button--s" id="btn-tb-debug" title="断点调试" aria-label="调试">
             <svg class="de-svg-icon" aria-hidden="true"><use href="#nu-toolwindow-debug"/></svg>
           </button>
-          <button type="button" class="ct-hr-btn" id="btn-tb-hotreload" hidden title="原地热重载消除安全区告警并保持当前三级页">
+          <button type="button" class="ct-hr-btn" id="btn-tb-hotreload" hidden title="Apply Changes 热重载">
             <svg class="de-svg-icon" aria-hidden="true"><use href="#hm-工具栏-ic-ide-hotreload"/></svg>
-            <span>Apply Changes 热重载</span>
+            <span>热重载</span>
           </button>
           <button type="button" class="ct-stop-btn" id="btn-tb-stop" hidden title="停止运行">
             <svg class="de-svg-icon" aria-hidden="true"><use href="#nu-run-stop"/></svg>
@@ -6673,7 +6698,7 @@ button.de-tree__row {
           <svg class="de-svg-icon" aria-hidden="true"><use href="#nu-general-search"/></svg>
           <span>Shift×2</span>
         </button>
-        <button type="button" class="de-icon-button de-icon-button--s" id="btn-tb-notif" title="通知中心（非阻断插件横幅已折入此处）" aria-label="通知中心">
+        <button type="button" class="de-icon-button de-icon-button--s" id="btn-tb-notif" title="通知中心" aria-label="通知中心">
           <svg class="de-svg-icon" aria-hidden="true"><use href="#nu-toolwindow-notifications"/></svg>
         </button>
         <button type="button" class="de-icon-button de-icon-button--s" id="btn-tb-theme" title="切换深浅主题" aria-label="切换深浅主题">
@@ -6689,25 +6714,25 @@ button.de-tree__row {
     <div class="ct-legacy-strip" id="legacy-strip" hidden aria-label="现网三层顶栏噪声对照">
       <div class="ct-legacy-row">
         <div class="ct-legacy-row__icons">
-          <span class="ct-legacy-badge">现网噪 ①</span>
-          <span>旧版多按钮工具栏（12+ 图标常驻）：Build / Rebuild / Clean / Analyze / Sync / Capture / Sign / Profile / Device / Settings...</span>
+          <span class="ct-legacy-badge">工具栏</span>
+          <span>旧版多按钮工具栏 (116px)</span>
         </div>
-        <span class="ct-subtext">约 116px 三层叠压</span>
+        <span class="ct-subtext">三层叠压</span>
       </div>
       <div class="ct-legacy-row">
         <div class="ct-legacy-row__icons">
-          <span class="ct-legacy-badge">现网噪 ②</span>
-          <span>插件通知横幅强插主编辑区上方：Plugin "ArkUI Helper" recommends restarting IDE · 挤压中心净视野至约 76%</span>
+          <span class="ct-legacy-badge">通知横幅</span>
+          <span>插件重启通知横幅</span>
         </div>
-        <button type="button" class="ct-ed-chip" id="btn-exit-legacy">切回 8.0 轻量融合（释放 +12%+）</button>
+        <button type="button" class="ct-ed-chip" id="btn-exit-legacy">返回轻量模式</button>
       </div>
     </div>
 
     <!-- 设置弹层：OS 顶菜单模式 / 主题 / 五步演示直达 -->
     <div class="ct-settings-pop" id="settings-pop" hidden role="dialog" aria-label="当代版设置">
-      <div class="ct-card__head"><span>当代版演示设置</span><button type="button" class="de-icon-button de-icon-button--s" id="btn-close-settings" aria-label="关闭"><svg class="de-svg-icon" aria-hidden="true"><use href="#nu-general-close"/></svg></button></div>
+      <div class="ct-card__head"><span>工作台设置</span><button type="button" class="de-icon-button de-icon-button--s" id="btn-close-settings" aria-label="关闭"><svg class="de-svg-icon" aria-hidden="true"><use href="#nu-general-close"/></svg></button></div>
       <div class="ct-pop-row">
-        <span>操作系统菜单分治</span>
+        <span>菜单栏风格</span>
         <div class="de-segmented" role="group" aria-label="操作系统">
           <button type="button" class="de-segmented__item" data-os-opt="mac" aria-selected="true">macOS</button>
           <button type="button" class="de-segmented__item" data-os-opt="win" aria-selected="false">Windows</button>
@@ -6726,14 +6751,14 @@ button.de-tree__row {
         <input type="checkbox" role="switch" class="de-switch" id="chk-pin-menu" aria-label="Win 传统菜单栏常驻">
       </div>
       <div class="de-menu__sep"></div>
-      <div class="ct-subtext">快速跳转五步旅程演示态：</div>
+      <div class="ct-subtext">快捷场景</div>
       <div style="display:flex;flex-wrap:wrap;gap:4px">
-        <button type="button" class="ct-ed-chip" data-tour="step2">Step 2 版本守卫</button>
-        <button type="button" class="ct-ed-chip" data-tour="step3">Step 3 历史日志</button>
-        <button type="button" class="ct-ed-chip" data-tour="step4a">Step 4A 断点验收</button>
-        <button type="button" class="ct-ed-chip" data-tour="step4b">Step 4B 性能泳道</button>
-        <button type="button" class="ct-ed-chip" data-tour="step5a">Step 5A 签名驳回</button>
-        <button type="button" class="ct-ed-chip" data-tour="step5b">Step 5B 风险提交</button>
+        <button type="button" class="ct-ed-chip" data-tour="step2">版本守卫</button>
+        <button type="button" class="ct-ed-chip" data-tour="step3">历史日志</button>
+        <button type="button" class="ct-ed-chip" data-tour="step4a">断点验收</button>
+        <button type="button" class="ct-ed-chip" data-tour="step4b">性能泳道</button>
+        <button type="button" class="ct-ed-chip" data-tour="step5a">签名驳回</button>
+        <button type="button" class="ct-ed-chip" data-tour="step5b">提交预审</button>
       </div>
     </div>
 
@@ -6825,10 +6850,10 @@ button.de-tree__row {
       <div class="ct-center">
         <!-- L3 切态可撤销轻条 -->
         <div class="ct-undo-banner" id="undo-banner" hidden>
-          <span>已平滑切入完整工作台：个人双边停靠布局已 100% 恢复，共享当前 AI 会话。</span>
+          <span>已切换至完整工作台，AI 会话已同步。</span>
           <button type="button" class="de-button de-button--secondary de-button--s" id="btn-undo-light">
             <svg class="de-svg-icon" aria-hidden="true"><use href="#nu-general-undo"/></svg>
-            <span>撤销返回轻量态</span>
+            <span>返回轻量模式</span>
           </button>
         </div>
 
@@ -6867,9 +6892,9 @@ button.de-tree__row {
             </div>
           </div>
           <div class="ct-editor-quickbar" aria-label="编辑器原地 AI 触点">
-            <button type="button" class="ct-ed-chip" id="btn-ed-intention" title="Alt+Enter：API 版本守卫与意图修复">Alt+Enter 修复</button>
-            <button type="button" class="ct-ed-chip" id="btn-ed-inline" title="Cmd/Ctrl+I：行内改码（严守 Cmd+K 留给 Commit）">Cmd+I 改码</button>
-            <button type="button" class="ct-ed-chip" id="btn-ed-nes" title="Tab：ArkTS × 资源 × NAPI 跨语言预测">Tab 跨文件预测</button>
+            <button type="button" class="ct-ed-chip" id="btn-ed-intention" title="Alt+Enter：意图修复">Alt+Enter 修复</button>
+            <button type="button" class="ct-ed-chip" id="btn-ed-inline" title="Cmd/Ctrl+I：行内编辑">Cmd+I 改码</button>
+            <button type="button" class="ct-ed-chip" id="btn-ed-nes" title="Tab：跨文件预测">Tab 跨文件预测</button>
           </div>
         </div>
 
@@ -6883,13 +6908,13 @@ button.de-tree__row {
         <section class="ct-bottom-drawer" id="bottom-drawer" hidden aria-label="统一宽幅底部抽屉">
           <div class="ct-drawer-head">
             <div class="ct-drawer-tabs" role="tablist">
-              <button type="button" class="ct-ed-chip" data-drawer-tab="build">Build 失败 (1)</button>
-              <button type="button" class="ct-ed-chip ct-ed-chip--active" data-drawer-tab="hilog">HiLog 宽流</button>
+              <button type="button" class="ct-ed-chip" data-drawer-tab="build">Build (1)</button>
+              <button type="button" class="ct-ed-chip ct-ed-chip--active" data-drawer-tab="hilog">HiLog</button>
               <button type="button" class="ct-ed-chip" data-drawer-tab="term">Terminal</button>
-              <button type="button" class="ct-ed-chip" data-drawer-tab="lldb">C++ 断点深查</button>
+              <button type="button" class="ct-ed-chip" data-drawer-tab="lldb">C++ 断点</button>
             </div>
             <div style="display:flex;align-items:center;gap:6px">
-              <button type="button" class="de-button de-button--primary de-button--s" id="btn-diag-bundle">一键打包脱敏端侧诊断包</button>
+              <button type="button" class="de-button de-button--primary de-button--s" id="btn-diag-bundle">导出诊断包</button>
               <button type="button" class="de-icon-button de-icon-button--s" id="btn-close-drawer" title="收起抽屉 (Esc)" aria-label="收起抽屉">
                 <svg class="de-svg-icon" aria-hidden="true"><use href="#nu-general-close"/></svg>
               </button>
@@ -6902,7 +6927,7 @@ button.de-tree__row {
       <!-- 右侧单槽位合并工具面板 -->
       <aside class="ct-right-pane" id="right-pane" aria-label="右侧合并工具面板">
         <div class="ct-pane-head">
-          <span id="right-pane-title">预览与真机（三窗合体）</span>
+          <span id="right-pane-title">预览与真机</span>
           <div class="ct-pane-head__actions">
             <button type="button" class="de-icon-button de-icon-button--s" id="btn-right-close" title="收起右侧面板" aria-label="收起右侧面板">
               <svg class="de-svg-icon" aria-hidden="true"><use href="#nu-general-close"/></svg>
@@ -6915,11 +6940,11 @@ button.de-tree__row {
       <!-- 360px 临时叠加插件抽屉（不占常驻轨道、关闭即复原焦点） -->
       <aside class="ct-plugin-drawer" id="plugin-drawer" hidden aria-label="临时插件抽屉">
         <div class="ct-pane-head">
-          <span id="plugin-drawer-title">Resource Manager（临时浮层）</span>
+          <span id="plugin-drawer-title">Resource Manager</span>
           <div class="ct-pane-head__actions">
             <button type="button" class="ct-ed-chip" id="btn-plugin-pin">
               <svg class="de-svg-icon" aria-hidden="true"><use href="#hm-ic-ide-pin"/></svg>
-              <span>固定(上限2)</span>
+              <span>固定</span>
             </button>
             <button type="button" class="de-icon-button de-icon-button--s" id="btn-plugin-close" title="关闭复原 (Esc)" aria-label="关闭">
               <svg class="de-svg-icon" aria-hidden="true"><use href="#nu-general-close"/></svg>
@@ -6932,24 +6957,24 @@ button.de-tree__row {
       <!-- 40px 唯一右侧工具轨（5 大合并槽位 + 扩展插件） -->
       <nav class="de-stripe ct-right-stripe" aria-label="右侧合并工具轨">
         <div class="de-stripe__group">
-          <button type="button" class="de-icon-button de-icon-button--m ct-stripe-btn" data-right-slot="ai" aria-pressed="false" title="共享 AI 助手" aria-label="AI 助手">
+          <button type="button" class="de-icon-button de-icon-button--m ct-stripe-btn" data-right-slot="ai" aria-pressed="false" title="AI 助手" aria-label="AI 助手">
             <svg class="de-svg-icon" aria-hidden="true"><use href="#nu-general-tool-windows-aiassistanttoolwindow"/></svg>
           </button>
-          <button type="button" class="de-icon-button de-icon-button--m ct-stripe-btn" data-right-slot="preview" aria-pressed="true" title="预览与真机（合体 Previewer + 投屏 + Inspector）" aria-label="预览与真机">
+          <button type="button" class="de-icon-button de-icon-button--m ct-stripe-btn" data-right-slot="preview" aria-pressed="true" title="预览与真机" aria-label="预览与真机">
             <svg class="de-svg-icon" aria-hidden="true"><use href="#nu-general-tool-windows-webinspector"/></svg>
             <span class="ct-stripe-dot" id="dot-preview-warn"></span>
           </button>
-          <button type="button" class="de-icon-button de-icon-button--m ct-stripe-btn" data-right-slot="perf" aria-pressed="false" title="性能初筛（4 轨泳道译补丁）" aria-label="性能初筛">
+          <button type="button" class="de-icon-button de-icon-button--m ct-stripe-btn" data-right-slot="perf" aria-pressed="false" title="性能分析" aria-label="性能分析">
             <svg class="de-svg-icon" aria-hidden="true"><use href="#nu-toolwindow-profiler"/></svg>
           </button>
-          <button type="button" class="de-icon-button de-icon-button--m ct-stripe-btn" data-right-slot="verify" aria-pressed="false" title="验证与上架（Linter + 预检 + 签名切换）" aria-label="验证与上架">
+          <button type="button" class="de-icon-button de-icon-button--m ct-stripe-btn" data-right-slot="verify" aria-pressed="false" title="验证与上架" aria-label="验证与上架">
             <svg class="de-svg-icon" aria-hidden="true"><use href="#nu-general-tool-windows-toolwindowcheckdetails"/></svg>
           </button>
-          <button type="button" class="de-icon-button de-icon-button--m ct-stripe-btn" id="btn-tb-commit" title="原生 Commit（Cmd/Ctrl+K · 鸿蒙高风险置顶）" aria-label="Commit">
+          <button type="button" class="de-icon-button de-icon-button--m ct-stripe-btn" id="btn-tb-commit" title="Commit (Cmd/Ctrl+K)" aria-label="Commit">
             <svg class="de-svg-icon" aria-hidden="true"><use href="#nu-toolwindow-commit"/></svg>
           </button>
           <div class="de-stripe__sep"></div>
-          <button type="button" class="de-icon-button de-icon-button--m ct-stripe-btn" id="btn-open-plugin" title="扩展与三方插件（360px 临时抽屉）" aria-label="扩展插件">
+          <button type="button" class="de-icon-button de-icon-button--m ct-stripe-btn" id="btn-open-plugin" title="扩展插件" aria-label="扩展插件">
             <svg class="de-svg-icon" aria-hidden="true"><use href="#nu-nodes-plugin"/></svg>
           </button>
         </div>
@@ -6961,7 +6986,7 @@ button.de-tree__row {
       <div class="de-statusbar__group">
         <button type="button" class="ct-sb-btn ct-sb-btn--err" data-open-drawer="build">
           <svg class="de-svg-icon" aria-hidden="true"><use href="#nu-nodes-errorintroduction"/></svg>
-          <span>Build 失败 (1)</span>
+          <span>Build (1)</span>
         </button>
         <button type="button" class="ct-sb-btn" data-open-drawer="hilog">
           <svg class="de-svg-icon" aria-hidden="true"><use href="#nu-toolwindow-problems"/></svg>
@@ -6990,34 +7015,34 @@ button.de-tree__row {
 
   <!-- 原生 Cmd/Ctrl+K Commit 弹窗（鸿蒙高风险分级置顶 + 规范摘要 + 3 秒预审） -->
   <!-- 工程 Spec 与 Harness 治理弹窗（IntelliJ NewUI r=8px） -->
-  <div class="ct-backdrop" id="harness-backdrop" hidden role="dialog" aria-modal="true" aria-label="工程 Spec 与 Harness 治理中心">
+  <div class="ct-backdrop" id="harness-backdrop" hidden role="dialog" aria-modal="true" aria-label="Spec 与 Harness">
     <div class="ct-modal" style="max-width:680px">
       <div class="ct-modal__head">
-        <strong>工程 Spec 与 Harness 治理中心 · Healthy_life</strong>
+        <strong>Spec 与 Harness · Healthy_life</strong>
         <button type="button" class="ct-ed-chip" id="btn-ct-harness-close">关闭 Esc</button>
       </div>
       <div class="ct-harness-tabs" role="tablist" aria-label="Spec 与 Harness 模块">
-        <button type="button" class="ct-htab" role="tab" data-ct-htab="spec" aria-selected="true">工程 Spec (.deveco/SPEC.md)</button>
-        <button type="button" class="ct-htab" role="tab" data-ct-htab="harness" aria-selected="false">Harness 约束与 CI 门禁</button>
-        <button type="button" class="ct-htab" role="tab" data-ct-htab="memory" aria-selected="false">经验沉淀与保鲜</button>
+        <button type="button" class="ct-htab" role="tab" data-ct-htab="spec" aria-selected="true">工程 Spec</button>
+        <button type="button" class="ct-htab" role="tab" data-ct-htab="harness" aria-selected="false">Harness 门禁</button>
+        <button type="button" class="ct-htab" role="tab" data-ct-htab="memory" aria-selected="false">规则沉淀</button>
       </div>
       <div class="ct-modal__body" style="gap:8px">
         <div id="ct-hpanel-spec" style="display:flex;flex-direction:column;gap:8px">
           <div class="ct-card" id="ct-spec-drift-card">
-            <div class="ct-card__head"><strong id="ct-spec-drift-title">Spec 漂移告警：CartFooter.ets 已改写，SPEC.md §3.2 待同步</strong><span class="de-tag de-tag--warning" id="ct-spec-drift-tag">1 待同步</span></div>
-            <div class="ct-subtext">建议将折叠展开态底栏 SafeArea 契约同步回写至仓内 SPEC.md，防止 AI 依据旧规范误改。</div>
+            <div class="ct-card__head"><strong id="ct-spec-drift-title">CartFooter.ets 已变更，SPEC.md §3.2 待同步</strong><span class="de-tag de-tag--warning" id="ct-spec-drift-tag">1 待同步</span></div>
+            <div class="ct-subtext">同步折叠态底栏 SafeArea 契约至 .deveco/SPEC.md。</div>
             <div style="display:flex;justify-content:flex-end">
-              <button type="button" class="de-button de-button--primary de-button--s" id="btn-ct-spec-sync">一键同步更新 Spec</button>
+              <button type="button" class="de-button de-button--primary de-button--s" id="btn-ct-spec-sync">同步 Spec</button>
             </div>
           </div>
           <div class="ct-card">
-            <div class="ct-card__head"><strong>§1 · 平台基准 / §2 · 一多栅格 / §3.2 · 底栏安全区</strong><span class="de-tag de-tag--success">已挂载</span></div>
-            <div class="ct-subtext">API 22 · Stage · V2；SM (404×869 vp) / MD (688×750 vp) / LG (980×686 vp) 全断点禁硬编码 paddingBottom。</div>
+            <div class="ct-card__head"><strong>§1 平台基准 / §2 一多栅格 / §3.2 底栏安全区</strong><span class="de-tag de-tag--success">已挂载</span></div>
+            <div class="ct-subtext">API 22 · Stage · V2；SM / MD / LG 禁用硬编码 paddingBottom。</div>
           </div>
         </div>
         <div id="ct-hpanel-harness" hidden style="display:flex;flex-direction:column;gap:8px">
           <div class="ct-card">
-            <div class="ct-card__head"><strong>4 环自动反馈闭环（本地 + Linux 无头 CI 同源）</strong><span class="de-tag de-tag--success">已启用</span></div>
+            <div class="ct-card__head"><strong>自动反馈闭环（本地 + CI 同源）</strong><span class="de-tag de-tag--success">已启用</span></div>
             <div class="ct-hloop">
               <div class="ct-hloop__step"><strong style="color:var(--color-info)">01</strong><span>读 Spec/锁版本</span></div>
               <div class="ct-hloop__step"><strong style="color:var(--color-info)">02</strong><span>Hvigor 编译门禁</span></div>
@@ -7026,23 +7051,23 @@ button.de-tree__row {
             </div>
           </div>
           <div class="ct-card">
-            <div class="ct-hswitch-row"><span><strong>API 22 版本红线锁</strong>（拦停擅自降级 5.0）</span><input type="checkbox" class="de-switch" role="switch" checked aria-label="API 22 版本红线锁"></div>
-            <div class="ct-hswitch-row"><span><strong>淘汰 API 实时拦停 Hook</strong>（@ohos.router / FA）</span><input type="checkbox" class="de-switch" role="switch" checked aria-label="淘汰 API 拦停"></div>
-            <div class="ct-hswitch-row"><span><strong>Cmd+K 提交前自动跑鸿蒙高风险预检</strong></span><input type="checkbox" class="de-switch" role="switch" checked aria-label="提交前预检"></div>
+            <div class="ct-hswitch-row"><span><strong>API 22 版本锁</strong></span><input type="checkbox" class="de-switch" role="switch" checked aria-label="API 22 版本锁"></div>
+            <div class="ct-hswitch-row"><span><strong>淘汰 API 拦截</strong>（@ohos.router / FA）</span><input type="checkbox" class="de-switch" role="switch" checked aria-label="淘汰 API 拦截"></div>
+            <div class="ct-hswitch-row"><span><strong>Commit 前高风险预检</strong></span><input type="checkbox" class="de-switch" role="switch" checked aria-label="提交前预检"></div>
           </div>
           <div style="display:flex;justify-content:flex-end">
-            <button type="button" class="de-button de-button--primary de-button--s" id="btn-ct-export-ci">导出 AGENTS.md / Linux 无头门禁包</button>
+            <button type="button" class="de-button de-button--primary de-button--s" id="btn-ct-export-ci">导出规则包</button>
           </div>
         </div>
         <div id="ct-hpanel-memory" hidden style="display:flex;flex-direction:column;gap:8px">
           <div class="ct-card">
-            <div class="ct-card__head"><strong>待沉淀经验：折叠展开态底部避让 12vp</strong><span class="de-tag de-tag--brand" id="ct-mem-tag">可固化</span></div>
-            <div class="ct-subtext">来自本次 Mate X6 实测：生成底栏组件时默认声明 expandSafeArea 并保留三级页状态。</div>
-            <div style="display:flex;justify-content:flex-end"><button type="button" class="de-button de-button--primary de-button--s" id="btn-ct-mem-promote">写入 Harness 规则库</button></div>
+            <div class="ct-card__head"><strong>折叠展开态底部避让 12vp</strong><span class="de-tag de-tag--brand" id="ct-mem-tag">待固化</span></div>
+            <div class="ct-subtext">生成底栏组件时默认声明 expandSafeArea 并保持路由状态。</div>
+            <div style="display:flex;justify-content:flex-end"><button type="button" class="de-button de-button--primary de-button--s" id="btn-ct-mem-promote">写入规则库</button></div>
           </div>
           <div class="ct-card">
-            <div class="ct-card__head"><strong id="ct-stale-title">规则保鲜：1 条 API 12 旧路由规范待升级</strong><span class="de-tag de-tag--warning" id="ct-stale-tag">待升级</span></div>
-            <div style="display:flex;justify-content:flex-end"><button type="button" class="de-button de-button--secondary de-button--s" id="btn-ct-mem-upgrade">一键升级至 API 22</button></div>
+            <div class="ct-card__head"><strong id="ct-stale-title">1 条 API 12 路由规范待升级</strong><span class="de-tag de-tag--warning" id="ct-stale-tag">待升级</span></div>
+            <div style="display:flex;justify-content:flex-end"><button type="button" class="de-button de-button--secondary de-button--s" id="btn-ct-mem-upgrade">升级至 API 22</button></div>
           </div>
         </div>
       </div>
@@ -7054,8 +7079,8 @@ button.de-tree__row {
       <header class="de-dialog__header" style="justify-content:space-between">
         <div style="display:flex;align-items:center;gap:8px">
           <h3 class="de-dialog__title">Commit Changes</h3>
-          <span class="de-tag de-tag--brand">严守 Cmd/Ctrl+K</span>
-          <span class="de-tag de-tag--danger">鸿蒙高风险分级审阅</span>
+          <span class="de-tag de-tag--brand">Cmd+K</span>
+          <span class="de-tag de-tag--danger">高风险优先</span>
         </div>
         <button type="button" class="de-icon-button de-icon-button--s" id="btn-commit-close" aria-label="关闭">
           <svg class="de-svg-icon" aria-hidden="true"><use href="#nu-general-close"/></svg>
@@ -7085,7 +7110,7 @@ button.de-tree__row {
               <span>Commit Message</span>
               <button type="button" class="de-button de-button--primary de-button--s" id="btn-ai-commit-msg">
                 <svg class="de-svg-icon" aria-hidden="true"><use href="#nu-toolwindow-spark"/></svg>
-                <span>AI 生成规范说明</span>
+                <span>AI 生成摘要</span>
               </button>
             </div>
             <textarea class="ct-commit-msg" id="commit-msg-input" aria-label="Commit Message">fix(checkout): 修复折叠屏底部操作栏安全区遮挡
@@ -7094,7 +7119,7 @@ button.de-tree__row {
 - module.json5 补齐相机权限隐私使用说明字段</textarea>
             <div class="ct-card" style="background:var(--surface-banner-success);border-color:var(--border-banner-success)">
               <div class="ct-card__head">
-                <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" class="de-checkbox" checked id="chk-prescan"> <span>提交前 3 秒低级隐患 AI 预审</span></label>
+                <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" class="de-checkbox" checked id="chk-prescan"> <span>提交前静态预审</span></label>
                 <span class="de-tag de-tag--success">已启用</span>
               </div>
               <div class="ct-subtext" style="color:var(--text-primary)">0 处硬编码密钥 · 0 处明显空指针 · 提示：CartFooter.ets 含 1 处测试日志待清理</div>
@@ -7128,7 +7153,7 @@ button.de-tree__row {
       </div>
       <div id="global-search-list" style="padding:6px 0;max-height:310px;overflow:auto"></div>
       <div style="height:34px;padding:0 12px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--text-tertiary)">
-        <span>三级无损路由：L1 底抽屉就地开 · L2 临时浮层关即复原 · L3 平滑切完整态可撤销</span>
+        <span>Enter 打开 · Esc 关闭</span>
         <kbd class="de-kbd">Esc</kbd>
       </div>
     </div>
@@ -7189,7 +7214,7 @@ button.de-tree__row {
     verifyStates: { perm: 'warn', icon: 'reject', sec: 'ok' },
     aiMessages: [
       { role: 'ctx', text: '已挂载工程上下文：Healthy_life · feat/cart-checkout · API 22（Stage / V2 已锁定）' },
-      { role: 'ai', text: '欢迎使用 DevEco 8.0 当代版融合工作台。轻态已释放 88%+ 视野；Build、HiLog、断点与性能异常均可一键直通本会话。' }
+      { role: 'ai', text: '已关联 Healthy_life (feat/cart-checkout · API 22)。可直接提问，或在 Build、HiLog、断点处发起诊断。' }
     ]
   };
 
@@ -7243,7 +7268,7 @@ button.de-tree__row {
         { ln: 1, html: '{' },
         { ln: 2, html: '  <span class="ct-st">"app"</span>: {' },
         { ln: 3, html: '    <span class="ct-st">"signingConfigs"</span>: [<span class="ct-st">"' + (state.signEnv === 'release' ? 'release_agc_prod' : 'debug_local') + '"</span>],' },
-        { ln: 4, active: true, html: '    <span class="ct-st">"compileSdkVersion"</span>: <span class="ct-st">"6.1.0(22)"</span>,' , hint: { cls: 'ct-inline-hint--ok', txt: 'API 版本红线锁保护中' } },
+        { ln: 4, active: true, html: '    <span class="ct-st">"compileSdkVersion"</span>: <span class="ct-st">"6.1.0(22)"</span>,' , hint: { cls: 'ct-inline-hint--ok', txt: 'API 22 已锁定' } },
         { ln: 5, html: '    <span class="ct-st">"compatibleSdkVersion"</span>: <span class="ct-st">"6.1.0(22)"</span>' },
         { ln: 6, html: '  }' },
         { ln: 7, html: '}' }
@@ -7300,21 +7325,21 @@ button.de-tree__row {
 
     if (state.editorFloat === 'intention') {
       html += '<div class="ct-editor-float">' +
-        '<div class="ct-editor-float__head"><span>Alt+Enter · 鸿蒙 API 22 意图守卫与修复菜单</span><button type="button" class="ct-ed-chip" id="btn-float-close">Esc</button></div>' +
-        '<button type="button" class="ct-float-opt ct-float-opt--primary" id="btn-fix-router"><span><strong>AI 迁移（首位）：</strong>将 @ohos.router 切换为 Navigation + V2 规范</span><span class="de-tag de-tag--brand">附 API 22 文档</span></button>' +
-        '<button type="button" class="ct-float-opt ct-float-opt--primary" id="btn-fix-safearea"><span><strong>AI 修复：</strong>补全 expandSafeArea 消除折叠屏底部遮挡</span><span class="de-tag de-tag--success">原地预览 Diff</span></button>' +
-        '<button type="button" class="ct-float-opt" id="btn-fix-native"><span>原生规则：Suppress warning / Extract method...</span><span class="ct-subtext">IntelliJ 原生</span></button>' +
+        '<div class="ct-editor-float__head"><span>Alt+Enter · 意图修复</span><button type="button" class="ct-ed-chip" id="btn-float-close">Esc</button></div>' +
+        '<button type="button" class="ct-float-opt ct-float-opt--primary" id="btn-fix-router"><span><strong>AI 迁移：</strong>将 @ohos.router 切换为 Navigation + V2</span><span class="de-tag de-tag--brand">API 22</span></button>' +
+        '<button type="button" class="ct-float-opt ct-float-opt--primary" id="btn-fix-safearea"><span><strong>AI 修复：</strong>补全 expandSafeArea</span><span class="de-tag de-tag--success">预览 Diff</span></button>' +
+        '<button type="button" class="ct-float-opt" id="btn-fix-native"><span>Suppress warning / Extract method...</span><span class="ct-subtext">原生</span></button>' +
       '</div>';
     } else if (state.editorFloat === 'inline') {
       html += '<div class="ct-editor-float">' +
-        '<div class="ct-editor-float__head"><span>Cmd/Ctrl+I · 行内 AI 改码（严守 Cmd+K 永久留给 Commit）</span><button type="button" class="ct-ed-chip" id="btn-float-close">Esc</button></div>' +
+        '<div class="ct-editor-float__head"><span>行内编辑 · Cmd+I</span><button type="button" class="ct-ed-chip" id="btn-float-close">Esc</button></div>' +
         '<div style="display:flex;gap:6px;align-items:center">' +
-          '<button type="button" class="ct-ed-chip" id="btn-try-downgrade">演练：尝试将 SDK 改为 5.0</button>' +
-          '<button type="button" class="ct-ed-chip" id="btn-apply-inline-sa">演练：补全底部安全区</button>' +
+          '<button type="button" class="ct-ed-chip" id="btn-try-downgrade">修改 SDK 为 5.0</button>' +
+          '<button type="button" class="ct-ed-chip" id="btn-apply-inline-sa">补全底部安全区</button>' +
         '</div>' +
         (state.sdkLockedWarn
-          ? '<div class="ct-diff-preview"><div class="ct-diff-line de-diff-line--del">[API 版本红线锁拦截] 禁止静默降级 compileSdkVersion: 6.1.0 -> 5.0.0</div><div class="ct-diff-line de-diff-line--add">+ compatibleSdkVersion: "6.1.0(22)"  (已保持锁定)</div></div>'
-          : '<div class="ct-subtext">已绑定 .deveco/rules 与 API 版本红线锁，不静默扩散多仓修改。</div>') +
+          ? '<div class="ct-diff-preview"><div class="ct-diff-line de-diff-line--del">[API 22 版本锁] 已拦截 compileSdkVersion 6.1.0 -> 5.0.0</div><div class="ct-diff-line de-diff-line--add">+ compatibleSdkVersion: "6.1.0(22)"</div></div>'
+          : '<div class="ct-subtext">已挂载 .deveco/rules 与 API 22 版本锁。</div>') +
       '</div>';
     } else if (state.editorFloat === 'nes') {
       var steps = [
@@ -7323,7 +7348,7 @@ button.de-tree__row {
         '3/3 · native_bridge.d.ts：同步更新 C++ NAPI 类型声明'
       ];
       html += '<div class="ct-editor-float">' +
-        '<div class="ct-editor-float__head"><span>ArkTS × 资源 × NAPI 跨语言编辑预测 (NES)</span><button type="button" class="ct-ed-chip" id="btn-float-close">Esc</button></div>' +
+        '<div class="ct-editor-float__head"><span>跨语言编辑预测 (NES)</span><button type="button" class="ct-ed-chip" id="btn-float-close">Esc</button></div>' +
         '<div class="ct-diff-preview">' + steps.map(function (st, idx) {
           var cls = idx <= state.nesStep ? 'de-diff-line--add' : '';
           return '<div class="ct-diff-line ' + cls + '">' + (idx <= state.nesStep ? '[已同步] ' : '[待确认] ') + escHtml(st) + '</div>';
@@ -7344,7 +7369,7 @@ button.de-tree__row {
         renderEditor();
         renderRight();
         updatePreviewDot();
-        toast('已精准撤销该行 AI 改动，未影响其他人工代码');
+        toast('已撤销该行 AI 修改');
       });
     });
 
@@ -7355,7 +7380,7 @@ button.de-tree__row {
       state.routerMigrated = true;
       state.editorFloat = null;
       renderEditor();
-      toast('已按 API 22 文档锚点迁移 @ohos.router -> Navigation');
+      toast('已迁移 @ohos.router 至 Navigation');
     });
     var btnFixS = document.getElementById('btn-fix-safearea');
     if (btnFixS) btnFixS.addEventListener('click', function () {
@@ -7364,11 +7389,11 @@ button.de-tree__row {
       renderEditor();
       renderRight();
       updatePreviewDot();
-      toast('已就地补全 expandSafeArea，折叠屏遮挡告警已消除');
+      toast('已补全 expandSafeArea');
     });
     var btnNat = document.getElementById('btn-fix-native');
     if (btnNat) btnNat.addEventListener('click', function () {
-      state.editorFloat = null; renderEditor(); toast('已保留全部 IntelliJ 原生意图规则');
+      state.editorFloat = null; renderEditor(); toast('已保留原生意图规则');
     });
     var btnDown = document.getElementById('btn-try-downgrade');
     if (btnDown) btnDown.addEventListener('click', function () {
@@ -7376,7 +7401,7 @@ button.de-tree__row {
       state.activeFile = 'build-profile.json5';
       syncFileTabs();
       renderEditor();
-      toast('API 版本红线锁已拦截擅自降级 6.1.0 -> 5.0.0');
+      toast('API 22 版本锁已拦截降级');
     });
     var btnInSa = document.getElementById('btn-apply-inline-sa');
     if (btnInSa) btnInSa.addEventListener('click', function () {
@@ -7387,7 +7412,7 @@ button.de-tree__row {
       renderEditor();
       renderRight();
       updatePreviewDot();
-      toast('Cmd+I 已就地修改安全区，未影响 Cmd+K 提交键位');
+      toast('已应用安全区修复');
     });
     var btnNesNext = document.getElementById('btn-nes-next');
     if (btnNesNext) btnNesNext.addEventListener('click', function () {
@@ -7397,7 +7422,7 @@ button.de-tree__row {
       } else {
         state.editorFloat = null;
         renderEditor();
-        toast('已完成 ArkTS -> string.json -> NAPI 三类文件同步');
+        toast('已完成跨文件同步');
       }
     });
   }
@@ -7439,19 +7464,19 @@ button.de-tree__row {
         '</div>' +
         '<div class="ct-log-list">' +
           '<div class="ct-log-line"><span>I  ArkUI/SafeArea: Fold expanded mode detected (SM -&gt; MD)</span><span class="ct-subtext">19:52:08</span></div>' +
-          '<div class="ct-log-line ct-log-line--err"><span>E  C03900/Ace: JsCrash TypeError cannot read property \'bottomInset\' at CartFooter.ets:44</span><button type="button" class="ct-ed-chip" id="btn-log-ask-ai">AI 定位源码与修复</button></div>' +
+          '<div class="ct-log-line ct-log-line--err"><span>E  C03900/Ace: JsCrash TypeError cannot read property \'bottomInset\' at CartFooter.ets:44</span><button type="button" class="ct-ed-chip" id="btn-log-ask-ai">AI 诊断</button></div>' +
           (state.historyLoaded
-            ? '<div class="ct-log-line ct-log-line--ok"><span>W  HistoryPull: 已拉取昨日 21:14 真机历史崩溃栈 (crash-20261218.log) · 无需手工拷贝</span><span class="de-tag de-tag--success">离线可用</span></div>'
-            : '<div class="ct-log-line ct-log-line--warn"><span>提示：点击上方「拉取手机历史日志」可直接检索设备历史崩溃栈</span><span class="ct-subtext">宽流不挤右轨</span></div>') +
+            ? '<div class="ct-log-line ct-log-line--ok"><span>W  HistoryPull: 已拉取昨日 21:14 真机崩溃栈 (crash-20261218.log)</span><span class="de-tag de-tag--success">离线可用</span></div>'
+            : '') +
         '</div>';
       document.getElementById('btn-ai-filter').addEventListener('click', function () {
         document.getElementById('hilog-filter').value = 'level:E | tag:ArkUI|Checkout | since:10m';
-        toast('AI 已根据语义自动填入 HiLog 过滤式');
+        toast('已填入 HiLog 过滤条件');
       });
       document.getElementById('btn-pull-history').addEventListener('click', function () {
         state.historyLoaded = true;
         renderDrawer();
-        toast('已拉取手机历史崩溃日志 crash-20261218.log');
+        toast('已拉取 crash-20261218.log');
       });
       document.getElementById('btn-log-ask-ai').addEventListener('click', function () {
         pushAiContext('已附带 HiLog 崩溃栈（CartFooter.ets:44），建议补全 expandSafeArea 避让参数。', 'safearea');
@@ -7460,9 +7485,8 @@ button.de-tree__row {
     } else if (state.activeDrawer === 'build') {
       drawerBody.innerHTML =
         '<div class="ct-log-list">' +
-          '<div class="ct-log-line ct-log-line--err"><span>[失败] Task :entry:CompileArkTS FAILED (OHPM 依赖版本冲突)</span><button type="button" class="de-button de-button--primary de-button--s" id="btn-build-ai">AI 带配置诊治</button></div>' +
-          '<div class="ct-log-line"><span>已自动准备关联文件：build-profile.json5 · oh-package.json5 · 签名 Profile 状态</span></div>' +
-          '<div class="ct-log-line ct-log-line--warn"><span>无需手动复制 200 行构建日志，行尾胶囊一键打包喂给共享 AI 会话。</span></div>' +
+          '<div class="ct-log-line ct-log-line--err"><span>[失败] Task :entry:CompileArkTS FAILED (OHPM 依赖版本冲突)</span><button type="button" class="de-button de-button--primary de-button--s" id="btn-build-ai">AI 诊断</button></div>' +
+          '<div class="ct-log-line"><span>关联文件：build-profile.json5 · oh-package.json5 · 签名 Profile</span></div>' +
         '</div>';
       document.getElementById('btn-build-ai').addEventListener('click', function () {
         pushAiContext('已自动打包 Hvigor 失败栈 + build-profile.json5 + oh-package.json5，定位到 @ohos/hypium 版本冲突，已生成修复建议。');
@@ -7488,9 +7512,8 @@ button.de-tree__row {
     } else if (state.activeDrawer === 'lldb') {
       drawerBody.innerHTML =
         '<div class="ct-log-list">' +
-          '<div class="ct-log-line ct-log-line--err"><span>SIGSEGV at audio_render.cpp:118 -&gt; NapiBridge.cpp:42</span><button type="button" class="de-button de-button--primary de-button--s" id="btn-lldb-full">切完整态并向 AI 解释此帧</button></div>' +
+          '<div class="ct-log-line ct-log-line--err"><span>SIGSEGV at audio_render.cpp:118 -&gt; NapiBridge.cpp:42</span><button type="button" class="de-button de-button--primary de-button--s" id="btn-lldb-full">完整态调试并诊断</button></div>' +
           '<div class="ct-log-line"><span>Variables: bufPtr = 0x0000 (null)  |  sampleRate = 48000  |  frameIdx = 142</span></div>' +
-          '<div class="ct-log-line ct-log-line--warn"><span>轻量态不塞重型调试器；遇底层崩溃平滑切完整态并自动注入变量快照。</span></div>' +
         '</div>';
       document.getElementById('btn-lldb-full').addEventListener('click', function () {
         state.activeFile = 'audio_render.cpp';
@@ -7506,14 +7529,14 @@ button.de-tree__row {
     state.aiMessages.push({ role: 'ctx', text: msg, patchType: patchType || null });
     state.activeRight = 'ai';
     renderRight();
-    toast('已将端侧现场上下文共享至 AI 会话');
+    toast('上下文已发送至 AI 助手');
   }
 
   function launchCtDeviceBox() {
     try { window.open('../32-device-box/index.html', '_blank', 'noopener,noreferrer'); } catch (e) {}
     state.deviceBoxPopped = true;
     renderRight();
-    toast('已在新窗口打开独立 Device Box 模拟器（feat/cart-checkout 同步中）');
+    toast('已打开独立 Device Box');
   }
 
   /* ================= 右侧单槽位合并工具面板 ================= */
@@ -7528,7 +7551,7 @@ button.de-tree__row {
     rightPane.hidden = false;
 
     if (state.activeRight === 'ai') {
-      rightTitle.textContent = '共享 AI 助手（双态实时同步）';
+      rightTitle.textContent = 'AI 助手';
       rightBody.innerHTML =
         '<div class="ct-ai-sess-row">' +
           '<select class="ct-ai-sess-sel" id="ct-ai-sess-sel" aria-label="切换工程会话">' +
@@ -7550,20 +7573,19 @@ button.de-tree__row {
         '<div class="ct-ai-composer">' +
           '<div style="display:flex;gap:4px;flex-wrap:wrap"><span class="de-tag de-tag--brand">@CartFooter.ets:44</span><span class="de-tag de-tag--success">API 22 · V2</span></div>' +
           '<textarea class="ct-ai-textarea" id="ai-input" placeholder="直接提问或继续修复当前报错..."></textarea>' +
-          '<div style="display:flex;justify-content:space-between;align-items:center">' +
-            '<span class="ct-subtext">自动携带工程规则与版本锁</span>' +
+          '<div style="display:flex;justify-content:flex-end;align-items:center">' +
             '<button type="button" class="de-button de-button--primary de-button--s" id="btn-ai-send"><svg class="de-svg-icon" aria-hidden="true"><use href="#hm-ic-ide-send"/></svg><span>发送</span></button>' +
           '</div>' +
         '</div>';
       document.getElementById('ct-ai-sess-sel').addEventListener('change', function (e) {
         state.activeAiSess = e.target.value;
-        toast('已切换共享 AI 会话：' + e.target.options[e.target.selectedIndex].text);
+        toast('已切换会话：' + e.target.options[e.target.selectedIndex].text);
       });
       rightBody.querySelectorAll('[data-apply-chat-patch="safearea"]').forEach(function (pb) {
         pb.addEventListener('click', function () {
           state.safeAreaFixed = true;
           renderEditor(); renderRight(); updatePreviewDot();
-          toast('已应用补丁并触发增量重建，告警已消除');
+          toast('已应用补丁并重建');
         });
       });
       document.getElementById('btn-ai-send').addEventListener('click', function () {
@@ -7575,19 +7597,19 @@ button.de-tree__row {
         renderRight();
       });
     } else if (state.activeRight === 'preview') {
-      rightTitle.textContent = '预览与真机（真比例 · 三窗合体）';
+      rightTitle.textContent = '预览与真机';
       var bpMeta = {
-        sm: { txt: '404×869 vp · SM · 直板', yiduo: '单列竖排', dev: 'Mate 70 Pro' },
-        md: { txt: '688×750 vp · MD · 折叠', yiduo: '双列重构（非拉伸）', dev: 'Mate X6' },
-        lg: { txt: '980×686 vp · LG · 三折', yiduo: '三栏自适应', dev: 'Mate XT' }
-      }[state.bp] || { txt: '688×750 vp · MD', yiduo: '双列重构', dev: 'Mate X6' };
+        sm: { txt: '404×869 vp · SM · 直板', yiduo: 'SM 单列', dev: 'Mate 70 Pro' },
+        md: { txt: '688×750 vp · MD · 折叠', yiduo: 'MD 双列', dev: 'Mate X6' },
+        lg: { txt: '980×686 vp · LG · 三折', yiduo: 'LG 三栏', dev: 'Mate XT' }
+      }[state.bp] || { txt: '688×750 vp · MD', yiduo: 'MD 双列', dev: 'Mate X6' };
       rightBody.innerHTML =
         '<div class="ct-db-bar" id="ct-db-sync-bar"' + (state.deviceBoxPopped ? '' : ' hidden') + '>' +
-          '<span>已跳出独立 Device Box 窗口 · feat/cart-checkout 同步中</span>' +
+          '<span>Device Box 独立窗口同步中 · feat/cart-checkout</span>' +
           '<button type="button" class="ct-ed-chip" id="btn-ct-db-recall">召回</button>' +
         '</div>' +
         '<div class="ct-card">' +
-          '<div class="ct-card__head"><span>' + bpMeta.dev + ' · ' + bpMeta.yiduo + '</span><button type="button" class="ct-ed-chip" id="btn-ct-pop-db"><svg class="de-svg-icon" aria-hidden="true" style="width:12px;height:12px"><use href="#nu-general-externallink"/></svg><span>跳出 Device Box</span></button></div>' +
+          '<div class="ct-card__head"><span>' + bpMeta.dev + ' · ' + bpMeta.yiduo + '</span><button type="button" class="ct-ed-chip" id="btn-ct-pop-db"><svg class="de-svg-icon" aria-hidden="true" style="width:12px;height:12px"><use href="#nu-general-externallink"/></svg><span>Device Box</span></button></div>' +
           '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px">' +
             '<div class="de-segmented" role="group" aria-label="一多断点快切">' +
               '<button type="button" class="de-segmented__item" data-bp-opt="sm" aria-selected="' + (state.bp === 'sm') + '">SM</button>' +
@@ -7625,7 +7647,6 @@ button.de-tree__row {
               '</div>' +
             '</div>' +
           '</div>' +
-          '<div class="ct-subtext">严格按真实硬件宽高比呈现 SM/MD/LG 三态；点顶栏「Apply Changes 热重载」可就地消除遮挡且保持三级页状态。</div>' +
         '</div>';
       var btnCtGuides = document.getElementById('btn-ct-guides');
       if (btnCtGuides) btnCtGuides.addEventListener('click', function () { state.simGuides = !state.simGuides; renderRight(); });
@@ -7634,7 +7655,7 @@ button.de-tree__row {
       var btnPopDb = document.getElementById('btn-ct-pop-db');
       if (btnPopDb) btnPopDb.addEventListener('click', launchCtDeviceBox);
       var btnRecallDb = document.getElementById('btn-ct-db-recall');
-      if (btnRecallDb) btnRecallDb.addEventListener('click', function () { state.deviceBoxPopped = false; renderRight(); toast('已召回画布内预览视图'); });
+      if (btnRecallDb) btnRecallDb.addEventListener('click', function () { state.deviceBoxPopped = false; renderRight(); toast('已召回预览视图'); });
       document.querySelectorAll('[data-bp-opt]').forEach(function (b) {
         b.addEventListener('click', function () { state.bp = b.getAttribute('data-bp-opt'); renderRight(); });
       });
@@ -7647,10 +7668,10 @@ button.de-tree__row {
           row44.setAttribute('data-flash', 'true');
           setTimeout(function () { row44.removeAttribute('data-flash'); }, 1200);
         }
-        toast('已反向高亮 CartFooter.ets:44');
+        toast('已定位 CartFooter.ets:44');
       });
     } else if (state.activeRight === 'perf') {
-      rightTitle.textContent = '性能初筛（4 轨冷启动泳道）';
+      rightTitle.textContent = '性能分析';
       rightBody.innerHTML =
         '<div class="ct-card">' +
           '<div class="ct-card__head"><span>冷启动耗时：' + (state.perfApplied ? '760ms (-35%)' : '1180ms') + '</span><span class="de-tag ' + (state.perfApplied ? 'de-tag--success' : 'de-tag--danger') + '">基线 900ms</span></div>' +
@@ -7665,18 +7686,18 @@ button.de-tree__row {
             '<div class="ct-diff-line de-diff-line--add">+ const cfg = await taskpool.execute(preloadHomeCache)</div>' +
           '</div>' +
           '<div style="display:flex;gap:6px">' +
-            '<button type="button" class="de-button de-button--primary de-button--s" id="btn-apply-perf">' + (state.perfApplied ? '补丁已应用' : '应用异步优化补丁') + '</button>' +
-            '<button type="button" class="de-button de-button--secondary de-button--s" id="btn-full-profiler">全量多轨 Profiler</button>' +
+            '<button type="button" class="de-button de-button--primary de-button--s" id="btn-apply-perf">' + (state.perfApplied ? '已应用' : '应用优化补丁') + '</button>' +
+            '<button type="button" class="de-button de-button--secondary de-button--s" id="btn-full-profiler">完整 Profiler</button>' +
           '</div>' +
         '</div>';
       document.getElementById('btn-apply-perf').addEventListener('click', function () {
-        state.perfApplied = true; renderRight(); toast('已应用 TaskPool 异步补丁，预估冷启动降至 760ms');
+        state.perfApplied = true; renderRight(); toast('已应用优化补丁，预估 760ms');
       });
       document.getElementById('btn-full-profiler').addEventListener('click', function () {
-        setViewMode('full'); toast('已平滑切入完整工作台以开启全量多轨 Profiler');
+        setViewMode('full'); toast('已切换至完整工作台');
       });
     } else if (state.activeRight === 'verify') {
-      rightTitle.textContent = '验证与上架（含签名切换）';
+      rightTitle.textContent = '验证与上架';
       var stTag = function (v) {
         if (v === 'ok') return '<span class="de-tag de-tag--success">复验通过</span>';
         if (v === 'reject') return '<span class="de-tag de-tag--danger">AGC 驳回</span>';
@@ -7690,15 +7711,14 @@ button.de-tree__row {
           '<span class="ct-qv-pill" data-qv="' + (state.verifyStates.icon === 'ok' ? 'ok' : 'err') + '"><span class="ct-qv-dot"></span>AGC 预检</span>' +
         '</div>' +
         '<div class="ct-card">' +
-          '<div class="ct-card__head"><span>签名环境一键切换</span><span class="de-tag de-tag--brand">' + (state.signEnv === 'release' ? 'Release' : 'Debug') + '</span></div>' +
+          '<div class="ct-card__head"><span>签名配置</span><span class="de-tag de-tag--brand">' + (state.signEnv === 'release' ? 'Release' : 'Debug') + '</span></div>' +
           '<div class="de-segmented de-segmented--full" role="group" aria-label="签名环境">' +
-            '<button type="button" class="de-segmented__item" data-sign="debug" aria-selected="' + (state.signEnv === 'debug') + '">调试签名 Debug</button>' +
-            '<button type="button" class="de-segmented__item" data-sign="release" aria-selected="' + (state.signEnv === 'release') + '">正式签名 Release</button>' +
+            '<button type="button" class="de-segmented__item" data-sign="debug" aria-selected="' + (state.signEnv === 'debug') + '">Debug</button>' +
+            '<button type="button" class="de-segmented__item" data-sign="release" aria-selected="' + (state.signEnv === 'release') + '">Release</button>' +
           '</div>' +
-          '<div class="ct-subtext">切换自动同步证书至 build-profile.json5，免手动编辑 JSON。</div>' +
         '</div>' +
         '<div class="ct-card">' +
-          '<div class="ct-card__head"><span>Code Linter 与上架预检</span><button type="button" class="ct-ed-chip" id="btn-import-reject">导入 AGC 驳回</button></div>' +
+          '<div class="ct-card__head"><span>静态检查与上架预检</span><button type="button" class="ct-ed-chip" id="btn-import-reject">导入驳回记录</button></div>' +
           '<div class="ct-risk-item" style="justify-content:space-between;align-items:center">' +
             '<div><strong>权限 reason 声明</strong><div class="ct-subtext">module.json5</div></div>' +
             '<div style="display:flex;gap:4px;align-items:center">' + stTag(state.verifyStates.perm) + (state.verifyStates.perm !== 'ok' ? '<button type="button" class="ct-ed-chip" data-fix-v="perm">AI 修复</button>' : '') + '</div>' +
@@ -7717,7 +7737,7 @@ button.de-tree__row {
           state.signEnv = b.getAttribute('data-sign');
           renderRight();
           if (state.activeFile === 'build-profile.json5') renderEditor();
-          toast('已切换为' + (state.signEnv === 'release' ? '正式上架签名 Release' : '调试签名 Debug'));
+          toast('已切换签名：' + (state.signEnv === 'release' ? 'Release' : 'Debug'));
         });
       });
       document.querySelectorAll('[data-fix-v]').forEach(function (b) {
@@ -7726,11 +7746,11 @@ button.de-tree__row {
           state.verifyStates[k] = 'ok';
           renderRight();
           if (k === 'perm' && state.activeFile === 'module.json5') renderEditor();
-          toast('AI 已修复并自动完成复验（绿标放行）');
+          toast('已修复并通过复验');
         });
       });
       document.getElementById('btn-import-reject').addEventListener('click', function () {
-        toast('已导入 AGC 驳回记录：应用图标圆角不符合规范，可一键定位修复');
+        toast('已导入 AGC 驳回记录');
       });
     }
   }
@@ -7780,8 +7800,8 @@ button.de-tree__row {
     { name: 'Logcat -> HiLog 宽幅日志', tier: 'L1 就地承接', cls: 'de-tag--success', run: function () { state.activeDrawer = 'hilog'; renderDrawer(); } },
     { name: 'Build 输出与配置诊治', tier: 'L1 就地承接', cls: 'de-tag--success', run: function () { state.activeDrawer = 'build'; renderDrawer(); } },
     { name: 'Terminal (Alt+F12)', tier: 'L1 就地承接', cls: 'de-tag--success', run: function () { state.activeDrawer = 'term'; renderDrawer(); } },
-    { name: 'Resource Manager 资源管理', tier: 'L2 临时浮层', cls: 'de-tag--brand', run: function () { openPlugin('Resource Manager（临时浮层）'); } },
-    { name: 'Device Manager 设备管理', tier: 'L2 临时浮层', cls: 'de-tag--brand', run: function () { openPlugin('Device Manager（临时浮层）'); } },
+    { name: 'Resource Manager 资源管理', tier: 'L2 浮层', cls: 'de-tag--brand', run: function () { openPlugin('Resource Manager'); } },
+    { name: 'Device Manager 设备管理', tier: 'L2 浮层', cls: 'de-tag--brand', run: function () { openPlugin('Device Manager'); } },
     { name: 'Commit Changes (Cmd+K)', tier: 'L1 原生弹窗', cls: 'de-tag--success', run: function () { commitBackdrop.hidden = false; } },
     { name: 'Previewer / Inspector 预览真机', tier: 'L1 右轨槽位', cls: 'de-tag--success', run: function () { state.activeRight = 'preview'; renderRight(); } },
     { name: 'Project 目录树 (Alt+1)', tier: 'L3 切完整态', cls: 'de-tag--warning', run: function () { setViewMode('full'); } },
@@ -7809,10 +7829,8 @@ button.de-tree__row {
     pluginTitle.textContent = title;
     pluginBody.innerHTML =
       '<div class="ct-card">' +
-        '<div class="ct-card__head"><span>三方插件隔离共处规范</span><span class="de-tag de-tag--brand">360px 浮层</span></div>' +
-        '<div class="ct-subtext">不占用底部常驻状态空间、禁止强插顶栏横幅；按 Esc 关闭后自动销毁空槽并恢复主编辑区焦点。</div>' +
-        '<div class="ct-risk-item"><div><strong>brand_primary</strong><div class="ct-subtext">color.json · #3574F0（语义主色）</div></div></div>' +
-        '<div class="ct-risk-item"><div><strong>safe_area_bottom</strong><div class="ct-subtext">float.json · 动态避让系统手势区</div></div></div>' +
+        '<div class="ct-risk-item"><div><strong>brand_primary</strong><div class="ct-subtext">color.json · #3574F0</div></div></div>' +
+        '<div class="ct-risk-item"><div><strong>safe_area_bottom</strong><div class="ct-subtext">float.json · 动态避让手势区</div></div></div>' +
       '</div>';
     pluginDrawer.hidden = false;
   }
@@ -7823,21 +7841,21 @@ button.de-tree__row {
   });
   document.getElementById('btn-exit-legacy').addEventListener('click', function () { setViewMode('light'); });
   document.getElementById('btn-undo-light').addEventListener('click', function () { setViewMode('light'); });
-  document.getElementById('btn-tb-run').addEventListener('click', function () { setRunning(true); toast('已在 Mate X6 · 购物车适配 运行，顶栏已动态显露热重载'); });
-  document.getElementById('btn-tb-debug').addEventListener('click', function () { setRunning(true); state.activeDrawer = 'lldb'; renderDrawer(); toast('已挂载调试会话并升起 C++ 断点抽屉'); });
-  document.getElementById('btn-tb-stop').addEventListener('click', function () { setRunning(false); toast('已停止运行，顶栏恢复简洁态'); });
+  document.getElementById('btn-tb-run').addEventListener('click', function () { setRunning(true); toast('已在 Mate X6 启动运行'); });
+  document.getElementById('btn-tb-debug').addEventListener('click', function () { setRunning(true); state.activeDrawer = 'lldb'; renderDrawer(); toast('已挂载调试会话'); });
+  document.getElementById('btn-tb-stop').addEventListener('click', function () { setRunning(false); toast('已停止运行'); });
   document.getElementById('btn-tb-hotreload').addEventListener('click', function () {
     state.safeAreaFixed = true;
     renderEditor();
     renderRight();
     updatePreviewDot();
-    toast('Apply Changes 热重载生效：折叠屏遮挡已归零且保持三级页');
+    toast('热重载已生效');
   });
   document.getElementById('btn-tb-theme').addEventListener('click', function () {
     applyTheme(state.theme === 'dark' ? 'light' : 'dark');
   });
   document.getElementById('btn-tb-notif').addEventListener('click', function () {
-    toast('通知中心：1 条非阻断插件建议已折入此处，未挤压编辑区顶栏');
+    toast('1 条插件更新建议');
   });
   document.getElementById('btn-tb-settings').addEventListener('click', function (e) {
     e.stopPropagation();
@@ -7856,7 +7874,7 @@ button.de-tree__row {
   document.querySelectorAll('[data-os-menu]').forEach(function (b) {
     b.addEventListener('click', function () {
       winMenuPop.hidden = true;
-      toast('已响应系统菜单：' + b.getAttribute('data-os-menu') + '（100% 可点不整片置灰）');
+      toast('已响应菜单：' + b.getAttribute('data-os-menu'));
     });
   });
 
@@ -7896,7 +7914,7 @@ button.de-tree__row {
   });
   document.getElementById('btn-close-drawer').addEventListener('click', function () { state.activeDrawer = null; renderDrawer(); });
   document.getElementById('btn-diag-bundle').addEventListener('click', function () {
-    toast('已生成脱敏端侧诊断包（日志 + build-profile + oh-package + 变更快照），支持内网带走分析');
+    toast('已导出脱敏诊断包');
   });
 
   document.querySelectorAll('[data-right-slot]').forEach(function (b) {
@@ -7907,9 +7925,9 @@ button.de-tree__row {
     });
   });
   document.getElementById('btn-right-close').addEventListener('click', function () { state.activeRight = 'none'; renderRight(); });
-  document.getElementById('btn-open-plugin').addEventListener('click', function () { openPlugin('Resource Manager（临时浮层）'); });
-  document.getElementById('btn-plugin-close').addEventListener('click', function () { pluginDrawer.hidden = true; toast('已关闭插件浮层并恢复主编辑区视野'); });
-  document.getElementById('btn-plugin-pin').addEventListener('click', function () { toast('已固定到右轨（当前固定 1 / 上限 2 项）'); });
+  document.getElementById('btn-open-plugin').addEventListener('click', function () { openPlugin('Resource Manager'); });
+  document.getElementById('btn-plugin-close').addEventListener('click', function () { pluginDrawer.hidden = true; });
+  document.getElementById('btn-plugin-pin').addEventListener('click', function () { toast('已固定到右轨 (1/2)'); });
 
   document.getElementById('btn-tb-commit').addEventListener('click', function () { commitBackdrop.hidden = false; });
   document.getElementById('btn-left-commit').addEventListener('click', function () { commitBackdrop.hidden = false; });
@@ -7918,13 +7936,13 @@ button.de-tree__row {
   document.getElementById('btn-ai-commit-msg').addEventListener('click', function () {
     document.getElementById('commit-msg-input').value =
       'fix(checkout): 修复折叠屏底部安全区遮挡并补齐权限声明\n\n- CartFooter 改用 expandSafeArea 消除折叠展开态遮挡\n- module.json5 补齐相机权限 reason 说明\n- 已通过 API 22 版本锁校验、上架预检与热更新验证';
-    toast('已生成规范 Commit Message');
+    toast('已生成提交摘要');
   });
   document.getElementById('btn-commit-ok').addEventListener('click', function () {
-    commitBackdrop.hidden = true; toast('已按原生 Cmd+K 工作流提交代码（高风险文件已人工核验）');
+    commitBackdrop.hidden = true; toast('已提交代码');
   });
   document.getElementById('btn-commit-push').addEventListener('click', function () {
-    commitBackdrop.hidden = true; toast('已完成提交并推送至 feat/cart-checkout');
+    commitBackdrop.hidden = true; toast('已提交并推送至 feat/cart-checkout');
   });
 
   document.getElementById('btn-open-search').addEventListener('click', function () {
@@ -8012,7 +8030,7 @@ button.de-tree__row {
       syncFileTabs(); renderEditor();
       var r = ln ? editorWrap.querySelector('[data-ln="' + ln + '"]') : null;
       if (r) { r.setAttribute('data-flash', 'true'); setTimeout(function () { r.removeAttribute('data-flash'); }, 1200); }
-      toast('已跳转定位至 ' + fn + (ln ? (':' + ln) : ''));
+      toast('已跳转至 ' + fn + (ln ? (':' + ln) : ''));
     });
   });
   var btnLeftCommitModal = document.getElementById('btn-left-open-commit');
@@ -8053,33 +8071,33 @@ button.de-tree__row {
   });
   var btnCtSync = document.getElementById('btn-ct-spec-sync');
   if (btnCtSync) btnCtSync.addEventListener('click', function () {
-    document.getElementById('ct-spec-drift-title').textContent = '工程 Spec 已与代码 100% 同步';
+    document.getElementById('ct-spec-drift-title').textContent = 'SPEC.md 已与代码同步';
     var t = document.getElementById('ct-spec-drift-tag'); t.className = 'de-tag de-tag--success'; t.textContent = '已对齐';
     btnCtSync.disabled = true; btnCtSync.textContent = '已同步';
-    if (btnOsHarness) btnOsHarness.textContent = 'Spec · Harness (已对齐)';
-    toast('已同步更新 .deveco/SPEC.md §3.2');
+    if (btnOsHarness) btnOsHarness.textContent = 'Spec · Harness';
+    toast('已同步 SPEC.md §3.2');
   });
   var btnCtCi = document.getElementById('btn-ct-export-ci');
-  if (btnCtCi) btnCtCi.addEventListener('click', function () { toast('已导出 AGENTS.md 与 Linux 无头门禁包'); });
+  if (btnCtCi) btnCtCi.addEventListener('click', function () { toast('已导出 AGENTS.md 与门禁配置'); });
   var btnCtMem = document.getElementById('btn-ct-mem-promote');
   if (btnCtMem) btnCtMem.addEventListener('click', function () {
     var t = document.getElementById('ct-mem-tag'); t.className = 'de-tag de-tag--success'; t.textContent = '已固化';
-    btnCtMem.disabled = true; btnCtMem.textContent = '已写入规则库';
-    toast('已将折叠屏避让经验写入 Harness 规则库');
+    btnCtMem.disabled = true; btnCtMem.textContent = '已写入';
+    toast('已写入规则库');
   });
   var btnCtUp = document.getElementById('btn-ct-mem-upgrade');
   if (btnCtUp) btnCtUp.addEventListener('click', function () {
-    document.getElementById('ct-stale-title').textContent = '规则保鲜完成：已升级为 Navigation (API 22)';
+    document.getElementById('ct-stale-title').textContent = '已升级至 Navigation (API 22)';
     var t = document.getElementById('ct-stale-tag'); t.className = 'de-tag de-tag--success'; t.textContent = '最新';
     btnCtUp.disabled = true; btnCtUp.textContent = '已升级';
-    toast('已升级过期路由规范至 API 22');
+    toast('已升级至 API 22');
   });
   if (qs.get('modal') === 'harness') openCtHarness(qs.get('htab') || 'spec');
   if (qs.get('modal') === 'commit') commitBackdrop.hidden = false;
   if (qs.get('modal') === 'search') { searchBackdrop.hidden = false; renderSearchList(''); }
   if (qs.get('modal') === 'inline') { state.editorFloat = 'inline'; state.sdkLockedWarn = true; state.activeFile = 'build-profile.json5'; }
   if (qs.get('modal') === 'intention') { state.editorFloat = 'intention'; }
-  if (qs.get('plugin') === '1') openPlugin('Resource Manager（临时浮层）');
+  if (qs.get('plugin') === '1') openPlugin('Resource Manager');
   if (qs.get('drawer') === 'hilog') state.historyLoaded = true;
 
   syncFileTabs();
