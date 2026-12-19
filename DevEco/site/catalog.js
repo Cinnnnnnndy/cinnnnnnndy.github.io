@@ -33,7 +33,7 @@
    `python3 site/tools/thumb.py <slug>` 出缩略图；然后在这里把对应条目的 view 改成 'ready'、补 href 与 thumb。
    ===================================================================== */
 window.DEVECO_CATALOG = {
-  updated: '2026-12-15',
+  updated: '2026-12-19',
   title: '鸿蒙开发工具体验',
   lede: '围绕 DevEco Studio / DevEco Code / DevEco CLI 的体验设计：29 条创新点各一个可点的界面稿 demo（其中 9 条是新一轮规划重点），全部按鸿蒙电脑版蓝本与 AI Coding / 多 Agent 场景重做；加上设计系统、分析与汇报材料。全部是本地静态文件，双击即开。',
 
@@ -305,7 +305,7 @@ window.DEVECO_CATALOG = {
       section: 'release',
       title: '8.0',
       icon: 'i-cat-window',
-      note: '规划和框架在同一类，各是一张卡片。第一张是体验策略与材质研究，第二张是线网 vs 8.0 结构与立体分层演进分析，第三张是五个视觉方向。',
+      note: '规划和框架在同一类，各是一张卡片。第一张是体验策略与材质研究，第二张是线网 vs 8.0 结构与立体分层演进分析，第三张是五个视觉方向（鸿蒙原生），第四张是当代版（Win / Mac · NewUI 平滑融合）。',
       items: [
         {
           title: 'AI 产品整体体验策略、视觉材质风格与设计系统门户',
@@ -352,7 +352,7 @@ window.DEVECO_CATALOG = {
           ],
           tags: ['8.0', 'Immerse·浸屿', 'Aura·光韵', 'Prism·棱镜', 'Nature·素境', 'Zenith·极序'],
           note: '默认打开「Immerse · 浸屿（星海破晓底）」。支持 [Code|IDE] 同窗切换、分级保活、受控双分屏与态势悬浮卡',
-          thumb: { type: 'image', src: 'site/thumbs/39-next-ide-task-island.jpg?v=20261218a' },
+          thumb: { type: 'image', src: 'site/thumbs/39-next-ide-task-island.jpg?v=20261219b' },
         },
         {
           title: 'DevEco 8.0 当代版（Win / Mac · NewUI 平滑融合）',
@@ -368,7 +368,7 @@ window.DEVECO_CATALOG = {
           ],
           tags: ['8.0', '当代版', 'IntelliJ NewUI', 'Win/Mac', '鸿蒙专属', 'Cmd+K 风险分级'],
           note: 'strict pc-mac 设计系统（verify-fidelity.js 0 报错），含深色/浅色/高对比三套主题与双端菜单切换',
-          thumb: { type: 'image', src: 'site/thumbs/41-contemporary-ide-fusion.jpg?v=20261219a' },
+          thumb: { type: 'image', src: 'site/thumbs/41-contemporary-ide-fusion.jpg?v=20261219b' },
         },
       ],
     },
