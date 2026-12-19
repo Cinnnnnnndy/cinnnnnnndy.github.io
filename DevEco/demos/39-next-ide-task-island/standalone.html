@@ -162,6 +162,7 @@
   /* Official NewUI Accent & Semantic Colors */
   --ij-light-blue-2: #315fbd;
   --ij-light-blue-4: #3574f0;
+  --ij-light-blue-10: #c2d6fc;
   --ij-light-blue-11: #d4e2ff;
   --ij-light-blue-12: #edf3ff;
   --ij-light-blue-13: #f5f8fe;
@@ -170,22 +171,41 @@
 
   --ij-dark-blue-1: #25324d;
   --ij-dark-blue-2: #2e436e;
+  --ij-dark-blue-3: #35538f;
+  --ij-dark-blue-4: #375fad;
   --ij-dark-blue-6: #3574f0;
+  --ij-dark-blue-7: #467ff2;
   --ij-dark-blue-8: #548af7;
   --ij-dark-blue-9: #6b9bfa;
 
   --ij-light-green-4: #208a3c;
+  --ij-light-green-9: #c5e5cc;
   --ij-light-green-10: #dfede0;
+  --ij-light-green-11: #f2fcf3;
   --ij-dark-green-1: #253627;
+  --ij-dark-green-3: #375239;
   --ij-dark-green-6: #57965c;
 
   --ij-light-yellow-4: #ffaf0f;
+  --ij-light-yellow-5: #fdbd3d;
+  --ij-light-yellow-6: #fed277;
   --ij-light-yellow-8: #fbda8c;
+  --ij-light-yellow-9: #fff5db;
+  --ij-light-yellow-10: #fffaeb;
+  --ij-dark-yellow-1: #3d3223;
+  --ij-dark-yellow-2: #5e4d33;
+  --ij-dark-yellow-5: #ba9752;
   --ij-dark-yellow-7: #f2c55c;
 
   --ij-light-red-4: #db3b4b;
   --ij-light-red-5: #e55765;
+  --ij-light-red-7: #ed99a1;
   --ij-light-red-9: #fad4d8;
+  --ij-light-red-11: #fff2f3;
+  --ij-light-red-12: #fff7f7;
+  --ij-dark-red-1: #402929;
+  --ij-dark-red-3: #5e3838;
+  --ij-dark-red-5: #9c4e4e;
   --ij-dark-red-6: #db5c5c;
 
   --ij-light-purple-4: #834df0;
@@ -656,7 +676,7 @@
   --color-info: var(--ij-dark-blue-8);            /* #548AF7 */
   --color-success: var(--ij-dark-green-6);        /* #57965C */
   --color-warning: var(--ij-dark-yellow-7);       /* #F2C55C */
-  --color-error: var(--ij-dark-red-7);            /* #DB5C5C */
+  --color-error: var(--ij-dark-red-6);            /* #DB5C5C */
 
   /* JBUI.CurrentTheme.Banner 深色背景与描边 */
   --surface-banner-info: var(--ij-dark-blue-1);       /* #25324D (Banner.infoBackground) */
@@ -9173,6 +9193,249 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
   font-size: 11.5px;
 }
 
+/* NX80_V16_HARMONY_EXCLUSIVE_CSS */
+.nx-diff-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+}
+.nx-diff-row > span {
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+.nx-diff-row > div {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  flex-wrap: wrap !important;
+}
+.nx-api-lock-anchor {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.nx-api-lock-chip {
+  color: var(--color-success) !important;
+  border-color: color-mix(in srgb, var(--color-success) 38%, var(--line)) !important;
+  background: color-mix(in srgb, var(--color-success) 8%, var(--nx-s2, var(--surface-card))) !important;
+  font-weight: 600 !important;
+  white-space: nowrap;
+}
+.nx-api-lock-pop {
+  width: 268px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.nx-api-lock-pop[hidden] { display: none !important; }
+.nx-api-lock-pop__title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.nx-api-lock-pop__item {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  line-height: 1.45;
+  padding-left: 8px;
+  border-left: 2px solid color-mix(in srgb, var(--color-success) 55%, var(--line));
+}
+@container nxcomp (max-width: 520px) {
+  .nx-api-lock-text { display: none; }
+}
+.nx-proof-card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 11px;
+  background: var(--nx-s2, var(--surface-card));
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 2px;
+}
+.nx-proof-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--text-primary);
+}
+.nx-proof-card__sub {
+  font-size: 10.5px;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+.nx-proof-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.nx-proof-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: 7px;
+  font-size: 11px;
+  line-height: 1.25;
+  border: 1px solid var(--line);
+  background: var(--nx-s3, var(--surface-editor));
+  color: var(--text-primary);
+}
+.nx-proof-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  background: var(--color-success);
+}
+.nx-proof-pill[data-state="warn"] {
+  border-color: color-mix(in srgb, var(--color-error) 44%, var(--line));
+  background: color-mix(in srgb, var(--color-error) 9%, var(--nx-s2, var(--surface-card)));
+}
+.nx-proof-pill[data-state="warn"] .nx-proof-dot {
+  background: var(--color-error);
+}
+.nx-proof-pill[data-state="ok"] {
+  border-color: color-mix(in srgb, var(--color-success) 34%, var(--line));
+}
+.nx-sim-task-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-link);
+  background: color-mix(in srgb, var(--text-link) 11%, transparent);
+  border: 1px solid color-mix(in srgb, var(--text-link) 28%, transparent);
+  margin-left: 6px;
+  white-space: nowrap;
+}
+.nx-dual-bar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.nx-dual-bar__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.nx-yiduo-panel {
+  grid-column: 1 / -1;
+  border: 1px solid color-mix(in srgb, var(--text-link) 32%, var(--line));
+  border-radius: 10px;
+  background: var(--nx-s2, var(--surface-card));
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.nx-yiduo-panel[hidden] { display: none !important; }
+.nx-yiduo-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--text-primary);
+}
+.nx-yiduo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.nx-yiduo-box {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 9px;
+  background: var(--nx-s3, var(--surface-editor));
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+.nx-yiduo-box strong {
+  color: var(--text-primary);
+  font-size: 11.5px;
+}
+.nx-yiduo-compare-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  background: var(--nx-s2, var(--surface-card));
+  border: 1px solid var(--line);
+  font-size: 10.5px;
+}
+.nx-yiduo-compare-row--warn {
+  border-color: color-mix(in srgb, var(--color-error) 42%, var(--line));
+  background: color-mix(in srgb, var(--color-error) 8%, var(--nx-s2, var(--surface-card)));
+  color: var(--text-primary);
+}
+.nx-release-card {
+  margin-top: 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: var(--nx-s2, var(--surface-card));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.nx-release-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-primary);
+}
+.nx-release-sign-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.nx-release-hint {
+  font-size: 11px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+.nx-release-reject-box {
+  border: 1px solid color-mix(in srgb, var(--color-error) 40%, var(--line));
+  background: color-mix(in srgb, var(--color-error) 8%, var(--nx-s2, var(--surface-card)));
+  border-radius: 8px;
+  padding: 7px 9px;
+  font-size: 11px;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.nx-release-reject-box[hidden] { display: none !important; }
+
+
 </style>
 </head>
 <body>
@@ -9572,6 +9835,15 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
             <button type="button" class="de-chip nx-composer-chip" id="btn-composer-branch" data-branch-trigger aria-expanded="false" aria-haspopup="menu" title="切换 Git 分支"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-工具栏-ic-ide-git"/></svg><span class="nx-composer-chip__branch" id="composer-branch-label">feat/cart-checkout ▾</span></button>
           </div>
           <button type="button" class="de-chip nx-composer-chip" id="btn-composer-diff" title="查看工作区 Diff 变更"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-diff"/></svg><span class="nx-diff-stat"><span class="add">+24</span> <span class="del">-8</span></span></button>
+          <div class="nx-api-lock-anchor">
+            <button type="button" class="de-chip nx-composer-chip nx-api-lock-chip" id="btn-api-lock" aria-expanded="false" aria-haspopup="dialog" title="API 版本红线锁：防擅改版本与淘汰语法"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-工具栏-ic-ide-codelineter"/></svg><span class="nx-api-lock-text">API 22 · V2</span></button>
+            <div class="nx-menu nx-menu--up nx-api-lock-pop" id="api-lock-popover" role="dialog" aria-label="API 版本红线锁说明" hidden>
+              <div class="nx-api-lock-pop__title"><span>API 版本红线锁已启用</span><span class="de-tag de-tag--success">Stage · V2</span></div>
+              <div class="nx-api-lock-pop__item">已锁定 API 22 · Stage 模型 · 状态管理 V2</div>
+              <div class="nx-api-lock-pop__item">严禁 AI 擅改 build-profile.json5 版本号</div>
+              <div class="nx-api-lock-pop__item">实时拦截 FA 模型 / @ohos.router 淘汰语法</div>
+            </div>
+          </div>
           <button type="button" class="de-chip nx-composer-chip" id="btn-composer-term" title="打开 / 收起终端"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-工具栏-ic-ide-terminal"/></svg><span class="nx-term-chip-text">终端</span></button>
           <div class="nx-hero-chips" aria-label="推荐快捷起点">
             <button type="button" class="de-chip" data-quick-session="s2"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-工具栏-ic-ide-gallery"/></svg><span>设计稿转ArkTS</span></button>
@@ -9787,7 +10059,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
           </div>
           <div class="nx-dual-devices" id="device-dual-stage" hidden>
             <div class="nx-dual-card">
-              <div class="nx-dual-card__head"><strong>Mate 70 Pro · 直板</strong><span class="de-tag de-tag--success">Pass</span></div>
+              <div class="nx-dual-card__head"><span><strong>Mate 70 Pro · 直板</strong><span class="nx-sim-task-tag">feat/cart · 购物车适配</span></span><span class="de-tag de-tag--success">Pass</span></div>
               <div class="nx-dual-screen">
                 <div style="display:flex;justify-content:space-between;color:var(--text-tertiary)"><span>19:52</span><span>安全区正常</span></div>
                 <div><strong>‹ 确认订单</strong> · ¥4,579</div>
@@ -9795,7 +10067,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
               </div>
             </div>
             <div class="nx-dual-card">
-              <div class="nx-dual-card__head"><strong>Mate X6 · 折叠展开态</strong><span class="de-tag de-tag--danger" id="dual-x6-tag">遮挡 12vp</span></div>
+              <div class="nx-dual-card__head"><span><strong>Mate X6 · 折叠展开态</strong><span class="nx-sim-task-tag">feat/cart · 购物车适配</span></span><span class="de-tag de-tag--danger" id="dual-x6-tag">遮挡 12vp</span></div>
               <div class="nx-dual-screen">
                 <div style="display:flex;justify-content:space-between;color:var(--text-tertiary)"><span>19:52</span><span>三级页</span></div>
                 <div><strong>‹ 确认订单</strong> · ¥4,579</div>
@@ -9803,7 +10075,35 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
                 <div class="nx-dual-warn" id="dual-x6-warn">底部遮挡 12vp · CartFooter:L44</div>
               </div>
             </div>
-            <div class="nx-dual-bar"><span>点击上方 Hot Reload 即可实时验证 Mate X6 修复后保持三级页状态</span><button type="button" class="de-button de-button--secondary de-button--s" id="btn-dual-reset">重置遮挡态复演</button></div>
+            <div class="nx-dual-bar">
+              <span>已按分支与会话命名模拟器，避免并发混淆</span>
+              <div class="nx-dual-bar__actions">
+                <button type="button" class="de-button de-button--secondary de-button--s" id="btn-dual-compare" aria-pressed="false">一多/设计稿比对</button>
+                <button type="button" class="de-button de-button--secondary de-button--s" id="btn-dual-reset">重置遮挡态复演</button>
+              </div>
+            </div>
+            <div class="nx-yiduo-panel" id="yiduo-compare-panel" hidden>
+              <div class="nx-yiduo-panel__head">
+                <strong>一多防假拉伸健康度与跨端参考稿比对</strong>
+                <span class="de-tag de-tag--brand">SM ⇄ MD 断点检核</span>
+              </div>
+              <div class="nx-yiduo-grid">
+                <div class="nx-yiduo-box">
+                  <strong>一多断点栅格校验</strong>
+                  <div class="nx-yiduo-compare-row"><span>SM 直板 -> MD 折叠</span><span class="de-tag de-tag--success">双列重构</span></div>
+                  <div class="nx-yiduo-compare-row nx-yiduo-compare-row--warn"><span>底部安全区避让</span><span>冲突待修</span></div>
+                  <div class="nx-yiduo-compare-row nx-yiduo-compare-row--warn"><span>按钮语义色值</span><span>偏差 #2563</span></div>
+                </div>
+                <div class="nx-yiduo-box">
+                  <strong>Figma / iOS 参考图叠底比对</strong>
+                  <div class="nx-yiduo-compare-row"><span>卡片圆角与内边距</span><span class="de-tag de-tag--success">一致</span></div>
+                  <div class="nx-yiduo-compare-row nx-yiduo-compare-row--warn"><span>底栏高度差 12vp</span><span>Mate X6</span></div>
+                  <div style="display:flex;justify-content:flex-end;margin-top:2px">
+                    <button type="button" class="de-button de-button--primary de-button--s" id="btn-yiduo-add-queue">偏差一键加入批注队列</button>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
           <div class="nx-inspector-grid">
             <div class="nx-sim-stage">
@@ -10402,6 +10702,28 @@ I  Ability: foldStatus expanded</pre>
             <button type="button" class="de-button de-button--primary de-button--s" id="btn-ext-fix-ai">回传 AI 一键修复</button>
             <button type="button" class="de-button de-button--secondary de-button--s" id="btn-pane-create-ext">+ 生成新工具面板</button>
           </div>
+          <div class="nx-release-card" id="release-delivery-card">
+            <div class="nx-release-card__head">
+              <strong>上架交付闭环 · 免跳网页与手改配置</strong>
+              <span class="de-tag de-tag--brand" id="sign-env-badge">当前：Debug</span>
+            </div>
+            <div class="nx-release-sign-row">
+              <span style="font-size:11.5px;color:var(--text-secondary)">签名环境</span>
+              <div class="de-segmented" role="group" aria-label="切换签名环境">
+                <button type="button" class="de-segmented__item" data-sign-env="debug" aria-selected="true">调试签名 Debug</button>
+                <button type="button" class="de-segmented__item" data-sign-env="release" aria-selected="false">正式上架 Release</button>
+              </div>
+            </div>
+            <div class="nx-release-hint" id="sign-env-hint">切换自动写入证书配置，免手改 build-profile.json5。</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" class="de-button de-button--secondary de-button--s" id="btn-agc-shots">一键采集三形态 AGC 截图</button>
+              <button type="button" class="de-button de-button--secondary de-button--s" id="btn-agc-reject">导入 AGC 驳回原因定位源码</button>
+            </div>
+            <div class="nx-release-reject-box" id="agc-reject-box" hidden>
+              <span>驳回译文：应用图标圆角不符合审核规范（media/app_icon.png）</span>
+              <button type="button" class="nx-inline-link" id="btn-agc-jump-src">定位资源</button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -10794,7 +11116,8 @@ cindy@deveco Healthy_life % </pre>
         '<details class="de-unit-thinking"><summary>' + svgIcon('hm-ic-ide-arrow', 'de-svg-icon de-svg-icon--s de-unit-thinking__arrow') + '<span class="de-unit-thinking__summary">Deep Thinking · 已读取 HDesign 2.0 间距约束与折展态避让规范 (12s)</span></summary><div class="de-unit-thinking__body">仅修改 CartFooter 内部安全区避让逻辑，保持现有价格计算与订单回调接口不变，避免全量重写破坏已有测试。</div></details>',
         '<div class="nx-template-card"><div class="nx-template-card__head"><span>为 AI 设计的边界勾选（确定上下文）</span><span class="de-tag de-tag--brand">无需打字补充</span></div><div class="de-chip-row"><button type="button" class="de-chip nx-tpl-chip" aria-pressed="true">仅增量改 CartFooter</button><button type="button" class="de-chip nx-tpl-chip" aria-pressed="true">白名单 Hot Reload 生效</button><button type="button" class="de-chip nx-tpl-chip" aria-pressed="true">追加三形态后台验证</button><button type="button" class="de-chip nx-tpl-chip" aria-pressed="false">跳过历史依赖升级</button></div></div>',
         '<div class="de-unit-prose"><p>已完成初版重构并保留原数据结构，仅局部调整了 <a class="de-file-link" data-jump-tab="pane-code" data-jump-line="44">CartFooter.ets:44</a> 的按钮宽度与底部安全区。</p><p>你可以在右侧代码区点击任意行加批注，或在 <strong>设备与验证 · 轻量 Inspector</strong> 选中组件发给我做增量微调。</p></div>',
-        '<div class="nx-diff-row"><span><strong>1 个文件待确认</strong> · <span class="de-diff-changes"><span class="de-diff-changes__add">+4</span> <span class="de-diff-changes__del">-2</span></span></span><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="nx-inline-btn" data-checkpoint-revert="s1" title="无损回退至本轮修改前快照">' + svgIcon('nu-general-undo') + ' 回退到此轮前</button><button type="button" class="de-button de-button--secondary de-button--s" id="btn-diff-reject">拒绝</button><button type="button" class="de-button de-button--primary de-button--s" id="btn-diff-accept">接纳改动</button></div></div>',
+        '<div class="nx-diff-row"><span><strong>1 个文件待确认</strong> · <span class="de-diff-changes"><span class="de-diff-changes__add">+4</span> <span class="de-diff-changes__del">-2</span></span></span><div><button type="button" class="nx-inline-btn" data-checkpoint-revert="s1" title="无损回退至本轮修改前快照">' + svgIcon('nu-general-undo') + ' 回退到此轮前</button><button type="button" class="de-button de-button--secondary de-button--s" id="btn-diff-reject">拒绝</button><button type="button" class="de-button de-button--primary de-button--s" id="btn-diff-accept">接纳改动</button></div></div>',
+        '<div class="nx-proof-card" id="proof-card-s1"><div class="nx-proof-card__head"><strong>端侧实证卡 · 底座真实回填</strong><span class="nx-proof-card__sub">防 AI 口头虚报</span></div><div class="nx-proof-grid"><div class="nx-proof-pill" data-state="ok"><span class="nx-proof-dot"></span><span>API 22 规范合规：通过</span></div><div class="nx-proof-pill" data-state="ok"><span class="nx-proof-dot"></span><span>Hvigor 真实编译：通过</span></div><div class="nx-proof-pill" data-state="warn" id="proof-device-pill"><span class="nx-proof-dot"></span><span id="proof-device-text">折叠屏实跑验证：1 处遮挡待修</span></div><div class="nx-proof-pill" data-state="ok"><span class="nx-proof-dot"></span><span>改动边界：未越出勾选文件</span></div></div></div>',
         '<div class="de-next-actions"><button type="button" class="de-next-action" data-switch-tab="pane-device" data-switch-sub="inspector">打开投屏 &amp; Inspector</button><button type="button" class="de-next-action" data-switch-tab="pane-device" data-switch-sub="verify">查看三形态并行验证</button><button type="button" class="de-next-action" data-switch-tab="pane-perf" data-switch-sub="build">检查构建耗时</button></div>'
       ].join('')
     },
@@ -14573,6 +14896,136 @@ cindy@deveco Healthy_life % </pre>
     syncRailIdleState();
     renderUnifiedAnnotQueue();
     updateFloatSummaryState();
+  })();
+
+  /* NX80_V16_HARMONY_EXCLUSIVE_JS */
+  (function initNx80V16HarmonyExclusive() {
+    // 1. API 版本红线锁弹窗交互
+    var btnApiLock = document.getElementById('btn-api-lock');
+    var apiLockPop = document.getElementById('api-lock-popover');
+    if (btnApiLock && apiLockPop) {
+      btnApiLock.addEventListener('click', function(e){
+        e.stopPropagation();
+        var open = apiLockPop.hidden;
+        apiLockPop.hidden = !open;
+        btnApiLock.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      document.addEventListener('click', function(e){
+        if (!apiLockPop.hidden && !apiLockPop.contains(e.target) && e.target !== btnApiLock) {
+          apiLockPop.hidden = true;
+          btnApiLock.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+
+    // 2. 端侧实证卡：热更新完成动态变绿
+    function updateProofDeviceState(fixed) {
+      var pill = document.getElementById('proof-device-pill');
+      var txt = document.getElementById('proof-device-text');
+      if (!pill || !txt) return;
+      pill.setAttribute('data-state', fixed ? 'ok' : 'warn');
+      txt.textContent = fixed ? '折叠屏热更通过 · 保持当前页' : '折叠屏实跑验证：1 处遮挡待修';
+    }
+    var btnHr = document.getElementById('btn-ui-hotreload');
+    if (btnHr) btnHr.addEventListener('click', function(){ updateProofDeviceState(true); });
+    var btnReset = document.getElementById('btn-dual-reset');
+    if (btnReset) btnReset.addEventListener('click', function(){ updateProofDeviceState(false); });
+
+    // 3. 一多防假拉伸 & 参考图叠底比对面板
+    var btnCompare = document.getElementById('btn-dual-compare');
+    var comparePanel = document.getElementById('yiduo-compare-panel');
+    function setCompareOpen(open) {
+      if (!comparePanel) return;
+      comparePanel.hidden = !open;
+      if (btnCompare) btnCompare.setAttribute('aria-pressed', open ? 'true' : 'false');
+    }
+    if (btnCompare) {
+      btnCompare.addEventListener('click', function(){
+        setCompareOpen(comparePanel ? comparePanel.hidden : false);
+      });
+    }
+    var btnYiduoQueue = document.getElementById('btn-yiduo-add-queue');
+    if (btnYiduoQueue) {
+      btnYiduoQueue.addEventListener('click', function(){
+        if (typeof window.pushUnifiedAnnot === 'function') {
+          window.pushUnifiedAnnot({ kind: 'ui', target: 'Mate X6 · 底栏比对', note: '修复 12vp 高度差与按钮语义色偏差 #2563' });
+        }
+        showToast('已将一多与参考图偏差加入输入区批注队列');
+      });
+    }
+
+    // 4. 上架交付闭环：签名切换 / 三形态截图 / AGC 驳回定位
+    var signBadge = document.getElementById('sign-env-badge');
+    var signHint = document.getElementById('sign-env-hint');
+    document.querySelectorAll('[data-sign-env]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var env = btn.getAttribute('data-sign-env');
+        document.querySelectorAll('[data-sign-env]').forEach(function(b){
+          b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+        });
+        if (signBadge) signBadge.textContent = env === 'release' ? '当前：Release' : '当前：Debug';
+        if (signHint) signHint.textContent = env === 'release'
+          ? '已切换为正式上架签名，自动校验发布证书与权限声明。'
+          : '切换自动写入证书配置，免手改 build-profile.json5。';
+        showToast(env === 'release' ? '已切换至正式上架签名（Release）' : '已切换至调试签名（Debug）');
+      });
+    });
+    var btnAgcShots = document.getElementById('btn-agc-shots');
+    if (btnAgcShots) {
+      btnAgcShots.addEventListener('click', function(){
+        showToast('已采集直板 / 折叠 / 三折叠 3 套 AGC 上架规格截图');
+      });
+    }
+    var btnAgcReject = document.getElementById('btn-agc-reject');
+    var rejectBox = document.getElementById('agc-reject-box');
+    if (btnAgcReject && rejectBox) {
+      btnAgcReject.addEventListener('click', function(){
+        rejectBox.hidden = false;
+        showToast('已导入 AGC 驳回记录并翻译为源码修复建议');
+      });
+    }
+    var btnAgcJump = document.getElementById('btn-agc-jump-src');
+    if (btnAgcJump) {
+      btnAgcJump.addEventListener('click', function(){
+        switchRightTab('pane-code');
+        showToast('已跳转定位至 resources/base/media/app_icon.png');
+      });
+    }
+
+    // 5. Deep links: ?session=s1, ?compare=1, ?hr=1, ?reject=1 (sync proof card!)
+    try {
+      var qsV16 = new URLSearchParams(window.location.search);
+      var reqSess = qsV16.get('session');
+      if (reqSess && sessions[reqSess]) {
+        var prevPane = lastRightPane;
+        loadSession(reqSess, { forcePane: false, silentToast: true });
+        if (qsV16.get('pane') === 'device' || qsV16.get('dual') === '1') {
+          switchRightTab('pane-device', qsV16.get('sub') || 'inspector');
+        } else if (qsV16.get('ext') === '1') {
+          if (typeof window.setCustomExtPinned === 'function') window.setCustomExtPinned(true);
+          switchRightTab('pane-custom-ext');
+        } else if (prevPane && qsV16.get('pane')) {
+          switchRightTab(qsV16.get('pane'), qsV16.get('sub') || undefined);
+        }
+      }
+      if (qsV16.get('dual') === '1' && typeof window.setDeviceDual === 'function') {
+        switchRightTab('pane-device', 'inspector');
+        window.setDeviceDual(true);
+      }
+      if (qsV16.get('compare') === '1') {
+        setCompareOpen(true);
+      }
+      if (qsV16.get('hr') === '1') {
+        updateProofDeviceState(true);
+      }
+      if (qsV16.get('sign') === 'release') {
+        var relBtn = document.querySelector('[data-sign-env="release"]');
+        if (relBtn) relBtn.click();
+      }
+      if (qsV16.get('reject') === '1' && rejectBox) {
+        rejectBox.hidden = false;
+      }
+    } catch (eV16) { console.error('V16 init error', eV16); }
   })();
 
 })();

@@ -202,7 +202,7 @@ description: 使用 DevEco 双设计系统（鸿蒙原生端 HarmonyOS NEXT HDes
 ```bash
 node design-system/scripts/verify-fidelity.js <你的页面路径.html>
 ```
-该脚本会自动拦截（25 项硬门禁）：
+该脚本会自动拦截（26 项硬门禁）：
 1. 未引入 `tokens/index.css` 或缺失 `data-system` / `data-theme` 声明；
 2. 误用 `Inter` 字体或引用了不存在的 `--*` CSS 变量；
 3. `.de-*` 组件上硬编码了私有 HEX 颜色，或误把鸿蒙 8 位 `AARRGGBB` 当 CSS 颜色；
@@ -226,6 +226,7 @@ node design-system/scripts/verify-fidelity.js <你的页面路径.html>
 21. **`.de-splitter` 1px 细线分割线规范拦截（Rule 23）**：`.de-splitter` / `.de-splitter--h` 视觉实线厚度必须 ≤ `2px`（推荐 `1px` 配 `::after` 7px 透明拖拽热区），禁止直接使用 `width: 4px` / `height: 4px` 实色粗灰条；
 22. **`.de-composer__ctx` 内置与工具条防折行拦截（Rule 24）**：使用 `.de-composer` 时上下文芯片栏（`.de-composer__ctx`）必须内置于输入框顶部，严禁在外部堆叠 `.nx-ctx-bar`，底部栏按单行不折行排布。
 23. **Session 相对时间禁秒与单层焦点框拦截（Rule 25）**：Session 列表（`.nx-sess-row__time` / `.de-nav__meta`）严禁出现 `\d+s` 读秒（须使用 7 档梯度：`now` / `Xm` / `Xh` / `Xd` / `MM/DD` / `YYYY/MM`）；`.de-composer__input:focus-visible` 严禁残留 `box-shadow` 引发双层蓝框；模型入口禁错用 `#hm-ic-ide-3d`。
+24. **`semantic.css` 未定义 Token 引用防复发拦截（Rule 80c）**：每次运行都会扫描 `tokens/semantic.css` 内所有无 fallback 的 `var(--*)` 引用，必须在 `tokens/foundation.css` 或 `tokens/semantic.css` 中真实定义（例如 `pc-mac dark` 的 `--color-error` 必须指向已定义的 `--ij-dark-red-6` `#db5c5c`，严禁引用不存在的 `--ij-dark-red-7` 导致错误色回退为普通文字色）。
 
 ### 第二步：浏览器实测与深浅双主题走查
 1. 在浏览器中打开页面，分别切换 `data-theme="dark"` 与 `data-theme="light"`（以及 `data-system="harmony"` 与 `data-system="pc-mac"`）。
@@ -328,6 +329,8 @@ node design-system/scripts/verify-fidelity.js <你的页面路径.html>
 9. **四栏响应式、时间去秒与单行 Tab 规范（[`references/layout-responsive-rules.md`](references/layout-responsive-rules.md)）**：
    - 精简 Sessions 侧栏默认 `248px`（拖拽下限 `180px`，`<216px` 隐藏时间，`<150px` 磁吸收起），`≤1199px` 右栏展开时左栏切浮层抽屉、`<960px` 左右互为互斥浮层；
    - 右栏收起时必须重置 `.nx-center` 内联 `flex` 并配合 `.nx-right-stripe { margin-left: auto; }`；代码区 Tab 必须单行配 `+N ▾` 溢出弹窗；Session 行尾时间严禁读秒（`\d+s`）；`.de-composer__input:focus-visible` 须 `box-shadow: none`。
+10. **共享 Token 色阶完整性（`pc-mac` 深浅色 `--ij-*` 引用）**：
+   - 修改 `tokens/semantic.css` 或 `tokens/foundation.css` 时，严禁引用未定义的底层 `--ij-*` 色阶（如历史缺陷 `pc-mac dark` 引用不存在的 `--ij-dark-red-7` 导致 `--color-error` 失效回退为文字色，现已修正为 `--ij-dark-red-6` 并补齐 20 个官方 JetBrains 色阶）；已由 `verify-fidelity.js` 的 `R80c` 自动守卫，无需在单个 demo 中写局部覆写兜底。
 
 ### 四步迭代式 Harness 闭环（每次交付必跑）
 ```text

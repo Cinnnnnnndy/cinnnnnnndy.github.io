@@ -354,6 +354,22 @@ window.DEVECO_CATALOG = {
           note: '默认打开「Immerse · 浸屿（星海破晓底）」。支持 [Code|IDE] 同窗切换、分级保活、受控双分屏与态势悬浮卡',
           thumb: { type: 'image', src: 'site/thumbs/39-next-ide-task-island.jpg?v=20261218a' },
         },
+        {
+          title: 'DevEco 8.0 当代版（Win / Mac · NewUI 平滑融合）',
+          subtitle: 'Contemporary Desktop Edition · 40px Topbar, 88%+ Viewport & 6 HarmonyOS-Exclusive AI Touchpoints',
+          desc: '基于 pc-mac 当代设计系统（IntelliJ NewUI）搭建的完整可交互演示：双端顶菜单分治（macOS 原生 / Windows 汉堡+Alt）、40px 单顶栏释出 88%+ 视野并可一键对照现网 76% 噪声态；编辑器原地 Alt+Enter API 22 版本守卫、Cmd+I 版本红线锁、ArkTS × 资源 × NAPI 跨语言预测；宽幅底抽屉 HiLog 历史崩溃栈与脱敏诊断包、C++ 断点切完整态；右轨合体预览 SM/MD/LG 防假拉伸与任务命名模拟器、4 轨性能泳道译补丁、验证与签名一键切换/AGC 驳回定位；原生 Cmd+K Commit 鸿蒙高风险置顶审阅与 Shift×2 三级无损路由。',
+          view: 'ready', date: '2026-12-19', href: 'demos/41-contemporary-ide-fusion/standalone.html',
+          links: [
+            { label: '浅色融合态', href: 'demos/41-contemporary-ide-fusion/standalone.html?theme=light&right=preview&run=1' },
+            { label: '深色融合态', href: 'demos/41-contemporary-ide-fusion/standalone.html?theme=dark&right=preview&run=1' },
+            { label: 'HiLog 脱敏诊断包', href: 'demos/41-contemporary-ide-fusion/standalone.html?theme=dark&drawer=hilog&right=ai' },
+            { label: 'Cmd+K 高风险提交', href: 'demos/41-contemporary-ide-fusion/standalone.html?theme=light&modal=commit' },
+            { label: '完整工作台态', href: 'demos/41-contemporary-ide-fusion/standalone.html?theme=dark&mode=full&drawer=lldb&right=ai' },
+          ],
+          tags: ['8.0', '当代版', 'IntelliJ NewUI', 'Win/Mac', '鸿蒙专属', 'Cmd+K 风险分级'],
+          note: 'strict pc-mac 设计系统（verify-fidelity.js 0 报错），含深色/浅色/高对比三套主题与双端菜单切换',
+          thumb: { type: 'image', src: 'site/thumbs/41-contemporary-ide-fusion.jpg?v=20261219a' },
+        },
       ],
     },
 

@@ -836,6 +836,36 @@ if (fs.existsSync(semanticPath)) {
       }
     }
   }
+
+  // R80c: semantic.css 内所有无 fallback 的 var(--*) 必须已在 foundation.css 或 semantic.css 中定义
+  const foundationPath = path.join(dsRoot, "tokens/foundation.css");
+  const tokenDefs = new Set();
+  const collectDefs = (cssText) => {
+    const clean = cssText.replace(/\/\*[\s\S]*?\*\//g, "");
+    const re = /(--[a-zA-Z0-9_-]+)\s*:/g;
+    let m;
+    while ((m = re.exec(clean)) !== null) tokenDefs.add(m[1]);
+  };
+  if (fs.existsSync(foundationPath)) collectDefs(fs.readFileSync(foundationPath, "utf8"));
+  collectDefs(semanticCss);
+  const cleanSemantic = semanticCss.replace(/\/\*[\s\S]*?\*\//g, "");
+  const varUseRe = /var\(\s*(--[a-zA-Z0-9_-]+)\s*(,)?/g;
+  const reportedUndef = new Set();
+  let vm;
+  while ((vm = varUseRe.exec(cleanSemantic)) !== null) {
+    const name = vm[1];
+    const hasFallback = Boolean(vm[2]);
+    if (!hasFallback && !tokenDefs.has(name) && !reportedUndef.has(name)) {
+      reportedUndef.add(name);
+      addFinding({
+        severity: "error",
+        ruleId: "R80c",
+        gotchaId: "semantic-undefined-token",
+        file: "tokens/semantic.css",
+        message: `semantic.css 引用了未定义且无 fallback 的变量 ${name}，请核对 foundation.css 色阶定义或修正引用`,
+      });
+    }
+  }
 }
 
 for (const rel of ide80Demos) {
