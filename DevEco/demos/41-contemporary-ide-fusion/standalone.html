@@ -5681,8 +5681,8 @@ button.de-tree__row {
 
   /* 右侧合并工作区面板（单槽位清晰聚焦） */
   .ct-right-pane {
-    width: 392px;
-    flex: 0 0 392px;
+    width: 416px;
+    flex: 0 0 416px;
     display: flex;
     flex-direction: column;
     background: var(--surface-sidebar);
@@ -6272,6 +6272,266 @@ button.de-tree__row {
   background: color-mix(in srgb, var(--color-info) 8%, var(--surface-editor));
   font-size: 11.5px;
 }
+/* === CT_V19_REALRATIO_HARNESS_CSS === */
+.ct-topbar-harness-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 4px;
+  border: 1px solid color-mix(in srgb, var(--color-success) 45%, var(--line));
+  background: color-mix(in srgb, var(--color-success) 12%, transparent);
+  color: var(--color-success);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ct-topbar-harness-btn:hover {
+  background: color-mix(in srgb, var(--color-success) 20%, transparent);
+}
+.ct-sim-canvas {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 10px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background-color: var(--surface-sidebar);
+  background-image: radial-gradient(color-mix(in srgb, var(--text-tertiary) 30%, transparent) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+.ct-sim-ruler {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 10.5px;
+  font-family: var(--font-mono);
+  color: var(--text-secondary);
+}
+.ct-hm-chip {
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 4px;
+  border: 1px solid var(--border-control);
+  background: var(--surface-editor);
+  color: var(--text-secondary);
+  font-size: 10.5px;
+  cursor: pointer;
+}
+.ct-hm-chip[aria-pressed="true"] {
+  border-color: var(--border-focus);
+  background: var(--surface-banner-info);
+  color: var(--text-primary);
+  font-weight: 500;
+}
+.ct-real-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 7px;
+  background: linear-gradient(155deg, #2b303a 0%, #161920 100%);
+  border: 1.5px solid rgb(255 255 255 / 16%);
+  box-shadow: 0 10px 26px rgb(0 0 0 / 24%);
+  box-sizing: border-box;
+  margin: 0 auto;
+  transition: width 200ms ease, height 200ms ease;
+}
+.ct-real-shell[data-bp="sm"] {
+  aspect-ratio: 9 / 19.4;
+  height: 392px;
+  width: auto;
+  max-width: 100%;
+  border-radius: 24px;
+}
+.ct-real-shell[data-bp="md"] {
+  aspect-ratio: 2240 / 2440;
+  width: min(338px, 100%);
+  height: auto;
+  border-radius: 18px;
+}
+.ct-real-shell[data-bp="lg"] {
+  aspect-ratio: 3184 / 2232;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+.ct-real-screen {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-window);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+.ct-real-shell[data-bp="md"] .ct-real-screen { border-radius: 12px; }
+.ct-real-shell[data-bp="lg"] .ct-real-screen { border-radius: 9px; }
+.ct-crease {
+  display: none;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-info) 18%, transparent), transparent);
+  border-left: 1px dashed color-mix(in srgb, var(--color-info) 45%, transparent);
+  border-right: 1px dashed color-mix(in srgb, var(--color-info) 45%, transparent);
+  pointer-events: none;
+  z-index: 4;
+}
+.ct-sim-canvas[data-guides="true"] .ct-real-shell[data-bp="md"] .ct-crease--1 { display: block; left: 50%; }
+.ct-sim-canvas[data-guides="true"] .ct-real-shell[data-bp="lg"] .ct-crease--1 { display: block; left: 33.33%; }
+.ct-sim-canvas[data-guides="true"] .ct-real-shell[data-bp="lg"] .ct-crease--2 { display: block; left: 66.66%; }
+.ct-real-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 10px 3px;
+  font-size: 9.5px;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.ct-real-pill {
+  height: 11px;
+  min-width: 38px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #101216;
+  color: #fff;
+  font-size: 8.5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.ct-real-pill__txt { display: none; white-space: nowrap; }
+.ct-sim-canvas[data-livewin="true"] .ct-real-pill {
+  height: 17px;
+  padding: 0 7px;
+  background: #3574f0;
+}
+.ct-sim-canvas[data-livewin="true"] .ct-real-pill__txt { display: inline; }
+.ct-real-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 5px 8px 4px;
+  overflow: hidden;
+}
+.ct-real-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 5px;
+  flex: 1 1 auto;
+  align-content: start;
+}
+.ct-real-shell[data-bp="md"] .ct-real-grid { grid-template-columns: 1fr 1fr; }
+.ct-real-shell[data-bp="lg"] .ct-real-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ct-real-item {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface-editor);
+  padding: 6px 7px;
+  font-size: 10.5px;
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ct-real-item--extra { display: none; }
+.ct-real-shell[data-bp="md"] .ct-real-item--extra,
+.ct-real-shell[data-bp="lg"] .ct-real-item--extra { display: flex; }
+.ct-real-shell[data-bp="md"] .ct-real-item--extra { grid-column: 1 / -1; }
+.ct-real-cta {
+  margin-top: auto;
+  width: 100%;
+  text-align: left;
+  border: 1.5px dashed var(--color-error);
+  border-radius: 6px;
+  padding: 6px 8px;
+  background: repeating-linear-gradient(
+    -45deg,
+    rgb(219 92 92 / 18%),
+    rgb(219 92 92 / 18%) 5px,
+    rgb(219 92 92 / 8%) 5px,
+    rgb(219 92 92 / 8%) 10px
+  );
+  color: var(--text-primary);
+  font-size: 10.5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  cursor: pointer;
+}
+.ct-real-cta[data-fixed="true"] {
+  border-style: solid;
+  border-color: var(--color-success);
+  background: color-mix(in srgb, var(--color-success) 12%, transparent);
+}
+.ct-real-gesture {
+  width: 60px;
+  height: 3px;
+  border-radius: 99px;
+  background: var(--text-tertiary);
+  opacity: 0.55;
+  margin: 3px auto 3px;
+  flex: none;
+}
+.ct-harness-tabs {
+  display: flex;
+  gap: 10px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--line);
+}
+.ct-htab {
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12px;
+  padding: 8px 2px;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+.ct-htab[aria-selected="true"] {
+  color: var(--text-primary);
+  border-bottom-color: var(--color-info);
+  font-weight: 600;
+}
+.ct-hloop {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.ct-hloop__step {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface-editor);
+  padding: 6px 7px;
+  font-size: 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ct-hswitch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+}
+.ct-hswitch-row:last-child { border-bottom: 0; }
+.ct-modal__body [hidden] { display: none !important; }
 </style>
 </head>
 <body>
@@ -6345,7 +6605,7 @@ button.de-tree__row {
       <button type="button" class="ct-os-menu-btn" data-os-menu="Help">Help</button>
     </div>
     <div class="ct-os-menubar__right">
-      <span class="de-tag de-tag--success">API 22 · V2 锁定</span>
+      <button type="button" class="ct-topbar-harness-btn" id="btn-os-harness" title="打开工程 Spec 与 Harness 治理中心">Spec · Harness (1 待同步)</button>
       <span class="ct-subtext" id="os-menubar-hint">macOS 保留顶菜单 · 100% 可点不置灰</span>
     </div>
   </div>
@@ -6557,6 +6817,7 @@ button.de-tree__row {
           <div class="ct-left-row"><strong>Device Box 多形态池</strong><span class="ct-left-row__sub">3 台设备在线</span></div>
           <div class="ct-left-row"><strong>ArkTS LSP 索引</strong><span class="ct-left-row__sub">API 22 · V2 就绪</span></div>
           <button type="button" class="de-button de-button--secondary de-button--s" id="btn-left-pop-db" style="margin-top:4px"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#nu-general-externallink"/></svg><span>跳出 Device Box</span></button>
+          <button type="button" class="de-button de-button--secondary de-button--s" id="btn-left-open-harness" style="margin-top:2px">Spec 与 Harness 治理</button>
         </div>
       </aside>
 
@@ -6728,6 +6989,66 @@ button.de-tree__row {
   </section>
 
   <!-- 原生 Cmd/Ctrl+K Commit 弹窗（鸿蒙高风险分级置顶 + 规范摘要 + 3 秒预审） -->
+  <!-- 工程 Spec 与 Harness 治理弹窗（IntelliJ NewUI r=8px） -->
+  <div class="ct-backdrop" id="harness-backdrop" hidden role="dialog" aria-modal="true" aria-label="工程 Spec 与 Harness 治理中心">
+    <div class="ct-modal" style="max-width:680px">
+      <div class="ct-modal__head">
+        <strong>工程 Spec 与 Harness 治理中心 · Healthy_life</strong>
+        <button type="button" class="ct-ed-chip" id="btn-ct-harness-close">关闭 Esc</button>
+      </div>
+      <div class="ct-harness-tabs" role="tablist" aria-label="Spec 与 Harness 模块">
+        <button type="button" class="ct-htab" role="tab" data-ct-htab="spec" aria-selected="true">工程 Spec (.deveco/SPEC.md)</button>
+        <button type="button" class="ct-htab" role="tab" data-ct-htab="harness" aria-selected="false">Harness 约束与 CI 门禁</button>
+        <button type="button" class="ct-htab" role="tab" data-ct-htab="memory" aria-selected="false">经验沉淀与保鲜</button>
+      </div>
+      <div class="ct-modal__body" style="gap:8px">
+        <div id="ct-hpanel-spec" style="display:flex;flex-direction:column;gap:8px">
+          <div class="ct-card" id="ct-spec-drift-card">
+            <div class="ct-card__head"><strong id="ct-spec-drift-title">Spec 漂移告警：CartFooter.ets 已改写，SPEC.md §3.2 待同步</strong><span class="de-tag de-tag--warning" id="ct-spec-drift-tag">1 待同步</span></div>
+            <div class="ct-subtext">建议将折叠展开态底栏 SafeArea 契约同步回写至仓内 SPEC.md，防止 AI 依据旧规范误改。</div>
+            <div style="display:flex;justify-content:flex-end">
+              <button type="button" class="de-button de-button--primary de-button--s" id="btn-ct-spec-sync">一键同步更新 Spec</button>
+            </div>
+          </div>
+          <div class="ct-card">
+            <div class="ct-card__head"><strong>§1 · 平台基准 / §2 · 一多栅格 / §3.2 · 底栏安全区</strong><span class="de-tag de-tag--success">已挂载</span></div>
+            <div class="ct-subtext">API 22 · Stage · V2；SM (404×869 vp) / MD (688×750 vp) / LG (980×686 vp) 全断点禁硬编码 paddingBottom。</div>
+          </div>
+        </div>
+        <div id="ct-hpanel-harness" hidden style="display:flex;flex-direction:column;gap:8px">
+          <div class="ct-card">
+            <div class="ct-card__head"><strong>4 环自动反馈闭环（本地 + Linux 无头 CI 同源）</strong><span class="de-tag de-tag--success">已启用</span></div>
+            <div class="ct-hloop">
+              <div class="ct-hloop__step"><strong style="color:var(--color-info)">01</strong><span>读 Spec/锁版本</span></div>
+              <div class="ct-hloop__step"><strong style="color:var(--color-info)">02</strong><span>Hvigor 编译门禁</span></div>
+              <div class="ct-hloop__step"><strong style="color:var(--color-info)">03</strong><span>三形态安全区验</span></div>
+              <div class="ct-hloop__step"><strong style="color:var(--color-info)">04</strong><span>失败回传 AI 修</span></div>
+            </div>
+          </div>
+          <div class="ct-card">
+            <div class="ct-hswitch-row"><span><strong>API 22 版本红线锁</strong>（拦停擅自降级 5.0）</span><input type="checkbox" class="de-switch" role="switch" checked aria-label="API 22 版本红线锁"></div>
+            <div class="ct-hswitch-row"><span><strong>淘汰 API 实时拦停 Hook</strong>（@ohos.router / FA）</span><input type="checkbox" class="de-switch" role="switch" checked aria-label="淘汰 API 拦停"></div>
+            <div class="ct-hswitch-row"><span><strong>Cmd+K 提交前自动跑鸿蒙高风险预检</strong></span><input type="checkbox" class="de-switch" role="switch" checked aria-label="提交前预检"></div>
+          </div>
+          <div style="display:flex;justify-content:flex-end">
+            <button type="button" class="de-button de-button--primary de-button--s" id="btn-ct-export-ci">导出 AGENTS.md / Linux 无头门禁包</button>
+          </div>
+        </div>
+        <div id="ct-hpanel-memory" hidden style="display:flex;flex-direction:column;gap:8px">
+          <div class="ct-card">
+            <div class="ct-card__head"><strong>待沉淀经验：折叠展开态底部避让 12vp</strong><span class="de-tag de-tag--brand" id="ct-mem-tag">可固化</span></div>
+            <div class="ct-subtext">来自本次 Mate X6 实测：生成底栏组件时默认声明 expandSafeArea 并保留三级页状态。</div>
+            <div style="display:flex;justify-content:flex-end"><button type="button" class="de-button de-button--primary de-button--s" id="btn-ct-mem-promote">写入 Harness 规则库</button></div>
+          </div>
+          <div class="ct-card">
+            <div class="ct-card__head"><strong id="ct-stale-title">规则保鲜：1 条 API 12 旧路由规范待升级</strong><span class="de-tag de-tag--warning" id="ct-stale-tag">待升级</span></div>
+            <div style="display:flex;justify-content:flex-end"><button type="button" class="de-button de-button--secondary de-button--s" id="btn-ct-mem-upgrade">一键升级至 API 22</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="ct-backdrop" id="commit-backdrop" hidden role="dialog" aria-modal="true" aria-label="原生 Commit 面板">
     <div class="de-dialog ct-commit-dialog">
       <header class="de-dialog__header" style="justify-content:space-between">
@@ -6856,6 +7177,8 @@ button.de-tree__row {
     nesStep: 0,
     sdkLockedWarn: false,
     bp: 'md',
+    simGuides: true,
+    simLivewin: false,
     signEnv: 'debug',
     historyLoaded: false,
     perfApplied: false,
@@ -7252,40 +7575,62 @@ button.de-tree__row {
         renderRight();
       });
     } else if (state.activeRight === 'preview') {
-      rightTitle.textContent = '预览与真机（三窗合体）';
+      rightTitle.textContent = '预览与真机（真比例 · 三窗合体）';
+      var bpMeta = {
+        sm: { txt: '404×869 vp · SM · 直板', yiduo: '单列竖排', dev: 'Mate 70 Pro' },
+        md: { txt: '688×750 vp · MD · 折叠', yiduo: '双列重构（非拉伸）', dev: 'Mate X6' },
+        lg: { txt: '980×686 vp · LG · 三折', yiduo: '三栏自适应', dev: 'Mate XT' }
+      }[state.bp] || { txt: '688×750 vp · MD', yiduo: '双列重构', dev: 'Mate X6' };
       rightBody.innerHTML =
         '<div class="ct-db-bar" id="ct-db-sync-bar"' + (state.deviceBoxPopped ? '' : ' hidden') + '>' +
           '<span>已跳出独立 Device Box 窗口 · feat/cart-checkout 同步中</span>' +
           '<button type="button" class="ct-ed-chip" id="btn-ct-db-recall">召回</button>' +
         '</div>' +
         '<div class="ct-card">' +
-          '<div class="ct-card__head"><span>断点快切 · 一多防假拉伸</span><button type="button" class="ct-ed-chip" id="btn-ct-pop-db"><svg class="de-svg-icon" aria-hidden="true" style="width:12px;height:12px"><use href="#nu-general-externallink"/></svg><span>跳出 Device Box</span></button></div>' +
+          '<div class="ct-card__head"><span>' + bpMeta.dev + ' · ' + bpMeta.yiduo + '</span><button type="button" class="ct-ed-chip" id="btn-ct-pop-db"><svg class="de-svg-icon" aria-hidden="true" style="width:12px;height:12px"><use href="#nu-general-externallink"/></svg><span>跳出 Device Box</span></button></div>' +
           '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px">' +
             '<div class="de-segmented" role="group" aria-label="一多断点快切">' +
               '<button type="button" class="de-segmented__item" data-bp-opt="sm" aria-selected="' + (state.bp === 'sm') + '">SM</button>' +
               '<button type="button" class="de-segmented__item" data-bp-opt="md" aria-selected="' + (state.bp === 'md') + '">MD</button>' +
               '<button type="button" class="de-segmented__item" data-bp-opt="lg" aria-selected="' + (state.bp === 'lg') + '">LG</button>' +
             '</div>' +
-            '<span class="de-tag de-tag--brand">feat/cart · 购物车适配</span>' +
+            '<span class="de-tag de-tag--brand">feat/cart · 三级页保活</span>' +
           '</div>' +
-          '<div class="ct-device-frame" data-bp="' + state.bp + '">' +
-            '<div class="ct-device-status"><span>19:52</span><span>Mate X6 · 确认订单（三级页）</span></div>' +
-            '<div class="ct-device-grid">' +
-              '<div class="ct-device-box"><strong>收货地址</strong><div class="ct-subtext">南山区高新南一道</div></div>' +
-              '<div class="ct-device-box"><strong>商品清单</strong><div class="ct-subtext">MatePad Pro 13.2</div></div>' +
-              (state.bp === 'lg' ? '<div class="ct-device-box"><strong>优惠明细</strong><div class="ct-subtext">已减 ¥120</div></div>' : '') +
+          '<div class="ct-sim-canvas" data-guides="' + (state.simGuides ? 'true' : 'false') + '" data-livewin="' + (state.simLivewin ? 'true' : 'false') + '">' +
+            '<div class="ct-sim-ruler">' +
+              '<span>' + bpMeta.txt + '</span>' +
+              '<div style="display:inline-flex;gap:4px">' +
+                '<button type="button" class="ct-hm-chip" id="btn-ct-guides" aria-pressed="' + (state.simGuides ? 'true' : 'false') + '">安全区/折痕</button>' +
+                '<button type="button" class="ct-hm-chip" id="btn-ct-livewin" aria-pressed="' + (state.simLivewin ? 'true' : 'false') + '">实况窗</button>' +
+              '</div>' +
             '</div>' +
-            '<button type="button" class="ct-device-cta" id="btn-cta-pick" data-fixed="' + (state.safeAreaFixed ? 'true' : 'false') + '">' +
-              '<span><strong>' + (state.safeAreaFixed ? '安全区已避让（保留三级页）' : '底部遮挡告警 · 点击定位 L44') + '</strong></span>' +
-              '<span class="de-tag ' + (state.safeAreaFixed ? 'de-tag--success' : 'de-tag--danger') + '">去结算</span>' +
-            '</button>' +
+            '<div class="ct-real-shell" data-bp="' + state.bp + '">' +
+              '<div class="ct-real-screen">' +
+                '<span class="ct-crease ct-crease--1" aria-hidden="true"></span>' +
+                '<span class="ct-crease ct-crease--2" aria-hidden="true"></span>' +
+                '<div class="ct-real-top"><span>19:52</span><span class="ct-real-pill"><span class="ct-real-pill__txt">顺丰次晨达 · 配送中</span></span><span>5G · 92%</span></div>' +
+                '<div class="ct-real-body">' +
+                  '<div style="display:flex;justify-content:space-between;font-size:11px;font-weight:600"><span>‹ 确认订单</span><span class="ct-subtext">三级页</span></div>' +
+                  '<div class="ct-real-grid">' +
+                    '<div class="ct-real-item"><strong>林同学 · 138****6021</strong><span class="ct-subtext">南山区高新南一道</span></div>' +
+                    '<div class="ct-real-item"><strong>MatePad Pro 13.2"</strong><span class="ct-subtext">¥4,699 · FreeClip -¥120</span></div>' +
+                    '<div class="ct-real-item ct-real-item--extra"><strong>顺丰次晨达 · 免邮</strong><span class="ct-subtext">一多自适应优惠明细</span></div>' +
+                  '</div>' +
+                  '<button type="button" class="ct-real-cta" id="btn-cta-pick" data-fixed="' + (state.safeAreaFixed ? 'true' : 'false') + '">' +
+                    '<span><strong>' + (state.safeAreaFixed ? 'SafeArea 已避让 34vp' : '遮挡 12vp · 点此定位 L44') + '</strong></span>' +
+                    '<span class="de-tag ' + (state.safeAreaFixed ? 'de-tag--success' : 'de-tag--danger') + '">¥4,579 去结算</span>' +
+                  '</button>' +
+                '</div>' +
+                '<div class="ct-real-gesture" aria-hidden="true"></div>' +
+              '</div>' +
+            '</div>' +
           '</div>' +
-          '<div class="ct-subtext">无需启动多台重模拟器即可完成 SM/MD/LG 一多走查；点击顶栏「Apply Changes 热重载」可就地消除遮挡并保持当前测试页。</div>' +
-        '</div>' +
-        '<div class="ct-card">' +
-          '<div class="ct-card__head"><span>三窗合体说明</span><span class="de-tag">槽位 4</span></div>' +
-          '<div class="ct-subtext">Previewer、真机投屏与 Inspector 拾取合并于同一视口；在 Shift×2 检索任意旧名均可 1 秒直达。</div>' +
+          '<div class="ct-subtext">严格按真实硬件宽高比呈现 SM/MD/LG 三态；点顶栏「Apply Changes 热重载」可就地消除遮挡且保持三级页状态。</div>' +
         '</div>';
+      var btnCtGuides = document.getElementById('btn-ct-guides');
+      if (btnCtGuides) btnCtGuides.addEventListener('click', function () { state.simGuides = !state.simGuides; renderRight(); });
+      var btnCtLw = document.getElementById('btn-ct-livewin');
+      if (btnCtLw) btnCtLw.addEventListener('click', function () { state.simLivewin = !state.simLivewin; renderRight(); });
       var btnPopDb = document.getElementById('btn-ct-pop-db');
       if (btnPopDb) btnPopDb.addEventListener('click', launchCtDeviceBox);
       var btnRecallDb = document.getElementById('btn-ct-db-recall');
@@ -7623,6 +7968,7 @@ button.de-tree__row {
       e.preventDefault(); state.activeDrawer = 'hilog'; renderDrawer();
     } else if (e.key === 'Escape') {
       if (!searchBackdrop.hidden) searchBackdrop.hidden = true;
+      else if (harnessBackdrop && !harnessBackdrop.hidden) harnessBackdrop.hidden = true;
       else if (!commitBackdrop.hidden) commitBackdrop.hidden = true;
       else if (!pluginDrawer.hidden) pluginDrawer.hidden = true;
       else if (!winMenuPop.hidden) winMenuPop.hidden = true;
@@ -7682,6 +8028,53 @@ button.de-tree__row {
   if (qs.get('run') === '1') setRunning(true);
   if (qs.get('right')) state.activeRight = qs.get('right');
   if (qs.get('drawer') && qs.get('drawer') !== 'none') state.activeDrawer = qs.get('drawer');
+  /* 工程 Spec 与 Harness 治理弹窗 */
+  var harnessBackdrop = document.getElementById('harness-backdrop');
+  function openCtHarness(tab) {
+    if (!harnessBackdrop) return;
+    harnessBackdrop.hidden = false;
+    var target = tab || 'spec';
+    document.querySelectorAll('[data-ct-htab]').forEach(function (b) {
+      b.setAttribute('aria-selected', b.getAttribute('data-ct-htab') === target ? 'true' : 'false');
+    });
+    ['spec', 'harness', 'memory'].forEach(function (k) {
+      var p = document.getElementById('ct-hpanel-' + k);
+      if (p) p.hidden = (k !== target);
+    });
+  }
+  var btnOsHarness = document.getElementById('btn-os-harness');
+  if (btnOsHarness) btnOsHarness.addEventListener('click', function () { openCtHarness('spec'); });
+  var btnLeftHarness = document.getElementById('btn-left-open-harness');
+  if (btnLeftHarness) btnLeftHarness.addEventListener('click', function () { openCtHarness('spec'); });
+  var btnCtHarnessClose = document.getElementById('btn-ct-harness-close');
+  if (btnCtHarnessClose) btnCtHarnessClose.addEventListener('click', function () { harnessBackdrop.hidden = true; });
+  document.querySelectorAll('[data-ct-htab]').forEach(function (b) {
+    b.addEventListener('click', function () { openCtHarness(b.getAttribute('data-ct-htab')); });
+  });
+  var btnCtSync = document.getElementById('btn-ct-spec-sync');
+  if (btnCtSync) btnCtSync.addEventListener('click', function () {
+    document.getElementById('ct-spec-drift-title').textContent = '工程 Spec 已与代码 100% 同步';
+    var t = document.getElementById('ct-spec-drift-tag'); t.className = 'de-tag de-tag--success'; t.textContent = '已对齐';
+    btnCtSync.disabled = true; btnCtSync.textContent = '已同步';
+    if (btnOsHarness) btnOsHarness.textContent = 'Spec · Harness (已对齐)';
+    toast('已同步更新 .deveco/SPEC.md §3.2');
+  });
+  var btnCtCi = document.getElementById('btn-ct-export-ci');
+  if (btnCtCi) btnCtCi.addEventListener('click', function () { toast('已导出 AGENTS.md 与 Linux 无头门禁包'); });
+  var btnCtMem = document.getElementById('btn-ct-mem-promote');
+  if (btnCtMem) btnCtMem.addEventListener('click', function () {
+    var t = document.getElementById('ct-mem-tag'); t.className = 'de-tag de-tag--success'; t.textContent = '已固化';
+    btnCtMem.disabled = true; btnCtMem.textContent = '已写入规则库';
+    toast('已将折叠屏避让经验写入 Harness 规则库');
+  });
+  var btnCtUp = document.getElementById('btn-ct-mem-upgrade');
+  if (btnCtUp) btnCtUp.addEventListener('click', function () {
+    document.getElementById('ct-stale-title').textContent = '规则保鲜完成：已升级为 Navigation (API 22)';
+    var t = document.getElementById('ct-stale-tag'); t.className = 'de-tag de-tag--success'; t.textContent = '最新';
+    btnCtUp.disabled = true; btnCtUp.textContent = '已升级';
+    toast('已升级过期路由规范至 API 22');
+  });
+  if (qs.get('modal') === 'harness') openCtHarness(qs.get('htab') || 'spec');
   if (qs.get('modal') === 'commit') commitBackdrop.hidden = false;
   if (qs.get('modal') === 'search') { searchBackdrop.hidden = false; renderSearchList(''); }
   if (qs.get('modal') === 'inline') { state.editorFloat = 'inline'; state.sdkLockedWarn = true; state.activeFile = 'build-profile.json5'; }
