@@ -11386,6 +11386,20 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
   max-width: 214px;
 }
 
+
+/* v18b: wide two-column governance page */
+.nx-subpage__inner { max-width: 1320px !important; }
+.nx-subpage .nx-harness-panel:not([hidden]) {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+.nx-subpage .nx-harness-panel > .nx-hcard:first-child { grid-column: 1 / -1; }
+.nx-subpage .nx-harness-panel > div:last-child:not(.nx-hcard) { grid-column: 1 / -1; }
+.nx-subpage .nx-hloop { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.nx-subpage .nx-hcard { font-size: 13px; }
+
 </style>
 </head>
 <body>
@@ -17739,8 +17753,8 @@ cindy@deveco Healthy_life % </pre>
     var btnFromLock = document.getElementById('btn-open-harness-from-lock');
     var sideHarnessBadge = document.getElementById('side-harness-badge');
 
+    window.nxSwitchHarnessTab = switchHarnessTab;
     function switchHarnessTab(tab) {
-      window.nxSwitchHarnessTab = switchHarnessTab;
       document.querySelectorAll('[data-htab]').forEach(function(b){
         b.setAttribute('aria-selected', b.getAttribute('data-htab') === tab ? 'true' : 'false');
       });
