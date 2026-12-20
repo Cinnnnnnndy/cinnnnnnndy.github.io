@@ -33,7 +33,7 @@
    `python3 site/tools/thumb.py <slug>` 出缩略图；然后在这里把对应条目的 view 改成 'ready'、补 href 与 thumb。
    ===================================================================== */
 window.DEVECO_CATALOG = {
-  updated: '2026-12-19',
+  updated: '2026-12-20',
   title: '鸿蒙开发工具体验',
   lede: '围绕 DevEco Studio / DevEco Code / DevEco CLI 的体验设计：29 条创新点各一个可点的界面稿 demo（其中 9 条是新一轮规划重点），全部按鸿蒙电脑版蓝本与 AI Coding / 多 Agent 场景重做；加上设计系统、分析与汇报材料。全部是本地静态文件，双击即开。',
 
@@ -305,21 +305,21 @@ window.DEVECO_CATALOG = {
       section: 'release',
       title: '8.0',
       icon: 'i-cat-window',
-      note: '规划和框架在同一类，各是一张卡片。第一张是体验策略与材质研究，第二张是线网 vs 8.0 结构与立体分层演进分析，第三张是五个视觉方向（鸿蒙原生），第四张是当代版（Win / Mac · NewUI 平滑融合）。',
+      note: '规划和框架在同一类，各是一张卡片。前三张分别是体验策略与材质研究、线网 vs 8.0 结构与立体分层演进分析、竞品「1+4+1」深度分析报告（含实图证据/演进实证/钩子图/Q&A/实拍剧本），第四张是五个视觉方向（鸿蒙原生），第五张是当代版（Win / Mac · NewUI 平滑融合）。',
       items: [
         {
           title: 'AI 产品整体体验策略、视觉材质风格与设计系统门户',
           subtitle: 'Experience Strategy, Materiality, Typography, Workbench Layouts & Design System Hub',
-          desc: '系统梳理 2025–2026 年 6 大视觉材质流派与前沿科技品牌审美，实拍拆解 Claude、Codex、Antigravity、Grok Build、DeepSeek Harness 与 WorkBuddy 的情绪板、背景框景、品牌哲学、端内工具字体阶梯及 6 大工作台版式骨架优劣，附 Canvas 动效实验室、6 篇 HCI 情感化论文原句、Craft Bar 1/6–6/6 微距标尺与 L0–L4 体验中枢落地路线。',
-          view: 'doc', date: '2026-12-09', href: 'analysis/ai-experience-system-report/index.html',
+          desc: '系统梳理 2025–2026 年 6 大视觉材质流派与前沿科技品牌审美，实拍拆解 Claude、Codex、Antigravity、Grok Build、DeepSeek Harness 与 WorkBuddy 的情绪板、背景框景、品牌哲学、端内工具字体阶梯及 6 大工作台版式骨架优劣，附 Canvas 动效实验室、6 篇 HCI 情感化论文原句、Craft Bar 1/6–6/6 微距标尺与 L0–L4 体验中枢落地路线；新增竞品「1+4+1」交互机制实证（27 组截图 × 机制拆解 × 8.0 落点）与本周末 Demo 39/41 双端高保真落地更新。',
+          view: 'doc', date: '2026-12-20', href: 'analysis/ai-experience-system-report/index.html',
           links: [
             { label: '竞品情绪板', href: 'analysis/ai-experience-system-report/index.html#competitors' },
-            { label: '字体与工作台骨架', href: 'analysis/ai-experience-system-report/index.html#typography' },
-            { label: '动效实验室', href: 'analysis/ai-experience-system-report/index.html#motion-lab' },
+            { label: '1+4+1 机制实证', href: 'analysis/ai-experience-system-report/index.html#competitor-141' },
+            { label: '周末双端落地', href: 'analysis/ai-experience-system-report/index.html#weekend-update' },
             { label: 'Craft 标尺 1/6–6/6', href: 'analysis/ai-experience-system-report/index.html#craft' },
           ],
           tags: ['8.0', '视觉材质', '工作台骨架', '字体排布', 'Craft Bar', '设计系统'],
-          note: '含 13 张官网/前沿科技实拍、18 张端内/符号切片、交互字阶标尺与 3 组 Canvas 实验',
+          note: '含 13 张官网/前沿科技实拍、18 张端内/符号切片、27 组竞品机制实证截图与 8 张 Demo 39/41 周末验收截屏',
           thumb: { type: 'image', src: 'site/thumbs/ai-experience-system-report.jpg' },
         },
         {
@@ -337,6 +337,23 @@ window.DEVECO_CATALOG = {
           tags: ['8.0', '竞品分析', '1+4+1实拍', '传统5家IDE', '线网对比', 'L1-L3落点'],
           note: '含 27 张竞品高清实拍（点击放大）、10 处内核触点、8 项超越竞品创新与双端直达链接',
           thumb: { type: 'image', src: 'site/thumbs/deveco-80-architecture-evolution.jpg?v=20261212b' },
+        },
+        {
+          title: 'DevEco 8.0 竞品「1+4+1」深度分析报告：IDE 演进、四项体验洞察与高层 Q&A',
+          subtitle: 'Competitor Analysis 1+4+1 · IDE Evolution, UX Insights, Multica, Hook Map & Playbook',
+          desc: '整合 8 款主研参考工具（Cursor、Trae、Qoder、ZCode、Codex、Claude Code、Grok Build、WorkBuddy）+ Multica 前瞻备用 + Xcode 27 平台对照的完整图文证据底稿：每观点配真实界面截图与机制拆解、4 家完整底座 IDE 公开版本演进实证（含 Qoder 停用独立 Quest 窗反证）、SVG 钩子链路图、结构评审、8 道产品高层追问防御库与 18 张精准实拍交互剧本。',
+          view: 'doc', date: '2026-12-20', href: 'analysis/deveco-80-competitor-analysis/index.html',
+          links: [
+            { label: 'N02 IDE 演进', href: 'analysis/deveco-80-competitor-analysis/index.html#sec-n02' },
+            { label: 'N03A–D 四项洞察', href: 'analysis/deveco-80-competitor-analysis/index.html#sec-n03a' },
+            { label: 'Multica 前瞻', href: 'analysis/deveco-80-competitor-analysis/index.html#sec-n19' },
+            { label: '钩子映射与对照', href: 'analysis/deveco-80-competitor-analysis/index.html#sec-hooks' },
+            { label: '结构评审与 Q&A', href: 'analysis/deveco-80-competitor-analysis/index.html#sec-review-qa' },
+            { label: '18 图实拍剧本', href: 'analysis/deveco-80-competitor-analysis/index.html#sec-playbook' },
+          ],
+          tags: ['8.0', '竞品分析', '1+4+1', 'IDE演进', 'Multica', 'Q&A防御', '实拍剧本'],
+          note: '含 27 张唯一实拍高清图（35 处图文引用，点击放大）、公开 Changelog 节点与本地进度勾选',
+          thumb: { type: 'image', src: 'site/thumbs/deveco-80-competitor-analysis.jpg?v=20261220' },
         },
         {
           title: 'DevEco Next-Gen IDE · 五个视觉方向',
@@ -448,6 +465,23 @@ window.DEVECO_CATALOG = {
       icon: 'i-cat-chart',
       note: '同类产品怎么做、行业往哪走：对照 Claude Code、Codex、Cursor、Xcode 等，落到 DevEco 的建议。',
       items: [
+        {
+          title: 'DevEco 8.0 竞品「1+4+1」深度分析报告：IDE 演进、四项体验洞察与高层 Q&A',
+          subtitle: 'Competitor Analysis 1+4+1 · IDE Evolution, UX Insights, Multica, Hook Map & Playbook',
+          desc: '整合 8 款主研参考工具（Cursor、Trae、Qoder、ZCode、Codex、Claude Code、Grok Build、WorkBuddy）+ Multica 前瞻备用 + Xcode 27 平台对照的完整图文证据底稿：每观点配真实界面截图与机制拆解、4 家完整底座 IDE 公开版本演进实证（含 Qoder 停用独立 Quest 窗反证）、SVG 钩子链路图、结构评审、8 道产品高层追问防御库与 18 张精准实拍交互剧本。',
+          view: 'doc', date: '2026-12-20', href: 'analysis/deveco-80-competitor-analysis/index.html',
+          links: [
+            { label: 'N02 IDE 演进', href: 'analysis/deveco-80-competitor-analysis/index.html#sec-n02' },
+            { label: 'N03A–D 四项洞察', href: 'analysis/deveco-80-competitor-analysis/index.html#sec-n03a' },
+            { label: 'Multica 前瞻', href: 'analysis/deveco-80-competitor-analysis/index.html#sec-n19' },
+            { label: '钩子映射与对照', href: 'analysis/deveco-80-competitor-analysis/index.html#sec-hooks' },
+            { label: '结构评审与 Q&A', href: 'analysis/deveco-80-competitor-analysis/index.html#sec-review-qa' },
+            { label: '18 图实拍剧本', href: 'analysis/deveco-80-competitor-analysis/index.html#sec-playbook' },
+          ],
+          tags: ['8.0', '竞品分析', '1+4+1', 'IDE演进', 'Multica', 'Q&A防御', '实拍剧本'],
+          note: '含 27 张唯一实拍高清图（35 处图文引用，点击放大）、公开 Changelog 节点与本地进度勾选',
+          thumb: { type: 'image', src: 'site/thumbs/deveco-80-competitor-analysis.jpg?v=20261220' },
+        },
         {
           title: '端侧模型调试：对标 Apple Core AI Debugger', subtitle: 'On-device Model Debugging · Core AI Debugger',
           desc: '闫浩 11-25 布置：参考 Core AI Debugger，面向鸿蒙 IDE 做新特性，考虑屏蔽底座、面向 Agent。比对按算子做；调试对象换成应用能力（三层：模型比对 / 能力追踪 / Agent 原生）。并入 11-30 关于 DevEco Code 分工与小艺底层模型的 findings。',
