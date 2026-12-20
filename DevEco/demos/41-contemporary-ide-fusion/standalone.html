@@ -6921,6 +6921,74 @@ button.de-tree__row {
   border-bottom: 1px solid var(--line);
 }
 .ct-s3-row:last-child { border-bottom: 0; }
+
+/* === CT_V18_REAL_DEVICE_RATIO === */
+.ct-real-shell {
+  padding: 6px !important;
+  background: linear-gradient(155deg, #343944 0%, #171a20 38%, #0e1014 78%, #262b34 100%) !important;
+  border: 1.5px solid rgb(255 255 255 / 16%) !important;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 28%), 0 10px 26px rgb(0 0 0 / 28%) !important;
+  flex: none;
+}
+.ct-real-shell[data-bp="sm"] { aspect-ratio: 1260 / 2720; height: 356px !important; width: auto !important; border-radius: 24px !important; }
+.ct-real-shell[data-bp="purax"] { aspect-ratio: 1320 / 2120; height: 344px !important; width: auto !important; border-radius: 20px !important; }
+.ct-real-shell[data-bp="md"] { aspect-ratio: 2240 / 2440; height: 326px !important; width: auto !important; max-width: 100% !important; border-radius: 18px !important; }
+.ct-real-shell[data-bp="lg"] { aspect-ratio: 3184 / 2232; width: 100% !important; height: auto !important; border-radius: 14px !important; }
+.ct-real-shell[data-bp="pad"] { aspect-ratio: 3 / 2; width: 100% !important; height: auto !important; border-radius: 14px !important; }
+.ct-real-shell[data-bp="pc"] { aspect-ratio: 3 / 2; width: 100% !important; height: auto !important; border-radius: 10px !important; padding: 15px 5px 5px !important; }
+.ct-real-shell[data-bp="pc"]::before { content: "Healthy_life · HarmonyOS PC"; position: absolute; top: 3px; left: 8px; font-size: 8px; font-family: var(--font-mono); color: rgb(255 255 255 / 62%); }
+.ct-real-shell[data-bp="watch"] { aspect-ratio: 1 / 1; height: 220px !important; width: auto !important; border-radius: 50% !important; padding: 8px !important; }
+.ct-real-shell[data-bp="watch"] .ct-real-screen { border-radius: 50% !important; }
+.ct-real-screen { flex: 1 1 auto !important; width: 100% !important; height: 100% !important; min-height: 0 !important; border: 0 !important; background: #f3f5f8 !important; }
+[data-theme="dark"] .ct-real-screen { background: #16191f !important; }
+.ct-ratio-chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 1.5px 6px; border-radius: 5px;
+  border: 1px solid color-mix(in srgb, var(--color-info) 30%, var(--line));
+  background: color-mix(in srgb, var(--color-info) 10%, var(--surface-card));
+  font-family: var(--font-mono); font-size: 9.5px; color: var(--text-secondary); white-space: nowrap;
+}
+.ct-ratio-chip b { color: var(--color-info); font-weight: 700; }
+.ct-dev-row { display: flex; align-items: center; gap: 6px; }
+.ct-dev-select {
+  flex: 1 1 auto; min-width: 0; height: 26px; padding: 0 7px; border-radius: 6px;
+  border: 1px solid var(--line); background: var(--surface-field); color: var(--text-primary);
+  font-size: 11px; font-family: inherit;
+}
+.ct-hm-card {
+  border-radius: 8px !important; padding: 5px 6px !important;
+  background: #ffffff !important; border: 1px solid rgb(15 23 42 / 7%) !important;
+  display: flex; flex-direction: column; gap: 3px; text-align: left;
+  cursor: pointer; font-size: 9.5px; color: #181c22;
+}
+[data-theme="dark"] .ct-hm-card { background: #20242c !important; border-color: rgb(255 255 255 / 9%) !important; color: #e8ecf2; }
+.ct-hm-card[data-picked="true"] { outline: 1.5px solid #3574f0 !important; outline-offset: -1px; }
+.ct-hm-pin { color: #3574f0; font-weight: 700; font-size: 9px; margin-right: 3px; }
+.ct-hm-ship { font-size: 8.5px; color: #0d7a47; }
+[data-theme="dark"] .ct-hm-ship { color: #52c990; }
+.ct-hm-item { display: flex; align-items: center; gap: 5px; }
+.ct-hm-th { width: 18px; height: 18px; border-radius: 4px; flex: none; }
+.ct-hm-th--1 { background: linear-gradient(135deg, #273347, #6d89ba); }
+.ct-hm-th--2 { background: linear-gradient(135deg, #3c3f4a, #b8bfce); }
+.ct-hm-extra { display: none; }
+.ct-real-shell[data-bp="md"] .ct-hm-extra,
+.ct-real-shell[data-bp="lg"] .ct-hm-extra,
+.ct-real-shell[data-bp="pad"] .ct-hm-extra,
+.ct-real-shell[data-bp="pc"] .ct-hm-extra { display: flex; }
+.ct-real-shell[data-bp="md"] .ct-hm-extra,
+.ct-real-shell[data-bp="pad"] .ct-hm-extra { grid-column: 1 / -1; }
+.ct-real-shell[data-bp="pad"] .ct-real-grid { grid-template-columns: 1fr 1fr; }
+.ct-real-shell[data-bp="pc"] .ct-real-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ct-hm-watch { display: none; }
+.ct-real-shell[data-bp="watch"] .ct-real-top,
+.ct-real-shell[data-bp="watch"] .ct-real-body,
+.ct-real-shell[data-bp="watch"] .ct-real-gesture { display: none !important; }
+.ct-real-shell[data-bp="watch"] .ct-hm-watch {
+  display: flex; flex: 1 1 auto; flex-direction: column; align-items: center; justify-content: center;
+  gap: 4px; text-align: center; background: radial-gradient(circle at 50% 25%, rgb(53 116 240 / 28%), #0b0e14 70%); color: #fff;
+}
+.ct-real-shell[data-bp="watch"] .ct-hm-watch strong { font-size: 24px; }
+
 </style>
 </head>
 <body>
@@ -8334,11 +8402,23 @@ button.de-tree__row {
       });
     } else if (state.activeRight === 'preview') {
       rightTitle.textContent = '预览与真机';
-      var bpMeta = {
-        sm: { txt: '404×869 vp · SM · 直板', yiduo: 'SM 单列', dev: 'Mate 70 Pro' },
-        md: { txt: '688×750 vp · MD · 折叠', yiduo: 'MD 双列', dev: 'Mate X6' },
-        lg: { txt: '980×686 vp · LG · 三折', yiduo: 'LG 三栏', dev: 'Mate XT' }
-      }[state.bp] || { txt: '688×750 vp · MD', yiduo: 'MD 双列', dev: 'Mate X6' };
+      var CT_SPECS = {
+        sm:    { name: 'Mate 70 Pro', kind: '直板', ratio: '9:19.5', vp: '404×869', px: '1260×2720', bp: 'SM', yiduo: 'SM 单列' },
+        md:    { name: 'Mate X6', kind: '折叠', ratio: '10.1:11', vp: '688×750', px: '2240×2440', bp: 'MD', yiduo: 'MD 双列' },
+        lg:    { name: 'Mate XT', kind: '三折', ratio: '10:7', vp: '980×686', px: '3184×2232', bp: 'LG', yiduo: 'LG 三栏' },
+        purax: { name: 'Pura X', kind: '阔折', ratio: '10:16', vp: '476×762', px: '1320×2120', bp: 'SM', yiduo: 'SM 阔屏' },
+        pad:   { name: 'MatePad Pro 13.2"', kind: '平板', ratio: '3:2', vp: '1440×960', px: '2880×1920', bp: 'XL', yiduo: 'XL 分栏' },
+        pc:    { name: 'MateBook Pro', kind: '电脑', ratio: '3:2', vp: '1560×1040', px: '3120×2080', bp: 'XL', yiduo: 'XL 桌面窗' },
+        watch: { name: 'WATCH GT 5 Pro', kind: '圆表', ratio: '1:1', vp: '233×233', px: '466×466', bp: 'XS', yiduo: 'XS 穿戴' }
+      };
+      if (!state.devQueue) state.devQueue = ['sm', 'md', 'lg'];
+      var spCur = CT_SPECS[state.bp] || CT_SPECS.md;
+      var bpMeta = { txt: spCur.vp + ' vp · ' + spCur.px + ' · ' + spCur.bp, yiduo: spCur.yiduo, dev: spCur.name, ratio: spCur.ratio };
+      var optsHtml = state.devQueue.map(function (k) {
+        var sp = CT_SPECS[k];
+        return '<option value="' + k + '"' + (state.bp === k ? ' selected' : '') + '>' + sp.name + ' · ' + sp.ratio + ' · ' + sp.vp + 'vp (' + sp.bp + ')</option>';
+      }).join('');
+      var availKeys = Object.keys(CT_SPECS).filter(function (k) { return state.devQueue.indexOf(k) === -1; });
       var NODE_INFO = {
         top: { name: 'AddressCard', path: 'CheckoutPage › GridRow › AddressCard', props: 'padding 10vp · radius 6vp', safe: '不适用', file: 'CheckoutPage.ets', ln: 18 },
         goods: { name: 'GoodsCard', path: 'CheckoutPage › GridRow › GoodsCard', props: 'columns 2 (MD) · gap 6vp', safe: '折痕避让通过', file: 'CartModel.ets', ln: 12 },
@@ -8358,17 +8438,13 @@ button.de-tree__row {
             '</div>' +
             '<button type="button" class="ct-ed-chip" id="btn-ct-pop-db"><svg class="de-svg-icon" aria-hidden="true" style="width:12px;height:12px"><use href="#nu-general-externallink"/></svg><span>Device Box</span></button>' +
           '</div>' +
-          '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px">' +
-            '<div class="de-segmented" role="group" aria-label="一多断点快切">' +
-              '<button type="button" class="de-segmented__item" data-bp-opt="sm" aria-selected="' + (state.bp === 'sm') + '">SM</button>' +
-              '<button type="button" class="de-segmented__item" data-bp-opt="md" aria-selected="' + (state.bp === 'md') + '">MD</button>' +
-              '<button type="button" class="de-segmented__item" data-bp-opt="lg" aria-selected="' + (state.bp === 'lg') + '">LG</button>' +
-            '</div>' +
-            '<span class="de-tag de-tag--brand">' + bpMeta.dev + ' · ' + bpMeta.yiduo + '</span>' +
+          '<div class="ct-dev-row">' +
+            '<select class="ct-dev-select" id="ct-dev-select" aria-label="切换预览设备">' + optsHtml + '</select>' +
+            '<button type="button" class="ct-ed-chip" id="btn-ct-add-dev"' + (availKeys.length ? '' : ' disabled') + '>+ 添加</button>' +
           '</div>' +
           '<div class="ct-sim-canvas" data-guides="' + (state.simGuides ? 'true' : 'false') + '" data-livewin="' + (state.simLivewin ? 'true' : 'false') + '">' +
             '<div class="ct-sim-ruler">' +
-              '<span>' + bpMeta.txt + '</span>' +
+              '<span style="display:inline-flex;align-items:center;gap:5px;min-width:0;overflow:hidden"><span class="ct-ratio-chip"><b>' + bpMeta.ratio + '</b><span>' + bpMeta.yiduo + '</span></span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + bpMeta.txt + '</span></span>' +
               '<div style="display:inline-flex;gap:4px">' +
                 '<button type="button" class="ct-hm-chip" id="btn-ct-guides" aria-pressed="' + (state.simGuides ? 'true' : 'false') + '">安全区/折痕</button>' +
                 '<button type="button" class="ct-hm-chip" id="btn-ct-overlay" aria-pressed="' + (state.overlayOn ? 'true' : 'false') + '">参考稿比对</button>' +
@@ -8387,15 +8463,16 @@ button.de-tree__row {
                 '<div class="ct-real-body">' +
                   '<div style="display:flex;justify-content:space-between;font-size:11px;font-weight:600"><span>‹ 确认订单</span><span class="ct-subtext">三级页</span></div>' +
                   '<div class="ct-real-grid">' +
-                    '<div class="ct-real-item" data-pick-node="top" data-picked="' + (state.pickedNode === 'top') + '"><strong>林同学 · 138****6021</strong><span class="ct-subtext">南山区高新南一道</span></div>' +
-                    '<div class="ct-real-item" data-pick-node="goods" data-picked="' + (state.pickedNode === 'goods') + '"><strong>MatePad Pro 13.2"</strong><span class="ct-subtext">¥4,699 · FreeClip -¥120</span></div>' +
-                    '<div class="ct-real-item ct-real-item--extra"><strong>顺丰次晨达 · 免邮</strong><span class="ct-subtext">一多自适应优惠明细</span></div>' +
+                    '<div class="ct-hm-card" data-pick-node="top" data-picked="' + (state.pickedNode === 'top') + '"><div><span class="ct-hm-pin">默认</span><strong>林同学</strong> <span class="ct-subtext">138****6021</span></div><span class="ct-subtext">深圳市南山区高新南一道华为研发中心</span><span class="ct-hm-ship">顺丰次晨达 · 明天 12:00 前送达</span></div>' +
+                    '<div class="ct-hm-card" data-pick-node="goods" data-picked="' + (state.pickedNode === 'goods') + '"><div class="ct-hm-item"><span class="ct-hm-th ct-hm-th--1"></span><div style="flex:1;min-width:0"><strong>MatePad Pro 13.2"</strong><div class="ct-subtext">柔光版 · ¥4,699 ×1</div></div></div><div class="ct-hm-item"><span class="ct-hm-th ct-hm-th--2"></span><div style="flex:1;min-width:0"><strong>FreeClip 耳夹耳机</strong><div class="ct-subtext">立减 -¥120 · ¥1,299</div></div></div></div>' +
+                    '<div class="ct-hm-card ct-hm-extra"><div style="display:flex;justify-content:space-between"><span>支付方式</span><strong>Huawei Pay · 招行</strong></div><div style="display:flex;justify-content:space-between"><span>鸿蒙礼遇券</span><span style="color:#e84026;font-weight:600">-¥1,299</span></div></div>' +
                   '</div>' +
                   '<button type="button" class="ct-real-cta" id="btn-cta-pick" data-fixed="' + (state.safeAreaFixed ? 'true' : 'false') + '">' +
                     '<span><strong>' + (state.safeAreaFixed ? 'SafeArea 已避让 34vp' : '遮挡 12vp · 点此定位 L31') + '</strong></span>' +
                     '<span class="de-tag ' + (state.safeAreaFixed ? 'de-tag--success' : 'de-tag--danger') + '">¥4,579 去结算</span>' +
                   '</button>' +
                 '</div>' +
+                '<div class="ct-hm-watch" aria-hidden="true"><span style="font-size:9px;color:#7db0ff">Huawei Pay</span><strong>¥4,579</strong><span style="font-size:9px;opacity:.7">确认订单 · 2 件</span><span style="margin-top:4px;padding:3px 10px;border-radius:999px;background:#3574f0;font-size:9px">双击支付</span></div>' +
                 '<div class="ct-real-gesture" aria-hidden="true"></div>' +
               '</div>' +
             '</div>' +
@@ -8438,8 +8515,16 @@ button.de-tree__row {
       if (btnPopDb) btnPopDb.addEventListener('click', launchCtDeviceBox);
       var btnRecallDb = document.getElementById('btn-ct-db-recall');
       if (btnRecallDb) btnRecallDb.addEventListener('click', function () { state.deviceBoxPopped = false; renderRight(); toast('已召回预览视图'); });
-      document.querySelectorAll('[data-bp-opt]').forEach(function (b) {
-        b.addEventListener('click', function () { state.bp = b.getAttribute('data-bp-opt'); renderRight(); });
+      var devSel = document.getElementById('ct-dev-select');
+      if (devSel) devSel.addEventListener('change', function () { state.bp = devSel.value; renderRight(); });
+      var btnAddDev = document.getElementById('btn-ct-add-dev');
+      if (btnAddDev) btnAddDev.addEventListener('click', function () {
+        if (!availKeys.length) return;
+        var nextKey = availKeys[0];
+        state.devQueue.push(nextKey);
+        state.bp = nextKey;
+        toast('已添加 ' + CT_SPECS[nextKey].name + '（比例 ' + CT_SPECS[nextKey].ratio + '）');
+        renderRight();
       });
       rightBody.querySelectorAll('[data-pick-node]').forEach(function (el) {
         el.addEventListener('click', function () { state.pickedNode = el.getAttribute('data-pick-node'); renderRight(); });
@@ -9145,6 +9230,22 @@ button.de-tree__row {
     }
   });
 
+  try {
+    var q41 = new URLSearchParams(window.location.search);
+    if (q41.get('theme') === 'dark' || q41.get('theme') === 'light') { document.getElementById('ct-root').setAttribute('data-theme', q41.get('theme')); }
+    if (q41.get('rview')) state.activeRight = q41.get('rview');
+    if (q41.get('bp')) {
+      var bpk = q41.get('bp');
+      if (!state.devQueue) state.devQueue = ['sm', 'md', 'lg'];
+      if (state.devQueue.indexOf(bpk) === -1) state.devQueue.push(bpk);
+      state.bp = bpk;
+    }
+    if (q41.get('overlay') === '1') state.overlayOn = true;
+    if (q41.get('drawer')) state.drawerTab = q41.get('drawer');
+    if (q41.get('mode') === 'full' && typeof applyMode === 'function') applyMode('full');
+    if (q41.get('commit') === '1') { var cm = document.getElementById('commit-modal'); if (cm) cm.hidden = false; }
+    if (q41.get('file')) state.activeFile = q41.get('file');
+  } catch (e41) {}
   syncFileTabs();
   renderEditor();
   renderDrawer();

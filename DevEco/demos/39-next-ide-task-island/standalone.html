@@ -10545,6 +10545,847 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
   color: var(--color-warning);
   font-weight: 600;
 }
+/* === NX80_V18_HIGH_FIDELITY_AND_SUBPAGE === */
+/* 1. Right-side in-workspace management pages (Spec & Harness / Automations) */
+.nx-center.is-subpage {
+  justify-content: flex-start !important;
+  overflow: hidden;
+}
+.nx-center.is-subpage::before,
+.nx-center.is-subpage .nx-dot-letters,
+.nx-center.is-subpage .nx-center__head,
+.nx-center.is-subpage .nx-center__welcome,
+.nx-center.is-subpage .nx-feed,
+.nx-center.is-subpage .nx-composer-wrap,
+.nx-center.is-subpage .nx-float-status,
+.nx-center.is-subpage .nx-project-home {
+  display: none !important;
+}
+.nx-subpage {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: transparent;
+}
+.nx-subpage[hidden] { display: none !important; }
+.nx-subpage__head {
+  flex: none;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 52px 14px 28px;
+  border-bottom: 1px solid var(--line);
+}
+.nx-subpage__title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.nx-subpage__sub {
+  margin-top: 4px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+.nx-subpage__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.nx-subpage__tabs {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0 28px;
+  border-bottom: 1px solid var(--line);
+}
+.nx-subpage__tabs .nx-htab {
+  padding: 11px 2px 10px;
+  font-size: 13.5px;
+}
+.nx-subpage__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 20px 28px 28px;
+}
+.nx-subpage__inner {
+  max-width: 980px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.nx-subpage__grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 1120px) {
+  .nx-subpage__grid2 { grid-template-columns: 1fr; }
+}
+.nx-subpage .nx-hcard {
+  padding: 14px 16px;
+  border-radius: 12px;
+  gap: 8px;
+  background: var(--nx-s2, var(--surface-card));
+}
+.nx-subpage .nx-hcard--warn {
+  background: color-mix(in srgb, var(--color-warning) 9%, var(--nx-s2, var(--surface-card)));
+}
+.nx-auto-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--nx-s2, var(--surface-card));
+}
+.nx-auto-row__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.nx-auto-row__meta {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.nx-auto-row__acts {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* 2. Device queue dropdown & dynamic add menu */
+.nx-vdev-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.nx-vdev {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.nx-vdev--compact {
+  flex: 0 1 auto;
+  max-width: 248px;
+}
+.nx-vdev-trigger {
+  width: 100%;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--nx-s2, var(--surface-card));
+  color: var(--text-primary);
+  font-size: 12px;
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.nx-vdev-trigger:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-focus);
+}
+.nx-vdev--compact .nx-vdev-trigger {
+  height: 28px;
+  padding: 0 8px;
+  font-size: 11.5px;
+  border-radius: 7px;
+  gap: 5px;
+}
+.nx-vdev-trigger__main {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nx-vdev-trigger__ratio {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--color-info) 12%, transparent);
+  color: var(--color-info);
+  flex: none;
+}
+.nx-vdev-trigger__vp {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-tertiary);
+  flex: none;
+}
+.nx-vdev--compact .nx-vdev-trigger__vp { display: none; }
+.nx-vdev-add {
+  flex: none;
+  height: 32px;
+  padding: 0 11px;
+  white-space: nowrap;
+}
+.nx-vdev-menu {
+  position: fixed;
+  z-index: 1200;
+  min-width: 310px;
+  max-width: 380px;
+  padding: 6px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--nx-s2, var(--surface-card));
+  box-shadow: 0 16px 40px rgb(0 0 0 / 22%);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.nx-vdev-menu[hidden] { display: none !important; }
+.nx-vdev-menu__head {
+  padding: 5px 8px 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nx-vdev-opt {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+.nx-vdev-opt:hover { background: var(--surface-hover); }
+.nx-vdev-opt[aria-selected="true"] {
+  background: color-mix(in srgb, var(--color-info) 12%, transparent);
+}
+.nx-vdev-opt__name {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.nx-vdev-opt__name strong {
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nx-vdev-opt__spec {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-tertiary);
+}
+.nx-vdev-opt__del {
+  border: 0;
+  background: transparent;
+  color: var(--text-tertiary);
+  font-size: 13px;
+  line-height: 1;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.nx-vdev-opt__del:hover {
+  background: color-mix(in srgb, var(--color-error) 16%, transparent);
+  color: var(--color-error);
+}
+.nx-vdev-menu__sep {
+  height: 1px;
+  background: var(--line);
+  margin: 4px 6px;
+}
+
+/* 3. Explicit screen ratio badge */
+.nx-ratio-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--color-info) 28%, var(--line));
+  background: color-mix(in srgb, var(--color-info) 9%, var(--nx-s2, var(--surface-card)));
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.nx-ratio-chip b {
+  color: var(--color-info);
+  font-weight: 700;
+}
+.nx-ratio-chip--s {
+  padding: 1px 5px;
+  font-size: 9.5px;
+  margin-left: 5px;
+}
+
+/* 4. Zero-chin hardware realistic bezel + side physical buttons + exact ratios */
+.nx-sim-device,
+.nx-real-device {
+  position: relative;
+  display: flex !important;
+  flex-direction: column !important;
+  padding: 7px !important;
+  box-sizing: border-box !important;
+  background: linear-gradient(155deg, #343944 0%, #171a20 38%, #0e1014 78%, #262b34 100%) !important;
+  border: 1.5px solid rgb(255 255 255 / 16%) !important;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 28%), 0 14px 30px rgb(15 23 42 / 24%) !important;
+  margin: 0 auto !important;
+  flex: none;
+}
+.nx-hw-key {
+  position: absolute;
+  right: -3.5px;
+  width: 2.5px;
+  border-radius: 0 2px 2px 0;
+  background: linear-gradient(180deg, #4b5260, #1f232a);
+  pointer-events: none;
+}
+.nx-hw-key--1 { top: 20%; height: 13%; }
+.nx-hw-key--2 { top: 37%; height: 8%; }
+.nx-hm-shell[data-form="watch"] .nx-hw-key--1 { top: 30%; height: 16%; right: -5px; width: 4px; border-radius: 0 3px 3px 0; }
+.nx-hm-shell[data-form="watch"] .nx-hw-key--2 { top: 53%; height: 11%; right: -4px; width: 3px; }
+.nx-hm-shell[data-form="pc"] .nx-hw-key,
+.nx-hm-shell[data-form="pad"] .nx-hw-key { display: none; }
+
+.nx-hm-shell[data-form="bar"] {
+  aspect-ratio: 1260 / 2720;
+  height: 418px !important;
+  width: auto !important;
+  max-width: 100% !important;
+  border-radius: 28px !important;
+}
+.nx-hm-shell[data-form="purax"] {
+  aspect-ratio: 1320 / 2120;
+  height: 396px !important;
+  width: auto !important;
+  max-width: 100% !important;
+  border-radius: 24px !important;
+}
+.nx-hm-shell[data-form="fold"] {
+  aspect-ratio: 2240 / 2440;
+  height: 382px !important;
+  width: auto !important;
+  max-width: 100% !important;
+  border-radius: 20px !important;
+}
+.nx-hm-shell[data-form="tri"] {
+  aspect-ratio: 3184 / 2232;
+  width: min(492px, 100%) !important;
+  height: auto !important;
+  border-radius: 16px !important;
+}
+.nx-hm-shell[data-form="pad"] {
+  aspect-ratio: 3 / 2;
+  width: min(476px, 100%) !important;
+  height: auto !important;
+  border-radius: 16px !important;
+}
+.nx-hm-shell[data-form="pc"] {
+  aspect-ratio: 3 / 2;
+  width: min(482px, 100%) !important;
+  height: auto !important;
+  border-radius: 12px !important;
+  padding: 18px 6px 6px !important;
+}
+.nx-hm-shell[data-form="pc"]::before {
+  content: "Healthy_life · HarmonyOS PC Window";
+  position: absolute;
+  top: 4px;
+  left: 10px;
+  font-size: 9px;
+  font-family: var(--font-mono);
+  color: rgb(255 255 255 / 62%);
+}
+.nx-hm-shell[data-form="watch"] {
+  aspect-ratio: 1 / 1;
+  height: 266px !important;
+  width: auto !important;
+  border-radius: 50% !important;
+  padding: 9px !important;
+}
+
+.nx-sim-screen,
+.nx-real-screen {
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  position: relative;
+  background: var(--nx-s3, #f3f5f8) !important;
+  border: 0 !important;
+  border-radius: 21px !important;
+}
+[data-theme="dark"] .nx-sim-screen,
+[data-theme="dark"] .nx-real-screen {
+  background: #14171d !important;
+}
+.nx-hm-shell[data-form="purax"] .nx-sim-screen,
+.nx-hm-shell[data-form="purax"] .nx-real-screen { border-radius: 18px !important; }
+.nx-hm-shell[data-form="fold"] .nx-sim-screen,
+.nx-hm-shell[data-form="fold"] .nx-real-screen { border-radius: 14px !important; }
+.nx-hm-shell[data-form="tri"] .nx-sim-screen,
+.nx-hm-shell[data-form="tri"] .nx-real-screen,
+.nx-hm-shell[data-form="pad"] .nx-sim-screen,
+.nx-hm-shell[data-form="pad"] .nx-real-screen { border-radius: 10px !important; }
+.nx-hm-shell[data-form="pc"] .nx-sim-screen,
+.nx-hm-shell[data-form="pc"] .nx-real-screen { border-radius: 6px !important; }
+.nx-hm-shell[data-form="watch"] .nx-sim-screen,
+.nx-hm-shell[data-form="watch"] .nx-real-screen { border-radius: 50% !important; }
+
+/* Realistic crease sheen & hole punch by device form */
+.nx-hm-shell[data-form="fold"] .nx-sim-island,
+.nx-hm-shell[data-form="tri"] .nx-sim-island,
+.nx-hm-shell[data-form="pad"] .nx-sim-island,
+.nx-hm-shell[data-form="fold"] .nx-real-pill,
+.nx-hm-shell[data-form="tri"] .nx-real-pill,
+.nx-hm-shell[data-form="pad"] .nx-real-pill {
+  width: 7px;
+  min-width: 7px;
+  height: 7px;
+  padding: 0;
+  border-radius: 50%;
+}
+.nx-device-canvas[data-livewin="true"] .nx-real-pill {
+  width: auto !important;
+  min-width: 88px !important;
+  height: 18px !important;
+  padding: 0 8px !important;
+  border-radius: 999px !important;
+}
+.nx-hm-sb-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 9px;
+}
+.nx-hm-sig { width: 11px; height: 8px; fill: currentColor; }
+.nx-hm-bat { width: 15px; height: 8px; fill: currentColor; }
+
+/* 5. High-fidelity HDesign 2.0 Checkout App UI inside device screen */
+.nx-hm-app {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  padding: 2px 8px 4px !important;
+  overflow: hidden;
+  position: relative;
+}
+.nx-hm-nav {
+  display: flex !important;
+  align-items: center !important;
+  gap: 5px;
+  padding: 4px 6px !important;
+  border-radius: 8px;
+  background: transparent;
+  border-color: transparent;
+  width: 100%;
+  flex: none;
+}
+.nx-hm-nav__back {
+  width: 14px;
+  height: 14px;
+  display: inline-flex;
+  color: var(--text-primary);
+  flex: none;
+}
+.nx-hm-nav__back svg { width: 14px; height: 14px; }
+.nx-hm-nav__title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.nx-hm-nav__sub {
+  margin-left: auto;
+  font-size: 9.5px;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+.nx-hm-grid {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 6px !important;
+  align-content: start;
+  overflow: hidden;
+}
+.nx-hm-shell[data-form="fold"] .nx-hm-grid,
+.nx-hm-shell[data-form="pad"] .nx-hm-grid {
+  grid-template-columns: 1fr 1fr !important;
+}
+.nx-hm-shell[data-form="tri"] .nx-hm-grid,
+.nx-hm-shell[data-form="pc"] .nx-hm-grid {
+  grid-template-columns: 0.95fr 1.25fr 0.88fr !important;
+}
+.nx-hm-card {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px;
+  padding: 7px 8px !important;
+  border-radius: 10px !important;
+  background: #ffffff !important;
+  border: 1px solid rgb(15 23 42 / 7%) !important;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 4%);
+  text-align: left;
+  color: var(--text-primary);
+  font-size: 10px;
+}
+[data-theme="dark"] .nx-hm-card {
+  background: #1f242d !important;
+  border-color: rgb(255 255 255 / 9%) !important;
+}
+.nx-hm-pay { display: none !important; }
+.nx-hm-shell[data-form="fold"] .nx-hm-pay,
+.nx-hm-shell[data-form="tri"] .nx-hm-pay,
+.nx-hm-shell[data-form="pad"] .nx-hm-pay,
+.nx-hm-shell[data-form="pc"] .nx-hm-pay {
+  display: flex !important;
+}
+.nx-hm-shell[data-form="fold"] .nx-hm-pay,
+.nx-hm-shell[data-form="pad"] .nx-hm-pay {
+  grid-column: 1 / -1;
+}
+.nx-hm-addr__row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10.5px;
+}
+.nx-hm-pin {
+  width: 12px;
+  height: 12px;
+  color: #0a59f7;
+  display: inline-flex;
+  flex: none;
+}
+.nx-hm-pin svg { width: 12px; height: 12px; }
+.nx-hm-chip {
+  font-size: 8.5px;
+  font-weight: 600;
+  padding: 0 4px;
+  line-height: 13px;
+  border-radius: 4px;
+  background: rgb(10 89 247 / 12%);
+  color: #0a59f7;
+}
+.nx-hm-addr__line {
+  font-size: 9.5px;
+  line-height: 1.35;
+  color: var(--text-secondary);
+}
+.nx-hm-ship {
+  margin-top: 1px;
+  font-size: 9px;
+  color: #0d7a47;
+  font-weight: 500;
+}
+[data-theme="dark"] .nx-hm-ship { color: #52c990; }
+.nx-hm-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.nx-hm-thumb {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  flex: none;
+  border: 1px solid rgb(15 23 42 / 8%);
+}
+.nx-hm-thumb--pad {
+  background: linear-gradient(135deg, #273347 0%, #566e99 60%, #9ab3db 100%);
+}
+.nx-hm-thumb--clip {
+  background: linear-gradient(135deg, #3c3f4a 0%, #83899b 55%, #d6dbe6 100%);
+}
+.nx-hm-item__main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.nx-hm-item__main strong {
+  font-size: 9.8px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nx-hm-muted {
+  font-size: 8.8px;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nx-hm-price {
+  flex: none;
+  font-size: 9.8px;
+  font-weight: 700;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  font-variant-numeric: tabular-nums;
+}
+.nx-hm-price em {
+  font-style: normal;
+  font-weight: 400;
+  font-size: 8.5px;
+  color: var(--text-tertiary);
+}
+.nx-hm-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 9.5px;
+  color: var(--text-secondary);
+}
+.nx-hm-strong { color: var(--text-primary); font-weight: 600; }
+.nx-hm-red { color: #e84026; font-weight: 600; font-variant-numeric: tabular-nums; }
+.nx-hm-bar {
+  margin-top: auto !important;
+  flex: none;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px;
+  padding: 6px 8px !important;
+  border-radius: 10px !important;
+  background: #ffffff !important;
+  border: 1px solid rgb(15 23 42 / 8%) !important;
+}
+[data-theme="dark"] .nx-hm-bar {
+  background: #1f242d !important;
+  border-color: rgb(255 255 255 / 10%) !important;
+}
+.nx-hm-total {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.nx-hm-total__val {
+  font-size: 9.5px;
+  color: var(--text-secondary);
+}
+.nx-hm-total__val strong {
+  font-size: 13px;
+  font-weight: 700;
+  color: #e84026;
+  font-variant-numeric: tabular-nums;
+}
+.nx-hm-bar .nx-sim-cta,
+.nx-hm-bar .nx-real-paybtn {
+  height: 26px !important;
+  padding: 0 12px !important;
+  font-size: 10.5px !important;
+  border-radius: 999px !important;
+  background: #0a59f7 !important;
+  color: #ffffff !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  flex: none;
+}
+/* Compact rules for narrow straight bar phone */
+.nx-hm-shell[data-form="bar"] .nx-hm-thumb { width: 20px; height: 20px; }
+.nx-hm-shell[data-form="bar"] .nx-hm-card { padding: 5px 6px !important; }
+.nx-hm-shell[data-form="bar"] .nx-hm-bar { padding: 5px 6px !important; gap: 4px; }
+.nx-hm-shell[data-form="bar"] .nx-hm-bar .nx-sim-cta,
+.nx-hm-shell[data-form="bar"] .nx-hm-bar .nx-real-paybtn { height: 24px !important; padding: 0 9px !important; font-size: 9.5px !important; }
+.nx-hm-shell[data-form="bar"] .nx-hm-total__val strong { font-size: 11px; }
+
+/* Circular Watch UI mode */
+.nx-hm-watch { display: none; }
+.nx-hm-shell[data-form="watch"] .nx-sim-statusbar,
+.nx-hm-shell[data-form="watch"] .nx-real-statusbar,
+.nx-hm-shell[data-form="watch"] .nx-real-gesture,
+.nx-hm-shell[data-form="watch"] .nx-sim-gesture,
+.nx-hm-shell[data-form="watch"] .nx-hm-nav,
+.nx-hm-shell[data-form="watch"] .nx-hm-grid,
+.nx-hm-shell[data-form="watch"] .nx-hm-bar,
+.nx-hm-shell[data-form="watch"] .nx-sim-overlap-bar,
+.nx-hm-shell[data-form="watch"] .nx-safearea-ruler {
+  display: none !important;
+}
+.nx-hm-shell[data-form="watch"] .nx-hm-watch {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  text-align: center;
+  padding: 20px;
+  background: radial-gradient(circle at 50% 25%, rgb(10 89 247 / 24%), #0b0e14 70%);
+  color: #fff;
+}
+.nx-hm-watch__app { font-size: 10px; color: #7db0ff; font-weight: 600; }
+.nx-hm-watch strong { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.nx-hm-watch .nx-muted, .nx-hm-watch .nx-hm-muted { color: rgb(255 255 255 / 65%); font-size: 10.5px; }
+.nx-hm-watch__btn {
+  margin-top: 8px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: #0a59f7;
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+/* Selected node highlight in inspector */
+.nx-sim-screen[data-inspect="true"] .nx-hm-card[data-selected="true"],
+.nx-sim-screen[data-inspect="true"] .nx-hm-nav[data-selected="true"],
+.nx-sim-screen[data-inspect="true"] .nx-hm-bar[data-selected="true"] {
+  border: 1.5px solid #0a59f7 !important;
+  box-shadow: 0 0 0 2px rgb(10 89 247 / 16%) !important;
+}
+.nx-sim-screen[data-inspect="true"] .nx-hm-bar[data-occluded="true"] {
+  border: 1.5px solid #e84026 !important;
+  box-shadow: 0 0 0 2px rgb(232 64 38 / 16%) !important;
+}
+.nx-hm-shell[data-form="watch"] .nx-hm-app { padding: 0 !important; gap: 0 !important; }
+.nx-sim-overlap-bar {
+  margin: 0 -8px -4px !important;
+  padding: 3px 10px !important;
+  font-size: 9.5px !important;
+  font-family: var(--font-mono);
+  flex: none;
+}
+.nx-safearea-ruler {
+  margin: 0 -8px -4px !important;
+  padding: 3px 10px !important;
+  font-size: 9.5px !important;
+  flex: none;
+}
+.nx-sim-gesture,
+.nx-real-gesture {
+  margin: 4px auto 4px !important;
+  flex: none;
+}
+
+
+/* === V18 POLISH FIXES === */
+/* Solid opaque device dropdown menu (zero bleed-through) */
+.nx-vdev-menu {
+  background: #ffffff !important;
+  border: 1px solid rgb(15 23 42 / 14%) !important;
+  box-shadow: 0 18px 42px rgb(15 23 42 / 22%) !important;
+  backdrop-filter: none !important;
+}
+[data-theme="dark"] .nx-vdev-menu {
+  background: #232730 !important;
+  border-color: rgb(255 255 255 / 14%) !important;
+  box-shadow: 0 18px 42px rgb(0 0 0 / 50%) !important;
+}
+.nx-vdev-opt {
+  position: relative;
+  z-index: 1;
+}
+/* Crisp single-line address row inside fold half-width card */
+.nx-hm-addr__row {
+  flex-wrap: wrap !important;
+  gap: 3px 5px !important;
+}
+.nx-hm-addr__row strong,
+.nx-hm-chip {
+  white-space: nowrap !important;
+  flex: none;
+}
+/* Overlay badge positioned cleanly below header so title stays unobstructed */
+.nx-voverlay-layer {
+  padding: 58px 10px 56px !important;
+  align-items: flex-end !important;
+}
+/* Dark-mode solid surfaces for float pill & composer scope chips */
+[data-theme="dark"] #btn-float-card,
+[data-theme="dark"] .nx-float-pill {
+  background: #252a34 !important;
+  border-color: rgb(255 255 255 / 14%) !important;
+  color: #edf1f7 !important;
+  backdrop-filter: none !important;
+}
+[data-theme="dark"] .nx-composer-chip,
+[data-theme="dark"] .nx-scope-pill,
+[data-theme="dark"] .nx-branch-chip {
+  background: #252a34 !important;
+  border-color: rgb(255 255 255 / 12%) !important;
+  color: #e6ebf2 !important;
+}
+[data-theme="dark"] #btn-scope-branch,
+[data-theme="dark"] #btn-composer-branch,
+[data-theme="dark"] #btn-scope-project,
+[data-theme="dark"] #btn-composer-project,
+[data-theme="dark"] #btn-composer-term {
+  background: #252a34 !important;
+  border-color: rgb(255 255 255 / 12%) !important;
+  color: #e6ebf2 !important;
+}
+[data-theme="dark"] #btn-composer-api-lock {
+  background: color-mix(in srgb, #2e7d32 24%, #1e222a) !important;
+  border-color: color-mix(in srgb, #52c990 45%, transparent) !important;
+  color: #7ee2b0 !important;
+}
+/* Watch label contrast */
+.nx-hm-watch__app {
+  color: #a9ccff !important;
+  letter-spacing: 0.02em;
+}
+/* Hide scrollbar bleed and crisp ratio readout in #pane-device */
+#pane-device .nx-vdev--compact {
+  max-width: 214px;
+}
+
 </style>
 </head>
 <body>
@@ -10931,6 +11772,131 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
           <span class="de-tag de-tag--success">执行中</span>
         </button>
       </div>
+
+      <!-- 右侧整页视图：Spec 与 Harness（替代居中遮罩弹窗） -->
+      <div class="nx-subpage" id="center-harness-page" hidden aria-label="Spec 与 Harness">
+        <div class="nx-subpage__head">
+          <div>
+            <h2 class="nx-subpage__title">Spec 与 Harness <span class="de-tag de-tag--warning">1 待同步</span></h2>
+            <div class="nx-subpage__sub">Healthy_life · .deveco/SPEC.md · HarmonyOS API 22 (Stage / V2)</div>
+          </div>
+          <div class="nx-subpage__actions">
+            <button type="button" class="de-button de-button--secondary de-button--s" id="btn-harness-close">返回会话</button>
+          </div>
+        </div>
+        <div class="nx-subpage__tabs" role="tablist" aria-label="Spec 与 Harness 模块">
+          <button type="button" class="nx-htab" role="tab" data-htab="spec" aria-selected="true">工程 Spec</button>
+          <button type="button" class="nx-htab" role="tab" data-htab="harness" aria-selected="false">Harness 门禁</button>
+          <button type="button" class="nx-htab" role="tab" data-htab="memory" aria-selected="false">规则沉淀</button>
+          <button type="button" class="nx-htab" role="tab" data-htab="env" aria-selected="false">环境体检</button>
+        </div>
+        <div class="nx-subpage__body"><div class="nx-subpage__inner">
+          <div class="nx-harness-panel" id="hpanel-spec">
+      <div class="nx-hcard nx-hcard--warn" id="spec-drift-card">
+        <div class="nx-hcard__head">
+          <strong id="spec-drift-title">CartFooter.ets 已变更，SPEC.md §3.2 待同步</strong>
+          <span class="de-tag de-tag--warning" id="spec-drift-tag">1 待同步</span>
+        </div>
+        <div style="font-size:12px;color:var(--text-secondary)" id="spec-drift-desc">同步折叠态底栏 SafeArea 契约至 .deveco/SPEC.md。</div>
+        <div style="display:flex;gap:8px;justify-content:flex-end">
+          <button type="button" class="de-button de-button--secondary de-button--s" id="btn-spec-new-task">按 Spec 发起任务</button>
+          <button type="button" class="de-button de-button--primary de-button--s" id="btn-spec-sync">同步 Spec</button>
+        </div>
+      </div>
+      <div class="nx-hcard">
+        <div class="nx-hcard__head"><strong>§1 平台基准</strong><span class="de-tag de-tag--success">已锁定</span></div>
+        <span style="color:var(--text-secondary)">HarmonyOS API 22 · Stage · V2</span>
+      </div>
+      <div class="nx-hcard">
+        <div class="nx-hcard__head"><strong>§2 一多响应式栅格</strong><span class="de-tag de-tag--success">已校验</span></div>
+        <span style="color:var(--text-secondary)">SM 404×869 vp 单列 · MD 688×750 vp 双列 · LG 980×686 vp 三栏</span>
+      </div>
+      <div class="nx-hcard">
+        <div class="nx-hcard__head"><strong>§3.2 结算底栏安全区</strong><span class="de-tag de-tag--brand">CartFooter.ets:28</span></div>
+        <span style="color:var(--text-secondary)">底栏统一使用 expandSafeArea，禁用硬编码 paddingBottom。</span>
+      </div>
+    </div>
+          <div class="nx-harness-panel" id="hpanel-harness" hidden>
+      <div class="nx-hcard">
+        <div class="nx-hcard__head"><strong>自动反馈闭环</strong><span class="de-tag de-tag--success">运行中</span></div>
+        <div class="nx-hloop">
+          <div class="nx-hloop__step"><span class="nx-hloop__num">01</span><strong>读 Spec / 锁版本</strong><span style="color:var(--text-secondary)">挂载工程规则</span></div>
+          <div class="nx-hloop__step"><span class="nx-hloop__num">02</span><strong>Hvigor 编译门禁</strong><span style="color:var(--text-secondary)">拦截旧 API 语法</span></div>
+          <div class="nx-hloop__step"><span class="nx-hloop__num">03</span><strong>Device Box 自验</strong><span style="color:var(--text-secondary)">三形态安全区实测</span></div>
+          <div class="nx-hloop__step"><span class="nx-hloop__num">04</span><strong>失败回传自修</strong><span style="color:var(--text-secondary)">上限 3 轮</span></div>
+        </div>
+      </div>
+      <div class="nx-hcard">
+        <div class="nx-hswitch-row">
+          <div><strong>API 22 · Stage · V2 版本锁</strong></div>
+          <input type="checkbox" class="de-switch" role="switch" checked aria-label="API 22 版本锁">
+        </div>
+        <div class="nx-hswitch-row">
+          <div><strong>淘汰 API 拦截 Hook</strong><div style="font-size:11px;color:var(--text-secondary)">@ohos.router · FA 模型</div></div>
+          <input type="checkbox" class="de-switch" role="switch" checked aria-label="淘汰 API 拦截 Hook">
+        </div>
+        <div class="nx-hswitch-row">
+          <div><strong>折痕与 SafeArea 自动预检</strong></div>
+          <input type="checkbox" class="de-switch" role="switch" checked aria-label="折痕与 SafeArea 预检">
+        </div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;align-items:center;gap:8px">
+        <button type="button" class="de-button de-button--primary de-button--s" id="btn-export-rules">导出规则包</button>
+      </div>
+    </div>
+          <div class="nx-harness-panel" id="hpanel-memory" hidden>
+      <div class="nx-hcard" id="memory-promote-card">
+        <div class="nx-hcard__head"><strong>折叠展开态底部避让 12vp</strong><span class="de-tag de-tag--brand" id="memory-promote-tag">待固化</span></div>
+        <div style="color:var(--text-secondary)">生成底栏组件时默认声明 expandSafeArea 并保持路由状态。</div>
+        <div style="display:flex;justify-content:flex-end">
+          <button type="button" class="de-button de-button--primary de-button--s" id="btn-promote-memory">写入规则库</button>
+        </div>
+      </div>
+      <div class="nx-hcard nx-hcard--warn" id="memory-stale-card">
+        <div class="nx-hcard__head"><strong id="memory-stale-title">1 条 API 12 路由规范待升级</strong><span class="de-tag de-tag--warning" id="memory-stale-tag">待升级</span></div>
+        <div style="color:var(--text-secondary)">.deveco/rules/router.md 建议迁移为 Navigation + NavPathStack。</div>
+        <div style="display:flex;justify-content:flex-end">
+          <button type="button" class="de-button de-button--secondary de-button--s" id="btn-upgrade-stale">升级至 API 22</button>
+        </div>
+      </div>
+    </div>
+          <div class="nx-harness-panel" id="hpanel-env" hidden>
+      <div class="nx-hcard">
+        <div class="nx-hcard__head"><strong>开发环境自检（5/5 就绪）</strong><span class="de-tag de-tag--success">零组装就绪</span></div>
+        <div class="nx-hswitch-row"><span>HarmonyOS SDK 6.1.0(22)</span><span class="de-tag de-tag--success">就绪</span></div>
+        <div class="nx-hswitch-row"><span>Hvigor 5.0 构建守护进程</span><span class="de-tag de-tag--success">运行中</span></div>
+        <div class="nx-hswitch-row"><span>OHPM 依赖仓库连接</span><span class="de-tag de-tag--success">在线</span></div>
+        <div class="nx-hswitch-row"><span>Device Box 多形态池</span><span class="de-tag de-tag--success">3 台在线</span></div>
+        <div class="nx-hswitch-row"><span>官方 Docs MCP (API 22)</span><span class="de-tag de-tag--success">已挂载</span></div>
+      </div>
+      <div class="nx-hcard">
+        <div class="nx-hcard__head"><strong>官方鸿蒙规则模板</strong><span class="de-tag de-tag--brand" id="tpl-applied-tag">推荐</span></div>
+        <div style="font-size:12px;color:var(--text-secondary)">ArkTS 状态管理 V2 + 禁用 @ohos.router + HDesign 2.0 语义 Token。</div>
+        <div style="display:flex;justify-content:flex-end">
+          <button type="button" class="de-button de-button--primary de-button--s" id="btn-apply-official-tpl">套用规则模板</button>
+        </div>
+      </div>
+    </div>
+        </div></div>
+      </div>
+      <!-- 右侧整页视图：定时与自动化 -->
+      <div class="nx-subpage" id="center-automations-page" hidden aria-label="定时与自动化">
+        <div class="nx-subpage__head">
+          <div>
+            <h2 class="nx-subpage__title">定时与自动化 <span class="de-tag de-tag--success">3 运行中</span></h2>
+            <div class="nx-subpage__sub">Healthy_life · 后台常驻巡检与构建后自动回归任务</div>
+          </div>
+          <div class="nx-subpage__actions">
+            <button type="button" class="de-button de-button--primary de-button--s" id="btn-auto-create">+ 新建自动化任务</button>
+            <button type="button" class="de-button de-button--secondary de-button--s" data-subpage-back="1">返回会话</button>
+          </div>
+        </div>
+        <div class="nx-subpage__body"><div class="nx-subpage__inner">
+          <div class="nx-auto-row"><div><div class="nx-auto-row__title"><span>每日构建后 · 多形态 SafeArea 与折痕巡检</span><span class="de-tag de-tag--success">已启用</span></div><div class="nx-auto-row__meta"><span>触发：assembleHap 完成后</span><span>范围：Mate 70 Pro / X6 / XT</span><span>上次：19:40 · 1 项遮挡</span></div></div><div class="nx-auto-row__acts"><button type="button" class="de-button de-button--secondary de-button--s" data-auto-run="跑一次直板、折叠、三折安全区与折痕回归">立即执行</button><input type="checkbox" class="de-switch" role="switch" checked aria-label="启用多形态巡检"></div></div>
+          <div class="nx-auto-row"><div><div class="nx-auto-row__title"><span>每周一 · API 22 废弃接口与契约漂移巡检</span><span class="de-tag de-tag--success">已启用</span></div><div class="nx-auto-row__meta"><span>触发：每周一 09:00</span><span>规则：.deveco/SPEC.md · ArkTS V2</span><span>上次：通过 · 0 违规</span></div></div><div class="nx-auto-row__acts"><button type="button" class="de-button de-button--secondary de-button--s" data-auto-run="检查全仓废弃 API 与 SPEC.md 契约漂移">立即执行</button><input type="checkbox" class="de-switch" role="switch" checked aria-label="启用契约巡检"></div></div>
+          <div class="nx-auto-row"><div><div class="nx-auto-row__title"><span>合入前 · 冷启动 900ms 性能基线守护</span><span class="de-tag de-tag--brand">PR 门禁</span></div><div class="nx-auto-row__meta"><span>触发：提交 PR 至 main</span><span>阈值：冷启动 ≤ 900ms</span><span>上次：1,180ms · 待异步化</span></div></div><div class="nx-auto-row__acts"><button type="button" class="de-button de-button--secondary de-button--s" data-auto-run="复测冷启动耗时并定位超 900ms 热点切片">立即执行</button><input type="checkbox" class="de-switch" role="switch" checked aria-label="启用冷启动守护"></div></div>
+        </div></div>
+      </div>
       <div class="nx-feed" id="chat-feed" hidden></div>
 
       <!-- 底部悬浮输入区 -->
@@ -11192,12 +12158,8 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
             <button type="button" class="de-segmented__item" data-devview="mirror" aria-selected="false">真机</button>
             <button type="button" class="de-segmented__item" data-devview="inspector" aria-selected="true">拾取</button>
           </div>
-          <div class="de-segmented" role="group" aria-label="设备形态">
-            <button type="button" class="de-segmented__item" data-form="bar" aria-selected="false">直板</button>
-            <button type="button" class="de-segmented__item" data-form="fold" aria-selected="true">折叠</button>
-            <button type="button" class="de-segmented__item" data-form="tri" aria-selected="false">三折</button>
-          </div>
-          <button type="button" class="nx-pane-nav-btn" id="btn-device-to-verify" title="查看三形态并行验证">三形态</button>
+          <div class="nx-vdev nx-vdev--compact" data-vdev-host="device"></div>
+          <button type="button" class="nx-pane-nav-btn" id="btn-device-to-verify" title="查看多设备并行验证">多设备</button>
           <div class="nx-bar-right">
             <button type="button" class="de-button de-button--secondary de-button--s" id="btn-device-popout-box" title="在独立窗口打开 Device Box 多设备模拟器"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#nu-general-externallink"/></svg><span>Device Box</span></button>
             <button type="button" class="de-button de-button--secondary de-button--s" id="btn-device-dual" aria-pressed="false" title="并排对比直板与折叠屏">双机</button>
@@ -11219,7 +12181,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
           </div>
           <div class="nx-dual-devices" id="device-dual-stage" hidden>
             <div class="nx-dual-card">
-              <div class="nx-dual-card__head"><span><strong>Mate 70 Pro · 直板</strong><span class="nx-sim-task-tag">feat/cart · 购物车适配</span></span><span class="de-tag de-tag--success">Pass</span></div>
+              <div class="nx-dual-card__head"><span><strong>Mate 70 Pro · 直板</strong><span class="nx-ratio-chip nx-ratio-chip--s"><b>9:19.5</b></span><span class="nx-sim-task-tag">feat/cart · 购物车适配</span></span><span class="de-tag de-tag--success">Pass</span></div>
               <div class="nx-dual-screen">
                 <div style="display:flex;justify-content:space-between;color:var(--text-tertiary)"><span>19:52</span><span>安全区正常</span></div>
                 <div><strong>‹ 确认订单</strong> · ¥4,579</div>
@@ -11227,7 +12189,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
               </div>
             </div>
             <div class="nx-dual-card">
-              <div class="nx-dual-card__head"><span><strong>Mate X6 · 折叠展开态</strong><span class="nx-sim-task-tag">feat/cart · 购物车适配</span></span><span class="de-tag de-tag--danger" id="dual-x6-tag">遮挡 12vp</span></div>
+              <div class="nx-dual-card__head"><span><strong>Mate X6 · 折叠展开</strong><span class="nx-ratio-chip nx-ratio-chip--s"><b>10.1:11</b></span><span class="nx-sim-task-tag">feat/cart · 购物车适配</span></span><span class="de-tag de-tag--danger" id="dual-x6-tag">遮挡 12vp</span></div>
               <div class="nx-dual-screen">
                 <div style="display:flex;justify-content:space-between;color:var(--text-tertiary)"><span>19:52</span><span>三级页</span></div>
                 <div><strong>‹ 确认订单</strong> · ¥4,579</div>
@@ -11268,50 +12230,27 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
           <div class="nx-inspector-grid">
             <div class="nx-sim-stage">
               <div style="display:flex;align-items:center;justify-content:space-between;width:100%;font-size:11px;color:var(--text-tertiary)">
-                <span id="phone-caption">Mate X6 展开态 · 确认订单 (三级页)</span>
-                <span>API 22 · Live</span>
+                <span id="phone-caption">Mate X6 折叠展开 · 确认订单</span>
+                <span class="nx-ratio-chip" id="phone-spec"><b>10.1:11</b><span>688×750 vp</span><span>2240×2440</span><span>MD</span></span>
               </div>
-              <div class="nx-sim-device" id="sim-device-shell" data-form="fold">
+              <div class="nx-sim-device nx-hm-shell" id="sim-device-shell" data-form="fold"><span class="nx-hw-key nx-hw-key--1" aria-hidden="true"></span><span class="nx-hw-key nx-hw-key--2" aria-hidden="true"></span>
                 <div class="nx-sim-screen" id="sim-screen" data-inspect="true">
                   <span class="nx-sim-hinge nx-sim-hinge--1" aria-hidden="true"></span>
                   <span class="nx-sim-hinge nx-sim-hinge--2" aria-hidden="true"></span>
-                  <div class="nx-sim-statusbar">
-                    <span>19:52</span>
-                    <span class="nx-sim-island" aria-hidden="true"></span>
-                    <span>5G · 92%</span>
-                  </div>
-                  <div class="nx-sim-app">
-                    <button type="button" class="nx-ui-node" data-node="HeaderBar" data-selected="false">
-                      <span class="nx-sim-node-tag">HeaderBar</span>
-                      <div style="display:flex;justify-content:space-between;align-items:center">
-                        <strong>‹ 确认订单</strong>
-                        <span style="font-size:10px;color:var(--text-tertiary)">三级页 · 已选 2 件</span>
-                      </div>
-                    </button>
-                    <div class="nx-sim-mid">
-                      <button type="button" class="nx-ui-node" data-node="AddressCard" data-selected="false">
-                        <span class="nx-sim-node-tag">AddressCard</span>
-                        <div style="font-weight:600;margin-bottom:2px">深圳市南山区 · 高新南一道</div>
-                        <div style="font-size:10.5px;color:var(--text-secondary)">林同学 · 顺丰次晨达免邮</div>
-                      </button>
-                      <button type="button" class="nx-ui-node" data-node="GoodsList" data-selected="false">
-                        <span class="nx-sim-node-tag">GoodsList</span>
-                        <div style="display:flex;justify-content:space-between"><span>MatePad Pro 13.2"</span><strong>¥4,699</strong></div>
-                        <div style="display:flex;justify-content:space-between;color:var(--text-secondary);font-size:10.5px"><span>FreeClip 耳夹 · 优惠</span><span>-¥120</span></div>
-                      </button>
+                  <div class="nx-sim-statusbar"><span>19:52</span><span class="nx-sim-island" aria-hidden="true"></span><span class="nx-hm-sb-right"><svg class="nx-hm-sig" viewBox="0 0 18 10" aria-hidden="true"><rect x="0" y="7" width="3" height="3" rx="0.6"/><rect x="5" y="5" width="3" height="5" rx="0.6"/><rect x="10" y="2.5" width="3" height="7.5" rx="0.6"/><rect x="15" y="0" width="3" height="10" rx="0.6"/></svg><span>5G</span><svg class="nx-hm-bat" viewBox="0 0 24 11" aria-hidden="true"><rect x="0.6" y="0.6" width="20" height="9.8" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.1"/><rect x="2.3" y="2.3" width="15.4" height="6.4" rx="1.4"/><rect x="21.6" y="3.6" width="1.8" height="3.8" rx="0.8"/></svg></span></div>
+                  <div class="nx-sim-app nx-hm-app">
+                    <button type="button" class="nx-ui-node nx-hm-nav" data-node="HeaderBar" data-selected="false"><span class="nx-sim-node-tag">HeaderBar</span><span class="nx-hm-nav__back"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><strong class="nx-hm-nav__title">确认订单</strong><span class="nx-hm-nav__sub">已选 2 件</span></button>
+                    <div class="nx-sim-mid nx-hm-grid">
+                      <button type="button" class="nx-ui-node nx-hm-card nx-hm-addr" data-node="AddressCard" data-selected="false"><span class="nx-sim-node-tag">AddressCard</span><div class="nx-hm-addr__row"><span class="nx-hm-pin"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6a4.6 4.6 0 0 0-4.6 4.6c0 3.3 4.6 8.2 4.6 8.2s4.6-4.9 4.6-8.2A4.6 4.6 0 0 0 8 1.6Zm0 6.4a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6Z" fill="currentColor"/></svg></span><strong>林同学</strong><span class="nx-hm-muted">138****6021</span><span class="nx-hm-chip">默认</span></div><div class="nx-hm-addr__line">广东省深圳市南山区高新南一道 华为研发中心 B3 栋</div><div class="nx-hm-ship">顺丰次晨达 · 预计明天 12:00 前送达</div></button>
+                      <button type="button" class="nx-ui-node nx-hm-card nx-hm-goods" data-node="GoodsList" data-selected="false"><span class="nx-sim-node-tag">GoodsList</span><div class="nx-hm-item"><span class="nx-hm-thumb nx-hm-thumb--pad" aria-hidden="true"></span><span class="nx-hm-item__main"><strong>MatePad Pro 13.2" 柔光版</strong><span class="nx-hm-muted">砚黑 · 12GB+256GB</span></span><span class="nx-hm-price">¥4,699<em>×1</em></span></div><div class="nx-hm-item"><span class="nx-hm-thumb nx-hm-thumb--clip" aria-hidden="true"></span><span class="nx-hm-item__main"><strong>HUAWEI FreeClip 耳夹耳机</strong><span class="nx-hm-muted">星空黑 · 组合立减 -¥120</span></span><span class="nx-hm-price">¥1,299<em>×1</em></span></div></button>
+                      <div class="nx-hm-card nx-hm-pay"><div class="nx-hm-row"><span>支付方式</span><span class="nx-hm-strong">Huawei Pay · 招行 (6021)</span></div><div class="nx-hm-row"><span>鸿蒙礼遇券</span><span class="nx-hm-red">-¥1,299</span></div><div class="nx-hm-row"><span>运费</span><span>顺丰包邮</span></div></div>
                     </div>
-                    <button type="button" class="nx-ui-node nx-sim-checkout" id="sim-checkout-node" data-node="CheckoutBtn" data-selected="true" data-occluded="true">
-                      <span class="nx-sim-node-tag">CheckoutBtn</span>
-                      <div>
-                        <div style="font-size:10px;color:var(--text-tertiary)">实付款 (含运费险)</div>
-                        <strong style="font-size:12.5px">¥4,579</strong>
-                      </div>
-                      <span class="nx-sim-cta">去结算</span>
-                    </button>
+                    <button type="button" class="nx-ui-node nx-sim-checkout nx-hm-bar" id="sim-checkout-node" data-node="CheckoutBtn" data-selected="true" data-occluded="true"><span class="nx-sim-node-tag">CheckoutBtn</span><div class="nx-hm-total"><span class="nx-hm-muted">共 2 件 · 已省 ¥1,419</span><span class="nx-hm-total__val">实付 <strong>¥4,579</strong></span></div><span class="nx-sim-cta">提交订单</span></button>
                     <div class="nx-sim-overlap-bar" id="sim-overlap-bar">
                       <span style="display:inline-flex;align-items:center;gap:4px"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-warning"/></svg>底部遮挡 12vp</span>
                       <span>CartFooter:L28</span>
                     </div>
+                    <div class="nx-hm-watch" aria-hidden="true"><span class="nx-hm-watch__app">Huawei Pay</span><strong>¥4,579</strong><span class="nx-hm-muted">确认订单 · 2 件</span><span class="nx-hm-watch__btn">双击侧键支付</span></div>
                   </div>
                   <div class="nx-sim-gesture" aria-hidden="true"></div>
                 </div>
@@ -11362,26 +12301,17 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
           </div>
         </div>
         <div class="nx-pane__body" id="device-sub-verify">
-          <!-- 顶部三形态紧凑切换条（点击即切上台前真比例大屏） -->
-          <div class="nx-verify-switcher" role="tablist" aria-label="切换三形态真机上台">
-            <button type="button" class="nx-vsw-card" data-vstage="bar" aria-pressed="false">
-              <div class="nx-vsw-card__top"><span>Mate 70 Pro</span><span class="de-tag de-tag--success">Pass</span></div>
-              <span class="nx-vsw-card__meta">404×869 vp · SM · 直板</span>
-            </button>
-            <button type="button" class="nx-vsw-card nx-verify-card--fail" id="verify-card-x6" data-vstage="fold" aria-pressed="true">
-              <div class="nx-vsw-card__top"><span>Mate X6</span><span class="de-tag de-tag--danger" id="verify-x6-tag">Fail · 12vp</span></div>
-              <span class="nx-vsw-card__meta">688×750 vp · MD · 折叠</span>
-            </button>
-            <button type="button" class="nx-vsw-card" data-vstage="tri" aria-pressed="false">
-              <div class="nx-vsw-card__top"><span>Mate XT</span><span class="de-tag de-tag--success">Pass</span></div>
-              <span class="nx-vsw-card__meta">980×686 vp · LG · 三折</span>
-            </button>
+          <!-- 设备队列：下拉切换 + 从 Device Box 添加 -->
+          <div class="nx-vdev-bar">
+            <div class="nx-vdev" data-vdev-host="verify"></div>
+            <button type="button" class="de-button de-button--secondary de-button--s nx-vdev-add" id="btn-vdev-add" aria-haspopup="menu" aria-expanded="false">+ 添加设备</button>
+            <span hidden><span class="de-tag de-tag--danger" id="verify-x6-tag">Fail · 12vp</span><button type="button" id="verify-card-x6" class="nx-verify-card--fail"></button></span>
           </div>
 
           <!-- 点阵工程舞台 + 严格物理比例大屏 + 鸿蒙专属特征实时演练 -->
           <div class="nx-device-canvas" id="verify-canvas" data-guides="true" data-hover="false" data-livewin="false">
             <div class="nx-canvas-ruler">
-              <span class="nx-canvas-ruler__info" id="verify-ruler-info">Mate X6 · 688×750 vp · MD · /order/checkout</span>
+              <span class="nx-ratio-chip" id="verify-ratio-chip"><b>10.1:11</b><span>2240×2440</span></span><span class="nx-canvas-ruler__info" id="verify-ruler-info">Mate X6 · 688×750 vp · MD · /order/checkout</span>
               <div class="nx-hm-trait-bar">
                 <button type="button" class="nx-hm-toggle" id="btn-vtrait-guides" aria-pressed="true">安全区/折痕</button>
                 <button type="button" class="nx-hm-toggle" id="btn-vtrait-overlay" aria-pressed="false">设计稿比对</button>
@@ -11390,7 +12320,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
               </div>
             </div>
 
-            <div class="nx-real-device" id="verify-real-device" data-form="fold">
+            <div class="nx-real-device nx-hm-shell" id="verify-real-device" data-form="fold"><span class="nx-hw-key nx-hw-key--1" aria-hidden="true"></span><span class="nx-hw-key nx-hw-key--2" aria-hidden="true"></span>
               <div class="nx-real-screen" id="verify-x6-screen" style="position:relative">
                 <div class="nx-voverlay-layer" id="nx-voverlay-layer" hidden style="--ov-alpha:0.45">
                   <span class="nx-voverlay-badge">Design Token #0A59F7</span>
@@ -11398,44 +12328,20 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
                 </div>
                 <span class="nx-crease-band nx-crease-band--1" aria-hidden="true"><span class="nx-crease-label">折痕避让</span></span>
                 <span class="nx-crease-band nx-crease-band--2" aria-hidden="true"><span class="nx-crease-label">折痕避让</span></span>
-                <div class="nx-real-statusbar">
-                  <span>19:52</span>
-                  <span class="nx-real-pill"><span class="nx-real-pill__txt">顺丰次晨达 · 配送中</span></span>
-                  <span>5G · 92%</span>
-                </div>
-                <div class="nx-real-app">
-                  <div class="nx-real-apphead">
-                    <span>‹ 确认订单</span>
-                    <span class="nx-real-apphead__sub" id="verify-page-badge">MD 双列</span>
+                <div class="nx-real-statusbar"><span>19:52</span><span class="nx-real-pill"><span class="nx-real-pill__txt">顺丰次晨达 · 配送中</span></span><span class="nx-hm-sb-right"><svg class="nx-hm-sig" viewBox="0 0 18 10" aria-hidden="true"><rect x="0" y="7" width="3" height="3" rx="0.6"/><rect x="5" y="5" width="3" height="5" rx="0.6"/><rect x="10" y="2.5" width="3" height="7.5" rx="0.6"/><rect x="15" y="0" width="3" height="10" rx="0.6"/></svg><span>5G</span><svg class="nx-hm-bat" viewBox="0 0 24 11" aria-hidden="true"><rect x="0.6" y="0.6" width="20" height="9.8" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.1"/><rect x="2.3" y="2.3" width="15.4" height="6.4" rx="1.4"/><rect x="21.6" y="3.6" width="1.8" height="3.8" rx="0.8"/></svg></span></div>
+                <div class="nx-real-app nx-hm-app">
+                  <div class="nx-hm-nav"><span class="nx-hm-nav__back"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><strong class="nx-hm-nav__title">确认订单</strong><span class="nx-hm-nav__sub" id="verify-page-badge">MD 双列</span></div>
+                  <div class="nx-hm-grid">
+                    <div class="nx-hm-card nx-hm-addr"><div class="nx-hm-addr__row"><span class="nx-hm-pin"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6a4.6 4.6 0 0 0-4.6 4.6c0 3.3 4.6 8.2 4.6 8.2s4.6-4.9 4.6-8.2A4.6 4.6 0 0 0 8 1.6Zm0 6.4a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6Z" fill="currentColor"/></svg></span><strong>林同学</strong><span class="nx-hm-muted">138****6021</span><span class="nx-hm-chip">默认</span></div><div class="nx-hm-addr__line">广东省深圳市南山区高新南一道 华为研发中心 B3 栋</div><div class="nx-hm-ship">顺丰次晨达 · 预计明天 12:00 前送达</div></div>
+                    <div class="nx-hm-card nx-hm-goods"><div class="nx-hm-item"><span class="nx-hm-thumb nx-hm-thumb--pad" aria-hidden="true"></span><span class="nx-hm-item__main"><strong>MatePad Pro 13.2" 柔光版</strong><span class="nx-hm-muted">砚黑 · 12GB+256GB</span></span><span class="nx-hm-price">¥4,699<em>×1</em></span></div><div class="nx-hm-item"><span class="nx-hm-thumb nx-hm-thumb--clip" aria-hidden="true"></span><span class="nx-hm-item__main"><strong>HUAWEI FreeClip 耳夹耳机</strong><span class="nx-hm-muted">星空黑 · 组合立减 -¥120</span></span><span class="nx-hm-price">¥1,299<em>×1</em></span></div></div>
+                    <div class="nx-hm-card nx-hm-pay"><div class="nx-hm-row"><span>支付方式</span><span class="nx-hm-strong">Huawei Pay · 招行 (6021)</span></div><div class="nx-hm-row"><span>鸿蒙礼遇券</span><span class="nx-hm-red">-¥1,299</span></div><div class="nx-hm-row"><span>运费</span><span>顺丰包邮</span></div></div>
                   </div>
-                  <div class="nx-real-cols">
-                    <div class="nx-real-card">
-                      <span class="nx-real-card__title">收货地址</span>
-                      <strong>林同学 · 138****6021</strong>
-                      <span style="color:var(--text-secondary);font-size:10.5px">深圳市南山区高新南一道华为研发中心</span>
-                    </div>
-                    <div class="nx-real-card">
-                      <span class="nx-real-card__title">商品清单（2 件）</span>
-                      <div class="nx-real-card__row"><span>MatePad Pro 13.2" 柔光版</span><strong>¥4,699</strong></div>
-                      <div class="nx-real-card__row" style="color:var(--text-secondary)"><span>FreeClip 耳夹耳机 · 补贴</span><span>-¥120</span></div>
-                    </div>
-                    <div class="nx-real-card nx-real-card--extra">
-                      <span class="nx-real-card__title">配送与优惠（一多自适应栏）</span>
-                      <div class="nx-real-card__row"><span>顺丰次晨达 · 免运费</span><span style="color:var(--color-success)">已匹配</span></div>
-                      <div class="nx-real-card__row" style="color:var(--text-secondary)"><span>鸿蒙开发者礼遇券</span><span>-¥0</span></div>
-                    </div>
-                  </div>
-                  <div class="nx-real-paybar">
-                    <div>
-                      <div style="font-size:10px;color:var(--text-tertiary)">实付款（含运费险）</div>
-                      <strong style="font-size:13.5px">¥4,579</strong>
-                    </div>
-                    <span class="nx-real-paybtn">去结算</span>
-                  </div>
+                  <div class="nx-real-paybar nx-hm-bar"><div class="nx-hm-total"><span class="nx-hm-muted">共 2 件 · 已省 ¥1,419</span><span class="nx-hm-total__val">实付 <strong>¥4,579</strong></span></div><span class="nx-real-paybtn">提交订单</span></div>
                   <div class="nx-safearea-ruler" id="verify-x6-btn" data-safe="warn" title="点击直达 Inspector 现场">
                     <span id="verify-safe-label">SafeArea 底部遮挡 12vp · CartFooter.ets:28</span>
                     <span>点此定位</span>
                   </div>
+                  <div class="nx-hm-watch" aria-hidden="true"><span class="nx-hm-watch__app">Huawei Pay</span><strong>¥4,579</strong><span class="nx-hm-muted">确认订单 · 2 件</span><span class="nx-hm-watch__btn">双击侧键支付</span></div>
                 </div>
                 <div class="nx-real-gesture" aria-hidden="true"></div>
               </div>
@@ -12141,114 +13047,7 @@ cindy@deveco Healthy_life % </pre>
   </div>
 </section>
 
-<!-- 工程 Spec 与 Harness 治理中心弹窗（HDesign 2.0 r=16px，不占右侧 3 槽画布） -->
-<div class="nx-harness-modal" id="nx-harness-modal" role="dialog" aria-label="Spec 与 Harness" hidden>
-  <div class="nx-harness-head">
-    <div>
-      <strong style="font-size:15px">Spec 与 Harness</strong>
-      <div style="font-size:11.5px;color:var(--text-secondary)">Healthy_life · .deveco/SPEC.md · API 22 (Stage / V2)</div>
-    </div>
-    <button type="button" class="de-button de-button--secondary de-button--s" id="btn-harness-close">关闭</button>
-  </div>
-  <div class="nx-harness-tabs" role="tablist" aria-label="Spec 与 Harness 模块">
-    <button type="button" class="nx-htab" role="tab" data-htab="spec" aria-selected="true">工程 Spec</button>
-    <button type="button" class="nx-htab" role="tab" data-htab="harness" aria-selected="false">Harness 门禁</button>
-    <button type="button" class="nx-htab" role="tab" data-htab="memory" aria-selected="false">规则沉淀</button>
-    <button type="button" class="nx-htab" role="tab" data-htab="env" aria-selected="false">环境体检</button>
-  </div>
-  <div class="nx-harness-body">
-    <div class="nx-harness-panel" id="hpanel-spec">
-      <div class="nx-hcard nx-hcard--warn" id="spec-drift-card">
-        <div class="nx-hcard__head">
-          <strong id="spec-drift-title">CartFooter.ets 已变更，SPEC.md §3.2 待同步</strong>
-          <span class="de-tag de-tag--warning" id="spec-drift-tag">1 待同步</span>
-        </div>
-        <div style="font-size:12px;color:var(--text-secondary)" id="spec-drift-desc">同步折叠态底栏 SafeArea 契约至 .deveco/SPEC.md。</div>
-        <div style="display:flex;gap:8px;justify-content:flex-end">
-          <button type="button" class="de-button de-button--secondary de-button--s" id="btn-spec-new-task">按 Spec 发起任务</button>
-          <button type="button" class="de-button de-button--primary de-button--s" id="btn-spec-sync">同步 Spec</button>
-        </div>
-      </div>
-      <div class="nx-hcard">
-        <div class="nx-hcard__head"><strong>§1 平台基准</strong><span class="de-tag de-tag--success">已锁定</span></div>
-        <span style="color:var(--text-secondary)">HarmonyOS API 22 · Stage · V2</span>
-      </div>
-      <div class="nx-hcard">
-        <div class="nx-hcard__head"><strong>§2 一多响应式栅格</strong><span class="de-tag de-tag--success">已校验</span></div>
-        <span style="color:var(--text-secondary)">SM 404×869 vp 单列 · MD 688×750 vp 双列 · LG 980×686 vp 三栏</span>
-      </div>
-      <div class="nx-hcard">
-        <div class="nx-hcard__head"><strong>§3.2 结算底栏安全区</strong><span class="de-tag de-tag--brand">CartFooter.ets:28</span></div>
-        <span style="color:var(--text-secondary)">底栏统一使用 expandSafeArea，禁用硬编码 paddingBottom。</span>
-      </div>
-    </div>
-
-    <div class="nx-harness-panel" id="hpanel-harness" hidden>
-      <div class="nx-hcard">
-        <div class="nx-hcard__head"><strong>自动反馈闭环</strong><span class="de-tag de-tag--success">运行中</span></div>
-        <div class="nx-hloop">
-          <div class="nx-hloop__step"><span class="nx-hloop__num">01</span><strong>读 Spec / 锁版本</strong><span style="color:var(--text-secondary)">挂载工程规则</span></div>
-          <div class="nx-hloop__step"><span class="nx-hloop__num">02</span><strong>Hvigor 编译门禁</strong><span style="color:var(--text-secondary)">拦截旧 API 语法</span></div>
-          <div class="nx-hloop__step"><span class="nx-hloop__num">03</span><strong>Device Box 自验</strong><span style="color:var(--text-secondary)">三形态安全区实测</span></div>
-          <div class="nx-hloop__step"><span class="nx-hloop__num">04</span><strong>失败回传自修</strong><span style="color:var(--text-secondary)">上限 3 轮</span></div>
-        </div>
-      </div>
-      <div class="nx-hcard">
-        <div class="nx-hswitch-row">
-          <div><strong>API 22 · Stage · V2 版本锁</strong></div>
-          <input type="checkbox" class="de-switch" role="switch" checked aria-label="API 22 版本锁">
-        </div>
-        <div class="nx-hswitch-row">
-          <div><strong>淘汰 API 拦截 Hook</strong><div style="font-size:11px;color:var(--text-secondary)">@ohos.router · FA 模型</div></div>
-          <input type="checkbox" class="de-switch" role="switch" checked aria-label="淘汰 API 拦截 Hook">
-        </div>
-        <div class="nx-hswitch-row">
-          <div><strong>折痕与 SafeArea 自动预检</strong></div>
-          <input type="checkbox" class="de-switch" role="switch" checked aria-label="折痕与 SafeArea 预检">
-        </div>
-      </div>
-      <div style="display:flex;justify-content:flex-end;align-items:center;gap:8px">
-        <button type="button" class="de-button de-button--primary de-button--s" id="btn-export-rules">导出规则包</button>
-      </div>
-    </div>
-
-    <div class="nx-harness-panel" id="hpanel-memory" hidden>
-      <div class="nx-hcard" id="memory-promote-card">
-        <div class="nx-hcard__head"><strong>折叠展开态底部避让 12vp</strong><span class="de-tag de-tag--brand" id="memory-promote-tag">待固化</span></div>
-        <div style="color:var(--text-secondary)">生成底栏组件时默认声明 expandSafeArea 并保持路由状态。</div>
-        <div style="display:flex;justify-content:flex-end">
-          <button type="button" class="de-button de-button--primary de-button--s" id="btn-promote-memory">写入规则库</button>
-        </div>
-      </div>
-      <div class="nx-hcard nx-hcard--warn" id="memory-stale-card">
-        <div class="nx-hcard__head"><strong id="memory-stale-title">1 条 API 12 路由规范待升级</strong><span class="de-tag de-tag--warning" id="memory-stale-tag">待升级</span></div>
-        <div style="color:var(--text-secondary)">.deveco/rules/router.md 建议迁移为 Navigation + NavPathStack。</div>
-        <div style="display:flex;justify-content:flex-end">
-          <button type="button" class="de-button de-button--secondary de-button--s" id="btn-upgrade-stale">升级至 API 22</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="nx-harness-panel" id="hpanel-env" hidden>
-      <div class="nx-hcard">
-        <div class="nx-hcard__head"><strong>开发环境自检（5/5 就绪）</strong><span class="de-tag de-tag--success">零组装就绪</span></div>
-        <div class="nx-hswitch-row"><span>HarmonyOS SDK 6.1.0(22)</span><span class="de-tag de-tag--success">就绪</span></div>
-        <div class="nx-hswitch-row"><span>Hvigor 5.0 构建守护进程</span><span class="de-tag de-tag--success">运行中</span></div>
-        <div class="nx-hswitch-row"><span>OHPM 依赖仓库连接</span><span class="de-tag de-tag--success">在线</span></div>
-        <div class="nx-hswitch-row"><span>Device Box 多形态池</span><span class="de-tag de-tag--success">3 台在线</span></div>
-        <div class="nx-hswitch-row"><span>官方 Docs MCP (API 22)</span><span class="de-tag de-tag--success">已挂载</span></div>
-      </div>
-      <div class="nx-hcard">
-        <div class="nx-hcard__head"><strong>官方鸿蒙规则模板</strong><span class="de-tag de-tag--brand" id="tpl-applied-tag">推荐</span></div>
-        <div style="font-size:12px;color:var(--text-secondary)">ArkTS 状态管理 V2 + 禁用 @ohos.router + HDesign 2.0 语义 Token。</div>
-        <div style="display:flex;justify-content:flex-end">
-          <button type="button" class="de-button de-button--primary de-button--s" id="btn-apply-official-tpl">套用规则模板</button>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
+<!-- Spec 与 Harness 已迁入右侧主工作区整页 #center-harness-page -->
 <!-- HDesign 2.0 r=16px 脱敏诊断包预览弹窗 -->
 <div class="nx-diag-modal" id="nx-diag-modal" role="dialog" aria-label="导出脱敏诊断包" hidden>
   <div class="nx-harness-head">
@@ -12911,17 +13710,31 @@ cindy@deveco Healthy_life % </pre>
     }).join('');
   }
 
+  /* NX80_V18_DEVICE_POOL specs */
+  var HM_SPECS = {
+    bar:   { name: 'Mate 70 Pro', kind: '直板', ratio: '9:19.5', vp: '404×869', px: '1260×2720', inch: '6.9"', bp: 'SM', layout: 'SM 单列' },
+    fold:  { name: 'Mate X6', kind: '折叠展开', ratio: '10.1:11', vp: '688×750', px: '2240×2440', inch: '7.93"', bp: 'MD', layout: 'MD 双列' },
+    tri:   { name: 'Mate XT', kind: '三折全展', ratio: '10:7', vp: '980×686', px: '3184×2232', inch: '10.2"', bp: 'LG', layout: 'LG 三栏' },
+    purax: { name: 'Pura X', kind: '阔折叠', ratio: '10:16', vp: '476×762', px: '1320×2120', inch: '6.3"', bp: 'SM', layout: 'SM 阔屏' },
+    pad:   { name: 'MatePad Pro 13.2"', kind: '平板横屏', ratio: '3:2', vp: '1440×960', px: '2880×1920', inch: '13.2"', bp: 'XL', layout: 'XL 分栏' },
+    pc:    { name: 'MateBook Pro', kind: '鸿蒙电脑', ratio: '3:2', vp: '1560×1040', px: '3120×2080', inch: '14.2"', bp: 'XL', layout: 'XL 桌面窗' },
+    watch: { name: 'WATCH GT 5 Pro', kind: '圆屏', ratio: '1:1', vp: '233×233', px: '466×466', inch: '1.43"', bp: 'XS', layout: 'XS 穿戴' }
+  };
+  window.HM_DEVICE_SPECS = HM_SPECS;
+  window.nxSetDeviceForm = setDeviceForm;
   var simFixed = false;
   function setDeviceForm(form) {
-    var f = (form === 'bar' || form === 'tri') ? form : 'fold';
+    var f = HM_SPECS[form] ? form : 'fold';
     document.querySelectorAll('[data-form]').forEach(function(b){
       b.setAttribute('aria-selected', b.getAttribute('data-form') === f ? 'true' : 'false');
     });
     var shell = document.getElementById('sim-device-shell');
     if (shell) shell.setAttribute('data-form', f);
-    var names = { bar: 'Mate 70 Pro 直板 · 确认订单', fold: 'Mate X6 折叠展开 · 确认订单', tri: 'Mate XT 三折 · 确认订单' };
+    var sp = HM_SPECS[f];
     var cap = document.getElementById('phone-caption');
-    if (cap) cap.textContent = names[f] || names.fold;
+    if (cap) cap.textContent = sp.name + ' ' + sp.kind + ' · 确认订单';
+    var spec = document.getElementById('phone-spec');
+    if (spec) spec.innerHTML = '<b>' + sp.ratio + '</b><span>' + sp.vp + ' vp</span><span>' + sp.px + '</span><span>' + sp.bp + '</span>';
     var overlap = document.getElementById('sim-overlap-bar');
     var hrBadge = document.getElementById('device-hr-badge');
     var showWarn = (f === 'fold' && !simFixed);
@@ -13950,10 +14763,11 @@ cindy@deveco Healthy_life % </pre>
     var stBg = document.getElementById('status-bg-task');
     if (x6c) x6c.classList.remove('nx-verify-card--fail');
     if (x6t) { x6t.className = 'de-tag de-tag--success'; x6t.textContent = 'Pass'; }
-    if (x6b) { x6b.className = 'nx-verify-mini__btn'; x6b.textContent = '已避让 0vp'; }
+    window.__nxFoldFixed = true;
+    if (x6b) { x6b.setAttribute('data-safe', 'ok'); var x6sl = document.getElementById('verify-safe-label'); if (x6sl) x6sl.textContent = 'SafeArea 已避让 34vp · 0 遮挡'; }
     if (x6m) x6m.textContent = '✓ Hot Reload 后 0 遮挡 (三级页保留)';
-    if (vb) { vb.className = 'de-tag de-tag--success'; vb.textContent = '3/3 Pass'; }
-    if (stBg) stBg.textContent = '后台自验证：3/3 Pass';
+    if (typeof window.nxRefreshVerifyBadge === 'function') window.nxRefreshVerifyBadge();
+    else if (vb) { vb.className = 'de-tag de-tag--success'; vb.textContent = '3/3 Pass'; }
     showToast('Hot Reload 已生效：0 遮挡，并保留当前三级结算页状态');
   });
   document.getElementById('btn-jump-fail-scene').addEventListener('click', function(){
@@ -16831,6 +17645,24 @@ cindy@deveco Healthy_life % </pre>
         safeTxt: 'SafeArea 已避让 28vp'
       }
     };
+    (function(){
+      var HS = window.HM_DEVICE_SPECS || {};
+      var extra = {
+        purax: { func: '✓ 结算链路 4/4 通过', ui: '✓ 阔屏单列 0 遮挡', safeOk: true, safeTxt: 'SafeArea 已避让 30vp' },
+        pad:   { func: '✓ 分栏下单 4/4 通过', ui: '✓ XL 分栏 0 越界 · 120 fps', safeOk: true, safeTxt: 'SafeArea 已避让 24vp' },
+        pc:    { func: '✓ 键鼠下单 4/4 通过', ui: '✓ 桌面窗 0 越界 · 窗口缩放正常', safeOk: true, safeTxt: '窗口底边 0 遮挡' },
+        watch: { func: '✓ 腕上协同支付 2/2 通过', ui: '✓ 圆屏安全圈 0 裁切', safeOk: true, safeTxt: '圆屏安全圈 0 裁切' }
+      };
+      Object.keys(HS).forEach(function(k){
+        var sp = HS[k];
+        var base = FORM_META[k] || extra[k] || {};
+        base.name = sp.name;
+        base.badge = sp.layout;
+        base.yiduo = sp.layout;
+        base.ruler = sp.name + ' · ' + sp.vp + ' vp · ' + sp.bp + ' · /order/checkout';
+        FORM_META[k] = base;
+      });
+    })();
     var currentVerifyForm = 'fold';
     var verifyCanvas = document.getElementById('verify-canvas');
     var verifyRealDev = document.getElementById('verify-real-device');
@@ -16843,7 +17675,9 @@ cindy@deveco Healthy_life % </pre>
     var verifySafeLabel = document.getElementById('verify-safe-label');
 
     function setVerifyStageForm(form) {
-      var m = FORM_META[form] || FORM_META.fold;
+      if (!FORM_META[form]) form = 'fold';
+      var m = FORM_META[form];
+      if (form === 'fold' && window.__nxFoldFixed) m = Object.assign({}, m, { ui: '✓ Hot Reload 后 0 遮挡（三级页保留）', safeOk: true, safeTxt: 'SafeArea 已避让 34vp · 0 遮挡' });
       currentVerifyForm = form;
       if (verifyRealDev) verifyRealDev.setAttribute('data-form', form);
       if (verifyRuler) verifyRuler.textContent = m.ruler;
@@ -16864,11 +17698,7 @@ cindy@deveco Healthy_life % </pre>
         btnHover.setAttribute('aria-pressed', 'false');
       }
     }
-    document.querySelectorAll('[data-vstage]').forEach(function(btn){
-      btn.addEventListener('click', function(){
-        setVerifyStageForm(btn.getAttribute('data-vstage'));
-      });
-    });
+    window.nxSetVerifyForm = setVerifyStageForm;
 
     function bindTraitToggle(id, attr, onMsg, offMsg, requireFold) {
       var btn = document.getElementById(id);
@@ -16910,6 +17740,7 @@ cindy@deveco Healthy_life % </pre>
     var sideHarnessBadge = document.getElementById('side-harness-badge');
 
     function switchHarnessTab(tab) {
+      window.nxSwitchHarnessTab = switchHarnessTab;
       document.querySelectorAll('[data-htab]').forEach(function(b){
         b.setAttribute('aria-selected', b.getAttribute('data-htab') === tab ? 'true' : 'false');
       });
@@ -16955,6 +17786,8 @@ cindy@deveco Healthy_life % </pre>
       btnSpecSync.disabled = true;
       btnSpecSync.textContent = '已同步';
       if (sideHarnessBadge) sideHarnessBadge.hidden = true;
+      var hHeadTag = document.querySelector('#center-harness-page .nx-subpage__title .de-tag');
+      if (hHeadTag) { hHeadTag.className = 'de-tag de-tag--success'; hHeadTag.textContent = '已对齐'; }
       showToast('已同步 SPEC.md §3.2');
     });
     var btnSpecNewTask = document.getElementById('btn-spec-new-task');
@@ -16994,9 +17827,7 @@ cindy@deveco Healthy_life % </pre>
     // Deep link: ?harness=1&htab=spec|harness|memory
     try {
       var qsV19 = new URLSearchParams(window.location.search);
-      if (qsV19.get('harness') === '1') {
-        window.openHarnessModal(qsV19.get('htab') || 'spec');
-      }
+      /* handled by v18 in-workspace subpage */
       if (qsV19.get('vform') === 'bar' || qsV19.get('vform') === 'fold' || qsV19.get('vform') === 'tri') {
         setVerifyStageForm(qsV19.get('vform'));
       }
@@ -17094,6 +17925,296 @@ cindy@deveco Healthy_life % </pre>
       }
       if (qL2.get('shots') === '1' && agcShotsGrid) agcShotsGrid.hidden = false;
     } catch (eL2) {}
+  })();
+
+  /* === NX80_V18_RIGHT_SUBPAGE_AND_DEVICE_POOL_JS === */
+  (function initNx80V18SubpagesAndDevicePool() {
+    var centerMain = document.querySelector('.nx-center');
+    var harnessPage = document.getElementById('center-harness-page');
+    var autoPage = document.getElementById('center-automations-page');
+    var btnRules = document.getElementById('btn-side-rules');
+    var btnAuto = document.getElementById('btn-side-automations');
+    var btnNewSess = document.getElementById('btn-new-session');
+    var configMask = document.getElementById('config-mask');
+    var lastChatSessKey = 's1';
+
+    function clearSubpageState() {
+      if (centerMain) centerMain.classList.remove('is-subpage');
+      if (harnessPage) harnessPage.hidden = true;
+      if (autoPage) autoPage.hidden = true;
+      if (btnRules) btnRules.removeAttribute('aria-current');
+      if (btnAuto) btnAuto.removeAttribute('aria-current');
+    }
+
+    function openSubpage(which, tab) {
+      if (typeof closeConfigModals === 'function') closeConfigModals();
+      var apiPop = document.getElementById('api-lock-popover');
+      if (apiPop) apiPop.hidden = true;
+      if (configMask) configMask.hidden = true;
+      document.querySelectorAll('.nx-sess-row[data-session]').forEach(function(b){ b.removeAttribute('aria-current'); });
+      if (btnNewSess) btnNewSess.removeAttribute('aria-current');
+      if (centerMain) {
+        centerMain.classList.remove('is-welcome');
+        centerMain.classList.remove('is-project-home');
+        centerMain.classList.add('is-subpage');
+      }
+      if (typeof setRightVisible === 'function') setRightVisible(false);
+      if (harnessPage) harnessPage.hidden = (which !== 'harness');
+      if (autoPage) autoPage.hidden = (which !== 'automations');
+      if (btnRules) {
+        if (which === 'harness') btnRules.setAttribute('aria-current', 'page');
+        else btnRules.removeAttribute('aria-current');
+      }
+      if (btnAuto) {
+        if (which === 'automations') btnAuto.setAttribute('aria-current', 'page');
+        else btnAuto.removeAttribute('aria-current');
+      }
+      if (which === 'harness' && typeof window.nxSwitchHarnessTab === 'function') {
+        window.nxSwitchHarnessTab(tab || 'spec');
+      }
+      if (statusCrumb) {
+        statusCrumb.innerHTML = currentProjectName() + ' › <strong>' + (which === 'harness' ? 'Spec 与 Harness' : '定时与自动化') + '</strong>';
+      }
+    }
+
+    function returnToChat() {
+      clearSubpageState();
+      if (typeof loadSession === 'function') {
+        loadSession(lastChatSessKey || 's1');
+      }
+    }
+
+    // Wrap loadSession & session clicks so subpages exit cleanly
+    var origLoadSession = loadSession;
+    loadSession = function(key) {
+      clearSubpageState();
+      if (key && key !== 'empty') lastChatSessKey = key;
+      return origLoadSession.apply(this, arguments);
+    };
+    window.nxOpenHarnessPage = function(tab) { openSubpage('harness', tab || 'spec'); };
+    window.nxOpenAutomationsPage = function() { openSubpage('automations'); };
+    // Override modal opener so every existing caller routes to the right-side in-workspace page
+    window.openHarnessModal = function(tab) { openSubpage('harness', tab || 'spec'); };
+
+    if (btnRules) {
+      var clonedRules = btnRules.cloneNode(true);
+      btnRules.parentNode.replaceChild(clonedRules, btnRules);
+      btnRules = clonedRules;
+      btnRules.addEventListener('click', function(){ openSubpage('harness', 'spec'); });
+    }
+    if (btnAuto) {
+      var clonedAuto = btnAuto.cloneNode(true);
+      btnAuto.parentNode.replaceChild(clonedAuto, btnAuto);
+      btnAuto = clonedAuto;
+      btnAuto.addEventListener('click', function(){ openSubpage('automations'); });
+    }
+    document.querySelectorAll('[data-subpage-back]').forEach(function(b){
+      b.addEventListener('click', returnToChat);
+    });
+    document.querySelectorAll('[data-auto-run]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var label = b.getAttribute('data-auto-run') || '巡检任务';
+        returnToChat();
+        if (typeof composerInput !== 'undefined' && composerInput) {
+          composerInput.value = '/loop ' + label;
+          composerInput.focus();
+        }
+        showToast('已载入任务：' + label);
+      });
+    });
+    var btnAutoCreate = document.getElementById('btn-auto-create');
+    if (btnAutoCreate) btnAutoCreate.addEventListener('click', function(){
+      returnToChat();
+      if (typeof composerInput !== 'undefined' && composerInput) {
+        composerInput.value = '/loop 每日构建完成后跑直板/折叠/三折安全区与折痕回归';
+        composerInput.focus();
+      }
+      showToast('已预填自动化 Loop 指令');
+    });
+    var btnHarnessBack = document.getElementById('btn-harness-close');
+    if (btnHarnessBack) {
+      btnHarnessBack.textContent = '返回会话';
+      btnHarnessBack.addEventListener('click', returnToChat);
+    }
+
+    // Shared device queue & dynamic add menu for #pane-verify and #pane-device
+    var HS = window.HM_DEVICE_SPECS || {};
+    var ALL_FORMS = ['bar', 'fold', 'tri', 'purax', 'pad', 'pc', 'watch'];
+    var activeQueue = ['bar', 'fold', 'tri'];
+    var currentForm = 'fold';
+    var floatMenu = document.createElement('div');
+    floatMenu.className = 'nx-vdev-menu';
+    floatMenu.setAttribute('role', 'menu');
+    floatMenu.hidden = true;
+    document.body.appendChild(floatMenu);
+    var openMenuAnchor = null;
+
+    function formStatus(k) {
+      if (k === 'fold' && !window.__nxFoldFixed) return { ok: false, txt: 'Fail · 12vp' };
+      return { ok: true, txt: 'Pass' };
+    }
+    function refreshBadgeAndTriggers() {
+      var pass = activeQueue.filter(function(k){ return formStatus(k).ok; }).length;
+      var total = activeQueue.length;
+      var vb = document.getElementById('dev-verify-badge');
+      if (vb) {
+        vb.className = 'de-tag ' + (pass === total ? 'de-tag--success' : 'de-tag--danger');
+        vb.textContent = pass + '/' + total + ' Pass';
+      }
+      var stBg = document.getElementById('status-bg-task');
+      if (stBg) stBg.textContent = '后台自验证：' + pass + '/' + total + ' Pass';
+
+      var sp = HS[currentForm] || HS.fold || { name: 'Mate X6', kind: '折叠展开', ratio: '10.1:11', vp: '688×750', px: '2240×2440', bp: 'MD' };
+      var st = formStatus(currentForm);
+      document.querySelectorAll('[data-vdev-host]').forEach(function(host){
+        var isCompact = host.getAttribute('data-vdev-host') === 'device';
+        host.innerHTML =
+          '<button type="button" class="nx-vdev-trigger" data-vdev-open="' + host.getAttribute('data-vdev-host') + '" aria-haspopup="listbox" aria-expanded="false">' +
+            '<span class="nx-vdev-trigger__main">' +
+              '<strong>' + sp.name + (isCompact ? '' : '（' + sp.kind + '）') + '</strong>' +
+              '<span class="nx-vdev-trigger__ratio">' + sp.ratio + '</span>' +
+              '<span class="nx-vdev-trigger__vp">' + sp.vp + ' vp · ' + sp.bp + '</span>' +
+            '</span>' +
+            (isCompact ? '' : '<span class="de-tag ' + (st.ok ? 'de-tag--success' : 'de-tag--danger') + '" style="flex:none">' + st.txt + '</span>') +
+            '<span style="color:var(--text-tertiary);flex:none">▾</span>' +
+          '</button>';
+        var trig = host.querySelector('.nx-vdev-trigger');
+        if (trig) trig.addEventListener('click', function(e){
+          e.stopPropagation();
+          toggleDropdown(trig, 'switch');
+        });
+      });
+
+      var vrChip = document.getElementById('verify-ratio-chip');
+      if (vrChip) vrChip.innerHTML = '<b>比例 ' + sp.ratio + '</b><span>' + sp.px + '</span>';
+    }
+    window.nxRefreshVerifyBadge = refreshBadgeAndTriggers;
+
+    function syncAllFormViews(f) {
+      currentForm = HS[f] ? f : 'fold';
+      if (activeQueue.indexOf(currentForm) === -1) activeQueue.push(currentForm);
+      if (typeof window.nxSetDeviceForm === 'function') window.nxSetDeviceForm(currentForm);
+      if (typeof window.nxSetVerifyForm === 'function') window.nxSetVerifyForm(currentForm);
+      refreshBadgeAndTriggers();
+    }
+
+    function positionMenu(anchor) {
+      var r = anchor.getBoundingClientRect();
+      floatMenu.style.left = Math.min(Math.max(8, r.left), window.innerWidth - 340) + 'px';
+      floatMenu.style.top = (r.bottom + 6) + 'px';
+    }
+    function closeMenu() {
+      floatMenu.hidden = true;
+      if (openMenuAnchor) { openMenuAnchor.setAttribute('aria-expanded', 'false'); openMenuAnchor = null; }
+    }
+    function toggleDropdown(anchor, mode) {
+      if (!floatMenu.hidden && openMenuAnchor === anchor) { closeMenu(); return; }
+      openMenuAnchor = anchor;
+      anchor.setAttribute('aria-expanded', 'true');
+      var available = ALL_FORMS.filter(function(k){ return activeQueue.indexOf(k) === -1; });
+      if (mode === 'switch') {
+        var html = '<div class="nx-vdev-menu__head"><span>已加入验证队列（' + activeQueue.length + '）</span><span>比例 · 逻辑分辨率</span></div>';
+        activeQueue.forEach(function(k){
+          var sp = HS[k];
+          var st = formStatus(k);
+          var removable = ['bar', 'fold', 'tri'].indexOf(k) === -1;
+          html += '<div class="nx-vdev-opt" role="option" data-pick-form="' + k + '" aria-selected="' + (k === currentForm ? 'true' : 'false') + '">' +
+            '<span class="nx-vdev-opt__name"><strong>' + sp.name + ' · ' + sp.kind + '</strong><span class="nx-vdev-opt__spec">比例 ' + sp.ratio + ' · ' + sp.vp + ' vp · ' + sp.px + ' · ' + sp.bp + '</span></span>' +
+            '<span class="de-tag ' + (st.ok ? 'de-tag--success' : 'de-tag--danger') + '">' + st.txt + '</span>' +
+            (removable ? '<button type="button" class="nx-vdev-opt__del" data-del-form="' + k + '" title="移除">×</button>' : '<span></span>') +
+          '</div>';
+        });
+        if (available.length) {
+          html += '<div class="nx-vdev-menu__sep"></div><div class="nx-vdev-menu__head"><span>+ 从 Device Box 新增设备</span><span>点击加入</span></div>';
+          available.forEach(function(k){
+            var sp = HS[k];
+            html += '<button type="button" class="nx-vdev-opt" data-add-form="' + k + '">' +
+              '<span class="nx-vdev-opt__name"><strong>+ ' + sp.name + ' · ' + sp.kind + '</strong><span class="nx-vdev-opt__spec">比例 ' + sp.ratio + ' · ' + sp.vp + ' vp · ' + sp.bp + '</span></span>' +
+              '<span class="de-tag">' + sp.bp + '</span><span></span></button>';
+          });
+        }
+        floatMenu.innerHTML = html;
+      } else {
+        var htmlAdd = '<div class="nx-vdev-menu__head"><span>从 Device Box 添加至验证队列</span><span>' + available.length + ' 款可选</span></div>';
+        if (!available.length) {
+          htmlAdd += '<div style="padding:10px 8px;font-size:12px;color:var(--text-tertiary)">已添加全部 7 种设备形态。</div>';
+        } else {
+          available.forEach(function(k){
+            var sp = HS[k];
+            htmlAdd += '<button type="button" class="nx-vdev-opt" data-add-form="' + k + '">' +
+              '<span class="nx-vdev-opt__name"><strong>' + sp.name + ' · ' + sp.kind + '</strong><span class="nx-vdev-opt__spec">比例 ' + sp.ratio + ' · ' + sp.vp + ' vp · ' + sp.px + ' · ' + sp.bp + '</span></span>' +
+              '<span class="de-tag de-tag--brand">添加</span><span></span></button>';
+          });
+        }
+        floatMenu.innerHTML = htmlAdd;
+      }
+      floatMenu.hidden = false;
+      positionMenu(anchor);
+    }
+
+    floatMenu.addEventListener('click', function(e){
+      var del = e.target.closest('[data-del-form]');
+      if (del) {
+        e.stopPropagation();
+        var dk = del.getAttribute('data-del-form');
+        activeQueue = activeQueue.filter(function(x){ return x !== dk; });
+        if (currentForm === dk) currentForm = 'fold';
+        syncAllFormViews(currentForm);
+        if (openMenuAnchor) toggleDropdown(openMenuAnchor, 'switch');
+        showToast('已从队列移除 ' + (HS[dk] ? HS[dk].name : dk));
+        return;
+      }
+      var add = e.target.closest('[data-add-form]');
+      if (add) {
+        var ak = add.getAttribute('data-add-form');
+        if (activeQueue.indexOf(ak) === -1) activeQueue.push(ak);
+        syncAllFormViews(ak);
+        closeMenu();
+        showToast('已添加 ' + HS[ak].name + '（比例 ' + HS[ak].ratio + '）');
+        return;
+      }
+      var pick = e.target.closest('[data-pick-form]');
+      if (pick) {
+        var pk = pick.getAttribute('data-pick-form');
+        syncAllFormViews(pk);
+        closeMenu();
+      }
+    });
+    var btnAdd = document.getElementById('btn-vdev-add');
+    if (btnAdd) btnAdd.addEventListener('click', function(e){
+      e.stopPropagation();
+      toggleDropdown(btnAdd, 'add');
+    });
+    document.addEventListener('click', function(e){
+      if (!floatMenu.hidden && !floatMenu.contains(e.target)) closeMenu();
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && !floatMenu.hidden) closeMenu();
+    });
+
+    // Update URL deep link support: ?harness=1&htab=..., ?page=automations, ?adddev=pad
+    try {
+      var qsV18 = new URLSearchParams(window.location.search);
+      if (qsV18.get('adddev') && HS[qsV18.get('adddev')]) {
+        var ad = qsV18.get('adddev');
+        if (activeQueue.indexOf(ad) === -1) activeQueue.push(ad);
+        currentForm = ad;
+      }
+      if (qsV18.get('theme') === 'dark' || qsV18.get('theme') === 'light') { document.getElementById('ide-root').setAttribute('data-theme', qsV18.get('theme')); }
+      if (qsV18.get('vform') && HS[qsV18.get('vform')]) currentForm = qsV18.get('vform');
+      syncAllFormViews(currentForm);
+      if (qsV18.get('harness') === '1') {
+        openSubpage('harness', qsV18.get('htab') || 'spec');
+      } else if (qsV18.get('page') === 'automations') {
+        openSubpage('automations');
+      }
+      if (qsV18.get('opendev') === '1' && btnAdd) {
+        setTimeout(function(){
+          var trig = document.querySelector('#pane-verify .nx-vdev-trigger');
+          if (trig) toggleDropdown(trig, 'switch');
+        }, 120);
+      }
+    } catch (e18s) {}
   })();
 
 })();
