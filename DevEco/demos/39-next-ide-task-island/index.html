@@ -3473,6 +3473,170 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
 .nx-empty-guard[hidden] {
   display: none !important;
 }
+/* L2 Hi-Fi: Worktree badge, Overlay compare, AGC shots, Diag modal, Queued bar */
+.nx-wt-tag {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  padding: 0 4px;
+  height: 15px;
+  line-height: 15px;
+  border-radius: 3px;
+  background: var(--surface-hover);
+  color: var(--text-tertiary);
+  flex-shrink: 0;
+}
+[data-theme="dark"] .nx-float-pill {
+  background: var(--nx-s3) !important;
+  color: var(--text-primary) !important;
+  backdrop-filter: none !important;
+}
+[data-theme="dark"] .nx-code-tabs .de-tab[data-selected="true"] {
+  background: var(--nx-s3);
+  color: var(--text-primary);
+}
+[data-theme="dark"] .de-session-sidebar__new {
+  background: var(--nx-s2);
+  color: var(--text-primary);
+}
+.nx-voverlay-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  border: 1.5px dashed var(--color-info);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 44px 10px 56px;
+}
+.nx-voverlay-layer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: var(--ov-alpha, 0.45);
+  background: repeating-linear-gradient(
+    to right,
+    color-mix(in srgb, var(--color-info) 24%, transparent) 0,
+    color-mix(in srgb, var(--color-info) 24%, transparent) 1px,
+    transparent 1px,
+    transparent 18px
+  ), repeating-linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--color-info) 24%, transparent) 0,
+    color-mix(in srgb, var(--color-info) 24%, transparent) 1px,
+    transparent 1px,
+    transparent 18px
+  );
+  pointer-events: none;
+}
+.nx-voverlay-layer[hidden] { display: none !important; }
+.nx-voverlay-badge {
+  position: relative;
+  z-index: 1;
+  align-self: flex-start;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--color-info);
+  color: var(--surface-window);
+  font-size: 10px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+.nx-voverlay-badge--err { background: var(--color-error); align-self: flex-end; }
+.nx-voverlay-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px 2px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+.nx-voverlay-bar[hidden] { display: none !important; }
+.nx-voverlay-bar input[type="range"] { flex: 1; accent-color: var(--color-info); }
+.nx-agc-shots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 6px;
+}
+.nx-agc-shots[hidden] { display: none !important; }
+.nx-agc-shot {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px;
+  background: var(--nx-s3, var(--surface-editor));
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 10.5px;
+}
+.nx-agc-shot__box {
+  height: 48px;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  background: var(--surface-window);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-tertiary);
+}
+.nx-rev-card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: var(--nx-s2, var(--surface-card));
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+}
+.nx-rev-card[data-resolved="true"] { opacity: 0.65; }
+.nx-hilog-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.nx-diag-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(540px, 92vw);
+  background: var(--surface-dialog, var(--nx-s2));
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow-dialog, var(--shadow-popover));
+  padding: 16px 20px;
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.nx-diag-modal[hidden] { display: none !important; }
+.nx-plan-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-primary);
+}
+.nx-queued-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--nx-s2, var(--surface-card));
+  font-size: 11.5px;
+  margin-bottom: 6px;
+}
+.nx-queued-strip[hidden] { display: none !important; }
 .nx-scope-bar {
   flex: none;
   height: 26px;
@@ -5487,8 +5651,8 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
           <button type="button" class="nx-proj__add" data-new-in-project="healthy" title="在该项目下新建对话" aria-label="在 Healthy_life 新建对话"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-add"/></svg></button>
         </div>
         <div class="nx-proj__list" id="proj-healthy-list">
-            <button type="button" class="nx-sess-row" data-session="s1" data-project="healthy" data-status="waiting" data-starred="true"><span class="de-dot-status" data-tone="warn" title="待确认"></span><span class="nx-sess-row__title">购物车结算重构 · 批注与局部改</span><span class="nx-sess-row__diff"><span class="add">+24</span><span class="del">-8</span></span><span class="nx-sess-flag">置顶</span><span class="nx-sess-row__time" title="2026-12-08 19:52">now</span><span class="nx-sess-actions"><span class="nx-sess-act" role="button" tabindex="0" data-sess-act="star" aria-pressed="true" title="取消收藏"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-pin"/></svg></span><span class="nx-sess-act" role="button" tabindex="0" data-sess-act="archive" title="归档"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-delete"/></svg></span></span></button>
-            <button type="button" class="nx-sess-row" data-session="s2" data-project="healthy" data-status="running" data-starred="false"><span class="nx-sess-dot-run" title="运行中"></span><span class="nx-sess-row__title">增量构建性能画像与一键优化</span><span class="nx-sess-flag">置顶</span><span class="nx-sess-row__time" title="2026-12-08 19:44">8m</span><span class="nx-sess-actions"><span class="nx-sess-act" role="button" tabindex="0" data-sess-act="star" aria-pressed="false" title="收藏"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-pin"/></svg></span><span class="nx-sess-act nx-sess-act--stop" role="button" tabindex="0" data-sess-act="stop" title="停止任务"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-stop"/></svg></span><span class="nx-sess-act" role="button" tabindex="0" data-sess-act="archive" title="归档"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-delete"/></svg></span></span></button>
+            <button type="button" class="nx-sess-row" data-session="s1" data-project="healthy" data-status="waiting" data-starred="true"><span class="de-dot-status" data-tone="warn" title="待确认"></span><span class="nx-sess-row__title">购物车结算重构 · 批注与局部改</span><span class="nx-wt-tag">wt/cart</span><span class="nx-sess-row__diff"><span class="add">+24</span><span class="del">-8</span></span><span class="nx-sess-row__time" title="2026-12-08 19:52">now</span><span class="nx-sess-actions"><span class="nx-sess-act" role="button" tabindex="0" data-sess-act="star" aria-pressed="true" title="取消收藏"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-pin"/></svg></span><span class="nx-sess-act" role="button" tabindex="0" data-sess-act="archive" title="归档"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-delete"/></svg></span></span></button>
+            <button type="button" class="nx-sess-row" data-session="s2" data-project="healthy" data-status="running" data-starred="false"><span class="nx-sess-dot-run" title="运行中"></span><span class="nx-sess-row__title">增量构建性能画像与优化</span><span class="nx-wt-tag">wt/perf</span><span class="nx-sess-row__time" title="2026-12-08 19:44">8m</span><span class="nx-sess-actions"><span class="nx-sess-act" role="button" tabindex="0" data-sess-act="star" aria-pressed="false" title="收藏"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-pin"/></svg></span><span class="nx-sess-act nx-sess-act--stop" role="button" tabindex="0" data-sess-act="stop" title="停止任务"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-stop"/></svg></span><span class="nx-sess-act" role="button" tabindex="0" data-sess-act="archive" title="归档"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-delete"/></svg></span></span></button>
             <button type="button" class="nx-sess-row" data-session="s3" data-project="healthy" data-status="error" data-starred="false"><span class="de-dot-status" data-tone="error" title="存在失败项"></span><span class="nx-sess-row__title">直板 / 折叠 / 双折叠并行自验证</span><span class="nx-sess-flag">最近</span><span class="nx-sess-row__time" title="2026-12-08 16:40">3h</span><span class="nx-sess-actions"><span class="nx-sess-act" role="button" tabindex="0" data-sess-act="star" aria-pressed="false" title="收藏"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-pin"/></svg></span><span class="nx-sess-act" role="button" tabindex="0" data-sess-act="archive" title="归档"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-delete"/></svg></span></span></button>
             <button type="button" class="nx-sess-row" data-session="s4" data-project="healthy" data-status="done" data-starred="true"><span class="nx-sess-dot-idle" aria-hidden="true"></span><span class="nx-sess-row__title">优化首次安装后的冷启动耗时</span><span class="nx-sess-flag">置顶</span><span class="nx-sess-row__time" title="2026-12-08 19:27">25m</span><span class="nx-sess-actions"><span class="nx-sess-act" role="button" tabindex="0" data-sess-act="star" aria-pressed="true" title="取消收藏"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-pin"/></svg></span><span class="nx-sess-act" role="button" tabindex="0" data-sess-act="archive" title="归档"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-delete"/></svg></span></span></button>
             <button type="button" class="nx-sess-row" data-session="s6" data-project="healthy" data-status="done" data-starred="false"><span class="nx-sess-dot-idle" aria-hidden="true"></span><span class="nx-sess-row__title">解决 ArkTS 状态刷新与列表卡顿</span><span class="nx-sess-flag">置顶</span><span class="nx-sess-row__time" title="2026-12-08 18:45">1h</span><span class="nx-sess-actions"><span class="nx-sess-act" role="button" tabindex="0" data-sess-act="star" aria-pressed="false" title="收藏"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-pin"/></svg></span><span class="nx-sess-act" role="button" tabindex="0" data-sess-act="archive" title="归档"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-delete"/></svg></span></span></button>
@@ -5567,7 +5731,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
           <div class="nx-float-item" data-float-idx="0" data-prio="0">
             <div class="nx-float-item__meta">
               <strong>P0 · Mate X6 底部遮挡 12vp</strong>
-              <span>CartFooter.ets:L44 · +4/-2 待审批</span>
+              <span>CartFooter.ets:L28 · +4/-2 待审批</span>
             </div>
             <div class="nx-float-item__acts">
               <button type="button" class="nx-inline-btn" data-float-action="approve" data-float-resolve="0">批准</button>
@@ -5666,12 +5830,17 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
             <button type="button" class="de-chip" data-slash="/inspect">/inspect 轻量组件拾取</button>
             <button type="button" class="de-chip" data-slash="/profile">/profile 冷启动泳道诊断</button>
           </div>
+          <div class="nx-queued-strip" id="nx-queued-strip" hidden>
+            <span id="nx-queued-text">排队中：追加校验三折叠展开态间距</span>
+            <button type="button" class="nx-inline-btn" id="btn-cancel-queued">取消</button>
+          </div>
           <div class="nx-picker-bar" id="ctx-picker" hidden>
             <span style="color:var(--text-tertiary)">添加上下文：</span>
-            <button type="button" class="de-chip" data-pick-ctx="@CartFooter.ets:L41-44">@CartFooter.ets:L41-44</button>
-            <button type="button" class="de-chip" data-pick-ctx="@EntryAbility.ets:L19">@EntryAbility.ets:L19</button>
-            <button type="button" class="de-chip" data-pick-ctx="@Button#CheckoutBtn">@Button#CheckoutBtn</button>
-            <button type="button" class="de-chip" data-pick-ctx="@hvigorfile.ts">@hvigorfile.ts</button>
+            <button type="button" class="de-chip" data-pick-ctx="@Design:Checkout.pix">@Design:Checkout.pix</button>
+            <button type="button" class="de-chip" data-pick-ctx="@Docs(API 22)">@Docs(API 22)</button>
+            <button type="button" class="de-chip" data-pick-ctx="@HiLog 崩溃栈">@HiLog 崩溃栈</button>
+            <button type="button" class="de-chip" data-pick-ctx="@Device:Mate X6">@Device:Mate X6</button>
+            <button type="button" class="de-chip" data-pick-ctx="@CartFooter.ets:L31">@CartFooter.ets:L31</button>
           </div>
                     <div class="nx-composer-toprow">
             <div class="nx-proj-anchor nx-proj-anchor--composer">
@@ -5859,7 +6028,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
         <div class="de-code-editor" id="code-editor-box"></div>
         <div class="nx-annot-box" id="annot-box">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-            <strong id="annot-target-label">已选中代码行：CartFooter.ets:L44</strong>
+            <strong id="annot-target-label">已选中代码行：CartFooter.ets:L28</strong>
             <span class="de-tag" id="annot-queue-count">批注队列 0 条</span>
           </div>
           <div class="nx-annot-queue" id="code-annot-queue" hidden></div>
@@ -5880,6 +6049,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
           <div class="de-segmented" role="group" aria-label="Diff 布局">
             <button type="button" class="de-segmented__item" data-diffmode="inline" aria-selected="true">Inline</button>
             <button type="button" class="de-segmented__item" data-diffmode="split" aria-selected="false">双栏</button>
+            <button type="button" class="de-segmented__item" data-diffmode="review" aria-selected="false">评审 (2)</button>
           </div>
           <div class="nx-diff-files" role="group" aria-label="按文件筛选变更">
             <button type="button" class="nx-diff-ftab" data-diff-filter="all" aria-selected="true">全部 3</button>
@@ -5949,7 +6119,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
                 <div style="display:flex;justify-content:space-between;color:var(--text-tertiary)"><span>19:52</span><span>三级页</span></div>
                 <div><strong>‹ 确认订单</strong> · ¥4,579</div>
                 <div class="nx-dual-cta"><span>实付 ¥4,579</span><span>去结算</span></div>
-                <div class="nx-dual-warn" id="dual-x6-warn">底部遮挡 12vp · CartFooter:L44</div>
+                <div class="nx-dual-warn" id="dual-x6-warn">底部遮挡 12vp · CartFooter:L28</div>
               </div>
             </div>
             <div class="nx-dual-bar">
@@ -6027,7 +6197,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
                     </button>
                     <div class="nx-sim-overlap-bar" id="sim-overlap-bar">
                       <span style="display:inline-flex;align-items:center;gap:4px"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-warning"/></svg>底部遮挡 12vp</span>
-                      <span>CartFooter:L44</span>
+                      <span>CartFooter:L28</span>
                     </div>
                   </div>
                   <div class="nx-sim-gesture" aria-hidden="true"></div>
@@ -6050,12 +6220,12 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
               <div class="nx-insp-kv" id="insp-node-props">
                 <div><span>width / padding</span><code>180vp · bottom 8vp</code></div>
                 <div><span>expandSafeArea</span><code>未声明 (冲突 12vp)</code></div>
-                <div><span>节点源码</span><code>CartFooter.ets:44</code></div>
+                <div><span>节点源码</span><code>CartFooter.ets:28</code></div>
                 <div><span>当前页面状态</span><code>已保留三级结算页</code></div>
               </div>
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
                 <button type="button" class="de-button de-button--primary de-button--s" id="btn-insp-send">引用至对话</button>
-                <button type="button" class="de-button de-button--secondary de-button--s" id="btn-insp-jump">定位源码 L44</button>
+                <button type="button" class="de-button de-button--secondary de-button--s" id="btn-insp-jump">定位源码 L28</button>
               </div>
             </div>
           </div>
@@ -6101,13 +6271,18 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
               <span class="nx-canvas-ruler__info" id="verify-ruler-info">Mate X6 · 688×750 vp · MD · /order/checkout</span>
               <div class="nx-hm-trait-bar">
                 <button type="button" class="nx-hm-toggle" id="btn-vtrait-guides" aria-pressed="true">安全区/折痕</button>
+                <button type="button" class="nx-hm-toggle" id="btn-vtrait-overlay" aria-pressed="false">设计稿比对</button>
                 <button type="button" class="nx-hm-toggle" id="btn-vtrait-hover" aria-pressed="false">悬停态</button>
                 <button type="button" class="nx-hm-toggle" id="btn-vtrait-livewin" aria-pressed="false">实况窗</button>
               </div>
             </div>
 
             <div class="nx-real-device" id="verify-real-device" data-form="fold">
-              <div class="nx-real-screen" id="verify-x6-screen">
+              <div class="nx-real-screen" id="verify-x6-screen" style="position:relative">
+                <div class="nx-voverlay-layer" id="nx-voverlay-layer" hidden style="--ov-alpha:0.45">
+                  <span class="nx-voverlay-badge">Design Token #0A59F7</span>
+                  <span class="nx-voverlay-badge nx-voverlay-badge--err">SafeArea -12vp · 色差 #2563EB</span>
+                </div>
                 <span class="nx-crease-band nx-crease-band--1" aria-hidden="true"><span class="nx-crease-label">折痕避让</span></span>
                 <span class="nx-crease-band nx-crease-band--2" aria-hidden="true"><span class="nx-crease-label">折痕避让</span></span>
                 <div class="nx-real-statusbar">
@@ -6145,7 +6320,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
                     <span class="nx-real-paybtn">去结算</span>
                   </div>
                   <div class="nx-safearea-ruler" id="verify-x6-btn" data-safe="warn" title="点击直达 Inspector 现场">
-                    <span id="verify-safe-label">SafeArea 底部遮挡 12vp · CartFooter.ets:44</span>
+                    <span id="verify-safe-label">SafeArea 底部遮挡 12vp · CartFooter.ets:28</span>
                     <span>点此定位</span>
                   </div>
                 </div>
@@ -6170,8 +6345,15 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
               <div style="display:flex;gap:6px;flex-wrap:wrap">
                 <button type="button" class="de-button de-button--primary de-button--s" id="btn-jump-fail-scene">组件拾取</button>
                 <button type="button" class="de-button de-button--secondary de-button--s" id="btn-verify-snapshot-ai">附带快照提问</button>
+                <button type="button" class="de-button de-button--secondary de-button--s" id="btn-verify-to-release">签名与上架</button>
                 <button type="button" class="de-button de-button--secondary de-button--s" data-popout-device="Mate X6"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-externallink"/></svg><span>Device Box</span></button>
               </div>
+            </div>
+            <div class="nx-voverlay-bar" id="nx-voverlay-bar" hidden>
+              <span>设计稿叠底透明度</span>
+              <input type="range" id="nx-voverlay-slider" min="0" max="100" value="45" aria-label="设计稿叠底透明度">
+              <span id="nx-voverlay-val" style="font-family:var(--font-mono)">45%</span>
+              <button type="button" class="nx-inline-link" id="btn-voverlay-queue">偏差入队列</button>
             </div>
           </div>
         </div>
@@ -6256,7 +6438,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
               <strong id="slice-detail-title">热点 Slice：SyncPrefsRead (420ms · UI Main)</strong>
               <span class="de-tag de-tag--danger" id="slice-detail-tag">阻塞首帧 +35%</span>
             </div>
-            <span style="font-size:12px;color:var(--text-secondary)" id="slice-detail-desc">定位源码 <code>EntryAbility.ets:19</code>：onCreate 主线程同步反序列化 180KB 首选项配置，建议迁至 TaskPool 异步预加载。</span>
+            <span style="font-size:12px;color:var(--text-secondary)" id="slice-detail-desc">定位源码 <code>EntryAbility.ets:7</code>：onCreate 主线程同步反序列化 180KB 首选项配置，建议迁至 TaskPool 异步预加载。</span>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
               <button type="button" class="de-button de-button--primary de-button--s" id="btn-prof-ask">问 AI 深度分析此 Slice</button>
               <button type="button" class="de-button de-button--secondary de-button--s" id="btn-prof-jump-src">跳转源码 L19</button>
@@ -6297,7 +6479,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
               <div class="nx-kpi-tile"><span>峰值内存</span><strong>218 MB</strong></div>
             </div>
             <div class="nx-report-row">
-              <div><strong>Top 1 · EntryAbility.onCreate 同步读首选项</strong><div style="font-size:11px;color:var(--text-secondary)">耗时 420ms · EntryAbility.ets:19</div></div>
+              <div><strong>Top 1 · EntryAbility.onCreate 同步读首选项</strong><div style="font-size:11px;color:var(--text-secondary)">耗时 420ms · EntryAbility.ets:7</div></div>
               <button type="button" class="nx-inline-link" data-jump-slice="SyncPrefsRead">定位回泳道 Slice ↗</button>
             </div>
             <div class="nx-report-row">
@@ -6417,7 +6599,13 @@ cindy@deveco Healthy_life % </pre>
 [12:04:12] bytecode cache OFF</pre>
         </div>
         <div class="nx-pane__body" id="log-sub-hilog" hidden>
-          <pre class="nx-diff-block">I  ArkUI: CheckoutOrderPage onPageShow
+          <div class="nx-hilog-bar">
+            <label class="de-input" style="flex:1;min-width:140px"><input id="nx-hilog-filter" type="text" value="pid:4821 | tag:Checkout" aria-label="HiLog 过滤"></label>
+            <button type="button" class="de-button de-button--secondary de-button--s" id="btn-nx-ai-filter">AI 填过滤</button>
+            <button type="button" class="de-button de-button--secondary de-button--s" id="btn-nx-pull-crash">拉取历史崩溃</button>
+            <button type="button" class="de-button de-button--primary de-button--s" id="btn-nx-export-diag">导出诊断包</button>
+          </div>
+          <pre class="nx-diff-block" id="nx-hilog-pre">I  ArkUI: CheckoutOrderPage onPageShow
 W  SafeArea: bottom inset 12vp overlaps Button#CheckoutBtn
 I  Ability: foldStatus expanded</pre>
         </div>
@@ -6440,21 +6628,21 @@ I  Ability: foldStatus expanded</pre>
             <div class="nx-studio-row nx-studio-row--err nx-prob-card" data-prob-file="CartFooter.ets">
               <div class="nx-studio-row__main">
                 <strong>SafeArea 底部避让冲突（12vp）</strong>
-                <span class="nx-studio-row__sub">CartFooter.ets:44 · 折叠展开态 CheckoutBtn 未声明 expandSafeArea</span>
+                <span class="nx-studio-row__sub">CartFooter.ets:28 · 折叠展开态 CheckoutBtn 未声明 expandSafeArea</span>
               </div>
               <div class="nx-studio-row__actions">
-                <button type="button" class="nx-inline-link" data-prob-jump="CartFooter.ets" data-prob-line="44">源码 L44</button>
-                <button type="button" class="de-button de-button--secondary de-button--s" data-prob-chip="@Problem CartFooter.ets:L44 SafeArea 避让">+ AI</button>
+                <button type="button" class="nx-inline-link" data-prob-jump="CartFooter.ets" data-prob-line="28">源码 L44</button>
+                <button type="button" class="de-button de-button--secondary de-button--s" data-prob-chip="@Problem CartFooter.ets:L28 SafeArea 避让">+ AI</button>
               </div>
             </div>
             <div class="nx-studio-row nx-studio-row--warn nx-prob-card" data-prob-file="EntryAbility.ets">
               <div class="nx-studio-row__main">
                 <strong>主线程同步读取首选项耗时 420ms</strong>
-                <span class="nx-studio-row__sub">EntryAbility.ets:19 · 冷启动触发阻塞，建议迁至 TaskPool 异步预加载</span>
+                <span class="nx-studio-row__sub">EntryAbility.ets:7 · 冷启动触发阻塞，建议迁至 TaskPool 异步预加载</span>
               </div>
               <div class="nx-studio-row__actions">
-                <button type="button" class="nx-inline-link" data-prob-jump="EntryAbility.ets" data-prob-line="19">源码 L19</button>
-                <button type="button" class="de-button de-button--secondary de-button--s" data-prob-chip="@Problem EntryAbility.ets:L19 异步首选项">+ AI</button>
+                <button type="button" class="nx-inline-link" data-prob-jump="EntryAbility.ets" data-prob-line="7">源码 L19</button>
+                <button type="button" class="de-button de-button--secondary de-button--s" data-prob-chip="@Problem EntryAbility.ets:L7 异步首选项">+ AI</button>
               </div>
             </div>
             <div class="nx-studio-row nx-prob-card" data-prob-file="hvigorfile.ts">
@@ -6565,16 +6753,16 @@ I  Ability: foldStatus expanded</pre>
             <div class="nx-studio-row">
               <div class="nx-studio-row__main">
                 <strong>TODO · 折叠展开态补充 SafeArea 底部避让</strong>
-                <span class="nx-studio-row__sub">CartFooter.ets:44</span>
+                <span class="nx-studio-row__sub">CartFooter.ets:28</span>
               </div>
-              <button type="button" class="nx-inline-link" data-prob-jump="CartFooter.ets" data-prob-line="44">跳转 L44</button>
+              <button type="button" class="nx-inline-link" data-prob-jump="CartFooter.ets" data-prob-line="28">跳转 L44</button>
             </div>
             <div class="nx-studio-row">
               <div class="nx-studio-row__main">
                 <strong>TODO · 将同步首选项迁移到 TaskPool</strong>
-                <span class="nx-studio-row__sub">EntryAbility.ets:19</span>
+                <span class="nx-studio-row__sub">EntryAbility.ets:7</span>
               </div>
-              <button type="button" class="nx-inline-link" data-prob-jump="EntryAbility.ets" data-prob-line="19">跳转 L19</button>
+              <button type="button" class="nx-inline-link" data-prob-jump="EntryAbility.ets" data-prob-line="7">跳转 L19</button>
             </div>
             <div class="nx-studio-row">
               <div class="nx-studio-row__main">
@@ -6609,7 +6797,7 @@ I  Ability: foldStatus expanded</pre>
               <strong>2. 折叠屏 SafeArea 避让规则</strong>
               <span class="de-tag de-tag--danger">1 告警</span>
             </div>
-            <span style="font-size:12px;color:var(--text-secondary)">CartFooter.ets:L44 底部手势区遮挡 12vp，建议补全 expandSafeArea</span>
+            <span style="font-size:12px;color:var(--text-secondary)">CartFooter.ets:L28 底部手势区遮挡 12vp，建议补全 expandSafeArea</span>
           </div>
           <div class="nx-ext-card">
             <div class="nx-ext-card__row">
@@ -6639,9 +6827,17 @@ I  Ability: foldStatus expanded</pre>
               <button type="button" class="de-button de-button--secondary de-button--s" id="btn-agc-shots">采集上架截图</button>
               <button type="button" class="de-button de-button--secondary de-button--s" id="btn-agc-reject">导入驳回记录</button>
             </div>
+            <div class="nx-agc-shots" id="nx-agc-shots" hidden>
+              <div class="nx-agc-shot"><div class="nx-agc-shot__box">1260×2720</div><strong>Mate 70 Pro</strong><span class="de-tag de-tag--success">Pass</span></div>
+              <div class="nx-agc-shot"><div class="nx-agc-shot__box">2240×2440</div><strong>Mate X6</strong><span class="de-tag de-tag--success">Pass</span></div>
+              <div class="nx-agc-shot"><div class="nx-agc-shot__box">3184×2232</div><strong>Mate XT</strong><span class="de-tag de-tag--success">Pass</span></div>
+            </div>
             <div class="nx-release-reject-box" id="agc-reject-box" hidden>
-              <span>驳回译文：应用图标圆角不符合审核规范（media/app_icon.png）</span>
-              <button type="button" class="nx-inline-link" id="btn-agc-jump-src">定位资源</button>
+              <span><strong>条款 3.6 驳回：</strong>应用图标圆角与规范不符（media/app_icon.png），且缺少权限用途描述。</span>
+              <div style="display:flex;gap:6px">
+                <button type="button" class="nx-inline-link" id="btn-agc-jump-src">定位资源</button>
+                <button type="button" class="de-button de-button--primary de-button--s" id="btn-agc-fix-verify">AI 修复并复验</button>
+              </div>
             </div>
           </div>
         </div>
@@ -6752,31 +6948,31 @@ I  Ability: foldStatus expanded</pre>
         </div>
         <div class="nx-ide-side-panel" id="ide-lpanel-search" hidden>
           <input type="search" class="nx-ide-side-search" id="ide-search-input" value="expandSafeArea" aria-label="仓内搜索">
-          <button type="button" class="nx-ide-side-row" data-ide-jump="CartFooter.ets" data-ide-line="44"><strong>CartFooter.ets:44</strong><span class="nx-ide-side-row__sub">未声明 expandSafeArea</span></button>
-          <button type="button" class="nx-ide-side-row" data-ide-jump="EntryAbility.ets" data-ide-line="19"><strong>EntryAbility.ets:19</strong><span class="nx-ide-side-row__sub">prefs.getSync 420ms</span></button>
+          <button type="button" class="nx-ide-side-row" data-ide-jump="CartFooter.ets" data-ide-line="28"><strong>CartFooter.ets:28</strong><span class="nx-ide-side-row__sub">未声明 expandSafeArea</span></button>
+          <button type="button" class="nx-ide-side-row" data-ide-jump="EntryAbility.ets" data-ide-line="19"><strong>EntryAbility.ets:7</strong><span class="nx-ide-side-row__sub">prefs.getSync 420ms</span></button>
           <button type="button" class="nx-ide-side-row" data-ide-jump="hvigorfile.ts" data-ide-line="6"><strong>hvigorfile.ts:6</strong><span class="nx-ide-side-row__sub">incrementalBytecode</span></button>
         </div>
         <div class="nx-ide-side-panel" id="ide-lpanel-git" hidden>
           <div style="padding:4px 6px;font-size:11px;color:var(--text-secondary)">分支：<strong>feat/cart-checkout</strong> · 3 个待提交</div>
-          <button type="button" class="nx-ide-side-row" data-ide-jump="CartFooter.ets" data-ide-line="44"><strong>M CartFooter.ets</strong><span class="nx-ide-side-row__sub">+12 -4 · 布局安全区</span></button>
+          <button type="button" class="nx-ide-side-row" data-ide-jump="CartFooter.ets" data-ide-line="28"><strong>M CartFooter.ets</strong><span class="nx-ide-side-row__sub">+12 -4 · 布局安全区</span></button>
           <button type="button" class="nx-ide-side-row" data-ide-jump="EntryAbility.ets" data-ide-line="19"><strong>M EntryAbility.ets</strong><span class="nx-ide-side-row__sub">+8 -3 · 启动预加载</span></button>
           <button type="button" class="nx-ide-side-row" data-ide-jump="hvigorfile.ts" data-ide-line="6"><strong>M hvigorfile.ts</strong><span class="nx-ide-side-row__sub">+4 -1 · 增量配置</span></button>
         </div>
         <div class="nx-ide-side-panel" id="ide-lpanel-debug" hidden>
           <div style="padding:4px 6px;font-size:11px;color:var(--text-secondary)">已挂起 · 线程 UIMain / Worker</div>
-          <button type="button" class="nx-ide-side-row" data-ide-jump="CartFooter.ets" data-ide-line="44"><strong>断点 CartFooter.ets:44</strong><span class="nx-ide-side-row__sub">foldStatus = expanded</span></button>
+          <button type="button" class="nx-ide-side-row" data-ide-jump="CartFooter.ets" data-ide-line="28"><strong>断点 CartFooter.ets:28</strong><span class="nx-ide-side-row__sub">foldStatus = expanded</span></button>
           <button type="button" class="nx-ide-side-row" data-ide-jump="EntryAbility.ets" data-ide-line="19"><strong>帧 EntryAbility.onCreate</strong><span class="nx-ide-side-row__sub">prefs.xml · 420ms</span></button>
         </div>
         <div class="nx-ide-side-panel" id="ide-lpanel-problems" hidden>
-          <button type="button" class="nx-ide-side-row" data-ide-jump="CartFooter.ets" data-ide-line="44"><strong>[WARN] SafeArea 遮挡 12vp</strong><span class="nx-ide-side-row__sub">CartFooter.ets:44</span></button>
-          <button type="button" class="nx-ide-side-row" data-ide-jump="EntryAbility.ets" data-ide-line="19"><strong>[WARN] 主线程同步 IO</strong><span class="nx-ide-side-row__sub">EntryAbility.ets:19</span></button>
+          <button type="button" class="nx-ide-side-row" data-ide-jump="CartFooter.ets" data-ide-line="28"><strong>[WARN] SafeArea 遮挡 12vp</strong><span class="nx-ide-side-row__sub">CartFooter.ets:28</span></button>
+          <button type="button" class="nx-ide-side-row" data-ide-jump="EntryAbility.ets" data-ide-line="19"><strong>[WARN] 主线程同步 IO</strong><span class="nx-ide-side-row__sub">EntryAbility.ets:7</span></button>
           <button type="button" class="nx-ide-side-row" data-ide-jump="hvigorfile.ts" data-ide-line="6"><strong>[INFO] 可开启字节码增量</strong><span class="nx-ide-side-row__sub">hvigorfile.ts:6</span></button>
         </div>
         <div class="nx-ide-side-panel" id="ide-lpanel-services" hidden>
           <div class="nx-ide-side-row"><strong>Hvigor 守护进程</strong><span class="nx-ide-side-row__sub">运行中 · 增量 4.2s</span></div>
           <div class="nx-ide-side-row"><strong>Device Box 服务</strong><span class="nx-ide-side-row__sub">3 台设备在线</span></div>
           <div class="nx-ide-side-row"><strong>ArkTS LSP 服务</strong><span class="nx-ide-side-row__sub">API 22 索引就绪</span></div>
-          <button type="button" class="nx-ide-side-row" data-ide-jump="CartFooter.ets" data-ide-line="44"><strong>TODO · 补齐三折测试</strong><span class="nx-ide-side-row__sub">CartFooter.ets:44</span></button>
+          <button type="button" class="nx-ide-side-row" data-ide-jump="CartFooter.ets" data-ide-line="28"><strong>TODO · 补齐三折测试</strong><span class="nx-ide-side-row__sub">CartFooter.ets:28</span></button>
         </div>
       </aside>
       <div class="nx-ide-full__editor-col">
@@ -6845,6 +7041,7 @@ cindy@deveco Healthy_life % </pre>
     <button type="button" class="nx-htab" role="tab" data-htab="spec" aria-selected="true">工程 Spec</button>
     <button type="button" class="nx-htab" role="tab" data-htab="harness" aria-selected="false">Harness 门禁</button>
     <button type="button" class="nx-htab" role="tab" data-htab="memory" aria-selected="false">规则沉淀</button>
+    <button type="button" class="nx-htab" role="tab" data-htab="env" aria-selected="false">环境体检</button>
   </div>
   <div class="nx-harness-body">
     <div class="nx-harness-panel" id="hpanel-spec">
@@ -6868,7 +7065,7 @@ cindy@deveco Healthy_life % </pre>
         <span style="color:var(--text-secondary)">SM 404×869 vp 单列 · MD 688×750 vp 双列 · LG 980×686 vp 三栏</span>
       </div>
       <div class="nx-hcard">
-        <div class="nx-hcard__head"><strong>§3.2 结算底栏安全区</strong><span class="de-tag de-tag--brand">CartFooter.ets:44</span></div>
+        <div class="nx-hcard__head"><strong>§3.2 结算底栏安全区</strong><span class="de-tag de-tag--brand">CartFooter.ets:28</span></div>
         <span style="color:var(--text-secondary)">底栏统一使用 expandSafeArea，禁用硬编码 paddingBottom。</span>
       </div>
     </div>
@@ -6918,6 +7115,46 @@ cindy@deveco Healthy_life % </pre>
         </div>
       </div>
     </div>
+
+    <div class="nx-harness-panel" id="hpanel-env" hidden>
+      <div class="nx-hcard">
+        <div class="nx-hcard__head"><strong>开发环境自检（5/5 就绪）</strong><span class="de-tag de-tag--success">零组装就绪</span></div>
+        <div class="nx-hswitch-row"><span>HarmonyOS SDK 6.1.0(22)</span><span class="de-tag de-tag--success">就绪</span></div>
+        <div class="nx-hswitch-row"><span>Hvigor 5.0 构建守护进程</span><span class="de-tag de-tag--success">运行中</span></div>
+        <div class="nx-hswitch-row"><span>OHPM 依赖仓库连接</span><span class="de-tag de-tag--success">在线</span></div>
+        <div class="nx-hswitch-row"><span>Device Box 多形态池</span><span class="de-tag de-tag--success">3 台在线</span></div>
+        <div class="nx-hswitch-row"><span>官方 Docs MCP (API 22)</span><span class="de-tag de-tag--success">已挂载</span></div>
+      </div>
+      <div class="nx-hcard">
+        <div class="nx-hcard__head"><strong>官方鸿蒙规则模板</strong><span class="de-tag de-tag--brand" id="tpl-applied-tag">推荐</span></div>
+        <div style="font-size:12px;color:var(--text-secondary)">ArkTS 状态管理 V2 + 禁用 @ohos.router + HDesign 2.0 语义 Token。</div>
+        <div style="display:flex;justify-content:flex-end">
+          <button type="button" class="de-button de-button--primary de-button--s" id="btn-apply-official-tpl">套用规则模板</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HDesign 2.0 r=16px 脱敏诊断包预览弹窗 -->
+<div class="nx-diag-modal" id="nx-diag-modal" role="dialog" aria-label="导出脱敏诊断包" hidden>
+  <div class="nx-harness-head">
+    <strong>导出脱敏诊断包</strong>
+    <button type="button" class="de-button de-button--secondary de-button--s" id="btn-nx-diag-close">关闭</button>
+  </div>
+  <div class="nx-hcard">
+    <div class="nx-hcard__head"><strong>归档文件（4 项 · 142 KB）</strong><span class="de-tag de-tag--success">已脱敏</span></div>
+    <div style="font-family:var(--font-mono);font-size:11.5px;color:var(--text-secondary)">crash-20261218.log · build-profile.json5 · oh-package.json5 · git-diff.patch</div>
+  </div>
+  <div class="nx-hcard">
+    <div class="nx-hcard__head"><strong>隐私字段替换预览</strong><span class="de-tag de-tag--brand">3 规则命中</span></div>
+    <div style="font-family:var(--font-mono);font-size:11.5px;color:var(--text-secondary)">10.184.22.91 → [REDACTED_IP]</div>
+    <div style="font-family:var(--font-mono);font-size:11.5px;color:var(--text-secondary)">hw_dev_token_98a1f → [SCRUBBED]</div>
+    <div style="font-family:var(--font-mono);font-size:11.5px;color:var(--text-secondary)">cindy@corp.example → [MASKED]</div>
+  </div>
+  <div style="display:flex;justify-content:flex-end;gap:8px">
+    <button type="button" class="de-button de-button--secondary de-button--s" id="btn-nx-diag-cancel">取消</button>
+    <button type="button" class="de-button de-button--primary de-button--s" id="btn-nx-diag-ok">确认导出</button>
   </div>
 </div>
 
@@ -7156,10 +7393,10 @@ cindy@deveco Healthy_life % </pre>
         '<div class="de-unit-user"><span>重构购物车结算栏，并保证直板和折叠屏展开态底部按钮不被导航区遮挡。</span></div>',
         '<details class="de-unit-thinking"><summary>' + svgIcon('hm-ic-ide-arrow', 'de-svg-icon de-svg-icon--s de-unit-thinking__arrow') + '<span class="de-unit-thinking__summary">Thinking · 已读取 HDesign 2.0 避让规范 (12s)</span></summary><div class="de-unit-thinking__body">仅调整 CartFooter 安全区避让逻辑，保持现有价格计算与回调接口不变。</div></details>',
         '<div class="nx-template-card"><div class="nx-template-card__head"><span>执行范围</span></div><div class="de-chip-row"><button type="button" class="de-chip nx-tpl-chip" aria-pressed="true">仅改 CartFooter</button><button type="button" class="de-chip nx-tpl-chip" aria-pressed="true">热重载生效</button><button type="button" class="de-chip nx-tpl-chip" aria-pressed="true">三形态自验</button><button type="button" class="de-chip nx-tpl-chip" aria-pressed="false">跳过依赖升级</button></div></div>',
-        '<div class="de-unit-prose"><p>已重构 <a class="de-file-link" data-jump-tab="pane-code" data-jump-line="44">CartFooter.ets:44</a> 结算底栏并保留原有接口。检测到 Mate X6 展开态底部存在 <strong>12vp 遮挡</strong>，可在右侧真机画布定位微调。</p></div>',
+        '<div class="de-unit-prose"><p>已重构 <a class="de-file-link" data-jump-tab="pane-code" data-jump-line="28">CartFooter.ets:28</a> 结算底栏并保留原有接口。检测到 Mate X6 展开态底部存在 <strong>12vp 遮挡</strong>，可在右侧真机画布定位微调。</p></div>',
         '<div class="nx-diff-row"><span><strong>1 文件待审</strong> · <span class="de-diff-changes"><span class="de-diff-changes__add">+4</span> <span class="de-diff-changes__del">-2</span></span> · 含 1 项安全区改动</span><div><button type="button" class="nx-inline-btn" data-checkpoint-revert="s1" title="回退至本轮前快照">' + svgIcon('nu-general-undo') + ' 回退</button><button type="button" class="de-button de-button--secondary de-button--s" id="btn-diff-reject">拒绝</button><button type="button" class="de-button de-button--primary de-button--s" id="btn-diff-accept">采纳</button></div></div>',
         '<details class="nx-inline-subagent"><summary><span class="nx-sess-dot-run" aria-hidden="true"></span><span>并行任务 · 1 运行中 · 2 完成</span></summary><div class="nx-inline-subagent__list"><div class="nx-inline-sa-row"><span class="nx-sess-dot-run" aria-hidden="true"></span><strong>Verify-Runner</strong><span>三形态安全区回归（Mate X6 12vp 告警）</span></div><div class="nx-inline-sa-row"><span class="de-dot-status" data-tone="success" aria-hidden="true"></span><strong>API-Guard</strong><span>API 22 · Stage · V2 校验通过</span></div><div class="nx-inline-sa-row"><span class="de-dot-status" data-tone="success" aria-hidden="true"></span><strong>Build-Tracer</strong><span>Hvigor 增量编译 4.2s</span></div><div style="display:flex;justify-content:flex-end;gap:6px;margin-top:4px"><button type="button" class="de-button de-button--secondary de-button--s" data-inline-stop-sa="true">停止全部</button></div></div></details>',
-        '<div class="nx-proof-card" id="proof-card-s1"><div class="nx-proof-card__head"><strong>运行验证</strong></div><div class="nx-proof-grid"><button type="button" class="nx-proof-pill" data-state="ok" data-switch-tab="pane-code"><span class="nx-proof-dot"></span><span>API 22 规范 · 通过</span></button><button type="button" class="nx-proof-pill" data-state="ok" data-switch-tab="pane-perf" data-switch-sub="build"><span class="nx-proof-dot"></span><span>Hvigor 编译 · 4.2s</span></button><button type="button" class="nx-proof-pill" data-state="warn" id="proof-device-pill" data-switch-tab="pane-device" data-switch-sub="verify"><span class="nx-proof-dot"></span><span id="proof-device-text">折叠屏验证 · 12vp 遮挡</span></button><button type="button" class="nx-proof-pill" data-state="ok" data-switch-tab="pane-device" data-switch-sub="inspector"><span class="nx-proof-dot"></span><span>组件拾取 · CartFooter:L44</span></button></div></div>'
+        '<div class="nx-proof-card" id="proof-card-s1"><div class="nx-proof-card__head"><strong>运行验证</strong></div><div class="nx-proof-grid"><button type="button" class="nx-proof-pill" data-state="ok" data-switch-tab="pane-code"><span class="nx-proof-dot"></span><span>API 22 规范 · 通过</span></button><button type="button" class="nx-proof-pill" data-state="ok" data-switch-tab="pane-perf" data-switch-sub="build"><span class="nx-proof-dot"></span><span>Hvigor 编译 · 4.2s</span></button><button type="button" class="nx-proof-pill" data-state="warn" id="proof-device-pill" data-switch-tab="pane-device" data-switch-sub="verify"><span class="nx-proof-dot"></span><span id="proof-device-text">折叠屏验证 · 12vp 遮挡</span></button><button type="button" class="nx-proof-pill" data-state="ok" data-switch-tab="pane-device" data-switch-sub="inspector"><span class="nx-proof-dot"></span><span>组件拾取 · CartFooter:L28</span></button></div></div>'
       ].join('')
     },
     s2: {
@@ -7310,52 +7547,95 @@ cindy@deveco Healthy_life % </pre>
 
   var fileSources = {
     'CartFooter.ets': [
-      { n: 38, html: '<span class="mt">@Component</span> <span class="kw">export struct</span> <span class="fn">CartFooter</span> {' },
-      { n: 39, html: '  <span class="mt">@Prop</span> totalPrice: <span class="kw">number</span> = <span class="num">0</span>' },
-      { n: 40, html: '  <span class="mt">@StorageLink</span>(<span class="str">\'foldStatus\'</span>) isExpanded: <span class="kw">boolean</span> = <span class="kw">false</span>' },
-      { n: 41, html: '  <span class="fn">build</span>() {' },
-      { n: 42, html: '    Row({ space: <span class="num">12</span> }) {' },
-      { n: 43, html: '      Text(<span class="str">`合计 ¥${this.totalPrice}`</span>).fontSize(<span class="num">16</span>)' },
-      { n: 44, html: '      Button(<span class="str">\'去结算\'</span>).width(this.isExpanded ? <span class="num">180</span> : <span class="num">120</span>) <span class="cm">// 待加安全区避让</span>',
-        lsp: { id: 'safearea-l44', sev: 'warn', msg: '[LSP · API 22] 折叠展开态未声明 expandSafeArea，预估被手势条遮挡 12vp', chip: '@LSP CartFooter.ets:L44 安全区避让', extraLabel: '直达 Inspector', extraTab: 'pane-device', extraSub: 'inspector' } },
-      { n: 45, html: '    }.padding({ left: <span class="num">16</span>, right: <span class="num">16</span>, bottom: <span class="num">8</span> })' },
-      { n: 46, html: '  }' },
-      { n: 47, html: '}' }
+      { n: 1, html: '<span class="kw">import</span> { display } <span class="kw">from</span> <span class="str">\'@kit.ArkUI\'</span>;' },
+      { n: 2, html: '<span class="kw">import</span> { NavPathStack } <span class="kw">from</span> <span class="str">\'@kit.ArkUI\'</span>;' },
+      { n: 3, html: '<span class="kw">import</span> { CartModel } <span class="kw">from</span> <span class="str">\'../model/CartModel\'</span>;' },
+      { n: 4, html: '' },
+      { n: 5, html: '<span class="mt">@ComponentV2</span>' },
+      { n: 6, html: '<span class="kw">export struct</span> <span class="fn">CartFooter</span> {' },
+      { n: 7, html: '  <span class="mt">@Param</span> <span class="kw">readonly</span> model: CartModel = <span class="kw">new</span> CartModel();' },
+      { n: 8, html: '  <span class="mt">@Param</span> isExpanded: <span class="kw">boolean</span> = <span class="kw">false</span>;' },
+      { n: 9, html: '  <span class="mt">@Local</span> submitting: <span class="kw">boolean</span> = <span class="kw">false</span>;' },
+      { n: 10, html: '  <span class="mt">@Event</span> onCheckout: () =&gt; <span class="kw">void</span> = () =&gt; {};' },
+      { n: 11, html: '' },
+      { n: 12, html: '  <span class="kw">private</span> <span class="fn">formatTotal</span>(): <span class="kw">string</span> {' },
+      { n: 13, html: '    <span class="kw">return</span> <span class="str">`¥${Math.max(0, this.model.totalPrice).toLocaleString()}`</span>;' },
+      { n: 14, html: '  }' },
+      { n: 15, html: '' },
+      { n: 16, html: '  <span class="fn">aboutToAppear</span>(): <span class="kw">void</span> {' },
+      { n: 17, html: '    <span class="kw">try</span> { display.getFoldStatus(); } <span class="kw">catch</span> (_) {}' },
+      { n: 18, html: '  }' },
+      { n: 19, html: '' },
+      { n: 20, html: '  <span class="fn">build</span>() {' },
+      { n: 21, html: '    Row({ space: <span class="num">12</span> }) {' },
+      { n: 22, html: '      Column({ space: <span class="num">2</span> }) {' },
+      { n: 23, html: '        Text(<span class="str">\'合计\'</span>).fontSize(<span class="num">11</span>)' },
+      { n: 24, html: '        Text(<span class="kw">this</span>.formatTotal()).fontSize(<span class="num">16</span>).fontWeight(FontWeight.Bold)' },
+      { n: 25, html: '      }.alignItems(HorizontalAlign.Start)' },
+      { n: 26, html: '      Blank()' },
+      { n: 27, html: '      Button(<span class="str">\'去结算\'</span>).width(<span class="kw">this</span>.isExpanded ? <span class="num">180</span> : <span class="num">120</span>)' },
+      { n: 28, html: '        .padding({ left: <span class="num">16</span>, right: <span class="num">16</span>, bottom: <span class="num">8</span> }) <span class="cm">// 待加安全区避让</span>',
+        lsp: { id: 'safearea-l28', sev: 'warn', msg: '[LSP · API 22] 折叠展开态未声明 expandSafeArea，预估被手势条遮挡 12vp', chip: '@LSP CartFooter.ets:L28 安全区避让', extraLabel: '组件拾取', extraTab: 'pane-device', extraSub: 'inspector' } },
+      { n: 29, html: '        .onClick(() =&gt; <span class="kw">this</span>.onCheckout())' },
+      { n: 30, html: '    }.width(<span class="str">\'100%\'</span>)' },
+      { n: 31, html: '  }' },
+      { n: 32, html: '}' }
     ],
     'EntryAbility.ets': [
-      { n: 15, html: '<span class="kw">import</span> { UIAbility } <span class="kw">from</span> <span class="str">\'@kit.AbilityKit\'</span>' },
-      { n: 16, html: '<span class="kw">import</span> { preferences } <span class="kw">from</span> <span class="str">\'@kit.ArkData\'</span>' },
-      { n: 17, html: '<span class="kw">export default class</span> <span class="fn">EntryAbility</span> <span class="kw">extends</span> UIAbility {' },
-      { n: 18, html: '  <span class="fn">onCreate</span>(want, launchParam) {' },
-      { n: 19, html: '    <span class="kw">const</span> prefs = preferences.<span class="fn">getPreferencesSync</span>(this.context, <span class="str">\'cart_store\'</span>) <span class="cm">// 420ms 热点</span>',
-        lsp: { id: 'perf-l19', sev: 'warn', msg: '[LSP · Perf] onCreate 主线程同步读首选项耗时 420ms，建议迁至 TaskPool', chip: '@LSP EntryAbility.ets:L19 异步首选项', extraLabel: '查看 Trace 泳道', extraTab: 'pane-perf', extraSub: 'lane' } },
-      { n: 20, html: '    AppStorage.setOrCreate(<span class="str">\'cachedCount\'</span>, prefs.getSync(<span class="str">\'count\'</span>, <span class="num">0</span>))' },
-      { n: 21, html: '  }' },
-      { n: 22, html: '}' }
+      { n: 1, html: '<span class="kw">import</span> { UIAbility, AbilityConstant, Want } <span class="kw">from</span> <span class="str">\'@kit.AbilityKit\'</span>;' },
+      { n: 2, html: '<span class="kw">import</span> { preferences } <span class="kw">from</span> <span class="str">\'@kit.ArkData\'</span>;' },
+      { n: 3, html: '<span class="kw">import</span> { taskpool } <span class="kw">from</span> <span class="str">\'@kit.ArkTS\'</span>;' },
+      { n: 4, html: '' },
+      { n: 5, html: '<span class="kw">export default class</span> <span class="fn">EntryAbility</span> <span class="kw">extends</span> UIAbility {' },
+      { n: 6, html: '  <span class="fn">onCreate</span>(want: Want, launchParam: AbilityConstant.LaunchParam): <span class="kw">void</span> {' },
+      { n: 7, html: '    <span class="kw">const</span> prefs = preferences.<span class="fn">getPreferencesSync</span>(<span class="kw">this</span>.context, <span class="str">\'cart_store\'</span>);',
+        lsp: { id: 'perf-l7', sev: 'warn', msg: '[LSP · Perf] onCreate 主线程同步读首选项耗时 420ms，建议迁至 TaskPool', chip: '@LSP EntryAbility.ets:L7 异步首选项', extraLabel: 'Trace 泳道', extraTab: 'pane-perf', extraSub: 'lane' } },
+      { n: 8, html: '    <span class="kw">const</span> count = prefs.getSync(<span class="str">\'count\'</span>, <span class="num">0</span>) <span class="kw">as</span> <span class="kw">number</span>;' },
+      { n: 9, html: '    AppStorage.setOrCreate(<span class="str">\'cachedCount\'</span>, count);' },
+      { n: 10, html: '  }' },
+      { n: 11, html: '' },
+      { n: 12, html: '  <span class="fn">onWindowStageCreate</span>(stage): <span class="kw">void</span> {' },
+      { n: 13, html: '    stage.loadContent(<span class="str">\'pages/CheckoutOrderPage\'</span>);' },
+      { n: 14, html: '  }' },
+      { n: 15, html: '}' }
     ],
     'hvigorfile.ts': [
       { n: 1, html: '<span class="kw">import</span> { appTasks } <span class="kw">from</span> <span class="str">\'@ohos/hvigor-ohos-plugin\'</span>;' },
-      { n: 4, html: '<span class="kw">export default</span> {' },
-      { n: 5, html: '  system: appTasks,' },
-      { n: 6, html: '  config: { parallel: <span class="kw">false</span>, incrementalBytecode: <span class="kw">false</span> } <span class="cm">// 未开并行池</span>',
-        lsp: { id: 'build-l6', sev: 'warn', msg: '[LSP · Hvigor] 未启用并行编译与字节码缓存，全量构建慢 +7.8s', chip: '@LSP hvigorfile.ts:L6 开启并行构建', extraLabel: '查看构建画像', extraTab: 'pane-perf', extraSub: 'build' } },
-      { n: 7, html: '}' }
+      { n: 2, html: '' },
+      { n: 3, html: '<span class="kw">export default</span> {' },
+      { n: 4, html: '  system: appTasks,' },
+      { n: 5, html: '  config: {' },
+      { n: 6, html: '    parallel: <span class="kw">false</span>, <span class="cm">// 未开并行池</span>',
+        lsp: { id: 'build-l6', sev: 'warn', msg: '[LSP · Hvigor] 未启用并行编译与字节码缓存，全量构建慢 +7.8s', chip: '@LSP hvigorfile.ts:L6 开启并行构建', extraLabel: '构建画像', extraTab: 'pane-perf', extraSub: 'build' } },
+      { n: 7, html: '    incrementalBytecode: <span class="kw">false</span>,' },
+      { n: 8, html: '    workers: <span class="num">1</span>' },
+      { n: 9, html: '  }' },
+      { n: 10, html: '}' }
     ],
     'module.json5': [
-      { n: 12, html: '{' },
-      { n: 13, html: '  <span class="str">"module"</span>: {' },
-      { n: 14, html: '    <span class="str">"name"</span>: <span class="str">"entry"</span>, <span class="str">"type"</span>: <span class="str">"entry"</span>,' },
-      { n: 15, html: '    <span class="str">"deviceTypes"</span>: [<span class="str">"phone"</span>, <span class="str">"tablet"</span>, <span class="str">"2in1"</span>],' },
-      { n: 16, html: '    <span class="str">"requestPermissions"</span>: [{ <span class="str">"name"</span>: <span class="str">"ohos.permission.INTERNET"</span>, <span class="str">"reason"</span>: <span class="str">"$string:net_reason"</span> }]' },
-      { n: 17, html: '  }' },
-      { n: 18, html: '}' }
+      { n: 1, html: '{' },
+      { n: 2, html: '  <span class="str">"module"</span>: {' },
+      { n: 3, html: '    <span class="str">"name"</span>: <span class="str">"entry"</span>,' },
+      { n: 4, html: '    <span class="str">"type"</span>: <span class="str">"entry"</span>,' },
+      { n: 5, html: '    <span class="str">"mainElement"</span>: <span class="str">"EntryAbility"</span>,' },
+      { n: 6, html: '    <span class="str">"deviceTypes"</span>: [<span class="str">"phone"</span>, <span class="str">"tablet"</span>, <span class="str">"2in1"</span>],' },
+      { n: 7, html: '    <span class="str">"requestPermissions"</span>: [' },
+      { n: 8, html: '      { <span class="str">"name"</span>: <span class="str">"ohos.permission.INTERNET"</span>, <span class="str">"reason"</span>: <span class="str">"$string:net_reason"</span> },' },
+      { n: 9, html: '      { <span class="str">"name"</span>: <span class="str">"ohos.permission.CAMERA"</span>, <span class="str">"reason"</span>: <span class="str">"$string:camera_reason"</span> }' },
+      { n: 10, html: '    ]' },
+      { n: 11, html: '  }' },
+      { n: 12, html: '}' }
     ],
     'oh-package.json5': [
       { n: 1, html: '{' },
-      { n: 2, html: '  <span class="str">"modelVersion"</span>: <span class="str">"5.0.2"</span>,' },
+      { n: 2, html: '  <span class="str">"modelVersion"</span>: <span class="str">"6.1.0"</span>,' },
       { n: 3, html: '  <span class="str">"name"</span>: <span class="str">"healthy_life"</span>,' },
-      { n: 4, html: '  <span class="str">"dependencies"</span>: { <span class="str">"@healthy/pay-kit"</span>: <span class="str">"file:./features/pay"</span> }' },
-      { n: 5, html: '}' }
+      { n: 4, html: '  <span class="str">"version"</span>: <span class="str">"1.2.0"</span>,' },
+      { n: 5, html: '  <span class="str">"dependencies"</span>: {' },
+      { n: 6, html: '    <span class="str">"@healthy/pay-kit"</span>: <span class="str">"file:./features/pay"</span>,' },
+      { n: 7, html: '    <span class="str">"@ohos/hypium"</span>: <span class="str">"1.0.19"</span>' },
+      { n: 8, html: '  }' },
+      { n: 9, html: '}' }
     ]
   };
 
@@ -7375,7 +7655,7 @@ cindy@deveco Healthy_life % </pre>
     var rows = [
       '<div class="de-code-alert-card">' +
       '<svg class="de-svg-icon de-svg-icon--s nx-icon-info" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-有效性检查"/></svg>' +
-      '<span>ArkTS LSP 已挂载（' + fileName + '）：点击任意代码行添加批注，或一键将告警放入 AI 上下文</span></div>'
+      '<span>ArkTS LSP · API 22 · ' + fileName + '</span></div>'
     ];
     lines.forEach(function(ln){
       var isSel = ln.n === activeCodeLine;
@@ -7460,9 +7740,31 @@ cindy@deveco Healthy_life % </pre>
   var activeDiffMode = 'inline';
   var activeDiffFilter = 'all';
 
+  var nxReviewState = { r1: false, r2: false };
   function renderDiffPane() {
     var stage = document.getElementById('diff-stage');
     if (!stage) return;
+    if (activeDiffMode === 'review') {
+      stage.innerHTML = [
+        { id: 'r1', file: 'CartFooter.ets:28', msg: '折叠展开态底栏须声明 expandSafeArea，禁止硬编码底部 padding。' },
+        { id: 'r2', file: 'module.json5:9', msg: '请确认 CAMERA 权限 reason 字段已在 string.json 配置国际化词条。' }
+      ].map(function(rv){
+        var done = !!nxReviewState[rv.id];
+        return '<div class="nx-rev-card" data-resolved="' + done + '">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center"><strong>' + rv.file + '</strong><span class="de-tag ' + (done ? 'de-tag--success' : 'de-tag--warning') + '">' + (done ? '已核销' : '待处理') + '</span></div>' +
+          '<div style="color:var(--text-secondary)">' + rv.msg + '</div>' +
+          (done ? '' : '<div style="display:flex;justify-content:flex-end"><button type="button" class="de-button de-button--primary de-button--s" data-nx-rev="' + rv.id + '">AI 修复并核销</button></div>') +
+        '</div>';
+      }).join('');
+      stage.querySelectorAll('[data-nx-rev]').forEach(function(b){
+        b.addEventListener('click', function(){
+          nxReviewState[b.getAttribute('data-nx-rev')] = true;
+          renderDiffPane();
+          showToast('已修复并核销评审意见');
+        });
+      });
+      return;
+    }
     stage.innerHTML = diffHunks.map(function(h){
       var hidden = activeDiffFilter !== 'all' && h.file !== activeDiffFilter;
       var body = '';
@@ -8235,23 +8537,54 @@ cindy@deveco Healthy_life % </pre>
     var ctxSummary = contexts.length ? ' [' + contexts.map(function(c){ return c.label; }).join(' + ') + ']' : '';
     var u = document.createElement('div');
     u.className = 'de-unit-user';
+    u.setAttribute('title', '点击编辑并重发');
+    u.style.cursor = 'pointer';
     u.innerHTML = '<span>' + text.replace(/</g, '&lt;') + ctxSummary.replace(/</g, '&lt;') + '</span>';
+    u.addEventListener('click', function(){
+      composerInput.value = text;
+      composerInput.focus();
+      showToast('已回填指令至输入区');
+    });
     feed.appendChild(u);
 
+    var mode = document.getElementById('sel-mode').value;
+    var model = document.getElementById('sel-model').value;
     var t = document.createElement('details');
     t.className = 'de-unit-thinking';
-    t.innerHTML = '<summary>' + svgIcon('hm-ic-ide-arrow', 'de-svg-icon de-svg-icon--s de-unit-thinking__arrow') + '<span class="de-unit-thinking__summary">Deep Thinking · 已挂载工程上下文与 HDesign 2.0 约束 (2s)</span></summary><div class="de-unit-thinking__body">执行模式：' + document.getElementById('sel-mode').value + ' · 模型：' + document.getElementById('sel-model').value + '。仅做增量变更并通过多形态校验闭环验证。</div>';
+    t.innerHTML = '<summary>' + svgIcon('hm-ic-ide-arrow', 'de-svg-icon de-svg-icon--s de-unit-thinking__arrow') + '<span class="de-unit-thinking__summary">Thinking · 已挂载 API 22 规范 (2s)</span></summary><div class="de-unit-thinking__body">模式：' + mode + ' · 模型：' + model + '。按 .deveco/SPEC.md 增量校验。</div>';
     feed.appendChild(t);
+
+    var tc = document.createElement('details');
+    tc.className = 'de-unit-toolcall';
+    tc.innerHTML = '<summary>' + svgIcon('hm-ic-ide-arrow', 'de-svg-icon de-svg-icon--s de-unit-thinking__arrow') + '<span>已完成 检索工程与 Docs MCP (API 22)</span></summary><div class="de-unit-toolcall__list"><div class="de-unit-toolcall__item">' + svgIcon('hm-ic-ide-file') + '<span>CartFooter.ets (32 lines)</span></div><div class="de-unit-toolcall__item">' + svgIcon('hm-ic-ide-file') + '<span>module.json5 (12 lines)</span></div></div>';
+    feed.appendChild(tc);
 
     var a = document.createElement('div');
     a.className = 'de-unit-prose';
-    a.innerHTML = '<p>已收到指令（模式：<strong>' + document.getElementById('sel-mode').value + '</strong> · 模型：<strong>' + document.getElementById('sel-model').value + '</strong>）。已定位相关 ArkTS 模块并保持其余结构不变，可在右侧实时查看工程代码或设备验证。</p>';
+    a.innerHTML = mode === 'Plan'
+      ? '<p>已生成分步变更计划，确认后开始执行：</p>'
+      : '<p>已结合 <strong>' + model + '</strong> 完成增量分析并保持现有接口，可查看代码或三形态验证。</p>';
     feed.appendChild(a);
 
-    var n = document.createElement('div');
-    n.className = 'de-next-actions';
-    n.innerHTML = '<button type="button" class="de-next-action" data-switch-tab="pane-code">查看源码与批注</button><button type="button" class="de-next-action" data-switch-tab="pane-device" data-switch-sub="inspector">打开轻量 Inspector</button>';
-    feed.appendChild(n);
+    if (mode === 'Plan') {
+      var p = document.createElement('div');
+      p.className = 'nx-template-card';
+      p.innerHTML = '<div class="nx-template-card__head"><span>执行计划</span></div>' +
+        '<label class="nx-plan-step"><input type="checkbox" checked> 补全 CartFooter.ets:28 expandSafeArea</label>' +
+        '<label class="nx-plan-step"><input type="checkbox" checked> 运行 SM / MD / LG 安全区校验</label>' +
+        '<div style="display:flex;justify-content:flex-end;margin-top:4px"><button type="button" class="de-button de-button--primary de-button--s" data-switch-tab="pane-device" data-switch-sub="verify">开始执行</button></div>';
+      feed.appendChild(p);
+    } else {
+      var n = document.createElement('div');
+      n.className = 'de-next-actions';
+      n.innerHTML = '<button type="button" class="de-next-action" data-switch-tab="pane-code">源码与批注</button><button type="button" class="de-next-action" data-switch-tab="pane-device" data-switch-sub="inspector">组件拾取</button><button type="button" class="de-next-action" data-switch-tab="pane-custom-ext">签名与上架</button>';
+      feed.appendChild(n);
+    }
+    var qStrip = document.getElementById('nx-queued-strip');
+    if (qStrip && mode !== 'Ask') {
+      var qTxt = document.getElementById('nx-queued-text');
+      if (qTxt) qTxt.textContent = '已就绪：可随时继续输入追加指令排队';
+    }
 
     composerInput.value = '';
     feed.scrollTop = feed.scrollHeight;
@@ -8438,8 +8771,8 @@ cindy@deveco Healthy_life % </pre>
     CheckoutBtn: {
       title: 'Button#CheckoutBtn',
       tree: 'CheckoutOrderPage › Column › CartFooter › <strong>CheckoutBtn</strong>',
-      kv: '<div><span>width / padding</span><code>180vp · bottom 8vp</code></div><div><span>expandSafeArea</span><code>未声明 (冲突 12vp)</code></div><div><span>节点源码</span><code>CartFooter.ets:44</code></div><div><span>当前页面状态</span><code>已保留三级结算页</code></div>',
-      file: 'CartFooter.ets', line: 44
+      kv: '<div><span>width / padding</span><code>180vp · bottom 8vp</code></div><div><span>expandSafeArea</span><code>未声明 (冲突 12vp)</code></div><div><span>节点源码</span><code>CartFooter.ets:28</code></div><div><span>当前页面状态</span><code>已保留三级结算页</code></div>',
+      file: 'CartFooter.ets', line: 28
     }
   };
   var activeNode = 'CheckoutBtn';
@@ -8519,9 +8852,9 @@ cindy@deveco Healthy_life % </pre>
 
   // 调优 4 轨 Trace Swimlane / 构建画像 / HTML 报表
   var sliceMeta = {
-    SyncPrefsRead: { title: '热点 Slice：SyncPrefsRead (420ms · UI Main)', tag: 'de-tag--danger', badge: '阻塞首帧 +35%', desc: '定位源码 <code>EntryAbility.ets:19</code>：onCreate 主线程同步反序列化 180KB 首选项，建议迁至 TaskPool。', file: 'EntryAbility.ets', line: 19, chip: '@Slice SyncPrefsRead(420ms) EntryAbility.ets:L19' },
+    SyncPrefsRead: { title: '热点 Slice：SyncPrefsRead (420ms · UI Main)', tag: 'de-tag--danger', badge: '阻塞首帧 +35%', desc: '定位源码 <code>EntryAbility.ets:7</code>：onCreate 主线程同步反序列化 180KB 首选项，建议迁至 TaskPool。', file: 'EntryAbility.ets', line: 19, chip: '@Slice SyncPrefsRead(420ms) EntryAbility.ets:L7' },
     initPaySDK: { title: 'Slice：initPaySDK (265ms · UI Main)', tag: 'de-tag--warning', badge: '可懒加载 -265ms', desc: '定位源码 <code>EntryAbility.ets:20</code>：首屏未进入结算前无需初始化支付 SDK 加密通道。', file: 'EntryAbility.ets', line: 20, chip: '@Slice initPaySDK(265ms) 建议延后初始化' },
-    'prefs.xml': { title: '热点 IO：prefs.xml sync (390ms · Disk IO)', tag: 'de-tag--danger', badge: '主线程磁盘阻塞', desc: '定位 <code>EntryAbility.ets:19</code>：主线程等待 Preferences 文件句柄落盘，与 SyncPrefsRead 串行卡顿。', file: 'EntryAbility.ets', line: 19, chip: '@Slice prefs.xml(390ms) DiskIO' },
+    'prefs.xml': { title: '热点 IO：prefs.xml sync (390ms · Disk IO)', tag: 'de-tag--danger', badge: '主线程磁盘阻塞', desc: '定位 <code>EntryAbility.ets:7</code>：主线程等待 Preferences 文件句柄落盘，与 SyncPrefsRead 串行卡顿。', file: 'EntryAbility.ets', line: 19, chip: '@Slice prefs.xml(390ms) DiskIO' },
     BytecodeLoad: { title: 'Slice：BytecodeLoad (185ms · ArkTS Parse)', tag: 'de-tag--warning', badge: '可开字节码缓存', desc: '定位 <code>hvigorfile.ts:6</code>：启用增量字节码缓存可将该段校验缩短 45%。', file: 'hvigorfile.ts', line: 6, chip: '@Slice BytecodeLoad(185ms) hvigorfile.ts:L6' },
     FirstFrame: { title: 'Slice：FirstFrameRender (180ms · UI Main)', tag: 'de-tag--brand', badge: '首帧渲染完成', desc: '首帧布局及节点上屏总耗时 180ms，节点数健康。', file: 'CartFooter.ets', line: 41, chip: '@Slice FirstFrame(180ms)' }
   };
@@ -9335,7 +9668,7 @@ cindy@deveco Healthy_life % </pre>
         if (!ideFullDrawerBody) return;
         var map = {
           term: '$ hvigorw assembleHap --mode module -p product=default\n> Task :entry:default@CompileArkTS 1.8s\ncindy@deveco ' + currentProjectName() + ' % ',
-          problems: '[WARN] CartFooter.ets:44  折叠展开态未声明 expandSafeArea (预估遮挡 12vp)\n[WARN] EntryAbility.ets:19 同步读取首选项耗时 420ms\n[INFO] hvigorfile.ts:6 可启用 incrementalBytecode',
+          problems: '[WARN] CartFooter.ets:28  折叠展开态未声明 expandSafeArea (预估遮挡 12vp)\n[WARN] EntryAbility.ets:7 同步读取首选项耗时 420ms\n[INFO] hvigorfile.ts:6 可启用 incrementalBytecode',
           build: '[12:04:11] incremental 12.4s · feature_pay duplicate scan 5.2s',
           hilog: 'W  SafeArea: bottom inset 12vp overlaps Button#CheckoutBtn\nI  Ability: foldStatus expanded'
         };
@@ -9446,7 +9779,7 @@ cindy@deveco Healthy_life % </pre>
       },
       shot: {
         title: 'UI 遮挡现场快照 Mate X6',
-        meta: 'PNG · 840 KB · CartFooter.ets:L44',
+        meta: 'PNG · 840 KB · CartFooter.ets:L28',
         body: '手势导航条区域与 Button#CheckoutBtn 底部重叠 12vp。已在源码 L44 标记 LSP 告警并生成安全区避让补丁。',
         livePane: 'pane-device',
         liveSub: 'inspector',
@@ -9621,7 +9954,7 @@ cindy@deveco Healthy_life % </pre>
           '<div class="nx-dual-screen"><div style="display:flex;justify-content:space-between;color:var(--text-tertiary)"><span>19:52</span><span>展开态 · 三级页</span></div>' +
           '<div style="padding:8px;border:1px solid var(--line);border-radius:6px"><strong>‹ 确认订单</strong><div style="color:var(--text-secondary);margin-top:4px">MatePad Pro 13.2" · ¥4,579</div></div>' +
           '<div class="nx-dual-cta"><span>实付 ¥4,579</span><span>去结算</span></div>' +
-          '<div class="nx-dual-warn">SafeArea 底部遮挡 12vp (CartFooter:L44)</div></div>' +
+          '<div class="nx-dual-warn">SafeArea 底部遮挡 12vp (CartFooter:L28)</div></div>' +
           '<button type="button" class="de-button de-button--primary de-button--s" id="sec-hotreload-btn">推送 Hot Reload 至对照设备</button>';
         var hb = document.getElementById('sec-hotreload-btn');
         if (hb) hb.addEventListener('click', function(){ showToast('已同步推送 Hot Reload 至主副双视图'); });
@@ -9753,8 +10086,8 @@ cindy@deveco Healthy_life % </pre>
         drawerBody.innerHTML = '<pre class="nx-diff-block">I  ArkUI: CheckoutOrderPage onPageShow\nW  SafeArea: bottom inset 12vp overlaps Button#CheckoutBtn\nI  Ability: foldStatus expanded</pre>';
       } else {
         drawerBody.innerHTML = '<div style="display:flex;flex-direction:column;gap:6px;font-size:12px">' +
-          '<div><strong>[WARN] CartFooter.ets:44</strong> · 折叠展开态未声明 expandSafeArea (12vp)</div>' +
-          '<div><strong>[WARN] EntryAbility.ets:19</strong> · 同步首选项阻塞主线程 420ms</div>' +
+          '<div><strong>[WARN] CartFooter.ets:28</strong> · 折叠展开态未声明 expandSafeArea (12vp)</div>' +
+          '<div><strong>[WARN] EntryAbility.ets:7</strong> · 同步首选项阻塞主线程 420ms</div>' +
           '<div><strong>[INFO] hvigorfile.ts:6</strong> · 建议开启 incrementalBytecode</div></div>';
       }
     }
@@ -10137,8 +10470,8 @@ cindy@deveco Healthy_life % </pre>
         if (b.getAttribute('data-ide-dtab') !== 'problems' || !ideFullDrawerBody) return;
         ideFullDrawerBody.innerHTML =
           '<div style="display:flex;flex-direction:column;gap:5px">' +
-          '<button type="button" class="nx-ide-prob-item" data-ide-prob="CartFooter.ets" data-ide-pline="44"><span><strong>[WARN] CartFooter.ets:44</strong> · 折叠展开态未声明 expandSafeArea (遮挡 12vp)</span><span class="nx-inline-btn">定位 L44 →</span></button>' +
-          '<button type="button" class="nx-ide-prob-item" data-ide-prob="EntryAbility.ets" data-ide-pline="19"><span><strong>[WARN] EntryAbility.ets:19</strong> · 同步首选项阻塞主线程 420ms</span><span class="nx-inline-btn">定位 L19 →</span></button>' +
+          '<button type="button" class="nx-ide-prob-item" data-ide-prob="CartFooter.ets" data-ide-pline="28"><span><strong>[WARN] CartFooter.ets:28</strong> · 折叠展开态未声明 expandSafeArea (遮挡 12vp)</span><span class="nx-inline-btn">定位 L28 →</span></button>' +
+          '<button type="button" class="nx-ide-prob-item" data-ide-prob="EntryAbility.ets" data-ide-pline="19"><span><strong>[WARN] EntryAbility.ets:7</strong> · 同步首选项阻塞主线程 420ms</span><span class="nx-inline-btn">定位 L19 →</span></button>' +
           '<button type="button" class="nx-ide-prob-item" data-ide-prob="hvigorfile.ts" data-ide-pline="6"><span><strong>[INFO] hvigorfile.ts:6</strong> · 建议开启 incrementalBytecode</span><span class="nx-inline-btn">定位 L6 →</span></button>' +
           '</div>';
         ideFullDrawerBody.querySelectorAll('[data-ide-prob]').forEach(function(row){
@@ -10204,7 +10537,7 @@ cindy@deveco Healthy_life % </pre>
       }
       if (dualX6Warn) {
         dualX6Warn.className = fixed ? 'nx-dual-ok' : 'nx-dual-warn';
-        dualX6Warn.textContent = fixed ? 'SafeArea 已避让 0vp · 保留三级页状态' : '底部遮挡 12vp · CartFooter:L44';
+        dualX6Warn.textContent = fixed ? 'SafeArea 已避让 0vp · 保留三级页状态' : '底部遮挡 12vp · CartFooter:L28';
       }
       var dualCardX6 = dualX6Tag ? dualX6Tag.closest('.nx-dual-card') : null;
       if (dualCardX6 && fixed) {
@@ -10686,7 +11019,7 @@ cindy@deveco Healthy_life % </pre>
     if (btnInspSend2) {
       btnInspSend2.addEventListener('click', function(e){
         e.stopImmediatePropagation();
-        var meta = (typeof nodeMeta !== 'undefined' && nodeMeta[activeNode]) ? nodeMeta[activeNode] : { title: 'Button#CheckoutBtn', file: 'CartFooter.ets', line: 44 };
+        var meta = (typeof nodeMeta !== 'undefined' && nodeMeta[activeNode]) ? nodeMeta[activeNode] : { title: 'Button#CheckoutBtn', file: 'CartFooter.ets', line: 28 };
         annotQueue.push({ kind: 'ui', target: meta.title, file: meta.file, line: meta.line, note: '避让底部 12vp 安全区' });
         renderUnifiedAnnotQueue();
         showToast('已将组件 ' + meta.title + ' 加入输入区批注队列');
@@ -11372,7 +11705,7 @@ cindy@deveco Healthy_life % </pre>
         func: '✓ 三级下单跳转正常',
         ui: '✕ CheckoutBtn 底部避让区重叠 12vp',
         safeOk: false,
-        safeTxt: 'SafeArea 底部遮挡 12vp · CartFooter.ets:44'
+        safeTxt: 'SafeArea 底部遮挡 12vp · CartFooter.ets:28'
       },
       tri: {
         name: 'Mate XT',
@@ -11467,7 +11800,7 @@ cindy@deveco Healthy_life % </pre>
       document.querySelectorAll('[data-htab]').forEach(function(b){
         b.setAttribute('aria-selected', b.getAttribute('data-htab') === tab ? 'true' : 'false');
       });
-      ['spec', 'harness', 'memory'].forEach(function(k){
+      ['spec', 'harness', 'memory', 'env'].forEach(function(k){
         var p = document.getElementById('hpanel-' + k);
         if (p) p.hidden = (k !== tab);
       });
@@ -11505,7 +11838,7 @@ cindy@deveco Healthy_life % </pre>
       if (card) card.classList.remove('nx-hcard--warn');
       if (title) title.textContent = 'SPEC.md 已与代码同步';
       if (tag) { tag.className = 'de-tag de-tag--success'; tag.textContent = '已对齐'; }
-      if (desc) desc.textContent = '已回写 CartFooter.ets:44 折叠屏 SafeArea 契约。';
+      if (desc) desc.textContent = '已回写 CartFooter.ets:28 折叠屏 SafeArea 契约。';
       btnSpecSync.disabled = true;
       btnSpecSync.textContent = '已同步';
       if (sideHarnessBadge) sideHarnessBadge.hidden = true;
@@ -11555,6 +11888,99 @@ cindy@deveco Healthy_life % </pre>
         setVerifyStageForm(qsV19.get('vform'));
       }
     } catch (e19) {}
+
+    // === L2 Hi-Fi 交互：设计稿叠底滑块 / 签名上架直达 / AGC 截图与 3.6 修复 / HiLog 脱敏诊断包 / 环境模板 ===
+    var btnVov = document.getElementById('btn-vtrait-overlay');
+    var vovLayer = document.getElementById('nx-voverlay-layer');
+    var vovBar = document.getElementById('nx-voverlay-bar');
+    var vovSlider = document.getElementById('nx-voverlay-slider');
+    var vovVal = document.getElementById('nx-voverlay-val');
+    if (btnVov && vovLayer && vovBar) {
+      btnVov.addEventListener('click', function(){
+        var next = vovLayer.hidden;
+        vovLayer.hidden = !next;
+        vovBar.hidden = !next;
+        btnVov.setAttribute('aria-pressed', next ? 'true' : 'false');
+      });
+    }
+    if (vovSlider && vovLayer) {
+      vovSlider.addEventListener('input', function(e){
+        var v = Number(e.target.value);
+        vovLayer.style.setProperty('--ov-alpha', String(v / 100));
+        if (vovVal) vovVal.textContent = v + '%';
+      });
+    }
+    var btnVovQ = document.getElementById('btn-voverlay-queue');
+    if (btnVovQ) btnVovQ.addEventListener('click', function(){
+      addContextChip('@DesignOverlay:SafeArea -12vp');
+      showToast('已将设计稿偏差加入上下文');
+    });
+
+    var btnVRel = document.getElementById('btn-verify-to-release');
+    if (btnVRel) btnVRel.addEventListener('click', function(){
+      switchRightTab('pane-custom-ext');
+    });
+    var btnAgcShotsEl = document.getElementById('btn-agc-shots');
+    var agcShotsGrid = document.getElementById('nx-agc-shots');
+    if (btnAgcShotsEl && agcShotsGrid) {
+      btnAgcShotsEl.addEventListener('click', function(){
+        agcShotsGrid.hidden = false;
+      });
+    }
+    var btnAgcFix = document.getElementById('btn-agc-fix-verify');
+    if (btnAgcFix) {
+      btnAgcFix.addEventListener('click', function(){
+        btnAgcFix.disabled = true;
+        btnAgcFix.textContent = '已复验通过';
+        showToast('已修复条款 3.6 并通过复验');
+      });
+    }
+
+    var btnNxAiF = document.getElementById('btn-nx-ai-filter');
+    if (btnNxAiF) btnNxAiF.addEventListener('click', function(){
+      var inp = document.getElementById('nx-hilog-filter');
+      if (inp) inp.value = 'level:E | tag:ArkUI|SafeArea | since:10m';
+      showToast('已填入 HiLog 过滤条件');
+    });
+    var btnNxCrash = document.getElementById('btn-nx-pull-crash');
+    if (btnNxCrash) btnNxCrash.addEventListener('click', function(){
+      var pre = document.getElementById('nx-hilog-pre');
+      if (pre && pre.textContent.indexOf('crash-20261218.log') === -1) {
+        pre.textContent += '\nW  HistoryPull: 已拉取 crash-20261218.log (21:14 真机崩溃栈)';
+      }
+      showToast('已拉取 crash-20261218.log');
+    });
+    var nxDiag = document.getElementById('nx-diag-modal');
+    var btnNxDiag = document.getElementById('btn-nx-export-diag');
+    if (btnNxDiag && nxDiag) btnNxDiag.addEventListener('click', function(){ nxDiag.hidden = false; if (configMask) configMask.hidden = false; });
+    ['btn-nx-diag-close', 'btn-nx-diag-cancel'].forEach(function(id){
+      var el = document.getElementById(id);
+      if (el && nxDiag) el.addEventListener('click', function(){ nxDiag.hidden = true; if (configMask) configMask.hidden = true; });
+    });
+    var btnNxDiagOk = document.getElementById('btn-nx-diag-ok');
+    if (btnNxDiagOk && nxDiag) btnNxDiagOk.addEventListener('click', function(){
+      nxDiag.hidden = true; if (configMask) configMask.hidden = true;
+      showToast('已导出 healthy_life-diag-20261220.zip');
+    });
+
+    var btnTpl = document.getElementById('btn-apply-official-tpl');
+    if (btnTpl) btnTpl.addEventListener('click', function(){
+      var t = document.getElementById('tpl-applied-tag');
+      if (t) { t.className = 'de-tag de-tag--success'; t.textContent = '已套用'; }
+      btnTpl.disabled = true; btnTpl.textContent = '已套用';
+      showToast('已套用官方鸿蒙规则模板');
+    });
+    var btnCancelQ = document.getElementById('btn-cancel-queued');
+    if (btnCancelQ) btnCancelQ.addEventListener('click', function(){
+      var qs = document.getElementById('nx-queued-strip'); if (qs) qs.hidden = true;
+    });
+    try {
+      var qL2 = new URLSearchParams(window.location.search);
+      if (qL2.get('overlay') === '1' && vovLayer && vovBar && btnVov) {
+        vovLayer.hidden = false; vovBar.hidden = false; btnVov.setAttribute('aria-pressed', 'true');
+      }
+      if (qL2.get('shots') === '1' && agcShotsGrid) agcShotsGrid.hidden = false;
+    } catch (eL2) {}
   })();
 
 })();

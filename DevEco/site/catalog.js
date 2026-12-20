@@ -352,7 +352,7 @@ window.DEVECO_CATALOG = {
           ],
           tags: ['8.0', 'Immerse·浸屿', 'Aura·光韵', 'Prism·棱镜', 'Nature·素境', 'Zenith·极序'],
           note: '默认打开「Immerse · 浸屿（星海破晓底）」。支持 [Code|IDE] 同窗切换、分级保活、受控双分屏与态势悬浮卡',
-          thumb: { type: 'image', src: 'site/thumbs/39-next-ide-task-island.jpg?v=20261219f' },
+          thumb: { type: 'image', src: 'site/thumbs/39-next-ide-task-island.jpg?v=20261220a' },
         },
         {
           title: 'DevEco 8.0 当代版（Win / Mac · NewUI 平滑融合）',
@@ -368,7 +368,7 @@ window.DEVECO_CATALOG = {
           ],
           tags: ['8.0', '当代版', 'IntelliJ NewUI', 'Win/Mac', '鸿蒙专属', 'Cmd+K 风险分级'],
           note: 'strict pc-mac 设计系统（verify-fidelity.js 0 报错），含深色/浅色/高对比三套主题与双端菜单切换',
-          thumb: { type: 'image', src: 'site/thumbs/41-contemporary-ide-fusion.jpg?v=20261219f' },
+          thumb: { type: 'image', src: 'site/thumbs/41-contemporary-ide-fusion.jpg?v=20261220a' },
         },
       ],
     },

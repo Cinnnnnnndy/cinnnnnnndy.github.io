@@ -6558,6 +6558,369 @@ button.de-tree__row {
 }
 .ct-hswitch-row:last-child { border-bottom: 0; }
 .ct-modal__body [hidden] { display: none !important; }
+
+/* L2 Hi-Fi: Native Dropdown Menus */
+.ct-dropdown-menu {
+  position: fixed;
+  z-index: 95;
+  min-width: 224px;
+  background: var(--surface-menu);
+  border: 1px solid var(--border-popup);
+  border-radius: 6px;
+  box-shadow: var(--shadow-popover);
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.ct-dropdown-menu[hidden] { display: none !important; }
+.ct-dropdown-item {
+  height: 26px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+  text-align: left;
+  white-space: nowrap;
+}
+.ct-dropdown-item:hover { background: var(--surface-selected); }
+.ct-dropdown-item__kbd { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-tertiary); }
+.ct-dropdown-sep { height: 1px; background: var(--line); margin: 3px 6px; }
+.ct-dropdown-label { font-size: 10.5px; color: var(--text-tertiary); padding: 4px 10px 2px; font-weight: 600; }
+
+/* L2 Hi-Fi: Editor Breadcrumb + Breakpoint + Bulb + Inline Diff */
+.ct-breadcrumb-bar {
+  height: 24px;
+  padding: 0 10px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-editor);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text-tertiary);
+  flex: none;
+}
+.ct-breadcrumb-path { display: flex; align-items: center; gap: 4px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ct-breadcrumb-path strong { color: var(--text-primary); font-weight: 500; }
+.ct-gutter { cursor: pointer; position: relative; user-select: none; }
+.ct-gutter:hover { color: var(--text-primary); }
+.ct-bp-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--color-error);
+  margin-right: 4px;
+  vertical-align: middle;
+}
+.ct-bulb-btn {
+  position: absolute;
+  left: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--color-warning);
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.ct-bulb-btn:hover { background: var(--surface-hover); }
+.ct-hunk-card {
+  margin: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--surface-card);
+}
+.ct-hunk-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-toolbar);
+  font-size: 11.5px;
+}
+.ct-hunk-line { font-family: var(--font-mono); font-size: 12px; line-height: 20px; padding: 0 10px; white-space: pre; }
+.ct-hunk-line--del { background: var(--surface-banner-error); color: var(--text-primary); }
+.ct-hunk-line--add { background: var(--surface-banner-success); color: var(--text-primary); }
+.ct-hunk-line--ctx { color: var(--text-secondary); }
+
+/* L2 Hi-Fi: AI Toolbar, @ Popup & PR Review */
+.ct-ai-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.ct-ai-select {
+  height: 24px;
+  border: 1px solid var(--border-control);
+  border-radius: 4px;
+  background: var(--surface-field);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  padding: 0 6px;
+}
+.ct-at-pop {
+  border: 1px solid var(--border-popup);
+  border-radius: 6px;
+  background: var(--surface-menu);
+  box-shadow: var(--shadow-popover);
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 4px;
+}
+.ct-at-pop[hidden] { display: none !important; }
+.ct-review-card {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 10px;
+  background: var(--surface-card);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+}
+.ct-review-card[data-resolved="true"] { opacity: 0.65; }
+.ct-ai-tool-step {
+  font-size: 11px;
+  color: var(--text-secondary);
+  padding: 4px 8px;
+  border-left: 1px solid var(--line);
+  margin: 2px 0 2px 4px;
+  font-family: var(--font-mono);
+}
+.ct-ai-thinking {
+  border: 0;
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+.ct-ai-thinking summary { cursor: pointer; padding: 2px 0; }
+.ct-ai-plan-card {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 10px;
+  background: var(--surface-card);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+}
+
+/* L2 Hi-Fi: Design Overlay Slider & Node Inspector */
+.ct-overlay-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  padding: 4px 2px 0;
+}
+.ct-overlay-bar[hidden] { display: none !important; }
+.ct-overlay-bar input[type="range"] { flex: 1; accent-color: var(--color-info); }
+.ct-real-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  border: 1px dashed var(--color-info);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 42px 8px 54px;
+}
+.ct-real-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: var(--ov-alpha, 0.45);
+  background: repeating-linear-gradient(
+    to right,
+    color-mix(in srgb, var(--color-info) 22%, transparent) 0,
+    color-mix(in srgb, var(--color-info) 22%, transparent) 1px,
+    transparent 1px,
+    transparent 16px
+  ), repeating-linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--color-info) 22%, transparent) 0,
+    color-mix(in srgb, var(--color-info) 22%, transparent) 1px,
+    transparent 1px,
+    transparent 16px
+  );
+  pointer-events: none;
+}
+.ct-real-overlay[hidden] { display: none !important; }
+.ct-overlay-tag {
+  position: relative;
+  z-index: 1;
+  align-self: flex-start;
+  background: var(--color-info);
+  color: var(--surface-window);
+  font-size: 9.5px;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+}
+.ct-overlay-tag--err { background: var(--color-error); align-self: flex-end; }
+.ct-real-item { cursor: pointer; transition: outline-color 0.12s; }
+.ct-real-item:hover, .ct-real-item[data-picked="true"] { outline: 1.5px solid var(--color-info); outline-offset: -1px; }
+.ct-insp-mini {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface-editor);
+  padding: 7px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+}
+.ct-insp-mini__kv { display: flex; justify-content: space-between; gap: 8px; font-family: var(--font-mono); color: var(--text-secondary); }
+.ct-insp-mini__kv strong { color: var(--text-primary); font-weight: 500; }
+
+/* L2 Hi-Fi: Clickable Perf Slices + AGC Shots + Rejection 3.6 */
+.ct-slice {
+  border: 0;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  text-align: left;
+}
+.ct-slice[data-selected="true"] { outline: 2px solid var(--text-primary); outline-offset: 0; z-index: 2; }
+.ct-agc-shots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 6px;
+}
+.ct-agc-shot {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface-editor);
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 10px;
+}
+.ct-agc-shot__frame {
+  border-radius: 3px;
+  border: 1px solid var(--line);
+  background: var(--surface-window);
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  color: var(--text-tertiary);
+}
+.ct-reject-card {
+  border: 1px solid var(--border-banner-error);
+  background: var(--surface-banner-error);
+  border-radius: 6px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11.5px;
+  margin-top: 4px;
+}
+
+/* L2 Hi-Fi: Commit Diff Preview + Diag Bundle + S3 Split Settings */
+.ct-risk-item { cursor: pointer; border-radius: 4px; padding: 3px 4px; }
+.ct-risk-item:hover, .ct-risk-item[data-active-diff="true"] { background: var(--surface-selected); }
+.ct-commit-diff-box {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface-editor);
+  max-height: 110px;
+  overflow: auto;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 18px;
+}
+.ct-commit-diff-box .ct-hunk-line {
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+.ct-s3-dialog {
+  width: min(860px, 92vw);
+  height: min(560px, 84vh);
+  background: var(--surface-dialog);
+  border: 1px solid var(--border-popup);
+  border-radius: 8px;
+  box-shadow: var(--shadow-dialog);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.ct-s3-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  min-height: 0;
+}
+.ct-s3-nav {
+  border-right: 1px solid var(--line);
+  background: var(--surface-sidebar);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow: auto;
+}
+.ct-s3-nav-item {
+  height: 26px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+.ct-s3-nav-item[aria-selected="true"] { background: var(--surface-selected); font-weight: 600; }
+.ct-s3-pane {
+  padding: 14px 18px;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 12px;
+}
+.ct-s3-pane[hidden] { display: none !important; }
+.ct-s3-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+.ct-s3-row:last-child { border-bottom: 0; }
 </style>
 </head>
 <body>
@@ -6760,6 +7123,8 @@ button.de-tree__row {
         <button type="button" class="ct-ed-chip" data-tour="step5a">签名驳回</button>
         <button type="button" class="ct-ed-chip" data-tour="step5b">提交预审</button>
       </div>
+      <div class="de-menu__sep"></div>
+      <button type="button" class="de-button de-button--secondary de-button--s" id="btn-open-s3-settings" style="width:100%">全部设置 (Cmd+,)…</button>
     </div>
 
     <!-- 主体工作区 -->
@@ -6816,26 +7181,26 @@ button.de-tree__row {
         </div>
         <div class="ct-left-panel" id="ct-lpanel-search" hidden>
           <input type="search" class="ct-left-search" value="expandSafeArea" aria-label="全局搜索">
-          <button type="button" class="ct-left-row" data-ct-jump="CartFooter.ets" data-ct-ln="44"><strong>CartFooter.ets:44</strong><span class="ct-left-row__sub">未声明底部安全区避让</span></button>
-          <button type="button" class="ct-left-row" data-ct-jump="module.json5" data-ct-ln="12"><strong>module.json5:12</strong><span class="ct-left-row__sub">requestPermissions reason</span></button>
-          <button type="button" class="ct-left-row" data-ct-jump="audio_render.cpp" data-ct-ln="118"><strong>audio_render.cpp:118</strong><span class="ct-left-row__sub">bufPtr 空指针风险</span></button>
+          <button type="button" class="ct-left-row" data-ct-jump="CartFooter.ets" data-ct-ln="31"><strong>CartFooter.ets:31</strong><span class="ct-left-row__sub">未声明底部安全区避让</span></button>
+          <button type="button" class="ct-left-row" data-ct-jump="module.json5" data-ct-ln="9"><strong>module.json5:9</strong><span class="ct-left-row__sub">requestPermissions reason</span></button>
+          <button type="button" class="ct-left-row" data-ct-jump="audio_render.cpp" data-ct-ln="18"><strong>audio_render.cpp:18</strong><span class="ct-left-row__sub">bufPtr 空指针风险</span></button>
         </div>
         <div class="ct-left-panel" id="ct-lpanel-git" hidden>
           <div class="ct-subtext" style="padding:2px 4px">当前分支：<strong>feat/cart-checkout</strong> · 3 个改动</div>
-          <button type="button" class="ct-left-row" data-ct-jump="CartFooter.ets" data-ct-ln="44"><strong>M CartFooter.ets</strong><span class="ct-left-row__sub">+12 -4 · 安全区适配</span></button>
-          <button type="button" class="ct-left-row" data-ct-jump="module.json5" data-ct-ln="12"><strong>M module.json5</strong><span class="ct-left-row__sub">+4 -1 · 权限声明</span></button>
-          <button type="button" class="ct-left-row" data-ct-jump="build-profile.json5" data-ct-ln="8"><strong>M build-profile.json5</strong><span class="ct-left-row__sub">+2 -2 · 签名配置</span></button>
+          <button type="button" class="ct-left-row" data-ct-jump="CartFooter.ets" data-ct-ln="31"><strong>M CartFooter.ets</strong><span class="ct-left-row__sub">+12 -4 · 安全区适配</span></button>
+          <button type="button" class="ct-left-row" data-ct-jump="module.json5" data-ct-ln="9"><strong>M module.json5</strong><span class="ct-left-row__sub">+4 -1 · 权限声明</span></button>
+          <button type="button" class="ct-left-row" data-ct-jump="build-profile.json5" data-ct-ln="10"><strong>M build-profile.json5</strong><span class="ct-left-row__sub">+2 -2 · 签名配置</span></button>
           <button type="button" class="de-button de-button--primary de-button--s" id="btn-left-open-commit" style="margin-top:4px">打开原生 Commit (Cmd+K)</button>
         </div>
         <div class="ct-left-panel" id="ct-lpanel-debug" hidden>
           <div class="ct-subtext" style="padding:2px 4px">LLDB · 线程挂起 · 1 个崩溃帧</div>
-          <button type="button" class="ct-left-row" data-ct-jump="audio_render.cpp" data-ct-ln="118"><strong>SIGSEGV audio_render.cpp:118</strong><span class="ct-left-row__sub">bufPtr = 0x0000 (null)</span></button>
-          <button type="button" class="ct-left-row" data-ct-jump="CartFooter.ets" data-ct-ln="44"><strong>断点 CartFooter.ets:44</strong><span class="ct-left-row__sub">foldStatus = expanded</span></button>
+          <button type="button" class="ct-left-row" data-ct-jump="audio_render.cpp" data-ct-ln="18"><strong>SIGSEGV audio_render.cpp:18</strong><span class="ct-left-row__sub">bufPtr = 0x0000 (null)</span></button>
+          <button type="button" class="ct-left-row" data-ct-jump="CartFooter.ets" data-ct-ln="31"><strong>断点 CartFooter.ets:31</strong><span class="ct-left-row__sub">foldStatus = expanded</span></button>
         </div>
         <div class="ct-left-panel" id="ct-lpanel-problems" hidden>
-          <button type="button" class="ct-left-row" data-ct-jump="CartFooter.ets" data-ct-ln="44"><strong>[WARN] SafeArea 遮挡 12vp</strong><span class="ct-left-row__sub">CartFooter.ets:44</span></button>
+          <button type="button" class="ct-left-row" data-ct-jump="CartFooter.ets" data-ct-ln="31"><strong>[WARN] SafeArea 遮挡 12vp</strong><span class="ct-left-row__sub">CartFooter.ets:31</span></button>
           <button type="button" class="ct-left-row" data-ct-jump="CartFooter.ets" data-ct-ln="2"><strong>[WARN] 已淘汰 @ohos.router</strong><span class="ct-left-row__sub">CartFooter.ets:2</span></button>
-          <button type="button" class="ct-left-row" data-ct-jump="module.json5" data-ct-ln="12"><strong>[INFO] 补充权限 reason 文案</strong><span class="ct-left-row__sub">module.json5:12</span></button>
+          <button type="button" class="ct-left-row" data-ct-jump="module.json5" data-ct-ln="9"><strong>[INFO] 补充权限 reason 文案</strong><span class="ct-left-row__sub">module.json5:9</span></button>
         </div>
         <div class="ct-left-panel" id="ct-lpanel-services" hidden>
           <div class="ct-left-row"><strong>Hvigor 守护进程</strong><span class="ct-left-row__sub">运行中 · 增量 1.1s</span></div>
@@ -6895,6 +7260,15 @@ button.de-tree__row {
             <button type="button" class="ct-ed-chip" id="btn-ed-intention" title="Alt+Enter：意图修复">Alt+Enter 修复</button>
             <button type="button" class="ct-ed-chip" id="btn-ed-inline" title="Cmd/Ctrl+I：行内编辑">Cmd+I 改码</button>
             <button type="button" class="ct-ed-chip" id="btn-ed-nes" title="Tab：跨文件预测">Tab 跨文件预测</button>
+          </div>
+        </div>
+
+        <!-- 24px 真实面包屑栏 + 源码/Diff 切换 -->
+        <div class="ct-breadcrumb-bar" id="editor-breadcrumb">
+          <div class="ct-breadcrumb-path" id="breadcrumb-path">Healthy_life › entry › src › main › ets › components › <strong>CartFooter.ets</strong></div>
+          <div class="de-segmented" role="group" aria-label="编辑区视图">
+            <button type="button" class="de-segmented__item" data-ed-view="code" aria-selected="true" style="height:18px;font-size:10.5px;padding:0 7px">源码</button>
+            <button type="button" class="de-segmented__item" data-ed-view="diff" aria-selected="false" style="height:18px;font-size:10.5px;padding:0 7px">Diff</button>
           </div>
         </div>
 
@@ -7006,7 +7380,7 @@ button.de-tree__row {
           <svg class="de-svg-icon" aria-hidden="true"><use href="#nu-general-locked"/></svg>
           <span>API 22 · V2 锁定</span>
         </button>
-        <span class="ct-subtext" id="sb-cursor">Ln 44, Col 12</span>
+        <span class="ct-subtext" id="sb-cursor">Ln 31, Col 12</span>
         <span class="ct-subtext">UTF-8</span>
         <span class="de-lsp-pill"><span class="de-lsp-pill__dot">2</span> LSP Service</span>
       </div>
@@ -7091,17 +7465,17 @@ button.de-tree__row {
           <div>
             <div class="ct-risk-box">
               <div class="ct-card__head"><span>高风险优先审阅（3 项）</span><span class="de-tag de-tag--danger">人工先审</span></div>
-              <label class="ct-risk-item"><input type="checkbox" class="de-checkbox" checked><div><strong>module.json5</strong><div class="ct-subtext">权限声明 reason 变更</div></div></label>
-              <label class="ct-risk-item"><input type="checkbox" class="de-checkbox" checked><div><strong>build-profile.json5</strong><div class="ct-subtext">API 22 版本锁校验通过</div></div></label>
-              <label class="ct-risk-item"><input type="checkbox" class="de-checkbox" checked><div><strong>native_bridge.d.ts</strong><div class="ct-subtext">NAPI 跨语言桥接签名</div></div></label>
+              <div class="ct-risk-item" data-commit-file="module.json5" data-active-diff="true"><input type="checkbox" class="de-checkbox commit-cb" checked aria-label="选择 module.json5"><div><strong>module.json5</strong><div class="ct-subtext">权限声明 reason 变更</div></div></div>
+              <div class="ct-risk-item" data-commit-file="build-profile.json5"><input type="checkbox" class="de-checkbox commit-cb" checked aria-label="选择 build-profile.json5"><div><strong>build-profile.json5</strong><div class="ct-subtext">API 22 版本锁校验通过</div></div></div>
+              <div class="ct-risk-item" data-commit-file="native_bridge.d.ts"><input type="checkbox" class="de-checkbox commit-cb" checked aria-label="选择 native_bridge.d.ts"><div><strong>native_bridge.d.ts</strong><div class="ct-subtext">NAPI 跨语言桥接签名</div></div></div>
             </div>
             <details class="ct-lowrisk-fold">
               <summary style="cursor:pointer;font-weight:600;color:var(--text-primary)">常规界面与样式改动（已折叠 4 文件）</summary>
               <div style="margin-top:6px;display:flex;flex-direction:column;gap:4px">
-                <div>CartFooter.ets（+8 -3 安全区避让）</div>
-                <div>CheckoutPage.ets（+4 -2 折叠态间距）</div>
-                <div>string.json（+2 -0 优惠词条占位）</div>
-                <div>app_icon.png（规范圆角更新）</div>
+                <div class="ct-risk-item" data-commit-file="CartFooter.ets"><input type="checkbox" class="de-checkbox commit-cb" checked aria-label="选择 CartFooter.ets"><span>CartFooter.ets（+8 -3 安全区避让）</span></div>
+                <div class="ct-risk-item" data-commit-file="CheckoutPage.ets"><input type="checkbox" class="de-checkbox commit-cb" checked aria-label="选择 CheckoutPage.ets"><span>CheckoutPage.ets（+4 -2 折叠态间距）</span></div>
+                <div class="ct-risk-item" data-commit-file="string.json"><input type="checkbox" class="de-checkbox commit-cb" checked aria-label="选择 string.json"><span>string.json（+2 -0 优惠词条占位）</span></div>
+                <div class="ct-risk-item" data-commit-file="app_icon.png"><input type="checkbox" class="de-checkbox commit-cb" checked aria-label="选择 app_icon.png"><span>app_icon.png（规范圆角更新）</span></div>
               </div>
             </details>
           </div>
@@ -7117,6 +7491,11 @@ button.de-tree__row {
 
 - CartFooter 与 CheckoutPage 改用 expandSafeArea 动态避让
 - module.json5 补齐相机权限隐私使用说明字段</textarea>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--text-tertiary)">
+              <span id="commit-diff-file-label">Diff 预览 · module.json5</span>
+              <span id="commit-selected-count">已选 7 / 7 文件</span>
+            </div>
+            <div class="ct-commit-diff-box" id="commit-diff-preview"></div>
             <div class="ct-card" style="background:var(--surface-banner-success);border-color:var(--border-banner-success)">
               <div class="ct-card__head">
                 <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" class="de-checkbox" checked id="chk-prescan"> <span>提交前静态预审</span></label>
@@ -7159,6 +7538,90 @@ button.de-tree__row {
     </div>
   </div>
 
+  <!-- 原生下拉菜单复用容器 -->
+  <div class="ct-dropdown-menu" id="ct-dropdown" hidden role="menu"></div>
+
+  <!-- 脱敏诊断包预览弹窗 -->
+  <div class="ct-backdrop" id="diag-backdrop" hidden role="dialog" aria-modal="true" aria-label="脱敏诊断包预览">
+    <div class="ct-modal" style="max-width:560px">
+      <div class="ct-modal__head">
+        <strong>导出脱敏诊断包</strong>
+        <button type="button" class="ct-ed-chip" id="btn-diag-close">Esc</button>
+      </div>
+      <div class="ct-modal__body">
+        <div class="ct-card">
+          <div class="ct-card__head"><strong>归档内容（4 文件 · 142 KB）</strong><span class="de-tag de-tag--success">已脱敏</span></div>
+          <div class="ct-subtext" style="font-family:var(--font-mono)">crash-20261218.log · build-profile.json5 · oh-package.json5 · git-diff.patch</div>
+        </div>
+        <div class="ct-card">
+          <div class="ct-card__head"><strong>脱敏规则校验</strong><span class="de-tag de-tag--brand">3 项已替换</span></div>
+          <div class="ct-hunk-line ct-hunk-line--del">- 10.184.22.91  -&gt;  [REDACTED_IP]</div>
+          <div class="ct-hunk-line ct-hunk-line--del">- hw_dev_token_98a1f  -&gt;  [SCRUBBED]</div>
+          <div class="ct-hunk-line ct-hunk-line--del">- cindy@corp.example  -&gt;  [MASKED]</div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px">
+          <button type="button" class="de-button de-button--secondary de-button--s" id="btn-diag-cancel">取消</button>
+          <button type="button" class="de-button de-button--primary de-button--s" id="btn-diag-confirm">确认导出</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S3 双栏完整设置弹窗（IntelliJ NewUI） -->
+  <div class="ct-backdrop" id="settings-s3-backdrop" hidden role="dialog" aria-modal="true" aria-label="Settings">
+    <div class="ct-s3-dialog">
+      <div class="ct-modal__head" style="height:36px;padding:0 14px">
+        <strong>Settings · Healthy_life</strong>
+        <button type="button" class="ct-ed-chip" id="btn-s3-close">Esc</button>
+      </div>
+      <div class="ct-s3-body">
+        <nav class="ct-s3-nav" role="tablist" aria-label="设置分类">
+          <button type="button" class="ct-s3-nav-item" role="tab" data-s3-tab="appearance" aria-selected="true">外观与主题</button>
+          <button type="button" class="ct-s3-nav-item" role="tab" data-s3-tab="menus" aria-selected="false">OS 菜单与布局</button>
+          <button type="button" class="ct-s3-nav-item" role="tab" data-s3-tab="models" aria-selected="false">模型与 BYOK</button>
+          <button type="button" class="ct-s3-nav-item" role="tab" data-s3-tab="mcp" aria-selected="false">MCP 与官方文档</button>
+          <button type="button" class="ct-s3-nav-item" role="tab" data-s3-tab="keymap" aria-selected="false">快捷键红线表</button>
+        </nav>
+        <div>
+          <div class="ct-s3-pane" id="s3-pane-appearance">
+            <div class="ct-s3-row"><span>主题</span><div class="de-segmented"><button type="button" class="de-segmented__item" data-theme-opt="dark" aria-selected="false">深色</button><button type="button" class="de-segmented__item" data-theme-opt="light" aria-selected="true">浅色</button><button type="button" class="de-segmented__item" data-theme-opt="light-contrast" aria-selected="false">高对比</button></div></div>
+            <div class="ct-s3-row"><span>界面字体</span><span style="font-family:var(--font-mono)">HarmonyOS Sans SC · 13px</span></div>
+            <div class="ct-s3-row"><span>代码字体</span><span style="font-family:var(--font-mono)">JetBrains Mono · 12.5px</span></div>
+          </div>
+          <div class="ct-s3-pane" id="s3-pane-menus" hidden>
+            <div class="ct-s3-row"><span>菜单栏风格</span><div class="de-segmented"><button type="button" class="de-segmented__item" data-os-opt="mac" aria-selected="true">macOS</button><button type="button" class="de-segmented__item" data-os-opt="win" aria-selected="false">Windows</button></div></div>
+            <div class="ct-s3-row"><span>Win 传统菜单栏常驻</span><input type="checkbox" role="switch" class="de-switch" id="chk-s3-pin-menu" aria-label="Win 传统菜单栏常驻"></div>
+            <div class="ct-s3-row"><span>默认视图模式</span><span class="de-tag de-tag--brand">轻量模式</span></div>
+          </div>
+          <div class="ct-s3-pane" id="s3-pane-models" hidden>
+            <div class="ct-s3-row"><span>默认编码模型</span><span class="de-tag de-tag--success">Harmony-Coder</span></div>
+            <div class="ct-s3-row"><span>GLM 5.1</span><input type="checkbox" role="switch" class="de-switch" checked aria-label="启用 GLM 5.1"></div>
+            <div class="ct-s3-row"><span>DeepSeek-R1（BYOK）</span><input type="checkbox" role="switch" class="de-switch" checked aria-label="启用 DeepSeek-R1"></div>
+            <div class="ct-s3-row"><span>Claude / Codex 自定义端点</span><button type="button" class="ct-ed-chip" id="btn-s3-byok">配置 API Key</button></div>
+          </div>
+          <div class="ct-s3-pane" id="s3-pane-mcp" hidden>
+            <div class="ct-s3-row"><span>HarmonyOS Docs MCP (API 22)</span><span class="de-tag de-tag--success">在线</span></div>
+            <div class="ct-s3-row"><span>Hvigor Build Analyzer CLI</span><span class="de-tag de-tag--success">在线</span></div>
+            <div class="ct-s3-row"><span>Device Box 通道桥接</span><span class="de-tag de-tag--success">3 台在线</span></div>
+            <div class="ct-s3-row"><span>AGC 签名发布接口</span><span class="de-tag de-tag--warning">待授权</span></div>
+          </div>
+          <div class="ct-s3-pane" id="s3-pane-keymap" hidden>
+            <div class="ct-s3-row"><span>Git Commit</span><kbd class="de-kbd">Cmd+K</kbd></div>
+            <div class="ct-s3-row"><span>行内 AI 编辑</span><kbd class="de-kbd">Cmd+I</kbd></div>
+            <div class="ct-s3-row"><span>意图修复菜单</span><kbd class="de-kbd">Alt+Enter</kbd></div>
+            <div class="ct-s3-row"><span>全局搜索（含别名）</span><kbd class="de-kbd">Shift×2</kbd></div>
+            <div class="ct-s3-row"><span>HiLog 宽底抽屉</span><kbd class="de-kbd">Alt+6</kbd></div>
+            <div class="ct-s3-row"><span>Terminal 底抽屉</span><kbd class="de-kbd">Alt+F12</kbd></div>
+          </div>
+        </div>
+      </div>
+      <div class="de-dialog__footer" style="height:50px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:0 14px">
+        <button type="button" class="de-button de-button--secondary de-button--m" id="btn-s3-cancel">Cancel</button>
+        <button type="button" class="de-button de-button--primary de-button--m" id="btn-s3-ok">OK</button>
+      </div>
+    </div>
+  </div>
+
   <!-- 轻提示 Toast -->
   <div class="ct-toast" id="ct-toast" hidden role="status" aria-live="polite"></div>
 </div>
@@ -7193,8 +7656,11 @@ button.de-tree__row {
     theme: 'light',
     viewMode: 'light', // light | full | legacy
     activeFile: 'CartFooter.ets',
+    editorView: 'code', // code | diff
     activeRight: 'preview', // ai | preview | perf | verify | none
     activeDrawer: null, // hilog | build | term | lldb | null
+    activeBranch: 'feat/cart-checkout',
+    activeDeviceLabel: 'Mate X6 · 购物车适配',
     running: false,
     safeAreaFixed: false,
     routerMigrated: false,
@@ -7202,15 +7668,30 @@ button.de-tree__row {
     nesStep: 0,
     sdkLockedWarn: false,
     bp: 'md',
+    previewMode: 'device', // previewer | device
     simGuides: true,
     simLivewin: false,
+    overlayOn: false,
+    overlayOpacity: 45,
+    pickedNode: 'cta', // top | goods | cta
     signEnv: 'debug',
     historyLoaded: false,
     perfApplied: false,
+    activePerfSlice: 'SyncPrefsRead',
+    agcShotsLoaded: false,
     rejectLoaded: false,
     deviceBoxPopped: false,
     activeLeftTool: 'project',
     activeAiSess: 's1',
+    aiModel: 'Harmony-Coder',
+    aiMode: 'Agent',
+    aiSubTab: 'chat', // chat | review
+    aiAtOpen: false,
+    aiContexts: ['@CartFooter.ets:31', 'API 22 · V2'],
+    reviewResolved: { r1: false, r2: false },
+    diffAccepted: { cart: false, perm: false },
+    breakpoints: { 'audio_render.cpp:18': true, 'CartFooter.ets:31': true },
+    commitDiffFile: 'module.json5',
     verifyStates: { perm: 'warn', icon: 'reject', sec: 'ok' },
     aiMessages: [
       { role: 'ctx', text: '已挂载工程上下文：Healthy_life · feat/cart-checkout · API 22（Stage / V2 已锁定）' },
@@ -7230,11 +7711,18 @@ button.de-tree__row {
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
 
-  /* ================= 文件源码内容（Step 2 原地触点演示） ================= */
+  /* ================= 完整连续行号工程源码 ================= */
+  var FILE_BREADCRUMBS = {
+    'CartFooter.ets': 'Healthy_life › entry › src › main › ets › components › <strong>CartFooter.ets</strong> › CartFooter',
+    'build-profile.json5': 'Healthy_life › <strong>build-profile.json5</strong> › app',
+    'CartModel.ets': 'Healthy_life › entry › src › main › ets › model › <strong>CartModel.ets</strong> › CartModel',
+    'module.json5': 'Healthy_life › entry › src › main › <strong>module.json5</strong> › module',
+    'audio_render.cpp': 'Healthy_life › entry › src › main › cpp › <strong>audio_render.cpp</strong> › RenderFrame'
+  };
   var FILES = {
     'CartFooter.ets': function () {
       return [
-        { ln: 1, html: '<span class="ct-kw">import</span> { Component } <span class="ct-kw">from</span> <span class="ct-st">\'@kit.ArkUI\'</span>;' },
+        { ln: 1, html: '<span class="ct-kw">import</span> { display } <span class="ct-kw">from</span> <span class="ct-st">\'@kit.ArkUI\'</span>;' },
         {
           ln: 2,
           warn: !state.routerMigrated,
@@ -7243,84 +7731,227 @@ button.de-tree__row {
             : '<span class="ct-kw">import</span> router <span class="ct-kw">from</span> <span class="ct-st">\'@ohos.router\'</span>; <span class="ct-cm">// 已淘汰 API</span>',
           hint: state.routerMigrated ? { cls: 'ct-inline-hint--ok', txt: '已迁移 Navigation + V2' } : { cls: '', txt: 'Alt+Enter 迁移至 V2' }
         },
-        { ln: 38, html: '<span class="ct-kw">@ComponentV2 export struct</span> <span class="ct-fn">CartFooter</span> {' },
-        { ln: 39, html: '  <span class="ct-kw">@Param</span> totalPrice: <span class="ct-kw">number</span> = <span class="ct-nu">4579</span>;' },
-        { ln: 40, html: '  <span class="ct-fn">build</span>() {' },
-        { ln: 41, html: '    Row({ space: <span class="ct-nu">12</span> }) {' },
-        { ln: 42, html: '      Text(<span class="ct-st">\'合计 ¥4,579\'</span>).fontSize(<span class="ct-nu">16</span>)' },
-        { ln: 43, html: '      Button(<span class="ct-st">\'去结算\'</span>)' },
+        { ln: 3, html: '<span class="ct-kw">import</span> { CartModel } <span class="ct-kw">from</span> <span class="ct-st">\'../model/CartModel\'</span>;' },
+        { ln: 4, html: '' },
+        { ln: 5, html: '<span class="ct-kw">@ComponentV2</span>' },
+        { ln: 6, html: '<span class="ct-kw">export struct</span> <span class="ct-fn">CartFooter</span> {' },
+        { ln: 7, html: '  <span class="ct-kw">@Param</span> <span class="ct-kw">readonly</span> model: CartModel = <span class="ct-kw">new</span> CartModel();' },
+        { ln: 8, html: '  <span class="ct-kw">@Param</span> isExpanded: <span class="ct-kw">boolean</span> = <span class="ct-kw">false</span>;' },
+        { ln: 9, html: '  <span class="ct-kw">@Local</span> submitting: <span class="ct-kw">boolean</span> = <span class="ct-kw">false</span>;' },
+        { ln: 10, html: '  <span class="ct-kw">@Event</span> onCheckout: () =&gt; <span class="ct-kw">void</span> = () =&gt; {};' },
+        { ln: 11, html: '' },
+        { ln: 12, html: '  <span class="ct-kw">private</span> <span class="ct-fn">getTotalLabel</span>(): <span class="ct-kw">string</span> {' },
+        { ln: 13, html: '    <span class="ct-kw">const</span> cents = Math.max(<span class="ct-nu">0</span>, <span class="ct-kw">this</span>.model.totalPrice);' },
+        { ln: 14, html: '    <span class="ct-kw">return</span> `¥${cents.toLocaleString()}`;' },
+        { ln: 15, html: '  }' },
+        { ln: 16, html: '' },
+        { ln: 17, html: '  <span class="ct-fn">aboutToAppear</span>(): <span class="ct-kw">void</span> {' },
+        { ln: 18, html: '    <span class="ct-kw">try</span> {' },
+        { ln: 19, html: '      display.getFoldStatus();' },
+        { ln: 20, html: '    } <span class="ct-kw">catch</span> (err) {}' },
+        { ln: 21, html: '  }' },
+        { ln: 22, html: '' },
+        { ln: 23, html: '  <span class="ct-fn">build</span>() {' },
+        { ln: 24, html: '    Row({ space: <span class="ct-nu">12</span> }) {' },
+        { ln: 25, html: '      Column({ space: <span class="ct-nu">2</span> }) {' },
+        { ln: 26, html: '        Text(<span class="ct-st">\'实付款\'</span>).fontSize(<span class="ct-nu">11</span>).fontColor($r(<span class="ct-st">\'app.color.text_secondary\'</span>))' },
+        { ln: 27, html: '        Text(<span class="ct-kw">this</span>.getTotalLabel()).fontSize(<span class="ct-nu">16</span>).fontWeight(FontWeight.Bold)' },
+        { ln: 28, html: '      }.alignItems(HorizontalAlign.Start)' },
+        { ln: 29, html: '      Blank()' },
+        { ln: 30, html: '      Button(<span class="ct-st">\'去结算\'</span>).width(<span class="ct-kw">this</span>.isExpanded ? <span class="ct-nu">180</span> : <span class="ct-nu">128</span>).enabled(!<span class="ct-kw">this</span>.submitting)' },
         {
-          ln: 44,
+          ln: 31,
           err: !state.safeAreaFixed,
           active: true,
           html: state.safeAreaFixed
             ? '        .<span class="ct-fn">expandSafeArea</span>([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])'
-            : '        .<span class="ct-fn">padding</span>({ bottom: <span class="ct-nu">8</span> }) <span class="ct-cm">// 折叠态手势条遮挡告警</span>',
-          hint: state.safeAreaFixed ? { cls: 'ct-inline-hint--ok', txt: 'SafeArea 已避让' } : { cls: 'ct-inline-hint--err', txt: '遮挡告警 · Alt+Enter 修复' }
+            : '        .<span class="ct-fn">padding</span>({ bottom: <span class="ct-nu">8</span> }) <span class="ct-cm">// 折叠态手势条遮挡 12vp</span>',
+          hint: state.safeAreaFixed ? { cls: 'ct-inline-hint--ok', txt: 'SafeArea 已避让' } : { cls: 'ct-inline-hint--err', txt: '遮挡 12vp · Alt+Enter 修复' }
         },
-        { ln: 45, html: '    }' },
-        { ln: 46, html: '  }' },
-        { ln: 47, html: '}' }
+        { ln: 32, html: '        .onClick(() =&gt; <span class="ct-kw">this</span>.onCheckout())' },
+        { ln: 33, html: '    }.width(<span class="ct-st">\'100%\'</span>).padding({ left: <span class="ct-nu">16</span>, right: <span class="ct-nu">16</span> })' },
+        { ln: 34, html: '  }' },
+        { ln: 35, html: '}' }
       ];
     },
     'build-profile.json5': function () {
       return [
         { ln: 1, html: '{' },
         { ln: 2, html: '  <span class="ct-st">"app"</span>: {' },
-        { ln: 3, html: '    <span class="ct-st">"signingConfigs"</span>: [<span class="ct-st">"' + (state.signEnv === 'release' ? 'release_agc_prod' : 'debug_local') + '"</span>],' },
-        { ln: 4, active: true, html: '    <span class="ct-st">"compileSdkVersion"</span>: <span class="ct-st">"6.1.0(22)"</span>,' , hint: { cls: 'ct-inline-hint--ok', txt: 'API 22 已锁定' } },
-        { ln: 5, html: '    <span class="ct-st">"compatibleSdkVersion"</span>: <span class="ct-st">"6.1.0(22)"</span>' },
-        { ln: 6, html: '  }' },
-        { ln: 7, html: '}' }
+        { ln: 3, html: '    <span class="ct-st">"signingConfigs"</span>: [{' },
+        { ln: 4, active: true, html: '      <span class="ct-st">"name"</span>: <span class="ct-st">"' + (state.signEnv === 'release' ? 'release_agc_prod' : 'debug_local') + '"</span>,' , hint: { cls: 'ct-inline-hint--ok', txt: state.signEnv === 'release' ? 'Release 证书已绑定' : 'Debug 本地证书' } },
+        { ln: 5, html: '      <span class="ct-st">"type"</span>: <span class="ct-st">"HarmonyOS"</span>,' },
+        { ln: 6, html: '      <span class="ct-st">"material"</span>: { <span class="ct-st">"certpath"</span>: <span class="ct-st">"./certs/' + (state.signEnv === 'release' ? 'agc-prod.cer' : 'debug.cer') + '"</span> }' },
+        { ln: 7, html: '    }],' },
+        { ln: 8, html: '    <span class="ct-st">"products"</span>: [{' },
+        { ln: 9, html: '      <span class="ct-st">"name"</span>: <span class="ct-st">"default"</span>,' },
+        { ln: 10, active: true, html: '      <span class="ct-st">"compileSdkVersion"</span>: <span class="ct-st">"6.1.0(22)"</span>,' , hint: { cls: 'ct-inline-hint--ok', txt: 'API 22 已锁定' } },
+        { ln: 11, html: '      <span class="ct-st">"compatibleSdkVersion"</span>: <span class="ct-st">"6.1.0(22)"</span>,' },
+        { ln: 12, html: '      <span class="ct-st">"runtimeOS"</span>: <span class="ct-st">"HarmonyOS"</span>,' },
+        { ln: 13, html: '      <span class="ct-st">"buildOption"</span>: { <span class="ct-st">"strictMode"</span>: { <span class="ct-st">"caseSensitiveCheck"</span>: <span class="ct-kw">true</span> } }' },
+        { ln: 14, html: '    }]' },
+        { ln: 15, html: '  },' },
+        { ln: 16, html: '  <span class="ct-st">"modules"</span>: [{' },
+        { ln: 17, html: '    <span class="ct-st">"name"</span>: <span class="ct-st">"entry"</span>,' },
+        { ln: 18, html: '    <span class="ct-st">"srcPath"</span>: <span class="ct-st">"./entry"</span>,' },
+        { ln: 19, html: '    <span class="ct-st">"targets"</span>: [{ <span class="ct-st">"name"</span>: <span class="ct-st">"default"</span>, <span class="ct-st">"applyToProducts"</span>: [<span class="ct-st">"default"</span>] }]' },
+        { ln: 20, html: '  }]' },
+        { ln: 21, html: '}' }
       ];
     },
     'CartModel.ets': function () {
       return [
-        { ln: 1, html: '<span class="ct-kw">@ObservedV2 export class</span> <span class="ct-fn">CartModel</span> {' },
-        { ln: 2, html: '  <span class="ct-kw">@Trace</span> totalPrice: <span class="ct-kw">number</span> = <span class="ct-nu">4579</span>;' },
-        { ln: 3, active: true, html: '  <span class="ct-kw">@Trace</span> discountText: <span class="ct-kw">string</span> = <span class="ct-st">\'\'</span>; <span class="ct-cm">// 按 Tab 跨语言同步</span>', hint: { cls: '', txt: 'Tab 预测 string.json / NAPI' } },
-        { ln: 4, html: '}' }
+        { ln: 1, html: '<span class="ct-kw">export interface</span> <span class="ct-fn">CartItem</span> {' },
+        { ln: 2, html: '  skuId: <span class="ct-kw">string</span>;' },
+        { ln: 3, html: '  title: <span class="ct-kw">string</span>;' },
+        { ln: 4, html: '  price: <span class="ct-kw">number</span>;' },
+        { ln: 5, html: '  count: <span class="ct-kw">number</span>;' },
+        { ln: 6, html: '}' },
+        { ln: 7, html: '' },
+        { ln: 8, html: '<span class="ct-kw">@ObservedV2</span>' },
+        { ln: 9, html: '<span class="ct-kw">export class</span> <span class="ct-fn">CartModel</span> {' },
+        { ln: 10, html: '  <span class="ct-kw">@Trace</span> items: CartItem[] = [];' },
+        { ln: 11, html: '  <span class="ct-kw">@Trace</span> totalPrice: <span class="ct-kw">number</span> = <span class="ct-nu">4579</span>;' },
+        { ln: 12, active: true, html: '  <span class="ct-kw">@Trace</span> discountText: <span class="ct-kw">string</span> = <span class="ct-st">\'-¥120\'</span>; <span class="ct-cm">// Tab 跨文件同步</span>', hint: { cls: '', txt: 'Tab 预测 string.json / NAPI' } },
+        { ln: 13, html: '  <span class="ct-kw">@Trace</span> selectedAddress: <span class="ct-kw">string</span> = <span class="ct-st">\'南山区高新南一道\'</span>;' },
+        { ln: 14, html: '' },
+        { ln: 15, html: '  <span class="ct-fn">recalc</span>(): <span class="ct-kw">void</span> {' },
+        { ln: 16, html: '    <span class="ct-kw">this</span>.totalPrice = <span class="ct-kw">this</span>.items.reduce((s, it) =&gt; s + it.price * it.count, <span class="ct-nu">0</span>);' },
+        { ln: 17, html: '  }' },
+        { ln: 18, html: '}' }
       ];
     },
     'module.json5': function () {
       return [
-        { ln: 12, html: '  <span class="ct-st">"requestPermissions"</span>: [' },
+        { ln: 1, html: '{' },
+        { ln: 2, html: '  <span class="ct-st">"module"</span>: {' },
+        { ln: 3, html: '    <span class="ct-st">"name"</span>: <span class="ct-st">"entry"</span>,' },
+        { ln: 4, html: '    <span class="ct-st">"type"</span>: <span class="ct-st">"entry"</span>,' },
+        { ln: 5, html: '    <span class="ct-st">"mainElement"</span>: <span class="ct-st">"EntryAbility"</span>,' },
+        { ln: 6, html: '    <span class="ct-st">"deviceTypes"</span>: [<span class="ct-st">"phone"</span>, <span class="ct-st">"tablet"</span>, <span class="ct-st">"2in1"</span>],' },
+        { ln: 7, html: '    <span class="ct-st">"requestPermissions"</span>: [' },
+        { ln: 8, html: '      { <span class="ct-st">"name"</span>: <span class="ct-st">"ohos.permission.INTERNET"</span>, <span class="ct-st">"reason"</span>: <span class="ct-st">"$string:net_reason"</span> },' },
         {
-          ln: 13,
+          ln: 9,
           warn: state.verifyStates.perm !== 'ok',
+          active: true,
           html: state.verifyStates.perm === 'ok'
-            ? '    { <span class="ct-st">"name"</span>: <span class="ct-st">"ohos.permission.CAMERA"</span>, <span class="ct-st">"reason"</span>: <span class="ct-st">"$string:camera_reason"</span> }'
-            : '    { <span class="ct-st">"name"</span>: <span class="ct-st">"ohos.permission.CAMERA"</span> } <span class="ct-cm">// 缺失 reason 说明</span>',
+            ? '      { <span class="ct-st">"name"</span>: <span class="ct-st">"ohos.permission.CAMERA"</span>, <span class="ct-st">"reason"</span>: <span class="ct-st">"$string:camera_reason"</span> }'
+            : '      { <span class="ct-st">"name"</span>: <span class="ct-st">"ohos.permission.CAMERA"</span> } <span class="ct-cm">// 缺失 reason 说明</span>',
           hint: state.verifyStates.perm === 'ok' ? { cls: 'ct-inline-hint--ok', txt: '隐私说明已补齐' } : { cls: 'ct-inline-hint--err', txt: '上架预检拦截' }
         },
-        { ln: 14, html: '  ]' }
+        { ln: 10, html: '    ],' },
+        { ln: 11, html: '    <span class="ct-st">"abilities"</span>: [{ <span class="ct-st">"name"</span>: <span class="ct-st">"EntryAbility"</span>, <span class="ct-st">"srcEntry"</span>: <span class="ct-st">"./ets/entryability/EntryAbility.ets"</span> }]' },
+        { ln: 12, html: '  }' },
+        { ln: 13, html: '}' }
       ];
     },
     'audio_render.cpp': function () {
       return [
-        { ln: 115, html: '<span class="ct-kw">void</span> <span class="ct-fn">RenderFrame</span>(AudioBuffer* bufPtr, <span class="ct-kw">int</span> sampleRate) {' },
-        { ln: 118, err: true, active: true, html: '  <span class="ct-kw">auto</span> size = bufPtr-&gt;length; <span class="ct-cm">// LLDB 断点：bufPtr = 0x0000 (null)</span>', hint: { cls: 'ct-inline-hint--err', txt: 'SIGSEGV 断点现场' } },
-        { ln: 119, html: '  NapiBridge::PushPcm(bufPtr, sampleRate);' },
-        { ln: 120, html: '}' }
+        { ln: 1, html: '<span class="ct-kw">#include</span> <span class="ct-st">"napi_bridge.h"</span>' },
+        { ln: 2, html: '<span class="ct-kw">#include</span> <span class="ct-st">&lt;ohaudio/native_audiorenderer.h&gt;</span>' },
+        { ln: 3, html: '' },
+        { ln: 4, html: '<span class="ct-kw">struct</span> AudioBuffer {' },
+        { ln: 5, html: '  <span class="ct-kw">float</span>* samples;' },
+        { ln: 6, html: '  <span class="ct-kw">size_t</span> length;' },
+        { ln: 7, html: '};' },
+        { ln: 8, html: '' },
+        { ln: 9, html: '<span class="ct-kw">void</span> <span class="ct-fn">RenderFrame</span>(AudioBuffer* bufPtr, <span class="ct-kw">int</span> sampleRate) {' },
+        { ln: 10, html: '  <span class="ct-kw">if</span> (sampleRate &lt;= <span class="ct-nu">0</span>) <span class="ct-kw">return</span>;' },
+        { ln: 11, html: '  <span class="ct-cm">// Check callback buffer lifecycle</span>' },
+        { ln: 12, html: '  <span class="ct-kw">const int</span> channels = <span class="ct-nu">2</span>;' },
+        { ln: 13, html: '  <span class="ct-kw">const int</span> frameIdx = <span class="ct-nu">142</span>;' },
+        { ln: 14, html: '  <span class="ct-kw">auto</span>* bridge = NapiBridge::GetInstance();' },
+        { ln: 15, html: '  <span class="ct-kw">if</span> (!bridge) <span class="ct-kw">return</span>;' },
+        { ln: 16, html: '  (void)channels;' },
+        { ln: 17, html: '  (void)frameIdx;' },
+        { ln: 18, err: true, active: true, html: '  <span class="ct-kw">auto</span> size = bufPtr-&gt;length; <span class="ct-cm">// LLDB: bufPtr = 0x0000 (null)</span>', hint: { cls: 'ct-inline-hint--err', txt: 'SIGSEGV 断点现场' } },
+        { ln: 19, html: '  bridge-&gt;PushPcm(bufPtr, size, sampleRate);' },
+        { ln: 20, html: '}' }
       ];
     }
   };
 
+  var COMMIT_DIFFS = {
+    'module.json5': [
+      { cls: 'ct-hunk-line--ctx', txt: '  "requestPermissions": [' },
+      { cls: 'ct-hunk-line--del', txt: '-   { "name": "ohos.permission.CAMERA" }' },
+      { cls: 'ct-hunk-line--add', txt: '+   { "name": "ohos.permission.CAMERA", "reason": "$string:camera_reason" }' }
+    ],
+    'build-profile.json5': [
+      { cls: 'ct-hunk-line--ctx', txt: '  "compileSdkVersion": "6.1.0(22)",' },
+      { cls: 'ct-hunk-line--add', txt: '+ "strictMode": { "caseSensitiveCheck": true }' }
+    ],
+    'native_bridge.d.ts': [
+      { cls: 'ct-hunk-line--del', txt: '- export function pushPcm(buf: ArrayBuffer): void;' },
+      { cls: 'ct-hunk-line--add', txt: '+ export function pushPcm(buf: ArrayBuffer | null, rate: number): boolean;' }
+    ],
+    'CartFooter.ets': [
+      { cls: 'ct-hunk-line--del', txt: '- .padding({ bottom: 8 })' },
+      { cls: 'ct-hunk-line--add', txt: '+ .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])' }
+    ],
+    'CheckoutPage.ets': [
+      { cls: 'ct-hunk-line--del', txt: '- Column({ space: 16 })' },
+      { cls: 'ct-hunk-line--add', txt: '+ GridRow({ columns: { sm: 1, md: 2, lg: 3 }, gutter: 12 })' }
+    ],
+    'string.json': [
+      { cls: 'ct-hunk-line--add', txt: '+ { "name": "cart_discount_label", "value": "已优惠" }' }
+    ],
+    'app_icon.png': [
+      { cls: 'ct-hunk-line--ctx', txt: 'Binary asset: 1024x1024 -> AGC corner radius mask aligned' }
+    ]
+  };
+
   function renderEditor() {
+    var bc = document.getElementById('breadcrumb-path');
+    if (bc) bc.innerHTML = FILE_BREADCRUMBS[state.activeFile] || FILE_BREADCRUMBS['CartFooter.ets'];
+    document.querySelectorAll('[data-ed-view]').forEach(function (b) {
+      b.setAttribute('aria-selected', b.getAttribute('data-ed-view') === state.editorView ? 'true' : 'false');
+    });
+
+    if (state.editorView === 'diff') {
+      editorWrap.innerHTML =
+        '<div class="ct-hunk-card">' +
+          '<div class="ct-hunk-head"><strong>CartFooter.ets · 安全区避让 (L30-32)</strong>' +
+            '<div style="display:flex;gap:6px"><button type="button" class="ct-ed-chip" id="btn-diff-rej-cart">拒绝</button><button type="button" class="de-button de-button--primary de-button--s" id="btn-diff-acc-cart">' + (state.safeAreaFixed ? '已采纳' : '采纳') + '</button></div></div>' +
+          '<div class="ct-hunk-line ct-hunk-line--ctx">  Button(\'去结算\').width(this.isExpanded ? 180 : 128)</div>' +
+          '<div class="ct-hunk-line ct-hunk-line--del">-   .padding({ bottom: 8 })</div>' +
+          '<div class="ct-hunk-line ct-hunk-line--add">+   .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])</div>' +
+        '</div>' +
+        '<div class="ct-hunk-card">' +
+          '<div class="ct-hunk-head"><strong>module.json5 · 隐私权限 (L9)</strong>' +
+            '<div style="display:flex;gap:6px"><button type="button" class="de-button de-button--primary de-button--s" id="btn-diff-acc-perm">' + (state.verifyStates.perm === 'ok' ? '已采纳' : '采纳') + '</button></div></div>' +
+          '<div class="ct-hunk-line ct-hunk-line--del">- { "name": "ohos.permission.CAMERA" }</div>' +
+          '<div class="ct-hunk-line ct-hunk-line--add">+ { "name": "ohos.permission.CAMERA", "reason": "$string:camera_reason" }</div>' +
+        '</div>';
+      var bAccC = document.getElementById('btn-diff-acc-cart');
+      if (bAccC) bAccC.addEventListener('click', function () { state.safeAreaFixed = true; renderEditor(); renderRight(); updatePreviewDot(); toast('已采纳 CartFooter.ets 变更'); });
+      var bRejC = document.getElementById('btn-diff-rej-cart');
+      if (bRejC) bRejC.addEventListener('click', function () { state.safeAreaFixed = false; renderEditor(); renderRight(); updatePreviewDot(); toast('已拒绝 CartFooter.ets 变更'); });
+      var bAccP = document.getElementById('btn-diff-acc-perm');
+      if (bAccP) bAccP.addEventListener('click', function () { state.verifyStates.perm = 'ok'; renderEditor(); renderRight(); toast('已采纳 module.json5 变更'); });
+      return;
+    }
+
     var rows = (FILES[state.activeFile] || FILES['CartFooter.ets'])();
     var html = rows.map(function (r) {
       var attrs = ' data-ln="' + r.ln + '"';
       if (r.active) attrs += ' data-active="true"';
       if (r.warn) attrs += ' data-warn="true"';
       if (r.err) attrs += ' data-error="true"';
+      var bpKey = state.activeFile + ':' + r.ln;
+      var bpHtml = state.breakpoints[bpKey] ? '<span class="ct-bp-dot" aria-label="断点"></span>' : '';
+      var bulbHtml = (r.warn || r.err)
+        ? '<button type="button" class="ct-bulb-btn" data-open-bulb="' + r.ln + '" title="Alt+Enter 意图修复" aria-label="意图修复"><svg class="de-svg-icon" style="width:12px;height:12px" aria-hidden="true"><use href="#nu-toolwindow-spark"/></svg></button>'
+        : '';
       var hintHtml = r.hint ? '<span class="ct-inline-hint ' + r.hint.cls + '">' + escHtml(r.hint.txt) + '</span>' : '';
       var originHtml = '';
       if (state.activeFile === 'CartFooter.ets' && r.ln === 2 && state.routerMigrated) {
         originHtml = '<span class="ct-ai-origin">AI 迁移 · <button type="button" class="ct-ai-undo-btn" data-undo-ai="router">撤销此行</button></span>';
-      } else if (state.activeFile === 'CartFooter.ets' && r.ln === 44 && state.safeAreaFixed) {
+      } else if (state.activeFile === 'CartFooter.ets' && r.ln === 31 && state.safeAreaFixed) {
         originHtml = '<span class="ct-ai-origin">AI 修复 · <button type="button" class="ct-ai-undo-btn" data-undo-ai="safearea">撤销此行</button></span>';
       }
-      return '<div class="ct-code-row"' + attrs + '><span class="ct-gutter">' + r.ln + '</span><span class="ct-code-txt">' + r.html + hintHtml + originHtml + '</span></div>';
+      return '<div class="ct-code-row"' + attrs + '><span class="ct-gutter" data-toggle-bp="' + r.ln + '" title="点击切换断点">' + bulbHtml + bpHtml + r.ln + '</span><span class="ct-code-txt">' + r.html + hintHtml + originHtml + '</span></div>';
     }).join('');
 
     if (state.editorFloat === 'intention') {
@@ -7360,6 +7991,23 @@ button.de-tree__row {
     }
 
     editorWrap.innerHTML = html;
+
+    editorWrap.querySelectorAll('[data-toggle-bp]').forEach(function (g) {
+      g.addEventListener('click', function (e) {
+        if (e.target.closest('[data-open-bulb]')) return;
+        var ln = g.getAttribute('data-toggle-bp');
+        var key = state.activeFile + ':' + ln;
+        state.breakpoints[key] = !state.breakpoints[key];
+        renderEditor();
+      });
+    });
+    editorWrap.querySelectorAll('[data-open-bulb]').forEach(function (b) {
+      b.addEventListener('click', function (e) {
+        e.stopPropagation();
+        state.editorFloat = 'intention';
+        renderEditor();
+      });
+    });
 
     editorWrap.querySelectorAll('[data-undo-ai]').forEach(function (ub) {
       ub.addEventListener('click', function () {
@@ -7552,34 +8200,117 @@ button.de-tree__row {
 
     if (state.activeRight === 'ai') {
       rightTitle.textContent = 'AI 助手';
-      rightBody.innerHTML =
+      var unresolvedCount = (state.reviewResolved.r1 ? 0 : 1) + (state.reviewResolved.r2 ? 0 : 1);
+      var aiTopHtml =
         '<div class="ct-ai-sess-row">' +
           '<select class="ct-ai-sess-sel" id="ct-ai-sess-sel" aria-label="切换工程会话">' +
             '<option value="s1"' + (state.activeAiSess === 's1' ? ' selected' : '') + '>购物车结算重构 · 待审 1</option>' +
             '<option value="s2"' + (state.activeAiSess === 's2' ? ' selected' : '') + '>冷启动性能优化 · 760ms</option>' +
             '<option value="s3"' + (state.activeAiSess === 's3' ? ' selected' : '') + '>音频模块空指针排查 · LLDB</option>' +
           '</select>' +
-          '<span class="de-tag de-tag--warning">待审 1</span>' +
+          '<div class="de-segmented" role="group" aria-label="AI 视图">' +
+            '<button type="button" class="de-segmented__item" data-ai-sub="chat" aria-selected="' + (state.aiSubTab === 'chat') + '" style="height:22px;font-size:11px;padding:0 7px">对话</button>' +
+            '<button type="button" class="de-segmented__item" data-ai-sub="review" aria-selected="' + (state.aiSubTab === 'review') + '" style="height:22px;font-size:11px;padding:0 7px">评审 (' + unresolvedCount + ')</button>' +
+          '</div>' +
         '</div>' +
-        '<div class="ct-ai-feed" id="ai-feed">' +
-          state.aiMessages.map(function (m) {
-            var cls = m.role === 'user' ? 'ct-ai-msg--user' : (m.role === 'ctx' ? 'ct-ai-msg--ctx' : '');
-            var patch = m.patchType === 'safearea'
-              ? '<div class="ct-ai-patch-card"><div><strong>就地修复补丁</strong> · CartFooter.ets:44</div><div class="ct-subtext">补全 expandSafeArea 消除折叠屏 12vp 遮挡</div><button type="button" class="de-button de-button--primary de-button--s" data-apply-chat-patch="safearea">' + (state.safeAreaFixed ? '已应用并复验' : '应用补丁并重建') + '</button></div>'
-              : '';
-            return '<div class="ct-ai-msg ' + cls + '">' + escHtml(m.text) + '</div>' + patch;
-          }).join('') +
-        '</div>' +
-        '<div class="ct-ai-composer">' +
-          '<div style="display:flex;gap:4px;flex-wrap:wrap"><span class="de-tag de-tag--brand">@CartFooter.ets:44</span><span class="de-tag de-tag--success">API 22 · V2</span></div>' +
-          '<textarea class="ct-ai-textarea" id="ai-input" placeholder="直接提问或继续修复当前报错..."></textarea>' +
-          '<div style="display:flex;justify-content:flex-end;align-items:center">' +
-            '<button type="button" class="de-button de-button--primary de-button--s" id="btn-ai-send"><svg class="de-svg-icon" aria-hidden="true"><use href="#hm-ic-ide-send"/></svg><span>发送</span></button>' +
+        '<div class="ct-ai-toolbar">' +
+          '<select class="ct-ai-select" id="ct-ai-model" aria-label="模型选择">' +
+            '<option' + (state.aiModel === 'Harmony-Coder' ? ' selected' : '') + '>Harmony-Coder</option>' +
+            '<option' + (state.aiModel === 'GLM 5.1' ? ' selected' : '') + '>GLM 5.1</option>' +
+            '<option' + (state.aiModel === 'DeepSeek-R1' ? ' selected' : '') + '>DeepSeek-R1</option>' +
+          '</select>' +
+          '<div class="de-segmented" role="group" aria-label="AI 模式">' +
+            '<button type="button" class="de-segmented__item" data-ai-mode="Agent" aria-selected="' + (state.aiMode === 'Agent') + '" style="height:22px;font-size:10.5px;padding:0 6px">Agent</button>' +
+            '<button type="button" class="de-segmented__item" data-ai-mode="Plan" aria-selected="' + (state.aiMode === 'Plan') + '" style="height:22px;font-size:10.5px;padding:0 6px">Plan</button>' +
+            '<button type="button" class="de-segmented__item" data-ai-mode="Ask" aria-selected="' + (state.aiMode === 'Ask') + '" style="height:22px;font-size:10.5px;padding:0 6px">Ask</button>' +
           '</div>' +
         '</div>';
+
+      if (state.aiSubTab === 'review') {
+        rightBody.innerHTML = aiTopHtml +
+          '<div class="ct-review-card" data-resolved="' + state.reviewResolved.r1 + '">' +
+            '<div class="ct-card__head"><strong>CartFooter.ets:31</strong><span class="de-tag ' + (state.reviewResolved.r1 ? 'de-tag--success' : 'de-tag--warning') + '">' + (state.reviewResolved.r1 ? '已核销' : '待处理') + '</span></div>' +
+            '<div class="ct-subtext">折叠展开态底栏需使用 expandSafeArea，禁止硬编码 paddingBottom。</div>' +
+            '<div style="display:flex;justify-content:flex-end;gap:6px">' +
+              (state.reviewResolved.r1 ? '' : '<button type="button" class="de-button de-button--primary de-button--s" data-resolve-rev="r1">AI 修复并核销</button>') +
+            '</div>' +
+          '</div>' +
+          '<div class="ct-review-card" data-resolved="' + state.reviewResolved.r2 + '">' +
+            '<div class="ct-card__head"><strong>module.json5:9</strong><span class="de-tag ' + (state.reviewResolved.r2 ? 'de-tag--success' : 'de-tag--warning') + '">' + (state.reviewResolved.r2 ? '已核销' : '待处理') + '</span></div>' +
+            '<div class="ct-subtext">CAMERA 权限缺失国际化 reason 词条说明。</div>' +
+            '<div style="display:flex;justify-content:flex-end;gap:6px">' +
+              (state.reviewResolved.r2 ? '' : '<button type="button" class="de-button de-button--primary de-button--s" data-resolve-rev="r2">AI 修复并核销</button>') +
+            '</div>' +
+          '</div>';
+      } else {
+        var atPopHtml = state.aiAtOpen
+          ? '<div class="ct-at-pop">' +
+              '<button type="button" class="ct-dropdown-item" data-add-ctx="@Docs(API 22)"><span>@Docs(API 22)</span><span class="ct-dropdown-item__kbd">官方文档</span></button>' +
+              '<button type="button" class="ct-dropdown-item" data-add-ctx="@Design:Checkout.pix"><span>@Design:Checkout.pix</span><span class="ct-dropdown-item__kbd">设计稿帧</span></button>' +
+              '<button type="button" class="ct-dropdown-item" data-add-ctx="@HiLog crash.log"><span>@HiLog crash.log</span><span class="ct-dropdown-item__kbd">崩溃栈</span></button>' +
+              '<button type="button" class="ct-dropdown-item" data-add-ctx="@Device:Mate X6"><span>@Device:Mate X6</span><span class="ct-dropdown-item__kbd">设备快照</span></button>' +
+            '</div>'
+          : '';
+        rightBody.innerHTML = aiTopHtml +
+          '<div class="ct-ai-feed" id="ai-feed">' +
+            state.aiMessages.map(function (m) {
+              var cls = m.role === 'user' ? 'ct-ai-msg--user' : (m.role === 'ctx' ? 'ct-ai-msg--ctx' : '');
+              var extra = '';
+              if (m.steps) {
+                extra += '<details class="ct-ai-thinking"><summary>Thinking · 已挂载 API 22 规范 (2s)</summary><div class="ct-ai-tool-step">read CartFooter.ets (35 lines)</div><div class="ct-ai-tool-step">check expandSafeArea (API 22)</div></details>';
+              }
+              if (m.plan) {
+                extra += '<div class="ct-ai-plan-card"><strong>执行计划</strong><label><input type="checkbox" checked> 补全 expandSafeArea 避让</label><label><input type="checkbox" checked> 运行 SM/MD/LG 安全区校验</label><button type="button" class="de-button de-button--primary de-button--s" data-apply-chat-patch="safearea">开始执行</button></div>';
+              }
+              if (m.patchType === 'safearea') {
+                extra += '<div class="ct-ai-patch-card"><div><strong>就地修复补丁</strong> · CartFooter.ets:31</div><div class="ct-subtext">补全 expandSafeArea 消除折叠屏 12vp 遮挡</div><button type="button" class="de-button de-button--primary de-button--s" data-apply-chat-patch="safearea">' + (state.safeAreaFixed ? '已应用并复验' : '应用补丁并重建') + '</button></div>';
+              }
+              return '<div class="ct-ai-msg ' + cls + '">' + escHtml(m.text) + '</div>' + extra;
+            }).join('') +
+          '</div>' +
+          '<div class="ct-ai-composer">' +
+            atPopHtml +
+            '<div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center">' +
+              '<button type="button" class="ct-ed-chip" id="btn-ai-at-toggle">@ 添加上下文</button>' +
+              state.aiContexts.map(function (c) { return '<span class="de-tag de-tag--brand">' + escHtml(c) + '</span>'; }).join('') +
+            '</div>' +
+            '<textarea class="ct-ai-textarea" id="ai-input" placeholder="输入需求或修复指令..."></textarea>' +
+            '<div style="display:flex;justify-content:flex-end;align-items:center">' +
+              '<button type="button" class="de-button de-button--primary de-button--s" id="btn-ai-send"><svg class="de-svg-icon" aria-hidden="true"><use href="#hm-ic-ide-send"/></svg><span>发送</span></button>' +
+            '</div>' +
+          '</div>';
+      }
       document.getElementById('ct-ai-sess-sel').addEventListener('change', function (e) {
         state.activeAiSess = e.target.value;
         toast('已切换会话：' + e.target.options[e.target.selectedIndex].text);
+      });
+      var mSel = document.getElementById('ct-ai-model');
+      if (mSel) mSel.addEventListener('change', function (e) { state.aiModel = e.target.value; toast('已切换模型：' + state.aiModel); });
+      rightBody.querySelectorAll('[data-ai-mode]').forEach(function (b) {
+        b.addEventListener('click', function () { state.aiMode = b.getAttribute('data-ai-mode'); renderRight(); });
+      });
+      rightBody.querySelectorAll('[data-ai-sub]').forEach(function (b) {
+        b.addEventListener('click', function () { state.aiSubTab = b.getAttribute('data-ai-sub'); renderRight(); });
+      });
+      rightBody.querySelectorAll('[data-resolve-rev]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var id = b.getAttribute('data-resolve-rev');
+          state.reviewResolved[id] = true;
+          if (id === 'r1') { state.safeAreaFixed = true; updatePreviewDot(); }
+          if (id === 'r2') state.verifyStates.perm = 'ok';
+          renderEditor(); renderRight();
+          toast('已修复并核销评审意见');
+        });
+      });
+      var atBtn = document.getElementById('btn-ai-at-toggle');
+      if (atBtn) atBtn.addEventListener('click', function () { state.aiAtOpen = !state.aiAtOpen; renderRight(); });
+      rightBody.querySelectorAll('[data-add-ctx]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var c = b.getAttribute('data-add-ctx');
+          if (state.aiContexts.indexOf(c) === -1) state.aiContexts.push(c);
+          state.aiAtOpen = false;
+          renderRight();
+        });
       });
       rightBody.querySelectorAll('[data-apply-chat-patch="safearea"]').forEach(function (pb) {
         pb.addEventListener('click', function () {
@@ -7588,12 +8319,17 @@ button.de-tree__row {
           toast('已应用补丁并重建');
         });
       });
-      document.getElementById('btn-ai-send').addEventListener('click', function () {
+      var sendBtn = document.getElementById('btn-ai-send');
+      if (sendBtn) sendBtn.addEventListener('click', function () {
         var inp = document.getElementById('ai-input');
         var v = inp.value.trim();
         if (!v) return;
         state.aiMessages.push({ role: 'user', text: v });
-        state.aiMessages.push({ role: 'ai', text: '已结合 API 22 规范锁与当前文件上下文分析完毕，可在编辑器中按 Alt+Enter 预览原地 Diff。' });
+        if (state.aiMode === 'Plan') {
+          state.aiMessages.push({ role: 'ai', text: '已生成分步变更计划，确认后执行：', steps: true, plan: true });
+        } else {
+          state.aiMessages.push({ role: 'ai', text: '已结合 ' + state.aiModel + ' 与 API 22 规范生成局部补丁：', steps: true, patchType: 'safearea' });
+        }
         renderRight();
       });
     } else if (state.activeRight === 'preview') {
@@ -7603,53 +8339,99 @@ button.de-tree__row {
         md: { txt: '688×750 vp · MD · 折叠', yiduo: 'MD 双列', dev: 'Mate X6' },
         lg: { txt: '980×686 vp · LG · 三折', yiduo: 'LG 三栏', dev: 'Mate XT' }
       }[state.bp] || { txt: '688×750 vp · MD', yiduo: 'MD 双列', dev: 'Mate X6' };
+      var NODE_INFO = {
+        top: { name: 'AddressCard', path: 'CheckoutPage › GridRow › AddressCard', props: 'padding 10vp · radius 6vp', safe: '不适用', file: 'CheckoutPage.ets', ln: 18 },
+        goods: { name: 'GoodsCard', path: 'CheckoutPage › GridRow › GoodsCard', props: 'columns 2 (MD) · gap 6vp', safe: '折痕避让通过', file: 'CartModel.ets', ln: 12 },
+        cta: { name: 'Button#CheckoutBtn', path: 'CheckoutPage › CartFooter › Button', props: 'width 180vp · bottom 8vp', safe: state.safeAreaFixed ? 'expandSafeArea 已声明' : '遮挡 12vp', file: 'CartFooter.ets', ln: 31 }
+      };
+      var nInfo = NODE_INFO[state.pickedNode] || NODE_INFO.cta;
       rightBody.innerHTML =
         '<div class="ct-db-bar" id="ct-db-sync-bar"' + (state.deviceBoxPopped ? '' : ' hidden') + '>' +
-          '<span>Device Box 独立窗口同步中 · feat/cart-checkout</span>' +
+          '<span>Device Box 独立窗口同步中 · ' + escHtml(state.activeBranch) + '</span>' +
           '<button type="button" class="ct-ed-chip" id="btn-ct-db-recall">召回</button>' +
         '</div>' +
         '<div class="ct-card">' +
-          '<div class="ct-card__head"><span>' + bpMeta.dev + ' · ' + bpMeta.yiduo + '</span><button type="button" class="ct-ed-chip" id="btn-ct-pop-db"><svg class="de-svg-icon" aria-hidden="true" style="width:12px;height:12px"><use href="#nu-general-externallink"/></svg><span>Device Box</span></button></div>' +
+          '<div class="ct-card__head">' +
+            '<div class="de-segmented" role="group" aria-label="预览模式">' +
+              '<button type="button" class="de-segmented__item" data-prev-mode="previewer" aria-selected="' + (state.previewMode === 'previewer') + '" style="height:22px;font-size:11px;padding:0 7px">Previewer</button>' +
+              '<button type="button" class="de-segmented__item" data-prev-mode="device" aria-selected="' + (state.previewMode === 'device') + '" style="height:22px;font-size:11px;padding:0 7px">真机</button>' +
+            '</div>' +
+            '<button type="button" class="ct-ed-chip" id="btn-ct-pop-db"><svg class="de-svg-icon" aria-hidden="true" style="width:12px;height:12px"><use href="#nu-general-externallink"/></svg><span>Device Box</span></button>' +
+          '</div>' +
           '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px">' +
             '<div class="de-segmented" role="group" aria-label="一多断点快切">' +
               '<button type="button" class="de-segmented__item" data-bp-opt="sm" aria-selected="' + (state.bp === 'sm') + '">SM</button>' +
               '<button type="button" class="de-segmented__item" data-bp-opt="md" aria-selected="' + (state.bp === 'md') + '">MD</button>' +
               '<button type="button" class="de-segmented__item" data-bp-opt="lg" aria-selected="' + (state.bp === 'lg') + '">LG</button>' +
             '</div>' +
-            '<span class="de-tag de-tag--brand">feat/cart · 三级页保活</span>' +
+            '<span class="de-tag de-tag--brand">' + bpMeta.dev + ' · ' + bpMeta.yiduo + '</span>' +
           '</div>' +
           '<div class="ct-sim-canvas" data-guides="' + (state.simGuides ? 'true' : 'false') + '" data-livewin="' + (state.simLivewin ? 'true' : 'false') + '">' +
             '<div class="ct-sim-ruler">' +
               '<span>' + bpMeta.txt + '</span>' +
               '<div style="display:inline-flex;gap:4px">' +
                 '<button type="button" class="ct-hm-chip" id="btn-ct-guides" aria-pressed="' + (state.simGuides ? 'true' : 'false') + '">安全区/折痕</button>' +
+                '<button type="button" class="ct-hm-chip" id="btn-ct-overlay" aria-pressed="' + (state.overlayOn ? 'true' : 'false') + '">参考稿比对</button>' +
                 '<button type="button" class="ct-hm-chip" id="btn-ct-livewin" aria-pressed="' + (state.simLivewin ? 'true' : 'false') + '">实况窗</button>' +
               '</div>' +
             '</div>' +
             '<div class="ct-real-shell" data-bp="' + state.bp + '">' +
-              '<div class="ct-real-screen">' +
+              '<div class="ct-real-screen" style="position:relative">' +
                 '<span class="ct-crease ct-crease--1" aria-hidden="true"></span>' +
                 '<span class="ct-crease ct-crease--2" aria-hidden="true"></span>' +
+                '<div class="ct-real-overlay" id="ct-real-overlay" style="--ov-alpha:' + (state.overlayOpacity / 100) + '"' + (state.overlayOn ? '' : ' hidden') + '>' +
+                  '<span class="ct-overlay-tag">Design Token #0A59F7</span>' +
+                  '<span class="ct-overlay-tag ct-overlay-tag--err">SafeArea -12vp · 色差 #2563EB</span>' +
+                '</div>' +
                 '<div class="ct-real-top"><span>19:52</span><span class="ct-real-pill"><span class="ct-real-pill__txt">顺丰次晨达 · 配送中</span></span><span>5G · 92%</span></div>' +
                 '<div class="ct-real-body">' +
                   '<div style="display:flex;justify-content:space-between;font-size:11px;font-weight:600"><span>‹ 确认订单</span><span class="ct-subtext">三级页</span></div>' +
                   '<div class="ct-real-grid">' +
-                    '<div class="ct-real-item"><strong>林同学 · 138****6021</strong><span class="ct-subtext">南山区高新南一道</span></div>' +
-                    '<div class="ct-real-item"><strong>MatePad Pro 13.2"</strong><span class="ct-subtext">¥4,699 · FreeClip -¥120</span></div>' +
+                    '<div class="ct-real-item" data-pick-node="top" data-picked="' + (state.pickedNode === 'top') + '"><strong>林同学 · 138****6021</strong><span class="ct-subtext">南山区高新南一道</span></div>' +
+                    '<div class="ct-real-item" data-pick-node="goods" data-picked="' + (state.pickedNode === 'goods') + '"><strong>MatePad Pro 13.2"</strong><span class="ct-subtext">¥4,699 · FreeClip -¥120</span></div>' +
                     '<div class="ct-real-item ct-real-item--extra"><strong>顺丰次晨达 · 免邮</strong><span class="ct-subtext">一多自适应优惠明细</span></div>' +
                   '</div>' +
                   '<button type="button" class="ct-real-cta" id="btn-cta-pick" data-fixed="' + (state.safeAreaFixed ? 'true' : 'false') + '">' +
-                    '<span><strong>' + (state.safeAreaFixed ? 'SafeArea 已避让 34vp' : '遮挡 12vp · 点此定位 L44') + '</strong></span>' +
+                    '<span><strong>' + (state.safeAreaFixed ? 'SafeArea 已避让 34vp' : '遮挡 12vp · 点此定位 L31') + '</strong></span>' +
                     '<span class="de-tag ' + (state.safeAreaFixed ? 'de-tag--success' : 'de-tag--danger') + '">¥4,579 去结算</span>' +
                   '</button>' +
                 '</div>' +
                 '<div class="ct-real-gesture" aria-hidden="true"></div>' +
               '</div>' +
             '</div>' +
+            '<div class="ct-overlay-bar"' + (state.overlayOn ? '' : ' hidden') + '>' +
+              '<span>叠底透明度</span>' +
+              '<input type="range" id="ct-overlay-slider" min="0" max="100" value="' + state.overlayOpacity + '" aria-label="参考稿透明度">' +
+              '<span id="ct-overlay-val" style="font-family:var(--font-mono)">' + state.overlayOpacity + '%</span>' +
+              '<button type="button" class="ct-ed-chip" id="btn-overlay-ai">入 AI 修复</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="ct-insp-mini">' +
+            '<div class="ct-card__head"><strong>' + escHtml(nInfo.name) + '</strong><button type="button" class="ct-ed-chip" id="btn-insp-jump-src">定位 ' + escHtml(nInfo.file) + ':' + nInfo.ln + '</button></div>' +
+            '<div class="ct-insp-mini__kv"><span>路径</span><strong>' + escHtml(nInfo.path) + '</strong></div>' +
+            '<div class="ct-insp-mini__kv"><span>属性</span><strong>' + escHtml(nInfo.props) + '</strong></div>' +
+            '<div class="ct-insp-mini__kv"><span>SafeArea</span><strong>' + escHtml(nInfo.safe) + '</strong></div>' +
           '</div>' +
         '</div>';
+      rightBody.querySelectorAll('[data-prev-mode]').forEach(function (b) {
+        b.addEventListener('click', function () { state.previewMode = b.getAttribute('data-prev-mode'); renderRight(); });
+      });
       var btnCtGuides = document.getElementById('btn-ct-guides');
       if (btnCtGuides) btnCtGuides.addEventListener('click', function () { state.simGuides = !state.simGuides; renderRight(); });
+      var btnCtOv = document.getElementById('btn-ct-overlay');
+      if (btnCtOv) btnCtOv.addEventListener('click', function () { state.overlayOn = !state.overlayOn; renderRight(); });
+      var ovSlider = document.getElementById('ct-overlay-slider');
+      if (ovSlider) ovSlider.addEventListener('input', function (e) {
+        state.overlayOpacity = Number(e.target.value);
+        var ovEl = document.getElementById('ct-real-overlay');
+        if (ovEl) ovEl.style.setProperty('--ov-alpha', String(state.overlayOpacity / 100));
+        var valEl = document.getElementById('ct-overlay-val');
+        if (valEl) valEl.textContent = state.overlayOpacity + '%';
+      });
+      var btnOvAi = document.getElementById('btn-overlay-ai');
+      if (btnOvAi) btnOvAi.addEventListener('click', function () {
+        pushAiContext('参考稿比对发现 2 处偏差：SafeArea -12vp、按钮语义色 #2563EB -> #0A59F7。', 'safearea');
+      });
       var btnCtLw = document.getElementById('btn-ct-livewin');
       if (btnCtLw) btnCtLw.addEventListener('click', function () { state.simLivewin = !state.simLivewin; renderRight(); });
       var btnPopDb = document.getElementById('btn-ct-pop-db');
@@ -7659,37 +8441,73 @@ button.de-tree__row {
       document.querySelectorAll('[data-bp-opt]').forEach(function (b) {
         b.addEventListener('click', function () { state.bp = b.getAttribute('data-bp-opt'); renderRight(); });
       });
+      rightBody.querySelectorAll('[data-pick-node]').forEach(function (el) {
+        el.addEventListener('click', function () { state.pickedNode = el.getAttribute('data-pick-node'); renderRight(); });
+      });
+      var btnInspJump = document.getElementById('btn-insp-jump-src');
+      if (btnInspJump) btnInspJump.addEventListener('click', function () {
+        state.activeFile = nInfo.file;
+        state.editorView = 'code';
+        syncFileTabs(); renderEditor();
+        var row = editorWrap.querySelector('[data-ln="' + nInfo.ln + '"]');
+        if (row) { row.scrollIntoView({ block: 'center' }); row.setAttribute('data-flash', 'true'); setTimeout(function () { row.removeAttribute('data-flash'); }, 1200); }
+        toast('已定位 ' + nInfo.file + ':' + nInfo.ln);
+      });
       document.getElementById('btn-cta-pick').addEventListener('click', function () {
+        state.pickedNode = 'cta';
         state.activeFile = 'CartFooter.ets';
+        state.editorView = 'code';
         syncFileTabs();
         renderEditor();
-        var row44 = editorWrap.querySelector('[data-ln="44"]');
-        if (row44) {
-          row44.setAttribute('data-flash', 'true');
-          setTimeout(function () { row44.removeAttribute('data-flash'); }, 1200);
+        renderRight();
+        var row31 = editorWrap.querySelector('[data-ln="31"]');
+        if (row31) {
+          row31.scrollIntoView({ block: 'center' });
+          row31.setAttribute('data-flash', 'true');
+          setTimeout(function () { row31.removeAttribute('data-flash'); }, 1200);
         }
-        toast('已定位 CartFooter.ets:44');
+        toast('已定位 CartFooter.ets:31');
       });
     } else if (state.activeRight === 'perf') {
       rightTitle.textContent = '性能分析';
+      var SLICES = {
+        Init: { title: 'AbilityCreate · 95ms', file: 'CartFooter.ets', ln: 17, del: '// 框架冷启生命周期', add: '// 无需改动，基线内' },
+        SyncPrefsRead: { title: 'SyncPrefsRead · 420ms', file: 'CartModel.ets', ln: 15, del: "- const cfg = prefs.getSync('home_cache', '')", add: '+ const cfg = await taskpool.execute(preloadHomeCache)' },
+        ABCVerify: { title: 'ABCVerify · 110ms', file: 'build-profile.json5', ln: 13, del: '- // 默认全量验签', add: '+ // 增量字节码校验已开启' },
+        BytecodeLoad: { title: 'BytecodeLoad · 185ms', file: 'build-profile.json5', ln: 10, del: '- // 非首屏模块同步加载', add: '+ // dynamicImport 延迟加载非首屏 HAR' },
+        SurfInit: { title: 'SurfaceInit · 120ms', file: 'CartFooter.ets', ln: 23, del: '- // 首帧全树测量', add: '+ // RenderNode 静态缓存' },
+        Commit: { title: 'Commit · 140ms', file: 'CartFooter.ets', ln: 31, del: '- .padding({ bottom: 8 })', add: '+ .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])' },
+        prefs: { title: 'prefs.xml sync · 390ms', file: 'CartModel.ets', ln: 15, del: "- prefs.flushSync()", add: '+ taskpool.execute(asyncFlushPrefs)' },
+        hap: { title: 'hapRead · 130ms', file: 'module.json5', ln: 11, del: '- // 主包体积 18.6MB', add: '+ // 按需拆分 HSP 子包' }
+      };
+      var curS = SLICES[state.activePerfSlice] || SLICES.SyncPrefsRead;
       rightBody.innerHTML =
         '<div class="ct-card">' +
           '<div class="ct-card__head"><span>冷启动耗时：' + (state.perfApplied ? '760ms (-35%)' : '1180ms') + '</span><span class="de-tag ' + (state.perfApplied ? 'de-tag--success' : 'de-tag--danger') + '">基线 900ms</span></div>' +
           '<div class="ct-lane-wrap">' +
-            '<div class="ct-lane-row"><span class="ct-lane-label">UI Main</span><div class="ct-lane-track"><span class="ct-slice" style="left:2%;width:16%">Init</span><span class="ct-slice ' + (state.perfApplied ? '' : 'ct-slice--hot') + '" id="slice-hot" style="left:20%;width:' + (state.perfApplied ? '24%' : '54%') + '">' + (state.perfApplied ? 'Async 95ms' : 'SyncPrefsRead 420ms') + '</span><span class="ct-lane-base"></span></div></div>' +
-            '<div class="ct-lane-row"><span class="ct-lane-label">ArkTS Parse</span><div class="ct-lane-track"><span class="ct-slice ct-slice--warn" style="left:10%;width:42%">Bytecode 185ms</span><span class="ct-lane-base"></span></div></div>' +
-            '<div class="ct-lane-row"><span class="ct-lane-label">RenderSvc</span><div class="ct-lane-track"><span class="ct-slice" style="left:46%;width:38%">Commit 140ms</span><span class="ct-lane-base"></span></div></div>' +
-            '<div class="ct-lane-row"><span class="ct-lane-label">Disk IO</span><div class="ct-lane-track"><span class="ct-slice ' + (state.perfApplied ? '' : 'ct-slice--hot') + '" style="left:20%;width:' + (state.perfApplied ? '22%' : '46%') + '">' + (state.perfApplied ? 'Preload' : 'prefs.xml 390ms') + '</span><span class="ct-lane-base"></span></div></div>' +
+            '<div class="ct-lane-row"><span class="ct-lane-label">UI Main</span><div class="ct-lane-track"><button type="button" class="ct-slice" data-slice="Init" data-selected="' + (state.activePerfSlice === 'Init') + '" style="left:2%;width:16%">Init</button><button type="button" class="ct-slice ' + (state.perfApplied ? '' : 'ct-slice--hot') + '" data-slice="SyncPrefsRead" data-selected="' + (state.activePerfSlice === 'SyncPrefsRead') + '" id="slice-hot" style="left:20%;width:' + (state.perfApplied ? '24%' : '54%') + '">' + (state.perfApplied ? 'Async 95ms' : 'SyncPrefsRead 420ms') + '</button><span class="ct-lane-base"></span></div></div>' +
+            '<div class="ct-lane-row"><span class="ct-lane-label">ArkTS Parse</span><div class="ct-lane-track"><button type="button" class="ct-slice" data-slice="ABCVerify" data-selected="' + (state.activePerfSlice === 'ABCVerify') + '" style="left:2%;width:18%">ABC</button><button type="button" class="ct-slice ct-slice--warn" data-slice="BytecodeLoad" data-selected="' + (state.activePerfSlice === 'BytecodeLoad') + '" style="left:22%;width:42%">Bytecode 185ms</button><span class="ct-lane-base"></span></div></div>' +
+            '<div class="ct-lane-row"><span class="ct-lane-label">RenderSvc</span><div class="ct-lane-track"><button type="button" class="ct-slice" data-slice="SurfInit" data-selected="' + (state.activePerfSlice === 'SurfInit') + '" style="left:28%;width:22%">Surf 120ms</button><button type="button" class="ct-slice" data-slice="Commit" data-selected="' + (state.activePerfSlice === 'Commit') + '" style="left:52%;width:32%">Commit 140ms</button><span class="ct-lane-base"></span></div></div>' +
+            '<div class="ct-lane-row"><span class="ct-lane-label">Disk IO</span><div class="ct-lane-track"><button type="button" class="ct-slice ' + (state.perfApplied ? '' : 'ct-slice--hot') + '" data-slice="prefs" data-selected="' + (state.activePerfSlice === 'prefs') + '" style="left:16%;width:' + (state.perfApplied ? '22%' : '46%') + '">' + (state.perfApplied ? 'Preload' : 'prefs.xml 390ms') + '</button><button type="button" class="ct-slice" data-slice="hap" data-selected="' + (state.activePerfSlice === 'hap') + '" style="left:64%;width:22%">hap 130ms</button><span class="ct-lane-base"></span></div></div>' +
           '</div>' +
+          '<div class="ct-card__head" style="margin-top:4px"><strong>' + escHtml(curS.title) + '</strong><button type="button" class="ct-ed-chip" id="btn-perf-jump">定位 ' + escHtml(curS.file) + ':' + curS.ln + '</button></div>' +
           '<div class="ct-diff-preview">' +
-            '<div class="ct-diff-line de-diff-line--del">- const cfg = prefs.getSync(\'home_cache\', \'\') // 阻塞首帧</div>' +
-            '<div class="ct-diff-line de-diff-line--add">+ const cfg = await taskpool.execute(preloadHomeCache)</div>' +
+            '<div class="ct-diff-line de-diff-line--del">' + escHtml(curS.del) + '</div>' +
+            '<div class="ct-diff-line de-diff-line--add">' + escHtml(curS.add) + '</div>' +
           '</div>' +
           '<div style="display:flex;gap:6px">' +
             '<button type="button" class="de-button de-button--primary de-button--s" id="btn-apply-perf">' + (state.perfApplied ? '已应用' : '应用优化补丁') + '</button>' +
             '<button type="button" class="de-button de-button--secondary de-button--s" id="btn-full-profiler">完整 Profiler</button>' +
           '</div>' +
         '</div>';
+      rightBody.querySelectorAll('[data-slice]').forEach(function (sb) {
+        sb.addEventListener('click', function () { state.activePerfSlice = sb.getAttribute('data-slice'); renderRight(); });
+      });
+      var btnPerfJump = document.getElementById('btn-perf-jump');
+      if (btnPerfJump) btnPerfJump.addEventListener('click', function () {
+        state.activeFile = curS.file; state.editorView = 'code'; syncFileTabs(); renderEditor();
+        toast('已定位 ' + curS.file + ':' + curS.ln);
+      });
       document.getElementById('btn-apply-perf').addEventListener('click', function () {
         state.perfApplied = true; renderRight(); toast('已应用优化补丁，预估 760ms');
       });
@@ -7703,6 +8521,23 @@ button.de-tree__row {
         if (v === 'reject') return '<span class="de-tag de-tag--danger">AGC 驳回</span>';
         return '<span class="de-tag de-tag--warning">告警</span>';
       };
+      var shotsHtml = state.agcShotsLoaded
+        ? '<div class="ct-agc-shots">' +
+            '<div class="ct-agc-shot"><div class="ct-agc-shot__frame">1260×2720</div><strong>Mate 70 Pro</strong><span class="de-tag de-tag--success">Pass</span></div>' +
+            '<div class="ct-agc-shot"><div class="ct-agc-shot__frame">2240×2440</div><strong>Mate X6</strong><span class="de-tag de-tag--success">Pass</span></div>' +
+            '<div class="ct-agc-shot"><div class="ct-agc-shot__frame">3184×2232</div><strong>Mate XT</strong><span class="de-tag de-tag--success">Pass</span></div>' +
+          '</div>'
+        : '';
+      var rejectHtml = state.rejectLoaded
+        ? '<div class="ct-reject-card">' +
+            '<div class="ct-card__head"><strong>AGC 审核驳回单 · 条款 3.6</strong><span class="de-tag ' + (state.verifyStates.icon === 'ok' ? 'de-tag--success' : 'de-tag--danger') + '">' + (state.verifyStates.icon === 'ok' ? '已修复' : '待整改') + '</span></div>' +
+            '<div class="ct-subtext">应用图标圆角与规范 mask 不符，且 CAMERA 权限缺少用途描述（media/app_icon.png · module.json5:9）。</div>' +
+            '<div style="display:flex;gap:6px;justify-content:flex-end">' +
+              '<button type="button" class="ct-ed-chip" id="btn-rej-locate">定位源码</button>' +
+              '<button type="button" class="de-button de-button--primary de-button--s" id="btn-rej-fix">' + (state.verifyStates.icon === 'ok' ? '已复验通过' : 'AI 修复并复验') + '</button>' +
+            '</div>' +
+          '</div>'
+        : '';
       rightBody.innerHTML =
         '<div class="ct-qv-strip" aria-label="Quick-Verify 四阶段进度">' +
           '<span class="ct-qv-pill" data-qv="ok"><span class="ct-qv-dot"></span>静态检查 Pass</span>' +
@@ -7716,6 +8551,8 @@ button.de-tree__row {
             '<button type="button" class="de-segmented__item" data-sign="debug" aria-selected="' + (state.signEnv === 'debug') + '">Debug</button>' +
             '<button type="button" class="de-segmented__item" data-sign="release" aria-selected="' + (state.signEnv === 'release') + '">Release</button>' +
           '</div>' +
+          '<div style="display:flex;justify-content:flex-end;margin-top:6px"><button type="button" class="ct-ed-chip" id="btn-capture-agc">采集上架截图</button></div>' +
+          shotsHtml +
         '</div>' +
         '<div class="ct-card">' +
           '<div class="ct-card__head"><span>静态检查与上架预检</span><button type="button" class="ct-ed-chip" id="btn-import-reject">导入驳回记录</button></div>' +
@@ -7731,7 +8568,14 @@ button.de-tree__row {
             '<div><strong>安全编码扫描</strong><div class="ct-subtext">全工程 42 文件</div></div>' +
             stTag(state.verifyStates.sec) +
           '</div>' +
+          rejectHtml +
         '</div>';
+      var capBtn = document.getElementById('btn-capture-agc');
+      if (capBtn) capBtn.addEventListener('click', function () { state.agcShotsLoaded = true; renderRight(); toast('已采集 3 套 AGC 上架截图'); });
+      var rejLoc = document.getElementById('btn-rej-locate');
+      if (rejLoc) rejLoc.addEventListener('click', function () { state.activeFile = 'module.json5'; state.editorView = 'code'; syncFileTabs(); renderEditor(); toast('已定位 module.json5:9'); });
+      var rejFix = document.getElementById('btn-rej-fix');
+      if (rejFix) rejFix.addEventListener('click', function () { state.verifyStates.icon = 'ok'; state.verifyStates.perm = 'ok'; renderEditor(); renderRight(); toast('已修复条款 3.6 并通过复验'); });
       document.querySelectorAll('[data-sign]').forEach(function (b) {
         b.addEventListener('click', function () {
           state.signEnv = b.getAttribute('data-sign');
@@ -7750,7 +8594,9 @@ button.de-tree__row {
         });
       });
       document.getElementById('btn-import-reject').addEventListener('click', function () {
-        toast('已导入 AGC 驳回记录');
+        state.rejectLoaded = true;
+        renderRight();
+        toast('已导入 AGC 驳回单（条款 3.6）');
       });
     }
   }
@@ -7871,12 +8717,6 @@ button.de-tree__row {
   document.getElementById('chk-pin-menu').addEventListener('change', function () { applyOsMode(state.os); });
   winHamburger.addEventListener('click', function () { winMenuPop.hidden = !winMenuPop.hidden; });
   document.getElementById('btn-close-win-menu').addEventListener('click', function () { winMenuPop.hidden = true; });
-  document.querySelectorAll('[data-os-menu]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      winMenuPop.hidden = true;
-      toast('已响应菜单：' + b.getAttribute('data-os-menu'));
-    });
-  });
 
   document.querySelectorAll('[data-file-tab]').forEach(function (t) {
     t.addEventListener('click', function () {
@@ -7914,7 +8754,8 @@ button.de-tree__row {
   });
   document.getElementById('btn-close-drawer').addEventListener('click', function () { state.activeDrawer = null; renderDrawer(); });
   document.getElementById('btn-diag-bundle').addEventListener('click', function () {
-    toast('已导出脱敏诊断包');
+    var d = document.getElementById('diag-backdrop');
+    if (d) d.hidden = false;
   });
 
   document.querySelectorAll('[data-right-slot]').forEach(function (b) {
@@ -8097,8 +8938,212 @@ button.de-tree__row {
   if (qs.get('modal') === 'search') { searchBackdrop.hidden = false; renderSearchList(''); }
   if (qs.get('modal') === 'inline') { state.editorFloat = 'inline'; state.sdkLockedWarn = true; state.activeFile = 'build-profile.json5'; }
   if (qs.get('modal') === 'intention') { state.editorFloat = 'intention'; }
+  if (qs.get('modal') === 'settings') { var s3m = document.getElementById('settings-s3-backdrop'); if (s3m) s3m.hidden = false; }
+  if (qs.get('modal') === 'diag') { var dm = document.getElementById('diag-backdrop'); if (dm) dm.hidden = false; }
+  if (qs.get('edview') === 'diff') state.editorView = 'diff';
+  if (qs.get('overlay') === '1') state.overlayOn = true;
+  if (qs.get('shots') === '1') state.agcShotsLoaded = true;
+  if (qs.get('reject') === '1') state.rejectLoaded = true;
   if (qs.get('plugin') === '1') openPlugin('Resource Manager');
   if (qs.get('drawer') === 'hilog') state.historyLoaded = true;
+
+  /* ================= L2 Hi-Fi 交互：原生下拉菜单 / 诊断包 / Commit Diff / S3 设置 ================= */
+  var dropdownEl = document.getElementById('ct-dropdown');
+  function closeDropdown() { if (dropdownEl) dropdownEl.hidden = true; }
+  function showDropdown(anchor, items) {
+    if (!dropdownEl || !anchor) return;
+    dropdownEl.innerHTML = items.map(function (it, idx) {
+      if (it.sep) return '<div class="ct-dropdown-sep"></div>';
+      if (it.label) return '<div class="ct-dropdown-label">' + escHtml(it.label) + '</div>';
+      return '<button type="button" class="ct-dropdown-item" data-dd-idx="' + idx + '"><span>' + escHtml(it.text) + '</span>' + (it.kbd ? '<span class="ct-dropdown-item__kbd">' + escHtml(it.kbd) + '</span>' : '') + '</button>';
+    }).join('');
+    var rect = anchor.getBoundingClientRect();
+    dropdownEl.style.left = Math.min(rect.left, window.innerWidth - 240) + 'px';
+    dropdownEl.style.top = (rect.bottom + 4) + 'px';
+    dropdownEl.hidden = false;
+    dropdownEl.querySelectorAll('[data-dd-idx]').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var item = items[Number(btn.getAttribute('data-dd-idx'))];
+        closeDropdown();
+        if (item && item.run) item.run();
+      });
+    });
+  }
+  document.addEventListener('click', function (e) {
+    if (dropdownEl && !dropdownEl.hidden && !e.target.closest('#ct-dropdown') && !e.target.closest('[data-os-menu]') && !e.target.closest('#btn-project-pill') && !e.target.closest('#btn-branch-pill') && !e.target.closest('#btn-device-anchor')) {
+      closeDropdown();
+    }
+  });
+
+  var OS_MENUS = {
+    DevEco: [
+      { text: 'About DevEco Studio 8.0', run: function () { toast('DevEco Studio 8.0 · API 22'); } },
+      { sep: true },
+      { text: 'Settings…', kbd: 'Cmd+,', run: function () { document.getElementById('settings-s3-backdrop').hidden = false; } }
+    ],
+    File: [
+      { label: '工程文件' },
+      { text: 'CartFooter.ets', run: function () { state.activeFile = 'CartFooter.ets'; state.editorView = 'code'; syncFileTabs(); renderEditor(); } },
+      { text: 'build-profile.json5', run: function () { state.activeFile = 'build-profile.json5'; state.editorView = 'code'; syncFileTabs(); renderEditor(); } },
+      { text: 'module.json5', run: function () { state.activeFile = 'module.json5'; state.editorView = 'code'; syncFileTabs(); renderEditor(); } },
+      { sep: true },
+      { text: 'Settings…', kbd: 'Cmd+,', run: function () { document.getElementById('settings-s3-backdrop').hidden = false; } }
+    ],
+    Edit: [
+      { text: '意图修复', kbd: 'Alt+Enter', run: function () { state.editorFloat = 'intention'; renderEditor(); } },
+      { text: '行内 AI 编辑', kbd: 'Cmd+I', run: function () { state.editorFloat = 'inline'; renderEditor(); } },
+      { text: '切换 Diff 视图', run: function () { state.editorView = state.editorView === 'diff' ? 'code' : 'diff'; renderEditor(); } }
+    ],
+    Build: [
+      { text: 'Build Hap(s)', run: function () { state.activeDrawer = 'build'; renderDrawer(); } },
+      { text: 'Clean Project', run: function () { toast('已清理构建缓存'); } },
+      { text: 'Hvigor Analyze', run: function () { state.activeRight = 'perf'; renderRight(); } }
+    ],
+    Run: [
+      { text: 'Run entry', kbd: 'Ctrl+R', run: function () { setRunning(true); toast('已启动运行'); } },
+      { text: 'Debug (LLDB)', run: function () { setRunning(true); state.activeDrawer = 'lldb'; renderDrawer(); } },
+      { text: 'Apply Changes', run: function () { state.safeAreaFixed = true; renderEditor(); renderRight(); updatePreviewDot(); toast('热重载已生效'); } }
+    ],
+    Tools: [
+      { text: 'Spec 与 Harness', run: function () { openCtHarness('spec'); } },
+      { text: 'HiLog', kbd: 'Alt+6', run: function () { state.activeDrawer = 'hilog'; renderDrawer(); } },
+      { text: 'Device Box', run: launchCtDeviceBox },
+      { sep: true },
+      { text: '导出脱敏诊断包', run: function () { document.getElementById('diag-backdrop').hidden = false; } }
+    ],
+    VCS: [
+      { text: 'Commit…', kbd: 'Cmd+K', run: function () { commitBackdrop.hidden = false; } },
+      { text: '切换至 Diff 视图', run: function () { state.editorView = 'diff'; renderEditor(); } }
+    ],
+    Help: [
+      { text: 'Search Everywhere', kbd: 'Shift×2', run: function () { searchBackdrop.hidden = false; renderSearchList(''); } },
+      { text: 'HarmonyOS API 22 文档', run: function () { toast('已挂载 Docs MCP (API 22)'); } }
+    ]
+  };
+  document.querySelectorAll('[data-os-menu]').forEach(function (b) {
+    b.addEventListener('click', function (e) {
+      e.stopPropagation();
+      winMenuPop.hidden = true;
+      var m = b.getAttribute('data-os-menu');
+      showDropdown(b, OS_MENUS[m] || []);
+    });
+  });
+
+  var projPill = document.getElementById('btn-project-pill');
+  if (projPill) projPill.addEventListener('click', function (e) {
+    e.stopPropagation();
+    showDropdown(projPill, [
+      { label: '最近工程' },
+      { text: 'Healthy_life (当前)', run: function () {} },
+      { text: 'HarmonyPay_Kit', run: function () { toast('已切换工程预览：HarmonyPay_Kit'); } },
+      { text: 'SmartHome_Wearable', run: function () { toast('已切换工程预览：SmartHome_Wearable'); } }
+    ]);
+  });
+  var brPill = document.getElementById('btn-branch-pill');
+  if (brPill) brPill.addEventListener('click', function (e) {
+    e.stopPropagation();
+    showDropdown(brPill, [
+      { label: 'Git 分支 / Worktree' },
+      { text: 'feat/cart-checkout', kbd: 'wt/cart', run: function () { state.activeBranch = 'feat/cart-checkout'; brPill.querySelector('span').textContent = state.activeBranch; renderRight(); } },
+      { text: 'feat/cold-start-opt', kbd: 'wt/perf', run: function () { state.activeBranch = 'feat/cold-start-opt'; brPill.querySelector('span').textContent = state.activeBranch; renderRight(); } },
+      { text: 'main', kbd: 'primary', run: function () { state.activeBranch = 'main'; brPill.querySelector('span').textContent = state.activeBranch; renderRight(); } }
+    ]);
+  });
+  var devAnchor = document.getElementById('btn-device-anchor');
+  if (devAnchor) devAnchor.addEventListener('click', function (e) {
+    e.stopPropagation();
+    showDropdown(devAnchor, [
+      { label: '运行目标（按分支绑定）' },
+      { text: 'Mate X6 · 购物车适配', kbd: 'MD 折叠', run: function () { state.bp = 'md'; state.activeDeviceLabel = 'Mate X6 · 购物车适配'; devAnchor.querySelector('span').textContent = state.activeDeviceLabel; renderRight(); } },
+      { text: 'Mate 70 Pro · 结算验证', kbd: 'SM 直板', run: function () { state.bp = 'sm'; state.activeDeviceLabel = 'Mate 70 Pro · 结算验证'; devAnchor.querySelector('span').textContent = state.activeDeviceLabel; renderRight(); } },
+      { text: 'Mate XT · 三栏布局', kbd: 'LG 三折', run: function () { state.bp = 'lg'; state.activeDeviceLabel = 'Mate XT · 三栏布局'; devAnchor.querySelector('span').textContent = state.activeDeviceLabel; renderRight(); } },
+      { sep: true },
+      { text: '打开独立 Device Box', run: launchCtDeviceBox }
+    ]);
+  });
+
+  // 源码 | Diff 视图切换
+  document.querySelectorAll('[data-ed-view]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.editorView = b.getAttribute('data-ed-view');
+      renderEditor();
+    });
+  });
+
+  // Commit 弹窗：文件实时 Diff + 勾选计数
+  function renderCommitDiff() {
+    var box = document.getElementById('commit-diff-preview');
+    var lbl = document.getElementById('commit-diff-file-label');
+    var cnt = document.getElementById('commit-selected-count');
+    if (lbl) lbl.textContent = 'Diff 预览 · ' + state.commitDiffFile;
+    if (box) {
+      var lines = COMMIT_DIFFS[state.commitDiffFile] || [];
+      box.innerHTML = lines.map(function (l) { return '<div class="ct-hunk-line ' + l.cls + '">' + escHtml(l.txt) + '</div>'; }).join('');
+    }
+    if (cnt) {
+      var cbs = document.querySelectorAll('.commit-cb');
+      var checked = 0; cbs.forEach(function (c) { if (c.checked) checked++; });
+      cnt.textContent = '已选 ' + checked + ' / ' + cbs.length + ' 文件';
+    }
+  }
+  document.querySelectorAll('[data-commit-file]').forEach(function (row) {
+    row.addEventListener('click', function (e) {
+      if (e.target.classList.contains('commit-cb')) { renderCommitDiff(); return; }
+      state.commitDiffFile = row.getAttribute('data-commit-file');
+      document.querySelectorAll('[data-commit-file]').forEach(function (r) { r.removeAttribute('data-active-diff'); });
+      row.setAttribute('data-active-diff', 'true');
+      renderCommitDiff();
+    });
+  });
+  document.querySelectorAll('.commit-cb').forEach(function (c) {
+    c.addEventListener('change', renderCommitDiff);
+  });
+  renderCommitDiff();
+
+  // 脱敏诊断包弹窗
+  var diagBackdrop = document.getElementById('diag-backdrop');
+  ['btn-diag-close', 'btn-diag-cancel'].forEach(function (id) {
+    var el = document.getElementById(id); if (el) el.addEventListener('click', function () { diagBackdrop.hidden = true; });
+  });
+  var diagConfirm = document.getElementById('btn-diag-confirm');
+  if (diagConfirm) diagConfirm.addEventListener('click', function () {
+    diagBackdrop.hidden = true;
+    toast('已导出 healthy_life-diag-20261220.zip (142 KB)');
+  });
+
+  // S3 双栏设置弹窗
+  var s3Backdrop = document.getElementById('settings-s3-backdrop');
+  var btnOpenS3 = document.getElementById('btn-open-s3-settings');
+  if (btnOpenS3) btnOpenS3.addEventListener('click', function () { settingsPop.hidden = true; s3Backdrop.hidden = false; });
+  ['btn-s3-close', 'btn-s3-cancel', 'btn-s3-ok'].forEach(function (id) {
+    var el = document.getElementById(id); if (el) el.addEventListener('click', function () { s3Backdrop.hidden = true; });
+  });
+  document.querySelectorAll('[data-s3-tab]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var k = b.getAttribute('data-s3-tab');
+      document.querySelectorAll('[data-s3-tab]').forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+      document.querySelectorAll('.ct-s3-pane').forEach(function (p) { p.hidden = (p.id !== 's3-pane-' + k); });
+    });
+  });
+  var chkS3Pin = document.getElementById('chk-s3-pin-menu');
+  if (chkS3Pin) chkS3Pin.addEventListener('change', function () {
+    var mainChk = document.getElementById('chk-pin-menu');
+    if (mainChk) mainChk.checked = chkS3Pin.checked;
+    applyOsMode(state.os);
+  });
+  var btnByok = document.getElementById('btn-s3-byok');
+  if (btnByok) btnByok.addEventListener('click', function () { toast('BYOK 端点配置已保存'); });
+
+  // Cmd/Ctrl+, 打开 S3 设置
+  document.addEventListener('keydown', function (e) {
+    if ((e.metaKey || e.ctrlKey) && e.key === ',') { e.preventDefault(); s3Backdrop.hidden = false; }
+    else if (e.key === 'Escape') {
+      closeDropdown();
+      if (diagBackdrop && !diagBackdrop.hidden) diagBackdrop.hidden = true;
+      if (s3Backdrop && !s3Backdrop.hidden) s3Backdrop.hidden = true;
+    }
+  });
 
   syncFileTabs();
   renderEditor();
