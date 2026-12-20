@@ -98,46 +98,102 @@
   .tag-own{position:absolute;left:0;top:-22px;display:flex;gap:6px;align-items:center;font-size:11px;white-space:nowrap;color:var(--ui-fg-info)}
   .tag-own b{color:var(--ui-fg);font-weight:600}
 
-  /* 屏幕内：毕方 (OpenBitFun) 多尺寸实景预览 + 状态叠层 */
-  .bf-shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;display:block;pointer-events:none;user-select:none;transition:transform .2s ease}
-  .bf-shot.is-pc{object-position:left top}
-  .bf-shot.is-watch{object-position:center center}
-  .frame.dark .bf-shot.is-pc{filter:invert(.91) hue-rotate(180deg) contrast(.96) brightness(.96)}
-  .frame.font-big .bf-shot{transform:scale(1.05);transform-origin:center top}
-  .frame.font-huge .bf-shot{transform:scale(1.1);transform-origin:center top}
-  .app{position:absolute;inset:0;display:flex;flex-direction:column;font-family:var(--font-ui);font-size:14px}
-  .app.bf-overlay{background:transparent;pointer-events:none}
-  .app .sb{flex:none;height:36px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-size:13px;font-weight:600}
-  .app .hd{flex:none;display:flex;align-items:center;gap:12px;padding:6px 16px 12px}
-  .app .hd b{font-size:22px}
-  .app .hd .s{flex:1;height:38px;border-radius:19px;background:var(--screen-card);display:flex;align-items:center;padding:0 14px;color:var(--screen-dim);font-size:14px}
-  .app .ls{flex:1;overflow:hidden;padding:0 16px;display:grid;gap:12px;align-content:start}
-  .app .it{background:var(--screen-card);border-radius:16px;padding:12px;display:flex;gap:12px;align-items:center;min-width:0}
-  .app .it i{flex:none;width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,#C9D6FF,#E2E2E2)}
-  .app .it div{min-width:0}
-  .app .it b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .app .it span{color:#E8443A;font-weight:600}
-  .app .nav{flex:none;height:64px;padding-bottom:8px;display:flex;justify-content:space-around;align-items:center;color:var(--screen-dim);font-size:12px;border-top:1px solid rgba(127,127,127,.15)}
-  .app .nav .on{color:#0A59F7;font-weight:600}
-  .app.cols2 .ls,.app.cols3 .ls{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
-  .app.cols3.squeeze .ls{grid-template-columns:1fr 1fr 1fr}
-  .app.cols3 .it,.app.cols2 .it{flex-direction:column;align-items:flex-start}
-  .app.cols3 .it i,.app.cols2 .it i{width:100%;height:auto;aspect-ratio:4/3;max-height:110px}
-  .app.squeeze .it i{aspect-ratio:4/1}
-  .app.squeeze .it b{white-space:normal;word-break:break-all;line-height:12px;max-height:24px;overflow:hidden}
-  .app.side .ls{grid-template-columns:110px 1fr}
-  .app.watchui{align-items:center;justify-content:center;text-align:center;gap:6px;padding:20px}
-  .app.watchui b{font-size:40px;color:#0A59F7}
-  .app.carui .ls{grid-template-columns:repeat(3,1fr)}
-  .app .weak{position:absolute;inset:auto 12px 72px;background:rgba(30,31,34,.82);color:#fff;border-radius:6px;padding:3px 8px;font-size:12px;line-height:18px;display:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .app.isweak .weak{display:block}
-  .app .call{position:absolute;inset:40px 12px auto;background:#1E1F22;color:#fff;border-radius:20px;padding:12px 16px;font-size:13px;display:none;justify-content:space-between;align-items:center}
-  .app.incall .call{display:flex}
-  .app .call em{font-style:normal;background:#2DBB55;border-radius:10px;padding:2px 8px}
-  .app .loc{position:absolute;right:14px;top:40px;background:#0A59F7;color:#fff;border-radius:10px;padding:2px 8px;font-size:12px;display:none}
-  .app.haveloc .loc{display:block}
-  .app.big{font-size:17px}.app.big .hd b{font-size:26px}
-  .app.huge{font-size:20px}.app.huge .hd b{font-size:30px}
+  /* 屏幕内：每台设备跑的是同一个毕方 OpenBitFun 首页（实时 HTML，不是截图）。
+     按设备逻辑宽度（vp）走断点：sm 抽屉侧栏 / md·lg 常驻侧栏 / 手表精简版；
+     右侧检查器的外观、语言、场景、调试配置全部落在 .bfa 上，所以多台一起改、一起刷新。 */
+  .bfa{--fs:1;--bg:#FFFFFF;--side:#F8F8F9;--ink:#171717;--muted:rgba(0,0,0,.5);--subtle:rgba(0,0,0,.35);--line:#E9E7E2;--soft:#F4F3F0;--pill:rgba(255,255,255,.94);--mark:rgba(0,0,0,.45);--ok:#27C46A;--bad:#FF3B30;
+    position:absolute;inset:0;display:flex;overflow:hidden;background:var(--bg);color:var(--ink);text-align:start;
+    font:400 calc(16px * var(--fs))/1.45 "HarmonyOS Sans SC","PingFang SC",-apple-system,BlinkMacSystemFont,"Inter","Noto Sans Arabic",sans-serif;
+    transition:background-color .3s,color .3s}
+  .bfa.dark{--bg:#121214;--side:#19191C;--ink:#ECECEE;--muted:rgba(255,255,255,.56);--subtle:rgba(255,255,255,.34);--line:rgba(255,255,255,.08);--soft:#25252A;--pill:rgba(34,34,38,.94);--mark:rgba(255,255,255,.55)}
+  .bfa svg{flex:none;display:block}
+  .bfa-sb{position:absolute;inset:0 0 auto;height:40px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;font:600 14px/1 -apple-system,"PingFang SC",sans-serif;z-index:6;pointer-events:none;direction:ltr}
+  .bfa-sbi{display:flex;align-items:center;gap:5px}
+  .bfa-sbi em{font-style:normal;font-size:11px;font-weight:600}
+  .bfa-sbi .low{color:var(--bad)}
+  /* 侧栏 */
+  .bfa-side{flex:none;width:280px;height:100%;padding:48px 12px 0;display:flex;flex-direction:column;min-height:0;background:var(--side);border-inline-end:1px solid var(--line)}
+  .bfa.sm .bfa-side,.bfa.w .bfa-side{display:none}
+  .bfa-brand{display:flex;align-items:center;gap:10px;height:44px;padding:0 8px;margin-bottom:6px;font-size:1.2em;font-weight:600;white-space:nowrap}
+  .bfa-brand span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .bfa-brand svg,.bfa-foot svg,.bfa-fab svg{color:var(--muted)}
+  .bfa-row{display:flex;align-items:center;gap:10px;min-height:2.45em;padding:0 8px;border-radius:10px;white-space:nowrap}
+  .bfa-row.on{background:rgba(127,127,127,.1)}
+  .bfa-bot{width:1.15em;height:1.15em;color:#3A3F4B}.bfa.dark .bfa-bot{color:#C9CDD6}
+  .bfa-lab{display:flex;align-items:center;justify-content:space-between;margin:18px 8px 4px;font-size:.75em;color:var(--subtle)}
+  .bfa-ws{display:flex;align-items:center;gap:6px;min-height:2.2em;padding:0 8px;font-size:.9em;color:var(--muted);white-space:nowrap}
+  .bfa-recent{flex:1;min-height:0;overflow:hidden}
+  .bfa-rc{position:relative;display:block;padding:0 22px 0 8px;line-height:2.5em;font-size:.92em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.86}
+  [dir="rtl"] .bfa-rc{padding:0 8px 0 22px}
+  .bfa-rc i{position:absolute;inset-inline-end:8px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--ok)}
+  .bfa-rc i.err{background:var(--bad)}
+  .bfa-foot{flex:none;display:flex;align-items:center;justify-content:space-between;height:52px;padding:0 8px;border-top:1px solid var(--line);font-size:.9em;color:var(--muted)}
+  .bfa-foot span{display:flex;align-items:center;gap:8px}
+  /* 主区：品牌标 + 问候语 + 输入胶囊 */
+  .bfa-main{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 24px 124px}
+  .bfa-fab{position:absolute;top:46px;inset-inline-start:14px;width:36px;height:36px;display:none;align-items:center;justify-content:center}
+  .bfa.sm .bfa-fab{display:flex}
+  .bfa-mark{width:150px;height:150px;color:var(--mark);animation:bfBreath 6.2s ease-in-out infinite}
+  @keyframes bfBreath{50%{transform:scale(1.04) rotate(4deg)}}
+  .bfa-greet{margin-top:16px;max-width:100%;font-size:1.375em;font-weight:500;line-height:1.3;text-align:center}
+  .bfa-comp{position:absolute;left:18px;right:18px;bottom:24px;max-width:760px;margin:0 auto;display:flex;align-items:center;gap:6px;min-height:56px;padding:4px 8px;border-radius:28px;background:var(--pill);border:1px solid var(--line);box-shadow:0 6px 18px rgba(0,0,0,.07)}
+  .bfa-comp .plus{width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+  .bfa-comp .ph{flex:1;min-width:0;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bfa-comp .mic{width:44px;height:44px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;color:var(--muted)}
+  .bfa-home{position:absolute;bottom:7px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:var(--ink);opacity:.22;z-index:6}
+  .bfa.f-pc .bfa-sb,.bfa.f-tv .bfa-sb,.bfa.f-pc .bfa-home,.bfa.f-tv .bfa-home,.bfa.f-car .bfa-home{display:none}
+  .bfa.f-pc .bfa-side,.bfa.f-tv .bfa-side{padding-top:14px}
+  .bfa.f-pc .bfa-main,.bfa.f-tv .bfa-main{padding-top:24px}
+  .bfa.short .bfa-mark{width:104px;height:104px}
+  .bfa.short .bfa-main{padding-bottom:100px}
+  .bfa.short .bfa-comp{bottom:16px}
+  .bfa.short .bfa-lab{margin-top:10px}
+  .bfa.offline .bfa-comp{opacity:.5}
+  .bfa.squeeze .bfa-greet{max-width:7.5em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* 手表：同一个应用的精简版 */
+  .bfa.w{flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+  .bfa-wt{font:600 17px/1 -apple-system,sans-serif;color:var(--muted)}
+  .bfa-ip{width:84px;height:84px;background:url(assets/bifang-ip.jpg) center/cover no-repeat;mix-blend-mode:multiply}
+  .bfa.dark .bfa-ip{background-image:url(assets/bifang-ip-dark.jpg);mix-blend-mode:lighten}
+  .bfa-task{display:inline-flex;align-items:center;gap:6px;max-width:80%;padding:3px 10px;border-radius:999px;background:var(--soft);font-size:.72em;font-weight:500;white-space:nowrap}
+  .bfa-task i{flex:none;width:6px;height:6px;border-radius:50%;background:var(--ok)}
+  .bfa-wmic{margin-top:4px;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center}
+  /* 场景与调试叠层 */
+  .bfa-ov{position:absolute;z-index:8;pointer-events:none}
+  .bfa-net{left:50%;bottom:96px;transform:translateX(-50%);max-width:calc(100% - 32px);padding:6px 12px;border-radius:999px;background:rgba(30,31,34,.86);color:#fff;font-size:.78em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  .bfa.w .bfa-net{bottom:auto;top:18%;font-size:.62em}
+  .bfa-call{top:46px;left:12px;right:12px;max-width:420px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:10px 12px 10px 16px;border-radius:22px;background:#1E1F22;color:#fff;font-size:.85em;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+  .bfa-call b{flex:1;min-width:0;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bfa-call s,.bfa-call em{flex:none;text-decoration:none;font-style:normal;padding:3px 10px;border-radius:999px;background:#E84026}
+  .bfa-call em{background:#2DBB55}
+  .bfa.w .bfa-call{top:auto;bottom:16%;left:14%;right:14%;padding:6px 10px;font-size:.62em}
+  .bfa.w .bfa-call s{display:none}
+  .bfa-loc{top:46px;inset-inline-end:14px;display:flex;align-items:center;gap:4px;padding:3px 10px 3px 8px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:.75em}
+  .bfa.incall .bfa-loc{top:104px}
+  .bfa.w .bfa-loc{top:12%;inset-inline-end:auto;left:50%;transform:translateX(-50%);font-size:.6em}
+  .bfa-safe{left:0;right:0;background:repeating-linear-gradient(45deg,rgba(255,64,129,.18) 0 6px,transparent 6px 12px)}
+  .bfa-safe.t{top:0;height:40px}.bfa-safe.b{bottom:0;height:20px}
+  .bfa.w .bfa-safe{inset:10%;height:auto;border-radius:50%;background:none;border:1.5px dashed rgba(255,64,129,.7)}
+  .bfa-bp{top:42px;left:50%;transform:translateX(-50%);padding:2px 8px;border-radius:6px;background:#FF4081;color:#fff;font:600 11px/16px ui-monospace,Menlo,monospace;white-space:nowrap}
+  .bfa.w .bfa-bp{top:8%}
+  .bfa-fps{bottom:92px;inset-inline-start:12px;padding:3px 7px;border-radius:6px;background:rgba(0,0,0,.72);color:#7CFC9A;font:600 11px/15px ui-monospace,Menlo,monospace;white-space:nowrap}
+  .bfa.w .bfa-fps{bottom:auto;top:30%;inset-inline-start:6%}
+  .bfa.bounds *{outline:1px solid rgba(255,64,129,.55);outline-offset:-1px}
+  .bfa.slow .bfa-mark{animation-duration:62s}
+  /* 一次性事件：推送、内存告警、权限、手势，在作用范围内的每台屏幕上同时出现 */
+  .bfa-fx{position:absolute;z-index:9;left:50%;top:50px;transform:translateX(-50%);width:min(340px,calc(100% - 24px));display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:16px;background:var(--pill);color:var(--ink);border:1px solid var(--line);box-shadow:0 12px 30px rgba(0,0,0,.18);font-size:.8em;line-height:1.35;animation:bfFx 3.2s ease forwards;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  .bfa-fx b{display:block;font-weight:600}.bfa-fx small{display:block;font-size:.9em;color:var(--muted)}
+  .bfa-fx .dotx{flex:none;width:30px;height:30px;border-radius:9px;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center}
+  .bfa-fx.dlg{top:38%;text-align:center;flex-direction:column;gap:6px;padding:16px}
+  .bfa-fx.warn .dotx{background:#E84026;color:#fff}
+  .bfa-fx.gest{top:auto;bottom:38%;width:auto;padding:8px 14px;border:0;border-radius:999px;background:rgba(30,31,34,.84);color:#fff}
+  .bfa-fx.gest svg{color:#fff}
+  .bfa.w .bfa-fx{top:30%;width:72%;padding:6px 8px;font-size:.6em}.bfa.w .bfa-fx .dotx{display:none}
+  .bfa-edge{position:absolute;z-index:9;top:32%;inset-inline-start:0;width:30px;height:32%;border-radius:0 40px 40px 0;background:linear-gradient(90deg,rgba(10,89,247,.38),transparent);animation:bfFx 1.4s ease forwards}
+  [dir="rtl"] .bfa-edge{border-radius:40px 0 0 40px;background:linear-gradient(270deg,rgba(10,89,247,.38),transparent)}
+  .bfa.slow .bfa-fx,.bfa.slow .bfa-edge{animation-duration:32s}
+  @keyframes bfFx{0%{opacity:0;translate:0 -8px}8%,84%{opacity:1;translate:0 0}100%{opacity:0;translate:0 -6px}}
+  @media (prefers-reduced-motion:reduce){.bfa-mark{animation:none}}
   .ripple{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;border:2px solid #0A59F7;pointer-events:none;animation:rp .6s ease-out forwards;z-index:5}
   @keyframes rp{from{transform:scale(.3);opacity:1}to{transform:scale(1.6);opacity:0}}
   .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:6}
@@ -359,15 +415,6 @@
   .scr:hover .shine{opacity:1}
   .ripple{border:0;background:radial-gradient(circle,rgba(255,255,255,.95),rgba(170,200,255,.35) 40%,transparent 70%);width:60px;height:60px;margin:-30px 0 0 -30px;mix-blend-mode:screen;animation:rp .7s ease-out forwards}
   @keyframes rp{from{transform:scale(.2);opacity:1}to{transform:scale(1.4);opacity:0}}
-  /* 应用画面也收颜色 */
-  .app .it i{background:linear-gradient(135deg,#E2E4EA,#F3F4F6)}
-  .frame.dark .app .it i{background:linear-gradient(135deg,#2A2C31,#1C1D21)}
-  .app .it span{color:var(--screen-fg)}
-  .app .nav .on{color:var(--screen-fg)}
-  .app.watchui b{color:var(--screen-fg)}
-  .app .loc{background:rgba(30,31,34,.82)}
-  .app .call em{background:rgba(255,255,255,.18)}
-  .app .weak{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
   .grid .cap .mono{opacity:.7}
   /* 圆角收小：更接近真机比例 */
   .frame{border-radius:22px;padding:7px;--r:22px}.frame .scr{inset:7px;border-radius:16px}
@@ -589,7 +636,7 @@
   .stage:has(.lineup){align-items:flex-start!important}
   /* 真实尺寸下，屏幕内容也按同一物理比例缩小，文字在各设备上一样大 */
   .phys{position:absolute;left:0;top:0;width:calc(100% / var(--k));height:calc(100% / var(--k));transform:scale(var(--k));transform-origin:0 0}
-  .phys .app{position:absolute;inset:0}
+  .phys .bfa{position:absolute;inset:0}
   .lineup .frame{padding:5px;--r:12px}.lineup .frame .scr{inset:5px}
   .lineup .frame.watch{--r:50%}.lineup .frame.pc{padding:12px 4px 4px}.lineup .frame.pc .scr{inset:12px 4px 4px}
   .lineup .frame.pc::before{font-size:7px;top:2px;left:6px}
@@ -885,6 +932,8 @@
   <symbol id="moon" viewBox="0 0 16 16"><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7Z" stroke="currentColor" stroke-linejoin="round" fill="none"/></symbol>
   <symbol id="term" viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5" stroke="currentColor" fill="none"/><path d="M4 6l2.5 2L4 10M8 10.5h4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
   <symbol id="check" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="bf-mark" viewBox="0 0 120 120" fill="none"><path opacity="0.9" d="M75.6632 20.1038C80.5771 20.1038 84.2626 22.2317 86.7196 26.4874L102.383 53.6164C104.84 57.8721 104.84 62.1279 102.383 66.3837L86.7196 93.5126C84.2626 97.7683 80.5771 99.8962 75.6632 99.8962H44.3368C39.4229 99.8962 35.7374 97.7683 33.2805 93.5126L17.6173 66.3837C15.1603 62.1279 15.1603 57.8721 17.6173 53.6164L33.2805 26.4874C35.7374 22.2317 39.4229 20.1038 44.3368 20.1038H75.6632Z" stroke="currentColor" stroke-opacity="0.8" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.75" d="M74.4549 18.7048C79.4676 18.5171 83.3084 20.547 85.9772 24.7946L102.99 51.871C105.659 56.1182 105.821 60.4591 103.477 64.8937L88.5355 93.1662C86.1916 97.6008 82.5134 99.912 77.5007 100.1L45.5451 101.295C40.5324 101.483 36.6916 99.4531 34.0228 95.2054L17.0096 68.129C14.3412 63.8818 14.1789 59.5409 16.5227 55.1063L31.4645 26.8338C33.8084 22.3992 37.4866 20.088 42.4993 19.9003L74.4549 18.7048Z" stroke="currentColor" stroke-opacity="0.8" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.75" d="M73.1638 17.3414C78.2675 16.9589 82.261 18.8821 85.1445 23.111L103.525 50.0708C106.409 54.2998 106.74 58.72 104.519 63.3315L90.3618 92.7294C88.1408 97.3409 84.4783 99.8379 79.3743 100.22L46.8361 102.659C41.7325 103.041 37.7389 101.118 34.8555 96.889L16.4749 69.9292C13.5914 65.7002 13.2602 61.28 15.4812 56.6685L29.6381 27.2706C31.8591 22.6591 35.5216 20.1621 40.6257 19.7796L73.1638 17.3414Z" stroke="currentColor" stroke-opacity="0.8" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.75" d="M71.7899 16.0183C76.9775 15.4336 81.1215 17.2415 84.2219 21.4421L103.985 48.2194C107.085 52.4199 107.591 56.9126 105.503 61.6975L92.194 92.2017C90.1063 96.9865 86.4687 99.6711 81.2811 100.255L48.2099 103.982C43.0223 104.566 38.8783 102.758 35.7779 98.5579L16.0153 71.7806C12.9153 67.5801 12.4091 63.0873 14.4968 58.3025L27.8058 27.7983C29.8935 23.0135 33.5311 20.3289 38.7187 19.7446L71.7899 16.0183Z" stroke="currentColor" stroke-opacity="0.8" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.75" d="M70.3355 14.7389C75.5989 13.9458 79.8898 15.6299 83.2083 19.7912L104.365 46.3207C107.684 50.482 108.371 55.04 106.426 59.9948L94.0291 91.5812C92.0845 96.536 88.4805 99.4101 83.2171 100.204L49.6643 105.261C44.4008 106.054 40.1099 104.37 36.7914 100.209L15.635 73.6793C12.3162 69.518 11.629 64.96 13.5736 60.0053L25.9706 28.4188C27.9152 23.464 31.5192 20.5899 36.7827 19.7965L70.3355 14.7389Z" stroke="currentColor" stroke-opacity="0.8" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.75" d="M68.802 13.5084C74.1323 12.5 78.5667 14.0517 82.1052 18.1637L104.664 44.377C108.203 48.489 109.076 53.1051 107.284 58.2255L95.8621 90.8686C94.0703 95.989 90.5092 99.0534 85.1789 100.062L51.1981 106.492C45.8678 107.5 41.4334 105.948 37.8949 101.836L15.336 75.6229C11.7975 71.511 10.9242 66.8949 12.716 61.7745L24.138 29.1314C25.9298 24.011 29.4908 20.9466 34.8211 19.9382L68.802 13.5084Z" stroke="currentColor" stroke-opacity="0.8" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.75" d="M67.1902 12.3305C72.5788 11.1009 77.1527 12.5117 80.9121 16.5629L104.878 42.3926C108.637 46.4439 109.703 51.1104 108.074 56.3921L97.6879 90.0615C96.0586 95.3433 92.5498 98.5991 87.1616 99.8292L52.8099 107.67C47.4213 108.899 42.8473 107.488 39.088 103.437L15.122 77.6074C11.3627 73.5561 10.2975 68.8896 11.9264 63.6079L22.3121 29.9385C23.9414 24.6568 27.4502 21.4009 32.8384 20.1708L67.1902 12.3305Z" stroke="currentColor" stroke-opacity="0.8" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.75" d="M65.503 11.2091C70.9403 9.75243 75.6491 11.0144 79.6297 14.9949L105.005 40.3703C108.986 44.3508 110.248 49.0597 108.791 54.4969L99.5025 89.1612C98.0455 94.5984 94.5983 98.0455 89.1611 99.5026L54.4968 108.791C49.0596 110.248 44.3507 108.986 40.3702 105.005L14.9948 79.6297C11.0143 75.6492 9.75236 70.9403 11.2091 65.5031L20.4973 30.8388C21.9544 25.4016 25.4016 21.9545 30.8388 20.4974L65.503 11.2091Z" stroke="currentColor" stroke-opacity="0.8" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.75" d="M63.7414 10.149C69.2183 8.45941 74.0574 9.56388 78.2588 13.4624L105.043 38.3147C109.244 42.2128 110.707 46.9559 109.432 52.544L101.302 88.1658C100.026 93.7534 96.6501 97.392 91.1736 99.0816L56.2586 109.851C50.7817 111.541 45.9426 110.436 41.7413 106.538L14.957 81.6853C10.7556 77.7872 9.29253 73.0441 10.5677 67.4561L18.6984 31.8343C19.9739 26.2466 23.3499 22.608 28.8264 20.9184L63.7414 10.149Z" stroke="currentColor" stroke-opacity="0.8" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.75" d="M61.908 9.15296C67.4144 7.22626 72.3785 8.1655 76.8002 11.9707L104.989 36.2294C109.41 40.0346 111.079 44.8031 109.994 50.535L103.081 87.0758C101.996 92.8077 98.7005 96.637 93.1941 98.5637L58.0919 110.847C52.5855 112.774 47.6214 111.834 43.1996 108.029L15.0111 83.7706C10.5893 79.9654 8.92077 75.1969 10.0054 69.465L16.9191 32.9241C18.0038 27.1922 21.2993 23.363 26.8057 21.4363L61.908 9.15296Z" stroke="currentColor" stroke-opacity="0.8" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.75" d="M60.0058 8.22636C65.5312 6.05746 70.6143 6.82351 75.2549 10.5245L104.841 34.1178C109.481 37.8189 111.359 42.6041 110.474 48.4736L104.835 85.8921C103.95 91.7616 100.745 95.7806 95.2194 97.9491L59.9941 111.774C54.4686 113.943 49.3856 113.177 44.7449 109.476L15.1593 85.8822C10.5186 82.1812 8.6407 77.3959 9.52552 71.5264L15.1651 34.1079C16.0499 28.2384 19.255 24.2194 24.7805 22.0509L60.0058 8.22636Z" stroke="currentColor" stroke-opacity="0.8" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.75" d="M58.0365 7.37147C63.5709 4.95687 68.7671 5.54235 73.625 9.12789L104.596 31.9853C109.454 35.5708 111.545 40.3637 110.869 46.3638L106.559 84.6138C105.883 90.614 102.778 94.8213 97.244 97.2359L61.9634 112.629C56.429 115.043 51.2328 114.458 46.3748 110.872L15.4042 88.0147C10.5458 84.4292 8.45466 79.6363 9.13071 73.6362L13.4407 35.3862C14.1168 29.386 17.2218 25.1787 22.7558 22.7641L58.0365 7.37147Z" stroke="currentColor" stroke-opacity="0.8" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.75" d="M56.0037 6.59297C61.5358 3.92879 66.8385 4.3261 71.9118 7.78491L104.254 29.8353C109.327 33.2941 111.634 38.0852 111.175 44.2085L108.25 83.2429C107.792 89.3659 104.796 93.7594 99.2635 96.4236L63.9963 113.407C58.4642 116.071 53.1615 115.674 48.0882 112.215L15.746 90.1648C10.673 86.706 8.3659 81.9149 8.82464 75.7915L11.7497 36.7571C12.2084 30.6342 15.204 26.2406 20.7365 23.5764L56.0037 6.59297Z" stroke="currentColor" stroke-opacity="0.8" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.75" d="M53.9096 5.89378C59.4284 2.97691 64.8307 3.17906 70.1163 6.50025L103.812 27.6724C109.098 30.9936 111.624 35.7732 111.39 42.0112L109.902 81.7786C109.669 88.0167 106.793 92.5941 101.274 95.511L66.0903 114.106C60.5714 117.023 55.1692 116.821 49.8836 113.5L16.1879 92.3276C10.9023 89.0064 8.37614 84.2268 8.60939 77.9888L10.0976 38.2214C10.3308 31.9833 13.2071 27.4059 18.7263 24.489L53.9096 5.89378Z" stroke="currentColor" stroke-opacity="0.8" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M51.7579 5.27798C57.2526 2.10569 62.7474 2.10569 68.2421 5.27798L103.27 25.5013C108.764 28.6736 111.512 33.4321 111.512 39.7766V80.2233C111.512 86.5679 108.764 91.3264 103.27 94.4987L68.2421 114.722C62.7474 117.894 57.2526 117.894 51.7579 114.722L16.7303 94.4987C11.2355 91.3264 8.48816 86.5679 8.48816 80.2233V39.7766C8.48816 33.4321 11.2355 28.6736 16.7303 25.5013L51.7579 5.27798Z" stroke="currentColor" stroke-opacity="0.8" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="bf-bot" viewBox="0 0 120 120"><line x1="60" y1="36" x2="60" y2="24" stroke="#4A5568" stroke-width="2.5" stroke-linecap="round"/><circle cx="60" cy="19" r="10" fill="#6BBFA8"/><path d="M60 33C92 33 106 46 106 68C106 90 92 101 60 101C28 101 14 90 14 68C14 46 28 33 60 33Z" fill="currentColor"/><ellipse cx="47" cy="66" rx="6.5" ry="9.5" fill="#F5F3EC"/><ellipse cx="73" cy="66" rx="6.5" ry="9.5" fill="#F5F3EC"/></symbol>
   <symbol id="filter" viewBox="0 0 16 16"><path d="M2 3h12l-4.5 5.5V13l-3-1.5v-3z" stroke="currentColor" stroke-linejoin="round" fill="none"/></symbol>
 </svg>
 
@@ -1074,8 +1123,9 @@ var D=[
   {id:'tv', grp:'远端', kind:'remote', tag:'远端真机', ic:'tv', name:'智慧屏 V5', sub:'深圳', st:'busy', form:'tv', bp:'xl', res:'3840×2160', inch:65, busy:'Agent·回归 在用 · 还要 6 分钟'}
 ];
 var byId={}; D.forEach(function(d){byId[d.id]=d});
-var S={zm:'fit',real:false,tri:{xt:3,xts:3},sel:'m70e', multi:['w5e','m70e','x6e','pxm','mbp','xts','xt'], mode:'grid', tab:'set', dark:{}, font:{}, fold:{x6e:'EXPANDED',pxm:'EXPANDED'},
-  cond:{net:'正常',loc:null,call:false}, scopeAll:false, kb:false, zoom:'1:1', verdict:{}, agentRun:false, owners:{}};
+/* cfg：每台设备的外观 / 语言 / 场景 / 调试配置；scopeAll 默认开，检查器改一次所有设备一起刷新 */
+var S={zm:'fit',real:false,tri:{xt:3,xts:3},sel:'m70e', multi:['w5e','m70e','x6e','pxm','mbp','xts','xt'], mode:'grid', tab:'set', cfg:{}, fold:{x6e:'EXPANDED',pxm:'EXPANDED'},
+  scopeAll:true, kb:false, zoom:'1:1', verdict:{}, agentRun:false, owners:{}};
 
 function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},2200)}
 
@@ -1182,34 +1232,70 @@ $('#addBtn').addEventListener('click',function(e){
 });
 
 /* ---------- 屏幕与外框 ---------- */
-function bifangShot(d){
-  var dark=!!S.dark[d.id], sfx=dark?'-dark':'';
-  if(d.form==='watch') return {src:'assets/bifang-watch'+sfx+'.jpg', cls:'is-watch'};
-  if(d.form==='phone') return {src:'assets/bifang-phone'+sfx+'.jpg', cls:''};
-  if(d.form==='fold'){
-    if(S.fold[d.id]==='FOLDED') return {src:'assets/'+(d.id==='pxm'?'bifang-pura-x-folded':'bifang-phone')+sfx+'.jpg', cls:''};
-    return {src:'assets/'+(d.id==='pxm'?'bifang-pura-x':'bifang-fold-square')+sfx+'.jpg', cls:''};
-  }
-  if(d.form==='tri'){
-    var t=S.tri[d.id]||3;
-    if(t===1) return {src:'assets/bifang-phone'+sfx+'.jpg', cls:''};
-    if(t===2) return {src:'assets/bifang-tri-2'+sfx+'.jpg', cls:''};
-    return {src:'assets/bifang-trifold'+sfx+'.jpg', cls:''};
-  }
-  if(d.form==='tab') return {src:'assets/bifang-trifold'+sfx+'.jpg', cls:''};
-  if(d.form==='car') return {src:'assets/bifang-car'+sfx+'.jpg', cls:''};
-  return {src:'assets/bifang-pc.jpg', cls:'is-pc'};
+/* 同一个功能界面：毕方 OpenBitFun 首页。所有设备都用这一份渲染，按逻辑宽度走断点，
+   右侧检查器写进 S.cfg[设备]，作用范围（这一台 / 全部设备）决定一次改几台。 */
+var CFG0={dark:false,font:'标准',lang:'zh',ov:false,net:'正常',loc:null,call:false,low:false,slow:false,bounds:false,fps:false};
+function cf(id){if(!S.cfg[id]){S.cfg[id]={};for(var k in CFG0)S.cfg[id][k]=CFG0[k]}return S.cfg[id]}
+function targets(){return S.scopeAll?D.map(function(x){return x.id}):[S.sel]}
+function setCf(k,v){targets().forEach(function(i){cf(i)[k]=v})}
+var FS={'标准':1,'大':1.15,'特大':1.3};
+var TX={
+  zh:{asst:'助理',apps:'小应用',ws:'工作区',ws3:'助理 2',recent:'最近',tools:'工具',greet:'今天，想做点什么？',ph:'给 BitFun 发消息',tasks:'3 个任务运行中',rc:['https://github.com/openbitfun','test','demo 页面布局调整','composer 交互优化','https://github.com/openbitfun']},
+  en:{asst:'Assistant',apps:'Mini apps',ws:'Workspaces',ws3:'Assistant 2',recent:'Recent',tools:'Tools',greet:'What would you like to do today?',ph:'Message BitFun',tasks:'3 tasks running',rc:['https://github.com/openbitfun','test','Demo page layout tweaks','Composer interaction polish','https://github.com/openbitfun']},
+  ar:{asst:'المساعد',apps:'التطبيقات المصغّرة',ws:'مساحات العمل',ws3:'المساعد 2',recent:'الأخيرة',tools:'الأدوات',greet:'ماذا تريد أن تفعل اليوم؟',ph:'أرسل رسالة إلى BitFun',tasks:'3 مهام قيد التشغيل',rc:['https://github.com/openbitfun','test','تعديل تخطيط الصفحة التجريبية','تحسين تفاعل محرّر الرسائل','https://github.com/openbitfun']}
+};
+function sv(d,w){return '<svg width="'+(w||20)+'" height="'+(w||20)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'}
+var SVP={search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',panel:'<rect x="4" y="5" width="16" height="14" rx="2.5"/><path d="M14.5 5v14"/>',drawer:'<rect x="4" y="5" width="16" height="14" rx="2.5"/><path d="M9.5 5v14"/>',
+  apps:'<rect x="3.2" y="3.2" width="7.6" height="7.6" rx="2.2"/><circle cx="17" cy="7" r="3.8"/><rect x="3.2" y="13.2" width="7.6" height="7.6" rx="3.8"/><circle cx="17" cy="17" r="3.8"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',chev:'<path d="M9 6l6 6-6 6"/>',down:'<path d="M6 9l6 6 6-6"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>',
+  tool:'<path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3z"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/>',
+  pin:'<path d="M12 21s-6-5.6-6-10.5a6 6 0 0 1 12 0C18 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/>',bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+  link:'<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/>',chip:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2.5v3M15 2.5v3M9 18.5v3M15 18.5v3M2.5 9h3M2.5 15h3M18.5 9h3M18.5 15h3"/>'};
+/* 状态栏：信号、网络制式、Wi‑Fi、电量都随「场景」变 */
+function sbHTML(c){
+  var lit={'正常':4,'弱网':2,'2G':1,'高丢包':3,'断网':0}[c.net], lab={'正常':'5G','弱网':'4G','2G':'2G','高丢包':'5G!','断网':''}[c.net];
+  var bars='<svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor">'+[0,1,2,3].map(function(i){return '<rect x="'+(i*4.4)+'" y="'+(8-i*2.6)+'" width="3" height="'+(3+i*2.6)+'" rx=".8" opacity="'+(i<lit?1:.28)+'"/>'}).join('')+'</svg>';
+  var wifi=c.net==='断网'?'':'<svg width="15" height="11" viewBox="0 0 16 12" fill="currentColor"'+(c.net==='弱网'||c.net==='2G'?' opacity=".45"':'')+'><path d="M8 9.6a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8zM8 5.5c1.7 0 3.2.7 4.3 1.8l-1.4 1.4A4 4 0 0 0 8 7.5a4 4 0 0 0-2.9 1.2L3.7 7.3A6 6 0 0 1 8 5.5zM8 1c2.8 0 5.3 1.1 7.1 2.9l-1.4 1.4A8 8 0 0 0 8 3a8 8 0 0 0-5.7 2.3L.9 3.9A10 10 0 0 1 8 1z"/></svg>';
+  var bat='<svg width="24" height="11" viewBox="0 0 25 12" fill="none"'+(c.low?' class="low"':'')+'><rect x=".5" y=".5" width="21" height="11" rx="3" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="'+(c.low?2.5:14)+'" height="8" rx="1.5" fill="currentColor"/><path d="M23.5 4v4a2 2 0 0 0 0-4z" fill="currentColor" opacity=".4"/></svg>';
+  return '<div class="bfa-sb"><span>09:41</span><span class="bfa-sbi">'+(c.net==='断网'?'<em>无服务</em>':bars+(lab?'<em>'+lab+'</em>':''))+wifi+(c.low?'<em class="low">5%</em>':'')+bat+'</span></div>';
 }
-function appHTML(d){
-  var cls='app bf-overlay';
-  if(S.cond.net!=='正常' && applies(d.id)) cls+=' isweak';
-  if(S.cond.call && applies(d.id)) cls+=' incall';
-  if(S.cond.loc && applies(d.id)) cls+=' haveloc';
-  return '<div class="'+cls+'">'+
-    '<div class="weak">网络较慢，图片已降级加载（'+S.cond.net+'）</div>'+
-    '<div class="call">来电 · 138 **** 0921<em>接听</em></div><div class="loc">'+(S.cond.loc||'')+'</div></div>';
+/* lw / lh：屏幕的逻辑宽高（vp）。断点：<600 sm，600–839 md，≥840 lg；手表单独一档 */
+function appHTML(d,lw,lh){
+  var c=cf(d.id), t=TX[c.lang]||TX.zh, bp=d.form==='watch'?'w':lw<600?'sm':lw<840?'md':'lg';
+  var cls='bfa '+bp+' f-'+d.form+(c.dark?' dark':'')+(lh&&lh<620&&bp!=='w'?' short':'')+(c.call?' incall':'')+(c.net==='断网'?' offline':'')+(c.slow?' slow':'')+(c.bounds?' bounds':'')+(S.verdict[d.id]==='flag'?' squeeze':'');
+  var h='';
+  if(bp==='w'){
+    h='<div class="bfa-wt">09:41</div><div class="bfa-ip" role="img" aria-label="毕方"></div><div class="bfa-task"><i></i>'+t.tasks+'</div><div class="bfa-wmic">'+sv(SVP.mic,18)+'</div>';
+  } else {
+    var rc=t.rc.slice(0,bp==='lg'?5:4).map(function(x,i){return '<span class="bfa-rc">'+x+(i===0?'<i></i>':i===2?'<i class="err"></i>':'')+'</span>'}).join('');
+    h=sbHTML(c)+
+      '<aside class="bfa-side"><div class="bfa-brand"><span>OpenBitFun</span>'+sv(SVP.search,18)+sv(SVP.panel,18)+'</div>'+
+        '<div class="bfa-row on"><svg class="bfa-bot" viewBox="0 0 120 120"><use href="#bf-bot"/></svg>'+t.asst+'</div>'+
+        '<div class="bfa-row">'+sv(SVP.apps,18)+t.apps+'</div>'+
+        '<div class="bfa-lab"><span>'+t.ws+'</span>'+sv(SVP.plus,14)+'</div>'+
+        ['DevEco','BitFun',t.ws3].map(function(w){return '<div class="bfa-ws">'+w+sv(SVP.chev,12)+'</div>'}).join('')+
+        '<div class="bfa-lab"><span>'+t.recent+'</span>'+sv(SVP.down,12)+'</div><div class="bfa-recent">'+rc+'</div>'+
+        '<div class="bfa-foot"><span>'+sv(SVP.tool,17)+t.tools+'</span>'+sv(SVP.gear,17)+'</div></aside>'+
+      '<main class="bfa-main"><span class="bfa-fab">'+sv(SVP.drawer,20)+'</span>'+
+        '<svg class="bfa-mark" viewBox="0 0 120 120"><use href="#bf-mark"/></svg><div class="bfa-greet">'+t.greet+'</div>'+
+        '<div class="bfa-comp"><span class="plus">'+sv(SVP.plus,22)+'</span><span class="ph">'+t.ph+'</span><span class="mic">'+sv(SVP.mic,20)+'</span></div></main>'+
+      '<i class="bfa-home"></i>';
+  }
+  if(c.net!=='正常') h+='<div class="bfa-ov bfa-net">'+(c.net==='断网'?'网络不可用 · 消息会在联网后发送':c.net==='高丢包'?'连接不稳定（丢包 30%）· 正在重试':'网络较慢，图片已降级加载（'+c.net+'）')+'</div>';
+  if(c.call) h+='<div class="bfa-ov bfa-call"><b>来电 · 138 **** 0921</b><s>挂断</s><em>接听</em></div>';
+  if(c.loc) h+='<div class="bfa-ov bfa-loc">'+sv(SVP.pin,12)+c.loc+'</div>';
+  if(c.ov) h+='<i class="bfa-ov bfa-safe t"></i>'+(bp==='w'?'':'<i class="bfa-ov bfa-safe b"></i>')+'<div class="bfa-ov bfa-bp">'+(bp==='w'?'xs':bp)+' · '+lw+' vp</div>';
+  if(c.fps) h+='<div class="bfa-ov bfa-fps">'+(c.slow?'60 FPS · 动画 ×0.1':'120 FPS')+'</div>';
+  return '<div class="'+cls+'" dir="'+(c.lang==='ar'?'rtl':'ltr')+'" lang="'+(c.lang==='ar'?'ar':c.lang==='en'?'en':'zh-CN')+'" style="--fs:'+(FS[c.font]||1)+'">'+h+'</div>';
 }
-function applies(id){ return S.scopeAll ? true : id===S.sel; }
+/* 一次性的系统事件 / 手势：在作用范围内、当前画出来的每块屏幕上同时出现 */
+function screenFx(html,cls,ms){
+  targets().forEach(function(id){$$('.frame[data-id="'+id+'"] .bfa').forEach(function(a){
+    var n=document.createElement('div');n.className=cls==='edge'?'bfa-edge':'bfa-fx '+(cls||'');n.innerHTML=cls==='edge'?'':html;a.appendChild(n);
+    setTimeout(function(){if(n.parentNode)n.parentNode.removeChild(n)},(cf(id).slow?30000:0)+(ms||3300));
+  })});
+}
+function scopeN(){return S.scopeAll?(S.mode==='grid'?S.multi.length:D.filter(canShow).length):1}
 function dims(d,scale){
   var w,h;
   switch(d.form){
@@ -1289,11 +1375,11 @@ function verdictPill(id){
 }
 function frameHTML(d,scale,inGrid,whFix,k){
   var wh=whFix||dims(d,scale), fcls='frame '+({tab:'tab',watch:'watch',car:'car',pc:'pc',tv:'tab',tri:'tri tri'+(S.tri[d.id]||3),fold:'fold'}[d.form]||'');
-  if(S.dark[d.id]) fcls+=' dark';
-  if(S.font[d.id]==='大') fcls+=' font-big'; else if(S.font[d.id]==='特大') fcls+=' font-huge';
+  if(cf(d.id).dark) fcls+=' dark';
   /* 屏内内容一律按设备的逻辑宽度（vp）排版，再整体缩放到画出来的屏幕宽：内容和屏幕的比例永远跟真机一致 */
   var mm=mmOf(d), rotd=S.rot&&S.mode==='one'&&(d.form==='phone'||d.form==='tab'), L=d.form==='tv'?960:(rotd?mm[1]:mm[0])*VPMM;
   k=Math.max(.1,(wh[0]-14)/L).toFixed(4);
+  var LH=Math.round((wh[1]-(d.form==='pc'?28:14))/k);
   var v=S.verdict[d.id]; if(v==='flag') fcls+=' flag'; else if(v==='pass') fcls+=' pass'; else if(v==='run') fcls+=' agent';
   var crease='';
   if(d.form==='fold'&&S.fold[d.id]!=='FOLDED') crease='<span class="crease" style="left:50%"></span>';
@@ -1304,8 +1390,7 @@ function frameHTML(d,scale,inGrid,whFix,k){
     own='<div class="tag-own"><b>'+d.name+'</b><span class="pill'+(o==='你'?'':' ai')+'">'+o+'</span>'+(d.kind==='remote'?'<span class="pill">远端</span>':'')+'</div>';
   }
   var vd='';
-  var shot=bifangShot(d);
-  return '<div class="'+fcls+'" data-id="'+d.id+'" style="width:'+wh[0]+'px;height:'+wh[1]+'px">'+own+'<div class="scr"><img class="bf-shot'+(shot.cls?' '+shot.cls:'')+'" src="'+shot.src+'" draggable="false" alt="'+d.name+' 毕方预览">'+(k?'<div class="phys" style="--k:'+k+'">':'')+appHTML(d)+(k?'</div>':'')+'<i class="shine"></i><div class="flash"></div></div>'+hwHTML(d)+'<i class="halo"></i>'+crease+vd+'</div>';
+  return '<div class="'+fcls+'" data-id="'+d.id+'" style="width:'+wh[0]+'px;height:'+wh[1]+'px">'+own+'<div class="scr">'+(k?'<div class="phys" style="--k:'+k+'">':'')+appHTML(d,Math.round(L),LH)+(k?'</div>':'')+'<i class="shine"></i><div class="flash"></div></div>'+hwHTML(d)+'<i class="halo"></i>'+crease+vd+'</div>';
 }
 
 /* ---------- 画布 ---------- */
@@ -1426,7 +1511,7 @@ function ctlClick(e){
   if(a==='rot'){S.rot=!S.rot;render();return}
   if(a==='shot'||a==='shotall'){var flashes=a==='shot'?$$('.frame[data-id="'+S.sel+'"] .flash'):$$('#stage .flash');flashes.forEach(function(f){f.classList.remove('go');void f.offsetWidth;f.classList.add('go');FX.burstEl(f,22,{speed:2.6})});toast(a==='shot'?'截屏演示 · '+d.name:'批量截屏演示 · 当前画布 '+S.multi.length+' 台');return}
   if(a==='rec'||a==='recall'){toast('录屏交互演示 · 尚未接入真实录屏');return}
-  if(a==='reset'){S.cond={net:'正常',loc:null,call:false};S.dark={};S.font={};render();toast('已复原所有场景');return}
+  if(a==='reset'){S.cfg={};render();toast('已复原全部设备的外观与场景');return}
   toast({back:'返回',home:'回到桌面',recent:'多任务',crown:'旋转表冠',side:'侧键',knob:'旋钮',voice:'语音键',remote:'遥控器面板',win:'自由窗口',snap:'左右分屏',tri1:'Mate XT 切到单屏',tri2:'切到双屏',tri3:'三屏',volup:'音量 +',voldn:'音量 −',vol:'音量 +',pw:'电源键'}[a]||a);
 }
 $('#ctl').addEventListener('click',ctlClick);
@@ -1435,20 +1520,27 @@ $('#stage').addEventListener('click',function(e){var k=e.target.closest('.hw [da
 /* ---------- 检查器 ---------- */
 function sw(on,k){return '<button class="sw'+(on?' on':'')+'" data-sw="'+k+'"></button>'}
 function chips(list,cur,k){return '<div class="chips">'+list.map(function(x){return '<button class="chip'+(x===cur?' on':'')+'" data-c="'+k+'" data-v="'+x+'">'+x+'</button>'}).join('')+'</div>'}
-function scopeRow(){
-  return '<div class="scope">应用到 <div class="seg" style="flex:1"><button class="'+(S.scopeAll?'':'on')+'" data-scope="0">这一台</button><button class="'+(S.scopeAll?'on':'')+'" data-scope="1">画布上全部 '+S.multi.length+' 台</button></div></div>';
+function scopeRow(d){
+  var n=S.mode==='grid'?S.multi.length:D.filter(canShow).length;
+  return '<div class="scope">应用到 <div class="seg" style="flex:1"><button class="'+(S.scopeAll?'':'on')+'" data-scope="0">只改这一台</button><button class="'+(S.scopeAll?'on':'')+'" data-scope="1">全部设备一起改</button></div></div>'+
+    '<div class="dim" style="font-size:11px;margin-top:6px">'+(S.scopeAll?'外观、语言、场景和调试项会同步到每一台设备；'+(S.mode==='grid'?'画布上 '+n+' 台':n+' 台在线设备')+'显示的是同一个毕方首页，一起刷新。':'只改 '+d.name+'，其它设备保持各自的配置。')+'</div>';
 }
+/* 折叠态、屏数这类形态特征：作用范围内同形态的设备一起切 */
+function formIds(f){return targets().filter(function(i){return byId[i].form===f})}
 var TABS={
   set:function(d){
-    var h='<div class="sec"><h4>外观</h4>'+
-      '<div class="row"><span class="lb">深色模式</span>'+sw(S.dark[d.id],'dark')+'</div>'+
-      '<div class="row"><span class="lb">字号</span></div>'+chips(['标准','大','特大'],S.font[d.id]||'标准','font')+
-      '<div class="row" style="margin-top:6px"><span class="lb">语言与地区</span><select><option>简体中文 · 中国</option><option>English · US</option><option>العربية（镜像布局）</option></select></div></div>';
+    var c=cf(d.id);
+    var h='<div class="sec">'+scopeRow(d)+'</div>';
+    h+='<div class="sec"><h4>外观</h4>'+
+      '<div class="row"><span class="lb">深色模式</span>'+sw(c.dark,'dark')+'</div>'+
+      '<div class="row"><span class="lb">字号<small>应用内文字整体放大，布局跟着重排</small></span></div>'+chips(['标准','大','特大'],c.font,'font')+
+      '<div class="row" style="margin-top:6px"><span class="lb">语言与地区</span><select data-sel="lang">'+[['zh','简体中文 · 中国'],['en','English · US'],['ar','العربية（镜像布局）']].map(function(o){return '<option value="'+o[0]+'"'+(c.lang===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></div></div>';
     h+='<div class="sec srcwrap"><span class="src" style="right:0;left:auto;top:14px">17</span><h4>鸿蒙特征</h4>';
-    if(d.form==='fold') h+='<div class="row"><span class="lb">折叠态<small>FoldStatus · 驱动断点 sm / md</small></span></div>'+chips(['FOLDED','HALF','EXPANDED'],S.fold[d.id],'fold');
-    else if(d.form==='tri') h+='<div class="row"><span class="lb">屏数<small>Mate XT 单 / 双 / 三屏</small></span></div>'+chips(['单屏','双屏','三屏'],['单屏','双屏','三屏'][(S.tri[d.id]||3)-1],'tri');
+    var folds=formIds('fold'), tris=formIds('tri'), fRef=d.form==='fold'?d.id:folds[0], tRef=d.form==='tri'?d.id:tris[0];
+    if(folds.length) h+='<div class="row"><span class="lb">折叠态<small>FoldStatus · 驱动断点 sm / md'+(folds.length>1||d.form!=='fold'?' · '+folds.length+' 台折叠屏一起切':'')+'</small></span></div>'+chips(['FOLDED','HALF','EXPANDED'],S.fold[fRef],'fold');
+    if(tris.length) h+='<div class="row" style="margin-top:6px"><span class="lb">屏数<small>三折叠 单 / 双 / 三屏'+(tris.length>1||d.form!=='tri'?' · '+tris.length+' 台一起切':'')+'</small></span></div>'+chips(['单屏','双屏','三屏'],['单屏','双屏','三屏'][(S.tri[tRef]||3)-1],'tri');
     h+='<div class="row"><span class="lb">断点<small>当前 '+d.bp+' · 宽 '+d.res.split('×')[0]+' px</small></span><span class="pill">'+d.bp+'</span></div>'+
-      '<div class="row"><span class="lb">显示断点与安全区叠层</span>'+sw(S.ov,'ov')+'</div>'+
+      '<div class="row"><span class="lb">显示断点与安全区叠层<small>屏幕上标出断点、逻辑宽度和安全区</small></span>'+sw(c.ov,'ov')+'</div>'+
       '<div class="row"><span class="lb">一多检查<small>同一工程在各形态下的布局问题</small></span><button class="btn" data-act="multi">在画布上跑</button></div></div>';
     h+='<div class="sec srcwrap"><span class="src" style="right:0;left:auto;top:14px">17</span><h4>手势模拟</h4><div class="chips">'+
       ['侧滑返回','双指捏合','三指下滑截屏','隔空抓取','指关节双击'].map(function(x){return '<button class="chip" data-g="'+x+'">'+ic('hand')+x+'</button>'}).join('')+'</div></div>';
@@ -1460,14 +1552,15 @@ var TABS={
     return h;
   },
   cond:function(d){
+    var c=cf(d.id);
     return '<div class="sec srcwrap"><span class="src" style="right:0;left:auto;top:14px">17</span><h4>场景<span class="grow"></span><button class="btn" data-act="resetc" style="height:22px">复原</button></h4>'+
-      '<div class="dim" style="font-size:11.5px">真机测不了、或要很久才凑得到的情况，一键模拟。</div>'+scopeRow()+'</div>'+
-      '<div class="sec"><h4>网络</h4>'+chips(['正常','弱网','2G','高丢包','断网'],S.cond.net,'net')+'</div>'+
-      '<div class="sec"><h4>定位</h4>'+chips(['北京','乌鲁木齐','深圳','移动轨迹'],S.cond.loc,'loc')+'<div class="row" style="margin-top:6px"><span class="lb dim">或在地图上点一个位置 / 导入 GPX 轨迹</span></div></div>'+
+      '<div class="dim" style="font-size:11.5px">真机测不了、或要很久才凑得到的情况，一键模拟。</div>'+scopeRow(d)+'</div>'+
+      '<div class="sec"><h4>网络</h4>'+chips(['正常','弱网','2G','高丢包','断网'],c.net,'net')+'</div>'+
+      '<div class="sec"><h4>定位</h4>'+chips(['北京','乌鲁木齐','深圳','移动轨迹'],c.loc,'loc')+'<div class="row" style="margin-top:6px"><span class="lb dim">或在地图上点一个位置 / 导入 GPX 轨迹</span></div></div>'+
       '<div class="sec"><h4>系统事件</h4><div class="chips">'+
-        '<button class="chip" data-ev="mem">内存告警</button><button class="chip'+(S.cond.call?' on':'')+'" data-ev="call">来电打断</button><button class="chip" data-ev="perm">权限被拒</button><button class="chip" data-ev="low">低电量</button><button class="chip" data-ev="push">推送通知</button><button class="chip" data-ev="link">打开链接 / 卡片</button>'+
+        '<button class="chip" data-ev="mem">内存告警</button><button class="chip'+(c.call?' on':'')+'" data-ev="call">来电打断</button><button class="chip" data-ev="perm">权限被拒</button><button class="chip'+(c.low?' on':'')+'" data-ev="low">低电量</button><button class="chip" data-ev="push">推送通知</button><button class="chip" data-ev="link">打开链接 / 卡片</button>'+
       '</div></div>'+
-      '<div class="sec"><h4>调试</h4><div class="row"><span class="lb">慢速动画</span>'+sw(S.slow,'slow')+'</div><div class="row"><span class="lb">显示布局边界</span>'+sw(S.bounds,'bounds')+'</div><div class="row"><span class="lb">刷新率叠层（FPS）</span>'+sw(S.fps,'fps')+'</div></div>';
+      '<div class="sec"><h4>调试</h4><div class="row"><span class="lb">慢速动画</span>'+sw(c.slow,'slow')+'</div><div class="row"><span class="lb">显示布局边界</span>'+sw(c.bounds,'bounds')+'</div><div class="row"><span class="lb">刷新率叠层（FPS）</span>'+sw(c.fps,'fps')+'</div></div>';
   },
   conn:function(d){
     if(d.kind==='remote') return '<div class="sec srcwrap"><span class="src" style="right:0;left:auto;top:14px">19</span><h4>远端连接</h4><dl class="kv"><dt>机房</dt><dd>'+(d.sub.split(' · ')[0]||'云端')+'</dd><dt>租约</dt><dd>'+(d.lease||(d.busy?'被占用':'未借用'))+'</dd><dt>延迟</dt><dd>38 ms</dd><dt>画面</dt><dd>H.265 · 60 fps</dd></dl>'+
@@ -1489,7 +1582,7 @@ var TABS={
   diag:function(d){
     return '<div class="sec"><h4>HiLog<span class="grow"></span><select style="height:22px"><option>entry · 全部级别</option><option>只看 Error</option></select></h4><div class="hlog">'+
       '<div class="I">I 09:41:02.118 Ability: onCreate ListPage</div><div class="I">I 09:41:02.560 Network: GET /items 200 · 312 ms</div>'+
-      (S.cond.net!=='正常'?'<div class="W">W 09:41:03.004 Network: 慢请求 /items 4.8 s（'+S.cond.net+'）</div>':'')+
+      (cf(d.id).net!=='正常'?'<div class="W">W 09:41:03.004 Network: 慢请求 /items 4.8 s（'+cf(d.id).net+'）</div>':'')+
       '<div class="W">W 09:41:03.220 Image: 降级加载 · 4 张</div><div class="E">E 09:41:05.007 ListPage: Text overflow at item[3] (lg)</div></div></div>'+
       '<div class="sec srcwrap"><span class="src x" style="right:0;left:auto;top:14px">Xcode</span><h4>诊断报告</h4>'+
         '<div class="rep"><span class="lb">AppFreeze · THREAD_BLOCK_6S<small>entry · 今天 09:12</small></span><button class="btn" data-act="ana">'+ic('spark')+'分析</button></div>'+
@@ -1521,26 +1614,38 @@ function renderInsp(){
 }
 $('#itabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S.tab=b.dataset.t;renderInsp()});
 $('#ibody').addEventListener('click',function(e){
-  var t=e.target, d=byId[S.sel], b;
-  if((b=t.closest('[data-sw]'))){var k=b.dataset.sw; if(k==='dark'){targets().forEach(function(i){S.dark[i]=!S.dark[d.id]})} else S[k]=!S[k];
-    if(k==='kmc') toast(S.kmc?'键鼠穿越已开：鼠标移出屏幕边缘即进入平板':'键鼠穿越已关');
-    if(k==='slow') toast(S.slow?'动画放慢 10 倍':'动画恢复正常');
-    render();return}
-  if((b=t.closest('[data-scope]'))){S.scopeAll=b.dataset.scope==='1'; if(S.scopeAll&&S.mode!=='grid') setMode('grid'); render();return}
+  var t=e.target, d=byId[S.sel], b, cur=cf(d.id);
+  /* 检查器改动：写进作用范围内每台设备的 cfg，再整体重绘，屏幕一起刷新 */
+  var synced=function(what){render(); if(S.scopeAll&&scopeN()>1) toast(what+' · 已同步到 '+scopeN()+' 台')};
+  if((b=t.closest('[data-sw]'))){var k=b.dataset.sw;
+    if(k==='kmc'){S.kmc=!S.kmc;toast(S.kmc?'键鼠穿越已开：鼠标移出屏幕边缘即进入平板':'键鼠穿越已关');render();return}
+    var nv=!cur[k]; setCf(k,nv);
+    synced({dark:nv?'深色模式':'浅色模式',ov:nv?'断点与安全区叠层已开':'叠层已关',slow:nv?'动画放慢 10 倍':'动画恢复正常',bounds:nv?'布局边界已显示':'布局边界已隐藏',fps:nv?'FPS 叠层已开':'FPS 叠层已关'}[k]||k);return}
+  if((b=t.closest('[data-scope]'))){S.scopeAll=b.dataset.scope==='1'; render();return}
   if((b=t.closest('[data-c]'))){var c=b.dataset.c,v=b.dataset.v;
-    if(c==='font') targets().forEach(function(i){S.font[i]=v});
-    if(c==='fold') S.fold[d.id]=v;
-    if(c==='net') S.cond.net=v;
-    if(c==='loc'){S.cond.loc=S.cond.loc===v?null:v; if(v==='移动轨迹'&&S.cond.loc) toast('沿轨迹移动中：深圳湾 → 南山 · 12 km/h');}
-    if(c==='tri'){setTri(d.id,['单屏','双屏','三屏'].indexOf(v)+1);return}
+    if(c==='font'){setCf('font',v);synced('字号 '+v);return}
+    if(c==='fold'){var fs=formIds('fold');fs.forEach(function(i){S.fold[i]=v});render();toast('FoldStatus.'+v+(fs.length>1?' · '+fs.length+' 台折叠屏':''));return}
+    if(c==='tri'){var n=['单屏','双屏','三屏'].indexOf(v)+1,ts=formIds('tri');ts.forEach(function(i){S.tri[i]=n;byId[i].res=TRI[n][0];byId[i].bp=TRI[n][1]});render();toast('三折叠切到'+v+' · '+TRI[n][1]+(ts.length>1?' · '+ts.length+' 台':''));return}
+    if(c==='net'){setCf('net',v);synced('网络：'+v);return}
+    if(c==='loc'){var nl=cur.loc===v?null:v;setCf('loc',nl);synced(nl?'定位：'+nl:'已清除模拟定位'); if(nl==='移动轨迹') toast('沿轨迹移动中：深圳湾 → 南山 · 12 km/h');return}
     render();return}
-  if((b=t.closest('[data-g]'))){toast('已模拟手势：'+b.dataset.g);return}
+  if((b=t.closest('[data-g]'))){var g=b.dataset.g;
+    if(g==='侧滑返回') screenFx('','edge',1500);
+    screenFx(ic('hand')+'<span>'+g+'</span>','gest',1800);
+    if(g==='三指下滑截屏') targets().forEach(function(i){var f=$('.frame[data-id="'+i+'"] .flash');if(f){f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}});
+    toast('已模拟手势：'+g+(S.scopeAll&&scopeN()>1?' · '+scopeN()+' 台':''));return}
   if((b=t.closest('[data-flow]'))){toast('正在流转：'+d.name+' → '+b.dataset.flow+' · 已接上');return}
   if((b=t.closest('[data-ev]'))){var ev=b.dataset.ev;
-    if(ev==='call'){S.cond.call=!S.cond.call;render();return}
-    toast({mem:'已发送内存告警：onMemoryLevel(CRITICAL)',perm:'已模拟：用户拒绝了定位权限',low:'电量 5% · 省电模式',push:'已推送一条测试通知',link:'输入要打开的链接或服务卡片'}[ev]+(S.scopeAll?' · 全部 '+S.multi.length+' 台':''));return}
+    if(ev==='call'){setCf('call',!cur.call);synced(cur.call?'来电打断':'已挂断');return}
+    if(ev==='low'){setCf('low',!cur.low);synced(cur.low?'电量 5% · 省电模式':'电量恢复');return}
+    var FX1={mem:['<span class="dotx warn">'+sv(SVP.chip,16)+'</span><span><b>内存告警</b><small>onMemoryLevel(CRITICAL) · 已释放图片缓存</small></span>','warn'],
+      perm:['<b>定位权限已被拒绝</b><small>BitFun 会改用手动选择城市</small>','dlg'],
+      push:['<span class="dotx">'+sv(SVP.bell,16)+'</span><span><b>BitFun · 任务完成</b><small>一多检查已在 3 台设备上通过</small></span>',''],
+      link:['<span class="dotx">'+sv(SVP.link,16)+'</span><span><b>打开链接</b><small>deveco://openbitfun/session/42</small></span>','']}[ev];
+    screenFx(FX1[0],FX1[1]);
+    toast({mem:'已发送内存告警：onMemoryLevel(CRITICAL)',perm:'已模拟：用户拒绝了定位权限',push:'已推送一条测试通知',link:'已打开链接 deveco://openbitfun/session/42'}[ev]+(S.scopeAll&&scopeN()>1?' · 全部 '+scopeN()+' 台':''));return}
   if((b=t.closest('[data-act]'))){var a=b.dataset.act;
-    if(a==='resetc'){S.cond={net:'正常',loc:null,call:false};render();return}
+    if(a==='resetc'){targets().forEach(function(i){var x=cf(i);x.net='正常';x.loc=null;x.call=false;x.low=false;x.slow=false;x.bounds=false;x.fps=false});synced('场景已复原');return}
     if(a==='multi'){runMulti('一多检查并出修复');return}
     if(a==='connAgent'){agentFlow([['诊断：hdc server 8710 是旧版本，被另一个 IDE 拉起',35],['改用备用端口 8711 重建通道，不动别人的会话',75],['版本匹配 · 就绪',100]],function(){S.connFixed=true;byId.m70.st='run';render();toast('Mate 70 Pro 已就绪，没打断其他会话');});return}
     if(a==='connSelf'){$('#connSelf').hidden=false;return}
@@ -1556,7 +1661,9 @@ $('#ibody').addEventListener('click',function(e){
     if(a==='appmenu'){var r=b.getBoundingClientRect();e.stopPropagation();menu(r.left-120,r.bottom+4,[['启动','x'],['停止','x'],['卸载','x'],['hr'],['清除数据','x'],['下载应用数据','x']],function(){toast('完成')});return}
   }
 });
-function targets(){return S.scopeAll?S.multi.slice():[S.sel]}
+/* 语言下拉：同样写进作用范围内每台设备 */
+$('#ibody').addEventListener('change',function(e){var s=e.target.closest('[data-sel="lang"]');if(!s)return;setCf('lang',s.value);render();
+  toast({zh:'简体中文',en:'English',ar:'العربية · 镜像布局'}[s.value]+(S.scopeAll&&scopeN()>1?' · 已同步到 '+scopeN()+' 台':''))});
 function modal(html,cb){var m=$('#modal');$('#modalBox').innerHTML=html;m.classList.add('on');$('#modalBox').onclick=function(e){var b=e.target.closest('[data-m]');if(!b)return;m.classList.remove('on');cb&&cb(b.dataset.m)}}
 
 /* ---------- Agent ---------- */
@@ -1572,7 +1679,7 @@ function agentFlow(steps,done){
 function runMulti(q){
   S.multi=['m70e','x6e','mbp','xt','w5e']; if(byId.car.borrowed) S.multi.push('car');
   setMode('grid'); S.scopeAll=true; S.verdict={}; S.owners={};
-  if(/弱网/.test(q)){S.cond.net='弱网'}
+  if(/弱网/.test(q)){S.multi.forEach(function(i){cf(i).net='弱网'})}
   S.multi.forEach(function(i){S.owners[i]='Agent·一多检查'});
   render();
   var order=S.multi.slice(), k=0;
@@ -1591,7 +1698,7 @@ function runMulti(q){
       order.forEach(function(i){S.verdict[i]='run'}); render();
       setTimeout(function(){order.forEach(function(i){S.verdict[i]=i==='x6e'?'adapt':'pass'}); S.owners={}; render();
         $('#agentTxt').innerHTML='全部通过 · 热重载 0.8 s · 设备已交还给你'; $('#agentAct').innerHTML='<button class="btn" id="agentDone">完成</button>';
-        $('#agentDone').onclick=function(){FX.dissolve($('#capBtn'),function(){$('#agentbar').classList.remove('on','open');$('#capBtn').getAnimations().forEach(function(a){a.cancel()})});S.verdict={};S.cond.net='正常';S.scopeAll=false;render()};
+        $('#agentDone').onclick=function(){FX.dissolve($('#capBtn'),function(){$('#agentbar').classList.remove('on','open');$('#capBtn').getAnimations().forEach(function(a){a.cancel()})});S.verdict={};D.forEach(function(x){cf(x.id).net='正常'});render()};
       },1400);
     };
   })();
