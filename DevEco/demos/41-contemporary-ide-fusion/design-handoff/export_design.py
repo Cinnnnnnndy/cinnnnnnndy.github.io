@@ -16,10 +16,10 @@ WIDTH, HEIGHT, SCALE, PORT = 1920, 1080, 1, 9223
 # group, title, URL state, optional post-load interaction
 STEPS = [
     ("01 主流程 · 安全区修复到提交", "定位 SafeArea 问题", "?right=preview", ""),
-    ("01 主流程 · 安全区修复到提交", "查看代码 Diff", "?mode=full&right=preview&file=CartFooter.ets&edview=diff", ""),
+    ("01 主流程 · 安全区修复到提交", "查看代码 Diff", "?mode=full&right=chat&file=CartFooter.ets&edview=diff", ""),
     ("01 主流程 · 安全区修复到提交", "一键应用 SafeArea 修复", "?right=preview", "document.querySelector('[data-chat-act=fix-sa]').click()"),
-    ("01 主流程 · 安全区修复到提交", "版本守卫与意图操作", "?mode=full&right=preview&file=CartFooter.ets&modal=intention", ""),
-    ("01 主流程 · 安全区修复到提交", "查看 HiLog 历史日志", "?mode=full&right=preview&file=CartFooter.ets&drawer=hilog", ""),
+    ("01 主流程 · 安全区修复到提交", "版本守卫与意图操作", "?mode=full&right=chat&file=CartFooter.ets&modal=intention", ""),
+    ("01 主流程 · 安全区修复到提交", "查看 HiLog 历史日志", "?mode=full&right=chat&file=CartFooter.ets&drawer=hilog", ""),
     ("01 主流程 · 安全区修复到提交", "真机断点验收", "?mode=full&right=preview&file=CartFooter.ets&run=1", ""),
     ("01 主流程 · 安全区修复到提交", "性能泳道分析", "?mode=full&right=perf&file=CartFooter.ets", ""),
     ("01 主流程 · 安全区修复到提交", "验证与上架预检", "?mode=full&right=verify&file=CartFooter.ets", ""),
@@ -46,7 +46,7 @@ STEPS = [
     ("03 完整 IDE · 工程与调试", "Terminal 终端", "?mode=full&right=none&file=CartFooter.ets&drawer=term", ""),
     ("03 完整 IDE · 工程与调试", "C++ LLDB 调试", "?mode=full&right=none&file=audio_render.cpp&drawer=lldb", ""),
     ("03 完整 IDE · 工程与调试", "轨迹预览", "?mode=full&right=none&file=CartFooter.ets&drawer=trace", ""),
-    ("03 完整 IDE · 工程与调试", "SDK 版本锁内联提示", "?mode=full&right=preview&modal=inline", ""),
+    ("03 完整 IDE · 工程与调试", "SDK 版本锁内联提示", "?mode=full&right=none&modal=inline", ""),
     ("03 完整 IDE · 工程与调试", "Resource Manager 浮层", "?mode=full&right=preview&file=CartFooter.ets&plugin=1", ""),
     ("04 设备预览 · Previewer 与 Device Box", "设备与真机预览", "?right=preview", ""),
     ("04 设备预览 · Previewer 与 Device Box", "直板 Mate 70 Pro", "?right=preview&bp=sm", ""),

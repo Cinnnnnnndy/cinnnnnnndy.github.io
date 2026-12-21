@@ -453,9 +453,23 @@
   #ct-root[data-mode="light"] .ct-editor-quickbar { display: none !important; }
   #ct-root[data-mode="light"] .ct-sb-fullonly { display: none !important; }
   #ct-root[data-mode="full"] .ct-light-only { display: none !important; }
-  #ct-root[data-center="chat"] #editor-breadcrumb,
-  #ct-root[data-center="chat"] #editor-wrap { display: none !important; }
-  #ct-root[data-center="code"] #chat-canvas { display: none !important; }
+  #ct-root:not([data-center="code"]) #editor-breadcrumb,
+  #ct-root:not([data-center="code"]) #editor-wrap { display: none !important; }
+  #ct-root:not([data-center="chat"]) #chat-canvas:not(.ct-chat-canvas--docked) { display: none !important; }
+  .ct-right-pane--editor { flex: 1 1 auto !important; width: auto !important; min-width: 0 !important; min-height: 0; border: 0 !important; background: var(--surface-editor); }
+  .ct-right-pane--editor > .ct-pane-head { display: none !important; }
+  .ct-right-pane--editor .ct-right-body { min-height: 0; }
+  .ct-right-pane--chat { width: 400px !important; flex-basis: 400px !important; }
+  .ct-right-body--chat { display: flex; overflow: hidden !important; }
+  .ct-chat-canvas--docked { display: flex !important; width: 100%; height: 100%; min-width: 0; }
+  .ct-chat-canvas--docked .ct-chat-head { padding: 0 12px; }
+  .ct-chat-canvas--docked .ct-chat-head__title { overflow: hidden; text-overflow: ellipsis; }
+  .ct-chat-canvas--docked .ct-chat-scroll { padding: 12px; }
+  .ct-chat-canvas--docked .ct-chat-col { max-width: none; gap: 12px; }
+  .ct-chat-canvas--docked .de-unit-prose,
+  .ct-chat-canvas--docked .de-unit-user { overflow-wrap: anywhere; }
+  .ct-chat-canvas--docked .de-next-actions { flex-wrap: wrap; }
+  .ct-chat-canvas--docked .ct-composer-wrap { padding: 10px; }
 
   .ct-tree-bar {
     position: relative;
@@ -3641,6 +3655,75 @@
 .ct-root[data-theme="light"] .ct-chat-head::after,
 .ct-root[data-theme="light"] .ct-right-head::after,
 .ct-root[data-theme="light"] .ct-modal__head::after { opacity: .48; }
+/* 保留窗口级框架分隔，标题和卡片内部不再叠加细线。 */
+.ct-chat-head::after,
+.ct-right-head::after,
+.ct-modal__head::after { display: none; }
+.ct-ai-dock__head,
+.ct-card__head,
+.ct-plg-tabs,
+.ct-ag-statebar,
+.ct-db-insp-tabs { border-color: transparent; }
+.ct-titlebar { border-bottom-color: var(--line); }
+.ct-ai-dock,
+.ct-project-pane { border-right-color: var(--line); }
+.ct-right-pane:not(.ct-right-pane--editor),
+.ct-right-stripe { border-left-color: var(--line); }
+.ct-bottom-drawer,
+.ct-statusbar { border-top-color: var(--line); }
+/* 非 AI 工具作为中央 IDE 编辑器标签内容，而非沿用窄右栏。 */
+.ct-right-pane.ct-right-pane--editor {
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+}
+.ct-right-pane.ct-right-pane--chat {
+  width: 400px !important;
+  flex: 0 0 400px !important;
+}
+#ct-root[data-center="preview"] .ct-right-pane--editor .ct-right-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  grid-template-rows: auto auto auto minmax(0, 1fr);
+  overflow: hidden !important;
+}
+#ct-root[data-center="preview"] .ct-right-pane--editor #ct-db-sync-bar { grid-column: 1 / -1; grid-row: 1; }
+#ct-root[data-center="preview"] .ct-right-pane--editor .ct-rp-sec {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  padding: 10px 16px !important;
+}
+#ct-root[data-center="preview"] .ct-right-pane--editor .ct-dev-select { max-width: 520px; }
+#ct-root[data-center="preview"] .ct-right-pane--editor .ct-db-stage {
+  grid-column: 1;
+  grid-row: 3 / 5;
+  min-height: 0;
+}
+#ct-root[data-center="preview"] .ct-right-pane--editor .ct-db-insp-tabs {
+  grid-column: 2;
+  grid-row: 3;
+  margin: 12px 16px 8px;
+}
+#ct-root[data-center="preview"] .ct-right-pane--editor .ct-db-insp-body {
+  grid-column: 2;
+  grid-row: 4;
+  padding: 8px 16px 16px;
+  overflow: auto;
+}
+#ct-root[data-center="perf"] .ct-right-pane--editor .ct-right-body,
+#ct-root[data-center="verify"] .ct-right-pane--editor .ct-right-body {
+  padding: 18px 24px !important;
+  gap: 14px !important;
+}
+#ct-root[data-center="perf"] .ct-right-pane--editor .ct-rp-sec,
+#ct-root[data-center="verify"] .ct-right-pane--editor .ct-rp-sec {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 16px 18px !important;
+  border-radius: 8px;
+  background: var(--surface-card);
+}
 @keyframes ctDialogFlow {
   0% { background-position: 0 0, 0% 50%; }
   100% { background-position: 0 0, 220% 50%; }
@@ -4015,6 +4098,24 @@
               <button type="button" role="tab" class="de-tab__main" aria-selected="true">
                 <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-tool-windows-aiassistanttoolwindow"/></svg>
                 <span>DevEco Code</span>
+              </button>
+            </div>
+            <div class="de-tab ct-tab ct-tb-fullonly" data-file-tab="__preview__" data-selected="false">
+              <button type="button" role="tab" class="de-tab__main" aria-selected="false">
+                <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-inspector"/></svg>
+                <span>预览与真机</span>
+              </button>
+            </div>
+            <div class="de-tab ct-tab ct-tb-fullonly" data-file-tab="__perf__" data-selected="false">
+              <button type="button" role="tab" class="de-tab__main" aria-selected="false">
+                <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-toolwindow-profiler"/></svg>
+                <span>性能分析</span>
+              </button>
+            </div>
+            <div class="de-tab ct-tab ct-tb-fullonly" data-file-tab="__verify__" data-selected="false">
+              <button type="button" role="tab" class="de-tab__main" aria-selected="false">
+                <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-unit-test"/></svg>
+                <span>验证与上架</span>
               </button>
             </div>
             <div class="de-tab ct-tab" data-file-tab="CartFooter.ets">
@@ -4454,6 +4555,9 @@
   var rightPane = document.getElementById('right-pane');
   var rightTitle = document.getElementById('right-pane-title');
   var rightBody = document.getElementById('right-pane-body');
+  var chatCanvas = document.getElementById('chat-canvas');
+  var centerPane = document.querySelector('.ct-center');
+  var editorBreadcrumb = document.getElementById('editor-breadcrumb');
   var pluginDrawer = document.getElementById('plugin-drawer');
   var pluginTitle = document.getElementById('plugin-drawer-title');
   var pluginBody = document.getElementById('plugin-drawer-body');
@@ -5152,12 +5256,14 @@
   function syncCenterView() {
     root.setAttribute('data-center', state.activeCenter);
     var chatEl = document.getElementById('chat-canvas');
-    if (chatEl) chatEl.hidden = (state.activeCenter !== 'chat');
+    if (chatEl) chatEl.hidden = (state.activeCenter !== 'chat' && !chatEl.classList.contains('ct-chat-canvas--docked'));
+    if (rightPane.classList.contains('ct-right-pane--editor')) rightPane.hidden = (state.activeCenter !== state.activeRight);
     syncFileTabs();
   }
 
   function syncFileTabs() {
-    var activeTabKey = (state.activeCenter === 'chat') ? '__chat__' : state.activeFile;
+    var toolTabs = { preview: '__preview__', perf: '__perf__', verify: '__verify__' };
+    var activeTabKey = (state.activeCenter === 'chat') ? '__chat__' : (toolTabs[state.activeCenter] || state.activeFile);
     document.querySelectorAll('[data-file-tab]').forEach(function (t) {
       var on = t.getAttribute('data-file-tab') === activeTabKey;
       t.setAttribute('data-selected', on ? 'true' : 'false');
@@ -5777,14 +5883,15 @@
     }
     state.activeSessionId = existing.id;
     state.chatSubView = 'chat';
-    state.activeCenter = 'chat';
+    state.activeCenter = state.viewMode === 'full' ? 'code' : 'chat';
     if (state.viewMode === 'light') {
       state.leftPanelMode = 'chat';
       projectPane.hidden = true;
       if (aiDock) aiDock.hidden = false;
       syncLeftSwapBtns();
-    } else if (aiDock) {
-      aiDock.hidden = false;
+    } else {
+      state.activeRight = 'chat';
+      renderRight();
     }
     syncCenterView();
     renderDockFeed();
@@ -5799,12 +5906,15 @@
     sess.turns.push({ role: 'ctx', text: msg, patchType: patchType || null });
     sess.time = 'now';
     state.chatSubView = 'chat';
-    state.activeCenter = 'chat';
+    state.activeCenter = state.viewMode === 'full' ? 'code' : 'chat';
     if (state.viewMode === 'light') {
       state.leftPanelMode = 'chat';
       projectPane.hidden = true;
       if (aiDock) aiDock.hidden = false;
       syncLeftSwapBtns();
+    } else {
+      state.activeRight = 'chat';
+      renderRight();
     }
     syncCenterView();
     renderDockFeed();
@@ -5833,19 +5943,53 @@
   }
 
   /* ================= 右侧单槽位合并工具面板 ================= */
+  function restoreChatCanvas() {
+    if (!chatCanvas || !centerPane) return;
+    rightBody.classList.remove('ct-right-body--chat');
+    rightPane.classList.remove('ct-right-pane--chat');
+    chatCanvas.classList.remove('ct-chat-canvas--docked');
+    if (chatCanvas.parentElement !== centerPane) centerPane.insertBefore(chatCanvas, editorBreadcrumb);
+    syncCenterView();
+  }
+
+  function dockChatCanvas() {
+    rightTitle.textContent = 'DevEco Code';
+    rightPane.classList.add('ct-right-pane--chat');
+    rightBody.classList.add('ct-right-body--chat');
+    chatCanvas.classList.add('ct-chat-canvas--docked');
+    chatCanvas.hidden = false;
+    if (chatCanvas.parentElement !== rightBody) rightBody.replaceChildren(chatCanvas);
+    renderChatCanvas();
+  }
+
   function renderRight() {
-    if (state.activeRight === 'ai') {
-      if (aiDock) aiDock.hidden = false;
-      state.activeRight = 'preview';
+    if (state.activeRight === 'ai') state.activeRight = 'chat';
+    if (state.activeRight !== 'chat') restoreChatCanvas();
+    var editorTool = state.viewMode === 'full' && ['preview', 'perf', 'verify'].indexOf(state.activeRight) !== -1;
+    if (editorTool) {
+      rightPane.classList.add('ct-right-pane--editor');
+      centerPane.insertBefore(rightPane, drawerSplitter);
+      state.activeCenter = state.activeRight;
+    } else {
+      rightPane.classList.remove('ct-right-pane--editor');
+      centerPane.parentElement.insertBefore(rightPane, pluginDrawer);
     }
     document.querySelectorAll('[data-right-slot]').forEach(function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-right-slot') === state.activeRight ? 'true' : 'false');
     });
     if (!state.activeRight || state.activeRight === 'none') {
+      if (state.viewMode === 'full') state.activeCenter = 'code';
       rightPane.hidden = true;
+      syncCenterView();
       return;
     }
     rightPane.hidden = false;
+    if (state.activeRight === 'chat') {
+      dockChatCanvas();
+      syncCenterView();
+      return;
+    }
+    syncCenterView();
 
     if (state.activeRight === 'preview') {
       rightTitle.textContent = '预览与真机';
@@ -6400,6 +6544,10 @@
         state.chatSubView = 'chat';
         syncCenterView();
         renderDockFeed();
+      } else if (key === '__preview__' || key === '__perf__' || key === '__verify__') {
+        state.activeRight = key.slice(2, -2);
+        state.activeCenter = state.activeRight;
+        renderRight();
       } else {
         state.activeFile = key;
         state.activeCenter = 'code';
@@ -6447,7 +6595,9 @@
   document.querySelectorAll('[data-right-slot]').forEach(function (b) {
     b.addEventListener('click', function () {
       var slot = b.getAttribute('data-right-slot');
-      state.activeRight = (state.activeRight === slot) ? 'none' : slot;
+      var selected = state.activeRight === slot && (state.viewMode !== 'full' || state.activeCenter === slot);
+      state.activeRight = selected ? 'none' : slot;
+      if (!selected && state.viewMode === 'full') state.activeCenter = slot;
       renderRight();
     });
   });
@@ -6860,11 +7010,8 @@
   if (qs.get('ltool') === 'project') state.leftPanelMode = 'project';
   setViewMode(qs.get('mode') === 'full' ? 'full' : 'light', false);
   if (qs.get('run') === '1') setRunning(true);
-  if (qs.get('right')) {
-    state.activeRight = (qs.get('right') === 'ai') ? 'preview' : qs.get('right');
-    if (qs.get('right') === 'ai' && aiDock) aiDock.hidden = false;
-  }
-  if (qs.get('rview')) state.activeRight = (qs.get('rview') === 'ai') ? 'preview' : qs.get('rview');
+  if (qs.get('right')) state.activeRight = (qs.get('right') === 'ai') ? 'chat' : qs.get('right');
+  if (qs.get('rview')) state.activeRight = (qs.get('rview') === 'ai') ? 'chat' : qs.get('rview');
   if (qs.get('bp')) {
     var bpk = qs.get('bp');
     if (!state.devQueue) state.devQueue = ['sm', 'md', 'lg'];
@@ -6917,14 +7064,13 @@
     });
     if (btnLeftAi && aiDock) btnLeftAi.addEventListener('click', function () {
       if (state.viewMode === 'full') {
-        var opening = aiDock.hidden;
-        aiDock.hidden = !opening;
-        if (opening) projectPane.hidden = true;
-        else projectPane.hidden = false;
-        btnLeftAi.setAttribute('aria-pressed', opening ? 'true' : 'false');
-        document.querySelectorAll('[data-ct-ltool]').forEach(function (x) {
-          x.setAttribute('aria-pressed', (!projectPane.hidden && x.getAttribute('data-ct-ltool') === state.activeLeftTool) ? 'true' : 'false');
-        });
+        state.activeCenter = 'code';
+        state.activeRight = state.activeRight === 'chat' ? 'none' : 'chat';
+        aiDock.hidden = true;
+        projectPane.hidden = false;
+        btnLeftAi.setAttribute('aria-pressed', state.activeRight === 'chat' ? 'true' : 'false');
+        renderRight();
+        syncCenterView();
       } else {
         aiDock.hidden = !aiDock.hidden;
         btnLeftAi.setAttribute('aria-pressed', aiDock.hidden ? 'false' : 'true');
