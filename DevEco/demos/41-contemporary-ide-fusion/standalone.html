@@ -6660,7 +6660,7 @@ button.de-tree__row {
   .ct-tabs-list::-webkit-scrollbar { display: none; }
   .ct-tab {
     flex: 0 0 auto;
-    height: 40px !important;
+    height: 100% !important;
     border-radius: 0 !important;
     white-space: nowrap;
   }
@@ -8611,6 +8611,7 @@ button.de-tree__row {
   text-overflow: ellipsis;
 }
 .ct-ag-ico {
+  position: relative;
   width: 14px;
   height: 14px;
   flex: none;
@@ -8623,6 +8624,42 @@ button.de-tree__row {
 .ct-ag-ico--codex { color: #10A37F; }
 .ct-ag-ico--ds { color: #4D6BFE; }
 .ct-ag-ico--claude { color: #D97757; }
+#ct-root[data-theme="dark"] .ct-sess-row[aria-selected="true"] .ct-ag-ico--glm svg {
+  filter: brightness(1.85) saturate(0.85);
+}
+.ct-sess-row .de-nav__item { overflow: visible; }
+.ct-sess-row .de-nav__text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ct-ag-ico[data-model-tip]::after {
+  content: attr(data-model-tip);
+  position: absolute;
+  left: -4px;
+  bottom: calc(100% + 5px);
+  transform: translateY(2px);
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--surface-popup, #1e2024);
+  color: var(--text-primary, #f3f4f6);
+  border: 1px solid var(--border-control, rgba(255,255,255,0.12));
+  box-shadow: 0 4px 12px rgba(0,0,0,0.28);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9.5px;
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 80;
+  transition: opacity .12s ease, transform .12s ease;
+}
+#ct-root[data-theme="light"] .ct-ag-ico[data-model-tip]::after {
+  background: #1f2329;
+  color: #ffffff;
+  border-color: rgba(255,255,255,0.12);
+}
+.ct-ag-ico[data-model-tip]:hover::after,
+.ct-ag-ico[data-model-tip][data-tip-open="true"]::after {
+  opacity: 1;
+  transform: translateY(0);
+}
 .ct-run-ring {
   width: 9px;
   height: 9px;
@@ -9338,16 +9375,27 @@ button.de-tree__row {
 .ct-dock-add .de-svg-icon { width: 13px; height: 13px; }
 .ct-dock-sel {
   height: 22px;
+  line-height: 1;
   border-radius: 4px;
   border: 1px solid transparent;
-  background: transparent;
+  background-color: transparent;
   color: var(--text-secondary);
   font-size: 11px;
-  padding: 0 3px;
+  padding: 0 18px 0 6px;
   font-family: inherit;
+  box-sizing: border-box;
+  appearance: none;
+  -webkit-appearance: none;
   cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.5 4.5L6 8l3.5-3.5' stroke='%239ca3af' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 5px center;
+  background-size: 9px 9px;
 }
-.ct-dock-sel:hover { background: var(--surface-hover); color: var(--text-primary); }
+#ct-root[data-theme="light"] .ct-dock-sel {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.5 4.5L6 8l3.5-3.5' stroke='%23525866' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.ct-dock-sel:hover { background-color: var(--surface-hover); color: var(--text-primary); }
 .ct-dock-send {
   margin-left: auto;
   width: 24px;
@@ -9996,7 +10044,6 @@ button.de-tree__row {
       <aside class="ct-ai-dock" id="ct-ai-dock" aria-label="DevEco Code 对话树">
         <div class="ct-ai-dock__head">
           <span style="display:inline-flex;align-items:center;gap:5px;min-width:0">
-            <svg class="de-svg-icon" aria-hidden="true" style="width:14px;height:14px;color:var(--color-info);flex:none"><use href="#nu-general-tool-windows-aiassistanttoolwindow"/></svg>
             <span>DevEco Code</span>
           </span>
           <div style="display:inline-flex;align-items:center;gap:4px">
@@ -12131,7 +12178,7 @@ button.de-tree__row {
           return '<div class="ct-sess-row" role="treeitem" aria-selected="' + (active ? 'true' : 'false') + '">' +
             '<button type="button" class="de-nav__item" data-select-sess="' + escHtml(s.id) + '"' + (active ? ' aria-current="page"' : '') + ' title="' + escHtml(s.title) + '">' +
               stDot +
-              '<span class="ct-ag-ico ct-ag-ico--' + ag + '" title="模型：' + escHtml(s.model || 'glm-5.1') + '" aria-label="模型：' + escHtml(s.model || 'glm-5.1') + '">' + (agIcoSvg[ag] || agIcoSvg.glm) + '</span>' +
+              '<span class="ct-ag-ico ct-ag-ico--' + ag + '" data-model-tip="' + escHtml(s.model || 'glm-5.1') + '" title="模型：' + escHtml(s.model || 'glm-5.1') + '" aria-label="模型：' + escHtml(s.model || 'glm-5.1') + '">' + (agIcoSvg[ag] || agIcoSvg.glm) + '</span>' +
               '<span class="de-nav__text">' + escHtml(s.title) + '</span>' +
               '<span class="de-nav__meta">' + escHtml(s.time) + '</span>' +
             '</button>' +
