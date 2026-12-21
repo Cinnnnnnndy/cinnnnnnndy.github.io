@@ -342,9 +342,11 @@ window.DEVECO_CATALOG = {
           title: 'DevEco Next-Gen IDE · 五个视觉方向',
           subtitle: '四栏演进（Zenith · 极序 / Nature · 素境）· 双核双卡（Prism · 棱镜 / Aura · 光韵）· 沉浸浮岛（Immerse · 浸屿）',
           desc: 'Zenith · 极序与 Nature · 素境为演进态四栏，Prism · 棱镜与 Aura · 光韵为双核双卡，Immerse · 浸屿（星海破晓底）为单任务沉浸浮岛：左侧支持丰富 Session 管理及工程 Spec / Harness 治理中心（漂移同步、规则锁、4 环闭环、经验沉淀与规则保鲜、导出 AGENTS.md / MCP）；对话流融入 Subagent 并行协作与 Quick-Verify 四阶段证据；Code 态右轨瘦身为 3 槽验收画布，设备与验证升级为严格真实硬件比例点阵画布（Mate 70 Pro 404×869 / Mate X6 688×750 / Mate XT 980×686 vp），支持折痕避让带、半折悬停态、实况窗胶囊、安全区 12vp 标尺与真实跳出独立 Device Box；切入同窗 IDE 自动补回左侧 44px 6 槽功能栏。',
-          view: 'ready', date: '2026-12-19', href: 'demos/39-next-ide-task-island/standalone.html',
+          view: 'ready', date: '2026-12-21', href: 'demos/39-next-ide-task-island/standalone.html',
           links: [
             { label: 'V4 · Immerse · 浸屿', href: 'demos/39-next-ide-task-island/standalone.html' },
+            { label: '环境与输出摘要卡', href: 'demos/39-next-ide-task-island/standalone.html?session=s1&summary=1&noright=1' },
+            { label: '横向页签 + 多工具菜单', href: 'demos/39-next-ide-task-island/standalone.html?session=s1&pane=device&rtabmenu=1' },
             { label: 'V3 · Aura · 光韵', href: 'demos/37-next-ide-surface/standalone.html' },
             { label: 'V2 · Prism · 棱镜', href: 'demos/36-next-ide-cards/standalone.html' },
             { label: 'V1-Surface · Nature · 素境', href: 'demos/38-next-ide-harmony-surface/standalone.html' },
@@ -352,8 +354,8 @@ window.DEVECO_CATALOG = {
             { label: '五方向色阶与 9 视角规范', href: 'design-system/references/layout-responsive-rules.html' },
           ],
           tags: ['8.0', 'Immerse·浸屿', 'Aura·光韵', 'Prism·棱镜', 'Nature·素境', 'Zenith·极序'],
-          note: '默认打开「Immerse · 浸屿（星海破晓底）」。支持 [Code|IDE] 同窗切换、分级保活、受控双分屏与态势悬浮卡',
-          thumb: { type: 'image', src: 'site/thumbs/39-next-ide-task-island.jpg?v=20261221a' },
+          note: '默认打开「Immerse · 浸屿」。对话流固定 720px 居中、左栏极简轻筛选、右上「环境 + 输出」双区块摘要卡、右侧全横向 40px 页签栏 + 多工具新增菜单（收起态零竖轨）',
+          thumb: { type: 'image', src: 'site/thumbs/39-next-ide-task-island.jpg?v=20261221d' },
         },
         {
           title: 'DevEco 8.0 当代版（Win / Mac · NewUI 平滑融合）',

@@ -6431,6 +6431,386 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
 .nx-subpage .nx-hloop { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .nx-subpage .nx-hcard { font-size: 13px; }
 
+
+/* === NX_V20_HTABS_SUMMARY === */
+/* 1. 对话流内容固定宽度 720px 居中（对齐底部输入区），滚动条仍贴最右缘 */
+.nx-feed {
+  padding-inline: max(20px, calc((100% - 720px) / 2)) !important;
+}
+  .nx-center__head {
+  position: relative;
+  z-index: 60;
+  overflow: visible !important;
+  padding-inline: max(20px, calc((100% - 720px) / 2)) !important;
+}
+.nx-center__title-row { overflow: visible !important; }
+/* 左栏极简去重：隐藏四段 Tab 与重复黄色横幅，收拢至 Projects 右侧轻筛选图标 */
+.nx-side-filter, #nx-side-waiting-bar { display: none !important; }
+.nx-sessions-heading--flex {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  position: relative;
+  padding-right: 4px;
+}
+.nx-side-filter-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 0;
+  background: transparent;
+  color: var(--text-tertiary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.nx-side-filter-btn:hover,
+.nx-side-filter-btn[aria-expanded="true"],
+.nx-side-filter-btn.is-filtered {
+  background: color-mix(in srgb, var(--text-primary) 8%, transparent);
+  color: var(--text-primary);
+}
+.nx-side-filter-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 2px;
+  min-width: 128px;
+  padding: 4px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid var(--nx-line, rgb(15 23 42 / 10%));
+  box-shadow: 0 10px 28px rgb(15 23 42 / 14%);
+  z-index: 85;
+}
+.nx-side-filter-menu[hidden] { display: none !important; }
+.nx-side-filter-opt {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 8px;
+  border-radius: 6px;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: left;
+}
+.nx-side-filter-opt:hover { background: color-mix(in srgb, var(--text-primary) 6%, transparent); }
+.nx-side-filter-opt[aria-current="true"] { font-weight: 600; color: var(--color-info, #3b82f6); }
+[data-theme="dark"] .nx-side-filter-menu {
+  background: #22262f;
+  border-color: rgb(255 255 255 / 12%);
+}
+.nx-summary-sep {
+  height: 1px;
+  background: var(--nx-line, rgb(15 23 42 / 8%));
+  margin: 6px 8px;
+}
+.nx-summary-thumb--env { background: linear-gradient(135deg, #64748b, #334155); }
+.nx-summary-thumb--devlive { background: linear-gradient(135deg, #10b981, #059669); }
+.nx-summary-anchor {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* 2. 隐藏右侧竖轨，合并为单一 40px 横向页签栏（彻底零多余边框） */
+.nx-right-stripe {
+  display: none !important;
+}
+.nx-rtabs-bar {
+  flex: none;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px 0 6px;
+  border-bottom: 1px solid var(--nx-line, var(--line));
+  background: var(--nx-s1, var(--surface-sidebar));
+  position: relative;
+  z-index: 25;
+}
+.nx-rtabs-list {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nx-rtabs-list::-webkit-scrollbar { display: none; }
+.nx-rtab {
+  flex: none;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 9px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+.nx-rtab:hover {
+  background: color-mix(in srgb, var(--text-primary) 5%, transparent);
+  color: var(--text-primary);
+}
+.nx-rtab[aria-selected="true"] {
+  background: var(--surface-window, var(--surface-editor));
+  color: var(--text-primary);
+  border-color: var(--nx-line, var(--line));
+  box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
+  font-weight: 600;
+}
+.nx-rtab__kbd {
+  font-size: 10px;
+  color: var(--text-tertiary);
+  font-weight: 400;
+  margin-left: 1px;
+}
+.nx-rtab__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-error, #e5484d);
+  flex: none;
+}
+.nx-rtab__close {
+  width: 14px;
+  height: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  color: var(--text-tertiary);
+  font-size: 12px;
+  line-height: 1;
+  margin-left: 2px;
+}
+.nx-rtab__close:hover {
+  background: color-mix(in srgb, var(--text-primary) 12%, transparent);
+  color: var(--text-primary);
+}
+.nx-rtab-add-wrap {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+}
+.nx-rtab-icon-btn {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.nx-rtab-icon-btn:hover,
+.nx-rtab-icon-btn[aria-expanded="true"],
+.nx-rtab-icon-btn[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--text-primary) 8%, transparent);
+  color: var(--text-primary);
+}
+.nx-rtab-actions {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding-left: 6px;
+  border-left: 1px solid var(--nx-line, var(--line));
+}
+ .nx-rtab-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  left: auto;
+  min-width: 230px;
+  padding: 6px;
+  border-radius: 12px;
+  background: var(--surface-window, var(--surface-editor));
+  border: 1px solid var(--nx-line, var(--line));
+  box-shadow: 0 12px 32px rgb(15 23 42 / 14%), 0 2px 6px rgb(15 23 42 / 6%);
+  z-index: 90;
+}
+.nx-rtab-menu[hidden] { display: none !important; }
+.nx-rtab-menu__group {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  padding: 5px 8px 3px;
+}
+.nx-rtab-menu__sep {
+  height: 1px;
+  background: var(--nx-line, var(--line));
+  margin: 4px 6px;
+}
+.nx-rtab-menu__item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: left;
+}
+.nx-rtab-menu__item:hover {
+  background: color-mix(in srgb, var(--text-primary) 7%, transparent);
+}
+.nx-rtab-menu__badge {
+  margin-left: auto;
+  font-size: 10.5px;
+  color: var(--text-tertiary);
+}
+[data-theme="dark"] .nx-rtab-menu,
+[data-theme="dark"] .nx-summary-card {
+  background: #22262f;
+  border-color: rgb(255 255 255 / 12%);
+  box-shadow: 0 16px 40px rgb(0 0 0 / 48%), 0 2px 8px rgb(0 0 0 / 28%);
+}
+[data-theme="dark"] .nx-rtab[aria-selected="true"] {
+  background: #2a2f3a;
+  border-color: rgb(255 255 255 / 12%);
+}
+
+/* 3. 对话区右上角 Codex 风格「输出摘要卡片」 */
+.nx-center__title-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px;
+}
+.nx-summary-trigger {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 11.5px;
+  transition: background 120ms ease, color 120ms ease;
+}
+.nx-summary-trigger:hover,
+.nx-summary-trigger[aria-expanded="true"] {
+  background: color-mix(in srgb, var(--text-primary) 7%, transparent);
+  color: var(--text-primary);
+}
+.nx-summary-count {
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text-primary) 9%, transparent);
+  color: var(--text-secondary);
+  font-size: 10px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+   .nx-summary-card {
+  position: fixed;
+  top: 96px;
+  left: 600px;
+  width: 336px;
+  max-width: calc(100vw - 32px);
+  padding: 12px 10px 10px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid var(--nx-line, rgb(15 23 42 / 9%));
+  box-shadow: 0 14px 40px rgb(15 23 42 / 16%), 0 2px 8px rgb(15 23 42 / 6%);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.nx-summary-card[hidden] { display: none !important; }
+.nx-summary-card__head {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  padding: 0 8px 6px;
+}
+.nx-summary-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 8px;
+  border-radius: 10px;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 110ms ease;
+}
+.nx-summary-item:hover {
+  background: color-mix(in srgb, var(--text-primary) 5.5%, transparent);
+}
+.nx-summary-thumb {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+.nx-summary-thumb--code { background: linear-gradient(135deg, #5b5fe0, #3b82f6); }
+.nx-summary-thumb--device { background: linear-gradient(135deg, #e5484d, #f97316); }
+.nx-summary-thumb--perf { background: linear-gradient(135deg, #10b981, #0ea5e9); }
+.nx-summary-thumb--term { background: linear-gradient(135deg, #475569, #1e293b); }
+.nx-summary-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.nx-summary-type {
+  flex: none;
+  font-size: 11.5px;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+/* 合并后终端顶栏收简，保留复跑/清屏 */
+#pane-terminal .nx-pane__bar strong,
+#pane-terminal .nx-pane__bar .de-tag { font-size: 11.5px; }
+
 </style>
 </head>
 <body>
@@ -6569,7 +6949,18 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
         <span class="nx-side-waiting-bar__txt"><strong>待确认 (1)</strong> · Mate X6 底部遮挡</span>
       </button>
 
-      <div class="nx-sessions-heading">Projects</div>
+      <div class="nx-sessions-heading nx-sessions-heading--flex">
+        <span>Projects</span>
+        <button type="button" class="nx-side-filter-btn" id="btn-side-filter-pop" aria-expanded="false" aria-haspopup="menu" title="筛选会话状态" aria-label="筛选会话状态">
+          <svg class="de-svg-icon de-svg-icon--s" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="width:13px;height:13px"><path d="M2.5 4h11M4.5 8h7M6.5 12h3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>
+        </button>
+        <div class="nx-side-filter-menu" id="nx-side-filter-menu" role="menu" hidden>
+          <button type="button" class="nx-side-filter-opt" role="menuitem" data-sfilter-proxy="all" aria-current="true"><span>全部</span></button>
+          <button type="button" class="nx-side-filter-opt" role="menuitem" data-sfilter-proxy="running"><span>运行中</span></button>
+          <button type="button" class="nx-side-filter-opt" role="menuitem" data-sfilter-proxy="waiting"><span>待确认</span></button>
+          <button type="button" class="nx-side-filter-opt" role="menuitem" data-sfilter-proxy="starred"><span>收藏</span></button>
+        </div>
+      </div>
       <div class="nx-proj" data-project="healthy" data-active="true">
         <div class="nx-proj__row">
           <button type="button" class="nx-proj__chev" data-group-toggle="proj-healthy-list" aria-expanded="true" aria-label="折叠 Healthy_life"><span aria-hidden="true">⌄</span></button>
@@ -6690,6 +7081,47 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
       <div class="nx-center__head" id="center-head" hidden>
         <div class="nx-center__title-row">
           <span class="nx-center__title" id="center-session-title">购物车结算重构 · 批注与 UI 局部修改</span>
+          <div class="nx-summary-anchor">
+            <button type="button" class="nx-summary-trigger" id="btn-output-summary" aria-expanded="false" aria-controls="nx-output-summary-card" title="输出摘要">
+              <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-list"/></svg>
+              <span class="nx-summary-count">4</span>
+            </button>
+            <div class="nx-summary-card" id="nx-output-summary-card" role="region" aria-label="环境与输出摘要" hidden>
+          <div class="nx-summary-card__head">环境</div>
+          <button type="button" class="nx-summary-item" data-summary-action="harness-env">
+            <span class="nx-summary-thumb nx-summary-thumb--env"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true" style="width:14px;height:14px"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-folder"/></svg></span>
+            <span class="nx-summary-label">Healthy_life · ~/DevEco/Healthy_life</span>
+            <span class="nx-summary-type">API 22</span>
+          </button>
+          <button type="button" class="nx-summary-item" data-summary-pane="pane-device">
+            <span class="nx-summary-thumb nx-summary-thumb--devlive"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true" style="width:14px;height:14px"><use href="../../design-system/icons/sprite.svg#hm-工具栏-inspector"/></svg></span>
+            <span class="nx-summary-label">Mate X6 折叠屏 · wt/cart</span>
+            <span class="nx-summary-type">真机保活</span>
+          </button>
+          <div class="nx-summary-sep"></div>
+          <div class="nx-summary-card__head">输出</div>
+          <button type="button" class="nx-summary-item" data-summary-pane="pane-code">
+            <span class="nx-summary-thumb nx-summary-thumb--code"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true" style="width:14px;height:14px"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-folder"/></svg></span>
+            <span class="nx-summary-label">CartFooter.ets · 结算底栏重构</span>
+            <span class="nx-summary-type">代码 +4 -2</span>
+          </button>
+          <button type="button" class="nx-summary-item" data-summary-pane="pane-device">
+            <span class="nx-summary-thumb nx-summary-thumb--device"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true" style="width:14px;height:14px"><use href="../../design-system/icons/sprite.svg#hm-工具栏-inspector"/></svg></span>
+            <span class="nx-summary-label">Mate X6 折叠屏 · 12vp 遮挡验证</span>
+            <span class="nx-summary-type">真机验证</span>
+          </button>
+          <button type="button" class="nx-summary-item" data-summary-pane="pane-perf">
+            <span class="nx-summary-thumb nx-summary-thumb--perf"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true" style="width:14px;height:14px"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-file"/></svg></span>
+            <span class="nx-summary-label">冷启动 4 轨性能画像 · 760ms</span>
+            <span class="nx-summary-type">性能报告</span>
+          </button>
+          <button type="button" class="nx-summary-item" data-summary-pane="pane-terminal">
+            <span class="nx-summary-thumb nx-summary-thumb--term"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true" style="width:14px;height:14px"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-terminal"/></svg></span>
+            <span class="nx-summary-label">hvigor · 增量构建日志</span>
+            <span class="nx-summary-type">构建输出</span>
+          </button>
+            </div>
+          </div>
         </div>
         <div class="de-phase-bar" aria-label="开发旅程进度">
           <span class="de-phase-step" data-state="done">意图对齐</span>
@@ -6999,6 +7431,72 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
 <div class="nx-ide-subcard__body">
         <!-- 右侧融合画布（无冗余顶部 Tab，由最右侧 44px 垂直工具条直接切换 6 大视角） -->
         <section class="nx-right" id="right-panel" aria-label="右侧工作画布">
+      <div class="nx-rtabs-bar" id="nx-rtabs-bar" role="tablist" aria-label="右侧画布工具页签">
+        <div class="nx-rtabs-list" id="nx-rtabs-list"></div>
+        <div class="nx-rtab-add-wrap">
+          <button type="button" class="nx-rtab-icon-btn" id="btn-rtab-add" aria-expanded="false" aria-haspopup="menu" title="新增工具页签" aria-label="新增工具页签">
+            <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-add"/></svg>
+          </button>
+          <div class="nx-rtab-menu" id="nx-rtab-add-menu" role="menu" aria-label="选择工具类型" hidden>
+            <div class="nx-rtab-menu__group">运行与日志</div>
+            <button type="button" class="nx-rtab-menu__item" role="menuitem" data-rtab-add="pane-terminal">
+              <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-terminal"/></svg>
+              <span>终端 (hvigor · zsh)</span><span class="nx-rtab-menu__badge">⌘4</span>
+            </button>
+            <button type="button" class="nx-rtab-menu__item" role="menuitem" data-rtab-add="pane-logs">
+              <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-log"/></svg>
+              <span>构建与 HiLog 日志</span>
+            </button>
+            <div class="nx-rtab-menu__sep"></div>
+            <div class="nx-rtab-menu__group">分析与诊断</div>
+            <button type="button" class="nx-rtab-menu__item" role="menuitem" data-rtab-add="pane-perf">
+              <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-file"/></svg>
+              <span>性能泳道</span>
+            </button>
+            <button type="button" class="nx-rtab-menu__item" role="menuitem" data-rtab-add="pane-verify">
+              <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-inspector"/></svg>
+              <span>多设备验证</span>
+            </button>
+            <button type="button" class="nx-rtab-menu__item" role="menuitem" data-rtab-add="pane-problems">
+              <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-syntax-alarm"/></svg>
+              <span>问题诊断 Problems</span><span class="nx-rtab-menu__badge">3</span>
+            </button>
+            <button type="button" class="nx-rtab-menu__item" role="menuitem" data-rtab-add="pane-git">
+              <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-git"/></svg>
+              <span>Git 版本控制</span>
+            </button>
+            <div class="nx-rtab-menu__sep"></div>
+            <div class="nx-rtab-menu__group">产物与扩展</div>
+            <button type="button" class="nx-rtab-menu__item" role="menuitem" data-rtab-add="pane-artifacts">
+              <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-file"/></svg>
+              <span>文件与产物</span><span class="nx-rtab-menu__badge">⌘3</span>
+            </button>
+            <button type="button" class="nx-rtab-menu__item" role="menuitem" data-rtab-add="pane-services">
+              <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-folder"/></svg>
+              <span>服务与 TODO</span>
+            </button>
+            <button type="button" class="nx-rtab-menu__item" role="menuitem" data-rtab-add="pane-custom-ext">
+              <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-pin"/></svg>
+              <span>鸿蒙规范与埋点自检</span>
+            </button>
+            <button type="button" class="nx-rtab-menu__item" role="menuitem" id="btn-rtab-create-ext">
+              <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-ai填充"/></svg>
+              <span>+ 用 AI 生成自定义面板</span>
+            </button>
+          </div>
+        </div>
+        <div class="nx-rtab-actions">
+          <button type="button" class="nx-rtab-icon-btn" id="btn-rtab-split" aria-pressed="false" title="左右双分屏" aria-label="左右双分屏">
+            <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-layout"/></svg>
+          </button>
+          <button type="button" class="nx-rtab-icon-btn" id="btn-rtab-popout" title="双屏弹出独立 IDE" aria-label="双屏弹出独立 IDE">
+            <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-externallink"/></svg>
+          </button>
+          <button type="button" class="nx-rtab-icon-btn" id="btn-rtab-close" title="收起右侧画布" aria-label="收起右侧画布">
+            <svg class="de-svg-icon de-svg-icon--s" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.25 4.25l7.5 7.5m0-7.5l-7.5 7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
       <div class="nx-scope-bar" id="nx-scope-bar" hidden><span class="nx-scope-bar__left"><span class="nx-scope-dot" id="nx-scope-dot" data-scope="project"></span><span id="nx-scope-label">Healthy_life · 工程视图</span></span><span class="nx-scope-bar__right"><button type="button" class="nx-inline-btn" id="btn-jump-recommended" hidden>打开推荐视图</button><button type="button" class="nx-scope-policy-btn" id="btn-scope-policy-toggle" data-policy="scoped" hidden>分级保活</button></span></div>
       <div class="nx-devicebox-sync-bar" id="nx-devicebox-sync-bar" hidden>
         <span class="nx-devicebox-sync-bar__left">
@@ -8897,6 +9395,7 @@ cindy@deveco Healthy_life % </pre>
       rtoolBtns.forEach(function(b){ b.setAttribute('aria-pressed', 'false'); });
     }
     syncMoreButtonState();
+    if (typeof window.syncNxRightTabs === "function") window.syncNxRightTabs(lastRightPane, rightExpanded);
   }
 
   function switchRightTab(tabId, subView) {
@@ -13187,6 +13686,217 @@ cindy@deveco Healthy_life % </pre>
         }, 120);
       }
     } catch (e18s) {}
+  })();
+
+
+  /* === NX_V20_HTABS_SUMMARY_JS === */
+  (function initNxV20(){
+    var TAB_META = {
+      'pane-code': { label: '代码与变更', icon: 'hm-工具栏-ic-ide-folder', kbd: '⌘1', pinned: true },
+      'pane-device': { label: '设备与验证', icon: 'hm-工具栏-inspector', kbd: '⌘2', pinned: true, dot: true },
+      'pane-artifacts': { label: '产物与报告', icon: 'hm-ic-ide-file', kbd: '⌘3', pinned: true },
+      'pane-terminal': { label: '终端', icon: 'hm-工具栏-ic-ide-terminal', kbd: '⌘4', pinned: true },
+      'pane-logs': { label: 'HiLog 日志', icon: 'hm-工具栏-ic-ide-log' },
+      'pane-perf': { label: '性能泳道', icon: 'hm-ic-ide-file' },
+      'pane-verify': { label: '多设备验证', icon: 'hm-工具栏-inspector' },
+      'pane-problems': { label: 'Problems', icon: 'hm-工具栏-ic-ide-syntax-alarm' },
+      'pane-git': { label: 'Git', icon: 'hm-工具栏-ic-ide-git' },
+      'pane-services': { label: '服务与 TODO', icon: 'hm-工具栏-ic-ide-folder' },
+      'pane-custom-ext': { label: '规范自检', icon: 'hm-ic-ide-pin' }
+    };
+    var openTabs = ['pane-code', 'pane-device', 'pane-artifacts', 'pane-terminal'];
+    var listEl = document.getElementById('nx-rtabs-list');
+    var btnAdd = document.getElementById('btn-rtab-add');
+    var addMenu = document.getElementById('nx-rtab-add-menu');
+    var btnSplit = document.getElementById('btn-rtab-split');
+    var btnPop = document.getElementById('btn-rtab-popout');
+    var btnClose = document.getElementById('btn-rtab-close');
+    var origSplit = document.getElementById('btn-toggle-split');
+    var origPop = document.getElementById('btn-open-ide');
+    var origCreateExt = document.getElementById('btn-create-custom-ext');
+    var btnSum = document.getElementById('btn-output-summary');
+    var sumCard = document.getElementById('nx-output-summary-card');
+
+    function renderTabs(activeId) {
+      if (!listEl) return;
+      if (activeId && TAB_META[activeId] && openTabs.indexOf(activeId) === -1) {
+        openTabs.push(activeId);
+      }
+      listEl.innerHTML = openTabs.map(function(pid){
+        var m = TAB_META[pid] || { label: pid, icon: 'hm-ic-ide-file' };
+        var sel = (pid === activeId) ? 'true' : 'false';
+        return '<button type="button" class="nx-rtab" role="tab" data-htab="' + pid + '" aria-selected="' + sel + '">' +
+          '<svg class="de-svg-icon de-svg-icon--s" aria-hidden="true" style="width:13px;height:13px"><use href="../../design-system/icons/sprite.svg#' + m.icon + '"/></svg>' +
+          '<span>' + m.label + '</span>' +
+          (m.dot ? '<span class="nx-rtab__dot" aria-hidden="true"></span>' : '') +
+          (m.kbd ? '<span class="nx-rtab__kbd">' + m.kbd + '</span>' : '') +
+          (m.pinned ? '' : '<span class="nx-rtab__close" data-htab-close="' + pid + '" title="关闭页签">×</span>') +
+        '</button>';
+      }).join('');
+      if (btnSplit && origSplit) {
+        btnSplit.setAttribute('aria-pressed', origSplit.getAttribute('aria-pressed') || 'false');
+      }
+    }
+
+    window.syncNxRightTabs = function(paneId, isOpen) {
+      renderTabs(isOpen ? paneId : '');
+    };
+
+    if (listEl) listEl.addEventListener('click', function(e){
+      var closeEl = e.target.closest('[data-htab-close]');
+      if (closeEl) {
+        e.stopPropagation();
+        var cid = closeEl.getAttribute('data-htab-close');
+        openTabs = openTabs.filter(function(x){ return x !== cid; });
+        if (lastRightPane === cid) switchRightTab(openTabs[0] || 'pane-code');
+        else renderTabs(lastRightPane);
+        return;
+      }
+      var tab = e.target.closest('[data-htab]');
+      if (!tab) return;
+      switchRightTab(tab.getAttribute('data-htab'));
+    });
+
+    function setAddMenuOpen(open) {
+      if (!addMenu || !btnAdd) return;
+      addMenu.hidden = !open;
+      btnAdd.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    if (btnAdd && addMenu) {
+      btnAdd.addEventListener('click', function(e){
+        e.stopPropagation();
+        setAddMenuOpen(addMenu.hidden);
+      });
+      addMenu.addEventListener('click', function(e){
+        var item = e.target.closest('[data-rtab-add]');
+        if (item) {
+          var pid = item.getAttribute('data-rtab-add');
+          if (openTabs.indexOf(pid) === -1) openTabs.push(pid);
+          setAddMenuOpen(false);
+          switchRightTab(pid);
+          return;
+        }
+        if (e.target.closest('#btn-rtab-create-ext')) {
+          setAddMenuOpen(false);
+          if (origCreateExt) origCreateExt.click();
+          else switchRightTab('pane-custom-ext');
+        }
+      });
+    }
+
+    if (btnSplit && origSplit) btnSplit.addEventListener('click', function(){
+      origSplit.click();
+      btnSplit.setAttribute('aria-pressed', origSplit.getAttribute('aria-pressed') || 'false');
+    });
+    if (btnPop && origPop) btnPop.addEventListener('click', function(){ origPop.click(); });
+    if (btnClose) btnClose.addEventListener('click', function(){ setRightVisible(false); });
+
+    // Codex-style output summary card
+    var ideRootEl = document.getElementById('ide-root') || document.body;
+    if (sumCard && sumCard.parentNode !== ideRootEl) {
+      ideRootEl.appendChild(sumCard);
+    }
+    function positionSummaryCard() {
+      if (!sumCard || !btnSum) return;
+      var r = btnSum.getBoundingClientRect();
+      var cw = 336;
+      var left = Math.min(window.innerWidth - cw - 16, Math.max(16, r.right - cw));
+      sumCard.style.top = Math.round(r.bottom + 8) + 'px';
+      sumCard.style.left = Math.round(left) + 'px';
+    }
+    window.addEventListener('resize', function(){
+      if (sumCard && !sumCard.hidden) positionSummaryCard();
+    });
+    function setSummaryOpen(open) {
+      if (!sumCard || !btnSum) return;
+      if (open) positionSummaryCard();
+      sumCard.hidden = !open;
+      btnSum.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    if (btnSum && sumCard) {
+      btnSum.addEventListener('click', function(e){
+        e.stopPropagation();
+        setSummaryOpen(sumCard.hidden);
+      });
+      sumCard.addEventListener('click', function(e){
+        var act = e.target.closest('[data-summary-action]');
+        if (act && act.getAttribute('data-summary-action') === 'harness-env') {
+          setSummaryOpen(false);
+          if (typeof openSubpage === 'function') openSubpage('harness', 'env');
+          else { var hb = document.getElementById('btn-open-harness'); if (hb) hb.click(); }
+          return;
+        }
+        var it = e.target.closest('[data-summary-pane]');
+        if (!it) return;
+        var pid = it.getAttribute('data-summary-pane');
+        setSummaryOpen(false);
+        if (openTabs.indexOf(pid) === -1) openTabs.push(pid);
+        switchRightTab(pid);
+      });
+    }
+
+    var sfBtn = document.getElementById('btn-side-filter-pop');
+    var sfMenu = document.getElementById('nx-side-filter-menu');
+    function setSfOpen(open) {
+      if (!sfBtn || !sfMenu) return;
+      sfMenu.hidden = !open;
+      sfBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    if (sfBtn && sfMenu) {
+      sfBtn.addEventListener('click', function(e){
+        e.stopPropagation();
+        setSfOpen(sfMenu.hidden);
+      });
+      sfMenu.addEventListener('click', function(e){
+        var opt = e.target.closest('[data-sfilter-proxy]');
+        if (!opt) return;
+        var key = opt.getAttribute('data-sfilter-proxy');
+        var realBtn = document.querySelector('[data-sfilter="' + key + '"]');
+        if (realBtn) realBtn.click();
+        sfMenu.querySelectorAll('[data-sfilter-proxy]').forEach(function(o){
+          o.setAttribute('aria-current', o === opt ? 'true' : 'false');
+        });
+        sfBtn.classList.toggle('is-filtered', key !== 'all');
+        setSfOpen(false);
+      });
+      document.addEventListener('click', function(e){
+        if (!sfMenu.hidden && !e.target.closest('.nx-sessions-heading--flex')) setSfOpen(false);
+      });
+      document.addEventListener('keydown', function(e){
+        if (e.key === 'Escape') setSfOpen(false);
+      });
+    }
+
+    document.addEventListener('click', function(e){
+      if (addMenu && !addMenu.hidden && !e.target.closest('.nx-rtab-add-wrap')) setAddMenuOpen(false);
+      if (sumCard && !sumCard.hidden && !e.target.closest('#nx-output-summary-card') && !e.target.closest('#btn-output-summary')) setSummaryOpen(false);
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape') { setAddMenuOpen(false); setSummaryOpen(false); }
+      if ((e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey) {
+        var idx = ['1','2','3','4'].indexOf(e.key);
+        if (idx >= 0 && openTabs[idx]) {
+          var tag = (document.activeElement && document.activeElement.tagName) || '';
+          if (tag !== 'INPUT' && tag !== 'TEXTAREA') {
+            e.preventDefault();
+            switchRightTab(openTabs[idx]);
+          }
+        }
+      }
+    });
+
+    renderTabs(rightExpanded ? lastRightPane : '');
+
+    // Deep links for QA verification
+    try {
+      var q20 = new URLSearchParams(window.location.search);
+      if (q20.get('noright') === '1') setRightVisible(false);
+      if (q20.get('summary') === '1') setSummaryOpen(true);
+      if (q20.get('rtabmenu') === '1') {
+        if (!rightExpanded) switchRightTab('pane-device');
+        setAddMenuOpen(true);
+      }
+    } catch (e20) {}
   })();
 
 })();
