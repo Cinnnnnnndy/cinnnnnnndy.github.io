@@ -12481,13 +12481,19 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
 .nx-feed {
   padding-inline: max(20px, calc((100% - 720px) / 2)) !important;
 }
-   .nx-center__head {
+   #ide-root .nx-center__head,
+.nx-task-island .nx-center__head,
+.nx-center__head {
   position: relative;
   z-index: 60;
   overflow: visible !important;
   padding-left: 20px !important;
-  padding-right: 234px !important;
+  padding-right: 46px !important;
 }
+#ide-root .nx-center__title-row { padding-right: 0 !important; }
+#float-status-wrap { display: none !important; }
+#ide-root .nx-center-toggle-right { z-index: 70 !important; }
+.nx-summary-trigger:focus:not(:focus-visible) { outline: none; }
 .nx-center__title-row { overflow: visible !important; }
 /* 左栏极简去重：隐藏四段 Tab 与重复黄色横幅，收拢至 Projects 右侧轻筛选图标 */
 .nx-side-filter, #nx-side-waiting-bar { display: none !important; }
@@ -12732,11 +12738,15 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
   font-size: 10.5px;
   color: var(--text-tertiary);
 }
-[data-theme="dark"] .nx-rtab-menu,
-[data-theme="dark"] .nx-summary-card {
+[data-theme="dark"] .nx-rtab-menu {
   background: #22262f;
   border-color: rgb(255 255 255 / 12%);
-  box-shadow: 0 16px 40px rgb(0 0 0 / 48%), 0 2px 8px rgb(0 0 0 / 28%);
+  box-shadow: 0 12px 28px rgb(0 0 0 / 40%);
+}
+[data-theme="dark"] .nx-summary-card {
+  background: #22262f;
+  border-color: rgb(255 255 255 / 10%);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 28%);
 }
 [data-theme="dark"] .nx-rtab[aria-selected="true"] {
   background: #2a2f3a;
@@ -12794,7 +12804,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
   border-radius: 18px;
   background: #ffffff;
   border: 1px solid var(--nx-line, rgb(15 23 42 / 9%));
-  box-shadow: 0 14px 40px rgb(15 23 42 / 16%), 0 2px 8px rgb(15 23 42 / 6%);
+  box-shadow: 0 2px 10px rgb(15 23 42 / 5%), 0 1px 2px rgb(15 23 42 / 4%);
   z-index: 9999;
   display: flex;
   flex-direction: column;
