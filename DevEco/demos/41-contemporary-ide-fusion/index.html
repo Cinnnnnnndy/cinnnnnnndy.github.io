@@ -2301,6 +2301,148 @@
   font-size: 12.5px;
 }
 .ct-chat-review-card:last-child { border-bottom: 0; }
+
+/* === CT80_ORCA_HERDR_AGENTS_CSS === */
+.ct-chat-head__lead {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.ct-ag-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 24px;
+  padding: 0 8px 0 5px;
+  border-radius: 4px;
+  border: 1px solid var(--border-default, var(--line));
+  background: transparent;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ct-ag-back-btn:hover { background: var(--surface-hover, rgba(127,127,127,0.12)); }
+.ct-ag-dispatch {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-panel, rgba(127,127,127,0.06));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ct-ag-dispatch__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.ct-ag-input, .ct-ag-select {
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border-default, var(--line));
+  background: var(--surface-editor, var(--surface-base));
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 12px;
+}
+.ct-ag-input { flex: 1 1 200px; min-width: 150px; }
+.ct-ag-statebar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.ct-ag-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+.ct-ag-filter:hover { background: var(--surface-hover, rgba(127,127,127,0.1)); color: var(--text-primary); }
+.ct-ag-filter[aria-pressed="true"] {
+  border-color: var(--color-info, #3574f0);
+  background: color-mix(in srgb, var(--color-info, #3574f0) 14%, transparent);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+.ct-ag-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.ct-ag-row:last-child { border-bottom: 0; }
+.ct-ag-row__top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+}
+.ct-ag-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: none;
+}
+.ct-ag-dot--blocked { background: #e59835; }
+.ct-ag-dot--working { background: #59a869; }
+.ct-ag-dot--done { background: #3574f0; }
+.ct-ag-dot--idle { background: var(--text-tertiary, #7f8491); }
+.ct-ag-dot--paused { background: #9b72f2; }
+.ct-ag-wt {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--text-primary) 8%, transparent);
+  color: var(--text-primary);
+}
+.ct-ag-dev {
+  font-size: 10.5px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--color-info, #3574f0) 14%, transparent);
+  color: var(--color-info, #548af7);
+}
+.ct-ag-detail {
+  margin-top: 4px;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+.ct-ag-acts {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.ct-ag-note {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+@media (max-width: 760px) {
+  .ct-ag-row { grid-template-columns: 1fr; }
+  .ct-ag-acts { justify-content: flex-start; }
+}
 .ct-chat-canvas .de-file-link {
   border: 1px solid var(--border-banner-info);
   border-radius: 4px;
@@ -3009,6 +3151,13 @@
             </span>
             <span class="de-tag de-tag--warning" id="ct-dock-review-count" style="font-size:10px">2</span>
           </button>
+          <button type="button" class="ct-dock-more__item" id="btn-dock-agents">
+            <span class="ct-dock-more__item-left">
+              <svg class="de-svg-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="width:14px;height:14px"><rect x="2" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.3"/><rect x="9" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.3"/><rect x="5.5" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.3"/><path d="M4.5 7v1.2c0 .6.4 1 1 1M11.5 7v1.2c0 .6-.4 1-1 1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+              <span>多 Agent 调度</span>
+            </span>
+            <span class="de-tag de-tag--warning" id="ct-dock-agents-badge" style="font-size:10px">1 阻塞</span>
+          </button>
         </details>
         <div class="ct-tree-bar">
           <span class="ct-tree-bar__label">对话</span>
@@ -3525,6 +3674,15 @@
     aiMode: 'Build',
     chatContexts: ['@CartFooter.ets:31', 'API 22'],
     reviewResolved: { r1: false, r2: false },
+    agentFilter: 'all',
+    agentDispatchOpen: false,
+    agentWtSeq: 1,
+    agents: [
+      { id: 'ag-ui', name: 'UI-Layout-Agent', role: 'UI 适配', state: 'blocked', branch: 'wt/cart', device: 'Mate X6 展开态', summary: 'SafeArea 底部按钮遮挡 12vp，等待确认避让方案（expandSafeArea）' },
+      { id: 'ag-verify', name: 'Verify-Runner', role: '三形态验证', state: 'working', branch: 'wt/verify-3form', device: '三形态真机池', summary: '直板 Pass · 折叠 1 Fail · 双折叠跑测中 72%' },
+      { id: 'ag-perf', name: 'Perf-Profiler', role: '构建调优', state: 'working', branch: 'wt/perf', device: 'Mate 70 Pro', summary: '增量构建 4 轨性能画像采样中 · 预计 -3.8s' },
+      { id: 'ag-spec', name: 'Spec-Guard', role: '规范审计', state: 'done', branch: 'wt/spec-lock', device: '静态门禁', summary: '已校验 18 个页面，0 处废弃 API 违规，可合并回 main' }
+    ],
     diffAccepted: { cart: false, perm: false },
     breakpoints: { 'audio_render.cpp:18': true, 'CartFooter.ets:31': true },
     commitDiffFile: 'module.json5',
@@ -4205,6 +4363,23 @@
     var unresolved = (state.reviewResolved.r1 ? 0 : 1) + (state.reviewResolved.r2 ? 0 : 1);
     var cntEl = document.getElementById('ct-dock-review-count');
     if (cntEl) cntEl.textContent = String(unresolved);
+    var agBadge = document.getElementById('ct-dock-agents-badge');
+    if (agBadge && state.agents) {
+      var bCnt = state.agents.filter(function (a) { return a.state === 'blocked'; }).length;
+      var wCnt = state.agents.filter(function (a) { return a.state === 'working'; }).length;
+      if (bCnt > 0) {
+        agBadge.textContent = bCnt + ' 阻塞';
+        agBadge.className = 'de-tag de-tag--warning';
+        agBadge.hidden = false;
+      } else if (wCnt > 0) {
+        agBadge.textContent = wCnt + ' 运行';
+        agBadge.className = 'de-tag de-tag--brand';
+        agBadge.hidden = false;
+      } else {
+        agBadge.hidden = true;
+      }
+    }
+    if (cntEl) cntEl.textContent = String(unresolved);
 
     var filterBadge = document.getElementById('ct-filter-badge');
     var filterLabels = { all: '', running: '运行中', waiting: '待确认', starred: '收藏' };
@@ -4290,6 +4465,98 @@
   function renderChatCanvas() {
     var canvas = document.getElementById('chat-canvas');
     if (!canvas) return;
+
+    if (state.chatSubView === 'agents') {
+      var agList = state.agents || [];
+      var agCounts = { all: agList.length, blocked: 0, working: 0, done: 0, idle: 0 };
+      agList.forEach(function (a) {
+        if (a.state === 'blocked') agCounts.blocked++;
+        else if (a.state === 'working' || a.state === 'paused') agCounts.working++;
+        else if (a.state === 'done') agCounts.done++;
+        else agCounts.idle++;
+      });
+      var fOrder = [
+        ['all', '全部'],
+        ['blocked', '阻塞待审'],
+        ['working', '运行中'],
+        ['done', '待验收'],
+        ['idle', '已完成']
+      ];
+      var sLabel = { blocked: '阻塞待审', working: '运行中', done: '待验收', idle: '已完成', paused: '已暂停' };
+      var sTone = { blocked: 'de-tag--warning', working: 'de-tag--success', done: 'de-tag--brand', idle: '', paused: 'de-tag--brand' };
+      var filtered = agList.filter(function (a) {
+        if (state.agentFilter === 'all') return true;
+        if (state.agentFilter === 'working') return a.state === 'working' || a.state === 'paused';
+        return a.state === state.agentFilter;
+      });
+      var dispatchHtml = state.agentDispatchOpen
+        ? '<div class="ct-ag-dispatch">' +
+            '<div class="ct-ag-dispatch__row">' +
+              '<input type="text" class="ct-ag-input" id="ct-ag-task-input" placeholder="输入并行任务目标，例如：适配三折叠结算页间距" aria-label="新 Agent 任务">' +
+              '<select class="ct-ag-select" id="ct-ag-role-select" aria-label="角色"><option value="UI 适配">UI 适配</option><option value="三形态验证">三形态验证</option><option value="构建调优">构建调优</option><option value="规范审计">规范审计</option></select>' +
+              '<select class="ct-ag-select" id="ct-ag-dev-select" aria-label="设备"><option value="Mate X6 展开态">Mate X6 展开态</option><option value="三形态真机池">三形态真机池</option><option value="Mate 70 Pro">Mate 70 Pro</option><option value="静态门禁">静态门禁</option></select>' +
+            '</div>' +
+            '<div class="ct-ag-dispatch__row">' +
+              '<span class="ct-ag-wt">隔离分支：wt/task-' + state.agentWtSeq + '</span>' +
+              '<span style="font-size:11px;color:var(--text-tertiary)">后台常驻运行 · Worktree 物理隔离</span>' +
+              '<span style="flex:1"></span>' +
+              '<button type="button" class="ct-ed-chip" data-ag-act="cancel-dispatch">取消</button>' +
+              '<button type="button" class="de-button de-button--primary de-button--s" data-ag-act="submit-dispatch">派发</button>' +
+            '</div>' +
+          '</div>'
+        : '';
+        var rowsHtml = filtered.length
+        ? filtered.map(function (a) {
+            var acts = '';
+            if (a.state === 'blocked') {
+              acts = '<button type="button" class="de-button de-button--primary de-button--s" data-ag-act="locate" data-ag-id="' + escHtml(a.id) + '">定位源码</button>' +
+                '<button type="button" class="ct-ed-chip" data-ag-act="approve" data-ag-id="' + escHtml(a.id) + '">批准继续</button>';
+            } else if (a.state === 'working') {
+              acts = (a.id === 'ag-perf'
+                ? '<button type="button" class="ct-ed-chip" data-ag-act="perf" data-ag-id="' + escHtml(a.id) + '">构建与性能</button>'
+                : '<button type="button" class="ct-ed-chip" data-ag-act="verify" data-ag-id="' + escHtml(a.id) + '">多设备验证</button>') +
+                '<button type="button" class="ct-ed-chip" data-ag-act="toggle" data-ag-id="' + escHtml(a.id) + '">暂停</button>';
+            } else if (a.state === 'paused') {
+              acts = '<button type="button" class="ct-ed-chip" data-ag-act="toggle" data-ag-id="' + escHtml(a.id) + '">恢复</button>';
+            } else if (a.state === 'done') {
+              acts = '<button type="button" class="de-button de-button--primary de-button--s" data-ag-act="merge" data-ag-id="' + escHtml(a.id) + '">合并 Worktree</button>' +
+                '<button type="button" class="ct-ed-chip" data-ag-act="spec" data-ag-id="' + escHtml(a.id) + '">规则检查</button>';
+            } else {
+              acts = '<button type="button" class="ct-ed-chip" data-ag-act="spec" data-ag-id="' + escHtml(a.id) + '">规则检查</button>';
+            }
+            return '<div class="ct-ag-row">' +
+              '<div>' +
+                '<div class="ct-ag-row__top">' +
+                  '<span class="ct-ag-dot ct-ag-dot--' + escHtml(a.state) + '" aria-hidden="true"></span>' +
+                  '<strong>' + escHtml(a.name) + '</strong>' +
+                  '<span class="de-tag ' + (sTone[a.state] || '') + '" style="font-size:10px">' + (sLabel[a.state] || a.state) + '</span>' +
+                  '<span class="ct-ag-wt">' + escHtml(a.branch) + '</span>' +
+                  '<span class="ct-ag-dev">' + escHtml(a.device) + '</span>' +
+                '</div>' +
+                '<div class="ct-ag-detail">' + escHtml(a.summary) + '</div>' +
+              '</div>' +
+              '<div class="ct-ag-acts">' + acts + '</div>' +
+            '</div>';
+          }).join('')
+        : '<div style="padding:28px 0;text-align:center;font-size:12px;color:var(--text-tertiary)">当前状态下暂无 Agent 任务</div>';
+      canvas.innerHTML =
+        '<div class="ct-chat-head">' +
+          '<div class="ct-chat-head__lead">' +
+            '<button type="button" class="ct-ag-back-btn" data-chat-act="back-chat" aria-label="返回对话"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" aria-hidden="true"><path d="M9.5 3.5L5 8l4.5 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>返回对话</span></button>' +
+            '<span class="ct-chat-head__title">多 Agent 调度与 Worktree 管理</span>' +
+          '</div>' +
+          '<button type="button" class="de-button de-button--primary de-button--s" data-ag-act="open-dispatch">+ 新建并行 Agent</button>' +
+        '</div>' +
+        dispatchHtml +
+        '<div class="ct-ag-statebar" role="group" aria-label="Agent 状态筛选">' +
+          fOrder.map(function (p) {
+            return '<button type="button" class="ct-ag-filter" data-ag-filter="' + p[0] + '" aria-pressed="' + (state.agentFilter === p[0] ? 'true' : 'false') + '">' + p[1] + ' <span>' + agCounts[p[0]] + '</span></button>';
+          }).join('') +
+          '<span class="ct-ag-note">后台守护运行中 · 独立 Worktree 隔离</span>' +
+        '</div>' +
+        '<div class="ct-chat-scroll"><div class="ct-chat-col" style="max-width:860px">' + rowsHtml + '</div></div>';
+      return;
+    }
 
     if (state.chatSubView === 'review') {
       canvas.innerHTML =
@@ -5477,6 +5744,7 @@
     var btnSkills = document.getElementById('btn-dock-skills');
     var btnSpec = document.getElementById('btn-dock-spec');
     var btnReview = document.getElementById('btn-dock-review');
+    var btnAgents = document.getElementById('btn-dock-agents');
 
     if (btnCollapse && aiDock) btnCollapse.addEventListener('click', function () {
       aiDock.hidden = true;
@@ -5506,6 +5774,12 @@
     if (btnSpec) btnSpec.addEventListener('click', function () { openCtHarness('spec'); });
     if (btnReview) btnReview.addEventListener('click', function () {
       state.chatSubView = 'review';
+      state.activeCenter = 'chat';
+      syncCenterView();
+      renderDockFeed();
+    });
+    if (btnAgents) btnAgents.addEventListener('click', function () {
+      state.chatSubView = 'agents';
       state.activeCenter = 'chat';
       syncCenterView();
       renderDockFeed();
@@ -5634,6 +5908,85 @@
           toast('已挂载 @HiLog crash.log 上下文');
           return;
         }
+        var agFilterBtn = e.target.closest('[data-ag-filter]');
+        if (agFilterBtn) {
+          state.agentFilter = agFilterBtn.getAttribute('data-ag-filter') || 'all';
+          renderChatCanvas();
+          return;
+        }
+        var agActBtn = e.target.closest('[data-ag-act]');
+        if (agActBtn) {
+          var aa = agActBtn.getAttribute('data-ag-act');
+          var aid = agActBtn.getAttribute('data-ag-id');
+          var aitem = (state.agents || []).find(function (x) { return x.id === aid; });
+          if (aa === 'open-dispatch') {
+            state.agentDispatchOpen = !state.agentDispatchOpen;
+            renderChatCanvas();
+            var ti = document.getElementById('ct-ag-task-input');
+            if (ti) ti.focus();
+            return;
+          }
+          if (aa === 'cancel-dispatch') {
+            state.agentDispatchOpen = false;
+            renderChatCanvas();
+            return;
+          }
+          if (aa === 'submit-dispatch') {
+            var inpEl = document.getElementById('ct-ag-task-input');
+            var roleEl = document.getElementById('ct-ag-role-select');
+            var devEl = document.getElementById('ct-ag-dev-select');
+            var goal = (inpEl && inpEl.value.trim()) || '检查多形态安全区与折痕避让规则';
+            var role = (roleEl && roleEl.value) || 'UI 适配';
+            var dev = (devEl && devEl.value) || 'Mate X6 展开态';
+            var slug = role === 'UI 适配' ? 'ui' : (role === '三形态验证' ? 'verify' : (role === '构建调优' ? 'perf' : 'spec'));
+            var br = 'wt/' + slug + '-' + state.agentWtSeq++;
+            state.agents.unshift({
+              id: 'ag-custom-' + Date.now(),
+              name: 'Agent-' + slug.toUpperCase() + '-' + (state.agentWtSeq - 1),
+              role: role,
+              state: 'working',
+              branch: br,
+              device: dev,
+              summary: goal
+            });
+            state.agentDispatchOpen = false;
+            state.agentFilter = 'all';
+            renderDockFeed();
+            toast('已派发并行 Agent · ' + br + ' · ' + dev);
+            return;
+          }
+          if (!aitem) return;
+          if (aa === 'locate') {
+            state.activeFile = 'CartFooter.ets'; state.editorView = 'code'; state.activeCenter = 'code';
+            state.activeRight = 'preview';
+            syncCenterView(); renderEditor(); renderRight();
+            toast('已定位 CartFooter.ets 并展开真机预览');
+          } else if (aa === 'approve') {
+            aitem.state = 'working';
+            aitem.summary = '已批准避让方案，正在应用 expandSafeArea 并复跑校验';
+            renderDockFeed();
+            toast(aitem.name + ' 已批准并继续执行');
+          } else if (aa === 'verify') {
+            state.activeRight = 'verify'; renderRight();
+            toast('已展开右侧多设备验证');
+          } else if (aa === 'perf') {
+            state.activeDrawer = 'build'; renderDrawer();
+            state.activeRight = 'perf'; renderRight();
+            toast('已展开构建与性能视图');
+          } else if (aa === 'toggle') {
+            aitem.state = aitem.state === 'working' ? 'paused' : 'working';
+            renderDockFeed();
+            toast(aitem.name + (aitem.state === 'paused' ? ' 已暂停' : ' 已恢复执行'));
+          } else if (aa === 'merge') {
+            aitem.state = 'idle';
+            aitem.summary = 'Worktree ' + aitem.branch + ' 已安全合并回 main';
+            renderDockFeed();
+            toast('已合并 ' + aitem.branch + ' 回 main');
+          } else if (aa === 'spec') {
+            if (typeof openCtHarness === 'function') openCtHarness('spec');
+          }
+          return;
+        }
         var act = e.target.closest('[data-chat-act]');
         if (!act) return;
         var k = act.getAttribute('data-chat-act');
@@ -5687,6 +6040,15 @@
         startNewChatSession();
       }
     });
+    try {
+      var qAg = new URLSearchParams(window.location.search);
+      if (qAg.get('agents') === '1') {
+        state.chatSubView = 'agents';
+        state.activeCenter = 'chat';
+        syncCenterView();
+        renderDockFeed();
+      }
+    } catch (eAg) {}
   })();
 
 })();

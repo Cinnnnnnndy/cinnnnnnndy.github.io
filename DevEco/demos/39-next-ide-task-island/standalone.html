@@ -12962,6 +12962,226 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
 #ide-root .nx-rtab-actions { border-left: 0 !important; }
 #ide-root .nx-pane__bar { background: transparent !important; }
 #ide-root .nx-subpage__tabs { background: transparent !important; }
+
+/* === NX80_ORCA_HERDR_AGENTS_CSS === */
+.nx-ag-dispatch {
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--text-primary) 4%, var(--nx-s1, #ffffff));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.nx-ag-dispatch[hidden] { display: none !important; }
+.nx-ag-dispatch__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.nx-ag-dispatch__input {
+  flex: 1 1 240px;
+  min-width: 180px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 0;
+  background: var(--nx-s0, #f5f6fa);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 12.5px;
+  outline: none;
+}
+#ide-root[data-theme="dark"] .nx-ag-dispatch__input,
+#ide-root[data-theme="dark"] .nx-ag-dispatch__select {
+  background: #14171e;
+}
+.nx-ag-dispatch__select {
+  height: 32px;
+  padding: 0 9px;
+  border-radius: 8px;
+  border: 0;
+  background: var(--nx-s0, #f5f6fa);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.nx-ag-dispatch__wt {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  color: var(--text-secondary);
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--text-primary) 6%, transparent);
+}
+.nx-ag-statebar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid color-mix(in srgb, var(--text-primary) 7%, transparent);
+}
+.nx-ag-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+.nx-ag-filter:hover {
+  background: color-mix(in srgb, var(--text-primary) 6%, transparent);
+  color: var(--text-primary);
+}
+.nx-ag-filter[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--color-brand, #315efb) 14%, transparent);
+  color: var(--color-brand, #315efb);
+  font-weight: 600;
+}
+.nx-ag-filter__cnt {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.85;
+}
+.nx-ag-summary-note {
+  margin-left: auto;
+  font-size: 11.5px;
+  color: var(--text-tertiary);
+}
+.nx-ag-list {
+  display: flex;
+  flex-direction: column;
+}
+.nx-ag-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 14px 10px;
+  border-bottom: 1px solid color-mix(in srgb, var(--text-primary) 7%, transparent);
+  border-radius: 10px;
+  transition: background .14s ease;
+}
+.nx-ag-row:hover {
+  background: color-mix(in srgb, var(--text-primary) 3.5%, transparent);
+}
+.nx-ag-row:last-child { border-bottom: 0; }
+.nx-ag-row__main {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.nx-ag-row__top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.nx-ag-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+.nx-ag-dot--blocked { background: #d97706; box-shadow: 0 0 0 3px rgba(217,119,6,0.18); }
+.nx-ag-dot--working { background: #16a34a; box-shadow: 0 0 0 3px rgba(22,163,74,0.18); }
+.nx-ag-dot--done { background: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,0.16); }
+.nx-ag-dot--idle { background: var(--text-tertiary, #8c92a4); }
+.nx-ag-dot--paused { background: #7c3aed; }
+.nx-ag-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.nx-ag-state-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+.nx-ag-state-pill--blocked { background: rgba(217,119,6,0.14); color: #b45309; }
+.nx-ag-state-pill--working { background: rgba(22,163,74,0.14); color: #15803d; }
+.nx-ag-state-pill--done { background: rgba(37,99,235,0.13); color: #1d4ed8; }
+.nx-ag-state-pill--idle { background: color-mix(in srgb, var(--text-primary) 8%, transparent); color: var(--text-secondary); }
+.nx-ag-state-pill--paused { background: rgba(124,58,237,0.13); color: #6d28d9; }
+#ide-root[data-theme="dark"] .nx-ag-state-pill--blocked { color: #fbbf24; }
+#ide-root[data-theme="dark"] .nx-ag-state-pill--working { color: #4ade80; }
+#ide-root[data-theme="dark"] .nx-ag-state-pill--done { color: #60a5fa; }
+#ide-root[data-theme="dark"] .nx-ag-state-pill--paused { color: #c4b5fd; }
+.nx-ag-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+.nx-ag-wt {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--text-primary) 6%, transparent);
+  color: var(--text-primary);
+}
+.nx-ag-dev {
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--color-brand, #315efb) 10%, transparent);
+  color: var(--color-brand, #315efb);
+}
+.nx-ag-diff {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+}
+.nx-ag-diff .add { color: var(--color-success, #16a34a); margin-right: 4px; }
+.nx-ag-diff .del { color: var(--color-error, #dc2626); }
+.nx-ag-detail {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+.nx-ag-row__acts {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.nx-ag-empty {
+  padding: 36px 16px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-tertiary);
+}
+.nx-ag-legend {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid color-mix(in srgb, var(--text-primary) 6%, transparent);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 11.5px;
+  color: var(--text-tertiary);
+}
+@media (max-width: 820px) {
+  .nx-ag-row { grid-template-columns: 1fr; }
+  .nx-ag-row__acts { justify-content: flex-start; }
+}
 #ide-root .nx-subpage__body .nx-harness-card,
 #ide-root .nx-subpage__body .nx-auto-row {
   border: 0 !important;
@@ -13209,6 +13429,11 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
           <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-chat"/></svg>
           <span>新建对话</span>
           <kbd class="de-kbd nx-side-entry__kbd">⌘N</kbd>
+        </button>
+        <button type="button" class="nx-side-entry" id="btn-side-agents" title="多 Agent 调度与 Worktree 物理隔离管理">
+          <svg class="de-svg-icon de-svg-icon--s" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="width:14px;height:14px"><rect x="2" y="2" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.3"/><rect x="9" y="2" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.3"/><rect x="5.5" y="9" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.3"/><path d="M4.5 7v1.2c0 .6.4 1 1 1M11.5 7v1.2c0 .6-.4 1-1 1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          <span>多 Agent 调度</span>
+          <span class="nx-side-badge-warn" id="side-agents-badge">1</span>
         </button>
         <button type="button" class="nx-side-entry" id="btn-side-automations" title="后台定时与自动化 Loop 任务">
           <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-调优-ic-ide-time"/></svg>
@@ -13565,6 +13790,55 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
         </div>
       </div>
     </div>
+        </div></div>
+      </div>
+      <!-- 右侧整页视图：多 Agent 调度台（Orca Worktree 隔离 × Herdr 5 态路由） -->
+      <div class="nx-subpage" id="subpage-agents" hidden aria-label="多 Agent 调度台">
+        <div class="nx-subpage__head">
+          <div class="nx-subpage__title-lead">
+            <button type="button" class="nx-subpage-back-btn" data-subpage-back="1" aria-label="返回会话" title="返回会话"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><path d="M9.5 3.5L5 8l4.5 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>返回</span></button>
+            <div>
+              <h2 class="nx-subpage__title">多 Agent 调度台 <span class="de-tag de-tag--brand" id="nx-ag-head-badge">4 并行</span></h2>
+              <div class="nx-subpage__sub">Healthy_life · Worktree 物理隔离 · 后台常驻运行</div>
+            </div>
+          </div>
+          <div class="nx-subpage__actions">
+            <button type="button" class="de-button de-button--primary de-button--s" id="btn-agent-dispatch-toggle">+ 派发新 Agent</button>
+          </div>
+        </div>
+        <div class="nx-subpage__body"><div class="nx-subpage__inner">
+          <div class="nx-ag-dispatch" id="nx-agent-dispatch-bar" hidden>
+            <div class="nx-ag-dispatch__row">
+              <input type="text" class="nx-ag-dispatch__input" id="nx-ag-task-input" placeholder="输入并行任务目标，例如：适配三折叠展开态结算页间距" aria-label="新 Agent 任务描述">
+              <select class="nx-ag-dispatch__select" id="nx-ag-role-select" aria-label="Agent 角色">
+                <option value="UI 适配">UI 适配</option>
+                <option value="三形态验证">三形态验证</option>
+                <option value="构建调优">构建调优</option>
+                <option value="规范审计">规范审计</option>
+              </select>
+              <select class="nx-ag-dispatch__select" id="nx-ag-dev-select" aria-label="目标设备">
+                <option value="Mate X6 展开态">Mate X6 展开态</option>
+                <option value="三形态真机池">三形态真机池</option>
+                <option value="Mate 70 Pro">Mate 70 Pro</option>
+                <option value="静态门禁">静态门禁</option>
+              </select>
+            </div>
+            <div class="nx-ag-dispatch__row">
+              <span class="nx-ag-wt" id="nx-ag-wt-preview">隔离分支：wt/task-1</span>
+              <span style="font-size:11.5px;color:var(--text-tertiary)">自动创建独立 Git Worktree 并绑定专属设备，避免并发覆盖</span>
+              <span style="flex:1"></span>
+              <button type="button" class="de-button de-button--secondary de-button--s" id="btn-ag-dispatch-cancel">取消</button>
+              <button type="button" class="de-button de-button--primary de-button--s" id="btn-ag-dispatch-submit">派发</button>
+            </div>
+          </div>
+
+          <div class="nx-ag-statebar" id="nx-agent-state-bar" role="group" aria-label="Agent 生命周期状态筛选"></div>
+          <div class="nx-ag-list" id="nx-agent-list" aria-live="polite"></div>
+
+          <div class="nx-ag-legend">
+            <span>隔离机制：每个 Agent 运行在独立 <code>wt/*</code> Worktree，互不覆写文件</span>
+            <span>注意力路由：仅在「阻塞待审」与「待验收」时主动提醒，其余静默后台推进</span>
+          </div>
         </div></div>
       </div>
       <!-- 右侧整页视图：定时与自动化 -->
@@ -20316,8 +20590,10 @@ cindy@deveco Healthy_life % </pre>
     var centerMain = document.querySelector('.nx-center');
     var harnessPage = document.getElementById('center-harness-page');
     var autoPage = document.getElementById('center-automations-page');
+    var agentsPage = document.getElementById('subpage-agents');
     var btnRules = document.getElementById('btn-side-rules');
     var btnAuto = document.getElementById('btn-side-automations');
+    var btnAgents = document.getElementById('btn-side-agents');
     var btnNewSess = document.getElementById('btn-new-session');
     var configMask = document.getElementById('config-mask');
     var lastChatSessKey = 's1';
@@ -20326,8 +20602,10 @@ cindy@deveco Healthy_life % </pre>
       if (centerMain) centerMain.classList.remove('is-subpage');
       if (harnessPage) harnessPage.hidden = true;
       if (autoPage) autoPage.hidden = true;
+      if (agentsPage) agentsPage.hidden = true;
       if (btnRules) btnRules.removeAttribute('aria-current');
       if (btnAuto) btnAuto.removeAttribute('aria-current');
+      if (btnAgents) btnAgents.removeAttribute('aria-current');
     }
 
     function openSubpage(which, tab) {
@@ -20345,6 +20623,7 @@ cindy@deveco Healthy_life % </pre>
       if (typeof setRightVisible === 'function') setRightVisible(false);
       if (harnessPage) harnessPage.hidden = (which !== 'harness');
       if (autoPage) autoPage.hidden = (which !== 'automations');
+      if (agentsPage) agentsPage.hidden = (which !== 'agents');
       if (btnRules) {
         if (which === 'harness') btnRules.setAttribute('aria-current', 'page');
         else btnRules.removeAttribute('aria-current');
@@ -20353,11 +20632,19 @@ cindy@deveco Healthy_life % </pre>
         if (which === 'automations') btnAuto.setAttribute('aria-current', 'page');
         else btnAuto.removeAttribute('aria-current');
       }
+      if (btnAgents) {
+        if (which === 'agents') btnAgents.setAttribute('aria-current', 'page');
+        else btnAgents.removeAttribute('aria-current');
+      }
       if (which === 'harness' && typeof window.nxSwitchHarnessTab === 'function') {
         window.nxSwitchHarnessTab(tab || 'spec');
       }
+      if (which === 'agents' && typeof window.nxRenderAgentsConsole === 'function') {
+        window.nxRenderAgentsConsole();
+      }
       if (statusCrumb) {
-        statusCrumb.innerHTML = currentProjectName() + ' › <strong>' + (which === 'harness' ? 'Spec 与 Harness' : '定时与自动化') + '</strong>';
+        var pageTitle = which === 'harness' ? 'Spec 与 Harness' : (which === 'agents' ? '多 Agent 调度台' : '定时与自动化');
+        statusCrumb.innerHTML = currentProjectName() + ' › <strong>' + pageTitle + '</strong>';
       }
     }
 
@@ -20377,6 +20664,7 @@ cindy@deveco Healthy_life % </pre>
     };
     window.nxOpenHarnessPage = function(tab) { openSubpage('harness', tab || 'spec'); };
     window.nxOpenAutomationsPage = function() { openSubpage('automations'); };
+    window.nxOpenAgentsPage = function() { openSubpage('agents'); };
     // Override modal opener so every existing caller routes to the right-side in-workspace page
     window.openHarnessModal = function(tab) { openSubpage('harness', tab || 'spec'); };
 
@@ -20391,6 +20679,9 @@ cindy@deveco Healthy_life % </pre>
       btnAuto.parentNode.replaceChild(clonedAuto, btnAuto);
       btnAuto = clonedAuto;
       btnAuto.addEventListener('click', function(){ openSubpage('automations'); });
+    }
+    if (btnAgents) {
+      btnAgents.addEventListener('click', function(){ openSubpage('agents'); });
     }
     document.querySelectorAll('[data-subpage-back]').forEach(function(b){
       b.addEventListener('click', returnToChat);
@@ -20849,7 +21140,296 @@ cindy@deveco Healthy_life % </pre>
         if (!rightExpanded) switchRightTab('pane-device');
         setAddMenuOpen(true);
       }
+      if (q20.get('agents') === '1' && typeof window.nxOpenAgentsPage === 'function') {
+        window.nxOpenAgentsPage();
+      }
     } catch (e20) {}
+  })();
+
+  /* === NX80_ORCA_HERDR_AGENTS_JS === */
+  (function initNxAgentsConsole() {
+    var agents = [
+      {
+        id: 'ag-ui',
+        name: 'UI-Layout-Agent',
+        role: 'UI 适配',
+        state: 'blocked',
+        branch: 'wt/cart',
+        device: 'Mate X6 展开态',
+        add: 24,
+        del: 8,
+        summary: 'SafeArea 底部按钮遮挡 12vp，等待确认避让方案（expandSafeArea）',
+        session: 's1'
+      },
+      {
+        id: 'ag-verify',
+        name: 'Verify-Runner',
+        role: '三形态验证',
+        state: 'working',
+        branch: 'wt/verify-3form',
+        device: '三形态真机池',
+        add: 0,
+        del: 0,
+        summary: '直板 Pass · 折叠 1 Fail · 双折叠跑测中 72%',
+        session: 's3'
+      },
+      {
+        id: 'ag-perf',
+        name: 'Perf-Profiler',
+        role: '构建调优',
+        state: 'working',
+        branch: 'wt/perf',
+        device: 'Mate 70 Pro',
+        add: 6,
+        del: 3,
+        summary: '增量构建 4 轨性能画像采样中 · 预计 -3.8s',
+        session: 's2'
+      },
+      {
+        id: 'ag-spec',
+        name: 'Spec-Guard',
+        role: '规范审计',
+        state: 'done',
+        branch: 'wt/spec-lock',
+        device: '静态门禁',
+        add: 12,
+        del: 12,
+        summary: '已校验 18 个页面，0 处废弃 API 违规，可合并回 main',
+        session: 's4'
+      }
+    ];
+    var stateFilter = 'all';
+    var nextWtSeq = 1;
+
+    var stateMeta = {
+      all: { label: '全部' },
+      blocked: { label: '阻塞待审' },
+      working: { label: '运行中' },
+      done: { label: '待验收' },
+      idle: { label: '已完成' }
+    };
+    var stateLabels = {
+      blocked: '阻塞待审',
+      working: '运行中',
+      done: '待验收',
+      idle: '已完成',
+      paused: '已暂停'
+    };
+
+    var listEl = document.getElementById('nx-agent-list');
+    var barEl = document.getElementById('nx-agent-state-bar');
+    var sideBadge = document.getElementById('side-agents-badge');
+    var headBadge = document.getElementById('nx-ag-head-badge');
+    var dispatchBar = document.getElementById('nx-agent-dispatch-bar');
+    var btnToggleDispatch = document.getElementById('btn-agent-dispatch-toggle');
+    var btnCancelDispatch = document.getElementById('btn-ag-dispatch-cancel');
+    var btnSubmitDispatch = document.getElementById('btn-ag-dispatch-submit');
+    var taskInput = document.getElementById('nx-ag-task-input');
+    var roleSelect = document.getElementById('nx-ag-role-select');
+    var devSelect = document.getElementById('nx-ag-dev-select');
+    var wtPreview = document.getElementById('nx-ag-wt-preview');
+
+    function esc(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function countsByState() {
+      var c = { all: agents.length, blocked: 0, working: 0, done: 0, idle: 0 };
+      agents.forEach(function(a) {
+        if (a.state === 'blocked') c.blocked++;
+        else if (a.state === 'working' || a.state === 'paused') c.working++;
+        else if (a.state === 'done') c.done++;
+        else c.idle++;
+      });
+      return c;
+    }
+
+    function syncBadges() {
+      var c = countsByState();
+      if (sideBadge) {
+        if (c.blocked > 0) {
+          sideBadge.textContent = String(c.blocked);
+          sideBadge.hidden = false;
+        } else {
+          sideBadge.hidden = true;
+        }
+      }
+      if (headBadge) {
+        headBadge.textContent = c.working + c.blocked + ' 活跃';
+      }
+    }
+
+    function jumpToRight(sessKey, paneId, subView) {
+      if (typeof loadSession === 'function') loadSession(sessKey || 's1');
+      if (typeof setRightVisible === 'function') setRightVisible(true, paneId, subView);
+      else if (typeof switchRightTab === 'function') switchRightTab(paneId, subView);
+      if (paneId === 'pane-device') {
+        setTimeout(function() {
+          if (window.HMDevice && typeof window.HMDevice.refreshAll === 'function') {
+            window.HMDevice.refreshAll();
+          }
+        }, 80);
+      }
+    }
+
+    function renderAgents() {
+      if (!listEl || !barEl) return;
+      syncBadges();
+      var c = countsByState();
+      var filterOrder = ['all', 'blocked', 'working', 'done', 'idle'];
+      barEl.innerHTML = filterOrder.map(function(k) {
+        return '<button type="button" class="nx-ag-filter" data-ag-filter="' + k + '" aria-pressed="' + (stateFilter === k ? 'true' : 'false') + '">' +
+          '<span>' + stateMeta[k].label + '</span>' +
+          '<span class="nx-ag-filter__cnt">' + c[k] + '</span>' +
+          '</button>';
+      }).join('') +
+      '<span class="nx-ag-summary-note">' + (c.blocked > 0 ? c.blocked + ' 项阻塞待确认 · 其余静默推进' : '无阻塞项 · 后台稳定推进') + '</span>';
+
+      var filtered = agents.filter(function(a) {
+        if (stateFilter === 'all') return true;
+        if (stateFilter === 'working') return a.state === 'working' || a.state === 'paused';
+        return a.state === stateFilter;
+      });
+
+      if (!filtered.length) {
+        listEl.innerHTML = '<div class="nx-ag-empty">当前状态下暂无 Agent 任务</div>';
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(function(a) {
+        var diffHtml = (a.add || a.del)
+          ? '<span class="nx-ag-diff"><span class="add">+' + a.add + '</span><span class="del">-' + a.del + '</span></span>'
+          : '';
+        var acts = '';
+        if (a.state === 'blocked') {
+          acts = '<button type="button" class="de-button de-button--primary de-button--s" data-ag-act="inspect" data-ag-id="' + esc(a.id) + '">直达现场</button>' +
+            '<button type="button" class="de-button de-button--secondary de-button--s" data-ag-act="diff" data-ag-id="' + esc(a.id) + '">审阅 Diff</button>' +
+            '<button type="button" class="de-button de-button--secondary de-button--s" data-ag-act="approve" data-ag-id="' + esc(a.id) + '">批准继续</button>';
+        } else if (a.state === 'working') {
+          var targetBtn = a.id === 'ag-perf' ? '性能泳道' : '查看轨迹';
+          var targetAct = a.id === 'ag-perf' ? 'perf' : 'trace';
+          acts = '<button type="button" class="de-button de-button--secondary de-button--s" data-ag-act="' + targetAct + '" data-ag-id="' + esc(a.id) + '">' + targetBtn + '</button>' +
+            '<button type="button" class="de-button de-button--secondary de-button--s" data-ag-act="toggle" data-ag-id="' + esc(a.id) + '">暂停</button>';
+        } else if (a.state === 'paused') {
+          acts = '<button type="button" class="de-button de-button--secondary de-button--s" data-ag-act="toggle" data-ag-id="' + esc(a.id) + '">恢复</button>';
+        } else if (a.state === 'done') {
+          acts = '<button type="button" class="de-button de-button--primary de-button--s" data-ag-act="merge" data-ag-id="' + esc(a.id) + '">合并 Worktree</button>' +
+            '<button type="button" class="de-button de-button--secondary de-button--s" data-ag-act="report" data-ag-id="' + esc(a.id) + '">查看报告</button>';
+        } else {
+          acts = '<button type="button" class="de-button de-button--secondary de-button--s" data-ag-act="report" data-ag-id="' + esc(a.id) + '">查看归档</button>';
+        }
+        return '<div class="nx-ag-row" data-ag-row="' + esc(a.id) + '">' +
+          '<div class="nx-ag-row__main">' +
+            '<div class="nx-ag-row__top">' +
+              '<span class="nx-ag-dot nx-ag-dot--' + esc(a.state) + '" aria-hidden="true"></span>' +
+              '<span class="nx-ag-name">' + esc(a.name) + '</span>' +
+              '<span class="nx-ag-state-pill nx-ag-state-pill--' + esc(a.state) + '">' + (stateLabels[a.state] || a.state) + '</span>' +
+              '<span class="nx-ag-wt">' + esc(a.branch) + '</span>' +
+              '<span class="nx-ag-dev">' + esc(a.device) + '</span>' +
+              diffHtml +
+            '</div>' +
+            '<div class="nx-ag-detail">' + esc(a.summary) + '</div>' +
+          '</div>' +
+          '<div class="nx-ag-row__acts">' + acts + '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    if (barEl) {
+      barEl.addEventListener('click', function(e) {
+        var b = e.target.closest('[data-ag-filter]');
+        if (!b) return;
+        stateFilter = b.getAttribute('data-ag-filter') || 'all';
+        renderAgents();
+      });
+    }
+
+    if (listEl) {
+      listEl.addEventListener('click', function(e) {
+        var btn = e.target.closest('[data-ag-act]');
+        if (!btn) return;
+        var act = btn.getAttribute('data-ag-act');
+        var id = btn.getAttribute('data-ag-id');
+        var item = agents.find(function(x) { return x.id === id; });
+        if (!item) return;
+        if (act === 'inspect') {
+          jumpToRight(item.session || 's1', 'pane-device', 'inspector');
+        } else if (act === 'diff') {
+          jumpToRight(item.session || 's1', 'pane-diff');
+        } else if (act === 'trace') {
+          jumpToRight(item.session || 's3', 'pane-subagent');
+        } else if (act === 'perf') {
+          jumpToRight(item.session || 's2', 'pane-perf');
+        } else if (act === 'report') {
+          jumpToRight(item.session || 's4', 'pane-artifacts');
+        } else if (act === 'approve') {
+          item.state = 'working';
+          item.summary = '已批准避让方案，正在应用 expandSafeArea 并复跑真机校验';
+          renderAgents();
+          if (typeof showToast === 'function') showToast(item.name + ' 已批准并恢复执行');
+        } else if (act === 'toggle') {
+          if (item.state === 'working') {
+            item.state = 'paused';
+            if (typeof showToast === 'function') showToast(item.name + ' 已暂停');
+          } else {
+            item.state = 'working';
+            if (typeof showToast === 'function') showToast(item.name + ' 已恢复执行');
+          }
+          renderAgents();
+        } else if (act === 'merge') {
+          item.state = 'idle';
+          item.summary = 'Worktree ' + item.branch + ' 已安全合并回 main，临时工作树已清理';
+          renderAgents();
+          if (typeof showToast === 'function') showToast('已合并 ' + item.branch + ' 回 main');
+        }
+      });
+    }
+
+    function updateWtPreview() {
+      if (wtPreview) wtPreview.textContent = '隔离分支：wt/task-' + nextWtSeq;
+    }
+
+    if (btnToggleDispatch && dispatchBar) {
+      btnToggleDispatch.addEventListener('click', function() {
+        dispatchBar.hidden = !dispatchBar.hidden;
+        updateWtPreview();
+        if (!dispatchBar.hidden && taskInput) taskInput.focus();
+      });
+    }
+    if (btnCancelDispatch && dispatchBar) {
+      btnCancelDispatch.addEventListener('click', function() {
+        dispatchBar.hidden = true;
+      });
+    }
+    if (btnSubmitDispatch && dispatchBar) {
+      btnSubmitDispatch.addEventListener('click', function() {
+        var goal = (taskInput && taskInput.value.trim()) || '检查多形态布局约束与安全区避让';
+        var role = (roleSelect && roleSelect.value) || 'UI 适配';
+        var dev = (devSelect && devSelect.value) || 'Mate X6 展开态';
+        var slug = role === 'UI 适配' ? 'ui' : (role === '三形态验证' ? 'verify' : (role === '构建调优' ? 'perf' : 'spec'));
+        var branch = 'wt/' + slug + '-' + nextWtSeq++;
+        agents.unshift({
+          id: 'ag-custom-' + Date.now(),
+          name: 'Agent-' + slug.toUpperCase() + '-' + (nextWtSeq - 1),
+          role: role,
+          state: 'working',
+          branch: branch,
+          device: dev,
+          add: 0,
+          del: 0,
+          summary: goal,
+          session: 's1'
+        });
+        if (taskInput) taskInput.value = '';
+        dispatchBar.hidden = true;
+        stateFilter = 'all';
+        renderAgents();
+        if (typeof showToast === 'function') showToast('已派发新 Agent · ' + branch + ' · ' + dev);
+      });
+    }
+
+    window.nxRenderAgentsConsole = renderAgents;
+    renderAgents();
   })();
 
 })();
