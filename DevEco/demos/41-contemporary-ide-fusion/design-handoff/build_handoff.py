@@ -59,7 +59,7 @@ for sheet_index in range((len(STEPS) + 8) // 9):
 zip_path = ROOT / "deveco-1920x1080-pixso.zip"
 with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as bundle:
     for path in sorted(ROOT.rglob("*")):
-        if not path.is_file() or path == zip_path or "review" in path.parts or "__pycache__" in path.parts:
+        if not path.is_file() or path == zip_path or "review" in path.parts or "__pycache__" in path.parts or "deveco-1920x1080-pixso" in path.parts:
             continue
         bundle.write(path, path.relative_to(ROOT))
 print(f"Verified {len(STEPS)} artboards at {WIDTH}x{HEIGHT}; index and ZIP built: {zip_path.name}")
