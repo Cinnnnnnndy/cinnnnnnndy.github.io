@@ -6789,9 +6789,20 @@ button.de-tree__row {
   }
 
   /* 编辑器内原地 AI 浮层（Alt+Enter / Cmd+I / NES） */
+  .ct-editor-float-layer {
+    position: absolute;
+    left: 56px;
+    bottom: 16px;
+    z-index: 8;
+    width: min(680px, calc(100% - 76px));
+    pointer-events: none;
+  }
+  .ct-editor-float-layer[hidden] { display: none !important; }
+  .ct-editor-float-layer > .ct-editor-float { pointer-events: auto; }
+  .ct-center:has(.ct-bottom-drawer:not([hidden])) .ct-editor-float-layer { bottom: 252px; }
   .ct-editor-float {
-    margin: 6px 20px 8px 56px;
-    max-width: 680px;
+    margin: 0;
+    max-width: none;
     border-radius: var(--radius-dialog);
     border: 1px solid var(--border-popup);
     background: var(--surface-menu);
@@ -8032,10 +8043,16 @@ button.de-tree__row {
 .ct-ratio-chip b { color: var(--color-info); font-weight: 700; }
 .ct-dev-row { display: flex; align-items: center; gap: 6px; }
 .ct-dev-select {
-  flex: 1 1 auto; min-width: 0; height: 26px; padding: 0 7px; border-radius: 6px;
-  border: 1px solid var(--line); background: var(--surface-field); color: var(--text-primary);
+  flex: 1 1 auto; min-width: 0; height: 26px; padding: 0 30px 0 10px; border-radius: 6px;
+  border: 1px solid var(--line); background-color: var(--surface-field); color: var(--text-primary);
   font-size: 11px; font-family: inherit;
+  appearance: none; -webkit-appearance: none; text-overflow: ellipsis;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='m1 1 4 4 4-4' fill='none' stroke='%23858c98' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 10px center; background-size: 10px 6px;
 }
+.ct-dev-row #btn-ct-add-dev,
+.ct-dev-row #btn-ct-pop-db { flex: 0 0 auto; height: 26px; margin: 0; }
+.ct-dev-row #btn-ct-pop-db { padding-inline: 8px; }
 
 
 /* === CT_V20_SESSION_TREE_AND_CENTER_CHAT === */
@@ -8569,15 +8586,6 @@ button.de-tree__row {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.ct-wt-primary {
-  font-size: 9px;
-  font-weight: 600;
-  padding: 0 4px;
-  border-radius: 3px;
-  background: color-mix(in srgb, var(--text-primary) 10%, transparent);
-  color: var(--text-secondary);
-  flex: none;
-}
 .ct-wt-add-btn {
   margin-left: auto;
   width: 18px;
@@ -8625,14 +8633,7 @@ button.de-tree__row {
   flex: none;
 }
 @keyframes ctSpin { to { transform: rotate(360deg); } }
-.ct-sess-model {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 9.5px;
-  color: var(--text-tertiary);
-  flex: none;
-  white-space: nowrap;
-}
-.ct-sess-row:hover .ct-sess-model { display: none; }
+.ct-ag-ico[title], .ct-wt-branch[title] { cursor: help; }
 .ct-dock-foot {
   flex: none;
   border-top: 1px solid var(--line);
@@ -8740,6 +8741,18 @@ button.de-tree__row {
   font-weight: 600;
   color: var(--text-secondary);
 }
+.ct-quota-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 12px;
+  margin-bottom: 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface-card);
+}
+.ct-quota-settings .ct-quota-pop__meta { font-size: 11px; }
+.ct-quota-settings .ct-quota-track { height: 5px; }
 .ct-quota-pop__row { display: flex; flex-direction: column; gap: 2px; }
 .ct-quota-pop__meta {
   display: flex;
@@ -9448,6 +9461,46 @@ button.de-tree__row {
   margin: 0 !important;
   padding: 12px 12px 14px !important;
 }
+
+/* 页面级修正：分段控件选中态不额外撑高或叠双层描边 */
+[data-system="pc-mac"] .de-segmented__item {
+  height: 24px;
+  border-radius: 4px;
+}
+[data-system="pc-mac"] .de-segmented__item[aria-selected="true"],
+[data-system="pc-mac"] .de-segmented__item[aria-pressed="true"] {
+  box-shadow: 0 1px 2px rgb(0 0 0 / 12%);
+  margin: 0;
+  height: 24px;
+}
+
+/* 当代版面性语言：用表面层级和留白取代密集描边 */
+.ct-setting-label { display: inline-flex; align-items: center; gap: 6px; }
+.ct-setting-label .de-svg-icon { width: 14px; height: 14px; color: var(--text-secondary); }
+.ct-card,
+.ct-quota-settings,
+.ct-ed-chip,
+.ct-dev-select,
+.ct-chat-canvas .de-file-link { border-color: transparent; }
+.ct-card,
+.ct-quota-settings { background: var(--surface-card); }
+.ct-ed-chip,
+.ct-dev-select { background-color: var(--surface-field); }
+.ct-ed-chip:hover { border-color: transparent; background: var(--surface-hover); }
+.ct-ed-chip--active { border-color: transparent; background: var(--surface-selected); }
+.ct-rp-sec,
+.ct-flat-row,
+.ct-s3-row { border-bottom-color: transparent; }
+.ct-s3-row { padding: 8px 10px; border-radius: 6px; }
+.ct-s3-row:nth-child(odd) { background: color-mix(in srgb, var(--text-primary) 3%, transparent); }
+.ct-wt-blk { border-left: 0; padding-left: 8px; }
+.ct-editor-float { box-shadow: 0 12px 32px rgb(0 0 0 / 20%); }
+.ct-root[data-theme="light"] { font-weight: 400; }
+.ct-root[data-theme="light"] .ct-card__head,
+.ct-root[data-theme="light"] .ct-wt-bar,
+.ct-root[data-theme="light"] .ct-s3-nav-item[aria-selected="true"],
+.ct-root[data-theme="light"] .ct-db-insp-tabs button[aria-selected="true"] { font-weight: 500; }
+.ct-root[data-theme="light"] .ct-ed-chip--active { font-weight: 500; }
 </style>
 </head>
 <body>
@@ -9475,6 +9528,7 @@ button.de-tree__row {
 <symbol id="hm-ic-ide-pin" viewBox="0 0 24 24"><path d="M6.72 0.1L15.81 5.35C16.17 5.56 16.3 6.02 16.09 6.38C15.88 6.74 15.42 6.86 15.06 6.65L14.1 6.09L10.42 12.46C10.22 12.8 10.13 13.19 10.16 13.59L10.27 15.37C10.32 16.17 9.47 16.7 8.77 16.3L5.59 14.46L0.97 21.61C0.82 21.84 0.51 21.92 0.26 21.78C0.02 21.64 -0.07 21.33 0.06 21.08L3.94 13.51L0.76 11.67C0.07 11.27 0.1 10.26 0.81 9.91L2.42 9.12C2.77 8.94 3.06 8.67 3.26 8.32L6.94 1.96L5.97 1.4C5.61 1.19 5.49 0.73 5.69 0.38C5.9 0.02 6.36 -0.11 6.72 0.1ZM8.23 2.71L4.56 9.07C4.47 9.22 4.38 9.36 4.27 9.5C4.17 9.63 4.05 9.76 3.92 9.88C3.8 9.99 3.66 10.1 3.52 10.2C3.38 10.3 3.24 10.38 3.08 10.46L2.32 10.84L8.71 14.53L8.66 13.68C8.65 13.51 8.65 13.34 8.66 13.17C8.68 13 8.71 12.83 8.75 12.66C8.78 12.49 8.84 12.33 8.9 12.17C8.96 12.01 9.04 11.86 9.12 11.71L12.8 5.34L8.23 2.71Z" fill="currentColor" fill-rule="evenodd" fill-opacity="0.9" transform="translate(3.9 1.08)"/></symbol>
 <symbol id="hm-ic-ide-project-close" viewBox="0 0 24 24"><path d="M12.74 0.18L7.61 4.43C7.47 4.55 7.31 4.61 7.13 4.61C6.94 4.61 6.78 4.55 6.64 4.43L1.51 0.18C1.18 -0.09 0.7 -0.05 0.43 0.28C0.16 0.6 0.2 1.07 0.53 1.35L5.66 5.6C5.77 5.69 5.89 5.77 6.01 5.84C6.12 5.9 6.24 5.95 6.36 5.99C6.48 6.04 6.6 6.07 6.72 6.09C6.85 6.11 6.99 6.13 7.13 6.13C7.39 6.13 7.65 6.08 7.89 5.99C8.02 5.95 8.13 5.9 8.24 5.84C8.36 5.77 8.48 5.69 8.59 5.6L13.72 1.35C14.05 1.07 14.09 0.6 13.82 0.28C13.55 -0.05 13.07 -0.09 12.74 0.18ZM12.49 15.82L7.36 11.57C7.29 11.51 7.22 11.47 7.14 11.44C7.05 11.41 6.97 11.39 6.87 11.39C6.78 11.39 6.7 11.41 6.61 11.44C6.53 11.47 6.46 11.51 6.39 11.57L1.26 15.82C0.93 16.09 0.45 16.05 0.18 15.72C-0.09 15.4 -0.05 14.93 0.28 14.65L5.41 10.4C5.52 10.31 5.64 10.23 5.76 10.16C5.87 10.1 5.99 10.05 6.11 10.01C6.23 9.96 6.35 9.93 6.47 9.91C6.6 9.89 6.74 9.87 6.87 9.87C7.01 9.87 7.15 9.89 7.28 9.91C7.4 9.93 7.52 9.96 7.64 10.01C7.76 10.05 7.88 10.1 7.99 10.16C8.11 10.23 8.23 10.31 8.34 10.4L13.47 14.65C13.8 14.93 13.84 15.4 13.57 15.72C13.3 16.05 12.82 16.09 12.49 15.82Z" fill="currentColor" fill-rule="evenodd" fill-opacity="0.9" transform="translate(5 4)"/></symbol>
 <symbol id="hm-ic-ide-refresh" viewBox="0 0 24 24"><path d="M20.65 13.21C20.95 12.06 21.07 10.84 20.96 9.58L18.25 9.82C17.98 9.84 17.79 10.08 17.81 10.34C17.82 10.43 17.85 10.51 17.91 10.58L19.97 13.34C20.1 13.51 20.34 13.55 20.51 13.42C20.57 13.37 20.62 13.3 20.65 13.21ZM20.96 11.47C21.01 10.85 21.01 10.22 20.96 9.58C20.45 3.81 15.36 -0.46 9.58 0.04C8.84 0.11 8.11 0.25 7.41 0.46C2.71 1.91 -0.39 6.46 0.04 11.41C0.55 17.19 5.64 21.46 11.41 20.96C12.45 20.87 13.46 20.63 14.41 20.25C15.81 19.69 17.07 18.83 18.11 17.74C18.38 17.45 18.37 17 18.08 16.73C17.79 16.45 17.34 16.47 17.07 16.75C16.17 17.69 15.08 18.43 13.88 18.92C13.06 19.25 12.19 19.45 11.29 19.53C6.3 19.97 1.9 16.28 1.47 11.29C1.09 7.01 3.77 3.08 7.83 1.83C8.44 1.65 9.07 1.52 9.71 1.47C14.7 1.03 19.1 4.72 19.53 9.71C19.58 10.26 19.58 10.8 19.53 11.34C19.49 11.74 19.78 12.09 20.18 12.12C20.57 12.16 20.92 11.87 20.96 11.47Z" fill="currentColor" fill-opacity="0.9" transform="translate(1.5 1.5)"/></symbol>
+<symbol id="hm-ic-ide-search" viewBox="0 0 24 24"><path d="M8.63 0C3.86 0 0 3.86 0 8.63C0 13.4 3.86 17.26 8.63 17.26C10.74 17.26 12.67 16.5 14.17 15.25C14.19 15.26 14.2 15.28 14.21 15.29L18.7 19.77C19 20.08 19.47 20.08 19.77 19.77C20.08 19.47 20.08 19 19.77 18.7L15.29 14.21C15.28 14.2 15.26 14.19 15.25 14.17C16.5 12.67 17.26 10.74 17.26 8.63C17.26 3.86 13.4 0 8.63 0ZM8.63 1.52C4.71 1.52 1.52 4.71 1.52 8.63C1.52 12.56 4.71 15.74 8.63 15.74C12.56 15.74 15.74 12.56 15.74 8.63C15.74 4.71 12.56 1.52 8.63 1.52Z" fill="currentColor" fill-rule="evenodd" fill-opacity="0.9" transform="translate(2 2)"/></symbol>
 <symbol id="hm-ic-ide-send" viewBox="0 0 24 24"><path d="M0.23 4.67C0.49 4.2 0.94 3.87 1.46 3.76L19.83 0.04C20.81 -0.16 21.77 0.49 21.96 1.49C22.05 1.95 21.97 2.42 21.74 2.81L12.02 19.11C11.5 19.98 10.38 20.26 9.52 19.73C9.06 19.45 8.75 18.98 8.67 18.44L7.47 10.91L0.93 7.19C0.06 6.69 -0.26 5.57 0.23 4.67ZM1.77 5.32C1.69 5.33 1.63 5.38 1.59 5.45C1.52 5.57 1.57 5.74 1.69 5.81L7.88 9.33L18.24 2.83C18.37 2.75 18.53 2.78 18.61 2.91C18.7 3.03 18.67 3.19 18.56 3.29L9.06 10.94L10.21 18.19C10.22 18.24 10.24 18.29 10.27 18.32C10.39 18.4 10.61 18.41 10.69 18.28L20.4 1.99C20.44 1.93 20.45 1.87 20.44 1.8C20.41 1.66 20.27 1.56 20.13 1.59L1.77 5.32Z" fill="currentColor" fill-opacity="0.9" transform="translate(1 2)"/></symbol>
 <symbol id="hm-ic-ide-skill" viewBox="0 0 24 24"><path d="M1 0L3.5 0C4.05 0 4.5 0.45 4.5 1L4.5 8.9C4.5 9.13 4.42 9.35 4.27 9.53L2.64 11.53C2.44 11.77 2.06 11.77 1.86 11.53L0.23 9.53C0.08 9.35 0 9.13 0 8.9L0 1C0 0.45 0.45 0 1 0ZM1.5 1.5L3 1.5L3 8.72L2.25 9.63L1.5 8.72L1.5 1.5Z" fill="currentColor" fill-rule="evenodd" transform="matrix(-0.71 -0.71 -0.71 0.71 23.14 15.18)"/><path d="M20 4C20 1.79 18.21 0 16 0L4 0C1.79 0 0 1.79 0 4L0 16C0 18.21 1.79 20 4 20L10 20L10 18.5L4 18.5C3.65 18.5 3.33 18.44 3.04 18.32C2.75 18.19 2.48 18.01 2.23 17.77C1.99 17.52 1.81 17.25 1.68 16.96C1.56 16.67 1.5 16.35 1.5 16L1.5 4C1.5 3.65 1.56 3.33 1.68 3.04L1.68 3.04L1.68 3.04C1.81 2.75 1.99 2.48 2.23 2.23C2.48 1.99 2.75 1.81 3.04 1.68C3.33 1.56 3.65 1.5 4 1.5L6.37 1.5L6.37 1.99C6.37 2.55 6.82 2.99 7.37 2.99L12.63 2.99C13.18 2.99 13.63 2.55 13.63 1.99L13.63 1.5L16 1.5C16.35 1.5 16.67 1.56 16.96 1.68C17.25 1.81 17.52 1.99 17.77 2.23C18.01 2.48 18.19 2.75 18.32 3.04L18.32 3.04C18.44 3.33 18.5 3.65 18.5 4L18.5 10L20 10L20 4Z" fill="currentColor" fill-rule="evenodd" transform="translate(2 2)"/><path d="M4.82 9.93C4.78 9.9 4.75 9.85 4.73 9.79C4.61 9.26 4.43 8.75 4.18 8.28C3.91 7.77 3.56 7.29 3.13 6.85C2.76 6.48 2.36 6.16 1.91 5.91C1.39 5.6 0.81 5.38 0.18 5.25C0.12 5.23 0.07 5.2 0.04 5.16C0.04 5.15 0.03 5.14 0.03 5.13C0.01 5.09 0 5.05 0 5C0 4.95 0.01 4.9 0.04 4.86C0.04 4.86 0.04 4.86 0.04 4.86C0.05 4.85 0.05 4.84 0.06 4.84C0.09 4.8 0.13 4.78 0.18 4.76C0.71 4.66 1.21 4.48 1.67 4.25C2.2 3.98 2.68 3.62 3.12 3.18C3.52 2.78 3.86 2.33 4.13 1.85C4.4 1.34 4.6 0.8 4.73 0.21C4.74 0.19 4.75 0.16 4.77 0.14C4.78 0.11 4.81 0.09 4.83 0.07C4.87 0.03 4.91 0.01 4.95 0.01C4.96 0 4.98 0 5 0C5.04 0 5.07 0.01 5.1 0.03C5.12 0.04 5.14 0.05 5.15 0.07C5.19 0.11 5.22 0.16 5.24 0.21C5.37 0.82 5.57 1.38 5.86 1.89C6.12 2.36 6.44 2.79 6.83 3.18C7.22 3.58 7.65 3.9 8.11 4.16C8.63 4.44 9.19 4.64 9.79 4.76C9.83 4.77 9.87 4.79 9.9 4.82C9.91 4.83 9.93 4.84 9.94 4.86C9.96 4.87 9.97 4.89 9.98 4.91C9.99 4.94 10 4.97 10 5C10 5.03 10 5.06 9.99 5.09C9.98 5.11 9.96 5.14 9.94 5.16C9.9 5.2 9.85 5.23 9.79 5.25C9.26 5.36 8.76 5.54 8.3 5.78C7.77 6.06 7.29 6.41 6.85 6.85C6.4 7.31 6.03 7.8 5.75 8.34C5.52 8.8 5.35 9.28 5.24 9.79C5.23 9.83 5.21 9.86 5.19 9.88C5.17 9.9 5.16 9.92 5.14 9.93C5.09 9.96 5.04 9.98 5 9.98C4.92 9.98 4.86 9.96 4.82 9.93Z" fill="currentColor" fill-rule="evenodd" transform="translate(7 7.01)"/></symbol>
 <symbol id="hm-ic-ide-theme" viewBox="0 0 24 24"><path d="M9.72 19.81C10.38 19.81 10.92 19.64 11.33 19.3C11.74 18.97 12.01 18.56 12.12 18.08C12.23 17.6 12.2 17.17 12.03 16.78C11.9 16.45 11.74 16.18 11.55 15.97C11.39 15.73 11.33 15.52 11.38 15.32C11.43 15.13 11.56 14.98 11.77 14.88C11.99 14.78 12.28 14.73 12.63 14.74C13.81 14.82 14.9 14.7 15.89 14.37C16.88 14.05 17.71 13.52 18.37 12.78C19.04 12.04 19.47 11.11 19.68 9.99C19.87 8.94 19.82 7.87 19.51 6.78C19.21 5.69 18.79 4.79 18.24 4.09C16.83 2.3 15.22 1.12 13.39 0.54C11.57 -0.04 9.82 -0.15 8.13 0.19C6.44 0.53 5.06 1.12 4.01 1.95C2.88 2.83 1.92 3.93 1.15 5.25C0.38 6.57 0 8.33 0 10.52C0 11.84 0.41 13.22 1.24 14.67C2.06 16.13 3.22 17.35 4.71 18.33C6.2 19.32 7.87 19.81 9.72 19.81ZM4.92 3.15C5.83 2.45 7 1.95 8.43 1.65C9.85 1.36 11.34 1.46 12.89 1.94C14.44 2.43 15.84 3.45 17.07 5C17.48 5.55 17.81 6.27 18.05 7.16C18.29 8.06 18.34 8.91 18.19 9.73C17.95 11.03 17.35 11.96 16.38 12.54C15.41 13.12 14.19 13.35 12.7 13.23C11.8 13.19 11.11 13.37 10.63 13.78C10.15 14.2 9.89 14.71 9.85 15.31C9.81 15.91 9.98 16.43 10.35 16.86C10.46 16.99 10.56 17.16 10.66 17.38C10.69 17.45 10.7 17.56 10.67 17.71C10.64 17.87 10.56 18.01 10.41 18.13C10.26 18.26 10.03 18.32 9.72 18.32C8.15 18.32 6.74 17.91 5.49 17.08C4.23 16.26 3.25 15.24 2.55 14.01C1.84 12.79 1.49 11.63 1.49 10.52C1.49 8.64 1.82 7.12 2.47 5.98C3.13 4.85 3.95 3.91 4.92 3.15ZM5.21 6.58C4.84 6.58 4.53 6.71 4.26 6.97C4 7.23 3.87 7.54 3.87 7.9C3.87 8.28 4 8.59 4.26 8.85C4.53 9.12 4.84 9.25 5.21 9.25C5.58 9.25 5.89 9.12 6.16 8.85C6.42 8.59 6.55 8.28 6.55 7.9C6.55 7.54 6.42 7.23 6.16 6.97C5.89 6.71 5.58 6.58 5.21 6.58ZM7.87 3.22C7.5 3.22 7.19 3.36 6.94 3.62C6.68 3.89 6.55 4.21 6.55 4.57C6.55 4.94 6.68 5.26 6.94 5.52C7.19 5.78 7.5 5.91 7.87 5.91C8.24 5.91 8.56 5.78 8.82 5.52C9.09 5.26 9.22 4.94 9.22 4.57C9.22 4.21 9.09 3.89 8.82 3.62C8.56 3.36 8.24 3.22 7.87 3.22ZM12.15 3.22C11.78 3.22 11.46 3.36 11.2 3.62C10.93 3.89 10.8 4.21 10.8 4.57C10.8 4.94 10.93 5.26 11.2 5.52C11.46 5.78 11.78 5.91 12.15 5.91C12.52 5.91 12.83 5.78 13.08 5.52C13.34 5.26 13.47 4.94 13.47 4.57C13.47 4.21 13.34 3.89 13.08 3.62C12.83 3.36 12.52 3.22 12.15 3.22ZM14.81 6.58C14.44 6.58 14.13 6.71 13.86 6.97C13.6 7.23 13.47 7.54 13.47 7.9C13.47 8.28 13.6 8.59 13.86 8.85C14.13 9.12 14.44 9.25 14.81 9.25C15.18 9.25 15.49 9.12 15.76 8.85C16.02 8.59 16.15 8.28 16.15 7.9C16.15 7.54 16.02 7.23 15.76 6.97C15.49 6.71 15.18 6.58 14.81 6.58Z" fill="currentColor" fill-opacity="0.9" transform="translate(2.11 2.08)"/></symbol>
@@ -9636,10 +9690,7 @@ button.de-tree__row {
 
       <div class="ct-tb-right">
         <button type="button" class="de-icon-button de-icon-button--s" id="btn-open-search" title="Search Everywhere (Shift×2 / Cmd+Shift+A)" aria-label="全局搜索">
-          <svg class="de-svg-icon" aria-hidden="true"><use href="#nu-general-search"/></svg>
-        </button>
-        <button type="button" class="de-icon-button de-icon-button--s" id="btn-tb-theme" title="切换深浅主题（当前：深色）" aria-label="切换深浅主题">
-          <svg class="de-svg-icon" aria-hidden="true"><use href="#hm-ic-ide-theme"/></svg>
+          <svg class="de-svg-icon" aria-hidden="true"><use href="#hm-ic-ide-search"/></svg>
         </button>
         <button type="button" class="de-icon-button de-icon-button--s" id="btn-tb-settings" aria-expanded="false" title="工作台设置" aria-label="工作台设置">
           <svg class="de-svg-icon" aria-hidden="true"><use href="#nu-general-settings"/></svg>
@@ -9661,7 +9712,7 @@ button.de-tree__row {
         </div>
       </div>
       <div class="ct-pop-row">
-        <span>主题切换</span>
+        <span class="ct-setting-label"><svg class="de-svg-icon" aria-hidden="true"><use href="#hm-ic-ide-theme"/></svg><span>主题切换</span></span>
         <div class="de-segmented" role="group" aria-label="主题">
           <button type="button" class="de-segmented__item" data-theme-opt="dark" aria-selected="true">深色</button>
           <button type="button" class="de-segmented__item" data-theme-opt="light" aria-selected="false">浅色</button>
@@ -9736,10 +9787,6 @@ button.de-tree__row {
       <aside class="ct-project-pane" id="project-pane" hidden aria-label="左侧工程面板">
         <div class="ct-pane-head">
           <span id="ct-left-title">Project · Healthy_life</span>
-          <div class="ct-dock-view-switch ct-light-only" role="group" aria-label="左侧视图">
-            <button type="button" class="ct-dock-view-switch__btn" data-left-swap="chat" aria-pressed="false">对话</button>
-            <button type="button" class="ct-dock-view-switch__btn" data-left-swap="project" aria-pressed="true">文件</button>
-          </div>
           <span class="de-tag de-tag--brand" id="ct-left-mode-tag" hidden>完整态</span>
         </div>
         <div class="ct-left-panel" id="ct-lpanel-project">
@@ -9801,10 +9848,6 @@ button.de-tree__row {
             <span>DevEco Code</span>
           </span>
           <div style="display:inline-flex;align-items:center;gap:4px">
-            <div class="ct-dock-view-switch ct-light-only" role="group" aria-label="左侧视图">
-              <button type="button" class="ct-dock-view-switch__btn" data-left-swap="chat" aria-pressed="true">对话</button>
-              <button type="button" class="ct-dock-view-switch__btn" data-left-swap="project" aria-pressed="false">文件</button>
-            </div>
             <button type="button" class="de-icon-button de-icon-button--s ct-tb-fullonly" id="btn-dock-collapse" title="收起 DevEco Code" aria-label="收起 DevEco Code">
               <svg class="de-svg-icon" aria-hidden="true" style="width:13px;height:13px"><use href="#hm-ic-ide-project-close"/></svg>
             </button>
@@ -9817,11 +9860,7 @@ button.de-tree__row {
           </span>
           <kbd class="de-kbd">⌘N</kbd>
         </button>
-        <details class="ct-dock-more" open>
-          <summary>
-            <svg class="de-svg-icon" aria-hidden="true" style="width:11px;height:11px"><use href="#hm-ic-ide-arrow"/></svg>
-            <span>更多</span>
-          </summary>
+        <div class="ct-dock-more">
           <button type="button" class="ct-dock-more__item" id="btn-dock-skills">
             <span class="ct-dock-more__item-left">
               <svg class="de-svg-icon" aria-hidden="true"><use href="#hm-ic-ide-skill"/></svg>
@@ -9834,13 +9873,6 @@ button.de-tree__row {
               <span>规则与 Spec</span>
             </span>
             <span class="de-tag de-tag--success" style="font-size:10px">API 22</span>
-          </button>
-          <button type="button" class="ct-dock-more__item" id="btn-dock-review">
-            <span class="ct-dock-more__item-left">
-              <svg class="de-svg-icon" aria-hidden="true"><use href="#hm-工具栏-ic-ide-unit-test"/></svg>
-              <span>评审待办</span>
-            </span>
-            <span class="de-tag de-tag--warning" id="ct-dock-review-count" style="font-size:10px">2</span>
           </button>
           <button type="button" class="ct-dock-more__item" id="btn-dock-agents">
             <span class="ct-dock-more__item-left">
@@ -9855,12 +9887,12 @@ button.de-tree__row {
               <span>插件市场</span>
             </span>
           </button>
-        </details>
+        </div>
         <div class="ct-tree-bar">
           <span class="ct-tree-bar__label">对话</span>
           <div style="display:inline-flex;align-items:center">
             <span class="ct-filter-badge" id="ct-filter-badge" hidden></span>
-            <button type="button" class="ct-filter-btn" id="btn-sess-filter-pop" aria-expanded="false" aria-haspopup="menu" title="筛选对话状态" aria-label="筛选对话状态">
+            <button type="button" class="ct-filter-btn" id="btn-sess-filter-pop" aria-expanded="false" aria-haspopup="menu" title="对话筛选、添加机器与查看用量" aria-label="对话更多操作">
               <svg class="de-svg-icon" aria-hidden="true"><use href="#nu-general-morehorizontal"/></svg>
             </button>
           </div>
@@ -9869,47 +9901,12 @@ button.de-tree__row {
             <button type="button" class="ct-filter-opt" role="menuitem" data-sfilter="running">运行中</button>
             <button type="button" class="ct-filter-opt" role="menuitem" data-sfilter="waiting">待确认</button>
             <button type="button" class="ct-filter-opt" role="menuitem" data-sfilter="starred">收藏</button>
+            <div class="ct-dropdown-sep" role="separator"></div>
+            <button type="button" class="ct-filter-opt" role="menuitem" id="btn-ct-add-machine">添加机器</button>
+            <button type="button" class="ct-filter-opt" role="menuitem" id="btn-sess-quota">查看用量</button>
           </div>
         </div>
         <div class="ct-session-tree" id="ct-session-tree" role="tree" aria-label="多机器与并发 Agent 列表"></div>
-        <div class="ct-dock-foot">
-          <button type="button" class="ct-add-machine-btn" id="btn-ct-add-machine">
-            <svg viewBox="0 0 14 14" width="11" height="11" fill="none" aria-hidden="true"><path d="M7 2.5v9M2.5 7h9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-            <span>添加机器</span>
-          </button>
-          <div class="ct-dock-quota" tabindex="0" aria-label="模型额度（悬停查看详情）">
-            <div class="ct-quota-mini">
-              <svg viewBox="0 0 24 24" width="11" height="11" style="color:#3859FF" aria-hidden="true"><use href="#ag-logo-glm"/></svg>
-              <span class="ct-quota-mini__track"><span class="ct-quota-mini__fill ct-quota-mini__fill--glm"></span></span>
-              <span class="ct-quota-mini__pct">42%</span>
-            </div>
-            <span class="ct-quota-sep" aria-hidden="true">·</span>
-            <div class="ct-quota-mini">
-              <span class="ct-quota-mini__pct">68%</span>
-              <svg viewBox="0 0 24 24" width="11" height="11" style="color:#4D6BFE" aria-hidden="true"><use href="#ag-logo-ds"/></svg>
-              <span class="ct-quota-mini__track"><span class="ct-quota-mini__fill ct-quota-mini__fill--ds"></span></span>
-            </div>
-            <div class="ct-quota-pop" role="tooltip" aria-label="模型周期配额详情">
-              <div class="ct-quota-pop__head"><span>模型周期配额</span><span>本周期</span></div>
-              <div class="ct-quota-pop__row">
-                <div class="ct-quota-pop__meta"><strong><svg viewBox="0 0 24 24" width="11" height="11" style="color:#3859FF" aria-hidden="true"><use href="#ag-logo-glm"/></svg>GLM 5.1</strong><span>42% · 2h 48m</span></div>
-                <div class="ct-quota-track"><div class="ct-quota-fill--glm"></div></div>
-              </div>
-              <div class="ct-quota-pop__row">
-                <div class="ct-quota-pop__meta"><strong><svg viewBox="0 0 24 24" width="11" height="11" style="color:#4D6BFE" aria-hidden="true"><use href="#ag-logo-ds"/></svg>DeepSeek V4</strong><span>68% · 4d 6h</span></div>
-                <div class="ct-quota-track"><div class="ct-quota-fill--ds"></div></div>
-              </div>
-              <div class="ct-quota-pop__row">
-                <div class="ct-quota-pop__meta"><strong><svg viewBox="0 0 24 24" width="11" height="11" style="color:#D97757" aria-hidden="true"><use href="#ag-logo-claude"/></svg>Claude 4</strong><span>59% · 3d 12h</span></div>
-                <div class="ct-quota-track"><div class="ct-quota-fill--claude"></div></div>
-              </div>
-              <div class="ct-quota-pop__row">
-                <div class="ct-quota-pop__meta"><strong><svg viewBox="0 0 24 24" width="11" height="11" style="color:#10A37F" aria-hidden="true"><use href="#ag-logo-codex"/></svg>Codex 5.3</strong><span>18% · 6h 12m</span></div>
-                <div class="ct-quota-track"><div class="ct-quota-fill--codex"></div></div>
-              </div>
-            </div>
-          </div>
-        </div>
       </aside>
 
       <!-- 中心主编辑区 + 宽幅底部抽屉（与左侧 DevEco Code、右侧工具并行） -->
@@ -9986,6 +9983,7 @@ button.de-tree__row {
 
         <!-- 代码编辑现场 + 原地悬浮卡 -->
         <div class="ct-editor-wrap" id="editor-wrap"></div>
+        <div class="ct-editor-float-layer" id="editor-float-layer" hidden></div>
 
         <!-- 统一宽幅底部抽屉分割线 -->
         <div class="de-splitter de-splitter--h" id="drawer-splitter" hidden role="separator" aria-orientation="horizontal" aria-label="调整底部抽屉高度"></div>
@@ -10300,7 +10298,7 @@ button.de-tree__row {
         </nav>
         <div>
           <div class="ct-s3-pane" id="s3-pane-appearance">
-            <div class="ct-s3-row"><span>主题</span><div class="de-segmented"><button type="button" class="de-segmented__item" data-theme-opt="dark" aria-selected="true">深色</button><button type="button" class="de-segmented__item" data-theme-opt="light" aria-selected="false">浅色</button></div></div>
+            <div class="ct-s3-row"><span class="ct-setting-label"><svg class="de-svg-icon" aria-hidden="true"><use href="#hm-ic-ide-theme"/></svg><span>主题</span></span><div class="de-segmented"><button type="button" class="de-segmented__item" data-theme-opt="dark" aria-selected="true">深色</button><button type="button" class="de-segmented__item" data-theme-opt="light" aria-selected="false">浅色</button></div></div>
             <div class="ct-s3-row"><span>界面字体</span><span style="font-family:var(--font-mono)">HarmonyOS Sans SC · 13px</span></div>
             <div class="ct-s3-row"><span>代码字体</span><span style="font-family:var(--font-mono)">JetBrains Mono · 12.5px</span></div>
           </div>
@@ -10310,6 +10308,13 @@ button.de-tree__row {
             <div class="ct-s3-row"><span>默认视图模式</span><span class="de-tag de-tag--brand">轻量模式</span></div>
           </div>
           <div class="ct-s3-pane" id="s3-pane-models" hidden>
+            <section class="ct-quota-settings" aria-label="模型周期配额">
+              <div class="ct-card__head"><strong>模型周期配额</strong><span class="ct-subtext">本周期</span></div>
+              <div class="ct-quota-pop__row"><div class="ct-quota-pop__meta"><strong><svg viewBox="0 0 24 24" width="12" height="12" style="color:#3859FF" aria-hidden="true"><use href="#ag-logo-glm"/></svg>GLM 5.1</strong><span>42% · 2h 48m</span></div><div class="ct-quota-track"><div class="ct-quota-fill--glm"></div></div></div>
+              <div class="ct-quota-pop__row"><div class="ct-quota-pop__meta"><strong><svg viewBox="0 0 24 24" width="12" height="12" style="color:#4D6BFE" aria-hidden="true"><use href="#ag-logo-ds"/></svg>DeepSeek V4</strong><span>68% · 4d 6h</span></div><div class="ct-quota-track"><div class="ct-quota-fill--ds"></div></div></div>
+              <div class="ct-quota-pop__row"><div class="ct-quota-pop__meta"><strong><svg viewBox="0 0 24 24" width="12" height="12" style="color:#D97757" aria-hidden="true"><use href="#ag-logo-claude"/></svg>Claude 4</strong><span>59% · 3d 12h</span></div><div class="ct-quota-track"><div class="ct-quota-fill--claude"></div></div></div>
+              <div class="ct-quota-pop__row"><div class="ct-quota-pop__meta"><strong><svg viewBox="0 0 24 24" width="12" height="12" style="color:#10A37F" aria-hidden="true"><use href="#ag-logo-codex"/></svg>Codex 5.3</strong><span>18% · 6h 12m</span></div><div class="ct-quota-track"><div class="ct-quota-fill--codex"></div></div></div>
+            </section>
             <div class="ct-s3-row"><span>默认编码模型</span><span class="de-tag de-tag--success">Harmony-Coder</span></div>
             <div class="ct-s3-row"><span>GLM 5.1</span><input type="checkbox" role="switch" class="de-switch" checked aria-label="启用 GLM 5.1"></div>
             <div class="ct-s3-row"><span>DeepSeek-R1（BYOK）</span><input type="checkbox" role="switch" class="de-switch" checked aria-label="启用 DeepSeek-R1"></div>
@@ -11562,15 +11567,16 @@ button.de-tree__row {
       return '<div class="ct-code-row"' + attrs + '><span class="ct-gutter" data-toggle-bp="' + r.ln + '" title="点击切换断点">' + bulbHtml + bpHtml + r.ln + '</span><span class="ct-code-txt">' + r.html + hintHtml + originHtml + '</span></div>';
     }).join('');
 
+    var floatHtml = '';
     if (state.editorFloat === 'intention') {
-      html += '<div class="ct-editor-float">' +
+      floatHtml = '<div class="ct-editor-float">' +
         '<div class="ct-editor-float__head"><span>Alt+Enter · 意图修复</span><button type="button" class="ct-ed-chip" id="btn-float-close">Esc</button></div>' +
         '<button type="button" class="ct-float-opt ct-float-opt--primary" id="btn-fix-router"><span><strong>AI 迁移：</strong>将 @ohos.router 切换为 Navigation + V2</span><span class="de-tag de-tag--brand">API 22</span></button>' +
         '<button type="button" class="ct-float-opt ct-float-opt--primary" id="btn-fix-safearea"><span><strong>AI 修复：</strong>补全 expandSafeArea</span><span class="de-tag de-tag--success">预览 Diff</span></button>' +
         '<button type="button" class="ct-float-opt" id="btn-fix-native"><span>Suppress warning / Extract method...</span><span class="ct-subtext">原生</span></button>' +
       '</div>';
     } else if (state.editorFloat === 'inline') {
-      html += '<div class="ct-editor-float">' +
+      floatHtml = '<div class="ct-editor-float">' +
         '<div class="ct-editor-float__head"><span>行内编辑 · Cmd+I</span><button type="button" class="ct-ed-chip" id="btn-float-close">Esc</button></div>' +
         '<div style="display:flex;gap:6px;align-items:center">' +
           '<button type="button" class="ct-ed-chip" id="btn-try-downgrade">修改 SDK 为 5.0</button>' +
@@ -11586,7 +11592,7 @@ button.de-tree__row {
         '2/3 · string.json：预测补全词条 "cart_discount_label": "已优惠"',
         '3/3 · native_bridge.d.ts：同步更新 C++ NAPI 类型声明'
       ];
-      html += '<div class="ct-editor-float">' +
+      floatHtml = '<div class="ct-editor-float">' +
         '<div class="ct-editor-float__head"><span>跨语言编辑预测 (NES)</span><button type="button" class="ct-ed-chip" id="btn-float-close">Esc</button></div>' +
         '<div class="ct-diff-preview">' + steps.map(function (st, idx) {
           var cls = idx <= state.nesStep ? 'de-diff-line--add' : '';
@@ -11599,6 +11605,11 @@ button.de-tree__row {
     }
 
     editorWrap.innerHTML = html;
+    var floatLayer = document.getElementById('editor-float-layer');
+    if (floatLayer) {
+      floatLayer.innerHTML = floatHtml;
+      floatLayer.hidden = !floatHtml;
+    }
 
     editorWrap.querySelectorAll('[data-toggle-bp]').forEach(function (g) {
       g.addEventListener('click', function (e) {
@@ -11968,9 +11979,8 @@ button.de-tree__row {
           return '<div class="ct-sess-row" role="treeitem" aria-selected="' + (active ? 'true' : 'false') + '">' +
             '<button type="button" class="de-nav__item" data-select-sess="' + escHtml(s.id) + '"' + (active ? ' aria-current="page"' : '') + ' title="' + escHtml(s.title) + '">' +
               stDot +
-              '<span class="ct-ag-ico ct-ag-ico--' + ag + '">' + (agIcoSvg[ag] || agIcoSvg.glm) + '</span>' +
+              '<span class="ct-ag-ico ct-ag-ico--' + ag + '" title="模型：' + escHtml(s.model || 'glm-5.1') + '" aria-label="模型：' + escHtml(s.model || 'glm-5.1') + '">' + (agIcoSvg[ag] || agIcoSvg.glm) + '</span>' +
               '<span class="de-nav__text">' + escHtml(s.title) + '</span>' +
-              '<span class="ct-sess-model">' + escHtml(s.model || 'glm-5.1') + '</span>' +
               '<span class="de-nav__meta">' + escHtml(s.time) + '</span>' +
             '</button>' +
             '<div class="ct-sess-acts">' +
@@ -11983,10 +11993,9 @@ button.de-tree__row {
           '<div class="ct-wt-bar">' +
             aggDot +
             '<span class="ct-wt-bar__name">' + escHtml(w.name) + '</span>' +
-            (w.primary ? '<span class="ct-wt-primary">primary</span>' : '') +
             '<button type="button" class="ct-wt-add-btn" data-ct-wt-add="' + escHtml(h.id + '|' + w.name + '|' + w.branch) + '" title="在此 Worktree 新增并发 Agent" aria-label="新增并发 Agent"><svg viewBox="0 0 14 14" width="11" height="11" fill="none"><path d="M7 2.5v9M2.5 7h9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>' +
           '</div>' +
-          '<div class="ct-wt-branch">' + escHtml(w.branch) + '</div>' +
+          '<div class="ct-wt-branch" title="对话：' + escHtml(w.list.map(function (s) { return s.title; }).join('、')) + '" aria-label="对话：' + escHtml(w.list.map(function (s) { return s.title; }).join('、')) + '">' + escHtml(w.branch) + '</div>' +
           rowsHtml +
         '</div>';
       }).join('') || '<div style="padding:3px 8px;font-size:10.5px;color:var(--text-tertiary)">已在线 · 等待派发任务</div>';
@@ -12466,16 +12475,10 @@ button.de-tree__row {
           '<button type="button" class="ct-ed-chip" id="btn-ct-db-recall">召回</button>' +
         '</div>' +
         '<div class="ct-rp-sec" style="padding-bottom:6px">' +
-          '<div class="ct-card__head">' +
-            '<div class="de-segmented" role="group" aria-label="预览模式">' +
-              '<button type="button" class="de-segmented__item" data-prev-mode="previewer" aria-selected="' + (state.previewMode === 'previewer') + '" style="height:22px;font-size:11px;padding:0 7px">Previewer</button>' +
-              '<button type="button" class="de-segmented__item" data-prev-mode="device" aria-selected="' + (state.previewMode === 'device') + '" style="height:22px;font-size:11px;padding:0 7px">真机</button>' +
-            '</div>' +
-            '<button type="button" class="ct-ed-chip" id="btn-ct-pop-db"><svg class="de-svg-icon" aria-hidden="true" style="width:12px;height:12px"><use href="#nu-general-externallink"/></svg><span>Device Box</span></button>' +
-          '</div>' +
           '<div class="ct-dev-row">' +
             '<select class="ct-dev-select" id="ct-dev-select" aria-label="切换预览设备">' + optsHtml + '</select>' +
             '<button type="button" class="ct-ed-chip" id="btn-ct-add-dev"' + (availKeys.length ? '' : ' disabled') + '>+ 添加</button>' +
+            '<button type="button" class="ct-ed-chip" id="btn-ct-pop-db"><svg class="de-svg-icon" aria-hidden="true" style="width:12px;height:12px"><use href="#nu-general-externallink"/></svg><span>Device Box</span></button>' +
           '</div>' +
         '</div>' +
         '<div class="ct-db-stage" data-guides="' + (state.simGuides ? 'true' : 'false') + '" data-livewin="' + (state.simLivewin ? 'true' : 'false') + '">' +
@@ -12533,9 +12536,6 @@ button.de-tree__row {
       if (btnZout) btnZout.addEventListener('click', function () { state.dbZoom = Math.max(60, state.dbZoom - 10); renderRight(); });
       var btnShot = document.getElementById('btn-ct-shot');
       if (btnShot) btnShot.addEventListener('click', function () { toast('已保存 ' + spCur.name + ' 截屏至产物'); });
-      rightBody.querySelectorAll('[data-prev-mode]').forEach(function (b) {
-        b.addEventListener('click', function () { state.previewMode = b.getAttribute('data-prev-mode'); renderRight(); });
-      });
       var btnCtGuides = document.getElementById('btn-ct-guides');
       if (btnCtGuides) btnCtGuides.addEventListener('click', function () { state.simGuides = !state.simGuides; renderRight(); });
       var btnCtOv = document.getElementById('btn-ct-overlay');
@@ -12902,9 +12902,6 @@ button.de-tree__row {
     updatePreviewDot();
     toast('热重载已生效');
   });
-  document.getElementById('btn-tb-theme').addEventListener('click', function () {
-    applyTheme(state.theme === 'dark' ? 'light' : 'dark');
-  });
   var btnTbAccount = document.getElementById('btn-tb-account');
   if (btnTbAccount) btnTbAccount.addEventListener('click', function () {
     toast('华为开发者账号 · 已登录（API 22）');
@@ -13108,25 +13105,6 @@ button.de-tree__row {
     syncLeftSwapBtns();
     syncLeftToggleBtn();
   }
-  document.querySelectorAll('[data-left-swap]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var target = b.getAttribute('data-left-swap');
-      state.leftPanelMode = target;
-      if (target === 'project') {
-        switchCtLeftTool('project');
-        projectPane.hidden = false;
-        if (aiDock) aiDock.hidden = true;
-        state.activeCenter = 'code';
-      } else {
-        projectPane.hidden = true;
-        if (aiDock) aiDock.hidden = false;
-        state.activeCenter = 'chat';
-      }
-      syncCenterView();
-      syncLeftSwapBtns();
-      syncLeftToggleBtn();
-    });
-  });
   document.querySelectorAll('[data-ct-ltool]').forEach(function (b) {
     b.addEventListener('click', function () {
       var k = b.getAttribute('data-ct-ltool');
@@ -13532,8 +13510,18 @@ button.de-tree__row {
       var next = presets[(state.extraHosts || []).length % presets.length];
       var uid = next.id + '_' + Date.now();
       state.extraHosts.push({ id: uid, name: next.name, sub: next.sub, icon: next.icon, isExtra: true });
+      if (filterMenu) filterMenu.hidden = true;
+      if (filterBtn) filterBtn.setAttribute('aria-expanded', 'false');
       renderSessionTree();
       toast('已纳管远端机器：' + next.name + ' (' + next.sub + ')');
+    });
+
+    var btnSessionQuota = document.getElementById('btn-sess-quota');
+    if (btnSessionQuota) btnSessionQuota.addEventListener('click', function () {
+      filterMenu.hidden = true;
+      filterBtn.setAttribute('aria-expanded', 'false');
+      document.getElementById('settings-s3-backdrop').hidden = false;
+      document.querySelector('[data-s3-tab="models"]').click();
     });
 
     if (filterBtn && filterMenu) {

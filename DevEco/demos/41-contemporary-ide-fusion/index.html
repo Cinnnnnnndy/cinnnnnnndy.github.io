@@ -745,9 +745,20 @@
   }
 
   /* 编辑器内原地 AI 浮层（Alt+Enter / Cmd+I / NES） */
+  .ct-editor-float-layer {
+    position: absolute;
+    left: 56px;
+    bottom: 16px;
+    z-index: 8;
+    width: min(680px, calc(100% - 76px));
+    pointer-events: none;
+  }
+  .ct-editor-float-layer[hidden] { display: none !important; }
+  .ct-editor-float-layer > .ct-editor-float { pointer-events: auto; }
+  .ct-center:has(.ct-bottom-drawer:not([hidden])) .ct-editor-float-layer { bottom: 252px; }
   .ct-editor-float {
-    margin: 6px 20px 8px 56px;
-    max-width: 680px;
+    margin: 0;
+    max-width: none;
     border-radius: var(--radius-dialog);
     border: 1px solid var(--border-popup);
     background: var(--surface-menu);
@@ -1988,10 +1999,16 @@
 .ct-ratio-chip b { color: var(--color-info); font-weight: 700; }
 .ct-dev-row { display: flex; align-items: center; gap: 6px; }
 .ct-dev-select {
-  flex: 1 1 auto; min-width: 0; height: 26px; padding: 0 7px; border-radius: 6px;
-  border: 1px solid var(--line); background: var(--surface-field); color: var(--text-primary);
+  flex: 1 1 auto; min-width: 0; height: 26px; padding: 0 30px 0 10px; border-radius: 6px;
+  border: 1px solid var(--line); background-color: var(--surface-field); color: var(--text-primary);
   font-size: 11px; font-family: inherit;
+  appearance: none; -webkit-appearance: none; text-overflow: ellipsis;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='m1 1 4 4 4-4' fill='none' stroke='%23858c98' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 10px center; background-size: 10px 6px;
 }
+.ct-dev-row #btn-ct-add-dev,
+.ct-dev-row #btn-ct-pop-db { flex: 0 0 auto; height: 26px; margin: 0; }
+.ct-dev-row #btn-ct-pop-db { padding-inline: 8px; }
 
 
 /* === CT_V20_SESSION_TREE_AND_CENTER_CHAT === */
@@ -2525,15 +2542,6 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.ct-wt-primary {
-  font-size: 9px;
-  font-weight: 600;
-  padding: 0 4px;
-  border-radius: 3px;
-  background: color-mix(in srgb, var(--text-primary) 10%, transparent);
-  color: var(--text-secondary);
-  flex: none;
-}
 .ct-wt-add-btn {
   margin-left: auto;
   width: 18px;
@@ -2581,14 +2589,7 @@
   flex: none;
 }
 @keyframes ctSpin { to { transform: rotate(360deg); } }
-.ct-sess-model {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 9.5px;
-  color: var(--text-tertiary);
-  flex: none;
-  white-space: nowrap;
-}
-.ct-sess-row:hover .ct-sess-model { display: none; }
+.ct-ag-ico[title], .ct-wt-branch[title] { cursor: help; }
 .ct-dock-foot {
   flex: none;
   border-top: 1px solid var(--line);
@@ -2696,6 +2697,18 @@
   font-weight: 600;
   color: var(--text-secondary);
 }
+.ct-quota-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 12px;
+  margin-bottom: 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface-card);
+}
+.ct-quota-settings .ct-quota-pop__meta { font-size: 11px; }
+.ct-quota-settings .ct-quota-track { height: 5px; }
 .ct-quota-pop__row { display: flex; flex-direction: column; gap: 2px; }
 .ct-quota-pop__meta {
   display: flex;
@@ -3404,6 +3417,46 @@
   margin: 0 !important;
   padding: 12px 12px 14px !important;
 }
+
+/* 页面级修正：分段控件选中态不额外撑高或叠双层描边 */
+[data-system="pc-mac"] .de-segmented__item {
+  height: 24px;
+  border-radius: 4px;
+}
+[data-system="pc-mac"] .de-segmented__item[aria-selected="true"],
+[data-system="pc-mac"] .de-segmented__item[aria-pressed="true"] {
+  box-shadow: 0 1px 2px rgb(0 0 0 / 12%);
+  margin: 0;
+  height: 24px;
+}
+
+/* 当代版面性语言：用表面层级和留白取代密集描边 */
+.ct-setting-label { display: inline-flex; align-items: center; gap: 6px; }
+.ct-setting-label .de-svg-icon { width: 14px; height: 14px; color: var(--text-secondary); }
+.ct-card,
+.ct-quota-settings,
+.ct-ed-chip,
+.ct-dev-select,
+.ct-chat-canvas .de-file-link { border-color: transparent; }
+.ct-card,
+.ct-quota-settings { background: var(--surface-card); }
+.ct-ed-chip,
+.ct-dev-select { background-color: var(--surface-field); }
+.ct-ed-chip:hover { border-color: transparent; background: var(--surface-hover); }
+.ct-ed-chip--active { border-color: transparent; background: var(--surface-selected); }
+.ct-rp-sec,
+.ct-flat-row,
+.ct-s3-row { border-bottom-color: transparent; }
+.ct-s3-row { padding: 8px 10px; border-radius: 6px; }
+.ct-s3-row:nth-child(odd) { background: color-mix(in srgb, var(--text-primary) 3%, transparent); }
+.ct-wt-blk { border-left: 0; padding-left: 8px; }
+.ct-editor-float { box-shadow: 0 12px 32px rgb(0 0 0 / 20%); }
+.ct-root[data-theme="light"] { font-weight: 400; }
+.ct-root[data-theme="light"] .ct-card__head,
+.ct-root[data-theme="light"] .ct-wt-bar,
+.ct-root[data-theme="light"] .ct-s3-nav-item[aria-selected="true"],
+.ct-root[data-theme="light"] .ct-db-insp-tabs button[aria-selected="true"] { font-weight: 500; }
+.ct-root[data-theme="light"] .ct-ed-chip--active { font-weight: 500; }
 </style>
 </head>
 <body>
@@ -3526,10 +3579,7 @@
 
       <div class="ct-tb-right">
         <button type="button" class="de-icon-button de-icon-button--s" id="btn-open-search" title="Search Everywhere (Shift×2 / Cmd+Shift+A)" aria-label="全局搜索">
-          <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-search"/></svg>
-        </button>
-        <button type="button" class="de-icon-button de-icon-button--s" id="btn-tb-theme" title="切换深浅主题（当前：深色）" aria-label="切换深浅主题">
-          <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-theme"/></svg>
+          <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-search"/></svg>
         </button>
         <button type="button" class="de-icon-button de-icon-button--s" id="btn-tb-settings" aria-expanded="false" title="工作台设置" aria-label="工作台设置">
           <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-settings"/></svg>
@@ -3551,7 +3601,7 @@
         </div>
       </div>
       <div class="ct-pop-row">
-        <span>主题切换</span>
+        <span class="ct-setting-label"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-theme"/></svg><span>主题切换</span></span>
         <div class="de-segmented" role="group" aria-label="主题">
           <button type="button" class="de-segmented__item" data-theme-opt="dark" aria-selected="true">深色</button>
           <button type="button" class="de-segmented__item" data-theme-opt="light" aria-selected="false">浅色</button>
@@ -3626,10 +3676,6 @@
       <aside class="ct-project-pane" id="project-pane" hidden aria-label="左侧工程面板">
         <div class="ct-pane-head">
           <span id="ct-left-title">Project · Healthy_life</span>
-          <div class="ct-dock-view-switch ct-light-only" role="group" aria-label="左侧视图">
-            <button type="button" class="ct-dock-view-switch__btn" data-left-swap="chat" aria-pressed="false">对话</button>
-            <button type="button" class="ct-dock-view-switch__btn" data-left-swap="project" aria-pressed="true">文件</button>
-          </div>
           <span class="de-tag de-tag--brand" id="ct-left-mode-tag" hidden>完整态</span>
         </div>
         <div class="ct-left-panel" id="ct-lpanel-project">
@@ -3691,10 +3737,6 @@
             <span>DevEco Code</span>
           </span>
           <div style="display:inline-flex;align-items:center;gap:4px">
-            <div class="ct-dock-view-switch ct-light-only" role="group" aria-label="左侧视图">
-              <button type="button" class="ct-dock-view-switch__btn" data-left-swap="chat" aria-pressed="true">对话</button>
-              <button type="button" class="ct-dock-view-switch__btn" data-left-swap="project" aria-pressed="false">文件</button>
-            </div>
             <button type="button" class="de-icon-button de-icon-button--s ct-tb-fullonly" id="btn-dock-collapse" title="收起 DevEco Code" aria-label="收起 DevEco Code">
               <svg class="de-svg-icon" aria-hidden="true" style="width:13px;height:13px"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-project-close"/></svg>
             </button>
@@ -3707,11 +3749,7 @@
           </span>
           <kbd class="de-kbd">⌘N</kbd>
         </button>
-        <details class="ct-dock-more" open>
-          <summary>
-            <svg class="de-svg-icon" aria-hidden="true" style="width:11px;height:11px"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-arrow"/></svg>
-            <span>更多</span>
-          </summary>
+        <div class="ct-dock-more">
           <button type="button" class="ct-dock-more__item" id="btn-dock-skills">
             <span class="ct-dock-more__item-left">
               <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-skill"/></svg>
@@ -3724,13 +3762,6 @@
               <span>规则与 Spec</span>
             </span>
             <span class="de-tag de-tag--success" style="font-size:10px">API 22</span>
-          </button>
-          <button type="button" class="ct-dock-more__item" id="btn-dock-review">
-            <span class="ct-dock-more__item-left">
-              <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-unit-test"/></svg>
-              <span>评审待办</span>
-            </span>
-            <span class="de-tag de-tag--warning" id="ct-dock-review-count" style="font-size:10px">2</span>
           </button>
           <button type="button" class="ct-dock-more__item" id="btn-dock-agents">
             <span class="ct-dock-more__item-left">
@@ -3745,12 +3776,12 @@
               <span>插件市场</span>
             </span>
           </button>
-        </details>
+        </div>
         <div class="ct-tree-bar">
           <span class="ct-tree-bar__label">对话</span>
           <div style="display:inline-flex;align-items:center">
             <span class="ct-filter-badge" id="ct-filter-badge" hidden></span>
-            <button type="button" class="ct-filter-btn" id="btn-sess-filter-pop" aria-expanded="false" aria-haspopup="menu" title="筛选对话状态" aria-label="筛选对话状态">
+            <button type="button" class="ct-filter-btn" id="btn-sess-filter-pop" aria-expanded="false" aria-haspopup="menu" title="对话筛选、添加机器与查看用量" aria-label="对话更多操作">
               <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-morehorizontal"/></svg>
             </button>
           </div>
@@ -3759,47 +3790,12 @@
             <button type="button" class="ct-filter-opt" role="menuitem" data-sfilter="running">运行中</button>
             <button type="button" class="ct-filter-opt" role="menuitem" data-sfilter="waiting">待确认</button>
             <button type="button" class="ct-filter-opt" role="menuitem" data-sfilter="starred">收藏</button>
+            <div class="ct-dropdown-sep" role="separator"></div>
+            <button type="button" class="ct-filter-opt" role="menuitem" id="btn-ct-add-machine">添加机器</button>
+            <button type="button" class="ct-filter-opt" role="menuitem" id="btn-sess-quota">查看用量</button>
           </div>
         </div>
         <div class="ct-session-tree" id="ct-session-tree" role="tree" aria-label="多机器与并发 Agent 列表"></div>
-        <div class="ct-dock-foot">
-          <button type="button" class="ct-add-machine-btn" id="btn-ct-add-machine">
-            <svg viewBox="0 0 14 14" width="11" height="11" fill="none" aria-hidden="true"><path d="M7 2.5v9M2.5 7h9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-            <span>添加机器</span>
-          </button>
-          <div class="ct-dock-quota" tabindex="0" aria-label="模型额度（悬停查看详情）">
-            <div class="ct-quota-mini">
-              <svg viewBox="0 0 24 24" width="11" height="11" style="color:#3859FF" aria-hidden="true"><use href="#ag-logo-glm"/></svg>
-              <span class="ct-quota-mini__track"><span class="ct-quota-mini__fill ct-quota-mini__fill--glm"></span></span>
-              <span class="ct-quota-mini__pct">42%</span>
-            </div>
-            <span class="ct-quota-sep" aria-hidden="true">·</span>
-            <div class="ct-quota-mini">
-              <span class="ct-quota-mini__pct">68%</span>
-              <svg viewBox="0 0 24 24" width="11" height="11" style="color:#4D6BFE" aria-hidden="true"><use href="#ag-logo-ds"/></svg>
-              <span class="ct-quota-mini__track"><span class="ct-quota-mini__fill ct-quota-mini__fill--ds"></span></span>
-            </div>
-            <div class="ct-quota-pop" role="tooltip" aria-label="模型周期配额详情">
-              <div class="ct-quota-pop__head"><span>模型周期配额</span><span>本周期</span></div>
-              <div class="ct-quota-pop__row">
-                <div class="ct-quota-pop__meta"><strong><svg viewBox="0 0 24 24" width="11" height="11" style="color:#3859FF" aria-hidden="true"><use href="#ag-logo-glm"/></svg>GLM 5.1</strong><span>42% · 2h 48m</span></div>
-                <div class="ct-quota-track"><div class="ct-quota-fill--glm"></div></div>
-              </div>
-              <div class="ct-quota-pop__row">
-                <div class="ct-quota-pop__meta"><strong><svg viewBox="0 0 24 24" width="11" height="11" style="color:#4D6BFE" aria-hidden="true"><use href="#ag-logo-ds"/></svg>DeepSeek V4</strong><span>68% · 4d 6h</span></div>
-                <div class="ct-quota-track"><div class="ct-quota-fill--ds"></div></div>
-              </div>
-              <div class="ct-quota-pop__row">
-                <div class="ct-quota-pop__meta"><strong><svg viewBox="0 0 24 24" width="11" height="11" style="color:#D97757" aria-hidden="true"><use href="#ag-logo-claude"/></svg>Claude 4</strong><span>59% · 3d 12h</span></div>
-                <div class="ct-quota-track"><div class="ct-quota-fill--claude"></div></div>
-              </div>
-              <div class="ct-quota-pop__row">
-                <div class="ct-quota-pop__meta"><strong><svg viewBox="0 0 24 24" width="11" height="11" style="color:#10A37F" aria-hidden="true"><use href="#ag-logo-codex"/></svg>Codex 5.3</strong><span>18% · 6h 12m</span></div>
-                <div class="ct-quota-track"><div class="ct-quota-fill--codex"></div></div>
-              </div>
-            </div>
-          </div>
-        </div>
       </aside>
 
       <!-- 中心主编辑区 + 宽幅底部抽屉（与左侧 DevEco Code、右侧工具并行） -->
@@ -3876,6 +3872,7 @@
 
         <!-- 代码编辑现场 + 原地悬浮卡 -->
         <div class="ct-editor-wrap" id="editor-wrap"></div>
+        <div class="ct-editor-float-layer" id="editor-float-layer" hidden></div>
 
         <!-- 统一宽幅底部抽屉分割线 -->
         <div class="de-splitter de-splitter--h" id="drawer-splitter" hidden role="separator" aria-orientation="horizontal" aria-label="调整底部抽屉高度"></div>
@@ -4190,7 +4187,7 @@
         </nav>
         <div>
           <div class="ct-s3-pane" id="s3-pane-appearance">
-            <div class="ct-s3-row"><span>主题</span><div class="de-segmented"><button type="button" class="de-segmented__item" data-theme-opt="dark" aria-selected="true">深色</button><button type="button" class="de-segmented__item" data-theme-opt="light" aria-selected="false">浅色</button></div></div>
+            <div class="ct-s3-row"><span class="ct-setting-label"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-theme"/></svg><span>主题</span></span><div class="de-segmented"><button type="button" class="de-segmented__item" data-theme-opt="dark" aria-selected="true">深色</button><button type="button" class="de-segmented__item" data-theme-opt="light" aria-selected="false">浅色</button></div></div>
             <div class="ct-s3-row"><span>界面字体</span><span style="font-family:var(--font-mono)">HarmonyOS Sans SC · 13px</span></div>
             <div class="ct-s3-row"><span>代码字体</span><span style="font-family:var(--font-mono)">JetBrains Mono · 12.5px</span></div>
           </div>
@@ -4200,6 +4197,13 @@
             <div class="ct-s3-row"><span>默认视图模式</span><span class="de-tag de-tag--brand">轻量模式</span></div>
           </div>
           <div class="ct-s3-pane" id="s3-pane-models" hidden>
+            <section class="ct-quota-settings" aria-label="模型周期配额">
+              <div class="ct-card__head"><strong>模型周期配额</strong><span class="ct-subtext">本周期</span></div>
+              <div class="ct-quota-pop__row"><div class="ct-quota-pop__meta"><strong><svg viewBox="0 0 24 24" width="12" height="12" style="color:#3859FF" aria-hidden="true"><use href="#ag-logo-glm"/></svg>GLM 5.1</strong><span>42% · 2h 48m</span></div><div class="ct-quota-track"><div class="ct-quota-fill--glm"></div></div></div>
+              <div class="ct-quota-pop__row"><div class="ct-quota-pop__meta"><strong><svg viewBox="0 0 24 24" width="12" height="12" style="color:#4D6BFE" aria-hidden="true"><use href="#ag-logo-ds"/></svg>DeepSeek V4</strong><span>68% · 4d 6h</span></div><div class="ct-quota-track"><div class="ct-quota-fill--ds"></div></div></div>
+              <div class="ct-quota-pop__row"><div class="ct-quota-pop__meta"><strong><svg viewBox="0 0 24 24" width="12" height="12" style="color:#D97757" aria-hidden="true"><use href="#ag-logo-claude"/></svg>Claude 4</strong><span>59% · 3d 12h</span></div><div class="ct-quota-track"><div class="ct-quota-fill--claude"></div></div></div>
+              <div class="ct-quota-pop__row"><div class="ct-quota-pop__meta"><strong><svg viewBox="0 0 24 24" width="12" height="12" style="color:#10A37F" aria-hidden="true"><use href="#ag-logo-codex"/></svg>Codex 5.3</strong><span>18% · 6h 12m</span></div><div class="ct-quota-track"><div class="ct-quota-fill--codex"></div></div></div>
+            </section>
             <div class="ct-s3-row"><span>默认编码模型</span><span class="de-tag de-tag--success">Harmony-Coder</span></div>
             <div class="ct-s3-row"><span>GLM 5.1</span><input type="checkbox" role="switch" class="de-switch" checked aria-label="启用 GLM 5.1"></div>
             <div class="ct-s3-row"><span>DeepSeek-R1（BYOK）</span><input type="checkbox" role="switch" class="de-switch" checked aria-label="启用 DeepSeek-R1"></div>
@@ -4819,15 +4823,16 @@
       return '<div class="ct-code-row"' + attrs + '><span class="ct-gutter" data-toggle-bp="' + r.ln + '" title="点击切换断点">' + bulbHtml + bpHtml + r.ln + '</span><span class="ct-code-txt">' + r.html + hintHtml + originHtml + '</span></div>';
     }).join('');
 
+    var floatHtml = '';
     if (state.editorFloat === 'intention') {
-      html += '<div class="ct-editor-float">' +
+      floatHtml = '<div class="ct-editor-float">' +
         '<div class="ct-editor-float__head"><span>Alt+Enter · 意图修复</span><button type="button" class="ct-ed-chip" id="btn-float-close">Esc</button></div>' +
         '<button type="button" class="ct-float-opt ct-float-opt--primary" id="btn-fix-router"><span><strong>AI 迁移：</strong>将 @ohos.router 切换为 Navigation + V2</span><span class="de-tag de-tag--brand">API 22</span></button>' +
         '<button type="button" class="ct-float-opt ct-float-opt--primary" id="btn-fix-safearea"><span><strong>AI 修复：</strong>补全 expandSafeArea</span><span class="de-tag de-tag--success">预览 Diff</span></button>' +
         '<button type="button" class="ct-float-opt" id="btn-fix-native"><span>Suppress warning / Extract method...</span><span class="ct-subtext">原生</span></button>' +
       '</div>';
     } else if (state.editorFloat === 'inline') {
-      html += '<div class="ct-editor-float">' +
+      floatHtml = '<div class="ct-editor-float">' +
         '<div class="ct-editor-float__head"><span>行内编辑 · Cmd+I</span><button type="button" class="ct-ed-chip" id="btn-float-close">Esc</button></div>' +
         '<div style="display:flex;gap:6px;align-items:center">' +
           '<button type="button" class="ct-ed-chip" id="btn-try-downgrade">修改 SDK 为 5.0</button>' +
@@ -4843,7 +4848,7 @@
         '2/3 · string.json：预测补全词条 "cart_discount_label": "已优惠"',
         '3/3 · native_bridge.d.ts：同步更新 C++ NAPI 类型声明'
       ];
-      html += '<div class="ct-editor-float">' +
+      floatHtml = '<div class="ct-editor-float">' +
         '<div class="ct-editor-float__head"><span>跨语言编辑预测 (NES)</span><button type="button" class="ct-ed-chip" id="btn-float-close">Esc</button></div>' +
         '<div class="ct-diff-preview">' + steps.map(function (st, idx) {
           var cls = idx <= state.nesStep ? 'de-diff-line--add' : '';
@@ -4856,6 +4861,11 @@
     }
 
     editorWrap.innerHTML = html;
+    var floatLayer = document.getElementById('editor-float-layer');
+    if (floatLayer) {
+      floatLayer.innerHTML = floatHtml;
+      floatLayer.hidden = !floatHtml;
+    }
 
     editorWrap.querySelectorAll('[data-toggle-bp]').forEach(function (g) {
       g.addEventListener('click', function (e) {
@@ -5225,9 +5235,8 @@
           return '<div class="ct-sess-row" role="treeitem" aria-selected="' + (active ? 'true' : 'false') + '">' +
             '<button type="button" class="de-nav__item" data-select-sess="' + escHtml(s.id) + '"' + (active ? ' aria-current="page"' : '') + ' title="' + escHtml(s.title) + '">' +
               stDot +
-              '<span class="ct-ag-ico ct-ag-ico--' + ag + '">' + (agIcoSvg[ag] || agIcoSvg.glm) + '</span>' +
+              '<span class="ct-ag-ico ct-ag-ico--' + ag + '" title="模型：' + escHtml(s.model || 'glm-5.1') + '" aria-label="模型：' + escHtml(s.model || 'glm-5.1') + '">' + (agIcoSvg[ag] || agIcoSvg.glm) + '</span>' +
               '<span class="de-nav__text">' + escHtml(s.title) + '</span>' +
-              '<span class="ct-sess-model">' + escHtml(s.model || 'glm-5.1') + '</span>' +
               '<span class="de-nav__meta">' + escHtml(s.time) + '</span>' +
             '</button>' +
             '<div class="ct-sess-acts">' +
@@ -5240,10 +5249,9 @@
           '<div class="ct-wt-bar">' +
             aggDot +
             '<span class="ct-wt-bar__name">' + escHtml(w.name) + '</span>' +
-            (w.primary ? '<span class="ct-wt-primary">primary</span>' : '') +
             '<button type="button" class="ct-wt-add-btn" data-ct-wt-add="' + escHtml(h.id + '|' + w.name + '|' + w.branch) + '" title="在此 Worktree 新增并发 Agent" aria-label="新增并发 Agent"><svg viewBox="0 0 14 14" width="11" height="11" fill="none"><path d="M7 2.5v9M2.5 7h9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>' +
           '</div>' +
-          '<div class="ct-wt-branch">' + escHtml(w.branch) + '</div>' +
+          '<div class="ct-wt-branch" title="对话：' + escHtml(w.list.map(function (s) { return s.title; }).join('、')) + '" aria-label="对话：' + escHtml(w.list.map(function (s) { return s.title; }).join('、')) + '">' + escHtml(w.branch) + '</div>' +
           rowsHtml +
         '</div>';
       }).join('') || '<div style="padding:3px 8px;font-size:10.5px;color:var(--text-tertiary)">已在线 · 等待派发任务</div>';
@@ -5723,16 +5731,10 @@
           '<button type="button" class="ct-ed-chip" id="btn-ct-db-recall">召回</button>' +
         '</div>' +
         '<div class="ct-rp-sec" style="padding-bottom:6px">' +
-          '<div class="ct-card__head">' +
-            '<div class="de-segmented" role="group" aria-label="预览模式">' +
-              '<button type="button" class="de-segmented__item" data-prev-mode="previewer" aria-selected="' + (state.previewMode === 'previewer') + '" style="height:22px;font-size:11px;padding:0 7px">Previewer</button>' +
-              '<button type="button" class="de-segmented__item" data-prev-mode="device" aria-selected="' + (state.previewMode === 'device') + '" style="height:22px;font-size:11px;padding:0 7px">真机</button>' +
-            '</div>' +
-            '<button type="button" class="ct-ed-chip" id="btn-ct-pop-db"><svg class="de-svg-icon" aria-hidden="true" style="width:12px;height:12px"><use href="../../design-system/icons/sprite.svg#nu-general-externallink"/></svg><span>Device Box</span></button>' +
-          '</div>' +
           '<div class="ct-dev-row">' +
             '<select class="ct-dev-select" id="ct-dev-select" aria-label="切换预览设备">' + optsHtml + '</select>' +
             '<button type="button" class="ct-ed-chip" id="btn-ct-add-dev"' + (availKeys.length ? '' : ' disabled') + '>+ 添加</button>' +
+            '<button type="button" class="ct-ed-chip" id="btn-ct-pop-db"><svg class="de-svg-icon" aria-hidden="true" style="width:12px;height:12px"><use href="../../design-system/icons/sprite.svg#nu-general-externallink"/></svg><span>Device Box</span></button>' +
           '</div>' +
         '</div>' +
         '<div class="ct-db-stage" data-guides="' + (state.simGuides ? 'true' : 'false') + '" data-livewin="' + (state.simLivewin ? 'true' : 'false') + '">' +
@@ -5790,9 +5792,6 @@
       if (btnZout) btnZout.addEventListener('click', function () { state.dbZoom = Math.max(60, state.dbZoom - 10); renderRight(); });
       var btnShot = document.getElementById('btn-ct-shot');
       if (btnShot) btnShot.addEventListener('click', function () { toast('已保存 ' + spCur.name + ' 截屏至产物'); });
-      rightBody.querySelectorAll('[data-prev-mode]').forEach(function (b) {
-        b.addEventListener('click', function () { state.previewMode = b.getAttribute('data-prev-mode'); renderRight(); });
-      });
       var btnCtGuides = document.getElementById('btn-ct-guides');
       if (btnCtGuides) btnCtGuides.addEventListener('click', function () { state.simGuides = !state.simGuides; renderRight(); });
       var btnCtOv = document.getElementById('btn-ct-overlay');
@@ -6159,9 +6158,6 @@
     updatePreviewDot();
     toast('热重载已生效');
   });
-  document.getElementById('btn-tb-theme').addEventListener('click', function () {
-    applyTheme(state.theme === 'dark' ? 'light' : 'dark');
-  });
   var btnTbAccount = document.getElementById('btn-tb-account');
   if (btnTbAccount) btnTbAccount.addEventListener('click', function () {
     toast('华为开发者账号 · 已登录（API 22）');
@@ -6365,25 +6361,6 @@
     syncLeftSwapBtns();
     syncLeftToggleBtn();
   }
-  document.querySelectorAll('[data-left-swap]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var target = b.getAttribute('data-left-swap');
-      state.leftPanelMode = target;
-      if (target === 'project') {
-        switchCtLeftTool('project');
-        projectPane.hidden = false;
-        if (aiDock) aiDock.hidden = true;
-        state.activeCenter = 'code';
-      } else {
-        projectPane.hidden = true;
-        if (aiDock) aiDock.hidden = false;
-        state.activeCenter = 'chat';
-      }
-      syncCenterView();
-      syncLeftSwapBtns();
-      syncLeftToggleBtn();
-    });
-  });
   document.querySelectorAll('[data-ct-ltool]').forEach(function (b) {
     b.addEventListener('click', function () {
       var k = b.getAttribute('data-ct-ltool');
@@ -6789,8 +6766,18 @@
       var next = presets[(state.extraHosts || []).length % presets.length];
       var uid = next.id + '_' + Date.now();
       state.extraHosts.push({ id: uid, name: next.name, sub: next.sub, icon: next.icon, isExtra: true });
+      if (filterMenu) filterMenu.hidden = true;
+      if (filterBtn) filterBtn.setAttribute('aria-expanded', 'false');
       renderSessionTree();
       toast('已纳管远端机器：' + next.name + ' (' + next.sub + ')');
+    });
+
+    var btnSessionQuota = document.getElementById('btn-sess-quota');
+    if (btnSessionQuota) btnSessionQuota.addEventListener('click', function () {
+      filterMenu.hidden = true;
+      filterBtn.setAttribute('aria-expanded', 'false');
+      document.getElementById('settings-s3-backdrop').hidden = false;
+      document.querySelector('[data-s3-tab="models"]').click();
     });
 
     if (filterBtn && filterMenu) {
