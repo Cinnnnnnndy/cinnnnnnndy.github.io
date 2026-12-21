@@ -36,6 +36,7 @@
  *   fillHeight    缩放到接近容器高度（用于双机并排统一高度）
  *   screenId      给屏幕节点指定 id（兼容旧代码如 'sim-screen'）
  *   badge         标题栏右侧小字（默认取设备布局名）
+ *   srcRef        遮挡标注里的源码位置（默认 'CartFooter.ets:28'）
  *   theme         'light'|'dark'|'auto'（auto 跟随最近 [data-theme] 祖先）
  *   className     附加到 .hmd-host 的自定义类
  */
@@ -328,7 +329,7 @@
         parts += '<span class="hmd-g-band" style="top:' + bandTop + 'px;height:' + (16 + ov) + 'px"></span>' +
           '<span class="hmd-g-hit" style="top:' + bandTop + 'px;right:16px;width:180px;height:' + (16 + ov) + 'px"></span>' +
           '<span class="hmd-g-dim" style="top:' + bandTop + 'px;left:' + (vpW - 16 - 180 - 34) + 'px;height:' + (16 + ov) + 'px"></span>' +
-          '<span class="hmd-g-label hmd-g-label--err" style="top:' + Math.max(hw.safeTop + 6, bandTop - 30) + 'px;right:16px">遮挡 ' + ov + 'vp · CartFooter.ets:28</span>';
+          '<span class="hmd-g-label hmd-g-label--err" style="top:' + Math.max(hw.safeTop + 6, bandTop - 30) + 'px;right:16px">遮挡 ' + ov + 'vp · ' + esc(st.srcRef || 'CartFooter.ets:28') + '</span>';
       } else {
         parts += '<span class="hmd-g-band hmd-g-band--ok" style="top:' + safeY + 'px;height:' + hw.safeBottom + 'px"></span>' +
           '<span class="hmd-g-label hmd-g-label--ok" style="top:' + Math.max(hw.safeTop + 6, safeY - 30) + 'px;right:16px">SafeArea 已避让 ' + hw.safeBottom + 'vp · 0 遮挡</span>';
@@ -403,6 +404,7 @@
       fillHeight: false,
       screenId: host.getAttribute('data-hm-screen-id') || '',
       badge: '',
+      srcRef: host.getAttribute('data-hm-src-ref') || '',
       theme: 'auto',
       uiTheme: 'light',
       className: host.getAttribute('data-hm-class') || ''
