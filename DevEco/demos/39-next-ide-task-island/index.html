@@ -10118,9 +10118,9 @@ I  Ability: foldStatus expanded</pre>
 
     <nav class="de-stripe nx-right-stripe" aria-label="右侧验收画布工具条">
       <div class="de-stripe__group">
-        <button type="button" class="de-icon-button de-icon-button--m" data-rtool="pane-code" aria-pressed="true" data-tip="代码与变更" data-tip-sub="源码 / 变更 Diff" aria-label="代码与变更"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-folder"/></svg></button>
-        <button type="button" class="de-icon-button de-icon-button--m" data-rtool="pane-device" aria-pressed="false" data-tip="设备与验证 · Device Box" data-tip-sub="投屏 / 三形态 / 独立模拟器" aria-label="设备与验证"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-inspector"/></svg><span class="nx-rslot" id="rslot-device-dot"><span class="nx-rdot nx-rdot--error"></span></span></button>
-        <button type="button" class="de-icon-button de-icon-button--m" data-rtool="pane-artifacts" aria-pressed="false" data-tip="产物与报告" data-tip-sub="报告 / 性能画像 / HAP" aria-label="产物与报告"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-file"/></svg></button>
+        <button type="button" class="de-icon-button de-icon-button--m" data-rtool="pane-code" aria-pressed="true" data-tip="变更" data-tip-sub="源码 / 变更 Diff" aria-label="变更"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-folder"/></svg></button>
+        <button type="button" class="de-icon-button de-icon-button--m" data-rtool="pane-device" aria-pressed="false" data-tip="验证 · Device Box" data-tip-sub="投屏 / 三形态 / 独立模拟器" aria-label="验证"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-inspector"/></svg><span class="nx-rslot" id="rslot-device-dot"><span class="nx-rdot nx-rdot--error"></span></span></button>
+        <button type="button" class="de-icon-button de-icon-button--m" data-rtool="pane-artifacts" aria-pressed="false" data-tip="产物" data-tip-sub="报告 / 性能画像 / HAP" aria-label="产物"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-file"/></svg></button>
         <button type="button" class="de-icon-button de-icon-button--m" id="btn-rtool-custom-ext" data-rtool="pane-custom-ext" aria-pressed="false" data-tip="鸿蒙规范自检" data-tip-sub="已固定自定义面板" aria-label="鸿蒙规范自检" hidden><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-pin"/></svg></button>
       </div>
       <div class="de-stripe__group nx-stripe-bottom">
@@ -14600,7 +14600,7 @@ cindy@deveco Healthy_life % </pre>
     var SESSION_GUARD_PANES = {
       'pane-diff': '变更审阅 Diff',
       'pane-verify': '多形态自验证',
-      'pane-artifacts': '产物与报告',
+      'pane-artifacts': '产物',
       'pane-perf': '性能画像',
       'pane-subagent': 'Subagent 轨迹'
     };
@@ -15509,9 +15509,9 @@ cindy@deveco Healthy_life % </pre>
   /* === NX_V20_HTABS_SUMMARY_JS === */
   (function initNxV20(){
     var TAB_META = {
-      'pane-code': { label: '代码与变更', icon: 'hm-工具栏-ic-ide-folder', kbd: '⌘1', pinned: true },
-      'pane-device': { label: '设备与验证', icon: 'hm-工具栏-inspector', kbd: '⌘2', pinned: true, dot: true },
-      'pane-artifacts': { label: '产物与报告', icon: 'hm-ic-ide-file', kbd: '⌘3', pinned: true },
+      'pane-code': { label: '变更', icon: 'hm-工具栏-ic-ide-folder', kbd: '⌘1', pinned: true },
+      'pane-device': { label: '验证', icon: 'hm-工具栏-inspector', kbd: '⌘2', pinned: true, dot: true },
+      'pane-artifacts': { label: '产物', icon: 'hm-ic-ide-file', kbd: '⌘3', pinned: true },
       'pane-terminal': { label: '终端', icon: 'hm-工具栏-ic-ide-terminal', kbd: '⌘4', pinned: true },
       'pane-logs': { label: 'HiLog 日志', icon: 'hm-工具栏-ic-ide-log' },
       'pane-subagent': { label: '轨迹预览', icon: 'hm-ic-ide-file' },
@@ -15525,9 +15525,9 @@ cindy@deveco Healthy_life % </pre>
     var uidSeq = 10;
     var typeSeq = { 'pane-code': 1, 'pane-device': 1, 'pane-artifacts': 1, 'pane-terminal': 1 };
     var openTabs = [
-      { uid: 'code-1', paneId: 'pane-code', label: '代码与变更', kbd: '⌘1', pinned: true },
-      { uid: 'device-1', paneId: 'pane-device', label: '设备与验证', kbd: '⌘2', pinned: true, dot: true },
-      { uid: 'artifacts-1', paneId: 'pane-artifacts', label: '产物与报告', kbd: '⌘3', pinned: true },
+      { uid: 'code-1', paneId: 'pane-code', label: '变更', kbd: '⌘1', pinned: true },
+      { uid: 'device-1', paneId: 'pane-device', label: '验证', kbd: '⌘2', pinned: true, dot: true },
+      { uid: 'artifacts-1', paneId: 'pane-artifacts', label: '产物', kbd: '⌘3', pinned: true },
       { uid: 'term-1', paneId: 'pane-terminal', label: '终端', kbd: '⌘4', pinned: true }
     ];
     var activeUid = '';
