@@ -8989,10 +8989,11 @@ button.de-tree__row {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: safe center;
   gap: 7px;
   min-height: 360px;
-  padding: 12px 10px 52px;
+  padding: 12px 10px 14px;
+  overflow-y: auto;
   background-color: #1c1d22;
   background-image: radial-gradient(rgba(255,255,255,0.10) 1px, transparent 1px);
   background-size: 16px 16px;
@@ -9029,10 +9030,10 @@ button.de-tree__row {
   color: var(--text-secondary);
 }
 .ct-db-dock {
-  position: absolute;
-  bottom: 9px;
-  left: 50%;
-  transform: translateX(-50%);
+  position: static;
+  transform: none;
+  margin-top: 4px;
+  flex: none;
   display: inline-flex;
   align-items: center;
   gap: 1px;
@@ -9785,6 +9786,13 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
 }
 #ct-root[data-center="preview"] .ct-right-pane--editor .ct-rp-sec {
   border-bottom: 1px solid var(--line);
+}
+/* 浅色模式警告/阻塞徽标可读性增强（对齐 Demo 39） */
+#ct-root[data-theme="light"] .de-tag--warning,
+#ct-root[data-theme="light"] .ct-ag-st--blocked {
+  color: #b45309 !important;
+  background: rgba(217, 119, 6, 0.14) !important;
+  border-color: rgba(217, 119, 6, 0.28) !important;
 }
 #ct-root[data-center="preview"] .ct-right-pane--editor .ct-db-insp-tabs {
   grid-column: 2;
