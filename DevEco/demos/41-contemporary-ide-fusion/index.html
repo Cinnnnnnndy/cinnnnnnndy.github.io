@@ -3519,6 +3519,31 @@
 .ct-root[data-theme="light"] .ct-s3-nav-item[aria-selected="true"],
 .ct-root[data-theme="light"] .ct-db-insp-tabs button[aria-selected="true"] { font-weight: 500; }
 .ct-root[data-theme="light"] .ct-ed-chip--active { font-weight: 500; }
+.ct-harness-tabs { border-bottom-color: transparent; }
+.ct-htab[aria-selected="true"] { border-bottom-color: var(--tab-indicator-active); }
+body:has(#ct-root[data-theme="light"]) .ct-modal,
+body:has(#ct-root[data-theme="light"]) .ct-s3-dialog,
+body:has(#ct-root[data-theme="light"]) .ct-settings-pop,
+body:has(#ct-root[data-theme="light"]) .ct-editor-float {
+  border-color: color-mix(in srgb, var(--text-primary) 6%, transparent);
+  background:
+    linear-gradient(var(--surface-menu), var(--surface-menu)) padding-box,
+    linear-gradient(120deg,
+      color-mix(in srgb, var(--text-secondary) 4%, transparent),
+      color-mix(in srgb, var(--ct-flow-mid) 10%, transparent),
+      color-mix(in srgb, var(--ct-flow-highlight) 7%, transparent),
+      color-mix(in srgb, var(--text-secondary) 4%, transparent)) border-box;
+}
+body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
+  border-color: color-mix(in srgb, var(--text-primary) 5%, transparent);
+  background:
+    linear-gradient(var(--surface-field), var(--surface-field)) padding-box,
+    linear-gradient(115deg,
+      color-mix(in srgb, var(--text-secondary) 4%, transparent),
+      color-mix(in srgb, var(--ct-flow-mid) 10%, transparent),
+      color-mix(in srgb, var(--ct-flow-highlight) 7%, transparent),
+      color-mix(in srgb, var(--text-secondary) 4%, transparent)) border-box;
+}
 
 /* 面性优先 + ZCode 风格渐变流线：静态分格让位于填充，线条仅作焦点装饰 */
 #ct-root {
@@ -3527,6 +3552,11 @@
   --surface-selected: color-mix(in srgb, var(--text-primary) 10%, transparent);
   --text-on-selected: var(--text-primary);
   --tab-indicator-active: color-mix(in srgb, var(--text-primary) 58%, transparent);
+}
+#ct-root[data-theme="light"] {
+  --text-primary: #292c33;
+  --text-secondary: #5b606a;
+  --text-tertiary: #80858f;
 }
 #ct-root .de-stripe .de-icon-button[aria-pressed="true"] {
   background: var(--surface-selected);
@@ -4026,6 +4056,9 @@
             <span>DevEco Code</span>
           </span>
           <div style="display:inline-flex;align-items:center;gap:4px">
+            <button type="button" class="de-icon-button de-icon-button--s" id="btn-code-search" title="搜索代码 (Cmd+Shift+F)" aria-label="搜索代码">
+              <svg class="de-svg-icon" aria-hidden="true" style="width:13px;height:13px"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-search"/></svg>
+            </button>
             <button type="button" class="de-icon-button de-icon-button--s ct-tb-fullonly" id="btn-dock-collapse" title="收起 DevEco Code" aria-label="收起 DevEco Code">
               <svg class="de-svg-icon" aria-hidden="true" style="width:13px;height:13px"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-project-close"/></svg>
             </button>
@@ -4424,24 +4457,24 @@
     </div>
   </div>
 
-  <!-- Shift×2 Search Everywhere 全局命令面板（S9 650px 规范 + 三级路由） -->
+  <!-- Shift×2 全局搜索与 Cmd+Shift+F 代码搜索命令面板 -->
   <div class="ct-backdrop" id="search-backdrop" hidden role="dialog" aria-modal="true" aria-label="Search Everywhere 全局搜索">
     <div class="ct-search-dialog">
-      <div class="de-palette__tabs" style="height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border-bottom:1px solid var(--line)">
+      <div class="de-palette__tabs" style="height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border-bottom:0">
         <div style="display:flex;align-items:center;gap:12px">
-          <span class="de-palette__tab" data-active="true">All</span>
-          <span class="de-palette__tab">Classes</span>
-          <span class="de-palette__tab">Actions</span>
-          <span class="de-palette__tab">Tool Windows</span>
+          <span class="de-palette__tab" data-search-tab="0" data-active="true">All</span>
+          <span class="de-palette__tab" data-search-tab="1">Classes</span>
+          <span class="de-palette__tab" data-search-tab="2">Actions</span>
+          <span class="de-palette__tab" data-search-tab="3">Tool Windows</span>
         </div>
-        <kbd class="de-kbd">Shift×2</kbd>
+        <kbd class="de-kbd" id="search-scope-kbd">Shift×2</kbd>
       </div>
-      <div class="de-palette__search" style="height:37px;display:flex;align-items:center;gap:8px;padding:0 12px;border-bottom:1px solid var(--line)">
+      <div class="de-palette__search" style="height:37px;display:flex;align-items:center;gap:8px;padding:0 12px;border-bottom:0">
         <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-search"/></svg>
         <input type="text" id="global-search-input" placeholder="输入 Logcat、Profiler、Resource、Commit、Project 别名直达..." style="flex:1;border:none;background:transparent;color:var(--text-primary);font-family:var(--font-ui);font-size:13px;outline:none" aria-label="全局检索">
       </div>
       <div id="global-search-list" style="padding:6px 0;max-height:310px;overflow:auto"></div>
-      <div style="height:34px;padding:0 12px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--text-tertiary)">
+      <div style="height:34px;padding:0 12px;border-top:0;display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--text-tertiary)">
         <span>Enter 打开 · Esc 关闭</span>
         <kbd class="de-kbd">Esc</kbd>
       </div>
@@ -6454,10 +6487,31 @@
     { name: 'Native C++ Debug 断点调试', tier: 'L3 切完整态', cls: 'de-tag--warning', run: function () { state.activeDrawer = 'lldb'; renderDrawer(); setViewMode('full', true); } }
   ];
 
+  function openCodeFile(file) {
+    state.activeRight = 'none';
+    state.activeFile = file;
+    state.activeCenter = 'code';
+    state.editorFloat = null;
+    renderRight();
+    syncFileTabs();
+    renderEditor();
+  }
+
+  var CODE_SEARCH_ITEMS = [
+    { name: 'CartFooter.ets:31 · expandSafeArea([...])', tier: '安全区', cls: 'de-tag--success', run: function () { openCodeFile('CartFooter.ets'); } },
+    { name: 'CartFooter.ets:2 · @ohos.router', tier: '可迁移', cls: 'de-tag--warning', run: function () { openCodeFile('CartFooter.ets'); } },
+    { name: 'CartModel.ets:18 · getTotalPrice()', tier: 'Symbol', cls: 'de-tag--brand', run: function () { openCodeFile('CartModel.ets'); } },
+    { name: 'module.json5:9 · ohos.permission.CAMERA', tier: 'Manifest', cls: 'de-tag--brand', run: function () { openCodeFile('module.json5'); } },
+    { name: 'build-profile.json5 · api22-lock', tier: 'Build', cls: 'de-tag--brand', run: function () { openCodeFile('build-profile.json5'); } },
+    { name: 'audio_render.cpp:86 · nullptr check', tier: 'C++', cls: 'de-tag--brand', run: function () { openCodeFile('audio_render.cpp'); } }
+  ];
+  var searchScope = 'all';
+
   function renderSearchList(q) {
     var box = document.getElementById('global-search-list');
     var kw = (q || '').trim().toLowerCase();
-    var hits = SEARCH_ITEMS.filter(function (it) { return !kw || it.name.toLowerCase().indexOf(kw) !== -1; });
+    var items = searchScope === 'code' ? CODE_SEARCH_ITEMS : SEARCH_ITEMS;
+    var hits = items.filter(function (it) { return !kw || it.name.toLowerCase().indexOf(kw) !== -1; });
     box.innerHTML = hits.map(function (it, i) {
       return '<button type="button" class="ct-search-row" data-sidx="' + i + '"><span>' + escHtml(it.name) + '</span><span class="de-tag ' + it.cls + '">' + escHtml(it.tier) + '</span></button>';
     }).join('') || '<div class="ct-subtext" style="padding:12px">未找到匹配项</div>';
@@ -6468,6 +6522,25 @@
         hits[idx].run();
       });
     });
+  }
+
+  function openSearch(scope) {
+    searchScope = scope === 'code' ? 'code' : 'all';
+    var codeOnly = searchScope === 'code';
+    var labels = codeOnly ? ['Code', 'Files', 'Symbols'] : ['All', 'Classes', 'Actions', 'Tool Windows'];
+    searchBackdrop.hidden = false;
+    searchBackdrop.setAttribute('aria-label', codeOnly ? '代码搜索' : 'Search Everywhere 全局搜索');
+    document.querySelectorAll('[data-search-tab]').forEach(function (tab, i) {
+      tab.textContent = labels[i] || '';
+      tab.style.display = i < labels.length ? '' : 'none';
+    });
+    document.getElementById('search-scope-kbd').textContent = codeOnly ? '⇧⌘F' : 'Shift×2';
+    var inp = document.getElementById('global-search-input');
+    inp.placeholder = codeOnly ? '搜索当前工程代码、文件与符号…' : '输入 Logcat、Profiler、Resource、Commit、Project 别名直达...';
+    inp.setAttribute('aria-label', codeOnly ? '代码检索' : '全局检索');
+    inp.value = '';
+    renderSearchList('');
+    inp.focus();
   }
 
   function openPlugin(title) {
@@ -6633,11 +6706,8 @@
     commitBackdrop.hidden = true; toast('已提交并推送至 feat/cart-checkout');
   });
 
-  document.getElementById('btn-open-search').addEventListener('click', function () {
-    searchBackdrop.hidden = false;
-    var inp = document.getElementById('global-search-input');
-    inp.value = ''; renderSearchList(''); inp.focus();
-  });
+  document.getElementById('btn-open-search').addEventListener('click', function () { openSearch('all'); });
+  document.getElementById('btn-code-search').addEventListener('click', function () { openSearch('code'); });
   document.getElementById('global-search-input').addEventListener('input', function (e) { renderSearchList(e.target.value); });
 
   document.querySelectorAll('[data-tour]').forEach(function (b) {
@@ -6658,12 +6728,11 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Shift') {
       var now = Date.now();
-      if (now - lastShiftAt < 380) {
-        searchBackdrop.hidden = false;
-        var inp = document.getElementById('global-search-input');
-        inp.value = ''; renderSearchList(''); inp.focus();
-      }
+      if (now - lastShiftAt < 380) openSearch('all');
       lastShiftAt = now;
+    } else if ((e.metaKey || e.ctrlKey) && e.shiftKey && e.key.toLowerCase() === 'f') {
+      e.preventDefault();
+      openSearch('code');
     } else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault(); commitBackdrop.hidden = false;
     } else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'i') {
@@ -6861,7 +6930,7 @@
       { text: '切换至 Diff 视图', run: function () { state.editorView = 'diff'; renderEditor(); } }
     ],
     Help: [
-      { text: 'Search Everywhere', kbd: 'Shift×2', run: function () { searchBackdrop.hidden = false; renderSearchList(''); } },
+      { text: 'Search Everywhere', kbd: 'Shift×2', run: function () { openSearch('all'); } },
       { text: 'HarmonyOS API 22 文档', run: function () { toast('已挂载 Docs MCP (API 22)'); } }
     ]
   };

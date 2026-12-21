@@ -35,6 +35,7 @@ STEPS = [
     ("02 轻量 Code · 对话与协作", "创建本地插件", "?right=none", "document.getElementById('btn-dock-plugins').click();document.querySelector('[data-cp-tab=dev]').click()"),
     ("02 轻量 Code · 对话与协作", "新建对话", "?right=none", "document.getElementById('btn-dock-new').click()"),
     ("02 轻量 Code · 对话与协作", "Search Everywhere", "?right=preview&modal=search", ""),
+    ("02 轻量 Code · 对话与协作", "代码搜索 · 浅色", "?theme=light&right=none&modal=search", "document.getElementById('btn-code-search').click()"),
     ("02 轻量 Code · 对话与协作", "工作台快捷设置", "?right=preview", "document.getElementById('btn-tb-settings').click()"),
     ("03 完整 IDE · 工程与调试", "Project 工程树", "?mode=full&right=none&file=CartFooter.ets", ""),
     ("03 完整 IDE · 工程与调试", "全局搜索结果", "?mode=full&right=none&file=CartFooter.ets", "document.querySelector('[data-ct-ltool=search]').click()"),
