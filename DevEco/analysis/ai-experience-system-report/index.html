@@ -2515,7 +2515,7 @@ export function BrandLiquidMark() {
         <!-- ================= 13 COMPETITOR 1+4+1 ================= -->
         <section class="grp" id="competitor-141">
           <div class="section-head"><span>13</span><h2>竞品「1+4+1」深度分析：实图证据、演进实证、钩子映射与执行手册</h2></div>
-          <p class="lede2">本章完整并入《DevEco 8.0 竞品「1+4+1」深度分析报告》（2026-12-20 版，原独立页已改为跳转至此）：总览与三句研判 → N02 IDE 演进 → N03A–D 四项洞察 → N19 Multica 前瞻 → <strong>Orca × Herdr 多 Agent 调度专题</strong> → 平台对照与钩子映射 → 结构评审与高层 8 问 → 18 张实拍剧本。29 张实拍截图均可点击放大。</p>
+          <p class="lede2">本章完整并入《DevEco 8.0 竞品「1+4+1」深度分析报告》（2026-12-20 版，原独立页已改为跳转至此）：总览与三句研判 → N02 IDE 演进 → N03A–D 四项洞察 → N19 Multica 前瞻 → <strong>Orca × Herdr 多 Agent 与多设备调度专题</strong> → 平台对照与钩子映射 → 结构评审与高层 8 问 → 18 张实拍剧本。31 张实拍截图均可点击放大。</p>
           <div class="cmp141">
     <div class="cmp-hero" id="sec-overview">
       <div class="kicker">DevEco Studio &amp; Code 8.0 · Competitor Visual Evidence &amp; UX Synthesis</div>
@@ -3345,15 +3345,21 @@ export function BrandLiquidMark() {
       <div class="point-stack">
         <article class="point-card">
           <div class="point-visual">
-            <div class="img-pair">
-              <figure class="shot-frame">
-                <img src="./assets/competitor/orca-worktrees.jpg" alt="Orca 多 Agent 并行独立 Git Worktree 会话视图">
-                <figcaption class="shot-cap"><span><strong>Orca · P151</strong> 25+ 种 Agent 各跑独立 Worktree + 远程通知</span><span class="zoom-hint">点击放大</span></figcaption>
+            <div style="display:grid;grid-template-columns:170px minmax(0,1fr);gap:10px;align-items:start;">
+              <figure class="shot-frame" style="margin:0;">
+                <img src="./assets/competitor/orca-sidebar-tree.png" alt="Orca 左侧栏 Host → Project → Worktree → 多模型 Agent 并发树与底部额度条" style="max-height:420px;width:100%;object-fit:contain;background:#161618;">
+                <figcaption class="shot-cap"><span><strong>Orca 真实侧栏</strong> 4 层并发树 + 底部额度条</span><span class="zoom-hint">放大</span></figcaption>
               </figure>
-              <figure class="shot-frame">
-                <img src="./assets/competitor/orca-review.jpg" alt="Orca 差异审查、批注回流与多子系统并行 Review">
-                <figcaption class="shot-cap"><span><strong>Orca · P152</strong> 行级 Diff 批注回流与 6 子系统并行审阅</span><span class="zoom-hint">点击放大</span></figcaption>
-              </figure>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <figure class="shot-frame" style="margin:0;">
+                  <img src="./assets/competitor/orca-worktrees.jpg" alt="Orca 多 Agent 并行独立 Git Worktree 会话视图">
+                  <figcaption class="shot-cap"><span><strong>Orca · P151</strong> 25+ 种 Agent 各跑独立 Worktree</span><span class="zoom-hint">点击放大</span></figcaption>
+                </figure>
+                <figure class="shot-frame" style="margin:0;">
+                  <img src="./assets/competitor/orca-review.jpg" alt="Orca 差异审查、批注回流与多子系统并行 Review">
+                  <figcaption class="shot-cap"><span><strong>Orca · P152</strong> 行级 Diff 批注回流与并行审阅</span><span class="zoom-hint">点击放大</span></figcaption>
+                </figure>
+              </div>
             </div>
           </div>
           <div class="point-analysis">
@@ -3361,30 +3367,35 @@ export function BrandLiquidMark() {
               <span class="badge purple">Orca · stablyai/orca</span>
               <span class="badge blue">MIT · Worktree ADE</span>
             </div>
-            <h3 class="point-title">1 任务 = 1 独立 Git Worktree，把“审查 Agent 输出”做成一等产品能力</h3>
+            <h3 class="point-title">左侧 4 层并发树（主机 → 工程 → Worktree → 多 Agent），把隔离与额度摆在手边</h3>
             <div class="a-block">
               <div class="a-label">机制拆解</div>
               <ul>
-                <li><strong>物理隔离并发</strong>：每个任务自动创建独立 Git Worktree 与专属分支，彻底消除多 Agent 在同一目录改同一文件导致的状态覆盖与 <code>git status</code> 混乱。</li>
-                <li><strong>BYOS 厂商中立调度</strong>：自带协议驱动本机已安装的 25+ 种 CLI Agent（Claude Code / Codex / Grok / Gemini 等），把相同任务派给不同 Agent 竞跑或拆成多子系统并行 Worker。</li>
-                <li><strong>审阅闭环与元素拾取</strong>：代码完成后在统一 Diff 视图逐行添加批注并打包回传 Agent 修正；Design Mode 支持直接点选界面元素，自动注入 HTML/计算样式/源码位置与截图；配套 Orca Mobile 支持局域网远程审批。</li>
+                <li><strong>4 层左侧并发树</strong>：直接按 <code>Host 主机（Local Mac / mac-mini.local）</code> → <code>Project 工程</code> → <code>Worktree / 分支（primary / feature/* / fix/*）</code> → <code>同分支下并发的多异构 Agent 会话（opus-5.5 / gpt-6-astra / grok-4.7）</code> 组织，每行同时呈现状态点/转圈、模型图标、标题、模型名与耗时。</li>
+                <li><strong>底部多模型额度条</strong>：常驻侧栏最底端，以进度条 + 重置倒计时实时展示高频模型配额（如 <code>42% 2h 48m · 59% 4d 6h</code>），避免长任务跑到一半断额。</li>
+                <li><strong>审阅闭环与元素拾取</strong>：每个任务独占 Git Worktree，彻底防多 Agent 踩文件；支持行级 Diff 批注打包回传修正、Design Mode 点选元素注入源码位置，并配套 Orca Mobile 远程通知审批。</li>
               </ul>
             </div>
             <div class="a-block risk">
               <div class="a-label">反证与鸿蒙场景警示</div>
-              <p>纯 Worktree 多开若缺少统一状态汇总与设备资源映射，在鸿蒙场景下多个分支并发构建时会抢占同一真机或模拟器端口，导致安装覆盖、日志串台，开发者反而陷入更隐蔽的排障成本。</p>
+              <p>纯 Worktree 多开若缺少设备资源映射，在鸿蒙场景下多个分支并发构建时会抢占同一真机或模拟器端口，导致安装覆盖、日志串台；必须在侧栏树节点层直接显式区分“运行机器”与“真机/形态目标”。</p>
             </div>
             <div class="a-block hook">
               <div class="a-label">钩住 DevEco 8.0 设计落点</div>
-              <p>在 <strong>Next Demo 39</strong> 与 <strong>当代 Demo 41</strong> 的「多 Agent 调度台」中，每条 Agent 行显式绑定独立 <code>wt/*</code> 分支与<strong>专属设备/形态目标</strong>（如 <code>Mate X6 展开态</code> / <code>三形态真机池</code> / <code>静态门禁</code>），并提供「审阅 Diff / 合并 Worktree」闭环操作。</p>
+              <p>已直接落入 <strong>Next Demo 39</strong> 与 <strong>当代 Demo 41</strong> 的左侧栏会话树：按 <code>本机 Mac / 鸿蒙构建机 / 云测节点</code> → <code>工程</code> → <code>Worktree 分支（primary / wt/*）</code> → <code>并发异构 Agent 会话</code> 展示，支持 Worktree 旁 <code>+</code> 一键加派 Agent，并在底栏常驻多模型额度条与全局「多 Agent 调度台」。</p>
             </div>
           </div>
         </article>
 
         <article class="point-card">
           <div class="point-visual">
-            <figure class="shot-frame" style="padding:14px;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:12px;">
-              <svg viewBox="0 0 640 310" width="100%" role="img" aria-label="Herdr 常驻守护进程与 5 态注意力路由架构图" style="display:block;font-family:var(--font-ui, system-ui, sans-serif);">
+            <div style="display:grid;grid-template-columns:156px minmax(0,1fr);gap:10px;align-items:start;">
+              <figure class="shot-frame" style="margin:0;">
+                <img src="./assets/competitor/herdr-sidebar-spaces.png" alt="Herdr 真实侧栏：Spaces 多机器空间与跨机器 Agents 并发列表" style="max-height:420px;width:100%;object-fit:contain;background:#0e0f12;">
+                <figcaption class="shot-cap"><span><strong>Herdr 真实侧栏</strong> Spaces 多机器 + Agents</span><span class="zoom-hint">放大</span></figcaption>
+              </figure>
+              <figure class="shot-frame" style="margin:0;padding:12px;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:12px;">
+                <svg viewBox="0 0 640 310" width="100%" role="img" aria-label="Herdr 常驻守护进程与 5 态注意力路由架构图" style="display:block;font-family:var(--font-ui, system-ui, sans-serif);">
                 <defs>
                   <marker id="hrd-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                     <path d="M2 1L8 5L2 9" fill="none" stroke="var(--ui-link)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -3456,21 +3467,22 @@ export function BrandLiquidMark() {
                 <text x="28" y="264" font-size="10.8" font-weight="700" fill="var(--ui-fg)">嫁接到 DevEco 8.0 鸿蒙现场后的闭环</text>
                 <text x="28" y="283" font-size="10.2" fill="var(--ui-fg-info)">blocked 直达 Mate X6 遮挡 Inspector / Diff  ·  working 直达多形态验证轨迹与性能泳道  ·  done 一键合并 Worktree 回主分支</text>
               </svg>
-              <figcaption class="shot-cap"><span><strong>Herdr 架构简图（基于官方文档重绘）</strong> 常驻守护进程 → 5 态机 → 注意力路由</span><span>概念示意</span></figcaption>
+              <figcaption class="shot-cap"><span><strong>Herdr 架构简图</strong> 常驻服务 → 5 态机 → 注意力路由</span><span style="white-space:nowrap;">概念示意</span></figcaption>
             </figure>
+            </div>
           </div>
           <div class="point-analysis">
             <div class="point-head">
               <span class="badge blue">Herdr · herdrdev/herdr</span>
-              <span class="badge green">Rust 常驻运行时</span>
+              <span class="badge green">Rust 常驻运行时 · 多机器管理</span>
             </div>
-            <h3 class="point-title">从“人工轮询 8 个窗口”转为“状态机驱动的注意力路由”</h3>
+            <h3 class="point-title">多机器空间管理（Spaces）× 跨机器 5 态注意力路由，告别人工轮询</h3>
             <div class="a-block">
               <div class="a-label">机制拆解</div>
               <ul>
-                <li><strong>会话脱离前端窗口</strong>：基于 Rust 的常驻后台服务承载所有终端 Pane 与 Agent；关闭笔记本或断开 SSH 后任务持续推进，重连后完整恢复工作台现场。</li>
-                <li><strong>5 态生命周期感知</strong>：区别于传统 <code>tmux</code> 的纯文本分屏，Herdr 实时解析输出并划分为 <code>working</code>（运行中）、<code>blocked</code>（阻塞待决策）、<code>done</code>（完成未读）、<code>idle</code>（已阅空闲）、<code>unknown</code>（兜底）五态，并在侧栏与工作区头部聚合汇总。</li>
-                <li><strong>人机统一编排原语</strong>：人类与 Lead Shepherd 调度代理共用同一套 CLI / Socket 指令，支持程序化拉起子 Worker、派发任务，并仅在 Worker 进入 <code>blocked</code> 时通知人类介入。</li>
+                <li><strong>多机器 / 多设备空间（Spaces）</strong>：左侧上区将 <code>This computer</code>、<code>macbook</code>、<code>vps</code> 统一纳管为在线节点（含状态绿点、快速 <code>+</code> 新建与折叠箭头），底部提供 <code>+ Add machine</code> 一键纳管新设备，会话脱离前端窗口持续长跑。</li>
+                <li><strong>跨机器实时 Agents 与同任务竞跑</strong>：下区按工程聚合跨机器并发 Agent，允许将同一任务（如 <code>pricing page</code>）同时派给多个不同 Agent 竞跑；以旋转环（运行中）、实心绿点（待查看/完成）、空心环（空闲）实现零轮询状态感知。</li>
+                <li><strong>5 态生命周期与统一原语</strong>：内部实时解析输出为 <code>working</code> / <code>blocked</code> / <code>done</code> / <code>idle</code> / <code>unknown</code> 五态，人类与 Lead Shepherd 调度代理共用同一套 CLI / Socket 原语。</li>
               </ul>
             </div>
             <div class="a-block risk">
@@ -3479,7 +3491,7 @@ export function BrandLiquidMark() {
             </div>
             <div class="a-block hook">
               <div class="a-label">钩住 DevEco 8.0 设计落点</div>
-              <p>在 <strong>Next Demo 39</strong> 与 <strong>当代 Demo 41</strong> 的调度台中内置 Herdr 5 态筛选（全部 / 阻塞待审 / 运行中 / 待验收 / 已完成）与侧栏动态徽标；点击 <code>blocked</code> 项直接穿透到对应真机 Inspector、源码行或 Diff 审阅现场。</p>
+              <p>在 <strong>Next Demo 39</strong> 与 <strong>当代 Demo 41</strong> 中同时落地：<strong>左侧多机器分组（本机 Mac / 鸿蒙构建机 / 云测节点）+ <code>+ 添加机器</code></strong>、同 Worktree 多 Agent 并发竞跑与状态环，以及内置 Herdr 5 态筛选的全局「多 Agent 调度台」。</p>
             </div>
           </div>
         </article>
@@ -3497,6 +3509,13 @@ export function BrandLiquidMark() {
             </tr>
           </thead>
           <tbody>
+            <tr>
+              <td><strong>多机器 / 多设备管理</strong></td>
+              <td><code>Local Mac</code> + <code>mac-mini.local</code> 远端主机分组 + 底部多模型额度条</td>
+              <td><code>Spaces</code> 纳管 <code>This computer</code> / <code>macbook</code> / <code>vps</code> + <code>+ Add machine</code></td>
+              <td>云端多 Runtime 节点与团队成员在线状态</td>
+              <td>侧栏统一纳管 <code>本机 Mac</code> / <code>鸿蒙构建机</code> / <code>云测节点</code> + <code>+ 添加机器</code>，衔接多形态真机池</td>
+            </tr>
             <tr>
               <td><strong>隔离机制</strong></td>
               <td>1 任务 = 1 独立 Git Worktree + 分支，彻底防多 Agent 踩文件</td>

@@ -8487,6 +8487,205 @@ button.de-tree__row {
   .ct-ag-row { grid-template-columns: 1fr; }
   .ct-ag-acts { justify-content: flex-start; }
 }
+
+/* === CT80_ORCA_HERDR_SIDEBAR_TREE_CSS === */
+.ct-host-grp {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 6px;
+}
+.ct-host-bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  min-height: 23px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--text-primary) 7%, transparent);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+.ct-host-bar:hover { background: color-mix(in srgb, var(--text-primary) 11%, transparent); color: var(--text-primary); }
+.ct-host-bar__name { color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ct-host-bar__sub {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9.5px;
+  font-weight: 400;
+  color: var(--text-tertiary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ct-host-bar__dot {
+  width: 5.5px;
+  height: 5.5px;
+  border-radius: 50%;
+  background: #59a869;
+  margin-left: auto;
+  flex: none;
+}
+.ct-host-bar__cnt {
+  font-size: 9.5px;
+  padding: 0 4px;
+  min-width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text-primary) 10%, transparent);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.ct-wt-blk {
+  margin-left: 5px;
+  padding-left: 6px;
+  border-left: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin-top: 2px;
+}
+.ct-wt-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 21px;
+  padding: 0 2px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.ct-wt-bar__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ct-wt-primary {
+  font-size: 9px;
+  font-weight: 600;
+  padding: 0 4px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--text-primary) 10%, transparent);
+  color: var(--text-secondary);
+  flex: none;
+}
+.ct-wt-add-btn {
+  margin-left: auto;
+  width: 18px;
+  height: 18px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.ct-wt-add-btn:hover { background: var(--surface-hover, rgba(127,127,127,0.16)); color: var(--text-primary); }
+.ct-wt-branch {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9.5px;
+  color: var(--text-tertiary);
+  padding: 0 2px 2px 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ct-ag-ico {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.ct-ag-ico--glm { color: #548af7; }
+.ct-ag-ico--codex { color: #59a869; }
+.ct-ag-ico--ds { color: #38bdf8; }
+.ct-ag-ico--claude { color: #f59e0b; }
+.ct-run-ring {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--color-info, #3574f0) 30%, transparent);
+  border-top-color: var(--color-info, #548af7);
+  animation: ctSpin 1s linear infinite;
+  flex: none;
+}
+@keyframes ctSpin { to { transform: rotate(360deg); } }
+.ct-sess-model {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9.5px;
+  color: var(--text-tertiary);
+  flex: none;
+  white-space: nowrap;
+}
+.ct-sess-row:hover .ct-sess-model { display: none; }
+.ct-dock-foot {
+  flex: none;
+  border-top: 1px solid var(--line);
+  padding: 4px 8px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.ct-add-machine-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  height: 24px;
+  padding: 0 5px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  text-align: left;
+}
+.ct-add-machine-btn:hover { background: var(--surface-hover, rgba(127,127,127,0.12)); color: var(--text-primary); }
+.ct-dock-quota {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 9.5px;
+  color: var(--text-tertiary);
+}
+.ct-quota-seg {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ct-quota-seg__top {
+  display: flex;
+  justify-content: space-between;
+  gap: 3px;
+  white-space: nowrap;
+}
+.ct-quota-seg__top strong { color: var(--text-primary); font-weight: 600; }
+.ct-quota-track {
+  height: 3px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text-primary) 12%, transparent);
+  overflow: hidden;
+}
+.ct-quota-fill--glm { width: 42%; height: 100%; background: #3574f0; border-radius: 999px; }
+.ct-quota-fill--ds { width: 68%; height: 100%; background: #e59835; border-radius: 999px; }
 .ct-chat-canvas .de-file-link {
   border: 1px solid var(--border-banner-info);
   border-radius: 4px;
@@ -9284,7 +9483,23 @@ button.de-tree__row {
             <button type="button" class="ct-filter-opt" role="menuitem" data-sfilter="starred">收藏</button>
           </div>
         </div>
-        <div class="ct-session-tree" id="ct-session-tree" role="tree" aria-label="历史对话列表"></div>
+        <div class="ct-session-tree" id="ct-session-tree" role="tree" aria-label="多机器与并发 Agent 列表"></div>
+        <div class="ct-dock-foot">
+          <button type="button" class="ct-add-machine-btn" id="btn-ct-add-machine">
+            <svg viewBox="0 0 14 14" width="11" height="11" fill="none" aria-hidden="true"><path d="M7 2.5v9M2.5 7h9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            <span>添加机器</span>
+          </button>
+          <div class="ct-dock-quota" aria-label="模型额度">
+            <div class="ct-quota-seg">
+              <div class="ct-quota-seg__top"><strong>GLM</strong><span>42% · 2h</span></div>
+              <div class="ct-quota-track"><div class="ct-quota-fill--glm"></div></div>
+            </div>
+            <div class="ct-quota-seg">
+              <div class="ct-quota-seg__top"><strong>DS-V4</strong><span>68% · 4d</span></div>
+              <div class="ct-quota-track"><div class="ct-quota-fill--ds"></div></div>
+            </div>
+          </div>
+        </div>
       </aside>
 
       <!-- 中心主编辑区 + 宽幅底部抽屉（与左侧 DevEco Code、右侧工具并行） -->
@@ -10426,6 +10641,9 @@ button.de-tree__row {
       { id: 'ag-perf', name: 'Perf-Profiler', role: '构建调优', state: 'working', branch: 'wt/perf', device: 'Mate 70 Pro', summary: '增量构建 4 轨性能画像采样中 · 预计 -3.8s' },
       { id: 'ag-spec', name: 'Spec-Guard', role: '规范审计', state: 'done', branch: 'wt/spec-lock', device: '静态门禁', summary: '已校验 18 个页面，0 处废弃 API 违规，可合并回 main' }
     ],
+    extraHosts: [],
+    collapsedHosts: {},
+    ctSpawnSeq: 1,
     diffAccepted: { cart: false, perm: false },
     breakpoints: { 'audio_render.cpp:18': true, 'CartFooter.ets:31': true },
     commitDiffFile: 'module.json5',
@@ -10436,9 +10654,15 @@ button.de-tree__row {
     {
       id: 's_pin',
       group: 'starred',
-      title: 'Mate X6 折叠态安全区避让规范',
+      host: 'local',
+      worktree: '购物车结算重构',
+      branch: 'feat/cart-checkout',
+      primary: true,
+      agent: 'codex',
+      model: 'codex',
+      title: 'SafeArea 规范与复验',
       status: 'done',
-      time: '1d',
+      time: '12m',
       starred: true,
       turns: [
         { role: 'user', text: '整理折叠屏展开态底部操作栏安全区避让规范' },
@@ -10455,9 +10679,15 @@ button.de-tree__row {
     {
       id: 's1',
       group: 'today',
-      title: '购物车结算重构 · 安全区避让',
+      host: 'local',
+      worktree: '购物车结算重构',
+      branch: 'feat/cart-checkout',
+      primary: true,
+      agent: 'glm',
+      model: 'glm-5.1',
+      title: '结算底栏安全区避让',
       status: 'waiting',
-      time: '2m',
+      time: 'now',
       starred: false,
       turns: [
         { role: 'user', text: '修复 Mate X6 展开态底部去结算按钮被手势条遮挡 12vp 的问题' },
@@ -10489,9 +10719,15 @@ button.de-tree__row {
     {
       id: 's2',
       group: 'today',
-      title: '冷启动主线程耗时优化 (760ms)',
+      host: 'local',
+      worktree: '增量构建与性能',
+      branch: 'wt/perf',
+      primary: false,
+      agent: 'ds',
+      model: 'ds-v4',
+      title: '冷启动主线程耗时优化',
       status: 'running',
-      time: '18m',
+      time: '8m',
       starred: false,
       turns: [
         { role: 'user', text: '冷启动 1180ms 超出基线 900ms，帮我把主线程阻塞项挪到 TaskPool' },
@@ -10508,7 +10744,13 @@ button.de-tree__row {
     {
       id: 's3',
       group: 'today',
-      title: '音频模块空指针排查 · LLDB',
+      host: 'local',
+      worktree: '增量构建与性能',
+      branch: 'wt/perf',
+      primary: false,
+      agent: 'claude',
+      model: 'claude',
+      title: '音频空指针排查 · LLDB',
       status: 'done',
       time: '2h',
       starred: false,
@@ -10527,7 +10769,13 @@ button.de-tree__row {
     {
       id: 's4',
       group: 'earlier',
-      title: 'AGC 上架合规预检与图标规范',
+      host: 'build',
+      worktree: 'AGC 签名与迁移',
+      branch: 'fix/agc-precheck',
+      primary: false,
+      agent: 'glm',
+      model: 'glm-5.1',
+      title: 'AGC 合规预检与图标',
       status: 'done',
       time: '1d',
       starred: false,
@@ -10543,7 +10791,13 @@ button.de-tree__row {
     {
       id: 's5',
       group: 'earlier',
-      title: 'ArkTS V2 状态管理迁移 (@ObservedV2)',
+      host: 'build',
+      worktree: 'AGC 签名与迁移',
+      branch: 'fix/agc-precheck',
+      primary: false,
+      agent: 'codex',
+      model: 'codex',
+      title: 'ArkTS V2 状态迁移',
       status: 'done',
       time: '4d',
       starred: false,
@@ -10555,9 +10809,15 @@ button.de-tree__row {
     {
       id: 's6',
       group: 'earlier',
-      title: 'build-profile API 22 版本锁配置',
-      status: 'done',
-      time: '6d',
+      host: 'cloud',
+      worktree: '版本锁与云测',
+      branch: 'wt/api22-lock',
+      primary: false,
+      agent: 'ds',
+      model: 'ds-v4',
+      title: 'API 22 版本锁校验',
+      status: 'running',
+      time: '6m',
       starred: false,
       turns: [
         { role: 'user', text: '锁定 compileSdkVersion 到 6.1.0(22) 防止 AI 降级' },
@@ -11145,32 +11405,87 @@ button.de-tree__row {
       return;
     }
 
-    var groups = [
-      { id: 'starred', label: '收藏' },
-      { id: 'today', label: '今天' },
-      { id: 'earlier', label: '更早' }
-    ];
-    box.innerHTML = groups.map(function (g) {
-      var list = filtered.filter(function (s) { return (g.id === 'starred') ? s.starred : (!s.starred && s.group === g.id); });
-      if (!list.length) return '';
-      var rowsHtml = list.map(function (s) {
-        var active = (state.chatSubView === 'chat' && s.id === state.activeSessionId);
-        return '<div class="ct-sess-row" role="treeitem" aria-selected="' + (active ? 'true' : 'false') + '">' +
-          '<button type="button" class="de-nav__item" data-select-sess="' + escHtml(s.id) + '"' + (active ? ' aria-current="page"' : '') + ' title="' + escHtml(s.title) + '">' +
-            statusDotHtml(s.status) +
-            '<span class="de-nav__text">' + escHtml(s.title) + '</span>' +
-            '<span class="de-nav__meta">' + escHtml(s.time) + '</span>' +
-          '</button>' +
-          '<div class="ct-sess-acts">' +
-            '<button type="button" class="ct-sess-act" data-star-sess="' + escHtml(s.id) + '" aria-pressed="' + (s.starred ? 'true' : 'false') + '" title="' + (s.starred ? '取消收藏' : '收藏') + '" aria-label="收藏"><svg class="de-svg-icon" aria-hidden="true"><use href="#nu-nodes-favorites"/></svg></button>' +
-            '<button type="button" class="ct-sess-act" data-del-sess="' + escHtml(s.id) + '" title="删除对话" aria-label="删除"><svg class="de-svg-icon" aria-hidden="true"><use href="#nu-general-delete"/></svg></button>' +
+    var agIcoSvg = {
+      glm: '<svg viewBox="0 0 14 14" width="11" height="11" fill="none"><path d="M7 1.8v10.4M1.8 7h10.4M3.3 3.3l7.4 7.4M10.7 3.3l-7.4 7.4" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>',
+      codex: '<svg viewBox="0 0 14 14" width="11" height="11" fill="none"><circle cx="7" cy="7" r="4.6" stroke="currentColor" stroke-width="1.2"/><path d="M5.5 5.6L4.2 7l1.3 1.4M8.5 5.6L9.8 7 8.5 8.4" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      ds: '<svg viewBox="0 0 14 14" width="11" height="11" fill="none"><polygon points="7,2 11.8,5.2 10.2,11 3.8,11 2.2,5.2" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>',
+      claude: '<svg viewBox="0 0 14 14" width="11" height="11" fill="none"><rect x="2.6" y="2.6" width="8.8" height="8.8" rx="2.4" stroke="currentColor" stroke-width="1.2"/><circle cx="7" cy="7" r="1.6" fill="currentColor"/></svg>'
+    };
+    var hosts = [
+      { id: 'local', name: '本机 Mac', sub: '', icon: 'desktop' },
+      { id: 'build', name: '鸿蒙构建机', sub: 'hm-build.local', icon: 'server' },
+      { id: 'cloud', name: '云测节点', sub: 'cloud-hm.vps', icon: 'cloud' }
+    ].concat(state.extraHosts || []);
+
+    box.innerHTML = hosts.map(function (h) {
+      var hList = filtered.filter(function (s) { return (s.host || 'local') === h.id; });
+      if (!hList.length && !h.isExtra) return '';
+      var collapsed = !!(state.collapsedHosts && state.collapsedHosts[h.id]);
+      var wtMap = {};
+      var wtOrder = [];
+      hList.forEach(function (s) {
+        var wk = s.worktree || '默认工作树';
+        if (!wtMap[wk]) {
+          wtMap[wk] = { name: wk, branch: s.branch || 'main', primary: !!s.primary, list: [] };
+          wtOrder.push(wk);
+        }
+        wtMap[wk].list.push(s);
+      });
+      var wtHtml = wtOrder.map(function (wk) {
+        var w = wtMap[wk];
+        var aggStatus = w.list.some(function (x) { return x.status === 'waiting'; }) ? 'waiting'
+          : (w.list.some(function (x) { return x.status === 'running'; }) ? 'running' : 'done');
+        var aggDot = aggStatus === 'running'
+          ? '<span class="ct-run-ring" title="运行中"></span>'
+          : statusDotHtml(aggStatus);
+        var rowsHtml = w.list.map(function (s) {
+          var active = (state.chatSubView === 'chat' && s.id === state.activeSessionId);
+          var ag = s.agent || 'glm';
+          var stDot = s.status === 'running'
+            ? '<span class="ct-run-ring" title="运行中"></span>'
+            : statusDotHtml(s.status);
+          return '<div class="ct-sess-row" role="treeitem" aria-selected="' + (active ? 'true' : 'false') + '">' +
+            '<button type="button" class="de-nav__item" data-select-sess="' + escHtml(s.id) + '"' + (active ? ' aria-current="page"' : '') + ' title="' + escHtml(s.title) + '">' +
+              stDot +
+              '<span class="ct-ag-ico ct-ag-ico--' + ag + '">' + (agIcoSvg[ag] || agIcoSvg.glm) + '</span>' +
+              '<span class="de-nav__text">' + escHtml(s.title) + '</span>' +
+              '<span class="ct-sess-model">' + escHtml(s.model || 'glm-5.1') + '</span>' +
+              '<span class="de-nav__meta">' + escHtml(s.time) + '</span>' +
+            '</button>' +
+            '<div class="ct-sess-acts">' +
+              '<button type="button" class="ct-sess-act" data-star-sess="' + escHtml(s.id) + '" aria-pressed="' + (s.starred ? 'true' : 'false') + '" title="' + (s.starred ? '取消收藏' : '收藏') + '" aria-label="收藏"><svg class="de-svg-icon" aria-hidden="true"><use href="#nu-nodes-favorites"/></svg></button>' +
+              '<button type="button" class="ct-sess-act" data-del-sess="' + escHtml(s.id) + '" title="删除对话" aria-label="删除"><svg class="de-svg-icon" aria-hidden="true"><use href="#nu-general-delete"/></svg></button>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+        return '<div class="ct-wt-blk">' +
+          '<div class="ct-wt-bar">' +
+            aggDot +
+            '<span class="ct-wt-bar__name">' + escHtml(w.name) + '</span>' +
+            (w.primary ? '<span class="ct-wt-primary">primary</span>' : '') +
+            '<button type="button" class="ct-wt-add-btn" data-ct-wt-add="' + escHtml(h.id + '|' + w.name + '|' + w.branch) + '" title="在此 Worktree 新增并发 Agent" aria-label="新增并发 Agent"><svg viewBox="0 0 14 14" width="11" height="11" fill="none"><path d="M7 2.5v9M2.5 7h9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>' +
           '</div>' +
+          '<div class="ct-wt-branch">' + escHtml(w.branch) + '</div>' +
+          rowsHtml +
         '</div>';
-      }).join('');
-      return '<details class="ct-tree-grp" open>' +
-        '<summary><svg class="de-svg-icon" aria-hidden="true"><use href="#hm-ic-ide-arrow"/></svg><span class="de-nav__label" style="margin:0">' + escHtml(g.label) + '</span><span class="ct-tree-grp__count">' + list.length + '</span></summary>' +
-        rowsHtml +
-      '</details>';
+      }).join('') || '<div style="padding:3px 8px;font-size:10.5px;color:var(--text-tertiary)">已在线 · 等待派发任务</div>';
+
+      var hIcon = h.icon === 'desktop'
+        ? '<svg viewBox="0 0 16 16" width="12" height="12" fill="none" style="flex:none;opacity:.8"><rect x="2" y="3" width="12" height="8" rx="1.4" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 13h5M8 11v2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>'
+        : (h.icon === 'cloud'
+          ? '<svg viewBox="0 0 16 16" width="12" height="12" fill="none" style="flex:none;opacity:.8"><path d="M4.5 11.5h7.2a2.6 2.6 0 0 0 .3-5.18A3.8 3.8 0 0 0 4.6 5.6 2.9 2.9 0 0 0 4.5 11.5Z" stroke="currentColor" stroke-width="1.25"/></svg>'
+          : '<svg viewBox="0 0 16 16" width="12" height="12" fill="none" style="flex:none;opacity:.8"><rect x="2" y="2.5" width="12" height="4.5" rx="1" stroke="currentColor" stroke-width="1.25"/><rect x="2" y="9" width="12" height="4.5" rx="1" stroke="currentColor" stroke-width="1.25"/></svg>');
+
+      return '<div class="ct-host-grp">' +
+        '<button type="button" class="ct-host-bar" data-ct-host-toggle="' + escHtml(h.id) + '" aria-expanded="' + (collapsed ? 'false' : 'true') + '">' +
+          hIcon +
+          '<span class="ct-host-bar__name">' + escHtml(h.name) + '</span>' +
+          (h.sub ? '<span class="ct-host-bar__sub">' + escHtml(h.sub) + '</span>' : '') +
+          '<span class="ct-host-bar__dot" title="在线"></span>' +
+          '<span class="ct-host-bar__cnt">' + wtOrder.length + '</span>' +
+        '</button>' +
+        (collapsed ? '' : wtHtml) +
+      '</div>';
     }).join('');
   }
 
@@ -12527,6 +12842,19 @@ button.de-tree__row {
       syncCenterView();
       renderDockFeed();
     });
+    var btnCtAddMachine = document.getElementById('btn-ct-add-machine');
+    if (btnCtAddMachine) btnCtAddMachine.addEventListener('click', function () {
+      var presets = [
+        { id: 'mini', name: 'Mac mini', sub: 'mac-mini.local', icon: 'server' },
+        { id: 'linux2', name: '鸿蒙编译机 02', sub: 'hm-linux-02', icon: 'server' },
+        { id: 'agc', name: 'AGC 云真机池', sub: 'agc-cloud.hw', icon: 'cloud' }
+      ];
+      var next = presets[(state.extraHosts || []).length % presets.length];
+      var uid = next.id + '_' + Date.now();
+      state.extraHosts.push({ id: uid, name: next.name, sub: next.sub, icon: next.icon, isExtra: true });
+      renderSessionTree();
+      toast('已纳管远端机器：' + next.name + ' (' + next.sub + ')');
+    });
 
     if (filterBtn && filterMenu) {
       filterBtn.addEventListener('click', function (e) {
@@ -12553,6 +12881,44 @@ button.de-tree__row {
     }
 
     if (tree) tree.addEventListener('click', function (e) {
+      var hTog = e.target.closest('[data-ct-host-toggle]');
+      if (hTog) {
+        var hid = hTog.getAttribute('data-ct-host-toggle');
+        state.collapsedHosts[hid] = !state.collapsedHosts[hid];
+        renderSessionTree();
+        return;
+      }
+      var wtAdd = e.target.closest('[data-ct-wt-add]');
+      if (wtAdd) {
+        e.stopPropagation();
+        var parts = (wtAdd.getAttribute('data-ct-wt-add') || '').split('|');
+        var models = [
+          { agent: 'claude', model: 'claude' },
+          { agent: 'codex', model: 'codex' },
+          { agent: 'ds', model: 'ds-v4' },
+          { agent: 'glm', model: 'glm-5.1' }
+        ];
+        var pick = models[(state.ctSpawnSeq - 1) % models.length];
+        var newId = 'sp_' + Date.now();
+        SESSIONS.push({
+          id: newId,
+          group: 'today',
+          host: parts[0] || 'local',
+          worktree: parts[1] || '默认工作树',
+          branch: parts[2] || 'main',
+          primary: false,
+          agent: pick.agent,
+          model: pick.model,
+          title: '并行验证 #' + state.ctSpawnSeq++,
+          status: 'running',
+          time: 'now',
+          starred: false,
+          turns: [{ role: 'ai', summary: '已在 ' + (parts[2] || 'main') + ' 独立 Worktree 启动 ' + pick.model + ' 并发 Agent，执行中…' }]
+        });
+        renderSessionTree();
+        toast('已在 ' + (parts[2] || 'main') + ' 派发 ' + pick.model + ' 并发 Agent');
+        return;
+      }
       var starBtn = e.target.closest('[data-star-sess]');
       if (starBtn) {
         e.stopPropagation();
