@@ -7984,19 +7984,27 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
   flex: 1 1 auto !important;
   min-width: 0 !important;
 }
-#ide-root .nx-center__head .nx-run-split {
+#pane-device .nx-dev-subbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px 6px !important;
+  position: relative;
+  z-index: 25;
+}
+#pane-device .nx-run-split {
   position: relative;
   flex: none;
   height: 28px;
-  transform: scale(0.94);
-  transform-origin: right center;
 }
-#ide-root .nx-center__head .nx-device-popover,
-#ide-root .nx-center__head .nx-menu {
+#pane-device .nx-run-split .nx-device-popover,
+#pane-device .nx-run-split .nx-menu {
   top: calc(100% + 6px);
-  right: 0;
-  left: auto;
+  left: 0;
+  right: auto;
   z-index: 180;
+  max-width: min(320px, calc(100vw - 48px));
 }
 .nx-side-footer {
   flex: none;
@@ -8682,52 +8690,6 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
       <div class="nx-center__head" id="center-head" hidden>
         <div class="nx-center__title-row">
           <span class="nx-center__title" id="center-session-title">购物车结算重构 · 批注与 UI 局部修改</span>
-          <div class="nx-run-split" id="device-anchor">
-            <button type="button" class="nx-run-split__device" id="btn-device-pill" aria-expanded="false" aria-haspopup="dialog"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-设备运行"/></svg><span id="device-pill-label">Mate 70 Pro ▾</span></button>
-            <span class="nx-run-split__sep" aria-hidden="true"></span>
-            <button type="button" class="nx-run-split__play" id="btn-run-play" title="运行当前目标" aria-label="运行"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-play"/></svg></button>
-            <button type="button" class="nx-run-split__more" id="btn-run-menu" aria-expanded="false" aria-haspopup="menu" title="运行动作" aria-label="运行动作"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-arrow"/></svg></button>
-            <div class="nx-menu" id="run-menu" role="menu" hidden>
-              <button type="button" class="nx-menu__item" data-run-action="hotreload">Hot Reload 热重载</button>
-              <button type="button" class="nx-menu__item" data-run-action="build">增量构建 Build</button>
-              <button type="button" class="nx-menu__item" data-run-action="debug">启动调试 Debug</button>
-              <button type="button" class="nx-menu__item" data-run-action="entry">切换 Entry 目标</button>
-            </div>
-            <div class="nx-device-popover" id="device-popover" role="dialog" aria-label="Device Box 多形态设备池" hidden>
-              <div class="nx-device-popover__head">
-                <span>Device Box 设备与跑测通道</span>
-                <span class="de-tag de-tag--success">3 在线</span>
-              </div>
-              <button type="button" class="nx-dev-card" data-device-name="Mate 70 Pro" data-device-tab="pane-device" data-device-sub="inspector" data-active="true">
-                <div class="nx-dev-card__row">
-                  <strong>Mate 70 Pro（直板真机）</strong>
-                  <span class="de-tag de-tag--success">通过</span>
-                </div>
-                <span style="font-size:12px;color:var(--text-secondary)">USB 联调 · 点击在右侧打开轻量 Inspector</span>
-              </button>
-              <button type="button" class="nx-dev-card" data-device-name="Mate X6" data-device-tab="pane-device" data-device-sub="verify">
-                <div class="nx-dev-card__row">
-                  <strong>Mate X6（折叠展开态）</strong>
-                  <span class="de-tag de-tag--danger">遮挡 1</span>
-                </div>
-                <span style="font-size:12px;color:var(--text-secondary)">后台通道 #2 · 结算按钮底部遮挡 12vp</span>
-              </button>
-              <button type="button" class="nx-dev-card" data-device-name="三折叠" data-device-tab="pane-device" data-device-sub="verify">
-                <div class="nx-dev-card__row">
-                  <strong>三折叠（虚拟屏）</strong>
-                  <span class="de-tag de-tag--brand">虚拟多屏</span>
-                </div>
-                <span style="font-size:12px;color:var(--text-secondary)">后台静默跑测 · 布局自适应已核验</span>
-              </button>
-              <div class="nx-device-popover__foot">
-                <button type="button" class="de-button de-button--secondary de-button--s" id="btn-device-manager">Device Manager</button>
-                <button type="button" class="de-button de-button--secondary de-button--s" id="btn-popover-verify">打开多形态自验证 →</button>
-              </div>
-              <div style="padding:0 10px 10px">
-                <button type="button" class="de-button de-button--primary de-button--s" id="btn-popover-device-box" style="width:100%"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-externallink"/></svg><span>跳出独立 Device Box 模拟器窗口</span></button>
-              </div>
-            </div>
-          </div>
           <div class="nx-summary-anchor">
             <button type="button" class="nx-summary-trigger" id="btn-output-summary" aria-expanded="false" aria-controls="nx-output-summary-card" title="输出摘要">
               <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-list"/></svg>
@@ -9370,7 +9332,53 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
           </div>
         </div>
         <div class="nx-pane__body" id="device-sub-inspector">
-          <div style="display:flex;align-items:center;justify-content:flex-end;gap:8px">
+          <div class="nx-dev-subbar">
+            <div class="nx-run-split" id="device-anchor">
+              <button type="button" class="nx-run-split__device" id="btn-device-pill" aria-expanded="false" aria-haspopup="dialog"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-设备运行"/></svg><span id="device-pill-label">Mate 70 Pro ▾</span></button>
+              <span class="nx-run-split__sep" aria-hidden="true"></span>
+              <button type="button" class="nx-run-split__play" id="btn-run-play" title="运行当前目标" aria-label="运行"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-play"/></svg></button>
+              <button type="button" class="nx-run-split__more" id="btn-run-menu" aria-expanded="false" aria-haspopup="menu" title="运行动作" aria-label="运行动作"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-arrow"/></svg></button>
+              <div class="nx-menu" id="run-menu" role="menu" hidden>
+                <button type="button" class="nx-menu__item" data-run-action="hotreload">Hot Reload 热重载</button>
+                <button type="button" class="nx-menu__item" data-run-action="build">增量构建 Build</button>
+                <button type="button" class="nx-menu__item" data-run-action="debug">启动调试 Debug</button>
+                <button type="button" class="nx-menu__item" data-run-action="entry">切换 Entry 目标</button>
+              </div>
+              <div class="nx-device-popover" id="device-popover" role="dialog" aria-label="Device Box 多形态设备池" hidden>
+                <div class="nx-device-popover__head">
+                  <span>Device Box 设备与跑测通道</span>
+                  <span class="de-tag de-tag--success">3 在线</span>
+                </div>
+                <button type="button" class="nx-dev-card" data-device-name="Mate 70 Pro" data-device-tab="pane-device" data-device-sub="inspector" data-active="true">
+                  <div class="nx-dev-card__row">
+                    <strong>Mate 70 Pro（直板真机）</strong>
+                    <span class="de-tag de-tag--success">通过</span>
+                  </div>
+                  <span style="font-size:12px;color:var(--text-secondary)">USB 联调 · 点击在右侧打开轻量 Inspector</span>
+                </button>
+                <button type="button" class="nx-dev-card" data-device-name="Mate X6" data-device-tab="pane-device" data-device-sub="verify">
+                  <div class="nx-dev-card__row">
+                    <strong>Mate X6（折叠展开态）</strong>
+                    <span class="de-tag de-tag--danger">遮挡 1</span>
+                  </div>
+                  <span style="font-size:12px;color:var(--text-secondary)">后台通道 #2 · 结算按钮底部遮挡 12vp</span>
+                </button>
+                <button type="button" class="nx-dev-card" data-device-name="三折叠" data-device-tab="pane-device" data-device-sub="verify">
+                  <div class="nx-dev-card__row">
+                    <strong>三折叠（虚拟屏）</strong>
+                    <span class="de-tag de-tag--brand">虚拟多屏</span>
+                  </div>
+                  <span style="font-size:12px;color:var(--text-secondary)">后台静默跑测 · 布局自适应已核验</span>
+                </button>
+                <div class="nx-device-popover__foot">
+                  <button type="button" class="de-button de-button--secondary de-button--s" id="btn-device-manager">Device Manager</button>
+                  <button type="button" class="de-button de-button--secondary de-button--s" id="btn-popover-verify">打开多形态自验证 →</button>
+                </div>
+                <div style="padding:0 10px 10px">
+                  <button type="button" class="de-button de-button--primary de-button--s" id="btn-popover-device-box" style="width:100%"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-externallink"/></svg><span>跳出独立 Device Box 模拟器窗口</span></button>
+                </div>
+              </div>
+            </div>
             <span class="de-tag de-tag--danger" id="device-hr-badge" style="white-space:nowrap">SafeArea 遮挡 12vp</span>
           </div>
           <div class="nx-dual-devices" id="device-dual-stage" hidden>
