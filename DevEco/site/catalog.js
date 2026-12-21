@@ -358,7 +358,7 @@ window.DEVECO_CATALOG = {
           ],
           tags: ['8.0', 'Immerse·浸屿', '多Agent调度', '轨迹预览', '插件市场', 'Zenith·极序'],
           note: '默认打开「Immerse · 浸屿」（ZCode 全幅右卡壳层：无顶部通栏、账号与设置下沉左下角）。预览与真机继承 Device Box（点阵画布 / 悬浮液态玻璃胶囊 / 4 槽检查器）；涵盖多机器 Worktree 并发树、全局调度台、轨迹预览与插件市场',
-          thumb: { type: 'image', src: 'site/thumbs/39-next-ide-task-island.jpg?v=20261221l' },
+          thumb: { type: 'image', src: 'site/thumbs/39-next-ide-task-island.jpg?v=20261221m' },
         },
         {
           title: 'DevEco 8.0 当代版（Win / Mac · NewUI 平滑融合）',
@@ -378,7 +378,7 @@ window.DEVECO_CATALOG = {
           ],
           tags: ['8.0', '当代版', 'IntelliJ NewUI', '插件市场', '轨迹预览', '多Agent调度'],
           note: '默认纯深色并支持纯浅色切换；预览与真机继承 Device Box（点阵画布 / 悬浮液态玻璃胶囊 / 4 槽检查器）；涵盖多机器 Worktree 并发树、轨迹预览与插件市场',
-          thumb: { type: 'image', src: 'site/thumbs/41-contemporary-ide-fusion.jpg?v=20261221l' },
+          thumb: { type: 'image', src: 'site/thumbs/41-contemporary-ide-fusion.jpg?v=20261221m' },
         },
       ],
     },
