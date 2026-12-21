@@ -3736,6 +3736,11 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
   grid-column: 1;
   grid-row: 3 / 5;
   min-height: 0;
+  box-sizing: border-box;
+  border-right: 1px solid var(--line);
+}
+#ct-root[data-center="preview"] .ct-right-pane--editor .ct-rp-sec {
+  border-bottom: 1px solid var(--line);
 }
 #ct-root[data-center="preview"] .ct-right-pane--editor .ct-db-insp-tabs {
   grid-column: 2;
