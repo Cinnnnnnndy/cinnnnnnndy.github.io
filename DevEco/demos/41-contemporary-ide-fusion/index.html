@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DevEco 8.0 当代版（Win / Mac · NewUI 平滑融合）</title>
+<link rel="icon" href="data:,">
+<meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="../../design-system/tokens/index.css?v=20261219a">
+<link rel="stylesheet" href="../_shared/hm-device.css">
 <style>
   /* 宿主页基线：严格限域在 .ct-* 命名空间，零裸标签穿透、零私有 HEX、统一走 --font-ui */
   html, body {
@@ -1262,6 +1265,15 @@
   background-image: radial-gradient(color-mix(in srgb, var(--text-tertiary) 30%, transparent) 1px, transparent 1px);
   background-size: 14px 14px;
 }
+.ct-real-mount {
+  width: 100%;
+  align-self: stretch;
+  flex: 1 1 auto;
+  height: clamp(360px, 52vh, 560px);
+  display: flex;
+  flex-direction: column;
+}
+.ct-real-mount > .hmd-scroll { min-height: 0; }
 .ct-sim-ruler {
   width: 100%;
   display: flex;
@@ -1288,163 +1300,6 @@
   background: var(--surface-banner-info);
   color: var(--text-primary);
   font-weight: 500;
-}
-.ct-real-shell {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  padding: 7px;
-  background: linear-gradient(155deg, #2b303a 0%, #161920 100%);
-  border: 1.5px solid rgb(255 255 255 / 16%);
-  box-shadow: 0 10px 26px rgb(0 0 0 / 24%);
-  box-sizing: border-box;
-  margin: 0 auto;
-  transition: width 200ms ease, height 200ms ease;
-}
-.ct-real-shell[data-bp="sm"] {
-  aspect-ratio: 9 / 19.4;
-  height: 392px;
-  width: auto;
-  max-width: 100%;
-  border-radius: 24px;
-}
-.ct-real-shell[data-bp="md"] {
-  aspect-ratio: 2240 / 2440;
-  width: min(338px, 100%);
-  height: auto;
-  border-radius: 18px;
-}
-.ct-real-shell[data-bp="lg"] {
-  aspect-ratio: 3184 / 2232;
-  width: 100%;
-  height: auto;
-  border-radius: 14px;
-}
-.ct-real-screen {
-  position: relative;
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  background: var(--surface-window);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-}
-.ct-real-shell[data-bp="md"] .ct-real-screen { border-radius: 12px; }
-.ct-real-shell[data-bp="lg"] .ct-real-screen { border-radius: 9px; }
-.ct-crease {
-  display: none;
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 8px;
-  transform: translateX(-50%);
-  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-info) 18%, transparent), transparent);
-  border-left: 1px dashed color-mix(in srgb, var(--color-info) 45%, transparent);
-  border-right: 1px dashed color-mix(in srgb, var(--color-info) 45%, transparent);
-  pointer-events: none;
-  z-index: 4;
-}
-.ct-sim-canvas[data-guides="true"] .ct-real-shell[data-bp="md"] .ct-crease--1 { display: block; left: 50%; }
-.ct-sim-canvas[data-guides="true"] .ct-real-shell[data-bp="lg"] .ct-crease--1 { display: block; left: 33.33%; }
-.ct-sim-canvas[data-guides="true"] .ct-real-shell[data-bp="lg"] .ct-crease--2 { display: block; left: 66.66%; }
-.ct-real-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 5px 10px 3px;
-  font-size: 9.5px;
-  color: var(--text-secondary);
-  font-variant-numeric: tabular-nums;
-}
-.ct-real-pill {
-  height: 11px;
-  min-width: 38px;
-  padding: 0 5px;
-  border-radius: 999px;
-  background: #101216;
-  color: #fff;
-  font-size: 8.5px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-.ct-real-pill__txt { display: none; white-space: nowrap; }
-.ct-sim-canvas[data-livewin="true"] .ct-real-pill {
-  height: 17px;
-  padding: 0 7px;
-  background: #3574f0;
-}
-.ct-sim-canvas[data-livewin="true"] .ct-real-pill__txt { display: inline; }
-.ct-real-body {
-  flex: 1 1 auto;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 5px 8px 4px;
-  overflow: hidden;
-}
-.ct-real-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 5px;
-  flex: 1 1 auto;
-  align-content: start;
-}
-.ct-real-shell[data-bp="md"] .ct-real-grid { grid-template-columns: 1fr 1fr; }
-.ct-real-shell[data-bp="lg"] .ct-real-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.ct-real-item {
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--surface-editor);
-  padding: 6px 7px;
-  font-size: 10.5px;
-  color: var(--text-primary);
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.ct-real-item--extra { display: none; }
-.ct-real-shell[data-bp="md"] .ct-real-item--extra,
-.ct-real-shell[data-bp="lg"] .ct-real-item--extra { display: flex; }
-.ct-real-shell[data-bp="md"] .ct-real-item--extra { grid-column: 1 / -1; }
-.ct-real-cta {
-  margin-top: auto;
-  width: 100%;
-  text-align: left;
-  border: 1.5px dashed var(--color-error);
-  border-radius: 6px;
-  padding: 6px 8px;
-  background: repeating-linear-gradient(
-    -45deg,
-    rgb(219 92 92 / 18%),
-    rgb(219 92 92 / 18%) 5px,
-    rgb(219 92 92 / 8%) 5px,
-    rgb(219 92 92 / 8%) 10px
-  );
-  color: var(--text-primary);
-  font-size: 10.5px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  cursor: pointer;
-}
-.ct-real-cta[data-fixed="true"] {
-  border-style: solid;
-  border-color: var(--color-success);
-  background: color-mix(in srgb, var(--color-success) 12%, transparent);
-}
-.ct-real-gesture {
-  width: 60px;
-  height: 3px;
-  border-radius: 99px;
-  background: var(--text-tertiary);
-  opacity: 0.55;
-  margin: 3px auto 3px;
-  flex: none;
 }
 .ct-modal {
   width: 100%;
@@ -1700,53 +1555,6 @@
 }
 .ct-overlay-bar[hidden] { display: none !important; }
 .ct-overlay-bar input[type="range"] { flex: 1; accent-color: var(--color-info); }
-.ct-real-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  pointer-events: none;
-  border: 1px dashed var(--color-info);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 42px 8px 54px;
-}
-.ct-real-overlay::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: var(--ov-alpha, 0.45);
-  background: repeating-linear-gradient(
-    to right,
-    color-mix(in srgb, var(--color-info) 22%, transparent) 0,
-    color-mix(in srgb, var(--color-info) 22%, transparent) 1px,
-    transparent 1px,
-    transparent 16px
-  ), repeating-linear-gradient(
-    to bottom,
-    color-mix(in srgb, var(--color-info) 22%, transparent) 0,
-    color-mix(in srgb, var(--color-info) 22%, transparent) 1px,
-    transparent 1px,
-    transparent 16px
-  );
-  pointer-events: none;
-}
-.ct-real-overlay[hidden] { display: none !important; }
-.ct-overlay-tag {
-  position: relative;
-  z-index: 1;
-  align-self: flex-start;
-  background: var(--color-info);
-  color: var(--surface-window);
-  font-size: 9.5px;
-  font-weight: 600;
-  padding: 1px 5px;
-  border-radius: 3px;
-  font-family: var(--font-mono);
-}
-.ct-overlay-tag--err { background: var(--color-error); align-self: flex-end; }
-.ct-real-item { cursor: pointer; transition: outline-color 0.12s; }
-.ct-real-item:hover, .ct-real-item[data-picked="true"] { outline: 1.5px solid var(--color-info); outline-offset: -1px; }
 .ct-insp-mini {
   border: 1px solid var(--line);
   border-radius: 6px;
@@ -1883,24 +1691,6 @@
 .ct-s3-row:last-child { border-bottom: 0; }
 
 /* === CT_V18_REAL_DEVICE_RATIO === */
-.ct-real-shell {
-  padding: 6px !important;
-  background: linear-gradient(155deg, #343944 0%, #171a20 38%, #0e1014 78%, #262b34 100%) !important;
-  border: 1.5px solid rgb(255 255 255 / 16%) !important;
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 28%), 0 10px 26px rgb(0 0 0 / 28%) !important;
-  flex: none;
-}
-.ct-real-shell[data-bp="sm"] { aspect-ratio: 1260 / 2720; height: 356px !important; width: auto !important; border-radius: 24px !important; }
-.ct-real-shell[data-bp="purax"] { aspect-ratio: 1320 / 2120; height: 344px !important; width: auto !important; border-radius: 20px !important; }
-.ct-real-shell[data-bp="md"] { aspect-ratio: 2240 / 2440; height: 326px !important; width: auto !important; max-width: 100% !important; border-radius: 18px !important; }
-.ct-real-shell[data-bp="lg"] { aspect-ratio: 3184 / 2232; width: 100% !important; height: auto !important; border-radius: 14px !important; }
-.ct-real-shell[data-bp="pad"] { aspect-ratio: 3 / 2; width: 100% !important; height: auto !important; border-radius: 14px !important; }
-.ct-real-shell[data-bp="pc"] { aspect-ratio: 3 / 2; width: 100% !important; height: auto !important; border-radius: 10px !important; padding: 15px 5px 5px !important; }
-.ct-real-shell[data-bp="pc"]::before { content: "Healthy_life · HarmonyOS PC"; position: absolute; top: 3px; left: 8px; font-size: 8px; font-family: var(--font-mono); color: rgb(255 255 255 / 62%); }
-.ct-real-shell[data-bp="watch"] { aspect-ratio: 1 / 1; height: 220px !important; width: auto !important; border-radius: 50% !important; padding: 8px !important; }
-.ct-real-shell[data-bp="watch"] .ct-real-screen { border-radius: 50% !important; }
-.ct-real-screen { flex: 1 1 auto !important; width: 100% !important; height: 100% !important; min-height: 0 !important; border: 0 !important; background: #f3f5f8 !important; }
-[data-theme="dark"] .ct-real-screen { background: #16191f !important; }
 .ct-ratio-chip {
   display: inline-flex; align-items: center; gap: 4px;
   padding: 1.5px 6px; border-radius: 5px;
@@ -1915,39 +1705,6 @@
   border: 1px solid var(--line); background: var(--surface-field); color: var(--text-primary);
   font-size: 11px; font-family: inherit;
 }
-.ct-hm-card {
-  border-radius: 8px !important; padding: 5px 6px !important;
-  background: #ffffff !important; border: 1px solid rgb(15 23 42 / 7%) !important;
-  display: flex; flex-direction: column; gap: 3px; text-align: left;
-  cursor: pointer; font-size: 9.5px; color: #181c22;
-}
-[data-theme="dark"] .ct-hm-card { background: #20242c !important; border-color: rgb(255 255 255 / 9%) !important; color: #e8ecf2; }
-.ct-hm-card[data-picked="true"] { outline: 1.5px solid #3574f0 !important; outline-offset: -1px; }
-.ct-hm-pin { color: #3574f0; font-weight: 700; font-size: 9px; margin-right: 3px; }
-.ct-hm-ship { font-size: 8.5px; color: #0d7a47; }
-[data-theme="dark"] .ct-hm-ship { color: #52c990; }
-.ct-hm-item { display: flex; align-items: center; gap: 5px; }
-.ct-hm-th { width: 18px; height: 18px; border-radius: 4px; flex: none; }
-.ct-hm-th--1 { background: linear-gradient(135deg, #273347, #6d89ba); }
-.ct-hm-th--2 { background: linear-gradient(135deg, #3c3f4a, #b8bfce); }
-.ct-hm-extra { display: none; }
-.ct-real-shell[data-bp="md"] .ct-hm-extra,
-.ct-real-shell[data-bp="lg"] .ct-hm-extra,
-.ct-real-shell[data-bp="pad"] .ct-hm-extra,
-.ct-real-shell[data-bp="pc"] .ct-hm-extra { display: flex; }
-.ct-real-shell[data-bp="md"] .ct-hm-extra,
-.ct-real-shell[data-bp="pad"] .ct-hm-extra { grid-column: 1 / -1; }
-.ct-real-shell[data-bp="pad"] .ct-real-grid { grid-template-columns: 1fr 1fr; }
-.ct-real-shell[data-bp="pc"] .ct-real-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.ct-hm-watch { display: none; }
-.ct-real-shell[data-bp="watch"] .ct-real-top,
-.ct-real-shell[data-bp="watch"] .ct-real-body,
-.ct-real-shell[data-bp="watch"] .ct-real-gesture { display: none !important; }
-.ct-real-shell[data-bp="watch"] .ct-hm-watch {
-  display: flex; flex: 1 1 auto; flex-direction: column; align-items: center; justify-content: center;
-  gap: 4px; text-align: center; background: radial-gradient(circle at 50% 25%, rgb(53 116 240 / 28%), #0b0e14 70%); color: #fff;
-}
-.ct-real-shell[data-bp="watch"] .ct-hm-watch strong { font-size: 24px; }
 
 </style>
 </head>
@@ -2599,6 +2356,7 @@
   <div class="ct-toast" id="ct-toast" hidden role="status" aria-live="polite"></div>
 </div>
 
+<script src="../_shared/hm-device.js"></script>
 <script>
 (function () {
   var root = document.getElementById('ct-root');
@@ -3308,7 +3066,7 @@
     } else if (state.activeRight === 'preview') {
       rightTitle.textContent = '预览与真机';
       var CT_SPECS = {
-        sm:    { name: 'Mate 70 Pro', kind: '直板', ratio: '9:19.5', vp: '404×869', px: '1260×2720', bp: 'SM', yiduo: 'SM 单列' },
+        sm:    { name: 'Mate 70 Pro', kind: '直板', ratio: '9:19.4', vp: '404×869', px: '1316×2832', bp: 'SM', yiduo: 'SM 单列' },
         md:    { name: 'Mate X6', kind: '折叠', ratio: '10.1:11', vp: '688×750', px: '2240×2440', bp: 'MD', yiduo: 'MD 双列' },
         lg:    { name: 'Mate XT', kind: '三折', ratio: '10:7', vp: '980×686', px: '3184×2232', bp: 'LG', yiduo: 'LG 三栏' },
         purax: { name: 'Pura X', kind: '阔折', ratio: '10:16', vp: '476×762', px: '1320×2120', bp: 'SM', yiduo: 'SM 阔屏' },
@@ -3316,6 +3074,8 @@
         pc:    { name: 'MateBook Pro', kind: '电脑', ratio: '3:2', vp: '1560×1040', px: '3120×2080', bp: 'XL', yiduo: 'XL 桌面窗' },
         watch: { name: 'WATCH GT 5 Pro', kind: '圆表', ratio: '1:1', vp: '233×233', px: '466×466', bp: 'XS', yiduo: 'XS 穿戴' }
       };
+      var BP_TO_FORM = { sm: 'bar', md: 'fold', lg: 'tri', purax: 'purax', pad: 'pad', pc: 'pc', watch: 'watch' };
+      var ctForm = BP_TO_FORM[state.bp] || 'fold';
       if (!state.devQueue) state.devQueue = ['sm', 'md', 'lg'];
       var spCur = CT_SPECS[state.bp] || CT_SPECS.md;
       var bpMeta = { txt: spCur.vp + ' vp · ' + spCur.px + ' · ' + spCur.bp, yiduo: spCur.yiduo, dev: spCur.name, ratio: spCur.ratio };
@@ -3356,31 +3116,7 @@
                 '<button type="button" class="ct-hm-chip" id="btn-ct-livewin" aria-pressed="' + (state.simLivewin ? 'true' : 'false') + '">实况窗</button>' +
               '</div>' +
             '</div>' +
-            '<div class="ct-real-shell" data-bp="' + state.bp + '">' +
-              '<div class="ct-real-screen" style="position:relative">' +
-                '<span class="ct-crease ct-crease--1" aria-hidden="true"></span>' +
-                '<span class="ct-crease ct-crease--2" aria-hidden="true"></span>' +
-                '<div class="ct-real-overlay" id="ct-real-overlay" style="--ov-alpha:' + (state.overlayOpacity / 100) + '"' + (state.overlayOn ? '' : ' hidden') + '>' +
-                  '<span class="ct-overlay-tag">Design Token #0A59F7</span>' +
-                  '<span class="ct-overlay-tag ct-overlay-tag--err">SafeArea -12vp · 色差 #2563EB</span>' +
-                '</div>' +
-                '<div class="ct-real-top"><span>19:52</span><span class="ct-real-pill"><span class="ct-real-pill__txt">顺丰次晨达 · 配送中</span></span><span>5G · 92%</span></div>' +
-                '<div class="ct-real-body">' +
-                  '<div style="display:flex;justify-content:space-between;font-size:11px;font-weight:600"><span>‹ 确认订单</span><span class="ct-subtext">三级页</span></div>' +
-                  '<div class="ct-real-grid">' +
-                    '<div class="ct-hm-card" data-pick-node="top" data-picked="' + (state.pickedNode === 'top') + '"><div><span class="ct-hm-pin">默认</span><strong>林同学</strong> <span class="ct-subtext">138****6021</span></div><span class="ct-subtext">深圳市南山区高新南一道华为研发中心</span><span class="ct-hm-ship">顺丰次晨达 · 明天 12:00 前送达</span></div>' +
-                    '<div class="ct-hm-card" data-pick-node="goods" data-picked="' + (state.pickedNode === 'goods') + '"><div class="ct-hm-item"><span class="ct-hm-th ct-hm-th--1"></span><div style="flex:1;min-width:0"><strong>MatePad Pro 13.2"</strong><div class="ct-subtext">柔光版 · ¥4,699 ×1</div></div></div><div class="ct-hm-item"><span class="ct-hm-th ct-hm-th--2"></span><div style="flex:1;min-width:0"><strong>FreeClip 耳夹耳机</strong><div class="ct-subtext">立减 -¥120 · ¥1,299</div></div></div></div>' +
-                    '<div class="ct-hm-card ct-hm-extra"><div style="display:flex;justify-content:space-between"><span>支付方式</span><strong>Huawei Pay · 招行</strong></div><div style="display:flex;justify-content:space-between"><span>鸿蒙礼遇券</span><span style="color:#e84026;font-weight:600">-¥1,299</span></div></div>' +
-                  '</div>' +
-                  '<button type="button" class="ct-real-cta" id="btn-cta-pick" data-fixed="' + (state.safeAreaFixed ? 'true' : 'false') + '">' +
-                    '<span><strong>' + (state.safeAreaFixed ? 'SafeArea 已避让 34vp' : '遮挡 12vp · 点此定位 L31') + '</strong></span>' +
-                    '<span class="de-tag ' + (state.safeAreaFixed ? 'de-tag--success' : 'de-tag--danger') + '">¥4,579 去结算</span>' +
-                  '</button>' +
-                '</div>' +
-                '<div class="ct-hm-watch" aria-hidden="true"><span style="font-size:9px;color:#7db0ff">Huawei Pay</span><strong>¥4,579</strong><span style="font-size:9px;opacity:.7">确认订单 · 2 件</span><span style="margin-top:4px;padding:3px 10px;border-radius:999px;background:#3574f0;font-size:9px">双击支付</span></div>' +
-                '<div class="ct-real-gesture" aria-hidden="true"></div>' +
-              '</div>' +
-            '</div>' +
+            '<div id="ct-real-mount"></div>' +
             '<div class="ct-overlay-bar"' + (state.overlayOn ? '' : ' hidden') + '>' +
               '<span>叠底透明度</span>' +
               '<input type="range" id="ct-overlay-slider" min="0" max="100" value="' + state.overlayOpacity + '" aria-label="参考稿透明度">' +
@@ -3405,8 +3141,8 @@
       var ovSlider = document.getElementById('ct-overlay-slider');
       if (ovSlider) ovSlider.addEventListener('input', function (e) {
         state.overlayOpacity = Number(e.target.value);
-        var ovEl = document.getElementById('ct-real-overlay');
-        if (ovEl) ovEl.style.setProperty('--ov-alpha', String(state.overlayOpacity / 100));
+        var mountEl = document.getElementById('ct-real-mount');
+        if (mountEl && window.HMDevice) window.HMDevice.set(mountEl, { overlayAlpha: state.overlayOpacity });
         var valEl = document.getElementById('ct-overlay-val');
         if (valEl) valEl.textContent = state.overlayOpacity + '%';
       });
@@ -3431,9 +3167,6 @@
         toast('已添加 ' + CT_SPECS[nextKey].name + '（比例 ' + CT_SPECS[nextKey].ratio + '）');
         renderRight();
       });
-      rightBody.querySelectorAll('[data-pick-node]').forEach(function (el) {
-        el.addEventListener('click', function () { state.pickedNode = el.getAttribute('data-pick-node'); renderRight(); });
-      });
       var btnInspJump = document.getElementById('btn-insp-jump-src');
       if (btnInspJump) btnInspJump.addEventListener('click', function () {
         state.activeFile = nInfo.file;
@@ -3443,21 +3176,44 @@
         if (row) { row.scrollIntoView({ block: 'center' }); row.setAttribute('data-flash', 'true'); setTimeout(function () { row.removeAttribute('data-flash'); }, 1200); }
         toast('已定位 ' + nInfo.file + ':' + nInfo.ln);
       });
-      document.getElementById('btn-cta-pick').addEventListener('click', function () {
-        state.pickedNode = 'cta';
-        state.activeFile = 'CartFooter.ets';
-        state.editorView = 'code';
-        syncFileTabs();
-        renderEditor();
-        renderRight();
-        var row31 = editorWrap.querySelector('[data-ln="31"]');
-        if (row31) {
-          row31.scrollIntoView({ block: 'center' });
-          row31.setAttribute('data-flash', 'true');
-          setTimeout(function () { row31.removeAttribute('data-flash'); }, 1200);
-        }
-        toast('已定位 CartFooter.ets:31');
-      });
+      // ---- 真机渲染引擎：按真实分辨率等比缩放（1vp = 1px 逻辑画布） ----
+      var mountEl = document.getElementById('ct-real-mount');
+      if (mountEl && window.HMDevice) {
+        var PICK_TO_NODE = { top: 'AddressCard', goods: 'GoodsList', cta: 'CheckoutBtn' };
+        window.HMDevice.init(mountEl, {
+          form: ctForm,
+          fixed: !!state.safeAreaFixed,
+          guides: !!state.simGuides,
+          livewin: !!state.simLivewin,
+          overlay: !!state.overlayOn,
+          overlayAlpha: state.overlayOpacity,
+          inspect: true,
+          pickEnabled: true,
+          pick: PICK_TO_NODE[state.pickedNode] || 'CheckoutBtn',
+          frameless: state.previewMode === 'previewer',
+          zoom: true,
+          meta: true,
+          badge: CT_SPECS[state.bp].yiduo,
+          className: 'ct-real-mount'
+        });
+        window.HMDevice.on(mountEl, 'pick', function (d) {
+          var NODE_TO_PICK = { AddressCard: 'top', GoodsList: 'goods', CheckoutBtn: 'cta' };
+          var p = NODE_TO_PICK[d.node];
+          if (!p) return;
+          state.pickedNode = p;
+          if (p === 'cta') {
+            state.activeFile = 'CartFooter.ets';
+            state.editorView = 'code';
+            syncFileTabs(); renderEditor();
+            renderRight();
+            var row31 = editorWrap.querySelector('[data-ln="31"]');
+            if (row31) { row31.scrollIntoView({ block: 'center' }); row31.setAttribute('data-flash', 'true'); setTimeout(function () { row31.removeAttribute('data-flash'); }, 1200); }
+            toast('已定位 CartFooter.ets:31');
+          } else {
+            renderRight();
+          }
+        });
+      }
     } else if (state.activeRight === 'perf') {
       rightTitle.textContent = '性能分析';
       var SLICES = {
@@ -3629,6 +3385,10 @@
     document.querySelectorAll('[data-theme-opt]').forEach(function (b) {
       b.setAttribute('aria-selected', b.getAttribute('data-theme-opt') === t ? 'true' : 'false');
     });
+    if (window.HMDevice) {
+      var m = document.getElementById('ct-real-mount');
+      if (m) window.HMDevice.set(m, {});
+    }
   }
 
   /* ================= Shift×2 全局命令面板 ================= */

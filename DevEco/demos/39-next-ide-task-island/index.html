@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DevEco Next-Gen V4 · Immerse · 浸屿（HDesign 2.0）</title>
 <meta name="description" content="Immerse · 浸屿。关键词：星海破晓底、任务沉浸、调度归底、主岛直切、焦点抬升。面向 Agent-Native 终局形态的单任务沉浸架构。历史会话沉入呈鸿蒙破晓浅蓝紫（深空靛青）渐变的 S0 调度底，当前任务浮升为一体主岛并无边距直切右侧工程画布与专属底栏，右侧面板开关就近落于对话区右上角，聚焦单一目标闭环。">
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="../../design-system/tokens/index.css?v=20261210f">
+<link rel="stylesheet" href="../_shared/hm-device.css">
 <style>
 /* V4 · Immerse · 浸屿
    任务沉浸 · 调度归底 · 主岛直切 · 焦点抬升
@@ -94,8 +96,8 @@ html, body {
 
 /* 左侧可拖拽 DevEco Code 侧栏容器（默认 248px，拖拽范围 180px-340px，<216px 隐藏时间，<150px 磁吸收起） */
 .nx-sidebar {
-  width: 248px;
-  min-width: 180px;
+  width: 280px;
+  min-width: 240px;
   max-width: 340px;
   flex: none;
   display: flex;
@@ -2341,7 +2343,10 @@ html, body, .nx-viewport { background: var(--nx-stage); }
   padding: 12px 10px 10px; border-radius: 12px;
   border: 1px solid var(--nx-line, var(--line));
   background: radial-gradient(circle at 50% 24%, rgb(10 89 247 / 6%), transparent 72%), var(--nx-s2, var(--surface-field));
+  align-self: stretch; min-height: 460px;
 }
+.nx-sim-stage > #sim-device-shell { width: 100%; flex: 1 1 auto; min-height: 0; }
+.nx-sim-stage > #sim-device-shell .hmd-scroll { min-height: 0; }
 .nx-sim-device {
   width: 214px; max-width: 100%; border-radius: 26px; padding: 7px;
   background: linear-gradient(155deg, #2d323b 0%, #191c22 100%);
@@ -5007,7 +5012,11 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
   background-size: 16px 16px;
   position: relative;
   overflow: auto;
+  flex: 1 1 auto;
+  min-height: 420px;
 }
+.nx-device-canvas > .hmd-host { width: 100%; flex: 1 1 auto; min-height: 0; }
+.nx-device-canvas > .hmd-host .hmd-scroll { min-height: 0; }
 .nx-canvas-ruler {
   display: flex;
   align-items: center;
@@ -7083,19 +7092,15 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
           <div class="nx-dual-devices" id="device-dual-stage" hidden>
             <div class="nx-dual-card">
               <div class="nx-dual-card__head"><span><strong>Mate 70 Pro · 直板</strong><span class="nx-ratio-chip nx-ratio-chip--s"><b>9:19.5</b></span><span class="nx-sim-task-tag">feat/cart · 购物车适配</span></span><span class="de-tag de-tag--success">Pass</span></div>
-              <div class="nx-dual-screen">
-                <div style="display:flex;justify-content:space-between;color:var(--text-tertiary)"><span>19:52</span><span>安全区正常</span></div>
-                <div><strong>‹ 确认订单</strong> · ¥4,579</div>
-                <div class="nx-dual-cta"><span>实付 ¥4,579</span><span>去结算</span></div>
+              <div class="nx-dual-screen" style="padding:0;align-items:center;justify-content:center;min-height:220px">
+                <div id="dual-bar-host" data-hm-device data-hm-form="bar" data-hm-fixed="true" data-hm-meta="false" data-hm-guides="false" style="width:100%;height:230px"></div>
               </div>
             </div>
             <div class="nx-dual-card">
               <div class="nx-dual-card__head"><span><strong>Mate X6 · 折叠展开</strong><span class="nx-ratio-chip nx-ratio-chip--s"><b>10.1:11</b></span><span class="nx-sim-task-tag">feat/cart · 购物车适配</span></span><span class="de-tag de-tag--danger" id="dual-x6-tag">遮挡 12vp</span></div>
-              <div class="nx-dual-screen">
-                <div style="display:flex;justify-content:space-between;color:var(--text-tertiary)"><span>19:52</span><span>三级页</span></div>
-                <div><strong>‹ 确认订单</strong> · ¥4,579</div>
-                <div class="nx-dual-cta"><span>实付 ¥4,579</span><span>去结算</span></div>
-                <div class="nx-dual-warn" id="dual-x6-warn">底部遮挡 12vp · CartFooter:L28</div>
+              <div class="nx-dual-screen" style="padding:0;align-items:center;justify-content:center;min-height:220px;position:relative;overflow:hidden">
+                <div id="dual-x6-host" data-hm-device data-hm-form="fold" data-hm-fixed="false" data-hm-meta="false" data-hm-guides="true" style="width:100%;height:230px"></div>
+                <div class="nx-dual-warn" id="dual-x6-warn" style="position:absolute;bottom:8px;left:50%;transform:translateX(-50%);z-index:3;white-space:nowrap">底部遮挡 12vp · CartFooter:L28</div>
               </div>
             </div>
             <div class="nx-dual-bar">
@@ -7134,28 +7139,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
                 <span id="phone-caption">Mate X6 折叠展开 · 确认订单</span>
                 <span class="nx-ratio-chip" id="phone-spec"><b>10.1:11</b><span>688×750 vp</span><span>2240×2440</span><span>MD</span></span>
               </div>
-              <div class="nx-sim-device nx-hm-shell" id="sim-device-shell" data-form="fold"><span class="nx-hw-key nx-hw-key--1" aria-hidden="true"></span><span class="nx-hw-key nx-hw-key--2" aria-hidden="true"></span>
-                <div class="nx-sim-screen" id="sim-screen" data-inspect="true">
-                  <span class="nx-sim-hinge nx-sim-hinge--1" aria-hidden="true"></span>
-                  <span class="nx-sim-hinge nx-sim-hinge--2" aria-hidden="true"></span>
-                  <div class="nx-sim-statusbar"><span>19:52</span><span class="nx-sim-island" aria-hidden="true"></span><span class="nx-hm-sb-right"><svg class="nx-hm-sig" viewBox="0 0 18 10" aria-hidden="true"><rect x="0" y="7" width="3" height="3" rx="0.6"/><rect x="5" y="5" width="3" height="5" rx="0.6"/><rect x="10" y="2.5" width="3" height="7.5" rx="0.6"/><rect x="15" y="0" width="3" height="10" rx="0.6"/></svg><span>5G</span><svg class="nx-hm-bat" viewBox="0 0 24 11" aria-hidden="true"><rect x="0.6" y="0.6" width="20" height="9.8" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.1"/><rect x="2.3" y="2.3" width="15.4" height="6.4" rx="1.4"/><rect x="21.6" y="3.6" width="1.8" height="3.8" rx="0.8"/></svg></span></div>
-                  <div class="nx-sim-app nx-hm-app">
-                    <button type="button" class="nx-ui-node nx-hm-nav" data-node="HeaderBar" data-selected="false"><span class="nx-sim-node-tag">HeaderBar</span><span class="nx-hm-nav__back"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><strong class="nx-hm-nav__title">确认订单</strong><span class="nx-hm-nav__sub">已选 2 件</span></button>
-                    <div class="nx-sim-mid nx-hm-grid">
-                      <button type="button" class="nx-ui-node nx-hm-card nx-hm-addr" data-node="AddressCard" data-selected="false"><span class="nx-sim-node-tag">AddressCard</span><div class="nx-hm-addr__row"><span class="nx-hm-pin"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6a4.6 4.6 0 0 0-4.6 4.6c0 3.3 4.6 8.2 4.6 8.2s4.6-4.9 4.6-8.2A4.6 4.6 0 0 0 8 1.6Zm0 6.4a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6Z" fill="currentColor"/></svg></span><strong>林同学</strong><span class="nx-hm-muted">138****6021</span><span class="nx-hm-chip">默认</span></div><div class="nx-hm-addr__line">广东省深圳市南山区高新南一道 华为研发中心 B3 栋</div><div class="nx-hm-ship">顺丰次晨达 · 预计明天 12:00 前送达</div></button>
-                      <button type="button" class="nx-ui-node nx-hm-card nx-hm-goods" data-node="GoodsList" data-selected="false"><span class="nx-sim-node-tag">GoodsList</span><div class="nx-hm-item"><span class="nx-hm-thumb nx-hm-thumb--pad" aria-hidden="true"></span><span class="nx-hm-item__main"><strong>MatePad Pro 13.2" 柔光版</strong><span class="nx-hm-muted">砚黑 · 12GB+256GB</span></span><span class="nx-hm-price">¥4,699<em>×1</em></span></div><div class="nx-hm-item"><span class="nx-hm-thumb nx-hm-thumb--clip" aria-hidden="true"></span><span class="nx-hm-item__main"><strong>HUAWEI FreeClip 耳夹耳机</strong><span class="nx-hm-muted">星空黑 · 组合立减 -¥120</span></span><span class="nx-hm-price">¥1,299<em>×1</em></span></div></button>
-                      <div class="nx-hm-card nx-hm-pay"><div class="nx-hm-row"><span>支付方式</span><span class="nx-hm-strong">Huawei Pay · 招行 (6021)</span></div><div class="nx-hm-row"><span>鸿蒙礼遇券</span><span class="nx-hm-red">-¥1,299</span></div><div class="nx-hm-row"><span>运费</span><span>顺丰包邮</span></div></div>
-                    </div>
-                    <button type="button" class="nx-ui-node nx-sim-checkout nx-hm-bar" id="sim-checkout-node" data-node="CheckoutBtn" data-selected="true" data-occluded="true"><span class="nx-sim-node-tag">CheckoutBtn</span><div class="nx-hm-total"><span class="nx-hm-muted">共 2 件 · 已省 ¥1,419</span><span class="nx-hm-total__val">实付 <strong>¥4,579</strong></span></div><span class="nx-sim-cta">提交订单</span></button>
-                    <div class="nx-sim-overlap-bar" id="sim-overlap-bar">
-                      <span style="display:inline-flex;align-items:center;gap:4px"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-warning"/></svg>底部遮挡 12vp</span>
-                      <span>CartFooter:L28</span>
-                    </div>
-                    <div class="nx-hm-watch" aria-hidden="true"><span class="nx-hm-watch__app">Huawei Pay</span><strong>¥4,579</strong><span class="nx-hm-muted">确认订单 · 2 件</span><span class="nx-hm-watch__btn">双击侧键支付</span></div>
-                  </div>
-                  <div class="nx-sim-gesture" aria-hidden="true"></div>
-                </div>
-              </div>
+              <div id="sim-device-shell" data-hm-device data-hm-form="fold" data-hm-fixed="false" data-hm-inspect="true" data-hm-screen-id="sim-screen" data-hm-meta="false" style="width:100%;flex:1 1 auto;min-height:0"></div>
               <div class="nx-phone-keys" aria-label="设备物理键">
                 <button type="button" class="de-button de-button--secondary de-button--s" data-phone-key="back">返回</button>
                 <button type="button" class="de-button de-button--secondary de-button--s" data-phone-key="rotate">旋转</button>
@@ -7221,32 +7205,12 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
               </div>
             </div>
 
-            <div class="nx-real-device nx-hm-shell" id="verify-real-device" data-form="fold"><span class="nx-hw-key nx-hw-key--1" aria-hidden="true"></span><span class="nx-hw-key nx-hw-key--2" aria-hidden="true"></span>
-              <div class="nx-real-screen" id="verify-x6-screen" style="position:relative">
-                <div class="nx-voverlay-layer" id="nx-voverlay-layer" hidden style="--ov-alpha:0.45">
-                  <span class="nx-voverlay-badge">Design Token #0A59F7</span>
-                  <span class="nx-voverlay-badge nx-voverlay-badge--err">SafeArea -12vp · 色差 #2563EB</span>
-                </div>
-                <span class="nx-crease-band nx-crease-band--1" aria-hidden="true"><span class="nx-crease-label">折痕避让</span></span>
-                <span class="nx-crease-band nx-crease-band--2" aria-hidden="true"><span class="nx-crease-label">折痕避让</span></span>
-                <div class="nx-real-statusbar"><span>19:52</span><span class="nx-real-pill"><span class="nx-real-pill__txt">顺丰次晨达 · 配送中</span></span><span class="nx-hm-sb-right"><svg class="nx-hm-sig" viewBox="0 0 18 10" aria-hidden="true"><rect x="0" y="7" width="3" height="3" rx="0.6"/><rect x="5" y="5" width="3" height="5" rx="0.6"/><rect x="10" y="2.5" width="3" height="7.5" rx="0.6"/><rect x="15" y="0" width="3" height="10" rx="0.6"/></svg><span>5G</span><svg class="nx-hm-bat" viewBox="0 0 24 11" aria-hidden="true"><rect x="0.6" y="0.6" width="20" height="9.8" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.1"/><rect x="2.3" y="2.3" width="15.4" height="6.4" rx="1.4"/><rect x="21.6" y="3.6" width="1.8" height="3.8" rx="0.8"/></svg></span></div>
-                <div class="nx-real-app nx-hm-app">
-                  <div class="nx-hm-nav"><span class="nx-hm-nav__back"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><strong class="nx-hm-nav__title">确认订单</strong><span class="nx-hm-nav__sub" id="verify-page-badge">MD 双列</span></div>
-                  <div class="nx-hm-grid">
-                    <div class="nx-hm-card nx-hm-addr"><div class="nx-hm-addr__row"><span class="nx-hm-pin"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6a4.6 4.6 0 0 0-4.6 4.6c0 3.3 4.6 8.2 4.6 8.2s4.6-4.9 4.6-8.2A4.6 4.6 0 0 0 8 1.6Zm0 6.4a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6Z" fill="currentColor"/></svg></span><strong>林同学</strong><span class="nx-hm-muted">138****6021</span><span class="nx-hm-chip">默认</span></div><div class="nx-hm-addr__line">广东省深圳市南山区高新南一道 华为研发中心 B3 栋</div><div class="nx-hm-ship">顺丰次晨达 · 预计明天 12:00 前送达</div></div>
-                    <div class="nx-hm-card nx-hm-goods"><div class="nx-hm-item"><span class="nx-hm-thumb nx-hm-thumb--pad" aria-hidden="true"></span><span class="nx-hm-item__main"><strong>MatePad Pro 13.2" 柔光版</strong><span class="nx-hm-muted">砚黑 · 12GB+256GB</span></span><span class="nx-hm-price">¥4,699<em>×1</em></span></div><div class="nx-hm-item"><span class="nx-hm-thumb nx-hm-thumb--clip" aria-hidden="true"></span><span class="nx-hm-item__main"><strong>HUAWEI FreeClip 耳夹耳机</strong><span class="nx-hm-muted">星空黑 · 组合立减 -¥120</span></span><span class="nx-hm-price">¥1,299<em>×1</em></span></div></div>
-                    <div class="nx-hm-card nx-hm-pay"><div class="nx-hm-row"><span>支付方式</span><span class="nx-hm-strong">Huawei Pay · 招行 (6021)</span></div><div class="nx-hm-row"><span>鸿蒙礼遇券</span><span class="nx-hm-red">-¥1,299</span></div><div class="nx-hm-row"><span>运费</span><span>顺丰包邮</span></div></div>
-                  </div>
-                  <div class="nx-real-paybar nx-hm-bar"><div class="nx-hm-total"><span class="nx-hm-muted">共 2 件 · 已省 ¥1,419</span><span class="nx-hm-total__val">实付 <strong>¥4,579</strong></span></div><span class="nx-real-paybtn">提交订单</span></div>
-                  <div class="nx-safearea-ruler" id="verify-x6-btn" data-safe="warn" title="点击直达 Inspector 现场">
-                    <span id="verify-safe-label">SafeArea 底部遮挡 12vp · CartFooter.ets:28</span>
-                    <span>点此定位</span>
-                  </div>
-                  <div class="nx-hm-watch" aria-hidden="true"><span class="nx-hm-watch__app">Huawei Pay</span><strong>¥4,579</strong><span class="nx-hm-muted">确认订单 · 2 件</span><span class="nx-hm-watch__btn">双击侧键支付</span></div>
-                </div>
-                <div class="nx-real-gesture" aria-hidden="true"></div>
-              </div>
-            </div>
+            <div id="verify-real-device" data-hm-device data-hm-form="fold" data-hm-fixed="false" data-hm-screen-id="verify-x6-screen" data-hm-zoom="true" data-hm-meta="true" style="width:100%;flex:1 1 auto;min-height:0"></div>
+            <span hidden>
+              <span class="nx-safearea-ruler" id="verify-x6-btn" data-safe="warn" title="点击直达 Inspector 现场"><span id="verify-safe-label">SafeArea 底部遮挡 12vp · CartFooter.ets:28</span><span>点此定位</span></span>
+              <span id="verify-page-badge">MD 双列</span>
+              <span class="nx-voverlay-layer" id="nx-voverlay-layer" style="--ov-alpha:0.45"></span>
+            </span>
           </div>
 
           <!-- 底部鸿蒙专属实证条与检查托盘 -->
@@ -8106,6 +8070,7 @@ cindy@deveco Healthy_life % </pre>
 </div>
 </div>
 
+<script src="../_shared/hm-device.js"></script>
 <script>
 (function(){
   var Q = '"';
@@ -8613,7 +8578,7 @@ cindy@deveco Healthy_life % </pre>
 
   /* NX80_V18_DEVICE_POOL specs */
   var HM_SPECS = {
-    bar:   { name: 'Mate 70 Pro', kind: '直板', ratio: '9:19.5', vp: '404×869', px: '1260×2720', inch: '6.9"', bp: 'SM', layout: 'SM 单列' },
+    bar:   { name: 'Mate 70 Pro', kind: '直板', ratio: '9:19.4', vp: '404×869', px: '1316×2832', inch: '6.9"', bp: 'SM', layout: 'SM 单列' },
     fold:  { name: 'Mate X6', kind: '折叠展开', ratio: '10.1:11', vp: '688×750', px: '2240×2440', inch: '7.93"', bp: 'MD', layout: 'MD 双列' },
     tri:   { name: 'Mate XT', kind: '三折全展', ratio: '10:7', vp: '980×686', px: '3184×2232', inch: '10.2"', bp: 'LG', layout: 'LG 三栏' },
     purax: { name: 'Pura X', kind: '阔折叠', ratio: '10:16', vp: '476×762', px: '1320×2120', inch: '6.3"', bp: 'SM', layout: 'SM 阔屏' },
@@ -8624,6 +8589,26 @@ cindy@deveco Healthy_life % </pre>
   window.HM_DEVICE_SPECS = HM_SPECS;
   window.nxSetDeviceForm = setDeviceForm;
   var simFixed = false;
+  window.__nxFoldFixed = false;
+  var simInspectMode = true;
+  function nxSimSet(opts) {
+    if (window.HMDevice) {
+      var host = document.getElementById('sim-device-shell');
+      if (host) window.HMDevice.set(host, opts);
+    }
+  }
+  function nxVerifySet(opts) {
+    if (window.HMDevice) {
+      var host = document.getElementById('verify-real-device');
+      if (host) window.HMDevice.set(host, opts);
+    }
+  }
+  window.nxSetFoldFixed = function (v) {
+    simFixed = !!v;
+    window.__nxFoldFixed = !!v;
+    nxSimSet({ fixed: simFixed });
+    nxVerifySet({ fixed: simFixed });
+  };
   function setDeviceForm(form) {
     var f = HM_SPECS[form] ? form : 'fold';
     document.querySelectorAll('[data-form]').forEach(function(b){
@@ -8636,23 +8621,23 @@ cindy@deveco Healthy_life % </pre>
     if (cap) cap.textContent = sp.name + ' ' + sp.kind + ' · 确认订单';
     var spec = document.getElementById('phone-spec');
     if (spec) spec.innerHTML = '<b>' + sp.ratio + '</b><span>' + sp.vp + ' vp</span><span>' + sp.px + '</span><span>' + sp.bp + '</span>';
-    var overlap = document.getElementById('sim-overlap-bar');
     var hrBadge = document.getElementById('device-hr-badge');
-    var showWarn = (f === 'fold' && !simFixed);
-    if (overlap) overlap.hidden = !showWarn;
     if (hrBadge) {
       hrBadge.className = 'de-tag ' + (simFixed ? 'de-tag--success' : (f === 'fold' ? 'de-tag--danger' : 'de-tag--success'));
       hrBadge.textContent = simFixed ? '已修复 · 0 遮挡 (保三级页)' : (f === 'fold' ? 'SafeArea 遮挡 12vp' : '形态布局正常 · 0 遮挡');
     }
+    nxSimSet({ form: f, fixed: simFixed, inspect: simInspectMode });
   }
 
   function switchDeviceSub(mode) {
     var m = mode === 'mirror' ? 'mirror' : 'inspector';
+    simInspectMode = (m === 'inspector');
     document.querySelectorAll('[data-devview]').forEach(function(b){
       b.setAttribute('aria-selected', b.getAttribute('data-devview') === m ? 'true' : 'false');
     });
     var scr = document.getElementById('sim-screen');
     if (scr) scr.setAttribute('data-inspect', m === 'inspector' ? 'true' : 'false');
+    nxSimSet({ inspect: simInspectMode });
     var card = document.getElementById('insp-card');
     if (card) card.hidden = (m === 'mirror');
     var hint = document.getElementById('device-mode-hint');
@@ -8841,6 +8826,7 @@ cindy@deveco Healthy_life % </pre>
       if (lastRightPane === 'pane-artifacts' && subView) focusArtifact(subView);
       if (lastRightPane === 'pane-logs' && subView) switchLogView(subView);
       if (lastRightPane === 'pane-code') requestAnimationFrame(layoutCodeTabs);
+      if (window.HMDevice) requestAnimationFrame(function(){ window.HMDevice.refreshAll(); });
     } else {
       centerPanel.style.flex = '';
       if (ideSubcard) ideSubcard.style.flex = '';
@@ -8935,6 +8921,12 @@ cindy@deveco Healthy_life % </pre>
       var next = b.getAttribute('data-set-theme');
       root.setAttribute('data-theme', next);
       syncThemeControls();
+      if (window.HMDevice) {
+        ['sim-device-shell', 'verify-real-device', 'dual-bar-host', 'dual-x6-host', 'sec-x6-host'].forEach(function(id){
+          var h = document.getElementById(id);
+          if (h) window.HMDevice.set(h, {});
+        });
+      }
       showToast('已切换为' + (next === 'dark' ? '深色' : '浅色') + '模式');
     });
   });
@@ -9630,10 +9622,10 @@ cindy@deveco Healthy_life % </pre>
       showToast('已切换至' + (mode === 'mirror' ? '实时投屏' : '组件拾取'));
     });
   });
-  document.querySelectorAll('#sim-screen [data-node]').forEach(function(nodeBtn){
-    nodeBtn.addEventListener('click', function(){
-      updateInspectorMeta(nodeBtn.getAttribute('data-node'));
-    });
+  document.getElementById('sim-device-shell').addEventListener('click', function(e){
+    var nodeBtn = e.target.closest('[data-node]');
+    if (!nodeBtn) return;
+    updateInspectorMeta(nodeBtn.getAttribute('data-node'));
   });
   document.getElementById('btn-insp-send').addEventListener('click', function(){
     var meta = nodeMeta[activeNode] || nodeMeta.CheckoutBtn;
@@ -9647,13 +9639,13 @@ cindy@deveco Healthy_life % </pre>
     showToast('已定位源码：' + meta.file + ' 第 ' + meta.line + ' 行');
   });
   document.getElementById('btn-ui-hotreload').addEventListener('click', function(){
-    simFixed = true;
     var scr = document.getElementById('sim-screen');
     if (scr) {
       scr.classList.remove('is-reloading');
       void scr.offsetWidth;
       scr.classList.add('is-reloading');
     }
+    window.nxSetFoldFixed(true);
     setDeviceForm(document.getElementById('sim-device-shell').getAttribute('data-form') || 'fold');
     updateInspectorMeta(activeNode);
     var x6c = document.getElementById('verify-card-x6');
@@ -9664,8 +9656,7 @@ cindy@deveco Healthy_life % </pre>
     var stBg = document.getElementById('status-bg-task');
     if (x6c) x6c.classList.remove('nx-verify-card--fail');
     if (x6t) { x6t.className = 'de-tag de-tag--success'; x6t.textContent = 'Pass'; }
-    window.__nxFoldFixed = true;
-    if (x6b) { x6b.setAttribute('data-safe', 'ok'); var x6sl = document.getElementById('verify-safe-label'); if (x6sl) x6sl.textContent = 'SafeArea 已避让 34vp · 0 遮挡'; }
+    if (x6b) { x6b.setAttribute('data-safe', 'ok'); var x6sl = document.getElementById('verify-safe-label'); if (x6sl) x6sl.textContent = 'SafeArea 已避让 28vp · 0 遮挡'; }
     if (x6m) x6m.textContent = '✓ Hot Reload 后 0 遮挡 (三级页保留)';
     if (typeof window.nxRefreshVerifyBadge === 'function') window.nxRefreshVerifyBadge();
     else if (vb) { vb.className = 'de-tag de-tag--success'; vb.textContent = '3/3 Pass'; }
@@ -10777,12 +10768,13 @@ cindy@deveco Healthy_life % </pre>
       var k = kind || (secondarySelect ? secondarySelect.value : 'device');
       if (secondarySelect) secondarySelect.value = k;
       if (k === 'device') {
+        var secFixed = !!window.__nxFoldFixed;
         secondaryBody.innerHTML =
-          '<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px"><strong>Mate X6 · 实时投屏对照</strong><span class="de-tag de-tag--danger">遮挡 12vp</span></div>' +
-          '<div class="nx-dual-screen"><div style="display:flex;justify-content:space-between;color:var(--text-tertiary)"><span>19:52</span><span>展开态 · 三级页</span></div>' +
-          '<div style="padding:8px;border:1px solid var(--line);border-radius:6px"><strong>‹ 确认订单</strong><div style="color:var(--text-secondary);margin-top:4px">MatePad Pro 13.2" · ¥4,579</div></div>' +
-          '<div class="nx-dual-cta"><span>实付 ¥4,579</span><span>去结算</span></div>' +
-          '<div class="nx-dual-warn">SafeArea 底部遮挡 12vp (CartFooter:L28)</div></div>' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px"><strong>Mate X6 · 实时投屏对照</strong><span class="de-tag ' + (secFixed ? 'de-tag--success' : 'de-tag--danger') + '">' + (secFixed ? 'Pass' : '遮挡 12vp') + '</span></div>' +
+          '<div class="nx-dual-screen" style="padding:0;position:relative;overflow:hidden;min-height:280px">' +
+            '<div id="sec-x6-host" data-hm-device data-hm-form="fold" data-hm-fixed="' + secFixed + '" data-hm-meta="false" style="width:100%;height:300px"></div>' +
+            (secFixed ? '' : '<div class="nx-dual-warn" style="position:absolute;bottom:8px;left:50%;transform:translateX(-50%);z-index:3;white-space:nowrap">SafeArea 底部遮挡 12vp (CartFooter:L28)</div>') +
+          '</div>' +
           '<button type="button" class="de-button de-button--primary de-button--s" id="sec-hotreload-btn">推送 Hot Reload 至对照设备</button>';
         var hb = document.getElementById('sec-hotreload-btn');
         if (hb) hb.addEventListener('click', function(){ showToast('已同步推送 Hot Reload 至主副双视图'); });
@@ -11365,7 +11357,12 @@ cindy@deveco Healthy_life % </pre>
       }
       if (dualX6Warn) {
         dualX6Warn.className = fixed ? 'nx-dual-ok' : 'nx-dual-warn';
-        dualX6Warn.textContent = fixed ? 'SafeArea 已避让 0vp · 保留三级页状态' : '底部遮挡 12vp · CartFooter:L28';
+        dualX6Warn.textContent = fixed ? 'SafeArea 已避让 28vp · 保留三级页状态' : '底部遮挡 12vp · CartFooter:L28';
+        dualX6Warn.style.display = fixed ? 'none' : '';
+      }
+      if (window.HMDevice) {
+        var xh = document.getElementById('dual-x6-host');
+        if (xh) window.HMDevice.set(xh, { fixed: fixed });
       }
       var dualCardX6 = dualX6Tag ? dualX6Tag.closest('.nx-dual-card') : null;
       if (dualCardX6 && fixed) {
@@ -11381,7 +11378,7 @@ cindy@deveco Healthy_life % </pre>
     }
     if (btnDualReset) {
       btnDualReset.addEventListener('click', function(){
-        if (typeof simFixed !== 'undefined') simFixed = false;
+        if (typeof window.nxSetFoldFixed === 'function') window.nxSetFoldFixed(false);
         applyDualHotReloadState(false);
         if (typeof setDeviceForm === 'function') setDeviceForm('fold');
         if (typeof updateInspectorMeta === 'function') updateInspectorMeta('CheckoutBtn');
@@ -11905,7 +11902,7 @@ cindy@deveco Healthy_life % </pre>
       feed.addEventListener('click', function(e){
         var ck = e.target.closest('[data-checkpoint-revert]');
         if (!ck) return;
-        simFixed = false;
+        if (typeof window.nxSetFoldFixed === 'function') window.nxSetFoldFixed(false);
         if (typeof setDeviceForm === 'function') setDeviceForm('fold');
         if (typeof updateInspectorMeta === 'function') updateInspectorMeta('CheckoutBtn');
         diffHunks.forEach(function(h){ h.accepted = false; });
@@ -12578,7 +12575,7 @@ cindy@deveco Healthy_life % </pre>
     function setVerifyStageForm(form) {
       if (!FORM_META[form]) form = 'fold';
       var m = FORM_META[form];
-      if (form === 'fold' && window.__nxFoldFixed) m = Object.assign({}, m, { ui: '✓ Hot Reload 后 0 遮挡（三级页保留）', safeOk: true, safeTxt: 'SafeArea 已避让 34vp · 0 遮挡' });
+      if (form === 'fold' && window.__nxFoldFixed) m = Object.assign({}, m, { ui: '✓ Hot Reload 后 0 遮挡（三级页保留）', safeOk: true, safeTxt: 'SafeArea 已避让 28vp · 0 遮挡' });
       currentVerifyForm = form;
       if (verifyRealDev) verifyRealDev.setAttribute('data-form', form);
       if (verifyRuler) verifyRuler.textContent = m.ruler;
@@ -12588,6 +12585,7 @@ cindy@deveco Healthy_life % </pre>
       if (verifyUiMsg) verifyUiMsg.textContent = m.ui;
       if (verifySafeBar) verifySafeBar.setAttribute('data-safe', m.safeOk ? 'ok' : 'warn');
       if (verifySafeLabel) verifySafeLabel.textContent = m.safeTxt;
+      nxVerifySet({ form: form, fixed: m.safeOk, badge: m.badge });
       document.querySelectorAll('[data-vstage]').forEach(function(btn){
         btn.setAttribute('aria-pressed', btn.getAttribute('data-vstage') === form ? 'true' : 'false');
       });
@@ -12597,6 +12595,7 @@ cindy@deveco Healthy_life % </pre>
       if (btnHover && form !== 'fold' && verifyCanvas) {
         verifyCanvas.setAttribute('data-hover', 'false');
         btnHover.setAttribute('aria-pressed', 'false');
+        nxVerifySet({ hover: false });
       }
     }
     window.nxSetVerifyForm = setVerifyStageForm;
@@ -12611,6 +12610,9 @@ cindy@deveco Healthy_life % </pre>
         var next = verifyCanvas.getAttribute(attr) !== 'true';
         verifyCanvas.setAttribute(attr, next ? 'true' : 'false');
         btn.setAttribute('aria-pressed', next ? 'true' : 'false');
+        if (attr === 'data-guides') nxVerifySet({ guides: next });
+        if (attr === 'data-hover') nxVerifySet({ hover: next });
+        if (attr === 'data-livewin') nxVerifySet({ livewin: next });
         showToast(next ? onMsg : offMsg);
       });
     }
@@ -12736,22 +12738,22 @@ cindy@deveco Healthy_life % </pre>
 
     // === L2 Hi-Fi 交互：设计稿叠底滑块 / 签名上架直达 / AGC 截图与 3.6 修复 / HiLog 脱敏诊断包 / 环境模板 ===
     var btnVov = document.getElementById('btn-vtrait-overlay');
-    var vovLayer = document.getElementById('nx-voverlay-layer');
     var vovBar = document.getElementById('nx-voverlay-bar');
     var vovSlider = document.getElementById('nx-voverlay-slider');
     var vovVal = document.getElementById('nx-voverlay-val');
-    if (btnVov && vovLayer && vovBar) {
+    var vovOn = false;
+    if (btnVov && vovBar) {
       btnVov.addEventListener('click', function(){
-        var next = vovLayer.hidden;
-        vovLayer.hidden = !next;
-        vovBar.hidden = !next;
-        btnVov.setAttribute('aria-pressed', next ? 'true' : 'false');
+        vovOn = !vovOn;
+        vovBar.hidden = !vovOn;
+        btnVov.setAttribute('aria-pressed', vovOn ? 'true' : 'false');
+        nxVerifySet({ overlay: vovOn, overlayAlpha: vovSlider ? Number(vovSlider.value) : 45 });
       });
     }
-    if (vovSlider && vovLayer) {
+    if (vovSlider) {
       vovSlider.addEventListener('input', function(e){
         var v = Number(e.target.value);
-        vovLayer.style.setProperty('--ov-alpha', String(v / 100));
+        nxVerifySet({ overlayAlpha: v });
         if (vovVal) vovVal.textContent = v + '%';
       });
     }
