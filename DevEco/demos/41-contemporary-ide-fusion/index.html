@@ -3019,11 +3019,11 @@
 }
 .ct-db-dock button:hover { background: color-mix(in srgb, var(--text-primary) 12%, transparent); }
 .ct-db-dock button[aria-pressed="true"] {
-  background: rgba(53,116,240,0.22);
-  color: #548af7;
+  background: color-mix(in srgb, var(--text-primary) 14%, transparent);
+  color: var(--text-primary);
   font-weight: 600;
 }
-[data-theme="light"] .ct-db-dock button[aria-pressed="true"] { color: #2b59d9; }
+[data-theme="light"] .ct-db-dock button[aria-pressed="true"] { color: var(--text-primary); }
 .ct-db-dock__sep {
   width: 1px; height: 13px;
   background: color-mix(in srgb, var(--text-primary) 14%, transparent);
@@ -3169,7 +3169,7 @@
 .ct-dock-more {
   flex: none;
   margin: 2px 10px 4px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 0;
   padding-bottom: 6px;
 }
 .ct-dock-more summary {
@@ -3430,7 +3430,7 @@
 .ct-right-pane { width: 356px !important; flex: 0 0 356px !important; min-width: 320px !important; }
 .ct-legacy-tab-active {
   background: var(--surface-editor) !important;
-  border-bottom: 2px solid var(--color-info) !important;
+  border-bottom: 2px solid color-mix(in srgb, var(--text-primary) 58%, transparent) !important;
   color: var(--text-primary) !important;
 }
  .ct-legacy-tab-active[hidden],
@@ -3521,9 +3521,16 @@
 .ct-root[data-theme="light"] .ct-ed-chip--active { font-weight: 500; }
 
 /* 面性优先 + ZCode 风格渐变流线：静态分格让位于填充，线条仅作焦点装饰 */
-.ct-root {
+#ct-root {
   --ct-flow-mid: var(--text-secondary);
   --ct-flow-highlight: var(--text-primary);
+  --surface-selected: color-mix(in srgb, var(--text-primary) 10%, transparent);
+  --text-on-selected: var(--text-primary);
+  --tab-indicator-active: color-mix(in srgb, var(--text-primary) 58%, transparent);
+}
+#ct-root .de-stripe .de-icon-button[aria-pressed="true"] {
+  background: var(--surface-selected);
+  color: var(--text-primary);
 }
 .ct-os-menubar,
 .ct-titlebar,
@@ -4100,19 +4107,19 @@
                 <span>DevEco Code</span>
               </button>
             </div>
-            <div class="de-tab ct-tab ct-tb-fullonly" data-file-tab="__preview__" data-selected="false">
+            <div class="de-tab ct-tab" data-file-tab="__preview__" data-selected="false">
               <button type="button" role="tab" class="de-tab__main" aria-selected="false">
                 <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-inspector"/></svg>
                 <span>预览与真机</span>
               </button>
             </div>
-            <div class="de-tab ct-tab ct-tb-fullonly" data-file-tab="__perf__" data-selected="false">
+            <div class="de-tab ct-tab" data-file-tab="__perf__" data-selected="false">
               <button type="button" role="tab" class="de-tab__main" aria-selected="false">
                 <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-toolwindow-profiler"/></svg>
                 <span>性能分析</span>
               </button>
             </div>
-            <div class="de-tab ct-tab ct-tb-fullonly" data-file-tab="__verify__" data-selected="false">
+            <div class="de-tab ct-tab" data-file-tab="__verify__" data-selected="false">
               <button type="button" role="tab" class="de-tab__main" aria-selected="false">
                 <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-unit-test"/></svg>
                 <span>验证与上架</span>
@@ -5965,7 +5972,8 @@
   function renderRight() {
     if (state.activeRight === 'ai') state.activeRight = 'chat';
     if (state.activeRight !== 'chat') restoreChatCanvas();
-    var editorTool = state.viewMode === 'full' && ['preview', 'perf', 'verify'].indexOf(state.activeRight) !== -1;
+    var toolCenters = ['preview', 'perf', 'verify'];
+    var editorTool = toolCenters.indexOf(state.activeRight) !== -1;
     if (editorTool) {
       rightPane.classList.add('ct-right-pane--editor');
       centerPane.insertBefore(rightPane, drawerSplitter);
@@ -5978,13 +5986,16 @@
       b.setAttribute('aria-pressed', b.getAttribute('data-right-slot') === state.activeRight ? 'true' : 'false');
     });
     if (!state.activeRight || state.activeRight === 'none') {
-      if (state.viewMode === 'full') state.activeCenter = 'code';
+      if (state.viewMode === 'full' || toolCenters.indexOf(state.activeCenter) !== -1) {
+        state.activeCenter = state.viewMode === 'full' ? 'code' : 'chat';
+      }
       rightPane.hidden = true;
       syncCenterView();
       return;
     }
     rightPane.hidden = false;
     if (state.activeRight === 'chat') {
+      state.activeCenter = 'code';
       dockChatCanvas();
       syncCenterView();
       return;
@@ -6595,9 +6606,9 @@
   document.querySelectorAll('[data-right-slot]').forEach(function (b) {
     b.addEventListener('click', function () {
       var slot = b.getAttribute('data-right-slot');
-      var selected = state.activeRight === slot && (state.viewMode !== 'full' || state.activeCenter === slot);
+      var selected = state.activeRight === slot && state.activeCenter === slot;
       state.activeRight = selected ? 'none' : slot;
-      if (!selected && state.viewMode === 'full') state.activeCenter = slot;
+      if (!selected) state.activeCenter = slot;
       renderRight();
     });
   });

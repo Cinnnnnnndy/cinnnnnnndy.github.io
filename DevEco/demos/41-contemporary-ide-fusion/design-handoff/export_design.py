@@ -15,9 +15,9 @@ WIDTH, HEIGHT, SCALE, PORT = 1920, 1080, 1, 9223
 
 # group, title, URL state, optional post-load interaction
 STEPS = [
-    ("01 主流程 · 安全区修复到提交", "定位 SafeArea 问题", "?right=preview", ""),
+    ("01 主流程 · 安全区修复到提交", "定位 SafeArea 问题", "?right=none", ""),
     ("01 主流程 · 安全区修复到提交", "查看代码 Diff", "?mode=full&right=chat&file=CartFooter.ets&edview=diff", ""),
-    ("01 主流程 · 安全区修复到提交", "一键应用 SafeArea 修复", "?right=preview", "document.querySelector('[data-chat-act=fix-sa]').click()"),
+    ("01 主流程 · 安全区修复到提交", "一键应用 SafeArea 修复", "?right=none", "document.querySelector('[data-chat-act=fix-sa]').click()"),
     ("01 主流程 · 安全区修复到提交", "版本守卫与意图操作", "?mode=full&right=chat&file=CartFooter.ets&modal=intention", ""),
     ("01 主流程 · 安全区修复到提交", "查看 HiLog 历史日志", "?mode=full&right=chat&file=CartFooter.ets&drawer=hilog", ""),
     ("01 主流程 · 安全区修复到提交", "真机断点验收", "?mode=full&right=preview&file=CartFooter.ets&run=1", ""),
