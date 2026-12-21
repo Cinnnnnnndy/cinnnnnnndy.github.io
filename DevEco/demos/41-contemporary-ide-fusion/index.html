@@ -2789,6 +2789,148 @@
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 10.5px; line-height: 1.45; color: var(--text-secondary); overflow-x: auto;
 }
+
+/* === CT80_DEVICE_BOX_HERITAGE_CSS === */
+.ct-db-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 360px;
+  padding: 12px 10px 52px;
+  background-color: #1c1d22;
+  background-image: radial-gradient(rgba(255,255,255,0.10) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+[data-theme="light"] .ct-db-stage {
+  background-color: #f4f6fa;
+  background-image: radial-gradient(rgba(15,23,42,0.12) 1px, transparent 1px);
+}
+.ct-db-cap-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.ct-db-cap-tag {
+  font-size: 9.5px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--text-primary) 10%, transparent);
+  color: var(--text-secondary);
+}
+.ct-db-device-wrap {
+  width: 100%;
+  padding: 0;
+}
+.ct-db-stage .hm-dev__stage {
+  background: transparent !important;
+}
+.ct-db-cap-bot {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  color: var(--text-secondary);
+}
+.ct-db-dock {
+  position: absolute;
+  bottom: 9px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  height: 30px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: rgba(34,36,44,0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.42), 0 0 0 1px rgba(255,255,255,0.12);
+  white-space: nowrap;
+  z-index: 10;
+}
+[data-theme="light"] .ct-db-dock {
+  background: rgba(255,255,255,0.86);
+  box-shadow: 0 8px 22px rgba(15,23,42,0.14), 0 0 0 1px rgba(15,23,42,0.09);
+}
+.ct-db-dock button {
+  height: 22px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 10.5px;
+  cursor: pointer;
+}
+.ct-db-dock button:hover { background: color-mix(in srgb, var(--text-primary) 12%, transparent); }
+.ct-db-dock button[aria-pressed="true"] {
+  background: rgba(53,116,240,0.22);
+  color: #548af7;
+  font-weight: 600;
+}
+[data-theme="light"] .ct-db-dock button[aria-pressed="true"] { color: #2b59d9; }
+.ct-db-dock__sep {
+  width: 1px; height: 13px;
+  background: color-mix(in srgb, var(--text-primary) 14%, transparent);
+  margin: 0 2px;
+}
+.ct-db-insp-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  padding: 3px;
+  margin: 8px 12px 4px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--text-primary) 8%, transparent);
+}
+.ct-db-insp-tabs button {
+  height: 22px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+.ct-db-insp-tabs button[aria-selected="true"] {
+  background: var(--surface-editor, var(--surface-base));
+  color: var(--text-primary);
+  font-weight: 600;
+}
+.ct-db-insp-body {
+  padding: 4px 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 11.5px;
+}
+.ct-db-opt-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--text-secondary);
+}
+.ct-db-seg { display: inline-flex; gap: 3px; }
+.ct-db-seg button {
+  height: 21px; padding: 0 6px; border-radius: 4px; border: 0;
+  background: color-mix(in srgb, var(--text-primary) 10%, transparent);
+  color: var(--text-secondary); font-family: inherit; font-size: 10px; cursor: pointer;
+}
+.ct-db-seg button[aria-pressed="true"] { background: #3574f0; color: #fff; font-weight: 600; }
+.ct-db-chip-wrap { display: flex; flex-wrap: wrap; gap: 5px; }
+.ct-db-action-chip {
+  height: 22px; padding: 0 8px; border-radius: 999px; border: 0;
+  background: color-mix(in srgb, var(--text-primary) 10%, transparent);
+  color: var(--text-primary); font-family: inherit; font-size: 10.5px; cursor: pointer;
+}
 .ct-chat-canvas .de-file-link {
   border: 1px solid var(--border-banner-info);
   border-radius: 4px;
@@ -4061,6 +4203,9 @@
     traceExpanded: {},
     pluginTab: 'installed',
     pluginQ: '',
+    dbInspTab: 'pick',
+    dbFont: '标准',
+    dbZoom: 100,
     pluginDraft: { name: '安全区标尺自检', id: 'safearea-ruler-local', kind: 'UI 检视面板', perm: '读取布局树与设备截图' },
     pluginsBuiltin: [
       { id: 'cb-sub', name: '子智能体', desc: '配置递归层级、并发上限和默认模型。', tone: 'green', configurable: true },
@@ -5409,12 +5554,60 @@
         cta: { name: 'Button#CheckoutBtn', path: 'CheckoutPage › CartFooter › Button', props: 'width 180vp · bottom 8vp', safe: state.safeAreaFixed ? 'expandSafeArea 已声明' : '遮挡 12vp', file: 'CartFooter.ets', ln: 31 }
       };
       var nInfo = NODE_INFO[state.pickedNode] || NODE_INFO.cta;
+      var CT_MM = {
+        sm: '75.3 × 162.9 mm · sm',
+        md: '156.7 × 144.2 mm · md',
+        lg: '219 × 156.7 mm · lg',
+        purax: '166.5 × 120 mm · md',
+        pad: '289 × 196 mm · xl',
+        pc: '313 × 221 mm · xl',
+        watch: '46.8 × 46.8 mm · xs'
+      };
+      var dbTab = state.dbInspTab || 'pick';
+      var inspContent = '';
+      if (dbTab === 'pick') {
+        inspContent =
+          '<div class="ct-card__head"><strong>' + escHtml(nInfo.name) + '</strong><button type="button" class="ct-ed-chip" id="btn-insp-jump-src">定位 ' + escHtml(nInfo.file) + ':' + nInfo.ln + '</button></div>' +
+          '<div class="ct-insp-mini__kv"><span>路径</span><strong>' + escHtml(nInfo.path) + '</strong></div>' +
+          '<div class="ct-insp-mini__kv"><span>属性</span><strong>' + escHtml(nInfo.props) + '</strong></div>' +
+          '<div class="ct-insp-mini__kv"><span>SafeArea</span><strong>' + escHtml(nInfo.safe) + '</strong></div>';
+      } else if (dbTab === 'settings') {
+        inspContent =
+          '<div class="ct-db-opt-row"><span>折叠态</span><div class="ct-db-seg">' +
+            '<button type="button" data-ct-dbbp="sm" aria-pressed="' + (state.bp === 'sm') + '">FOLDED</button>' +
+            '<button type="button" data-ct-dbbp="md" aria-pressed="' + (state.bp === 'md') + '">EXPANDED</button>' +
+            '<button type="button" data-ct-dbbp="lg" aria-pressed="' + (state.bp === 'lg') + '">三屏</button>' +
+          '</div></div>' +
+          '<div class="ct-db-opt-row"><span>字号缩放</span><div class="ct-db-seg">' +
+            ['标准', '大', '特大'].map(function (fz) { return '<button type="button" data-ct-dbfz="' + fz + '" aria-pressed="' + (state.dbFont === fz) + '">' + fz + '</button>'; }).join('') +
+          '</div></div>' +
+          '<div class="ct-db-opt-row"><span>断点与安全区叠层</span><input type="checkbox" class="de-switch" role="switch" id="ct-db-sw-guides"' + (state.simGuides ? ' checked' : '') + ' aria-label="安全区叠层"></div>';
+      } else if (dbTab === 'scene') {
+        inspContent =
+          '<div style="font-size:10.5px;color:var(--text-tertiary)">手势模拟</div>' +
+          '<div class="ct-db-chip-wrap">' +
+            '<button type="button" class="ct-db-action-chip" data-ct-dbact="已触发：侧滑返回">侧滑返回</button>' +
+            '<button type="button" class="ct-db-action-chip" data-ct-dbact="已触发：三指下滑截屏">三指截屏</button>' +
+            '<button type="button" class="ct-db-action-chip" data-ct-dbact="已触发：双指捏合">双指捏合</button>' +
+          '</div>' +
+          '<div style="font-size:10.5px;color:var(--text-tertiary);margin-top:2px">跨屏流转</div>' +
+          '<div class="ct-db-chip-wrap">' +
+            '<button type="button" class="ct-db-action-chip" data-ct-dbact="已流转至 MatePad Pro">流转到平板</button>' +
+            '<button type="button" class="ct-db-action-chip" data-ct-dbact="已流转至 Mate X6">流转到折叠屏</button>' +
+          '</div>';
+      } else {
+        inspContent =
+          '<div class="ct-db-opt-row"><span>SafeArea 避让校验</span><span class="de-tag ' + (state.safeAreaFixed ? 'de-tag--success' : 'de-tag--danger') + '">' + (state.safeAreaFixed ? '已修复' : '遮挡 12vp') + '</span></div>' +
+          '<div class="ct-db-opt-row"><span>一多断点 SM / MD / LG</span><span class="de-tag de-tag--success">已同步</span></div>' +
+          '<div class="ct-db-opt-row"><span>参考稿叠底比对</span><button type="button" class="ct-ed-chip" id="btn-ct-overlay" aria-pressed="' + (state.overlayOn ? 'true' : 'false') + '">' + (state.overlayOn ? '已开启' : '开启') + '</button></div>';
+      }
+
       rightBody.innerHTML =
         '<div class="ct-db-bar" id="ct-db-sync-bar" style="margin:8px 12px 0"' + (state.deviceBoxPopped ? '' : ' hidden') + '>' +
           '<span>Device Box 独立窗口同步中 · ' + escHtml(state.activeBranch) + '</span>' +
           '<button type="button" class="ct-ed-chip" id="btn-ct-db-recall">召回</button>' +
         '</div>' +
-        '<div class="ct-rp-sec">' +
+        '<div class="ct-rp-sec" style="padding-bottom:6px">' +
           '<div class="ct-card__head">' +
             '<div class="de-segmented" role="group" aria-label="预览模式">' +
               '<button type="button" class="de-segmented__item" data-prev-mode="previewer" aria-selected="' + (state.previewMode === 'previewer') + '" style="height:22px;font-size:11px;padding:0 7px">Previewer</button>' +
@@ -5427,29 +5620,61 @@
             '<button type="button" class="ct-ed-chip" id="btn-ct-add-dev"' + (availKeys.length ? '' : ' disabled') + '>+ 添加</button>' +
           '</div>' +
         '</div>' +
-        '<div class="ct-sim-canvas" data-guides="' + (state.simGuides ? 'true' : 'false') + '" data-livewin="' + (state.simLivewin ? 'true' : 'false') + '">' +
-          '<div class="ct-sim-ruler">' +
-            '<span style="display:inline-flex;align-items:center;gap:5px;min-width:0;overflow:hidden"><span class="ct-ratio-chip"><b>' + bpMeta.ratio + '</b><span>' + bpMeta.yiduo + '</span></span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + bpMeta.txt + '</span></span>' +
-            '<div style="display:inline-flex;gap:4px">' +
-              '<button type="button" class="ct-hm-chip" id="btn-ct-guides" aria-pressed="' + (state.simGuides ? 'true' : 'false') + '">安全区/折痕</button>' +
-              '<button type="button" class="ct-hm-chip" id="btn-ct-overlay" aria-pressed="' + (state.overlayOn ? 'true' : 'false') + '">参考稿比对</button>' +
-              '<button type="button" class="ct-hm-chip" id="btn-ct-livewin" aria-pressed="' + (state.simLivewin ? 'true' : 'false') + '">实况窗</button>' +
-            '</div>' +
-          '</div>' +
-          '<div id="ct-real-mount"></div>' +
-          '<div class="ct-overlay-bar"' + (state.overlayOn ? '' : ' hidden') + '>' +
+        '<div class="ct-db-stage" data-guides="' + (state.simGuides ? 'true' : 'false') + '" data-livewin="' + (state.simLivewin ? 'true' : 'false') + '">' +
+          '<div class="ct-db-cap-top"><span>' + escHtml(spCur.name) + '</span><span class="ct-db-cap-tag">' + (state.previewMode === 'device' ? '真机' : '模拟器') + '</span></div>' +
+          '<div class="ct-db-device-wrap"><div id="ct-real-mount"></div></div>' +
+          '<div class="ct-db-cap-bot">' + (CT_MM[state.bp] || CT_MM.md) + '</div>' +
+          '<div class="ct-overlay-bar" style="width:100%"' + (state.overlayOn ? '' : ' hidden') + '>' +
             '<span>叠底</span>' +
             '<input type="range" id="ct-overlay-slider" min="0" max="100" value="' + state.overlayOpacity + '" aria-label="参考稿透明度">' +
             '<span id="ct-overlay-val" style="font-family:var(--font-mono)">' + state.overlayOpacity + '%</span>' +
             '<button type="button" class="ct-ed-chip" id="btn-overlay-ai">入 AI 修复</button>' +
           '</div>' +
+          '<div class="ct-db-dock" role="toolbar" aria-label="Device Box 紧凑操控条">' +
+            '<button type="button" id="btn-ct-cycle-bp" title="切换设备形态">形态</button>' +
+            '<span class="ct-db-dock__sep" aria-hidden="true"></span>' +
+            '<button type="button" id="btn-ct-zout" aria-label="缩小">−</button>' +
+            '<span style="font-family:ui-monospace,monospace;font-size:10px;color:var(--text-secondary);min-width:28px;text-align:center">' + (state.dbZoom === 100 ? '适应' : state.dbZoom + '%') + '</span>' +
+            '<button type="button" id="btn-ct-zin" aria-label="放大">+</button>' +
+            '<span class="ct-db-dock__sep" aria-hidden="true"></span>' +
+            '<button type="button" id="btn-ct-guides" aria-pressed="' + (state.simGuides ? 'true' : 'false') + '">叠层</button>' +
+            '<button type="button" id="btn-ct-shot">截屏</button>' +
+            '<button type="button" id="btn-ct-livewin" aria-pressed="' + (state.simLivewin ? 'true' : 'false') + '">实况</button>' +
+          '</div>' +
         '</div>' +
-        '<div class="ct-insp-mini">' +
-          '<div class="ct-card__head"><strong>' + escHtml(nInfo.name) + '</strong><button type="button" class="ct-ed-chip" id="btn-insp-jump-src">定位 ' + escHtml(nInfo.file) + ':' + nInfo.ln + '</button></div>' +
-          '<div class="ct-insp-mini__kv"><span>路径</span><strong>' + escHtml(nInfo.path) + '</strong></div>' +
-          '<div class="ct-insp-mini__kv"><span>属性</span><strong>' + escHtml(nInfo.props) + '</strong></div>' +
-          '<div class="ct-insp-mini__kv"><span>SafeArea</span><strong>' + escHtml(nInfo.safe) + '</strong></div>' +
-        '</div>';
+        '<div class="ct-db-insp-tabs" role="tablist" aria-label="Device Box 检查器">' +
+          [['pick', '拾取'], ['settings', '设置'], ['scene', '场景'], ['diag', '诊断']].map(function (t) {
+            return '<button type="button" role="tab" data-ct-dbtab="' + t[0] + '" aria-selected="' + (dbTab === t[0]) + '">' + t[1] + '</button>';
+          }).join('') +
+        '</div>' +
+        '<div class="ct-db-insp-body">' + inspContent + '</div>';
+      rightBody.querySelectorAll('[data-ct-dbtab]').forEach(function (b) {
+        b.addEventListener('click', function () { state.dbInspTab = b.getAttribute('data-ct-dbtab'); renderRight(); });
+      });
+      rightBody.querySelectorAll('[data-ct-dbbp]').forEach(function (b) {
+        b.addEventListener('click', function () { state.bp = b.getAttribute('data-ct-dbbp'); renderRight(); });
+      });
+      rightBody.querySelectorAll('[data-ct-dbfz]').forEach(function (b) {
+        b.addEventListener('click', function () { state.dbFont = b.getAttribute('data-ct-dbfz'); toast('已切换字号：' + state.dbFont); renderRight(); });
+      });
+      rightBody.querySelectorAll('[data-ct-dbact]').forEach(function (b) {
+        b.addEventListener('click', function () { toast(b.getAttribute('data-ct-dbact')); });
+      });
+      var swCtGuides = document.getElementById('ct-db-sw-guides');
+      if (swCtGuides) swCtGuides.addEventListener('change', function () { state.simGuides = swCtGuides.checked; renderRight(); });
+      var btnCycleBp = document.getElementById('btn-ct-cycle-bp');
+      if (btnCycleBp) btnCycleBp.addEventListener('click', function () {
+        var order = ['sm', 'md', 'lg'];
+        state.bp = order[(order.indexOf(state.bp) + 1) % order.length];
+        toast('已切换形态：' + (CT_SPECS[state.bp] ? CT_SPECS[state.bp].name : state.bp));
+        renderRight();
+      });
+      var btnZin = document.getElementById('btn-ct-zin');
+      if (btnZin) btnZin.addEventListener('click', function () { state.dbZoom = Math.min(140, state.dbZoom + 10); renderRight(); });
+      var btnZout = document.getElementById('btn-ct-zout');
+      if (btnZout) btnZout.addEventListener('click', function () { state.dbZoom = Math.max(60, state.dbZoom - 10); renderRight(); });
+      var btnShot = document.getElementById('btn-ct-shot');
+      if (btnShot) btnShot.addEventListener('click', function () { toast('已保存 ' + spCur.name + ' 截屏至产物'); });
       rightBody.querySelectorAll('[data-prev-mode]').forEach(function (b) {
         b.addEventListener('click', function () { state.previewMode = b.getAttribute('data-prev-mode'); renderRight(); });
       });

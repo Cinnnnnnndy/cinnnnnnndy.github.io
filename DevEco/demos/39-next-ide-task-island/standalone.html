@@ -14081,6 +14081,229 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
   padding: 6px 8px 7px !important;
   border-top: 1px solid color-mix(in srgb, var(--text-primary) 6%, transparent);
 }
+
+/* === NX80_DEVICE_BOX_HERITAGE_CSS === */
+.nx-db-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 360px;
+  flex: 1 1 auto;
+  padding: 12px 12px 14px;
+  border-radius: 10px;
+  background-color: #f4f6fa;
+  background-image: radial-gradient(rgba(15,23,42,0.12) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+#ide-root[data-theme="dark"] .nx-db-stage {
+  background-color: #1c1d22;
+  background-image: radial-gradient(rgba(255,255,255,0.10) 1px, transparent 1px);
+}
+#ide-root .nx-db-stage .nx-db-cap-bot {
+  display: block !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px;
+  color: var(--text-secondary);
+  letter-spacing: 0.01em;
+}
+#ide-root .nx-db-stage .nx-db-device-wrap {
+  box-shadow: none;
+  padding: 0;
+}
+#ide-root .nx-db-stage .hm-dev__stage {
+  background: transparent !important;
+}
+#ide-root .nx-db-stage .nx-db-dock {
+  bottom: 10px;
+}
+.nx-db-cap-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.nx-db-cap-tag {
+  font-size: 10px;
+  font-weight: 500;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--text-primary) 8%, transparent);
+  color: var(--text-secondary);
+}
+.nx-db-device-wrap {
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  border-radius: 16px;
+  box-shadow: 0 0 0 1.5px rgba(49,94,251,0.55);
+}
+.nx-db-cap-bot {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px;
+  color: var(--text-secondary);
+  letter-spacing: 0.01em;
+}
+.nx-db-dock {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 32px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 8px 24px rgba(15,23,42,0.14), 0 0 0 1px rgba(15,23,42,0.08);
+  z-index: 12;
+  white-space: nowrap;
+}
+#ide-root[data-theme="dark"] .nx-db-dock {
+  background: rgba(34,36,44,0.82);
+  box-shadow: 0 10px 28px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.10);
+}
+.nx-db-dock button {
+  height: 24px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.nx-db-dock button:hover {
+  background: color-mix(in srgb, var(--text-primary) 9%, transparent);
+}
+.nx-db-dock button[aria-pressed="true"] {
+  background: rgba(49,94,251,0.16);
+  color: #315efb;
+  font-weight: 600;
+}
+#ide-root[data-theme="dark"] .nx-db-dock button[aria-pressed="true"] {
+  color: #8fb0ff;
+}
+.nx-db-dock__sep {
+  width: 1px;
+  height: 14px;
+  background: color-mix(in srgb, var(--text-primary) 12%, transparent);
+  margin: 0 2px;
+}
+.nx-db-zoom-val {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px;
+  color: var(--text-secondary);
+  padding: 0 3px;
+  min-width: 34px;
+  text-align: center;
+}
+.nx-db-insp {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--text-primary) 3.5%, transparent);
+}
+.nx-db-insp-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+  padding: 3px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--text-primary) 6%, transparent);
+}
+.nx-db-insp-tabs button {
+  height: 24px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.nx-db-insp-tabs button[aria-selected="true"] {
+  background: var(--nx-s1, #ffffff);
+  color: var(--text-primary);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(15,23,42,0.10);
+}
+#ide-root[data-theme="dark"] .nx-db-insp-tabs button[aria-selected="true"] {
+  background: #272b36;
+}
+.nx-db-insp-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.nx-db-insp-panel[hidden] { display: none !important; }
+.nx-db-opt-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+.nx-db-seg {
+  display: inline-flex;
+  gap: 3px;
+}
+.nx-db-seg button {
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 5px;
+  border: 0;
+  background: color-mix(in srgb, var(--text-primary) 7%, transparent);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 10.5px;
+  cursor: pointer;
+}
+.nx-db-seg button[aria-pressed="true"] {
+  background: var(--color-brand, #315efb);
+  color: #ffffff;
+  font-weight: 600;
+}
+.nx-db-chip-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.nx-db-action-chip {
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 0;
+  background: color-mix(in srgb, var(--text-primary) 7%, transparent);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+.nx-db-action-chip:hover {
+  background: color-mix(in srgb, var(--text-primary) 12%, transparent);
+}
+.nx-db-stage .nx-phone-keys { display: none !important; }
 #ide-root .nx-subpage__body .nx-harness-card,
 #ide-root .nx-subpage__body .nx-auto-row {
   border: 0 !important;
@@ -15295,35 +15518,92 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
             </div>
           </div>
           <div class="nx-inspector-grid">
-            <div class="nx-sim-stage">
-              <div style="display:flex;align-items:center;justify-content:space-between;width:100%;font-size:11px;color:var(--text-tertiary)">
-                <span id="phone-caption">Mate X6 折叠展开 · 确认订单</span>
-                <span class="nx-ratio-chip" id="phone-spec"><b>10.1:11</b><span>688×750 vp</span><span>2240×2440</span><span>MD</span></span>
+            <div class="nx-sim-stage nx-db-stage">
+              <div class="nx-db-cap-top">
+                <span id="phone-caption">Mate X6</span>
+                <span class="nx-db-cap-tag">模拟器</span>
               </div>
-              <div id="sim-device-shell" data-hm-device data-hm-form="fold" data-hm-fixed="false" data-hm-inspect="true" data-hm-screen-id="sim-screen" data-hm-meta="false" style="width:100%;flex:1 1 auto;min-height:0"></div>
-              <div class="nx-phone-keys" aria-label="设备物理键">
-                <button type="button" class="de-button de-button--secondary de-button--s" data-phone-key="back">返回</button>
-                <button type="button" class="de-button de-button--secondary de-button--s" data-phone-key="rotate">旋转</button>
-                <button type="button" class="de-button de-button--secondary de-button--s" data-phone-key="fold">切换形态</button>
-                <button type="button" class="de-button de-button--secondary de-button--s" data-phone-key="shot">截屏</button>
+              <div class="nx-db-device-wrap">
+                <div id="sim-device-shell" data-hm-device data-hm-form="fold" data-hm-fixed="false" data-hm-inspect="true" data-hm-screen-id="sim-screen" data-hm-meta="false" style="width:100%;height:100%;min-height:240px"></div>
+              </div>
+              <div class="nx-db-cap-bot" id="nx-db-mm-spec" style="margin-top:2px">156.7 × 144.2 mm · md</div>
+              <span hidden id="phone-spec"><b>10.1:11</b><span>688×750 vp</span><span>2240×2440</span><span>MD</span></span>
+              <div class="nx-db-dock" role="toolbar" aria-label="Device Box 紧凑操控条" style="position:static;transform:none;margin-top:4px">
+                <button type="button" data-phone-key="fold" title="切换设备形态">形态</button>
+                <span class="nx-db-dock__sep" aria-hidden="true"></span>
+                <button type="button" id="nx-db-zoom-out" title="缩小" aria-label="缩小">−</button>
+                <span class="nx-db-zoom-val" id="nx-db-zoom-val">适应</span>
+                <button type="button" id="nx-db-zoom-in" title="放大" aria-label="放大">+</button>
+                <span class="nx-db-dock__sep" aria-hidden="true"></span>
+                <button type="button" id="nx-db-guides-btn" aria-pressed="true" title="显示断点与安全区叠层">叠层</button>
+                <button type="button" data-phone-key="shot" title="截屏">截屏</button>
+                <button type="button" id="nx-db-popout-mini" title="跳出独立大屏 Device Box">↗</button>
               </div>
             </div>
 
-            <div class="nx-panel-card" id="insp-card">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-                <strong id="insp-node-name">Button#CheckoutBtn</strong>
-                <span class="de-tag">ArkUI 节点</span>
+            <div class="nx-panel-card nx-db-insp" id="insp-card">
+              <div class="nx-db-insp-tabs" role="tablist" aria-label="Device Box 检查器">
+                <button type="button" role="tab" data-nx-dbtab="pick" aria-selected="true">拾取</button>
+                <button type="button" role="tab" data-nx-dbtab="settings" aria-selected="false">设置</button>
+                <button type="button" role="tab" data-nx-dbtab="scene" aria-selected="false">场景</button>
+                <button type="button" role="tab" data-nx-dbtab="diag" aria-selected="false">诊断</button>
               </div>
-              <div class="nx-insp-tree" id="insp-node-tree">CheckoutOrderPage › Column › CartFooter › <strong>CheckoutBtn</strong></div>
-              <div class="nx-insp-kv" id="insp-node-props">
-                <div><span>width / padding</span><code>180vp · bottom 8vp</code></div>
-                <div><span>expandSafeArea</span><code>未声明 (冲突 12vp)</code></div>
-                <div><span>节点源码</span><code>CartFooter.ets:28</code></div>
-                <div><span>当前页面状态</span><code>已保留三级结算页</code></div>
+              <div class="nx-db-insp-panel" data-nx-dbpanel="pick">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+                  <strong id="insp-node-name">Button#CheckoutBtn</strong>
+                  <span class="de-tag">ArkUI 节点</span>
+                </div>
+                <div class="nx-insp-tree" id="insp-node-tree">CheckoutOrderPage › Column › CartFooter › <strong>CheckoutBtn</strong></div>
+                <div class="nx-insp-kv" id="insp-node-props">
+                  <div><span>width / padding</span><code>180vp · bottom 8vp</code></div>
+                  <div><span>expandSafeArea</span><code>未声明 (冲突 12vp)</code></div>
+                  <div><span>节点源码</span><code>CartFooter.ets:28</code></div>
+                  <div><span>当前页面状态</span><code>已保留三级结算页</code></div>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                  <button type="button" class="de-button de-button--primary de-button--s" id="btn-insp-send">引用至对话</button>
+                  <button type="button" class="de-button de-button--secondary de-button--s" id="btn-insp-jump">定位源码 L28</button>
+                </div>
               </div>
-              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-                <button type="button" class="de-button de-button--primary de-button--s" id="btn-insp-send">引用至对话</button>
-                <button type="button" class="de-button de-button--secondary de-button--s" id="btn-insp-jump">定位源码 L28</button>
+              <div class="nx-db-insp-panel" data-nx-dbpanel="settings" hidden>
+                <div class="nx-db-opt-row">
+                  <span>折叠态</span>
+                  <div class="nx-db-seg">
+                    <button type="button" data-nx-dbform="bar" aria-pressed="false">FOLDED</button>
+                    <button type="button" data-nx-dbform="fold" aria-pressed="true">EXPANDED</button>
+                    <button type="button" data-nx-dbform="tri" aria-pressed="false">三屏</button>
+                  </div>
+                </div>
+                <div class="nx-db-opt-row">
+                  <span>字号缩放</span>
+                  <div class="nx-db-seg">
+                    <button type="button" data-nx-dbfont="标准" aria-pressed="true">标准</button>
+                    <button type="button" data-nx-dbfont="大" aria-pressed="false">大</button>
+                    <button type="button" data-nx-dbfont="特大" aria-pressed="false">特大</button>
+                  </div>
+                </div>
+                <div class="nx-db-opt-row">
+                  <span>断点与安全区叠层</span>
+                  <input type="checkbox" class="de-switch" role="switch" id="nx-db-sw-guides" checked aria-label="断点与安全区叠层">
+                </div>
+              </div>
+              <div class="nx-db-insp-panel" data-nx-dbpanel="scene" hidden>
+                <div style="font-size:11px;color:var(--text-tertiary)">手势模拟</div>
+                <div class="nx-db-chip-wrap">
+                  <button type="button" class="nx-db-action-chip" data-nx-dbact="已触发：侧滑返回">侧滑返回</button>
+                  <button type="button" class="nx-db-action-chip" data-nx-dbact="已触发：三指下滑截屏">三指截屏</button>
+                  <button type="button" class="nx-db-action-chip" data-nx-dbact="已触发：双指捏合">双指捏合</button>
+                </div>
+                <div style="font-size:11px;color:var(--text-tertiary);margin-top:2px">跨屏流转</div>
+                <div class="nx-db-chip-wrap">
+                  <button type="button" class="nx-db-action-chip" data-nx-dbact="已流转至 MatePad Pro">流转到平板</button>
+                  <button type="button" class="nx-db-action-chip" data-nx-dbact="已流转至 Mate X6">流转到折叠屏</button>
+                </div>
+              </div>
+              <div class="nx-db-insp-panel" data-nx-dbpanel="diag" hidden>
+                <div class="nx-db-opt-row"><span>SafeArea 避让校验</span><span class="de-tag de-tag--danger">遮挡 12vp</span></div>
+                <div class="nx-db-opt-row"><span>一多断点 SM / MD / LG</span><span class="de-tag de-tag--success">已同步</span></div>
+                <div class="nx-db-opt-row"><span>显示布局边界</span><input type="checkbox" class="de-switch" role="switch" id="nx-db-sw-bounds" aria-label="显示布局边界"></div>
               </div>
             </div>
           </div>
@@ -22589,6 +22869,91 @@ cindy@deveco Healthy_life % </pre>
     if (btnReopen && btnToggleLeft) {
       btnReopen.addEventListener('click', function(){ btnToggleLeft.click(); });
     }
+  })();
+
+  /* === NX80_DEVICE_BOX_HERITAGE_JS === */
+  (function initNxDbHeritage() {
+    var FORM_MM = {
+      bar:  { name: 'Mate 70 Pro', mm: '75.3 × 162.9 mm · sm' },
+      fold: { name: 'Mate X6', mm: '156.7 × 144.2 mm · md' },
+      tri:  { name: 'Mate XT 三折叠', mm: '219 × 156.7 mm · lg' }
+    };
+    var capName = document.getElementById('phone-caption');
+    var mmSpec = document.getElementById('nx-db-mm-spec');
+    var zoomVal = document.getElementById('nx-db-zoom-val');
+    var zoomPct = 100;
+    var guidesOn = true;
+
+    document.querySelectorAll('[data-nx-dbtab]').forEach(function(tab){
+      tab.addEventListener('click', function(){
+        var k = tab.getAttribute('data-nx-dbtab');
+        document.querySelectorAll('[data-nx-dbtab]').forEach(function(t){
+          t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
+        });
+        document.querySelectorAll('[data-nx-dbpanel]').forEach(function(p){
+          p.hidden = p.getAttribute('data-nx-dbpanel') !== k;
+        });
+      });
+    });
+
+    function applyForm(fk) {
+      var meta = FORM_MM[fk] || FORM_MM.fold;
+      if (capName) capName.textContent = meta.name;
+      if (mmSpec) mmSpec.textContent = meta.mm;
+      document.querySelectorAll('[data-nx-dbform]').forEach(function(b){
+        b.setAttribute('aria-pressed', b.getAttribute('data-nx-dbform') === fk ? 'true' : 'false');
+      });
+      var host = document.getElementById('sim-device-shell');
+      if (host) {
+        host.setAttribute('data-hm-form', fk);
+        if (window.HMDevice && typeof window.HMDevice.refreshAll === 'function') {
+          setTimeout(function(){ window.HMDevice.refreshAll(); }, 60);
+        }
+      }
+      if (typeof showToast === 'function') showToast('已切换形态：' + meta.name + ' (' + meta.mm + ')');
+    }
+
+    document.querySelectorAll('[data-nx-dbform]').forEach(function(b){
+      b.addEventListener('click', function(){ applyForm(b.getAttribute('data-nx-dbform')); });
+    });
+    document.querySelectorAll('[data-nx-dbfont]').forEach(function(b){
+      b.addEventListener('click', function(){
+        document.querySelectorAll('[data-nx-dbfont]').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        if (typeof showToast === 'function') showToast('已切换字号：' + b.getAttribute('data-nx-dbfont'));
+      });
+    });
+    document.querySelectorAll('[data-nx-dbact]').forEach(function(b){
+      b.addEventListener('click', function(){
+        if (typeof showToast === 'function') showToast(b.getAttribute('data-nx-dbact'));
+      });
+    });
+    var swGuides = document.getElementById('nx-db-sw-guides');
+    var btnGuides = document.getElementById('nx-db-guides-btn');
+    function setGuides(v) {
+      guidesOn = v;
+      if (swGuides) swGuides.checked = v;
+      if (btnGuides) btnGuides.setAttribute('aria-pressed', v ? 'true' : 'false');
+      var host = document.getElementById('sim-device-shell');
+      if (host) {
+        host.setAttribute('data-hm-guides', v ? 'true' : 'false');
+        if (window.HMDevice && typeof window.HMDevice.refreshAll === 'function') window.HMDevice.refreshAll();
+      }
+    }
+    if (swGuides) swGuides.addEventListener('change', function(){ setGuides(swGuides.checked); });
+    if (btnGuides) btnGuides.addEventListener('click', function(){ setGuides(!guidesOn); });
+
+    var zIn = document.getElementById('nx-db-zoom-in');
+    var zOut = document.getElementById('nx-db-zoom-out');
+    function updateZoom(delta) {
+      zoomPct = Math.max(60, Math.min(140, zoomPct + delta));
+      if (zoomVal) zoomVal.textContent = zoomPct === 100 ? '适应' : (zoomPct + '%');
+    }
+    if (zIn) zIn.addEventListener('click', function(){ updateZoom(10); });
+    if (zOut) zOut.addEventListener('click', function(){ updateZoom(-10); });
+
+    var popMini = document.getElementById('nx-db-popout-mini');
+    var origPop = document.getElementById('btn-device-popout-box');
+    if (popMini && origPop) popMini.addEventListener('click', function(){ origPop.click(); });
   })();
 
   /* === NX80_ORCA_HERDR_AGENTS_JS === */
