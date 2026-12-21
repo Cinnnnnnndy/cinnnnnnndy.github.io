@@ -531,6 +531,7 @@
     var sizer = host.querySelector('.hmd-sizer');
     var stage = host.querySelector('.hmd-stage');
     if (!scroll || !sizer || !stage) return;
+    if (scroll.clientWidth < 120 || scroll.clientHeight < 120) return;
     var availW = Math.max(80, scroll.clientWidth - 4);
     var availH = Math.max(80, scroll.clientHeight - 4);
     var capH = st.maxHeight ? Math.min(availH, st.maxHeight) : availH;

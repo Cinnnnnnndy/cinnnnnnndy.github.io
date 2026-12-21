@@ -355,7 +355,7 @@ window.DEVECO_CATALOG = {
           ],
           tags: ['8.0', 'Immerse·浸屿', 'Aura·光韵', 'Prism·棱镜', 'Nature·素境', 'Zenith·极序'],
           note: '默认打开「Immerse · 浸屿」。对话流固定 720px 居中、左栏极简轻筛选、右上「环境 + 输出」双区块摘要卡、右侧全横向 40px 页签栏 + 多工具新增菜单（收起态零竖轨）',
-          thumb: { type: 'image', src: 'site/thumbs/39-next-ide-task-island.jpg?v=20261221e' },
+          thumb: { type: 'image', src: 'site/thumbs/39-next-ide-task-island.jpg?v=20261221f' },
         },
         {
           title: 'DevEco 8.0 当代版（Win / Mac · NewUI 平滑融合）',
@@ -372,7 +372,7 @@ window.DEVECO_CATALOG = {
           ],
           tags: ['8.0', '当代版', 'IntelliJ NewUI', 'Win/Mac', '鸿蒙专属', 'Cmd+K 风险分级'],
           note: '默认纯深色并支持纯浅色切换（消除深顶栏+浅正文混搭）；紧跟图标后置紧凑二态切换（轻量 | IDE）；轻量态去左轨合并为单右轨与左栏内切对话/文件，完整 IDE 对齐当代现状双侧上下工具轨',
-          thumb: { type: 'image', src: 'site/thumbs/41-contemporary-ide-fusion.jpg?v=20261221c' },
+          thumb: { type: 'image', src: 'site/thumbs/41-contemporary-ide-fusion.jpg?v=20261221d' },
         },
       ],
     },

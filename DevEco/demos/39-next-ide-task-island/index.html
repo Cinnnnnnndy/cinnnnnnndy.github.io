@@ -6449,6 +6449,28 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
 #ide-root .nx-center__title-row { padding-right: 0 !important; }
 #float-status-wrap { display: none !important; }
 #ide-root .nx-center-toggle-right { z-index: 70 !important; }
+.nx-center.is-welcome .nx-center-toggle-right,
+.nx-center.is-welcome #btn-composer-diff { display: none !important; }
+.nx-composer-toprow { flex-wrap: wrap !important; row-gap: 4px !important; }
+/* 扁平化去套娃：去掉 #pane-device 内多层圆角卡片边框 */
+#device-sub-inspector { padding: 0 !important; gap: 0 !important; }
+#device-sub-inspector > .nx-inspector-grid { padding: 0 !important; gap: 0 !important; border: 0 !important; background: transparent !important; }
+#device-sub-inspector .nx-sim-stage {
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  padding: 8px 12px 12px !important;
+}
+#device-sub-inspector #insp-card {
+  border: 0 !important;
+  border-top: 1px solid var(--nx-line, var(--line)) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  padding: 12px 14px !important;
+}
+#device-sub-inspector > div:first-child { padding: 8px 12px 0 !important; }
 .nx-proj__chev {
   display: inline-flex !important;
   align-items: center !important;
@@ -6848,6 +6870,112 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
 #pane-terminal .nx-pane__bar strong,
 #pane-terminal .nx-pane__bar .de-tag { font-size: 11.5px; }
 
+
+/* === NX_V21_SURFACE_FIRST === */
+.nx-subpage__title-lead {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.nx-subpage-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 28px;
+  padding: 0 9px 0 6px;
+  border-radius: 8px;
+  border: 0;
+  background: color-mix(in srgb, var(--text-primary) 6%, transparent);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  flex: none;
+}
+.nx-subpage-back-btn:hover { background: color-mix(in srgb, var(--text-primary) 10%, transparent); }
+
+/* 整体减少线的分割，多用面（浅色/深色色阶分区） */
+#ide-root .nx-center__head,
+#ide-root .nx-rtabs-bar,
+#ide-root .nx-pane__bar,
+#ide-root .nx-subpage__head,
+#ide-root .nx-subpage__tabs {
+  border-bottom: 0 !important;
+}
+#ide-root .nx-ide-subcard {
+  border-left: 0 !important;
+  background: #f5f6fa !important;
+}
+#ide-root[data-theme="dark"] .nx-ide-subcard {
+  background: #161920 !important;
+}
+#ide-root .nx-rtabs-bar { background: transparent !important; }
+#ide-root .nx-right,
+#ide-root .nx-right .de-code-editor { background: transparent !important; border-left: 0 !important; }
+#ide-root .nx-rtab-actions { border-left: 0 !important; }
+#ide-root .nx-pane__bar { background: transparent !important; }
+#ide-root .nx-subpage__tabs { background: transparent !important; }
+#ide-root .nx-subpage__body .nx-harness-card,
+#ide-root .nx-subpage__body .nx-auto-row {
+  border: 0 !important;
+  background: #f6f7fa !important;
+}
+#ide-root[data-theme="dark"] .nx-subpage__body .nx-harness-card,
+#ide-root[data-theme="dark"] .nx-subpage__body .nx-auto-row {
+  background: rgb(255 255 255 / 4.5%) !important;
+}
+/* 对话流卡片去硬描边，改用柔和面块 */
+#ide-root .nx-feed .nx-template-card,
+#ide-root .nx-feed .nx-verify-card,
+#ide-root .nx-feed .nx-diff-card,
+#ide-root .nx-feed .nx-parallel-strip,
+#ide-root .nx-feed .nx-run-card,
+#ide-root .nx-feed .nx-plan-card {
+  border: 0 !important;
+  background: #f6f7fa !important;
+  box-shadow: none !important;
+}
+#ide-root[data-theme="dark"] .nx-feed .nx-template-card,
+#ide-root[data-theme="dark"] .nx-feed .nx-verify-card,
+#ide-root[data-theme="dark"] .nx-feed .nx-diff-card,
+#ide-root[data-theme="dark"] .nx-feed .nx-parallel-strip,
+#ide-root[data-theme="dark"] .nx-feed .nx-run-card,
+#ide-root[data-theme="dark"] .nx-feed .nx-plan-card {
+  background: rgb(255 255 255 / 5%) !important;
+}
+/* 设备检视区去硬线，改用色面对比 */
+#device-sub-inspector #insp-card {
+  border: 0 !important;
+  border-top: 0 !important;
+  background: rgba(255, 255, 255, 0.78) !important;
+  margin: 0 10px 10px !important;
+  border-radius: 12px !important;
+}
+#ide-root[data-theme="dark"] #device-sub-inspector #insp-card {
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+#ide-root .nx-insp-kv > div { border: 0 !important; background: transparent !important; }
+#ide-root .nx-summary-sep { background: transparent !important; height: 8px !important; margin: 2px 0 !important; }
+#ide-root .nx-composer-wrap .de-composer {
+  border: 0 !important;
+  background: #f6f7fa !important;
+  box-shadow: 0 1px 4px rgb(15 23 42 / 5%) !important;
+}
+#ide-root[data-theme="dark"] .nx-composer-wrap .de-composer {
+  background: rgb(255 255 255 / 6%) !important;
+  box-shadow: none !important;
+}
+#ide-root .nx-feed .nx-vgrid-item {
+  border: 0 !important;
+  background: rgba(255, 255, 255, 0.78) !important;
+}
+#ide-root[data-theme="dark"] .nx-feed .nx-vgrid-item {
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+
 </style>
 </head>
 <body>
@@ -7217,12 +7345,12 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
       <!-- 右侧整页视图：Spec 与 Harness（替代居中遮罩弹窗） -->
       <div class="nx-subpage" id="center-harness-page" hidden aria-label="Spec 与 Harness">
         <div class="nx-subpage__head">
-          <div>
-            <h2 class="nx-subpage__title">Spec 与 Harness <span class="de-tag de-tag--warning">1 待同步</span></h2>
-            <div class="nx-subpage__sub">Healthy_life · .deveco/SPEC.md · HarmonyOS API 22 (Stage / V2)</div>
-          </div>
-          <div class="nx-subpage__actions">
-            <button type="button" class="de-button de-button--secondary de-button--s" id="btn-harness-close">返回会话</button>
+          <div class="nx-subpage__title-lead">
+            <button type="button" class="nx-subpage-back-btn" id="btn-harness-close" aria-label="返回会话" title="返回会话"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><path d="M9.5 3.5L5 8l4.5 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>返回</span></button>
+            <div>
+              <h2 class="nx-subpage__title">Spec 与 Harness <span class="de-tag de-tag--warning">1 待同步</span></h2>
+              <div class="nx-subpage__sub">Healthy_life · .deveco/SPEC.md · HarmonyOS API 22 (Stage / V2)</div>
+            </div>
           </div>
         </div>
         <div class="nx-subpage__tabs" role="tablist" aria-label="Spec 与 Harness 模块">
@@ -7323,13 +7451,15 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
       <!-- 右侧整页视图：定时与自动化 -->
       <div class="nx-subpage" id="center-automations-page" hidden aria-label="定时与自动化">
         <div class="nx-subpage__head">
-          <div>
-            <h2 class="nx-subpage__title">定时与自动化 <span class="de-tag de-tag--success">3 运行中</span></h2>
-            <div class="nx-subpage__sub">Healthy_life · 后台常驻巡检与构建后自动回归任务</div>
+          <div class="nx-subpage__title-lead">
+            <button type="button" class="nx-subpage-back-btn" data-subpage-back="1" aria-label="返回会话" title="返回会话"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><path d="M9.5 3.5L5 8l4.5 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>返回</span></button>
+            <div>
+              <h2 class="nx-subpage__title">定时与自动化 <span class="de-tag de-tag--success">3 运行中</span></h2>
+              <div class="nx-subpage__sub">Healthy_life · 后台常驻巡检与构建后自动回归任务</div>
+            </div>
           </div>
           <div class="nx-subpage__actions">
             <button type="button" class="de-button de-button--primary de-button--s" id="btn-auto-create">+ 新建自动化任务</button>
-            <button type="button" class="de-button de-button--secondary de-button--s" data-subpage-back="1">返回会话</button>
           </div>
         </div>
         <div class="nx-subpage__body"><div class="nx-subpage__inner">
@@ -9420,7 +9550,7 @@ cindy@deveco Healthy_life % </pre>
       if (lastRightPane === 'pane-artifacts' && subView) focusArtifact(subView);
       if (lastRightPane === 'pane-logs' && subView) switchLogView(subView);
       if (lastRightPane === 'pane-code') requestAnimationFrame(layoutCodeTabs);
-      if (window.HMDevice) requestAnimationFrame(function(){ window.HMDevice.refreshAll(); });
+      if (window.HMDevice) { requestAnimationFrame(function(){ window.HMDevice.refreshAll(); }); setTimeout(function(){ if (window.HMDevice) window.HMDevice.refreshAll(); }, 80); }
     } else {
       centerPanel.style.flex = '';
       if (ideSubcard) ideSubcard.style.flex = '';
@@ -9470,6 +9600,7 @@ cindy@deveco Healthy_life % </pre>
         centerPanel.classList.remove('is-project-home');
       }
       statusCrumb.innerHTML = currentProjectName() + ' › DevEco Code › <strong>New Session</strong>';
+      if (typeof setRightVisible === 'function') setRightVisible(false);
       return;
     }
     btnNewSession.removeAttribute('aria-current');
@@ -13534,8 +13665,7 @@ cindy@deveco Healthy_life % </pre>
     });
     var btnHarnessBack = document.getElementById('btn-harness-close');
     if (btnHarnessBack) {
-      btnHarnessBack.textContent = '返回会话';
-      btnHarnessBack.addEventListener('click', returnToChat);
+            btnHarnessBack.addEventListener('click', returnToChat);
     }
 
     // Shared device queue & dynamic add menu for #pane-verify and #pane-device
@@ -13734,7 +13864,15 @@ cindy@deveco Healthy_life % </pre>
       'pane-services': { label: '服务与 TODO', icon: 'hm-工具栏-ic-ide-folder' },
       'pane-custom-ext': { label: '规范自检', icon: 'hm-ic-ide-pin' }
     };
-    var openTabs = ['pane-code', 'pane-device', 'pane-artifacts', 'pane-terminal'];
+    var uidSeq = 10;
+    var typeSeq = { 'pane-code': 1, 'pane-device': 1, 'pane-artifacts': 1, 'pane-terminal': 1 };
+    var openTabs = [
+      { uid: 'code-1', paneId: 'pane-code', label: '代码与变更', kbd: '⌘1', pinned: true },
+      { uid: 'device-1', paneId: 'pane-device', label: '设备与验证', kbd: '⌘2', pinned: true, dot: true },
+      { uid: 'artifacts-1', paneId: 'pane-artifacts', label: '产物与报告', kbd: '⌘3', pinned: true },
+      { uid: 'term-1', paneId: 'pane-terminal', label: '终端', kbd: '⌘4', pinned: true }
+    ];
+    var activeUid = '';
     var listEl = document.getElementById('nx-rtabs-list');
     var btnAdd = document.getElementById('btn-rtab-add');
     var addMenu = document.getElementById('nx-rtab-add-menu');
@@ -13745,19 +13883,44 @@ cindy@deveco Healthy_life % </pre>
     var btnSum = document.getElementById('btn-output-summary');
     var sumCard = document.getElementById('nx-output-summary-card');
 
-    function renderTabs(activeId) {
-      if (!listEl) return;
-      if (activeId && TAB_META[activeId] && openTabs.indexOf(activeId) === -1) {
-        openTabs.push(activeId);
+    function findOrCreateTab(paneId, forceNew) {
+      if (!forceNew) {
+        for (var i = 0; i < openTabs.length; i++) {
+          if (openTabs[i].paneId === paneId) return openTabs[i];
+        }
       }
-      listEl.innerHTML = openTabs.map(function(pid){
-        var m = TAB_META[pid] || { label: pid, icon: 'hm-ic-ide-file' };
-        var sel = (pid === activeId) ? 'true' : 'false';
-        var tipAttr = m.kbd ? (' title="' + m.label + ' (' + m.kbd + ')"') : '';
-        return '<button type="button" class="nx-rtab" role="tab" data-htab="' + pid + '" aria-selected="' + sel + '"' + tipAttr + '>' +
-          '<span>' + m.label + '</span>' +
-          (m.dot ? '<span class="nx-rtab__dot" aria-hidden="true"></span>' : '') +
-          (m.pinned ? '' : '<span class="nx-rtab__close" data-htab-close="' + pid + '" title="关闭页签">×</span>') +
+      var m = TAB_META[paneId] || { label: paneId };
+      typeSeq[paneId] = (typeSeq[paneId] || 0) + 1;
+      var n = typeSeq[paneId];
+      var t = {
+        uid: paneId + '-' + (++uidSeq),
+        paneId: paneId,
+        label: n > 1 ? (m.label + ' ' + n) : m.label,
+        dot: !!m.dot,
+        pinned: false
+      };
+      openTabs.push(t);
+      return t;
+    }
+
+    function renderTabs(paneId) {
+      if (!listEl) return;
+      if (paneId) {
+        var curObj = openTabs.filter(function(t){ return t.uid === activeUid; })[0];
+        if (!curObj || curObj.paneId !== paneId) {
+          curObj = findOrCreateTab(paneId, false);
+          activeUid = curObj.uid;
+        }
+      } else {
+        activeUid = '';
+      }
+      listEl.innerHTML = openTabs.map(function(t){
+        var sel = (t.uid === activeUid) ? 'true' : 'false';
+        var tipAttr = t.kbd ? (' title="' + t.label + ' (' + t.kbd + ')"') : '';
+        return '<button type="button" class="nx-rtab" role="tab" data-htab-uid="' + t.uid + '" data-htab="' + t.paneId + '" aria-selected="' + sel + '"' + tipAttr + '>' +
+          '<span>' + t.label + '</span>' +
+          (t.dot ? '<span class="nx-rtab__dot" aria-hidden="true"></span>' : '') +
+          (t.pinned ? '' : '<span class="nx-rtab__close" data-htab-close="' + t.uid + '" title="关闭页签">×</span>') +
         '</button>';
       }).join('');
       if (btnSplit && origSplit) {
@@ -13773,14 +13936,21 @@ cindy@deveco Healthy_life % </pre>
       var closeEl = e.target.closest('[data-htab-close]');
       if (closeEl) {
         e.stopPropagation();
-        var cid = closeEl.getAttribute('data-htab-close');
-        openTabs = openTabs.filter(function(x){ return x !== cid; });
-        if (lastRightPane === cid) switchRightTab(openTabs[0] || 'pane-code');
-        else renderTabs(lastRightPane);
+        var cuid = closeEl.getAttribute('data-htab-close');
+        var wasActive = (activeUid === cuid);
+        openTabs = openTabs.filter(function(x){ return x.uid !== cuid; });
+        if (wasActive) {
+          var nextTab = openTabs[openTabs.length - 1] || null;
+          if (nextTab) { activeUid = nextTab.uid; switchRightTab(nextTab.paneId); }
+          else setRightVisible(false);
+        } else {
+          renderTabs(rightExpanded ? lastRightPane : '');
+        }
         return;
       }
-      var tab = e.target.closest('[data-htab]');
+      var tab = e.target.closest('[data-htab-uid]');
       if (!tab) return;
+      activeUid = tab.getAttribute('data-htab-uid');
       switchRightTab(tab.getAttribute('data-htab'));
     });
 
@@ -13798,7 +13968,8 @@ cindy@deveco Healthy_life % </pre>
         var item = e.target.closest('[data-rtab-add]');
         if (item) {
           var pid = item.getAttribute('data-rtab-add');
-          if (openTabs.indexOf(pid) === -1) openTabs.push(pid);
+          var nt = findOrCreateTab(pid, true);
+          activeUid = nt.uid;
           setAddMenuOpen(false);
           switchRightTab(pid);
           return;
@@ -13806,7 +13977,7 @@ cindy@deveco Healthy_life % </pre>
         if (e.target.closest('#btn-rtab-create-ext')) {
           setAddMenuOpen(false);
           if (origCreateExt) origCreateExt.click();
-          else switchRightTab('pane-custom-ext');
+          else { var nt2 = findOrCreateTab('pane-custom-ext', true); activeUid = nt2.uid; switchRightTab('pane-custom-ext'); }
         }
       });
     }
@@ -13860,7 +14031,7 @@ cindy@deveco Healthy_life % </pre>
         if (!it) return;
         var pid = it.getAttribute('data-summary-pane');
         setSummaryOpen(false);
-        if (openTabs.indexOf(pid) === -1) openTabs.push(pid);
+        var stObj = findOrCreateTab(pid, false); activeUid = stObj.uid;
         switchRightTab(pid);
       });
     }
@@ -13909,7 +14080,7 @@ cindy@deveco Healthy_life % </pre>
           var tag = (document.activeElement && document.activeElement.tagName) || '';
           if (tag !== 'INPUT' && tag !== 'TEXTAREA') {
             e.preventDefault();
-            switchRightTab(openTabs[idx]);
+            activeUid = openTabs[idx].uid; switchRightTab(openTabs[idx].paneId);
           }
         }
       }
