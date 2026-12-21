@@ -7748,6 +7748,217 @@ button.de-tree__row {
   font-size: 11px; font-family: inherit;
 }
 
+
+/* === CT_V19_AI_DOCK_BASELINE === */
+.ct-ai-dock {
+  flex: 0 0 272px;
+  width: 272px;
+  min-width: 248px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-right: 1px solid var(--line);
+  background: var(--surface-sidebar);
+  overflow: hidden;
+}
+.ct-ai-dock[hidden] { display: none !important; }
+.ct-ai-dock__head {
+  flex: none;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 0 10px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.ct-ai-dock__subbar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-editor);
+}
+.ct-ai-dock__sess {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: var(--surface-field);
+  color: var(--text-primary);
+  font-size: 11px;
+  font-family: inherit;
+}
+.ct-ai-dock__quick {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--line);
+  font-size: 10.5px;
+  color: var(--text-secondary);
+}
+.ct-ai-dock__feed {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ct-dock-msg {
+  border-radius: 6px;
+  padding: 7px 9px;
+  font-size: 11.5px;
+  line-height: 1.48;
+  border: 1px solid var(--line);
+  background: var(--surface-editor);
+  color: var(--text-primary);
+}
+.ct-dock-msg--user {
+  align-self: flex-end;
+  max-width: 92%;
+  background: color-mix(in srgb, var(--color-info) 12%, var(--surface-editor));
+  border-color: color-mix(in srgb, var(--color-info) 28%, var(--line));
+}
+.ct-dock-msg--ctx {
+  background: color-mix(in srgb, var(--color-warning) 10%, var(--surface-editor));
+  border-color: color-mix(in srgb, var(--color-warning) 35%, var(--line));
+}
+.ct-dock-msg__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--text-tertiary);
+  margin-bottom: 3px;
+}
+.ct-dock-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+.ct-ai-dock__composer {
+  flex: none;
+  padding: 8px;
+  border-top: 1px solid var(--line);
+  background: var(--surface-editor);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ct-dock-input {
+  width: 100%;
+  min-height: 44px;
+  resize: none;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--surface-field);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 11.5px;
+  padding: 6px 8px;
+  box-sizing: border-box;
+}
+.ct-dock-input:focus { outline: none; border-color: var(--border-focus); }
+.ct-dock-bar { display: flex; align-items: center; gap: 5px; }
+.ct-dock-sel {
+  height: 22px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: var(--surface-field);
+  color: var(--text-primary);
+  font-size: 10.5px;
+  padding: 0 4px;
+  font-family: inherit;
+}
+.ct-dock-send {
+  margin-left: auto;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 4px;
+  border: 0;
+  background: var(--color-info);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+ .ct-tb-newchat {
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 5px;
+  border: 1px solid rgba(255,255,255,0.22);
+  background: rgba(255,255,255,0.08);
+  color: var(--text-on-titlebar, #f3f4f6);
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ct-tb-newchat:hover { background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.34); }
+.ct-legacy-mutex {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  text-align: center;
+  background: var(--surface-editor);
+  color: var(--text-primary);
+}
+.ct-legacy-mutex[hidden] { display: none !important; }
+.ct-legacy-mutex h2 { margin: 0; font-size: 32px; font-weight: 700; letter-spacing: -0.02em; }
+.ct-legacy-mutex p { margin: 0; font-size: 12.5px; color: var(--text-secondary); }
+.ct-legacy-deadzone {
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  padding: 12px 10px;
+  font-size: 11px;
+  color: var(--text-tertiary);
+  background: color-mix(in srgb, var(--color-warning) 6%, transparent);
+}
+.ct-legacy-deadzone[hidden] { display: none !important; }
+.ct-project-pane { width: 204px !important; flex: 0 0 204px !important; }
+.ct-right-pane { width: 356px !important; flex: 0 0 356px !important; min-width: 320px !important; }
+.ct-legacy-tab-active {
+  background: var(--surface-editor) !important;
+  border-bottom: 2px solid var(--color-info) !important;
+  color: var(--text-primary) !important;
+}
+ .ct-legacy-tab-active[hidden],
+.ct-breadcrumb-bar[hidden],
+.ct-editor-quickbar[hidden],
+.ct-editor-wrap[hidden] { display: none !important; }
+.ct-tab .de-tab__main { padding: 0 8px !important; font-size: 11.5px !important; }
+.ct-editor-quickbar { gap: 4px !important; }
+.ct-editor-quickbar .ct-ed-chip { padding: 0 6px !important; font-size: 10.5px !important; white-space: nowrap; }
+.ct-overlay-bar span { white-space: nowrap; }
+.ct-dock-msg code {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 0 4px;
+  border-radius: 3px;
+  background: var(--surface-field);
+  border: 1px solid var(--line);
+}
+
 </style>
 </head>
 <body>
@@ -7851,11 +8062,12 @@ button.de-tree__row {
           <svg class="de-svg-icon" aria-hidden="true"><use href="#nu-vcs-branch"/></svg>
           <span>feat/cart-checkout</span>
         </button>
+        <button type="button" class="ct-tb-newchat" id="btn-tb-newchat" title="在左侧 DevEco Code 新建对话">+ 新对话</button>
         <span class="ct-tb-sep" aria-hidden="true"></span>
         <div class="de-segmented" role="group" aria-label="工作台视图模式">
-          <button type="button" class="de-segmented__item" data-view-mode="light" aria-selected="true">轻量模式</button>
+          <button type="button" class="de-segmented__item" data-view-mode="light" aria-selected="true">轻量并行</button>
           <button type="button" class="de-segmented__item" data-view-mode="full" aria-selected="false">完整工作台</button>
-          <button type="button" class="de-segmented__item" data-view-mode="legacy" aria-selected="false">经典对照</button>
+          <button type="button" class="de-segmented__item" data-view-mode="legacy" aria-selected="false">现网对照</button>
         </div>
       </div>
 
@@ -7904,17 +8116,10 @@ button.de-tree__row {
     <div class="ct-legacy-strip" id="legacy-strip" hidden aria-label="现网三层顶栏噪声对照">
       <div class="ct-legacy-row">
         <div class="ct-legacy-row__icons">
-          <span class="ct-legacy-badge">工具栏</span>
-          <span>旧版多按钮工具栏 (116px)</span>
+          <span class="ct-legacy-badge">现网基线</span>
+          <span>已上单层 40px 顶栏，但 DevEco Code 仍是互斥 Tab（无法边看代码边对话），左下残留「结构：无结构」空壳</span>
         </div>
-        <span class="ct-subtext">三层叠压</span>
-      </div>
-      <div class="ct-legacy-row">
-        <div class="ct-legacy-row__icons">
-          <span class="ct-legacy-badge">通知横幅</span>
-          <span>插件重启通知横幅</span>
-        </div>
-        <button type="button" class="ct-ed-chip" id="btn-exit-legacy">返回轻量模式</button>
+        <button type="button" class="ct-ed-chip" id="btn-exit-legacy">切回 8.0 并行态</button>
       </div>
     </div>
 
@@ -7959,6 +8164,9 @@ button.de-tree__row {
       <!-- 左侧轨（完整工作台 / 现网对照态显示完整 6 槽工程功能栏；8.0 轻量融合态彻底隐去） -->
       <nav class="de-stripe ct-left-stripe" id="left-stripe" hidden aria-label="左侧工程功能栏">
         <div class="de-stripe__group">
+          <button type="button" class="de-icon-button de-icon-button--m" id="btn-left-ai-dock" aria-pressed="true" title="DevEco Code 对话" aria-label="DevEco Code">
+            <svg class="de-svg-icon" aria-hidden="true"><use href="#nu-general-tool-windows-aiassistanttoolwindow"/></svg>
+          </button>
           <button type="button" class="de-icon-button de-icon-button--m" data-ct-ltool="project" aria-pressed="true" title="Project (Alt+1)" aria-label="Project">
             <svg class="de-svg-icon" aria-hidden="true"><use href="#nu-toolwindow-project"/></svg>
           </button>
@@ -8036,9 +8244,77 @@ button.de-tree__row {
           <button type="button" class="de-button de-button--secondary de-button--s" id="btn-left-pop-db" style="margin-top:4px"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#nu-general-externallink"/></svg><span>跳出 Device Box</span></button>
           <button type="button" class="de-button de-button--secondary de-button--s" id="btn-left-open-harness" style="margin-top:2px">Spec 与 Harness 治理</button>
         </div>
+        <div class="ct-legacy-deadzone" id="legacy-deadzone" hidden><strong>结构</strong><div style="margin-top:4px;opacity:.75">无结构（现网切到 DevEco Code Tab 时仍占空间）</div></div>
       </aside>
 
-      <!-- 中心主编辑区 + 宽幅底部抽屉 -->
+      <!-- 常驻并行 DevEco Code 面板（打破现网编辑器 Tab 互斥，支持边看代码边对话） -->
+      <aside class="ct-ai-dock" id="ct-ai-dock" aria-label="DevEco Code 并行会话面板">
+        <div class="ct-ai-dock__head">
+          <span style="display:inline-flex;align-items:center;gap:5px">
+            <svg class="de-svg-icon" aria-hidden="true" style="width:14px;height:14px;color:var(--color-info)"><use href="#nu-general-tool-windows-aiassistanttoolwindow"/></svg>
+            <span>DevEco Code</span>
+          </span>
+          <div style="display:inline-flex;align-items:center;gap:4px">
+            <div class="de-segmented" role="group" aria-label="会话视角">
+              <button type="button" class="de-segmented__item" data-dock-tab="chat" aria-selected="true" style="height:20px;font-size:10.5px;padding:0 6px">对话</button>
+              <button type="button" class="de-segmented__item" data-dock-tab="review" aria-selected="false" style="height:20px;font-size:10.5px;padding:0 6px">评审 (2)</button>
+            </div>
+            <button type="button" class="de-icon-button de-icon-button--s" id="btn-dock-collapse" title="收起 DevEco Code" aria-label="收起 DevEco Code">
+              <svg class="de-svg-icon" aria-hidden="true" style="width:13px;height:13px"><use href="#nu-general-close"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="ct-ai-dock__subbar">
+          <select class="ct-ai-dock__sess" id="ct-dock-sess" aria-label="切换会话">
+            <option value="s1">购物车结算重构 · 待审 1</option>
+            <option value="s2">冷启动性能优化 · 760ms</option>
+            <option value="s3">音频模块空指针排查 · LLDB</option>
+          </select>
+          <button type="button" class="ct-ed-chip" id="btn-dock-new" title="新建对话">+ 新建</button>
+        </div>
+        <div class="ct-ai-dock__quick">
+          <button type="button" class="ct-ed-chip" id="btn-dock-skills">技能</button>
+          <button type="button" class="ct-ed-chip" id="btn-dock-spec">Spec</button>
+          <span class="de-tag de-tag--success" style="margin-left:auto;font-size:10px">API 22</span>
+        </div>
+        <div class="ct-ai-dock__feed" id="ct-dock-feed">
+          <div class="ct-dock-msg ct-dock-msg--user">修复 Mate X6 展开态底部去结算按钮被手势条遮挡 12vp 的问题</div>
+          <div class="ct-dock-msg">
+            <div class="ct-dock-msg__meta"><span>DevEco Code · API 22</span><span>2 步已完成</span></div>
+            已定位 <code>CartFooter.ets:31</code> 硬编码 <code>paddingBottom: 8</code>，并拦截到 L2 淘汰写法 <code>@ohos.router</code>。建议原地改用 <code>expandSafeArea</code> 并在右轨热重载复验。
+            <div class="ct-dock-actions">
+              <button type="button" class="ct-ed-chip" data-dock-act="jump-l31">定位 L31</button>
+              <button type="button" class="ct-ed-chip" data-dock-act="open-diff">看 Diff</button>
+              <button type="button" class="ct-ed-chip" data-dock-act="preview">真机复验</button>
+            </div>
+          </div>
+          <div class="ct-dock-msg ct-dock-msg--ctx">
+            <div class="ct-dock-msg__meta"><span>端侧联动 · 实时</span><span>1 待修</span></div>
+            SafeArea 遮挡 12vp · <code>module.json5:9</code> 缺权限 reason 说明
+            <div class="ct-dock-actions">
+              <button type="button" class="ct-ed-chip" data-dock-act="fix-sa">一键应用修复</button>
+            </div>
+          </div>
+        </div>
+        <div class="ct-ai-dock__composer">
+          <textarea class="ct-dock-input" id="ct-dock-input" placeholder="输入 @ 添加上下文（设计稿 / Docs / HiLog），/ 快捷指令"></textarea>
+          <div class="ct-dock-bar">
+            <select class="ct-dock-sel" id="ct-dock-mode" aria-label="运行模式">
+              <option>Build</option>
+              <option>Plan</option>
+              <option>Ask</option>
+            </select>
+            <select class="ct-dock-sel" id="ct-dock-model" aria-label="模型">
+              <option>DeepSeek-V4</option>
+              <option>GLM 5.1</option>
+              <option>Harmony-Coder</option>
+            </select>
+            <button type="button" class="ct-dock-send" id="btn-dock-send">发送</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- 中心主编辑区 + 宽幅底部抽屉（与左侧 DevEco Code、右侧工具并行） -->
       <div class="ct-center">
         <!-- L3 切态可撤销轻条 -->
         <div class="ct-undo-banner" id="undo-banner" hidden>
@@ -8056,6 +8332,12 @@ button.de-tree__row {
               <button type="button" role="tab" class="de-tab__main" aria-selected="true">
                 <svg class="de-svg-icon" aria-hidden="true"><use href="#hm-文件类型-树结构-arkts"/></svg>
                 <span>CartFooter.ets</span>
+              </button>
+            </div>
+            <div class="de-tab ct-tab ct-legacy-tab-active" id="ct-legacy-dc-tab" hidden>
+              <button type="button" role="tab" class="de-tab__main" aria-selected="true">
+                <svg class="de-svg-icon" aria-hidden="true"><use href="#nu-general-tool-windows-aiassistanttoolwindow"/></svg>
+                <span>DevEco Code</span>
               </button>
             </div>
             <div class="de-tab ct-tab" data-file-tab="build-profile.json5">
@@ -8090,6 +8372,12 @@ button.de-tree__row {
           </div>
         </div>
 
+        <div class="ct-legacy-mutex" id="legacy-mutex-view" hidden>
+          <span class="de-tag de-tag--warning">现网互斥态：DevEco Code 作为普通 Tab 遮住代码编辑器</span>
+          <h2>Let's build.</h2>
+          <p>一站式鸿蒙应用开发 AI Agent · 切回 8.0「轻量并行」即可与代码、真机同屏联动</p>
+          <button type="button" class="de-button de-button--primary de-button--s" id="btn-mutex-upgrade">切回 8.0 轻量并行态</button>
+        </div>
         <!-- 24px 真实面包屑栏 + 源码/Diff 切换 -->
         <div class="ct-breadcrumb-bar" id="editor-breadcrumb">
           <div class="ct-breadcrumb-path" id="breadcrumb-path">Healthy_life › entry › src › main › ets › components › <strong>CartFooter.ets</strong></div>
@@ -9575,7 +9863,7 @@ button.de-tree__row {
 
   function syncFileTabs() {
     document.querySelectorAll('[data-file-tab]').forEach(function (t) {
-      var on = t.getAttribute('data-file-tab') === state.activeFile;
+      var on = (state.viewMode !== 'legacy') && (t.getAttribute('data-file-tab') === state.activeFile);
       t.setAttribute('data-selected', on ? 'true' : 'false');
       var b = t.querySelector('[role="tab"]');
       if (b) b.setAttribute('aria-selected', on ? 'true' : 'false');
@@ -9887,7 +10175,7 @@ button.de-tree__row {
             '</div>' +
             '<div id="ct-real-mount"></div>' +
             '<div class="ct-overlay-bar"' + (state.overlayOn ? '' : ' hidden') + '>' +
-              '<span>叠底透明度</span>' +
+              '<span>叠底</span>' +
               '<input type="range" id="ct-overlay-slider" min="0" max="100" value="' + state.overlayOpacity + '" aria-label="参考稿透明度">' +
               '<span id="ct-overlay-val" style="font-family:var(--font-mono)">' + state.overlayOpacity + '%</span>' +
               '<button type="button" class="ct-ed-chip" id="btn-overlay-ai">入 AI 修复</button>' +
@@ -10132,10 +10420,30 @@ button.de-tree__row {
       b.setAttribute('aria-selected', b.getAttribute('data-view-mode') === mode ? 'true' : 'false');
     });
     var showFullChrome = (mode === 'full' || mode === 'legacy');
+    var aiDock = document.getElementById('ct-ai-dock');
+    var mutexView = document.getElementById('legacy-mutex-view');
+    var deadzone = document.getElementById('legacy-deadzone');
+    var edWrap = document.getElementById('editor-wrap');
+    var bcBar = document.getElementById('editor-breadcrumb');
+    var legacyDcTab = document.getElementById('ct-legacy-dc-tab');
+    var edQuick = document.querySelector('.ct-editor-quickbar');
     leftStripe.hidden = !showFullChrome;
-    projectPane.hidden = !showFullChrome;
+    projectPane.hidden = (mode !== 'full' && mode !== 'legacy');
+    if (aiDock) aiDock.hidden = (mode === 'legacy');
+    if (mutexView) mutexView.hidden = (mode !== 'legacy');
+    if (deadzone) deadzone.hidden = (mode !== 'legacy');
+    if (edWrap) edWrap.hidden = (mode === 'legacy');
+    if (bcBar) bcBar.hidden = (mode === 'legacy');
+    if (legacyDcTab) legacyDcTab.hidden = (mode !== 'legacy');
+    if (edQuick) edQuick.hidden = (mode === 'legacy');
+    document.querySelectorAll('.ct-tab[data-file-tab="CartFooter.ets"]').forEach(function (t) {
+      if (mode === 'legacy') t.removeAttribute('data-selected');
+      else if (state.activeFile === 'CartFooter.ets') t.setAttribute('data-selected', 'true');
+    });
     legacyStrip.hidden = (mode !== 'legacy');
     undoBanner.hidden = (mode !== 'full');
+    var btnLeftAi = document.getElementById('btn-left-ai-dock');
+    if (btnLeftAi && aiDock) btnLeftAi.setAttribute('aria-pressed', aiDock.hidden ? 'false' : 'true');
   }
 
   function applyOsMode(os) {
@@ -10678,7 +10986,7 @@ button.de-tree__row {
     if (q41.get('overlay') === '1') state.overlayOn = true;
     if (q41.get('drawer')) state.drawerTab = q41.get('drawer');
     if (q41.get('mode') === 'full' && typeof applyMode === 'function') applyMode('full');
-    if (q41.get('commit') === '1') { var cm = document.getElementById('commit-modal'); if (cm) cm.hidden = false; }
+    if (q41.get('commit') === '1') { var cm = document.getElementById('commit-backdrop'); if (cm) cm.hidden = false; }
     if (q41.get('file')) state.activeFile = q41.get('file');
   } catch (e41) {}
   syncFileTabs();
@@ -10686,6 +10994,93 @@ button.de-tree__row {
   renderDrawer();
   renderRight();
   updatePreviewDot();
+
+  /* === CT_V19_AI_DOCK_JS === */
+  (function initCtAiDock() {
+    var dock = document.getElementById('ct-ai-dock');
+    var feed = document.getElementById('ct-dock-feed');
+    var input = document.getElementById('ct-dock-input');
+    var sendBtn = document.getElementById('btn-dock-send');
+    var btnNewTop = document.getElementById('btn-tb-newchat');
+    var btnNewDock = document.getElementById('btn-dock-new');
+    var btnCollapse = document.getElementById('btn-dock-collapse');
+    var btnLeftAi = document.getElementById('btn-left-ai-dock');
+    var btnMutexUp = document.getElementById('btn-mutex-upgrade');
+    var btnSkills = document.getElementById('btn-dock-skills');
+    var btnSpec = document.getElementById('btn-dock-spec');
+
+    function ensureDockOpen() {
+      if (state.viewMode === 'legacy') setViewMode('light');
+      if (dock) dock.hidden = false;
+      if (btnLeftAi) btnLeftAi.setAttribute('aria-pressed', 'true');
+    }
+    if (btnCollapse && dock) btnCollapse.addEventListener('click', function () {
+      dock.hidden = true;
+      if (btnLeftAi) btnLeftAi.setAttribute('aria-pressed', 'false');
+    });
+    if (btnLeftAi && dock) btnLeftAi.addEventListener('click', function () {
+      dock.hidden = !dock.hidden;
+      btnLeftAi.setAttribute('aria-pressed', dock.hidden ? 'false' : 'true');
+    });
+    if (btnMutexUp) btnMutexUp.addEventListener('click', function () { setViewMode('light'); });
+
+    function startNewChat() {
+      ensureDockOpen();
+      if (feed) {
+        feed.innerHTML = '<div class="ct-dock-msg"><div class="ct-dock-msg__meta"><span>新会话</span><span>API 22</span></div>已保留右侧代码与真机现场。直接描述需求，或输入 <code>@</code> 引用设计稿 / Docs / HiLog。</div>';
+      }
+      if (input) input.focus();
+      toast('已在左侧 DevEco Code 新建会话');
+    }
+    if (btnNewTop) btnNewTop.addEventListener('click', startNewChat);
+    if (btnNewDock) btnNewDock.addEventListener('click', startNewChat);
+    if (btnSkills) btnSkills.addEventListener('click', function () { toast('已挂载 4 项鸿蒙 Skills（ArkTS V2 / SafeArea / 签名预检）'); });
+    if (btnSpec) btnSpec.addEventListener('click', function () {
+      var hb = document.getElementById('btn-os-harness');
+      if (hb) hb.click();
+    });
+
+    if (sendBtn && input && feed) {
+      sendBtn.addEventListener('click', function () {
+        var v = input.value.trim();
+        if (!v) return;
+        input.value = '';
+        var mode = (document.getElementById('ct-dock-mode') || {}).value || 'Build';
+        var model = (document.getElementById('ct-dock-model') || {}).value || 'DeepSeek-V4';
+        feed.insertAdjacentHTML('beforeend',
+          '<div class="ct-dock-msg ct-dock-msg--user">' + escHtml(v) + '</div>' +
+          '<div class="ct-dock-msg"><div class="ct-dock-msg__meta"><span>' + escHtml(mode + ' · ' + model) + '</span><span>已联动编辑器</span></div>已基于当前工程上下文生成方案并同步高亮待改位置，可在右侧直接热重载验证。</div>');
+        feed.scrollTop = feed.scrollHeight;
+      });
+    }
+    document.querySelectorAll('[data-dock-tab]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var t = b.getAttribute('data-dock-tab');
+        document.querySelectorAll('[data-dock-tab]').forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+        if (!feed) return;
+        if (t === 'review') {
+          feed.innerHTML =
+            '<div class="ct-dock-msg"><div class="ct-dock-msg__meta"><span>CartFooter.ets:31</span><span style="color:var(--color-warning)">待处理</span></div>折叠展开态底栏需声明 <code>expandSafeArea</code>，禁用硬编码 paddingBottom。<div class="ct-dock-actions"><button type="button" class="ct-ed-chip" data-dock-act="fix-sa">AI 修复并核销</button></div></div>' +
+            '<div class="ct-dock-msg"><div class="ct-dock-msg__meta"><span>module.json5:9</span><span style="color:var(--color-warning)">待处理</span></div>CAMERA 权限缺失国际化 reason 说明词条。<div class="ct-dock-actions"><button type="button" class="ct-ed-chip" data-dock-act="jump-mod">定位文件</button></div></div>';
+        } else {
+          feed.innerHTML =
+            '<div class="ct-dock-msg ct-dock-msg--user">修复 Mate X6 展开态底部去结算按钮被手势条遮挡 12vp 的问题</div>' +
+            '<div class="ct-dock-msg"><div class="ct-dock-msg__meta"><span>DevEco Code · API 22</span><span>2 步已完成</span></div>已定位 <code>CartFooter.ets:31</code> 并拦截 L2 淘汰写法 <code>@ohos.router</code>。</div>';
+        }
+      });
+    });
+    if (feed) feed.addEventListener('click', function (e) {
+      var act = e.target.closest('[data-dock-act]');
+      if (!act) return;
+      var k = act.getAttribute('data-dock-act');
+      if (k === 'jump-l31') { state.activeFile = 'CartFooter.ets'; state.editorView = 'code'; syncFileTabs(); renderEditor(); toast('已定位 CartFooter.ets:31'); }
+      else if (k === 'jump-mod') { state.activeFile = 'module.json5'; state.editorView = 'code'; syncFileTabs(); renderEditor(); toast('已定位 module.json5:9'); }
+      else if (k === 'open-diff') { state.activeFile = 'CartFooter.ets'; state.editorView = 'diff'; syncFileTabs(); renderEditor(); toast('已打开源码 Diff 逐块审阅'); }
+      else if (k === 'preview') { state.activeRight = 'preview'; renderRight(); toast('已切至右轨真机复验'); }
+      else if (k === 'fix-sa') { state.safeAreaFixed = true; renderEditor(); renderRight(); toast('已应用 SafeArea 修复，可在右轨热重载'); }
+    });
+  })();
+
 })();
 </script>
 </body>
