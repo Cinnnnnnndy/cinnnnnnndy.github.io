@@ -8052,10 +8052,118 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
   gap: 2px;
   flex: none;
 }
+#ide-root .nx-sidebar { overflow: visible !important; }
 #ide-root .nx-side-quota {
-  padding: 6px 8px 7px !important;
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px 6px !important;
+  margin-top: 0;
   border-top: 1px solid color-mix(in srgb, var(--text-primary) 6%, transparent);
+  font-size: 9.5px;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  overflow: visible;
 }
+.nx-quota-mini {
+  flex: 1 1 0;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.nx-quota-mini svg { flex: none; width: 11px; height: 11px; display: block; }
+.nx-quota-mini__track {
+  flex: 1 1 auto;
+  min-width: 24px;
+  height: 3px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text-primary) 11%, transparent);
+  overflow: hidden;
+}
+.nx-quota-mini__fill { display: block; height: 100%; border-radius: 999px; }
+.nx-quota-mini__fill--glm { width: 42%; background: #3859FF; }
+.nx-quota-mini__fill--claude { width: 59%; background: #D97757; }
+.nx-quota-mini__pct {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  font-size: 9.5px;
+  color: var(--text-secondary);
+}
+.nx-quota-sep { flex: none; opacity: .45; }
+.nx-quota-pop {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: calc(100% + 6px);
+  z-index: 260;
+  padding: 10px 11px;
+  border-radius: 12px;
+  background: var(--nx-s1, #ffffff);
+  box-shadow: 0 12px 32px rgba(15,23,42,0.18), 0 0 0 1px color-mix(in srgb, var(--text-primary) 8%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(4px);
+  transition: opacity .15s ease, transform .15s ease;
+  cursor: default;
+}
+.nx-quota-pop::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 100%;
+  height: 8px;
+}
+#ide-root[data-theme="dark"] .nx-quota-pop {
+  background: #1d212b;
+  box-shadow: 0 14px 36px rgba(0,0,0,0.52), 0 0 0 1px rgba(255,255,255,0.09);
+}
+.nx-side-quota:hover .nx-quota-pop,
+.nx-side-quota:focus-within .nx-quota-pop,
+.nx-side-quota[data-open="true"] .nx-quota-pop {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+.nx-quota-pop__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+.nx-quota-pop__row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.nx-quota-pop__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 10.5px;
+}
+.nx-quota-pop__meta strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.nx-quota-pop__meta strong svg { flex: none; width: 12px; height: 12px; display: block; }
+.nx-quota-pop__meta span {
+  font-variant-numeric: tabular-nums;
+  font-size: 10px;
+  color: var(--text-tertiary);
+}
+.nx-quota-fill--codex { width: 18%; background: #10A37F; }
+.nx-quota-fill--ds { width: 31%; background: #4D6BFE; }
 
 /* === NX80_DEVICE_BOX_HERITAGE_CSS === */
 .nx-db-stage {
@@ -8570,17 +8678,6 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
         </button>
       </div>
 
-      <div class="nx-side-quota" aria-label="模型配额">
-        <div class="nx-quota-item" title="GLM 5.1 本周期额度">
-          <div class="nx-quota-item__top"><strong><svg viewBox="0 0 24 24" width="11" height="11" style="color:#3859FF" aria-hidden="true"><use href="#ag-logo-glm"/></svg>GLM</strong><span>42% · 2h</span></div>
-          <div class="nx-quota-track"><div class="nx-quota-fill nx-quota-fill--glm"></div></div>
-        </div>
-        <div class="nx-quota-item" title="Claude 4 本周期额度">
-          <div class="nx-quota-item__top"><strong><svg viewBox="0 0 24 24" width="11" height="11" style="color:#D97757" aria-hidden="true"><use href="#ag-logo-claude"/></svg>Claude</strong><span>59% · 4d</span></div>
-          <div class="nx-quota-track"><div class="nx-quota-fill nx-quota-fill--claude"></div></div>
-        </div>
-      </div>
-
       <div class="nx-side-footer" aria-label="账号与设置">
         <button type="button" class="nx-account-btn" id="btn-tb-account" title="华为开发者账号 · 在线" aria-label="华为开发者账号">
           <span class="nx-user-avatar">C<span class="nx-user-avatar__dot"></span></span>
@@ -8589,6 +8686,39 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
         <div class="nx-side-footer__acts">
           <button type="button" class="de-icon-button de-icon-button--s nx-tb-notif" id="btn-notif-center" title="通知中心 · 2 待确认" aria-label="通知中心"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-ring"/></svg><span class="nx-tb-dot"></span></button>
           <button type="button" class="de-icon-button de-icon-button--s" id="btn-tb-settings" title="设置（外观主题 / 模型 / MCP / 技能 / 智能体）" aria-label="设置"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-set"/></svg></button>
+        </div>
+      </div>
+
+      <div class="nx-side-quota" tabindex="0" aria-label="模型配额（悬停查看详情）">
+        <div class="nx-quota-mini">
+          <svg viewBox="0 0 24 24" width="11" height="11" style="color:#3859FF" aria-hidden="true"><use href="#ag-logo-glm"/></svg>
+          <span class="nx-quota-mini__track"><span class="nx-quota-mini__fill nx-quota-mini__fill--glm"></span></span>
+          <span class="nx-quota-mini__pct">42%</span>
+        </div>
+        <span class="nx-quota-sep" aria-hidden="true">·</span>
+        <div class="nx-quota-mini">
+          <span class="nx-quota-mini__pct">59%</span>
+          <svg viewBox="0 0 24 24" width="11" height="11" style="color:#D97757" aria-hidden="true"><use href="#ag-logo-claude"/></svg>
+          <span class="nx-quota-mini__track"><span class="nx-quota-mini__fill nx-quota-mini__fill--claude"></span></span>
+        </div>
+        <div class="nx-quota-pop" role="tooltip" aria-label="模型周期配额详情">
+          <div class="nx-quota-pop__head"><span>模型周期配额</span><span>本周期</span></div>
+          <div class="nx-quota-pop__row">
+            <div class="nx-quota-pop__meta"><strong><svg viewBox="0 0 24 24" width="12" height="12" style="color:#3859FF" aria-hidden="true"><use href="#ag-logo-glm"/></svg>GLM 5.1</strong><span>42% · 2h 48m</span></div>
+            <div class="nx-quota-track"><div class="nx-quota-fill nx-quota-fill--glm"></div></div>
+          </div>
+          <div class="nx-quota-pop__row">
+            <div class="nx-quota-pop__meta"><strong><svg viewBox="0 0 24 24" width="12" height="12" style="color:#D97757" aria-hidden="true"><use href="#ag-logo-claude"/></svg>Claude 4</strong><span>59% · 4d 6h</span></div>
+            <div class="nx-quota-track"><div class="nx-quota-fill nx-quota-fill--claude"></div></div>
+          </div>
+          <div class="nx-quota-pop__row">
+            <div class="nx-quota-pop__meta"><strong><svg viewBox="0 0 24 24" width="12" height="12" style="color:#10A37F" aria-hidden="true"><use href="#ag-logo-codex"/></svg>Codex 5.3</strong><span>18% · 6h 12m</span></div>
+            <div class="nx-quota-track"><div class="nx-quota-fill nx-quota-fill--codex"></div></div>
+          </div>
+          <div class="nx-quota-pop__row">
+            <div class="nx-quota-pop__meta"><strong><svg viewBox="0 0 24 24" width="12" height="12" style="color:#4D6BFE" aria-hidden="true"><use href="#ag-logo-ds"/></svg>DeepSeek V4</strong><span>31% · 1d 14h</span></div>
+            <div class="nx-quota-track"><div class="nx-quota-fill nx-quota-fill--ds"></div></div>
+          </div>
         </div>
       </div>
 

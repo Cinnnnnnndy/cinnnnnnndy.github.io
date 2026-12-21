@@ -8659,41 +8659,118 @@ button.de-tree__row {
 }
 .ct-add-machine-btn:hover { background: var(--surface-hover, rgba(127,127,127,0.12)); color: var(--text-primary); }
 .ct-dock-quota {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+  padding-top: 4px;
+  border-top: 1px solid color-mix(in srgb, var(--text-primary) 7%, transparent);
   font-size: 9.5px;
   color: var(--text-tertiary);
+  cursor: pointer;
+  overflow: visible;
 }
-.ct-quota-seg {
+.ct-quota-mini {
   flex: 1 1 0;
   min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.ct-quota-seg__top {
-  display: flex;
-  justify-content: space-between;
-  gap: 3px;
-  white-space: nowrap;
-}
-.ct-quota-seg__top strong {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
+  gap: 4px;
+}
+.ct-quota-mini svg { flex: none; width: 11px; height: 11px; display: block; }
+.ct-quota-mini__track {
+  flex: 1 1 auto;
+  min-width: 22px;
+  height: 3px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text-primary) 12%, transparent);
+  overflow: hidden;
+}
+.ct-quota-mini__fill { display: block; height: 100%; border-radius: 999px; }
+.ct-quota-mini__fill--glm { width: 42%; background: #3859FF; }
+.ct-quota-mini__fill--ds { width: 68%; background: #4D6BFE; }
+.ct-quota-mini__pct {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  font-size: 9.5px;
+  color: var(--text-secondary);
+}
+.ct-quota-sep { flex: none; opacity: .45; }
+.ct-quota-pop {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + 8px);
+  z-index: 260;
+  padding: 9px 10px;
+  border-radius: 8px;
+  background: var(--surface-popup, #2b2d30);
+  box-shadow: 0 10px 28px rgba(0,0,0,0.42), 0 0 0 1px var(--border-default, rgba(255,255,255,0.1));
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(4px);
+  transition: opacity .15s ease, transform .15s ease;
+  cursor: default;
+}
+.ct-quota-pop::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 100%;
+  height: 10px;
+}
+#ct-root[data-theme="light"] .ct-quota-pop {
+  background: #ffffff;
+  box-shadow: 0 10px 24px rgba(15,23,42,0.16), 0 0 0 1px rgba(15,23,42,0.08);
+}
+.ct-dock-quota:hover .ct-quota-pop,
+.ct-dock-quota:focus-within .ct-quota-pop,
+.ct-dock-quota[data-open="true"] .ct-quota-pop {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+.ct-quota-pop__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+.ct-quota-pop__row { display: flex; flex-direction: column; gap: 2px; }
+.ct-quota-pop__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  font-size: 10px;
+}
+.ct-quota-pop__meta strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   color: var(--text-primary);
   font-weight: 600;
 }
-.ct-quota-seg__top strong svg { flex: none; width: 11px; height: 11px; display: block; }
+.ct-quota-pop__meta strong svg { flex: none; width: 11px; height: 11px; display: block; }
+.ct-quota-pop__meta span {
+  font-variant-numeric: tabular-nums;
+  font-size: 9.5px;
+  color: var(--text-tertiary);
+}
 .ct-quota-track {
   height: 3px;
   border-radius: 999px;
   background: color-mix(in srgb, var(--text-primary) 12%, transparent);
   overflow: hidden;
 }
-.ct-quota-fill--glm { width: 42%; height: 100%; background: #3574f0; border-radius: 999px; }
-.ct-quota-fill--ds { width: 68%; height: 100%; background: #e59835; border-radius: 999px; }
+.ct-quota-fill--glm { width: 42%; height: 100%; background: #3859FF; border-radius: 999px; }
+.ct-quota-fill--ds { width: 68%; height: 100%; background: #4D6BFE; border-radius: 999px; }
+.ct-quota-fill--claude { width: 59%; height: 100%; background: #D97757; border-radius: 999px; }
+.ct-quota-fill--codex { width: 18%; height: 100%; background: #10A37F; border-radius: 999px; }
 
 /* === CT80_TRACE_PREVIEW_CSS === */
 .ct-tr-wrap { display: flex; flex-direction: column; gap: 7px; }
@@ -9800,14 +9877,36 @@ button.de-tree__row {
             <svg viewBox="0 0 14 14" width="11" height="11" fill="none" aria-hidden="true"><path d="M7 2.5v9M2.5 7h9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
             <span>添加机器</span>
           </button>
-          <div class="ct-dock-quota" aria-label="模型额度">
-            <div class="ct-quota-seg">
-              <div class="ct-quota-seg__top"><strong><svg viewBox="0 0 24 24" width="11" height="11" style="color:#3859FF" aria-hidden="true"><use href="#ag-logo-glm"/></svg>GLM</strong><span>42% · 2h</span></div>
-              <div class="ct-quota-track"><div class="ct-quota-fill--glm"></div></div>
+          <div class="ct-dock-quota" tabindex="0" aria-label="模型额度（悬停查看详情）">
+            <div class="ct-quota-mini">
+              <svg viewBox="0 0 24 24" width="11" height="11" style="color:#3859FF" aria-hidden="true"><use href="#ag-logo-glm"/></svg>
+              <span class="ct-quota-mini__track"><span class="ct-quota-mini__fill ct-quota-mini__fill--glm"></span></span>
+              <span class="ct-quota-mini__pct">42%</span>
             </div>
-            <div class="ct-quota-seg">
-              <div class="ct-quota-seg__top"><strong><svg viewBox="0 0 24 24" width="11" height="11" style="color:#4D6BFE" aria-hidden="true"><use href="#ag-logo-ds"/></svg>DS-V4</strong><span>68% · 4d</span></div>
-              <div class="ct-quota-track"><div class="ct-quota-fill--ds"></div></div>
+            <span class="ct-quota-sep" aria-hidden="true">·</span>
+            <div class="ct-quota-mini">
+              <span class="ct-quota-mini__pct">68%</span>
+              <svg viewBox="0 0 24 24" width="11" height="11" style="color:#4D6BFE" aria-hidden="true"><use href="#ag-logo-ds"/></svg>
+              <span class="ct-quota-mini__track"><span class="ct-quota-mini__fill ct-quota-mini__fill--ds"></span></span>
+            </div>
+            <div class="ct-quota-pop" role="tooltip" aria-label="模型周期配额详情">
+              <div class="ct-quota-pop__head"><span>模型周期配额</span><span>本周期</span></div>
+              <div class="ct-quota-pop__row">
+                <div class="ct-quota-pop__meta"><strong><svg viewBox="0 0 24 24" width="11" height="11" style="color:#3859FF" aria-hidden="true"><use href="#ag-logo-glm"/></svg>GLM 5.1</strong><span>42% · 2h 48m</span></div>
+                <div class="ct-quota-track"><div class="ct-quota-fill--glm"></div></div>
+              </div>
+              <div class="ct-quota-pop__row">
+                <div class="ct-quota-pop__meta"><strong><svg viewBox="0 0 24 24" width="11" height="11" style="color:#4D6BFE" aria-hidden="true"><use href="#ag-logo-ds"/></svg>DeepSeek V4</strong><span>68% · 4d 6h</span></div>
+                <div class="ct-quota-track"><div class="ct-quota-fill--ds"></div></div>
+              </div>
+              <div class="ct-quota-pop__row">
+                <div class="ct-quota-pop__meta"><strong><svg viewBox="0 0 24 24" width="11" height="11" style="color:#D97757" aria-hidden="true"><use href="#ag-logo-claude"/></svg>Claude 4</strong><span>59% · 3d 12h</span></div>
+                <div class="ct-quota-track"><div class="ct-quota-fill--claude"></div></div>
+              </div>
+              <div class="ct-quota-pop__row">
+                <div class="ct-quota-pop__meta"><strong><svg viewBox="0 0 24 24" width="11" height="11" style="color:#10A37F" aria-hidden="true"><use href="#ag-logo-codex"/></svg>Codex 5.3</strong><span>18% · 6h 12m</span></div>
+                <div class="ct-quota-track"><div class="ct-quota-fill--codex"></div></div>
+              </div>
             </div>
           </div>
         </div>
