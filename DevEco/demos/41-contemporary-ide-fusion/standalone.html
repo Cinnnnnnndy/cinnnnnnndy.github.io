@@ -8772,6 +8772,67 @@ button.de-tree__row {
   line-height: 1.45; color: var(--text-secondary); white-space: pre-wrap; word-break: break-word;
 }
 .ct-tr-payload[hidden] { display: none !important; }
+
+/* === CT80_PLUGINS_MARKET_CSS === */
+.ct-plg-tabs {
+  display: flex; align-items: center; gap: 4px; flex-wrap: wrap;
+  padding: 8px 16px; border-bottom: 1px solid var(--line);
+}
+.ct-plg-tab {
+  height: 24px; padding: 0 9px; border-radius: 4px;
+  border: 1px solid transparent; background: transparent;
+  color: var(--text-secondary); font-family: inherit; font-size: 11.5px; cursor: pointer;
+}
+.ct-plg-tab:hover { background: var(--surface-hover, rgba(127,127,127,0.1)); color: var(--text-primary); }
+.ct-plg-tab[aria-pressed="true"] {
+  border-color: var(--color-info, #3574f0);
+  background: color-mix(in srgb, var(--color-info, #3574f0) 15%, transparent);
+  color: var(--text-primary); font-weight: 600;
+}
+.ct-plg-sec {
+  font-size: 11px; font-weight: 600; color: var(--text-secondary);
+  margin: 12px 0 4px; display: flex; align-items: center; justify-content: space-between;
+}
+.ct-plg-sec:first-child { margin-top: 2px; }
+.ct-plg-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 6px; border-radius: 6px; border-bottom: 1px solid var(--line);
+}
+.ct-plg-row:last-child { border-bottom: 0; }
+.ct-plg-row:hover { background: var(--surface-hover, rgba(127,127,127,0.06)); }
+.ct-plg-ico {
+  width: 30px; height: 30px; border-radius: 7px; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.ct-plg-ico--blue { color: #548af7; background: rgba(84,138,247,0.14); }
+.ct-plg-ico--teal { color: #2dd4bf; background: rgba(45,212,191,0.14); }
+.ct-plg-ico--purple { color: #a78bfa; background: rgba(167,139,250,0.14); }
+.ct-plg-ico--green { color: #59a869; background: rgba(89,168,105,0.15); }
+.ct-plg-ico--amber { color: #e59835; background: rgba(229,152,53,0.15); }
+.ct-plg-ico--slate { color: #94a3b8; background: rgba(148,163,184,0.14); }
+.ct-plg-main { flex: 1 1 auto; min-width: 0; }
+.ct-plg-title { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--text-primary); }
+.ct-plg-desc { font-size: 11px; color: var(--text-secondary); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ct-plg-dev {
+  display: flex; flex-direction: column; gap: 9px; padding: 12px;
+  border: 1px solid var(--line); border-radius: 6px;
+  background: color-mix(in srgb, var(--text-primary) 4%, transparent);
+}
+.ct-plg-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.ct-plg-field { display: flex; flex-direction: column; gap: 3px; font-size: 11px; color: var(--text-secondary); }
+.ct-plg-field input, .ct-plg-field select {
+  height: 26px; padding: 0 8px; border-radius: 4px;
+  border: 1px solid var(--border-default, var(--line));
+  background: var(--surface-editor, var(--surface-base));
+  color: var(--text-primary); font-family: inherit; font-size: 11.5px;
+}
+.ct-plg-mf {
+  margin: 0; padding: 8px 10px; border-radius: 4px;
+  background: var(--surface-editor, var(--surface-base));
+  border: 1px solid var(--line);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px; line-height: 1.45; color: var(--text-secondary); overflow-x: auto;
+}
 .ct-chat-canvas .de-file-link {
   border: 1px solid var(--border-banner-info);
   border-radius: 4px;
@@ -9552,6 +9613,12 @@ button.de-tree__row {
               <span>多 Agent 调度</span>
             </span>
             <span class="de-tag de-tag--warning" id="ct-dock-agents-badge" style="font-size:10px">1 阻塞</span>
+          </button>
+          <button type="button" class="ct-dock-more__item" id="btn-dock-plugins">
+            <span class="ct-dock-more__item-left">
+              <svg class="de-svg-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="width:14px;height:14px"><path d="M6.2 3.2a1.4 1.4 0 1 1 2.8 0v.8h2.2a1 1 0 0 1 1 1v2.2h.8a1.4 1.4 0 1 1 0 2.8h-.8V12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h2.2v-.8Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></svg>
+              <span>插件市场</span>
+            </span>
           </button>
         </details>
         <div class="ct-tree-bar">
@@ -10735,6 +10802,31 @@ button.de-tree__row {
     traceLvls: { turn: true, call: true, sub: true },
     traceQ: '',
     traceExpanded: {},
+    pluginTab: 'installed',
+    pluginQ: '',
+    pluginDraft: { name: '安全区标尺自检', id: 'safearea-ruler-local', kind: 'UI 检视面板', perm: '读取布局树与设备截图' },
+    pluginsBuiltin: [
+      { id: 'cb-sub', name: '子智能体', desc: '配置递归层级、并发上限和默认模型。', tone: 'green', configurable: true },
+      { id: 'cb-doc', name: '网页与文档检索', desc: '选择 HarmonyOS 文档与外部知识提供方。', tone: 'blue', configurable: true },
+      { id: 'cb-loop', name: 'Agent 循环', desc: '控制并发工具调用与自主校验策略。', tone: 'purple', configurable: true },
+      { id: 'cb-term', name: '终端', desc: '限制 hvigor / zsh 单次命令超时与输出长度。', tone: 'slate', configurable: true },
+      { id: 'cb-dev', name: '自动真机与电脑操作', desc: '授权后直接操控模拟器、真机或桌面窗口。', tone: 'teal', toggle: true, enabled: true }
+    ],
+    pluginsExp: [
+      { id: 'ce-voice', name: '语音输入', desc: '语音转写指令，支持云端或本地离线模型。', tone: 'blue', tag: '实验性', enabled: false },
+      { id: 'ce-idx', name: '自定义插件索引', desc: '添加私有索引源浏览并安装团队内部扩展。', tone: 'amber', tag: '实验性', enabled: true },
+      { id: 'ce-guard', name: '自动授权审查', desc: '每次工具调用前对照 SPEC.md 核验风险。', tone: 'blue', tag: '实验性', enabled: false },
+      { id: 'ce-wt', name: '变更请求与工作树', desc: '侧栏跟踪 Git Worktree、PR/MR 与评审意见。', tone: 'purple', tag: '实验性', enabled: true }
+    ],
+    pluginsMarket: [
+      { id: 'cm-v2', name: 'ArkTS V2 迁移助手', desc: '一键扫描 @State/@Prop 并重构至 @ObservedV2。', tone: 'blue', tag: '官方', installed: true },
+      { id: 'cm-agc', name: 'AGC 上架隐私预检', desc: '对照审核 3.6 条款核查权限 reason 与隐私弹窗。', tone: 'green', tag: '官方', installed: false },
+      { id: 'cm-fold', name: '三折叠安全区标尺', desc: '叠加 Mate XT / X6 折痕避让带与 12vp 提示。', tone: 'amber', tag: '社区', installed: false },
+      { id: 'cm-pixso', name: 'Pixso 设计稿转 ArkUI', desc: '选中设计稿图层直接生成 ArkUI 响应式代码。', tone: 'purple', tag: '官方', installed: false }
+    ],
+    pluginsLocal: [
+      { id: 'cl-demo', name: '团队埋点合规检查', desc: '本地开发 · plugins/track-lint/index.ts · 只读 AST', tone: 'green', tag: '本地开发', enabled: true }
+    ],
     diffAccepted: { cart: false, perm: false },
     breakpoints: { 'audio_render.cpp:18': true, 'CartFooter.ets:31': true },
     commitDiffFile: 'module.json5',
@@ -11782,6 +11874,76 @@ button.de-tree__row {
           '<span class="ct-ag-note">后台守护运行中 · 独立 Worktree 隔离</span>' +
         '</div>' +
         '<div class="ct-chat-scroll"><div class="ct-chat-col" style="max-width:860px">' + rowsHtml + '</div></div>';
+      return;
+    }
+
+    if (state.chatSubView === 'plugins') {
+      var pq = (state.pluginQ || '').trim().toLowerCase();
+      var pMatch = function (p) { return !pq || (p.name + ' ' + p.desc + ' ' + (p.tag || '')).toLowerCase().indexOf(pq) !== -1; };
+      var pIco = '<svg viewBox="0 0 16 16" width="15" height="15" fill="none"><path d="M6.2 3.2a1.4 1.4 0 1 1 2.8 0v.8h2.2a1 1 0 0 1 1 1v2.2h.8a1.4 1.4 0 1 1 0 2.8h-.8V12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h2.2v-.8Z" stroke="currentColor" stroke-width="1.25"/></svg>';
+      var pRow = function (p, mode) {
+        var tag = p.tag ? '<span class="de-tag ' + (p.tag === '本地开发' ? 'de-tag--success' : (p.tag === '官方' ? '' : 'de-tag--brand')) + '" style="font-size:9.5px">' + escHtml(p.tag) + '</span>' : '';
+        var act = '';
+        if (mode === 'builtin') {
+          act = p.toggle
+            ? '<input type="checkbox" class="de-switch" role="switch" data-cp-tog="builtin:' + p.id + '"' + (p.enabled ? ' checked' : '') + ' aria-label="切换">'
+            : '<button type="button" class="ct-ed-chip" data-cp-cfg="' + escHtml(p.name) + '">配置</button>';
+        } else if (mode === 'exp') {
+          act = '<input type="checkbox" class="de-switch" role="switch" data-cp-tog="exp:' + p.id + '"' + (p.enabled ? ' checked' : '') + ' aria-label="切换">';
+        } else if (mode === 'market') {
+          act = p.installed
+            ? '<button type="button" class="ct-ed-chip" data-cp-inst="' + p.id + '">已安装</button>'
+            : '<button type="button" class="de-button de-button--primary de-button--s" data-cp-inst="' + p.id + '">安装</button>';
+        } else {
+          act = '<button type="button" class="ct-ed-chip" data-cp-reload="' + p.id + '">热重载</button><input type="checkbox" class="de-switch" role="switch" data-cp-tog="local:' + p.id + '"' + (p.enabled ? ' checked' : '') + ' aria-label="切换">';
+        }
+        return '<div class="ct-plg-row"><span class="ct-plg-ico ct-plg-ico--' + (p.tone || 'blue') + '">' + pIco + '</span><div class="ct-plg-main"><div class="ct-plg-title"><span>' + escHtml(p.name) + '</span>' + tag + '</div><div class="ct-plg-desc">' + escHtml(p.desc) + '</div></div><div style="display:inline-flex;align-items:center;gap:6px;flex:none">' + act + '</div></div>';
+      };
+      var mf = JSON.stringify({
+        name: state.pluginDraft.id || 'custom-plugin',
+        displayName: state.pluginDraft.name || '未命名插件',
+        version: '0.1.0',
+        type: state.pluginDraft.kind,
+        entry: state.pluginDraft.kind === 'UI 检视面板' ? 'src/panel.tsx' : 'src/index.ts',
+        permissions: [state.pluginDraft.perm || '只读工程']
+      }, null, 2);
+      var body = '';
+      if (state.pluginTab === 'installed') {
+        body = '<div class="ct-plg-sec"><span>内置插件配置</span></div>' + state.pluginsBuiltin.filter(pMatch).map(function (p) { return pRow(p, 'builtin'); }).join('') +
+          '<div class="ct-plg-sec"><span>实验性插件</span><button type="button" class="ct-ed-chip" data-cp-tab="market">更多 ›</button></div>' + state.pluginsExp.filter(pMatch).map(function (p) { return pRow(p, 'exp'); }).join('') +
+          '<div class="ct-plg-sec"><span>本地自定义插件</span><button type="button" class="ct-ed-chip" data-cp-tab="dev">+ 新建插件</button></div>' + state.pluginsLocal.filter(pMatch).map(function (p) { return pRow(p, 'local'); }).join('');
+      } else if (state.pluginTab === 'market') {
+        body = '<div class="ct-plg-sec"><span>发现插件市场 · 鸿蒙生态精选</span></div>' + state.pluginsMarket.filter(pMatch).map(function (p) { return pRow(p, 'market'); }).join('');
+      } else {
+        body = '<div class="ct-plg-dev">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:12.5px">自定义插件脚手架</strong><span class="de-tag de-tag--success" style="font-size:10px">支持热重载</span></div>' +
+          '<div class="ct-plg-grid">' +
+            '<label class="ct-plg-field"><span>插件名称</span><input id="ct-pd-name" value="' + escHtml(state.pluginDraft.name) + '"></label>' +
+            '<label class="ct-plg-field"><span>插件 ID</span><input id="ct-pd-id" value="' + escHtml(state.pluginDraft.id) + '"></label>' +
+            '<label class="ct-plg-field"><span>扩展类型</span><select id="ct-pd-kind"><option' + (state.pluginDraft.kind === 'UI 检视面板' ? ' selected' : '') + '>UI 检视面板</option><option' + (state.pluginDraft.kind === 'MCP 工具' ? ' selected' : '') + '>MCP 工具</option><option' + (state.pluginDraft.kind === 'Skill 规则' ? ' selected' : '') + '>Skill 规则</option><option' + (state.pluginDraft.kind === '构建门禁钩子' ? ' selected' : '') + '>构建门禁钩子</option></select></label>' +
+            '<label class="ct-plg-field"><span>权限范围</span><input id="ct-pd-perm" value="' + escHtml(state.pluginDraft.perm) + '"></label>' +
+          '</div>' +
+          '<pre class="ct-plg-mf" id="ct-pd-mf">' + escHtml(mf) + '</pre>' +
+          '<div style="display:flex;justify-content:flex-end;gap:6px"><button type="button" class="ct-ed-chip" data-cp-tab="installed">查看已安装</button><button type="button" class="de-button de-button--primary de-button--s" data-cp-create="1">创建并热加载</button></div>' +
+        '</div>' +
+        '<div class="ct-plg-sec" style="margin-top:12px"><span>已挂载本地开发插件 (' + state.pluginsLocal.length + ')</span></div>' +
+        state.pluginsLocal.map(function (p) { return pRow(p, 'local'); }).join('');
+      }
+      canvas.innerHTML =
+        '<div class="ct-chat-head">' +
+          '<div class="ct-chat-head__lead">' +
+            '<button type="button" class="ct-ag-back-btn" data-chat-act="back-chat" aria-label="返回对话"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" aria-hidden="true"><path d="M9.5 3.5L5 8l4.5 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>返回对话</span></button>' +
+            '<span class="ct-chat-head__title">插件与扩展市场</span>' +
+          '</div>' +
+          '<div style="display:inline-flex;gap:6px"><button type="button" class="ct-ed-chip" data-cp-refresh="1">刷新</button><button type="button" class="de-button de-button--primary de-button--s" data-cp-tab="dev">+ 开发自定义插件</button></div>' +
+        '</div>' +
+        '<div class="ct-plg-tabs">' +
+          '<button type="button" class="ct-plg-tab" data-cp-tab="installed" aria-pressed="' + (state.pluginTab === 'installed') + '">已安装</button>' +
+          '<button type="button" class="ct-plg-tab" data-cp-tab="market" aria-pressed="' + (state.pluginTab === 'market') + '">发现市场</button>' +
+          '<button type="button" class="ct-plg-tab" data-cp-tab="dev" aria-pressed="' + (state.pluginTab === 'dev') + '">本地开发</button>' +
+          '<input type="search" class="ct-tr-search" id="ct-plg-search" value="' + escHtml(state.pluginQ || '') + '" placeholder="搜索插件..." aria-label="搜索插件">' +
+        '</div>' +
+        '<div class="ct-chat-scroll"><div class="ct-chat-col" style="max-width:860px">' + body + '</div></div>';
       return;
     }
 
@@ -12973,6 +13135,7 @@ button.de-tree__row {
     var btnSpec = document.getElementById('btn-dock-spec');
     var btnReview = document.getElementById('btn-dock-review');
     var btnAgents = document.getElementById('btn-dock-agents');
+    var btnPlugins = document.getElementById('btn-dock-plugins');
 
     if (btnCollapse && aiDock) btnCollapse.addEventListener('click', function () {
       aiDock.hidden = true;
@@ -13008,6 +13171,13 @@ button.de-tree__row {
     });
     if (btnAgents) btnAgents.addEventListener('click', function () {
       state.chatSubView = 'agents';
+      state.activeCenter = 'chat';
+      syncCenterView();
+      renderDockFeed();
+    });
+    if (btnPlugins) btnPlugins.addEventListener('click', function () {
+      state.chatSubView = 'plugins';
+      state.pluginTab = 'installed';
       state.activeCenter = 'chat';
       syncCenterView();
       renderDockFeed();
@@ -13269,6 +13439,37 @@ button.de-tree__row {
           }
           return;
         }
+        var cpTab = e.target.closest('[data-cp-tab]');
+        if (cpTab) { state.pluginTab = cpTab.getAttribute('data-cp-tab'); renderChatCanvas(); return; }
+        if (e.target.closest('[data-cp-refresh]')) { renderChatCanvas(); toast('插件索引已刷新'); return; }
+        var cpCfg = e.target.closest('[data-cp-cfg]');
+        if (cpCfg) { toast('已打开「' + cpCfg.getAttribute('data-cp-cfg') + '」配置'); return; }
+        var cpRl = e.target.closest('[data-cp-reload]');
+        if (cpRl) { toast('本地插件已完成热重载'); return; }
+        var cpInst = e.target.closest('[data-cp-inst]');
+        if (cpInst) {
+          var mid = cpInst.getAttribute('data-cp-inst');
+          var mi = state.pluginsMarket.find(function (x) { return x.id === mid; });
+          if (mi) {
+            mi.installed = !mi.installed;
+            if (mi.installed && !state.pluginsExp.some(function (x) { return x.id === mi.id; })) {
+              state.pluginsExp.unshift({ id: mi.id, name: mi.name, desc: mi.desc, tone: mi.tone, tag: mi.tag, enabled: true });
+            } else if (!mi.installed) {
+              state.pluginsExp = state.pluginsExp.filter(function (x) { return x.id !== mi.id; });
+            }
+            renderChatCanvas();
+            toast(mi.installed ? '已安装：' + mi.name : '已卸载：' + mi.name);
+          }
+          return;
+        }
+        if (e.target.closest('[data-cp-create]')) {
+          var nm = (state.pluginDraft.name || '').trim() || '自定义插件';
+          var pid = (state.pluginDraft.id || '').trim() || ('custom-' + Date.now());
+          state.pluginsLocal.unshift({ id: 'cl-' + Date.now(), name: nm, desc: '本地开发 · ' + state.pluginDraft.kind + ' · ID: ' + pid, tone: 'green', tag: '本地开发', enabled: true });
+          renderChatCanvas();
+          toast('已创建并热加载本地插件：' + nm);
+          return;
+        }
         var act = e.target.closest('[data-chat-act]');
         if (!act) return;
         var k = act.getAttribute('data-chat-act');
@@ -13315,6 +13516,28 @@ button.de-tree__row {
       canvas.addEventListener('change', function (e) {
         if (e.target && e.target.id === 'ct-chat-mode') state.aiMode = e.target.value;
         if (e.target && e.target.id === 'ct-chat-model') state.aiModel = e.target.value;
+        if (e.target && e.target.matches('[data-cp-tog]')) {
+          var pts = e.target.getAttribute('data-cp-tog').split(':');
+          var lst = pts[0] === 'builtin' ? state.pluginsBuiltin : (pts[0] === 'exp' ? state.pluginsExp : state.pluginsLocal);
+          var pit = lst.find(function (x) { return x.id === pts[1]; });
+          if (pit) { pit.enabled = e.target.checked; toast((pit.enabled ? '已启用 ' : '已停用 ') + pit.name); }
+        }
+        if (e.target && e.target.id === 'ct-pd-kind') {
+          state.pluginDraft.kind = e.target.value;
+          var mfEl = document.getElementById('ct-pd-mf');
+          if (mfEl) mfEl.textContent = JSON.stringify({ name: state.pluginDraft.id, displayName: state.pluginDraft.name, version: '0.1.0', type: state.pluginDraft.kind, entry: state.pluginDraft.kind === 'UI 检视面板' ? 'src/panel.tsx' : 'src/index.ts', permissions: [state.pluginDraft.perm] }, null, 2);
+        }
+      });
+      canvas.addEventListener('input', function (e) {
+        if (!e.target) return;
+        if (e.target.id === 'ct-plg-search') { state.pluginQ = e.target.value; renderChatCanvas(); var s = document.getElementById('ct-plg-search'); if (s) { s.focus(); s.setSelectionRange(s.value.length, s.value.length); } return; }
+        if (e.target.id === 'ct-pd-name') state.pluginDraft.name = e.target.value;
+        if (e.target.id === 'ct-pd-id') state.pluginDraft.id = e.target.value;
+        if (e.target.id === 'ct-pd-perm') state.pluginDraft.perm = e.target.value;
+        var mfEl = document.getElementById('ct-pd-mf');
+        if (mfEl && e.target.id && e.target.id.indexOf('ct-pd-') === 0) {
+          mfEl.textContent = JSON.stringify({ name: state.pluginDraft.id, displayName: state.pluginDraft.name, version: '0.1.0', type: state.pluginDraft.kind, entry: state.pluginDraft.kind === 'UI 检视面板' ? 'src/panel.tsx' : 'src/index.ts', permissions: [state.pluginDraft.perm] }, null, 2);
+        }
       });
     }
 
@@ -13328,6 +13551,12 @@ button.de-tree__row {
       var qAg = new URLSearchParams(window.location.search);
       if (qAg.get('agents') === '1') {
         state.chatSubView = 'agents';
+        state.activeCenter = 'chat';
+        syncCenterView();
+        renderDockFeed();
+      } else if (qAg.get('plugins') === '1') {
+        state.chatSubView = 'plugins';
+        state.pluginTab = qAg.get('ptab') || 'installed';
         state.activeCenter = 'chat';
         syncCenterView();
         renderDockFeed();

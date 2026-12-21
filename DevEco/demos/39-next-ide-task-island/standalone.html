@@ -13727,6 +13727,211 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
   font-size: 12px;
   color: var(--text-tertiary);
 }
+
+/* === NX80_PLUGINS_MARKET_CSS === */
+.nx-plg-tabs-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.nx-plg-tab {
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.nx-plg-tab:hover { background: color-mix(in srgb, var(--text-primary) 6%, transparent); color: var(--text-primary); }
+.nx-plg-tab[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--text-primary) 9%, transparent);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+.nx-plg-search {
+  margin-left: auto;
+  min-width: 150px;
+  max-width: 240px;
+  flex: 1 1 160px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 0;
+  background: color-mix(in srgb, var(--text-primary) 5%, transparent);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 12px;
+  outline: none;
+}
+#ide-root[data-theme="dark"] .nx-plg-search { background: rgba(255,255,255,0.06); }
+.nx-plg-sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 14px 2px 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+.nx-plg-sec-head:first-child { margin-top: 2px; }
+.nx-plg-sec-more {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.nx-plg-sec-more:hover { color: var(--text-primary); }
+.nx-plg-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 10px;
+  border-radius: 10px;
+  transition: background .14s ease;
+}
+.nx-plg-row:hover {
+  background: color-mix(in srgb, var(--text-primary) 4.2%, transparent);
+}
+.nx-plg-ico {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--text-primary) 5%, transparent);
+}
+.nx-plg-ico--blue { color: #315efb; background: rgba(49,94,251,0.10); }
+.nx-plg-ico--teal { color: #0e9f9f; background: rgba(14,159,159,0.11); }
+.nx-plg-ico--purple { color: #7c3aed; background: rgba(124,58,237,0.10); }
+.nx-plg-ico--green { color: #16a34a; background: rgba(22,163,74,0.11); }
+.nx-plg-ico--amber { color: #d97706; background: rgba(217,119,6,0.12); }
+.nx-plg-ico--slate { color: #475569; background: rgba(71,85,105,0.12); }
+#ide-root[data-theme="dark"] .nx-plg-ico--slate { color: #cbd5e1; background: rgba(203,213,225,0.12); }
+.nx-plg-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.nx-plg-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.nx-plg-tag {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: rgba(49,94,251,0.12);
+  color: #315efb;
+}
+.nx-plg-tag--local { background: rgba(22,163,74,0.13); color: #15803d; }
+.nx-plg-tag--official { background: color-mix(in srgb, var(--text-primary) 7%, transparent); color: var(--text-secondary); }
+#ide-root[data-theme="dark"] .nx-plg-tag { color: #8fb0ff; }
+#ide-root[data-theme="dark"] .nx-plg-tag--local { color: #4ade80; }
+.nx-plg-desc {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.45;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nx-plg-acts {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.nx-plg-dev-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--text-primary) 3.5%, transparent);
+}
+.nx-plg-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.nx-plg-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+.nx-plg-field input,
+.nx-plg-field select {
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 0;
+  background: var(--nx-s0, #f5f6fa);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 12.5px;
+  outline: none;
+}
+#ide-root[data-theme="dark"] .nx-plg-field input,
+#ide-root[data-theme="dark"] .nx-plg-field select {
+  background: #14171e;
+}
+.nx-plg-manifest {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--nx-s0, #f5f6fa);
+  color: var(--text-secondary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  line-height: 1.5;
+  overflow-x: auto;
+}
+#ide-root[data-theme="dark"] .nx-plg-manifest { background: #14171e; }
+.nx-plg-index-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--text-primary) 3.5%, transparent);
+}
+.nx-plg-index-bar input {
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--nx-s0, #f5f6fa);
+  color: var(--text-primary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  outline: none;
+}
+#ide-root[data-theme="dark"] .nx-plg-index-bar input { background: #14171e; }
+@media (max-width: 780px) {
+  .nx-plg-grid { grid-template-columns: 1fr; }
+}
 #ide-root .nx-subpage__body .nx-harness-card,
 #ide-root .nx-subpage__body .nx-auto-row {
   border: 0 !important;
@@ -13983,6 +14188,10 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
         <button type="button" class="nx-side-entry" id="btn-side-automations" title="后台定时与自动化 Loop 任务">
           <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-调优-ic-ide-time"/></svg>
           <span>定时与自动化</span>
+        </button>
+        <button type="button" class="nx-side-entry" id="btn-side-plugins" title="插件市场与自定义插件开发">
+          <svg class="de-svg-icon de-svg-icon--s" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="width:14px;height:14px"><path d="M6.2 3.2a1.4 1.4 0 1 1 2.8 0v.8h2.2a1 1 0 0 1 1 1v2.2h.8a1.4 1.4 0 1 1 0 2.8h-.8V12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h2.2v-.8Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></svg>
+          <span>插件</span>
         </button>
         <button type="button" class="nx-side-entry" id="btn-side-rules" title="工程 Spec、Harness 规则锁与经验沉淀">
           <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-rules"/></svg>
@@ -14490,6 +14699,31 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
             <span>隔离机制：每个 Agent 运行在独立 <code>wt/*</code> Worktree，互不覆写文件</span>
             <span>注意力路由：仅在「阻塞待审」与「待验收」时主动提醒，其余静默后台推进</span>
           </div>
+        </div></div>
+      </div>
+      <!-- 右侧整页视图：插件市场与自定义插件开发 -->
+      <div class="nx-subpage" id="subpage-plugins" hidden aria-label="插件市场与自定义插件开发">
+        <div class="nx-subpage__head">
+          <div class="nx-subpage__title-lead">
+            <button type="button" class="nx-subpage-back-btn" data-subpage-back="1" aria-label="返回会话" title="返回会话"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><path d="M9.5 3.5L5 8l4.5 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>返回</span></button>
+            <div>
+              <h2 class="nx-subpage__title">插件</h2>
+              <div class="nx-subpage__sub">安装、启用、配置并开发自定义插件</div>
+            </div>
+          </div>
+          <div class="nx-subpage__actions">
+            <button type="button" class="de-button de-button--secondary de-button--s" id="btn-plg-refresh">刷新</button>
+            <button type="button" class="de-button de-button--primary de-button--s" id="btn-plg-open-dev">+ 添加插件</button>
+          </div>
+        </div>
+        <div class="nx-subpage__body"><div class="nx-subpage__inner">
+          <div class="nx-plg-tabs-bar" id="nx-plg-tabs" role="tablist" aria-label="插件视图切换">
+            <button type="button" class="nx-plg-tab" data-plg-tab="installed" aria-pressed="true">已安装</button>
+            <button type="button" class="nx-plg-tab" data-plg-tab="market" aria-pressed="false">发现市场</button>
+            <button type="button" class="nx-plg-tab" data-plg-tab="dev" aria-pressed="false">本地开发</button>
+            <input type="search" class="nx-plg-search" id="nx-plg-search" placeholder="搜索插件..." aria-label="搜索插件">
+          </div>
+          <div id="nx-plg-content" aria-live="polite"></div>
         </div></div>
       </div>
       <!-- 右侧整页视图：定时与自动化 -->
@@ -21245,9 +21479,11 @@ cindy@deveco Healthy_life % </pre>
     var harnessPage = document.getElementById('center-harness-page');
     var autoPage = document.getElementById('center-automations-page');
     var agentsPage = document.getElementById('subpage-agents');
+    var pluginsPage = document.getElementById('subpage-plugins');
     var btnRules = document.getElementById('btn-side-rules');
     var btnAuto = document.getElementById('btn-side-automations');
     var btnAgents = document.getElementById('btn-side-agents');
+    var btnPlugins = document.getElementById('btn-side-plugins');
     var btnNewSess = document.getElementById('btn-new-session');
     var configMask = document.getElementById('config-mask');
     var lastChatSessKey = 's1';
@@ -21257,9 +21493,11 @@ cindy@deveco Healthy_life % </pre>
       if (harnessPage) harnessPage.hidden = true;
       if (autoPage) autoPage.hidden = true;
       if (agentsPage) agentsPage.hidden = true;
+      if (pluginsPage) pluginsPage.hidden = true;
       if (btnRules) btnRules.removeAttribute('aria-current');
       if (btnAuto) btnAuto.removeAttribute('aria-current');
       if (btnAgents) btnAgents.removeAttribute('aria-current');
+      if (btnPlugins) btnPlugins.removeAttribute('aria-current');
     }
 
     function openSubpage(which, tab) {
@@ -21278,6 +21516,7 @@ cindy@deveco Healthy_life % </pre>
       if (harnessPage) harnessPage.hidden = (which !== 'harness');
       if (autoPage) autoPage.hidden = (which !== 'automations');
       if (agentsPage) agentsPage.hidden = (which !== 'agents');
+      if (pluginsPage) pluginsPage.hidden = (which !== 'plugins');
       if (btnRules) {
         if (which === 'harness') btnRules.setAttribute('aria-current', 'page');
         else btnRules.removeAttribute('aria-current');
@@ -21290,14 +21529,21 @@ cindy@deveco Healthy_life % </pre>
         if (which === 'agents') btnAgents.setAttribute('aria-current', 'page');
         else btnAgents.removeAttribute('aria-current');
       }
+      if (btnPlugins) {
+        if (which === 'plugins') btnPlugins.setAttribute('aria-current', 'page');
+        else btnPlugins.removeAttribute('aria-current');
+      }
       if (which === 'harness' && typeof window.nxSwitchHarnessTab === 'function') {
         window.nxSwitchHarnessTab(tab || 'spec');
       }
       if (which === 'agents' && typeof window.nxRenderAgentsConsole === 'function') {
         window.nxRenderAgentsConsole();
       }
+      if (which === 'plugins' && typeof window.nxRenderPluginsPage === 'function') {
+        window.nxRenderPluginsPage(tab);
+      }
       if (statusCrumb) {
-        var pageTitle = which === 'harness' ? 'Spec 与 Harness' : (which === 'agents' ? '多 Agent 调度台' : '定时与自动化');
+        var pageTitle = which === 'harness' ? 'Spec 与 Harness' : (which === 'agents' ? '多 Agent 调度台' : (which === 'plugins' ? '插件' : '定时与自动化'));
         statusCrumb.innerHTML = currentProjectName() + ' › <strong>' + pageTitle + '</strong>';
       }
     }
@@ -21319,6 +21565,7 @@ cindy@deveco Healthy_life % </pre>
     window.nxOpenHarnessPage = function(tab) { openSubpage('harness', tab || 'spec'); };
     window.nxOpenAutomationsPage = function() { openSubpage('automations'); };
     window.nxOpenAgentsPage = function() { openSubpage('agents'); };
+    window.nxOpenPluginsPage = function(tab) { openSubpage('plugins', tab); };
     // Override modal opener so every existing caller routes to the right-side in-workspace page
     window.openHarnessModal = function(tab) { openSubpage('harness', tab || 'spec'); };
 
@@ -21336,6 +21583,9 @@ cindy@deveco Healthy_life % </pre>
     }
     if (btnAgents) {
       btnAgents.addEventListener('click', function(){ openSubpage('agents'); });
+    }
+    if (btnPlugins) {
+      btnPlugins.addEventListener('click', function(){ openSubpage('plugins', 'installed'); });
     }
     document.querySelectorAll('[data-subpage-back]').forEach(function(b){
       b.addEventListener('click', returnToChat);
@@ -21934,6 +22184,247 @@ cindy@deveco Healthy_life % </pre>
     });
 
     render();
+  })();
+
+  /* === NX80_PLUGINS_MARKET_JS === */
+  (function initNxPluginsMarket() {
+    var contentEl = document.getElementById('nx-plg-content');
+    var tabsEl = document.getElementById('nx-plg-tabs');
+    var searchEl = document.getElementById('nx-plg-search');
+    var btnRefresh = document.getElementById('btn-plg-refresh');
+    var btnOpenDev = document.getElementById('btn-plg-open-dev');
+    if (!contentEl) return;
+
+    var curTab = 'installed';
+    var searchQ = '';
+    var indexUrl = 'https://plugins.deveco.harmonyos/index.json';
+    var devDraft = { name: '安全区标尺自检', id: 'safearea-ruler-local', kind: 'UI 检视面板', perm: '读取布局树与设备截图' };
+
+    var builtin = [
+      { id: 'b-subagent', name: '子智能体', desc: '设置子智能体的递归层级、并发上限和默认模型。', tone: 'green', ico: 'layers', configurable: true },
+      { id: 'b-search', name: '网页与文档检索', desc: '选择 HarmonyOS 官方文档与网页获取的提供方。', tone: 'blue', ico: 'search', configurable: true },
+      { id: 'b-loop', name: 'Agent 循环', desc: '控制 Agent 并发工具调用与自主校验策略。', tone: 'purple', ico: 'spark', configurable: true },
+      { id: 'b-term', name: '终端', desc: '限制每条 hvigor / zsh 命令最长执行时间与输出上限。', tone: 'slate', ico: 'term', configurable: true },
+      { id: 'b-device', name: '自动真机与电脑操作', desc: '允许智能体在授权后直接操作模拟器、真机或桌面应用。', tone: 'teal', ico: 'cursor', toggle: true, enabled: true }
+    ];
+
+    var experimental = [
+      { id: 'e-voice', name: '语音输入', desc: '语音转写需求指令，支持云端识别或本地离线模型。', tone: 'blue', ico: 'wave', tag: '实验性', enabled: false },
+      { id: 'e-index', name: '自定义插件索引', desc: '在“发现市场”添加私有插件索引源，浏览与安装团队内部插件。', tone: 'amber', ico: 'grid', tag: '实验性', enabled: true },
+      { id: 'e-guard', name: '自动授权审查', desc: '每次工具调用前由审查模型对照 SPEC.md 核验风险。', tone: 'blue', ico: 'shield', tag: '实验性', enabled: false },
+      { id: 'e-wt', name: '变更请求与工作树', desc: '在侧栏跟踪 Git Worktree、PR/MR 状态与评审意见。', tone: 'purple', ico: 'git', tag: '实验性', enabled: true },
+      { id: 'e-conn', name: '连接器', desc: '管理 GitCode、Linear、AGC 等外部研发平台连接器。', tone: 'slate', ico: 'link', tag: '实验性', enabled: false }
+    ];
+
+    var market = [
+      { id: 'm-arkts', name: 'ArkTS V2 迁移助手', desc: '一键扫描 @State/@Prop 并无损重构至 @ObservedV2 + @Trace。', tone: 'blue', ico: 'spark', tag: '官方', installed: true },
+      { id: 'm-agc', name: 'AGC 上架隐私预检', desc: '对照审核 3.6 条款自动核查权限 reason 词条与隐私弹窗。', tone: 'green', ico: 'shield', tag: '官方', installed: false },
+      { id: 'm-fold', name: '三折叠安全区标尺', desc: '叠加 Mate XT / X6 折痕避让带与 12vp 手势条热区提示。', tone: 'amber', ico: 'grid', tag: '社区', installed: false },
+      { id: 'm-pixso', name: 'Pixso 设计稿转 ArkUI', desc: '选中设计稿图层直接生成响应式栅格与 HDesign 2.0 代码。', tone: 'purple', ico: 'layers', tag: '官方', installed: false },
+      { id: 'm-gitcode', name: 'GitCode / Linear 连接器', desc: '拉取 Issue 自动创建 Worktree，完成后回填 Diff 与验证截图。', tone: 'slate', ico: 'link', tag: '社区', installed: false }
+    ];
+
+    var localPlugins = [
+      { id: 'l-demo', name: '团队埋点合规检查', desc: '本地开发 · 入口 plugins/track-lint/index.ts · 权限：只读 AST', tone: 'green', ico: 'term', tag: '本地开发', enabled: true, kind: '构建门禁钩子' }
+    ];
+
+    var svgs = {
+      layers: '<svg viewBox="0 0 18 18" width="18" height="18" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="8" y="8" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/></svg>',
+      search: '<svg viewBox="0 0 18 18" width="18" height="18" fill="none"><circle cx="8" cy="8" r="4.8" stroke="currentColor" stroke-width="1.5"/><path d="M11.6 11.6L15 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+      spark: '<svg viewBox="0 0 18 18" width="18" height="18" fill="none"><path d="M9 2.5l1.6 4.4L15 8.5l-4.4 1.6L9 14.5l-1.6-4.4L3 8.5l4.4-1.6L9 2.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>',
+      term: '<svg viewBox="0 0 18 18" width="18" height="18" fill="none"><path d="M4 5.5L8 9l-4 3.5M9.5 12.5H14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      cursor: '<svg viewBox="0 0 18 18" width="18" height="18" fill="none"><path d="M4.5 3.5l9.5 4.2-4.1 1.5-1.6 4.3-3.8-10Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>',
+      wave: '<svg viewBox="0 0 18 18" width="18" height="18" fill="none"><path d="M3 9v0M6 6v6M9 3.5v11M12 6v6M15 9v0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+      grid: '<svg viewBox="0 0 18 18" width="18" height="18" fill="none"><rect x="3" y="3" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.4"/><rect x="10" y="3" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.4"/><rect x="3" y="10" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.4"/><rect x="10" y="10" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.4"/></svg>',
+      shield: '<svg viewBox="0 0 18 18" width="18" height="18" fill="none"><path d="M9 2.5l5.5 2.2v4.3c0 3.3-2.3 5.5-5.5 6.5-3.2-1-5.5-3.2-5.5-6.5V4.7L9 2.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>',
+      git: '<svg viewBox="0 0 18 18" width="18" height="18" fill="none"><circle cx="5" cy="4.5" r="1.8" stroke="currentColor" stroke-width="1.4"/><circle cx="13" cy="6.5" r="1.8" stroke="currentColor" stroke-width="1.4"/><circle cx="5" cy="13.5" r="1.8" stroke="currentColor" stroke-width="1.4"/><path d="M5 6.3v5.4M13 8.3c0 2.6-3 3.2-6.2 3.8" stroke="currentColor" stroke-width="1.4"/></svg>',
+      link: '<svg viewBox="0 0 18 18" width="18" height="18" fill="none"><path d="M7.5 10.5l3-3M6.2 12.2l-1.4 1.4a2.4 2.4 0 0 1-3.4-3.4l1.4-1.4M11.8 5.8l1.4-1.4a2.4 2.4 0 0 1 3.4 3.4l-1.4 1.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>'
+    };
+
+    function esc(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function matchQ(p) {
+      var q = searchQ.trim().toLowerCase();
+      if (!q) return true;
+      return (p.name + ' ' + p.desc + ' ' + (p.tag || '')).toLowerCase().indexOf(q) !== -1;
+    }
+
+    function manifestText() {
+      var entry = devDraft.kind === 'UI 检视面板' ? 'src/panel.tsx' : (devDraft.kind === 'MCP 工具' ? 'src/mcp-server.ts' : 'src/index.ts');
+      return JSON.stringify({
+        name: devDraft.id || 'custom-plugin',
+        displayName: devDraft.name || '未命名插件',
+        version: '0.1.0',
+        type: devDraft.kind,
+        entry: entry,
+        permissions: [devDraft.perm || '只读工程']
+      }, null, 2);
+    }
+
+    function rowHtml(p, mode) {
+      var tagHtml = p.tag ? '<span class="nx-plg-tag' + (p.tag === '本地开发' ? ' nx-plg-tag--local' : (p.tag === '官方' ? ' nx-plg-tag--official' : '')) + '">' + esc(p.tag) + '</span>' : '';
+      var rightHtml = '';
+      if (mode === 'builtin') {
+        rightHtml = p.toggle
+          ? '<input type="checkbox" class="de-switch" role="switch" data-plg-toggle="builtin:' + p.id + '"' + (p.enabled ? ' checked' : '') + ' aria-label="切换 ' + esc(p.name) + '">'
+          : '<button type="button" class="de-button de-button--secondary de-button--s" data-plg-cfg="' + esc(p.name) + '">配置</button>';
+      } else if (mode === 'exp') {
+        rightHtml = '<input type="checkbox" class="de-switch" role="switch" data-plg-toggle="exp:' + p.id + '"' + (p.enabled ? ' checked' : '') + ' aria-label="切换 ' + esc(p.name) + '">';
+      } else if (mode === 'market') {
+        rightHtml = p.installed
+          ? '<button type="button" class="de-button de-button--secondary de-button--s" data-plg-install="' + p.id + '">已安装</button>'
+          : '<button type="button" class="de-button de-button--primary de-button--s" data-plg-install="' + p.id + '">安装</button>';
+      } else {
+        rightHtml = '<button type="button" class="de-button de-button--secondary de-button--s" data-plg-reload="' + p.id + '">热重载</button>' +
+          '<input type="checkbox" class="de-switch" role="switch" data-plg-toggle="local:' + p.id + '"' + (p.enabled ? ' checked' : '') + ' aria-label="切换 ' + esc(p.name) + '">';
+      }
+      return '<div class="nx-plg-row">' +
+        '<span class="nx-plg-ico nx-plg-ico--' + (p.tone || 'blue') + '">' + (svgs[p.ico] || svgs.grid) + '</span>' +
+        '<div class="nx-plg-main">' +
+          '<div class="nx-plg-title"><span>' + esc(p.name) + '</span>' + tagHtml + '</div>' +
+          '<div class="nx-plg-desc">' + esc(p.desc) + '</div>' +
+        '</div>' +
+        '<div class="nx-plg-acts">' + rightHtml + '</div>' +
+      '</div>';
+    }
+
+    function render(nextTab) {
+      if (nextTab) curTab = nextTab;
+      if (tabsEl) {
+        tabsEl.querySelectorAll('[data-plg-tab]').forEach(function(b) {
+          b.setAttribute('aria-pressed', b.getAttribute('data-plg-tab') === curTab ? 'true' : 'false');
+        });
+      }
+      if (curTab === 'installed') {
+        var bRows = builtin.filter(matchQ).map(function(p) { return rowHtml(p, 'builtin'); }).join('');
+        var eRows = experimental.filter(matchQ).map(function(p) { return rowHtml(p, 'exp'); }).join('');
+        var lRows = localPlugins.filter(matchQ).map(function(p) { return rowHtml(p, 'local'); }).join('');
+        contentEl.innerHTML =
+          '<div class="nx-plg-sec-head"><span>内置插件配置</span></div>' + (bRows || '<div class="nx-tr-empty">无匹配内置插件</div>') +
+          '<div class="nx-plg-sec-head"><span>实验性插件</span><button type="button" class="nx-plg-sec-more" data-plg-goto="market">更多 ›</button></div>' + eRows +
+          '<div class="nx-plg-sec-head"><span>本地自定义插件</span><button type="button" class="nx-plg-sec-more" data-plg-goto="dev">+ 新建插件</button></div>' + lRows;
+      } else if (curTab === 'market') {
+        var mRows = market.filter(matchQ).map(function(p) { return rowHtml(p, 'market'); }).join('');
+        contentEl.innerHTML =
+          '<div class="nx-plg-index-bar">' +
+            '<span style="font-size:11.5px;color:var(--text-secondary);white-space:nowrap">自定义索引源</span>' +
+            '<input type="text" id="nx-plg-index-input" value="' + esc(indexUrl) + '" aria-label="自定义插件索引源">' +
+            '<button type="button" class="de-button de-button--secondary de-button--s" id="btn-plg-sync-index">同步索引</button>' +
+          '</div>' +
+          '<div class="nx-plg-sec-head"><span>发现插件市场 · 鸿蒙生态精选</span></div>' +
+          (mRows || '<div class="nx-tr-empty">未找到匹配插件</div>');
+      } else {
+        contentEl.innerHTML =
+          '<div class="nx-plg-dev-box">' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">' +
+              '<strong style="font-size:13.5px;color:var(--text-primary)">自定义插件脚手架</strong>' +
+              '<span class="nx-plg-tag nx-plg-tag--local">支持热重载挂载</span>' +
+            '</div>' +
+            '<div class="nx-plg-grid">' +
+              '<label class="nx-plg-field"><span>插件名称</span><input type="text" id="nx-pd-name" value="' + esc(devDraft.name) + '"></label>' +
+              '<label class="nx-plg-field"><span>插件 ID</span><input type="text" id="nx-pd-id" value="' + esc(devDraft.id) + '"></label>' +
+              '<label class="nx-plg-field"><span>扩展类型</span><select id="nx-pd-kind"><option' + (devDraft.kind === 'UI 检视面板' ? ' selected' : '') + '>UI 检视面板</option><option' + (devDraft.kind === 'MCP 工具' ? ' selected' : '') + '>MCP 工具</option><option' + (devDraft.kind === 'Skill 规则' ? ' selected' : '') + '>Skill 规则</option><option' + (devDraft.kind === '构建门禁钩子' ? ' selected' : '') + '>构建门禁钩子</option></select></label>' +
+              '<label class="nx-plg-field"><span>权限范围</span><input type="text" id="nx-pd-perm" value="' + esc(devDraft.perm) + '"></label>' +
+            '</div>' +
+            '<pre class="nx-plg-manifest" id="nx-pd-manifest">' + esc(manifestText()) + '</pre>' +
+            '<div style="display:flex;justify-content:flex-end;gap:8px">' +
+              '<button type="button" class="de-button de-button--secondary de-button--s" data-plg-goto="installed">查看已安装</button>' +
+              '<button type="button" class="de-button de-button--primary de-button--s" id="btn-plg-create">创建并热加载</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="nx-plg-sec-head" style="margin-top:16px"><span>已挂载的本地开发插件 (' + localPlugins.length + ')</span></div>' +
+          localPlugins.map(function(p) { return rowHtml(p, 'local'); }).join('');
+      }
+    }
+
+    if (tabsEl) tabsEl.addEventListener('click', function(e) {
+      var b = e.target.closest('[data-plg-tab]');
+      if (b) render(b.getAttribute('data-plg-tab'));
+    });
+    if (searchEl) searchEl.addEventListener('input', function() { searchQ = searchEl.value || ''; render(); });
+    if (btnRefresh) btnRefresh.addEventListener('click', function() { render(); if (typeof showToast === 'function') showToast('插件索引与本地扩展已刷新'); });
+    if (btnOpenDev) btnOpenDev.addEventListener('click', function() { render('dev'); });
+
+    contentEl.addEventListener('click', function(e) {
+      var go = e.target.closest('[data-plg-goto]');
+      if (go) { render(go.getAttribute('data-plg-goto')); return; }
+      var cfg = e.target.closest('[data-plg-cfg]');
+      if (cfg && typeof showToast === 'function') { showToast('已打开「' + cfg.getAttribute('data-plg-cfg') + '」配置'); return; }
+      var inst = e.target.closest('[data-plg-install]');
+      if (inst) {
+        var mid = inst.getAttribute('data-plg-install');
+        var item = market.find(function(x) { return x.id === mid; });
+        if (item) {
+          item.installed = !item.installed;
+          if (item.installed && !experimental.some(function(x) { return x.id === item.id; })) {
+            experimental.unshift({ id: item.id, name: item.name, desc: item.desc, tone: item.tone, ico: item.ico, tag: item.tag, enabled: true });
+          } else if (!item.installed) {
+            experimental = experimental.filter(function(x) { return x.id !== item.id; });
+          }
+          render();
+          if (typeof showToast === 'function') showToast(item.installed ? '已安装并启用：' + item.name : '已卸载：' + item.name);
+        }
+        return;
+      }
+      var rl = e.target.closest('[data-plg-reload]');
+      if (rl && typeof showToast === 'function') { showToast('本地插件已完成热重载'); return; }
+      if (e.target.closest('#btn-plg-sync-index')) {
+        var idxIn = document.getElementById('nx-plg-index-input');
+        if (idxIn) indexUrl = idxIn.value.trim() || indexUrl;
+        if (typeof showToast === 'function') showToast('已同步自定义插件索引源');
+        return;
+      }
+      if (e.target.closest('#btn-plg-create')) {
+        var nm = (devDraft.name || '').trim() || '自定义插件';
+        var pid = (devDraft.id || '').trim() || ('custom-' + Date.now());
+        localPlugins.unshift({
+          id: 'l-' + Date.now(),
+          name: nm,
+          desc: '本地开发 · ' + devDraft.kind + ' · ID: ' + pid + ' · 权限：' + (devDraft.perm || '只读工程'),
+          tone: 'green',
+          ico: devDraft.kind === 'UI 检视面板' ? 'grid' : (devDraft.kind === 'MCP 工具' ? 'link' : 'term'),
+          tag: '本地开发',
+          enabled: true,
+          kind: devDraft.kind
+        });
+        render('dev');
+        if (typeof showToast === 'function') showToast('已创建并热加载本地插件：' + nm);
+      }
+    });
+
+    contentEl.addEventListener('change', function(e) {
+      var sw = e.target.closest('[data-plg-toggle]');
+      if (sw) {
+        var parts = sw.getAttribute('data-plg-toggle').split(':');
+        var list = parts[0] === 'builtin' ? builtin : (parts[0] === 'exp' ? experimental : localPlugins);
+        var it = list.find(function(x) { return x.id === parts[1]; });
+        if (it) {
+          it.enabled = sw.checked;
+          if (typeof showToast === 'function') showToast((it.enabled ? '已启用 ' : '已停用 ') + it.name);
+        }
+      }
+    });
+
+    contentEl.addEventListener('input', function(e) {
+      if (e.target.id === 'nx-pd-name') devDraft.name = e.target.value;
+      if (e.target.id === 'nx-pd-id') devDraft.id = e.target.value;
+      if (e.target.id === 'nx-pd-kind') devDraft.kind = e.target.value;
+      if (e.target.id === 'nx-pd-perm') devDraft.perm = e.target.value;
+      var mf = document.getElementById('nx-pd-manifest');
+      if (mf) mf.textContent = manifestText();
+    });
+
+    window.nxRenderPluginsPage = render;
+    render('installed');
+
+    try {
+      var qp = new URLSearchParams(window.location.search);
+      if (qp.get('plugins') === '1' && typeof window.nxOpenPluginsPage === 'function') {
+        window.nxOpenPluginsPage(qp.get('ptab') || 'installed');
+      }
+    } catch (ep) {}
   })();
 
   /* === NX80_ORCA_HERDR_AGENTS_JS === */
