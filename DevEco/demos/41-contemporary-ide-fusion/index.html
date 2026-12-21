@@ -2404,7 +2404,7 @@
     simLivewin: false,
     overlayOn: false,
     overlayOpacity: 45,
-    pickedNode: 'cta', // top | goods | cta
+    pickedNode: 'cta', // nav | top | pay | goods | cta
     signEnv: 'debug',
     historyLoaded: false,
     perfApplied: false,
@@ -2447,6 +2447,7 @@
     'CartFooter.ets': 'Healthy_life › entry › src › main › ets › components › <strong>CartFooter.ets</strong> › CartFooter',
     'build-profile.json5': 'Healthy_life › <strong>build-profile.json5</strong> › app',
     'CartModel.ets': 'Healthy_life › entry › src › main › ets › model › <strong>CartModel.ets</strong> › CartModel',
+    'CheckoutPage.ets': 'Healthy_life › entry › src › main › ets › pages › <strong>CheckoutPage.ets</strong> › CheckoutPage',
     'module.json5': 'Healthy_life › entry › src › main › <strong>module.json5</strong> › module',
     'audio_render.cpp': 'Healthy_life › entry › src › main › cpp › <strong>audio_render.cpp</strong> › RenderFrame'
   };
@@ -2550,6 +2551,43 @@
         { ln: 16, html: '    <span class="ct-kw">this</span>.totalPrice = <span class="ct-kw">this</span>.items.reduce((s, it) =&gt; s + it.price * it.count, <span class="ct-nu">0</span>);' },
         { ln: 17, html: '  }' },
         { ln: 18, html: '}' }
+      ];
+    },
+    'CheckoutPage.ets': function () {
+      return [
+        { ln: 1, html: '<span class="ct-kw">import</span> { CartModel } <span class="ct-kw">from</span> <span class="ct-st">\'../model/CartModel\'</span>;' },
+        { ln: 2, html: '<span class="ct-kw">import</span> { CartFooter } <span class="ct-kw">from</span> <span class="ct-st">\'../components/CartFooter\'</span>;' },
+        { ln: 3, html: '<span class="ct-kw">import</span> { HeaderBar, AddressCard, PayCard, GoodsCard } <span class="ct-kw">from</span> <span class="ct-st">\'../components/checkout\'</span>;' },
+        { ln: 4, html: '' },
+        { ln: 5, html: '<span class="ct-kw">@Entry</span>' },
+        { ln: 6, html: '<span class="ct-kw">@ComponentV2</span>' },
+        { ln: 7, html: '<span class="ct-kw">struct</span> <span class="ct-fn">CheckoutPage</span> {' },
+        { ln: 8, html: '  <span class="ct-kw">@Local</span> model: CartModel = <span class="ct-kw">new</span> CartModel();' },
+        { ln: 9, html: '' },
+        { ln: 10, html: '  <span class="ct-fn">build</span>() {' },
+        { ln: 11, html: '    <span class="ct-fn">Navigation</span>() {' },
+        { ln: 12, html: '      <span class="ct-fn">HeaderBar</span>({ title: <span class="ct-st">\'确认订单\'</span> })' },
+        { ln: 13, html: '      <span class="ct-fn">Scroll</span>() {' },
+        { ln: 14, html: '        <span class="ct-fn">GridRow</span>({ columns: { sm: <span class="ct-nu">1</span>, md: <span class="ct-nu">2</span>, lg: <span class="ct-nu">3</span> }, gutter: <span class="ct-nu">12</span> }) {' },
+        { ln: 15, html: '          <span class="ct-fn">GridCol</span>({ span: <span class="ct-nu">1</span> }) {' },
+        { ln: 16, html: '            <span class="ct-fn">Column</span>({ space: <span class="ct-nu">12</span> }) {' },
+        { ln: 17, html: '              <span class="ct-cm">// 折叠态左列：地址 + 支付，避开中线折痕</span>' },
+        { ln: 18, html: '              <span class="ct-fn">AddressCard</span>({ address: <span class="ct-kw">this</span>.model.selectedAddress })' },
+        { ln: 19, html: '                .<span class="ct-fn">padding</span>(<span class="ct-nu">10</span>).<span class="ct-fn">borderRadius</span>(<span class="ct-nu">6</span>)' },
+        { ln: 20, html: '              <span class="ct-fn">PayCard</span>({ method: <span class="ct-st">\'Huawei Pay\'</span>, coupon: <span class="ct-st">\'-¥1,299\'</span> })' },
+        { ln: 21, html: '            }' },
+        { ln: 22, html: '          }' },
+        { ln: 23, html: '          <span class="ct-fn">GridCol</span>({ span: <span class="ct-nu">1</span> }) {' },
+        { ln: 24, html: '            <span class="ct-fn">GoodsCard</span>({ items: <span class="ct-kw">this</span>.model.items })' },
+        { ln: 25, html: '          }' },
+        { ln: 26, html: '        }' },
+        { ln: 27, html: '        .<span class="ct-fn">padding</span>({ left: <span class="ct-nu">16</span>, right: <span class="ct-nu">16</span> })' },
+        { ln: 28, html: '      }' },
+        { ln: 29, html: '      <span class="ct-fn">CartFooter</span>({ model: <span class="ct-kw">this</span>.model })' },
+        { ln: 30, html: '    }' },
+        { ln: 31, html: '    .<span class="ct-fn">hideTitleBar</span>(<span class="ct-kw">true</span>)' },
+        { ln: 32, html: '  }' },
+        { ln: 33, html: '}' }
       ];
     },
     'module.json5': function () {
@@ -3085,7 +3123,9 @@
       }).join('');
       var availKeys = Object.keys(CT_SPECS).filter(function (k) { return state.devQueue.indexOf(k) === -1; });
       var NODE_INFO = {
+        nav: { name: 'HeaderBar', path: 'CheckoutPage › Navigation › HeaderBar', props: 'height 56vp · title 确认订单', safe: '顶部状态栏避让通过', file: 'CheckoutPage.ets', ln: 12 },
         top: { name: 'AddressCard', path: 'CheckoutPage › GridRow › AddressCard', props: 'padding 10vp · radius 6vp', safe: '不适用', file: 'CheckoutPage.ets', ln: 18 },
+        pay: { name: 'PayCard', path: 'CheckoutPage › GridRow › PayCard', props: 'Radio × 2 · 鸿蒙礼遇券 -¥1,299', safe: '不适用', file: 'CheckoutPage.ets', ln: 20 },
         goods: { name: 'GoodsCard', path: 'CheckoutPage › GridRow › GoodsCard', props: 'columns 2 (MD) · gap 6vp', safe: '折痕避让通过', file: 'CartModel.ets', ln: 12 },
         cta: { name: 'Button#CheckoutBtn', path: 'CheckoutPage › CartFooter › Button', props: 'width 180vp · bottom 8vp', safe: state.safeAreaFixed ? 'expandSafeArea 已声明' : '遮挡 12vp', file: 'CartFooter.ets', ln: 31 }
       };
@@ -3179,7 +3219,7 @@
       // ---- 真机渲染引擎：按真实分辨率等比缩放（1vp = 1px 逻辑画布） ----
       var mountEl = document.getElementById('ct-real-mount');
       if (mountEl && window.HMDevice) {
-        var PICK_TO_NODE = { top: 'AddressCard', goods: 'GoodsList', cta: 'CheckoutBtn' };
+        var PICK_TO_NODE = { nav: 'HeaderBar', top: 'AddressCard', pay: 'PayCard', goods: 'GoodsList', cta: 'CheckoutBtn' };
         window.HMDevice.init(mountEl, {
           form: ctForm,
           fixed: !!state.safeAreaFixed,
@@ -3198,7 +3238,7 @@
           className: 'ct-real-mount'
         });
         window.HMDevice.on(mountEl, 'pick', function (d) {
-          var NODE_TO_PICK = { AddressCard: 'top', GoodsList: 'goods', CheckoutBtn: 'cta' };
+          var NODE_TO_PICK = { HeaderBar: 'nav', AddressCard: 'top', PayCard: 'pay', GoodsList: 'goods', CheckoutBtn: 'cta' };
           var p = NODE_TO_PICK[d.node];
           if (!p) return;
           state.pickedNode = p;

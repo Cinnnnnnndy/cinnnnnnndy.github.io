@@ -14360,8 +14360,8 @@ cindy@deveco Healthy_life % </pre>
       '<div class="hmd-card__head"><span class="hmd-shop"><span class="hmd-shop__logo" aria-hidden="true"></span><span>华为商城</span></span>' +
       '<span class="hmd-tag hmd-tag--line">7 天价保</span></div>' + items + '</div>';
   }
-  function payCard() {
-    return '<div class="hmd-card" data-node="PayCard" data-node-label="PayCard">' +
+  function payCard(pick) {
+    return '<div class="hmd-card"' + nodeAttrs('PayCard', pick) + '>' +
       '<div class="hmd-pay"><span class="hmd-pay__logo" aria-hidden="true"></span>' +
       '<span class="hmd-pay__main"><strong>Huawei Pay</strong><span>招商银行 (6021) · 默认</span></span><span class="hmd-radio" data-on="true"></span></div>' +
       '<div class="hmd-pay"><span class="hmd-pay__logo hmd-pay__logo--wallet" aria-hidden="true"></span>' +
@@ -14412,7 +14412,7 @@ cindy@deveco Healthy_life % </pre>
       '<div class="hmd-win__bar"><span class="hmd-win__icon"></span><span class="hmd-win__title">确认订单 · Healthy_life</span><span class="hmd-win__ctl"><i></i><i></i><i></i></span></div>' +
       '<div style="position:relative;inset:auto;flex:1;display:flex;overflow:hidden">' +
       '<div class="hmd-body" style="flex:1;grid-template-columns:1fr 340px;padding:16px 20px 0">' +
-      '<div class="hmd-col">' + addrCard('') + goodsCard('', false) + payCard() + '</div>' +
+      '<div class="hmd-col">' + addrCard(pick) + goodsCard(pick, false) + payCard(pick) + '</div>' +
       '<div class="hmd-col">' + summaryCard(pick, true) + '</div></div></div>' +
       '</div>' +
       '<div class="hmd-dock"><i style="background:linear-gradient(135deg,#2fd17b,#0f9a58)" data-on="true"></i><i style="background:linear-gradient(135deg,#4d7fdc,#2b4fb8)"></i><i style="background:linear-gradient(135deg,#f7a325,#e9781a)"></i><i style="background:linear-gradient(135deg,#8f6bd9,#5b3ea8)"></i></div>' +
@@ -14464,7 +14464,7 @@ cindy@deveco Healthy_life % </pre>
     var foot = '';
     var addr = filterNode(st, 'AddressCard', addrCard(pick));
     var goods = filterNode(st, 'GoodsList', goodsCard(pick, key === 'bar'));
-    var pay = filterNode(st, 'PayCard', payCard());
+    var pay = filterNode(st, 'PayCard', payCard(pick));
     var checkout = function () { return filterNode(st, 'CheckoutBtn', footerBar(pick, fixed, spec)); };
     if (key === 'bar' || key === 'purax') {
       body = '<div class="hmd-body">' + addr + goods + pay + '</div>';
@@ -16328,6 +16328,12 @@ cindy@deveco Healthy_life % </pre>
       kv: '<div><span>margin / radius</span><code>12vp · 12vp</code></div><div><span>断点适配</span><code>fold/tri 双列左区</code></div><div><span>节点源码</span><code>CheckoutOrderPage.ets:26</code></div><div><span>当前状态</span><code>收货地址已填</code></div>',
       file: 'CartFooter.ets', line: 39
     },
+    PayCard: {
+      title: 'Column#PayCard',
+      tree: 'CheckoutOrderPage › Scroll › <strong>PayCard</strong>',
+      kv: '<div><span>Radio × 2</span><code>Huawei Pay · 零钱</code></div><div><span>断点适配</span><code>fold 双列左区</code></div><div><span>节点源码</span><code>CheckoutOrderPage.ets:30</code></div><div><span>当前状态</span><code>已选 Huawei Pay · 券 -¥1,299</code></div>',
+      file: 'CartFooter.ets', line: 40
+    },
     GoodsList: {
       title: 'List#GoodsList',
       tree: 'CheckoutOrderPage › Scroll › <strong>GoodsList</strong>',
@@ -16343,8 +16349,9 @@ cindy@deveco Healthy_life % </pre>
   };
   var activeNode = 'CheckoutBtn';
   function updateInspectorMeta(key) {
-    activeNode = key || 'CheckoutBtn';
-    var meta = nodeMeta[activeNode] || nodeMeta.CheckoutBtn;
+    activeNode = (key && nodeMeta[key]) ? key : 'CheckoutBtn';
+    var meta = nodeMeta[activeNode];
+    nxSimSet({ pick: activeNode });
     document.querySelectorAll('#sim-screen [data-node]').forEach(function(n){
       n.setAttribute('data-selected', n.getAttribute('data-node') === activeNode ? 'true' : 'false');
     });

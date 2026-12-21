@@ -9581,6 +9581,12 @@ cindy@deveco Healthy_life % </pre>
       kv: '<div><span>margin / radius</span><code>12vp · 12vp</code></div><div><span>断点适配</span><code>fold/tri 双列左区</code></div><div><span>节点源码</span><code>CheckoutOrderPage.ets:26</code></div><div><span>当前状态</span><code>收货地址已填</code></div>',
       file: 'CartFooter.ets', line: 39
     },
+    PayCard: {
+      title: 'Column#PayCard',
+      tree: 'CheckoutOrderPage › Scroll › <strong>PayCard</strong>',
+      kv: '<div><span>Radio × 2</span><code>Huawei Pay · 零钱</code></div><div><span>断点适配</span><code>fold 双列左区</code></div><div><span>节点源码</span><code>CheckoutOrderPage.ets:30</code></div><div><span>当前状态</span><code>已选 Huawei Pay · 券 -¥1,299</code></div>',
+      file: 'CartFooter.ets', line: 40
+    },
     GoodsList: {
       title: 'List#GoodsList',
       tree: 'CheckoutOrderPage › Scroll › <strong>GoodsList</strong>',
@@ -9596,8 +9602,9 @@ cindy@deveco Healthy_life % </pre>
   };
   var activeNode = 'CheckoutBtn';
   function updateInspectorMeta(key) {
-    activeNode = key || 'CheckoutBtn';
-    var meta = nodeMeta[activeNode] || nodeMeta.CheckoutBtn;
+    activeNode = (key && nodeMeta[key]) ? key : 'CheckoutBtn';
+    var meta = nodeMeta[activeNode];
+    nxSimSet({ pick: activeNode });
     document.querySelectorAll('#sim-screen [data-node]').forEach(function(n){
       n.setAttribute('data-selected', n.getAttribute('data-node') === activeNode ? 'true' : 'false');
     });
