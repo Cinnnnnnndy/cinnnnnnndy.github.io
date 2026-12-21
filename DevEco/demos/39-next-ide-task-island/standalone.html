@@ -12493,6 +12493,29 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
 #ide-root .nx-center__title-row { padding-right: 0 !important; }
 #float-status-wrap { display: none !important; }
 #ide-root .nx-center-toggle-right { z-index: 70 !important; }
+.nx-proj__chev {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+}
+.nx-proj__chev svg {
+  display: block;
+  transition: transform 140ms ease;
+}
+.nx-proj__chev[aria-expanded="false"] svg {
+  transform: rotate(-90deg);
+}
+.nx-proj[data-active="true"] > .nx-proj__row {
+  background: rgba(255, 255, 255, 0.82) !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+[data-theme="dark"] .nx-proj[data-active="true"] > .nx-proj__row {
+  background: rgba(255, 255, 255, 0.11) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: none;
+}
 .nx-summary-trigger:focus:not(:focus-visible) { outline: none; }
 .nx-center__title-row { overflow: visible !important; }
 /* 左栏极简去重：隐藏四段 Tab 与重复黄色横幅，收拢至 Projects 右侧轻筛选图标 */
@@ -13096,7 +13119,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
       </div>
       <div class="nx-proj" data-project="healthy" data-active="true">
         <div class="nx-proj__row">
-          <button type="button" class="nx-proj__chev" data-group-toggle="proj-healthy-list" aria-expanded="true" aria-label="折叠 Healthy_life"><span aria-hidden="true">⌄</span></button>
+          <button type="button" class="nx-proj__chev" data-group-toggle="proj-healthy-list" aria-expanded="true" aria-label="折叠 Healthy_life"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="M3 4.5l3 3 3-3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <button type="button" class="nx-proj__name" data-open-project="healthy"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-工具栏-ic-ide-folder"/></svg><span>Healthy_life</span></button>
           <button type="button" class="nx-proj__add" data-new-in-project="healthy" title="在该项目下新建对话" aria-label="在 Healthy_life 新建对话"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-add"/></svg></button>
         </div>
@@ -13110,7 +13133,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
       </div>
       <div class="nx-proj" data-project="pay">
         <div class="nx-proj__row">
-          <button type="button" class="nx-proj__chev" data-group-toggle="proj-pay-list" aria-expanded="false" aria-label="展开 HarmonyPay_Kit"><span aria-hidden="true">›</span></button>
+          <button type="button" class="nx-proj__chev" data-group-toggle="proj-pay-list" aria-expanded="false" aria-label="展开 HarmonyPay_Kit"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="M3 4.5l3 3 3-3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <button type="button" class="nx-proj__name" data-open-project="pay"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-工具栏-ic-ide-folder"/></svg><span>HarmonyPay_Kit</span></button>
           <button type="button" class="nx-proj__add" data-new-in-project="pay" title="在该项目下新建对话" aria-label="在 HarmonyPay_Kit 新建对话"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-add"/></svg></button>
         </div>
@@ -13121,7 +13144,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
       </div>
       <div class="nx-proj" data-project="wear">
         <div class="nx-proj__row">
-          <button type="button" class="nx-proj__chev" data-group-toggle="proj-wear-list" aria-expanded="false" aria-label="展开 SmartHome_Wearable"><span aria-hidden="true">›</span></button>
+          <button type="button" class="nx-proj__chev" data-group-toggle="proj-wear-list" aria-expanded="false" aria-label="展开 SmartHome_Wearable"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="M3 4.5l3 3 3-3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <button type="button" class="nx-proj__name" data-open-project="wear"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-工具栏-ic-ide-folder"/></svg><span>SmartHome_Wearable</span></button>
           <button type="button" class="nx-proj__add" data-new-in-project="wear" title="在该项目下新建对话" aria-label="在 SmartHome_Wearable 新建对话"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-add"/></svg></button>
         </div>
@@ -16329,7 +16352,6 @@ cindy@deveco Healthy_life % </pre>
           var chev = document.querySelector('[data-group-toggle="' + list.id + '"]');
           if (chev) {
             chev.setAttribute('aria-expanded', 'true');
-            if (chev.firstElementChild) chev.firstElementChild.textContent = '⌄';
           }
         }
       });
@@ -16391,7 +16413,6 @@ cindy@deveco Healthy_life % </pre>
       var open = target.hidden;
       target.hidden = !open;
       head.setAttribute('aria-expanded', open ? 'true' : 'false');
-      head.firstElementChild.textContent = open ? '⌄' : '›';
     });
   });
 
@@ -17331,7 +17352,6 @@ cindy@deveco Healthy_life % </pre>
     if (list) list.hidden = false;
     if (chev) {
       chev.setAttribute('aria-expanded', 'true');
-      if (chev.firstElementChild) chev.firstElementChild.textContent = '⌄';
     }
   }
   function openProjectStructure() {
@@ -17663,8 +17683,7 @@ cindy@deveco Healthy_life % </pre>
         var chev = document.querySelector('[data-group-toggle="' + list.id + '"]');
         if (chev) {
           chev.setAttribute('aria-expanded', 'true');
-          if (chev.firstElementChild) chev.firstElementChild.textContent = '⌄';
-        }
+            }
       }
       var pid = row.getAttribute('data-project');
       if (pid) setActiveProject(pid, false);
@@ -19712,7 +19731,7 @@ cindy@deveco Healthy_life % </pre>
           if (any) {
             list.hidden = false;
             var chev = document.querySelector('[data-group-toggle="' + list.id + '"]');
-            if (chev) { chev.setAttribute('aria-expanded', 'true'); if (chev.firstElementChild) chev.firstElementChild.textContent = '⌄'; }
+            if (chev) { chev.setAttribute('aria-expanded', 'true'); }
           }
         });
       }
