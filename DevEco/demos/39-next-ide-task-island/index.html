@@ -4950,6 +4950,60 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
   padding-right: 7px;
   font-size: 11px;
 }
+/* 右栏工具顶栏须保持 40px 单行（R80b）。面板变窄时分两档压缩：先让外链按钮只留图标（悬停仍有 title），
+   再换短标签、隐藏比例芯片、收紧间距；把右栏拖到极窄时页签组改为横向滚动，不会被右侧按钮组压住 */
+#pane-device .nx-pane__bar .de-segmented,
+#pane-verify .nx-pane__bar .de-segmented { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+#pane-device .nx-pane__bar .de-segmented::-webkit-scrollbar,
+#pane-verify .nx-pane__bar .de-segmented::-webkit-scrollbar { display: none; }
+#pane-device .nx-pane__bar .de-segmented__item,
+#pane-verify .nx-pane__bar .de-segmented__item { flex: none; }
+#pane-device .nx-bar-right,
+#pane-verify .nx-bar-right { flex: none; }
+.nx-lbl-short { display: none; }
+@container nxpane (max-width: 640px) {
+  #pane-verify #btn-verify-device-box { min-width: 0; padding-left: 7px; padding-right: 7px; }
+  #btn-verify-device-box > span { display: none; }
+}
+@container nxpane (max-width: 520px) {
+  #pane-verify .nx-bar-right { gap: 4px; }
+  #pane-verify .nx-pane__bar .de-segmented__item { padding-left: 5px; padding-right: 5px; }
+  #pane-verify #btn-verify-live { min-width: 0; }
+  #btn-verify-live .nx-lbl-long { display: none; }
+  #btn-verify-live .nx-lbl-short { display: inline; }
+}
+@container nxpane (max-width: 600px) {
+  #pane-device #btn-device-popout-box { min-width: 0; }
+  #btn-device-popout-box > span { display: none; }
+}
+@container nxpane (max-width: 540px) {
+  #pane-device .nx-bar-right { gap: 4px; }
+  #pane-device .nx-pane__bar .de-segmented__item { padding-left: 5px; padding-right: 5px; }
+  #pane-device .nx-vdev-trigger__ratio { display: none; }
+}
+/* 第三档（约 1200 宽窗口的默认右栏）：再收紧内边距与间距，验证栏字号与投屏栏统一为 11px */
+@container nxpane (max-width: 456px) {
+  #pane-verify .nx-pane__bar,
+  #pane-device .nx-pane__bar { padding-left: 8px; padding-right: 8px; }
+  #pane-verify .nx-pane__bar { gap: 6px; }
+  #pane-verify .nx-bar-right,
+  #pane-device .nx-bar-right { gap: 3px; }
+  #pane-verify .nx-pane__bar .de-segmented__item,
+  #pane-device .nx-pane__bar .de-segmented__item { padding-left: 4px; padding-right: 4px; }
+  #pane-verify .nx-pane__bar .de-segmented__item,
+  #pane-verify .nx-pane__bar .de-button--s,
+  #pane-verify .nx-pane__bar .nx-pane-nav-btn { font-size: 11px; }
+  #pane-verify #btn-verify-rerun,
+  #pane-device #btn-device-dual { min-width: 0; }
+  #pane-verify #btn-verify-device-box { padding-left: 5px; padding-right: 5px; }
+}
+/* 第四档（右栏被拖到接近下限）：热重载只留图标、验证栏按钮内边距再收，把位置让给页签与设备名 */
+@container nxpane (max-width: 400px) {
+  #pane-device #btn-ui-hotreload { min-width: 0; padding-left: 7px; padding-right: 7px; }
+  #btn-ui-hotreload > span { display: none; }
+  #pane-verify .nx-pane__bar .de-button--s,
+  #pane-verify .nx-pane__bar .nx-pane-nav-btn { padding-left: 6px; padding-right: 6px; }
+}
 .nx-ide-full__stripe .de-icon-button {
   position: relative;
 }
@@ -5697,6 +5751,14 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
   overflow: hidden;
   text-overflow: ellipsis;
 }
+/* 设备名在 flex 容器里，省略号要加在名字本身上：右栏被拖到极窄时显示「Mate…」而不是被硬裁成一个字 */
+.nx-vdev-trigger__main > strong {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#pane-device .nx-vdev--compact { min-width: 56px; }
 .nx-vdev-trigger__ratio {
   font-family: var(--font-mono);
   font-size: 10.5px;
@@ -7073,7 +7135,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
           <div class="nx-bar-right">
             <button type="button" class="de-button de-button--secondary de-button--s" id="btn-device-popout-box" title="在独立窗口打开 Device Box 多设备模拟器"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-externallink"/></svg><span>Device Box</span></button>
             <button type="button" class="de-button de-button--secondary de-button--s" id="btn-device-dual" aria-pressed="false" title="并排对比直板与折叠屏">双机</button>
-            <button type="button" class="de-button de-button--primary de-button--s" id="btn-ui-hotreload">
+            <button type="button" class="de-button de-button--primary de-button--s" id="btn-ui-hotreload" title="热重载：改动即刻同步到真机画布">
               <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-hotreload"/></svg>
               <span>热重载</span>
             </button>
@@ -7180,7 +7242,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
           </div>
           <div class="nx-bar-right">
             <button type="button" class="de-button de-button--secondary de-button--s" id="btn-verify-device-box" title="在独立窗口打开 Device Box 多设备画布"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-externallink"/></svg><span>跳出 Device Box</span></button>
-            <button type="button" class="de-button de-button--secondary de-button--s" id="btn-verify-live" aria-pressed="false">后台静默</button>
+            <button type="button" class="de-button de-button--secondary de-button--s" id="btn-verify-live" aria-pressed="false"><span class="nx-lbl-long">后台静默</span><span class="nx-lbl-short">静默</span></button>
             <button type="button" class="de-button de-button--secondary de-button--s" id="btn-verify-rerun">重跑</button>
             <span class="de-tag de-tag--danger" id="dev-verify-badge">2/3 Pass</span>
           </div>
