@@ -362,6 +362,7 @@ window.DEVECO_CATALOG = {
           view: 'ready', date: '2026-12-21', href: 'demos/41-contemporary-ide-fusion/standalone.html',
           links: [
             { label: '浅色融合态', href: 'demos/41-contemporary-ide-fusion/standalone.html?theme=light&right=preview&run=1' },
+            { label: '轻量资源树态', href: 'demos/41-contemporary-ide-fusion/standalone.html?right=preview&ltool=project' },
             { label: '深色融合态', href: 'demos/41-contemporary-ide-fusion/standalone.html?theme=dark&right=preview&run=1' },
             { label: '现网互斥对照', href: 'demos/41-contemporary-ide-fusion/standalone.html?mode=legacy&right=none' },
             { label: 'HiLog 脱敏诊断包', href: 'demos/41-contemporary-ide-fusion/standalone.html?theme=dark&drawer=hilog&right=ai' },
@@ -370,7 +371,7 @@ window.DEVECO_CATALOG = {
           ],
           tags: ['8.0', '当代版', 'IntelliJ NewUI', 'Win/Mac', '鸿蒙专属', 'Cmd+K 风险分级'],
           note: '承接现网单顶栏与 DevEco Code 底座，打破 Tab 互斥升级为左对话常驻并行 + 五大工程现场融智（含 hm-device 真机等比渲染，verify-fidelity.js 0 报错）',
-          thumb: { type: 'image', src: 'site/thumbs/41-contemporary-ide-fusion.jpg?v=20261221b' },
+          thumb: { type: 'image', src: 'site/thumbs/41-contemporary-ide-fusion.jpg?v=20261221c' },
         },
       ],
     },

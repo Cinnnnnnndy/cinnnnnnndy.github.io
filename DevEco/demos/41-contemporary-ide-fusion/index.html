@@ -1708,6 +1708,9 @@
 
 
 /* === CT_V19_AI_DOCK_BASELINE === */
+#ct-root[data-mode="light"] .ct-ltool-fullonly { display: none !important; }
+#ct-root:not([data-mode="light"]) #btn-left-expand-full { display: none !important; }
+#btn-left-expand-full { margin-top: 2px; }
 .ct-ai-dock {
   flex: 0 0 272px;
   width: 272px;
@@ -1957,7 +1960,7 @@
         <button type="button" class="de-icon-button de-icon-button--s" id="btn-win-hamburger" hidden title="展开系统菜单 (Alt)" aria-label="展开系统菜单">
           <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-windowsmenu-20x20"/></svg>
         </button>
-        <button type="button" class="ct-pill-btn ct-pill-btn--boxed" id="btn-project-pill" title="当前工程">
+        <button type="button" class="ct-pill-btn ct-pill-btn--boxed" id="btn-project-pill" title="点击展开/收起工程资源树 (Alt+1)">
           <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-nodes-module"/></svg>
           <span>Healthy_life</span>
         </button>
@@ -2065,7 +2068,7 @@
     <!-- 主体工作区 -->
     <div class="de-window__body ct-body">
       <!-- 左侧轨（完整工作台 / 现网对照态显示完整 6 槽工程功能栏；8.0 轻量融合态彻底隐去） -->
-      <nav class="de-stripe ct-left-stripe" id="left-stripe" hidden aria-label="左侧工程功能栏">
+      <nav class="de-stripe ct-left-stripe" id="left-stripe" aria-label="左侧工程功能栏">
         <div class="de-stripe__group">
           <button type="button" class="de-icon-button de-icon-button--m" id="btn-left-ai-dock" aria-pressed="true" title="DevEco Code 对话" aria-label="DevEco Code">
             <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-tool-windows-aiassistanttoolwindow"/></svg>
@@ -2073,21 +2076,24 @@
           <button type="button" class="de-icon-button de-icon-button--m" data-ct-ltool="project" aria-pressed="true" title="Project (Alt+1)" aria-label="Project">
             <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-toolwindow-project"/></svg>
           </button>
-          <button type="button" class="de-icon-button de-icon-button--m" data-ct-ltool="search" aria-pressed="false" title="全局搜索 Find" aria-label="全局搜索">
+          <button type="button" class="de-icon-button de-icon-button--m ct-ltool-fullonly" data-ct-ltool="search" aria-pressed="false" title="全局搜索 Find" aria-label="全局搜索">
             <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-toolwindow-find"/></svg>
           </button>
           <button type="button" class="de-icon-button de-icon-button--m" id="btn-left-commit" data-ct-ltool="git" aria-pressed="false" title="Commit &amp; Git (Cmd+K)" aria-label="Commit">
             <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-toolwindow-commit"/></svg>
           </button>
-          <button type="button" class="de-icon-button de-icon-button--m" data-ct-ltool="debug" aria-pressed="false" title="断点调试 Debug (Alt+5)" aria-label="断点调试">
+          <button type="button" class="de-icon-button de-icon-button--m ct-ltool-fullonly" data-ct-ltool="debug" aria-pressed="false" title="断点调试 Debug (Alt+5)" aria-label="断点调试">
             <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-toolwindow-debug"/></svg>
           </button>
-          <button type="button" class="de-icon-button de-icon-button--m" data-ct-ltool="problems" aria-pressed="false" title="问题诊断 Problems (Alt+6)" aria-label="问题诊断">
+          <button type="button" class="de-icon-button de-icon-button--m ct-ltool-fullonly" data-ct-ltool="problems" aria-pressed="false" title="问题诊断 Problems (Alt+6)" aria-label="问题诊断">
             <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-toolwindow-problems"/></svg>
             <span class="ct-left-badge">3</span>
           </button>
-          <button type="button" class="de-icon-button de-icon-button--m" data-ct-ltool="services" aria-pressed="false" title="工程结构与运行服务" aria-label="工程结构与服务">
+          <button type="button" class="de-icon-button de-icon-button--m ct-ltool-fullonly" data-ct-ltool="services" aria-pressed="false" title="工程结构与运行服务" aria-label="工程结构与服务">
             <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-toolwindow-services"/></svg>
+          </button>
+          <button type="button" class="de-icon-button de-icon-button--m" id="btn-left-expand-full" title="展开全部工程工具窗（完整工作台）" aria-label="展开全部工程工具窗">
+            <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-morehorizontal"/></svg>
           </button>
         </div>
       </nav>
@@ -2096,7 +2102,7 @@
       <aside class="ct-project-pane" id="project-pane" hidden aria-label="左侧工程面板">
         <div class="ct-pane-head">
           <span id="ct-left-title">Project · Healthy_life</span>
-          <span class="de-tag de-tag--brand">完整态</span>
+          <span class="de-tag de-tag--brand" id="ct-left-mode-tag">资源树</span>
         </div>
         <div class="ct-left-panel" id="ct-lpanel-project">
           <ul class="de-tree de-tree--compact">
@@ -3698,9 +3704,11 @@
     var bcBar = document.getElementById('editor-breadcrumb');
     var legacyDcTab = document.getElementById('ct-legacy-dc-tab');
     var edQuick = document.querySelector('.ct-editor-quickbar');
-    leftStripe.hidden = !showFullChrome;
+    leftStripe.hidden = false;
     projectPane.hidden = (mode !== 'full' && mode !== 'legacy');
     if (aiDock) aiDock.hidden = (mode === 'legacy');
+    var leftTag = document.getElementById('ct-left-mode-tag');
+    if (leftTag) leftTag.textContent = (mode === 'light') ? '资源树' : (mode === 'full' ? '完整态' : '现网态');
     if (mutexView) mutexView.hidden = (mode !== 'legacy');
     if (deadzone) deadzone.hidden = (mode !== 'legacy');
     if (edWrap) edWrap.hidden = (mode === 'legacy');
@@ -3715,6 +3723,10 @@
     undoBanner.hidden = (mode !== 'full');
     var btnLeftAi = document.getElementById('btn-left-ai-dock');
     if (btnLeftAi && aiDock) btnLeftAi.setAttribute('aria-pressed', aiDock.hidden ? 'false' : 'true');
+    document.querySelectorAll('[data-ct-ltool]').forEach(function (b) {
+      var k = b.getAttribute('data-ct-ltool');
+      b.setAttribute('aria-pressed', (!projectPane.hidden && (state.activeLeftTool || 'project') === k) ? 'true' : 'false');
+    });
   }
 
   function applyOsMode(os) {
@@ -3957,10 +3969,43 @@
     var t = document.getElementById('ct-left-title');
     if (t) t.textContent = CT_LEFT_TITLES[key] || 'Project';
   }
+  function toggleLightProjectTree() {
+    var aiDockEl = document.getElementById('ct-ai-dock');
+    var btnAiEl = document.getElementById('btn-left-ai-dock');
+    var opening = projectPane.hidden || state.activeLeftTool !== 'project';
+    if (opening) {
+      switchCtLeftTool('project');
+      projectPane.hidden = false;
+      if (aiDockEl) aiDockEl.hidden = true;
+      if (btnAiEl) btnAiEl.setAttribute('aria-pressed', 'false');
+      var lt = document.getElementById('ct-left-mode-tag');
+      if (lt) lt.textContent = '资源树';
+    } else {
+      projectPane.hidden = true;
+      if (aiDockEl) aiDockEl.hidden = false;
+      if (btnAiEl) btnAiEl.setAttribute('aria-pressed', 'true');
+      document.querySelectorAll('[data-ct-ltool="project"]').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+    }
+  }
   document.querySelectorAll('[data-ct-ltool]').forEach(function (b) {
     b.addEventListener('click', function () {
-      switchCtLeftTool(b.getAttribute('data-ct-ltool'));
+      var k = b.getAttribute('data-ct-ltool');
+      if (state.viewMode === 'light') {
+        if (k === 'project') { toggleLightProjectTree(); return; }
+        if (k === 'git') {
+          var cb = document.getElementById('commit-backdrop');
+          if (cb) cb.hidden = false;
+          return;
+        }
+      }
+      if (state.viewMode === 'full') projectPane.hidden = false;
+      switchCtLeftTool(k);
     });
+  });
+  var btnExpandFull = document.getElementById('btn-left-expand-full');
+  if (btnExpandFull) btnExpandFull.addEventListener('click', function () {
+    setViewMode('full');
+    if (typeof toast === 'function') toast('已展开全部 6 槽工程工具窗（完整工作台）');
   });
   document.querySelectorAll('[data-ct-jump]').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -4132,12 +4177,8 @@
   var projPill = document.getElementById('btn-project-pill');
   if (projPill) projPill.addEventListener('click', function (e) {
     e.stopPropagation();
-    showDropdown(projPill, [
-      { label: '最近工程' },
-      { text: 'Healthy_life (当前)', run: function () {} },
-      { text: 'HarmonyPay_Kit', run: function () { toast('已切换工程预览：HarmonyPay_Kit'); } },
-      { text: 'SmartHome_Wearable', run: function () { toast('已切换工程预览：SmartHome_Wearable'); } }
-    ]);
+    if (state.viewMode === 'light') { toggleLightProjectTree(); }
+    else { projectPane.hidden = !projectPane.hidden; switchCtLeftTool('project'); }
   });
   var brPill = document.getElementById('btn-branch-pill');
   if (brPill) brPill.addEventListener('click', function (e) {
@@ -4259,6 +4300,7 @@
     if (q41.get('mode') === 'full' && typeof applyMode === 'function') applyMode('full');
     if (q41.get('commit') === '1') { var cm = document.getElementById('commit-backdrop'); if (cm) cm.hidden = false; }
     if (q41.get('file')) state.activeFile = q41.get('file');
+    if (q41.get('ltool') === 'project' && state.viewMode === 'light') { toggleLightProjectTree(); }
   } catch (e41) {}
   syncFileTabs();
   renderEditor();
@@ -4292,6 +4334,10 @@
     if (btnLeftAi && dock) btnLeftAi.addEventListener('click', function () {
       dock.hidden = !dock.hidden;
       btnLeftAi.setAttribute('aria-pressed', dock.hidden ? 'false' : 'true');
+      if (!dock.hidden && state.viewMode === 'light') {
+        projectPane.hidden = true;
+        document.querySelectorAll('[data-ct-ltool="project"]').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+      }
     });
     if (btnMutexUp) btnMutexUp.addEventListener('click', function () { setViewMode('light'); });
 
