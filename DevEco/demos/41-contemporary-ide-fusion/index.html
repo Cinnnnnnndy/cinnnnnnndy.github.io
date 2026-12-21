@@ -3457,6 +3457,158 @@
 .ct-root[data-theme="light"] .ct-s3-nav-item[aria-selected="true"],
 .ct-root[data-theme="light"] .ct-db-insp-tabs button[aria-selected="true"] { font-weight: 500; }
 .ct-root[data-theme="light"] .ct-ed-chip--active { font-weight: 500; }
+
+/* 面性优先 + ZCode 风格渐变流线：静态分格让位于填充，线条仅作焦点装饰 */
+.ct-root {
+  --ct-flow-mid: var(--text-secondary);
+  --ct-flow-highlight: var(--text-primary);
+}
+.ct-os-menubar,
+.ct-titlebar,
+.ct-chat-head,
+.ct-tree-bar,
+.ct-dock-head,
+.ct-pane-head,
+.ct-statusbar,
+.ct-bottom-drawer,
+.ct-right-head,
+.ct-modal__head,
+.ct-modal__foot,
+.ct-s3-nav,
+.ct-rp-sec,
+.ct-flat-row,
+.ct-s3-row,
+.ct-ag-row,
+.ct-chat-review-card,
+.ct-hswitch-row { border-color: transparent; }
+.ct-ai-dock,
+.ct-project-pane,
+.ct-left-strip { border-right-color: transparent; }
+.ct-right-pane,
+.ct-right-stripe { border-left-color: transparent; }
+.ct-right-body .ct-sim-canvas { border-bottom-color: transparent !important; }
+.ct-root .de-button--secondary,
+.ct-root .de-next-action,
+.ct-ed-chip,
+.ct-float-opt,
+.ct-tr-chip,
+.ct-ratio-chip,
+.ct-ctx-chip,
+.ct-pill-btn,
+.ct-run-device {
+  border-color: transparent;
+  background: var(--surface-field);
+  box-shadow: none;
+}
+.ct-root .de-button--secondary:hover,
+.ct-root .de-next-action:hover,
+.ct-ed-chip:hover,
+.ct-float-opt:hover,
+.ct-tr-chip:hover,
+.ct-pill-btn:hover,
+.ct-run-device:hover { border-color: transparent; background: var(--surface-hover); }
+.ct-float-opt--primary,
+.ct-tr-chip[aria-pressed="true"],
+.de-next-actions .de-next-action:first-child { border-color: transparent; background: var(--surface-selected); }
+.ct-chat-ctx-note {
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border-top-color: transparent;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--text-primary) 4%, transparent);
+}
+.ct-ag-row,
+.ct-chat-review-card,
+.ct-hswitch-row { border-bottom-color: transparent; }
+[data-system="pc-mac"] .de-segmented {
+  padding: 2px;
+  gap: 2px;
+  border-color: transparent;
+  border-radius: 6px;
+  background: var(--surface-field);
+}
+[data-system="pc-mac"] .de-segmented__item[aria-selected="true"],
+[data-system="pc-mac"] .de-segmented__item[aria-pressed="true"] {
+  background: var(--surface-selected);
+  box-shadow: none;
+}
+.ct-modal,
+.ct-s3-dialog,
+.ct-settings-pop,
+.ct-editor-float {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--surface-menu), var(--surface-menu)) padding-box,
+    linear-gradient(120deg,
+      color-mix(in srgb, var(--text-secondary) 18%, transparent),
+      color-mix(in srgb, var(--ct-flow-mid) 68%, transparent),
+      color-mix(in srgb, var(--ct-flow-highlight) 58%, transparent),
+      color-mix(in srgb, var(--text-secondary) 18%, transparent)) border-box;
+  background-size: 100% 100%, 220% 220%;
+  animation: ctDialogFlow 12s linear infinite;
+  box-shadow: 0 18px 48px rgb(0 0 0 / 24%);
+}
+.ct-composer-inner { position: relative; }
+.ct-composer-inner .de-composer {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--surface-field), var(--surface-field)) padding-box,
+    linear-gradient(115deg,
+      color-mix(in srgb, var(--text-secondary) 16%, transparent),
+      color-mix(in srgb, var(--ct-flow-mid) 72%, transparent),
+      color-mix(in srgb, var(--ct-flow-highlight) 62%, transparent),
+      color-mix(in srgb, var(--text-secondary) 16%, transparent)) border-box;
+  background-size: 100% 100%, 220% 220%;
+  animation: ctDialogFlow 12s linear infinite;
+  box-shadow: 0 10px 32px rgb(0 0 0 / 12%);
+}
+.ct-chat-head,
+.ct-right-head,
+.ct-modal__head { position: relative; }
+.ct-chat-head::after,
+.ct-right-head::after,
+.ct-modal__head::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  bottom: 0;
+  width: 150px;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--text-secondary), var(--ct-flow-mid), transparent);
+  opacity: .65;
+}
+.ct-composer-inner::before {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: -1px;
+  left: 12%;
+  width: 42%;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--ct-flow-mid), var(--ct-flow-highlight), transparent);
+  animation: ctFlowSlide 7s ease-in-out infinite;
+}
+.ct-root[data-theme="light"] .ct-chat-head::after,
+.ct-root[data-theme="light"] .ct-right-head::after,
+.ct-root[data-theme="light"] .ct-modal__head::after { opacity: .48; }
+@keyframes ctDialogFlow {
+  0% { background-position: 0 0, 0% 50%; }
+  100% { background-position: 0 0, 220% 50%; }
+}
+@keyframes ctFlowSlide {
+  0%, 100% { transform: translateX(-18%); opacity: .25; }
+  50% { transform: translateX(88%); opacity: .85; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ct-modal,
+  .ct-s3-dialog,
+  .ct-settings-pop,
+  .ct-editor-float,
+  .ct-composer-inner .de-composer,
+  .ct-composer-inner::before { animation: none; }
+}
 </style>
 </head>
 <body>
