@@ -357,8 +357,8 @@ window.DEVECO_CATALOG = {
             { label: '五方向色阶与 9 视角规范', href: 'design-system/references/layout-responsive-rules.html' },
           ],
           tags: ['8.0', 'Immerse·浸屿', '多Agent调度', '轨迹预览', '插件市场', 'Zenith·极序'],
-          note: '默认打开「Immerse · 浸屿」。涵盖多机器 Worktree 并发树、全局调度台、交互式轨迹预览与插件市场（支持本地自定义插件脚手架与热重载）',
-          thumb: { type: 'image', src: 'site/thumbs/39-next-ide-task-island.jpg?v=20261221j' },
+          note: '默认打开「Immerse · 浸屿」（ZCode 全幅右卡壳层：无顶部通栏、账号与设置下沉左下角）。涵盖多机器 Worktree 并发树、全局调度台、交互式轨迹预览与插件市场',
+          thumb: { type: 'image', src: 'site/thumbs/39-next-ide-task-island.jpg?v=20261221k' },
         },
         {
           title: 'DevEco 8.0 当代版（Win / Mac · NewUI 平滑融合）',
