@@ -8686,6 +8686,92 @@ button.de-tree__row {
 }
 .ct-quota-fill--glm { width: 42%; height: 100%; background: #3574f0; border-radius: 999px; }
 .ct-quota-fill--ds { width: 68%; height: 100%; background: #e59835; border-radius: 999px; }
+
+/* === CT80_TRACE_PREVIEW_CSS === */
+.ct-tr-wrap { display: flex; flex-direction: column; gap: 7px; }
+.ct-tr-toolbar { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.ct-tr-chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  height: 22px; padding: 0 7px; border-radius: 4px;
+  border: 1px solid var(--border-default, var(--line));
+  background: transparent; color: var(--text-secondary);
+  font-family: inherit; font-size: 11px; cursor: pointer;
+}
+.ct-tr-chip:hover { background: var(--surface-hover, rgba(127,127,127,0.12)); color: var(--text-primary); }
+.ct-tr-chip[aria-pressed="true"] {
+  border-color: var(--color-info, #3574f0);
+  background: color-mix(in srgb, var(--color-info, #3574f0) 15%, transparent);
+  color: var(--text-primary); font-weight: 600;
+}
+.ct-tr-search {
+  margin-left: auto; width: 170px; height: 22px; padding: 0 7px;
+  border-radius: 4px; border: 1px solid var(--border-default, var(--line));
+  background: var(--surface-editor, var(--surface-base));
+  color: var(--text-primary); font-family: inherit; font-size: 11px; outline: none;
+}
+.ct-tr-lanes {
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 6px 8px; border-radius: 5px;
+  background: color-mix(in srgb, var(--text-primary) 5%, transparent);
+}
+.ct-tr-lane { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 7px; align-items: center; }
+.ct-tr-lane__label { font-size: 10px; color: var(--text-tertiary); text-align: right; }
+.ct-tr-lane__track {
+  display: flex; gap: 2px; height: 7px; border-radius: 2px; overflow: hidden;
+  background: color-mix(in srgb, var(--text-primary) 8%, transparent);
+}
+.ct-tr-seg { height: 100%; min-width: 6px; border: 0; padding: 0; border-radius: 2px; cursor: pointer; }
+.ct-tr-seg:hover { opacity: 0.82; }
+.ct-tr-seg--system { background: #7b818f; }
+.ct-tr-seg--user { background: #4f7cff; }
+.ct-tr-seg--context { background: #3aa76d; }
+.ct-tr-seg--model { background: #7c5dfa; }
+.ct-tr-seg--tool { background: #16a3a4; }
+.ct-tr-seg--sub { background: #e09124; }
+.ct-tr-list { display: flex; flex-direction: column; }
+.ct-tr-turn-sep {
+  display: flex; align-items: center; gap: 6px; margin: 4px 0 2px;
+  font-size: 9.5px; font-weight: 600; color: var(--text-tertiary);
+}
+.ct-tr-turn-sep::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.ct-tr-turn-tag { padding: 0 5px; border-radius: 3px; background: color-mix(in srgb, var(--text-primary) 8%, transparent); }
+.ct-tr-row { border-bottom: 1px solid var(--line); }
+.ct-tr-row:last-child { border-bottom: 0; }
+.ct-tr-row.is-flash { background: color-mix(in srgb, var(--color-info, #3574f0) 18%, transparent); }
+.ct-tr-row__head {
+  display: flex; align-items: center; gap: 6px; width: 100%; min-height: 25px;
+  padding: 2px 4px; border: 0; background: transparent;
+  color: var(--text-primary); font-family: inherit; font-size: 11px; text-align: left; cursor: pointer;
+}
+.ct-tr-row__head:hover { background: var(--surface-hover, rgba(127,127,127,0.08)); }
+.ct-tr-badge {
+  flex: none; min-width: 36px; text-align: center; padding: 1px 4px;
+  border-radius: 3px; font-size: 9.5px; font-weight: 600;
+}
+.ct-tr-badge--system { background: rgba(123,129,143,0.2); color: #b8becb; }
+.ct-tr-badge--user { background: rgba(79,124,255,0.2); color: #8fb0ff; }
+.ct-tr-badge--context { background: rgba(58,167,109,0.2); color: #67d397; }
+.ct-tr-badge--model { background: rgba(124,93,250,0.2); color: #b8a6ff; }
+.ct-tr-badge--tool { background: rgba(22,163,164,0.2); color: #5eead4; }
+.ct-tr-badge--sub { background: rgba(224,145,36,0.2); color: #fbbf24; }
+[data-theme="light"] .ct-tr-badge--system { color: #525866; }
+[data-theme="light"] .ct-tr-badge--user { color: #2b59d9; }
+[data-theme="light"] .ct-tr-badge--context { color: #1f7a4a; }
+[data-theme="light"] .ct-tr-badge--model { color: #5b3fd6; }
+[data-theme="light"] .ct-tr-badge--tool { color: #0e7475; }
+[data-theme="light"] .ct-tr-badge--sub { color: #a96309; }
+.ct-tr-summary {
+  flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px;
+}
+.ct-tr-dur { flex: none; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.5px; color: var(--text-tertiary); }
+.ct-tr-payload {
+  margin: 0 4px 6px 46px; padding: 6px 8px; border-radius: 4px;
+  background: color-mix(in srgb, var(--text-primary) 6%, transparent);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px;
+  line-height: 1.45; color: var(--text-secondary); white-space: pre-wrap; word-break: break-word;
+}
+.ct-tr-payload[hidden] { display: none !important; }
 .ct-chat-canvas .de-file-link {
   border: 1px solid var(--border-banner-info);
   border-radius: 4px;
@@ -9588,6 +9674,7 @@ button.de-tree__row {
               <button type="button" class="ct-ed-chip ct-ed-chip--active" data-drawer-tab="hilog">HiLog</button>
               <button type="button" class="ct-ed-chip" data-drawer-tab="term">Terminal</button>
               <button type="button" class="ct-ed-chip" data-drawer-tab="lldb">C++ 断点</button>
+              <button type="button" class="ct-ed-chip" data-drawer-tab="trace">轨迹预览</button>
             </div>
             <div style="display:flex;align-items:center;gap:6px">
               <button type="button" class="de-button de-button--primary de-button--s" id="btn-diag-bundle">导出诊断包</button>
@@ -10644,6 +10731,10 @@ button.de-tree__row {
     extraHosts: [],
     collapsedHosts: {},
     ctSpawnSeq: 1,
+    traceDur: true,
+    traceLvls: { turn: true, call: true, sub: true },
+    traceQ: '',
+    traceExpanded: {},
     diffAccepted: { cart: false, perm: false },
     breakpoints: { 'audio_render.cpp:18': true, 'CartFooter.ets:31': true },
     commitDiffFile: 'module.json5',
@@ -11343,6 +11434,84 @@ button.de-tree__row {
         setViewMode('full');
         pushAiContext('已从 LLDB 注入当前帧快照：audio_render.cpp:118，bufPtr = 0x0000 (null)，建议在访问 length 前补充空指针守卫。');
       });
+    } else if (state.activeDrawer === 'trace') {
+      var trEvents = [
+        { id: 'c1', turn: 1, lane: 'input', lvl: 'turn', type: 'system', badge: '系统', ms: 60, summary: '初始系统提示词 · DevEco API 22 规范守卫', payload: 'role: system\nrules: [".deveco/SPEC.md", "ArkTS V2", "API 22 Version Lock"]' },
+        { id: 'c2', turn: 1, lane: 'input', lvl: 'turn', type: 'user', badge: '用户', ms: 40, summary: '修复 Mate X6 展开态底部去结算按钮被手势条遮挡 12vp 的问题', payload: 'turn: 1, step: 1\nattachments: ["@CartFooter.ets:31"]' },
+        { id: 'c3', turn: 1, lane: 'input', lvl: 'turn', type: 'context', badge: '上下文', ms: 180, summary: '<system-reminder> cwd: "~/DevEcoProjects/Healthy_life" · branch: feat/cart-checkout', payload: 'policy: workspace-write\nsdk: 6.1.0(22)\ndevices: ["Mate 70 Pro", "Mate X6", "Mate XT"]' },
+        { id: 'c4', turn: 1, lane: 'input', lvl: 'turn', type: 'context', badge: '上下文', ms: 140, summary: '<available_skills> arkts-v2-migrate, safe-area-guard, agc-precheck', payload: 'skills_loaded:\n- arkts-v2-migrate\n- safe-area-guard\n- agc-precheck' },
+        { id: 'c5', turn: 1, lane: 'model', lvl: 'call', type: 'model', badge: '模型', ms: 1420, summary: 'Deep Thinking · 定位 CartFooter.ets:31 硬编码 paddingBottom: 8', payload: 'model: glm-5.1\ntokens: { input: 3420, reasoning: 618, output: 284 }' },
+        { id: 'c6', turn: 1, lane: 'tool', lvl: 'call', type: 'tool', badge: '工具', ms: 120, summary: 'read_file CartFooter.ets (35 行) & scan module.json5', payload: 'status: ok (120ms)\nconflict: 折叠展开态底栏遮挡 12vp' },
+        { id: 'c7', turn: 2, lane: 'tool', lvl: 'call', type: 'tool', badge: '工具', ms: 1860, summary: 'hvigor assembleHap · 增量构建通过 (workers: 4)', payload: 'BUILD SUCCESSFUL in 1.86s · 0 warnings' },
+        { id: 'c8', turn: 2, lane: 'tool', lvl: 'sub', type: 'sub', badge: '子调用', ms: 1280, summary: 'Verify-Runner (wt/verify-3form) · 直板 Pass / 折叠 12vp 遮挡', payload: 'Mate 70 Pro: PASS\nMate X6 (MD): FAIL 12vp\nMate XT (LG): RUNNING 72%' }
+      ];
+      var q = (state.traceQ || '').trim().toLowerCase();
+      var vis = trEvents.filter(function (ev) {
+        if (!state.traceLvls[ev.lvl]) return false;
+        if (q && (ev.summary + ' ' + ev.payload + ' ' + ev.badge).toLowerCase().indexOf(q) === -1) return false;
+        return true;
+      });
+      var fmtMs = function (ms) { return ms >= 1000 ? (ms / 1000).toFixed(2) + 's' : ms + 'ms'; };
+      var lanesHtml = [['input', '输入'], ['model', '模型'], ['tool', '工具']].map(function (ln) {
+        var segs = vis.filter(function (e) { return e.lane === ln[0]; }).map(function (e) {
+          var w = state.traceDur ? Math.max(4, e.ms) : 1;
+          return '<button type="button" class="ct-tr-seg ct-tr-seg--' + e.type + '" style="flex:' + w + ' 0 6px" data-ct-tr-jump="' + e.id + '" title="' + escHtml(e.badge + ' · ' + e.summary + ' (' + fmtMs(e.ms) + ')') + '"></button>';
+        }).join('');
+        return '<div class="ct-tr-lane"><span class="ct-tr-lane__label">' + ln[1] + '</span><div class="ct-tr-lane__track">' + segs + '</div></div>';
+      }).join('');
+      var lastT = 0;
+      var listHtml = vis.length ? vis.map(function (e) {
+        var sep = e.turn !== lastT ? (lastT = e.turn, '<div class="ct-tr-turn-sep"><span class="ct-tr-turn-tag">第 ' + e.turn + ' 轮</span></div>') : '';
+        var open = !!state.traceExpanded[e.id];
+        return sep + '<div class="ct-tr-row" id="ct-tr-row-' + e.id + '">' +
+          '<button type="button" class="ct-tr-row__head" data-ct-tr-toggle="' + e.id + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
+            '<span class="ct-tr-badge ct-tr-badge--' + e.type + '">' + escHtml(e.badge) + '</span>' +
+            '<span class="ct-tr-summary">' + escHtml(e.summary) + '</span>' +
+            (state.traceDur ? '<span class="ct-tr-dur">' + fmtMs(e.ms) + '</span>' : '') +
+          '</button>' +
+          '<pre class="ct-tr-payload"' + (open ? '' : ' hidden') + '>' + escHtml(e.payload) + '</pre>' +
+        '</div>';
+      }).join('') : '<div style="padding:14px;text-align:center;font-size:11px;color:var(--text-tertiary)">暂无匹配轨迹</div>';
+
+      drawerBody.innerHTML = '<div class="ct-tr-wrap">' +
+        '<div class="ct-tr-toolbar">' +
+          '<button type="button" class="ct-tr-chip" id="ct-tr-dur-btn" aria-pressed="' + (state.traceDur ? 'true' : 'false') + '">时长</button>' +
+          '<button type="button" class="ct-tr-chip" data-ct-tr-lvl="turn" aria-pressed="' + (state.traceLvls.turn ? 'true' : 'false') + '">轮次</button>' +
+          '<button type="button" class="ct-tr-chip" data-ct-tr-lvl="call" aria-pressed="' + (state.traceLvls.call ? 'true' : 'false') + '">调用</button>' +
+          '<button type="button" class="ct-tr-chip" data-ct-tr-lvl="sub" aria-pressed="' + (state.traceLvls.sub ? 'true' : 'false') + '">子调用</button>' +
+          '<input type="search" class="ct-tr-search" id="ct-tr-search" value="' + escHtml(state.traceQ || '') + '" placeholder="搜索轨迹..." aria-label="搜索轨迹">' +
+        '</div>' +
+        '<div class="ct-tr-lanes">' + lanesHtml + '</div>' +
+        '<div class="ct-tr-list">' + listHtml + '</div>' +
+      '</div>';
+
+      var dBtn = document.getElementById('ct-tr-dur-btn');
+      if (dBtn) dBtn.addEventListener('click', function () { state.traceDur = !state.traceDur; renderDrawer(); });
+      drawerBody.querySelectorAll('[data-ct-tr-lvl]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var k = b.getAttribute('data-ct-tr-lvl');
+          state.traceLvls[k] = !state.traceLvls[k];
+          renderDrawer();
+        });
+      });
+      var sq = document.getElementById('ct-tr-search');
+      if (sq) sq.addEventListener('input', function () { state.traceQ = sq.value; renderDrawer(); var ns = document.getElementById('ct-tr-search'); if (ns) { ns.focus(); ns.setSelectionRange(ns.value.length, ns.value.length); } });
+      drawerBody.querySelectorAll('[data-ct-tr-jump]').forEach(function (seg) {
+        seg.addEventListener('click', function () {
+          var id = seg.getAttribute('data-ct-tr-jump');
+          state.traceExpanded[id] = true;
+          renderDrawer();
+          var row = document.getElementById('ct-tr-row-' + id);
+          if (row) { row.scrollIntoView({ block: 'nearest' }); row.classList.add('is-flash'); setTimeout(function () { row.classList.remove('is-flash'); }, 1100); }
+        });
+      });
+      drawerBody.querySelectorAll('[data-ct-tr-toggle]').forEach(function (hd) {
+        hd.addEventListener('click', function () {
+          var id = hd.getAttribute('data-ct-tr-toggle');
+          state.traceExpanded[id] = !state.traceExpanded[id];
+          renderDrawer();
+        });
+      });
     }
   }
 
@@ -11572,7 +11741,7 @@ button.de-tree__row {
             } else if (a.state === 'working') {
               acts = (a.id === 'ag-perf'
                 ? '<button type="button" class="ct-ed-chip" data-ag-act="perf" data-ag-id="' + escHtml(a.id) + '">构建与性能</button>'
-                : '<button type="button" class="ct-ed-chip" data-ag-act="verify" data-ag-id="' + escHtml(a.id) + '">多设备验证</button>') +
+                : '<button type="button" class="ct-ed-chip" data-ag-act="verify" data-ag-id="' + escHtml(a.id) + '">多设备验证</button><button type="button" class="ct-ed-chip" data-ag-act="trace" data-ag-id="' + escHtml(a.id) + '">轨迹</button>') +
                 '<button type="button" class="ct-ed-chip" data-ag-act="toggle" data-ag-id="' + escHtml(a.id) + '">暂停</button>';
             } else if (a.state === 'paused') {
               acts = '<button type="button" class="ct-ed-chip" data-ag-act="toggle" data-ag-id="' + escHtml(a.id) + '">恢复</button>';
@@ -11699,6 +11868,7 @@ button.de-tree__row {
         '<span class="ct-chat-head__title">' + escHtml(sess.title) + '</span>' +
         '<div style="display:inline-flex;align-items:center;gap:6px;flex:none">' +
           '<span class="de-tag de-tag--success" style="font-size:10px">API 22</span>' +
+          '<button type="button" class="ct-ed-chip" data-chat-act="open-trace">轨迹</button>' +
           '<button type="button" class="ct-ed-chip" data-chat-act="open-code">查看代码</button>' +
         '</div>' +
       '</div>' +
@@ -13078,6 +13248,9 @@ button.de-tree__row {
           } else if (aa === 'verify') {
             state.activeRight = 'verify'; renderRight();
             toast('已展开右侧多设备验证');
+          } else if (aa === 'trace') {
+            state.activeDrawer = 'trace'; renderDrawer();
+            toast('已展开轨迹预览');
           } else if (aa === 'perf') {
             state.activeDrawer = 'build'; renderDrawer();
             state.activeRight = 'perf'; renderRight();
@@ -13112,6 +13285,8 @@ button.de-tree__row {
           state.activeFile = 'CartFooter.ets'; state.editorView = 'diff'; state.activeCenter = 'code'; syncCenterView(); renderEditor();
         } else if (k === 'open-lldb') {
           state.activeDrawer = 'lldb'; renderDrawer();
+        } else if (k === 'open-trace') {
+          state.activeDrawer = 'trace'; renderDrawer();
         } else if (k === 'open-perf') {
           state.activeRight = 'perf'; renderRight();
         } else if (k === 'open-verify') {

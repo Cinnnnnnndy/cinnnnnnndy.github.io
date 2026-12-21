@@ -13519,6 +13519,214 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
 }
 .nx-quota-fill--glm { width: 42%; background: #315efb; }
 .nx-quota-fill--claude { width: 59%; background: #d97706; }
+
+/* === NX80_TRACE_PREVIEW_CSS === */
+.nx-tr-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 12px 14px;
+}
+.nx-tr-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.nx-tr-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 0;
+  background: color-mix(in srgb, var(--text-primary) 5%, transparent);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.nx-tr-chip:hover {
+  background: color-mix(in srgb, var(--text-primary) 9%, transparent);
+  color: var(--text-primary);
+}
+.nx-tr-chip[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--color-brand, #315efb) 14%, transparent);
+  color: var(--color-brand, #315efb);
+  font-weight: 600;
+}
+.nx-tr-search {
+  margin-left: auto;
+  min-width: 110px;
+  flex: 1 1 120px;
+  max-width: 210px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 0;
+  background: color-mix(in srgb, var(--text-primary) 5.5%, transparent);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 11px;
+  outline: none;
+}
+#ide-root[data-theme="dark"] .nx-tr-search { background: rgba(255,255,255,0.06); }
+.nx-tr-lanes {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--text-primary) 3%, transparent);
+}
+.nx-tr-lane {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+}
+.nx-tr-lane__label {
+  font-size: 10.5px;
+  color: var(--text-tertiary);
+  text-align: right;
+  white-space: nowrap;
+}
+.nx-tr-lane__track {
+  display: flex;
+  gap: 2px;
+  height: 8px;
+  width: 100%;
+  border-radius: 3px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--text-primary) 6%, transparent);
+}
+.nx-tr-seg {
+  height: 100%;
+  min-width: 6px;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: opacity .12s ease, transform .12s ease;
+}
+.nx-tr-seg:hover { opacity: 0.82; transform: scaleY(1.25); }
+.nx-tr-seg--system { background: #7b818f; }
+.nx-tr-seg--user { background: #4f7cff; }
+.nx-tr-seg--context { background: #3aa76d; }
+.nx-tr-seg--model { background: #7c5dfa; }
+.nx-tr-seg--tool { background: #16a3a4; }
+.nx-tr-seg--sub { background: #e09124; }
+.nx-tr-seg--empty { background: transparent; pointer-events: none; }
+.nx-tr-list {
+  display: flex;
+  flex-direction: column;
+}
+.nx-tr-turn-sep {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 3px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+}
+.nx-tr-turn-sep::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: color-mix(in srgb, var(--text-primary) 8%, transparent);
+}
+.nx-tr-turn-tag {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--text-primary) 6%, transparent);
+}
+.nx-tr-row {
+  border-bottom: 1px solid color-mix(in srgb, var(--text-primary) 6%, transparent);
+  border-radius: 6px;
+  transition: background .12s ease;
+}
+.nx-tr-row:last-child { border-bottom: 0; }
+.nx-tr-row.is-flash {
+  background: color-mix(in srgb, var(--color-brand, #315efb) 14%, transparent) !important;
+}
+.nx-tr-row__head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  min-height: 29px;
+  padding: 4px 6px;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 11.5px;
+  text-align: left;
+  cursor: pointer;
+}
+.nx-tr-row__head:hover { background: color-mix(in srgb, var(--text-primary) 4%, transparent); border-radius: 6px; }
+.nx-tr-badge {
+  flex: none;
+  min-width: 38px;
+  text-align: center;
+  padding: 1.5px 5px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.nx-tr-badge--system { background: rgba(123,129,143,0.16); color: #525866; }
+.nx-tr-badge--user { background: rgba(79,124,255,0.15); color: #2b59d9; }
+.nx-tr-badge--context { background: rgba(58,167,109,0.15); color: #1f7a4a; }
+.nx-tr-badge--model { background: rgba(124,93,250,0.15); color: #5b3fd6; }
+.nx-tr-badge--tool { background: rgba(22,163,164,0.15); color: #0e7475; }
+.nx-tr-badge--sub { background: rgba(224,145,36,0.16); color: #a96309; }
+#ide-root[data-theme="dark"] .nx-tr-badge--system { color: #b8becb; }
+#ide-root[data-theme="dark"] .nx-tr-badge--user { color: #8fb0ff; }
+#ide-root[data-theme="dark"] .nx-tr-badge--context { color: #67d397; }
+#ide-root[data-theme="dark"] .nx-tr-badge--model { color: #b8a6ff; }
+#ide-root[data-theme="dark"] .nx-tr-badge--tool { color: #5eead4; }
+#ide-root[data-theme="dark"] .nx-tr-badge--sub { color: #fbbf24; }
+.nx-tr-summary {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  color: var(--text-primary);
+}
+.nx-tr-dur {
+  flex: none;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+.nx-tr-payload {
+  margin: 0 6px 8px 51px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--text-primary) 4.5%, transparent);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.nx-tr-payload[hidden] { display: none !important; }
+.nx-tr-empty {
+  padding: 24px 8px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
 #ide-root .nx-subpage__body .nx-harness-card,
 #ide-root .nx-subpage__body .nx-auto-row {
   border: 0 !important;
@@ -14452,6 +14660,10 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
             </button>
             <div class="nx-rtab-menu__sep"></div>
             <div class="nx-rtab-menu__group">分析与诊断</div>
+            <button type="button" class="nx-rtab-menu__item" role="menuitem" data-rtab-add="pane-subagent">
+              <svg class="de-svg-icon de-svg-icon--s" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="width:14px;height:14px"><circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.3"/><path d="M8 5v3.2l2.1 1.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+              <span>轨迹预览 Trace</span>
+            </button>
             <button type="button" class="nx-rtab-menu__item" role="menuitem" data-rtab-add="pane-perf">
               <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-file"/></svg>
               <span>性能泳道</span>
@@ -14938,33 +15150,32 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
         </div>
       </div>
 
-      <!-- Agent：Subagent 轨迹 / 文件产物 / 终端 / 日志 -->
+      <!-- Agent：轨迹预览 Trace / Subagent 执行链 -->
       <div class="nx-pane" id="pane-subagent">
         <div class="nx-pane__bar nx-sa-bar">
           <span class="de-subagent-avatar de-subagent-avatar--s"><svg aria-hidden="true"><use id="subagent-avatar-use" href="#sa-grad-6"/></svg></span>
-          <span id="subagent-panel-name">Verify-Runner · 三形态并行</span>
+          <span id="subagent-panel-name">轨迹预览 · Verify-Runner</span>
           <span class="de-tag de-tag--brand" id="subagent-panel-status">执行中</span>
           <button type="button" class="nx-stop-btn" id="btn-exec-stop" title="停止任务"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-stop"/></svg><span>停止</span></button>
         </div>
-        <div class="nx-pane__body" id="exec-sub-trace">
-          <p class="nx-sub-hint" id="subagent-panel-intro">正在比对 HarmonyOS API 22 安全区避让策略与三形态设备布局基线：</p>
-          <div class="nx-timeline">
-            <details class="nx-tl-step" open>
-              <summary>正在搜索… 代码库 · 已扫描 120 个文件</summary>
-              <div class="nx-tl-detail"><span>entry/src/main/ets/components/CartFooter.ets</span><span>entry/src/main/ets/entryability/EntryAbility.ets</span><span>entry/src/main/ets/pages/CheckoutOrderPage.ets</span><span>hvigorfile.ts · 依赖图与并行构建配置</span></div>
-            </details>
-            <details class="nx-tl-step">
-              <summary>已完成 检索 HarmonyOS 安全区避让规范 · 找到 12 个结果</summary>
-              <div class="nx-tl-detail"><span>expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM]) 已校验</span></div>
-            </details>
-            <details class="nx-tl-step">
-              <summary>已完成 Device Box 三形态后台跑测 · 2 Pass / 1 Fail</summary>
-              <div class="nx-tl-detail"><span>Mate X6 展开态底部按钮遮挡 12vp（已附现场快照）</span></div>
-            </details>
-          </div>
-          <div class="nx-tl-actions">
-            <button type="button" class="de-button de-button--primary de-button--s" id="btn-subagent-to-inspector">直达遮挡现场 Inspector</button>
-            <button type="button" class="de-button de-button--secondary de-button--s" id="btn-subagent-to-verify">打开完整并行报告</button>
+        <div class="nx-pane__body" id="exec-sub-trace" style="padding:0">
+          <div class="nx-tr-wrap" id="nx-trace-root">
+            <div class="nx-tr-toolbar">
+              <button type="button" class="nx-tr-chip" id="nx-tr-dur-toggle" aria-pressed="true" title="按耗时比例显示分段宽度与时长">
+                <svg viewBox="0 0 14 14" width="11" height="11" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.3"/><path d="M7 4.2v3l1.9 1.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+                <span>时长</span>
+              </button>
+              <button type="button" class="nx-tr-chip" data-nx-tr-lvl="turn" aria-pressed="true">轮次</button>
+              <button type="button" class="nx-tr-chip" data-nx-tr-lvl="call" aria-pressed="true">调用</button>
+              <button type="button" class="nx-tr-chip" data-nx-tr-lvl="sub" aria-pressed="true">子调用</button>
+              <input type="search" class="nx-tr-search" id="nx-tr-search" placeholder="搜索轨迹..." aria-label="搜索轨迹">
+            </div>
+            <div class="nx-tr-lanes" id="nx-tr-lanes" aria-label="输入、模型与工具分段概览"></div>
+            <div class="nx-tr-list" id="nx-tr-list" aria-live="polite"></div>
+            <div class="nx-tl-actions" style="margin-top:4px">
+              <button type="button" class="de-button de-button--primary de-button--s" id="btn-subagent-to-inspector">直达遮挡现场 Inspector</button>
+              <button type="button" class="de-button de-button--secondary de-button--s" id="btn-subagent-to-verify">打开完整并行报告</button>
+            </div>
           </div>
         </div>
       </div>
@@ -21343,6 +21554,7 @@ cindy@deveco Healthy_life % </pre>
       'pane-artifacts': { label: '产物与报告', icon: 'hm-ic-ide-file', kbd: '⌘3', pinned: true },
       'pane-terminal': { label: '终端', icon: 'hm-工具栏-ic-ide-terminal', kbd: '⌘4', pinned: true },
       'pane-logs': { label: 'HiLog 日志', icon: 'hm-工具栏-ic-ide-log' },
+      'pane-subagent': { label: '轨迹预览', icon: 'hm-ic-ide-file' },
       'pane-perf': { label: '性能泳道', icon: 'hm-ic-ide-file' },
       'pane-verify': { label: '多设备验证', icon: 'hm-工具栏-inspector' },
       'pane-problems': { label: 'Problems', icon: 'hm-工具栏-ic-ide-syntax-alarm' },
@@ -21586,7 +21798,142 @@ cindy@deveco Healthy_life % </pre>
       if (q20.get('agents') === '1' && typeof window.nxOpenAgentsPage === 'function') {
         window.nxOpenAgentsPage();
       }
+      if (q20.get('trace') === '1') {
+        if (typeof loadSession === 'function') loadSession('s1');
+        if (typeof setRightVisible === 'function') setRightVisible(true, 'pane-subagent');
+        else if (typeof switchRightTab === 'function') switchRightTab('pane-subagent');
+      }
     } catch (e20) {}
+  })();
+
+  /* === NX80_TRACE_PREVIEW_JS === */
+  (function initNxTracePreview() {
+    var lanesEl = document.getElementById('nx-tr-lanes');
+    var listEl = document.getElementById('nx-tr-list');
+    var durBtn = document.getElementById('nx-tr-dur-toggle');
+    var searchEl = document.getElementById('nx-tr-search');
+    var rootEl = document.getElementById('nx-trace-root');
+    if (!lanesEl || !listEl || !rootEl) return;
+
+    var events = [
+      { id: 't1', turn: 1, lane: 'input', lvl: 'turn', type: 'system', badge: '系统', ms: 60, summary: '初始系统提示词 · DevEco API 22 规范守卫', payload: 'role: system\nrules: [".deveco/SPEC.md", "ArkTS V2", "API 22 Version Lock"]\nmode: workspace-write' },
+      { id: 't2', turn: 1, lane: 'input', lvl: 'turn', type: 'user', badge: '用户', ms: 40, summary: '重构购物车结算栏，并保证直板和折叠屏展开态底部不被遮挡', payload: 'turn: 1, step: 1\nattachments: ["@CartFooter.ets:L28", "@Button#CheckoutBtn"]' },
+      { id: 't3', turn: 1, lane: 'input', lvl: 'turn', type: 'context', badge: '上下文', ms: 180, summary: '<system-reminder> cwd: "~/DevEcoProjects/Healthy_life" · policy: workspace-write', payload: 'workspace: ~/DevEcoProjects/Healthy_life\nbranch: feat/cart-checkout\nfile_policy: workspace-write\nsandbox: harmony-api22-local' },
+      { id: 't4', turn: 1, lane: 'input', lvl: 'turn', type: 'context', badge: '上下文', ms: 150, summary: '<available_skills> hdesign-2.0, arkts-v2-migrate, safe-area-guard, hvigor-prof', payload: 'skills_loaded:\n- hdesign-2.0 (避让规范与组件约束)\n- arkts-v2-migrate (@ObservedV2 检查)\n- safe-area-guard (SM/MD/LG 安全区校验)\n- hvigor-prof (4 轨构建画像)' },
+      { id: 't5', turn: 1, lane: 'input', lvl: 'turn', type: 'context', ms: 90, summary: 'Time sampled turn 1, step 1: 2026-12-21T16:42:17+08:00 [Asia/Shanghai]', payload: 'timezone: Asia/Shanghai\ndevice_pool: ["Mate 70 Pro", "Mate X6 展开态", "Mate XT"]' },
+      { id: 't6', turn: 1, lane: 'model', lvl: 'call', type: 'model', badge: '模型', ms: 1420, summary: 'Deep Thinking · 已读取 HDesign 2.0 避让规范，定位底栏硬编码 paddingBottom', payload: 'model: glm-5.1\ntokens: { input: 3420, reasoning: 618, output: 284 }\nconclusion: CartFooter.ets:28 缺失 expandSafeArea([SYSTEM], [BOTTOM])' },
+      { id: 't7', turn: 1, lane: 'tool', lvl: 'call', type: 'tool', badge: '工具', ms: 120, summary: 'read_file entry/src/main/ets/components/CartFooter.ets (L1-L48)', payload: 'tool: read_file\nstatus: ok (120ms)\nfindings: line 28 padding({ bottom: 8 }) 触发折叠屏 12vp 手势条冲突' },
+      { id: 't8', turn: 2, lane: 'tool', lvl: 'call', type: 'tool', badge: '工具', ms: 240, summary: 'edit_file CartFooter.ets:28 · 注入 expandSafeArea 并保留点击热区', payload: 'diff:\n- .padding({ left: 16, right: 16, bottom: 8 })\n+ .padding({ left: 16, right: 16 })\n+ .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])' },
+      { id: 't9', turn: 2, lane: 'tool', lvl: 'call', type: 'tool', badge: '工具', ms: 1860, summary: 'hvigor assembleHap · 增量构建成功 (workers: 4)', payload: 'cmd: hvigorw assembleHap --parallel\noutput: BUILD SUCCESSFUL in 1.86s\nwarnings: 0' },
+      { id: 't10', turn: 2, lane: 'tool', lvl: 'sub', type: 'sub', badge: '子调用', ms: 1280, summary: 'Verify-Runner (wt/verify-3form) · 直板 Pass / 折叠 12vp 遮挡待复验', payload: 'subagent: Verify-Runner\nworktree: wt/verify-3form\ndevices:\n- Mate 70 Pro (SM): PASS\n- Mate X6 展开 (MD): FAIL (遮挡 12vp)\n- Mate XT (LG): RUNNING (72%)' }
+    ];
+
+    var showDur = true;
+    var activeLvls = { turn: true, call: true, sub: true };
+    var searchQ = '';
+    var expanded = {};
+
+    function esc(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function fmtMs(ms) {
+      return ms >= 1000 ? (ms / 1000).toFixed(2) + 's' : ms + 'ms';
+    }
+
+    function visibleEvents() {
+      var q = searchQ.trim().toLowerCase();
+      return events.filter(function(ev) {
+        if (!activeLvls[ev.lvl]) return false;
+        if (q && (ev.summary + ' ' + ev.payload + ' ' + ev.badge).toLowerCase().indexOf(q) === -1) return false;
+        return true;
+      });
+    }
+
+    function render() {
+      var vis = visibleEvents();
+      var lanes = [
+        { key: 'input', label: '输入' },
+        { key: 'model', label: '模型' },
+        { key: 'tool', label: '工具' }
+      ];
+      lanesEl.innerHTML = lanes.map(function(l) {
+        var items = vis.filter(function(e) { return e.lane === l.key; });
+        var segs = items.map(function(e) {
+          var w = showDur ? Math.max(4, e.ms) : 1;
+          return '<button type="button" class="nx-tr-seg nx-tr-seg--' + e.type + '" style="flex:' + w + ' 0 6px" data-tr-jump="' + e.id + '" title="' + esc(e.badge + ' · ' + e.summary + ' (' + fmtMs(e.ms) + ')') + '"></button>';
+        }).join('');
+        return '<div class="nx-tr-lane"><span class="nx-tr-lane__label">' + l.label + '</span><div class="nx-tr-lane__track">' + (segs || '<span class="nx-tr-seg nx-tr-seg--empty" style="flex:1"></span>') + '</div></div>';
+      }).join('');
+
+      if (!vis.length) {
+        listEl.innerHTML = '<div class="nx-tr-empty">当前筛选条件下暂无轨迹事件</div>';
+        return;
+      }
+
+      var lastTurn = 0;
+      listEl.innerHTML = vis.map(function(e) {
+        var sep = '';
+        if (e.turn !== lastTurn) {
+          lastTurn = e.turn;
+          sep = '<div class="nx-tr-turn-sep"><span class="nx-tr-turn-tag">第 ' + e.turn + ' 轮</span></div>';
+        }
+        var open = !!expanded[e.id];
+        return sep +
+          '<div class="nx-tr-row" id="nx-tr-row-' + e.id + '">' +
+            '<button type="button" class="nx-tr-row__head" data-tr-toggle="' + e.id + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
+              '<span class="nx-tr-badge nx-tr-badge--' + e.type + '">' + esc(e.badge) + '</span>' +
+              '<span class="nx-tr-summary">' + esc(e.summary) + '</span>' +
+              (showDur ? '<span class="nx-tr-dur">' + fmtMs(e.ms) + '</span>' : '') +
+            '</button>' +
+            '<pre class="nx-tr-payload"' + (open ? '' : ' hidden') + '>' + esc(e.payload) + '</pre>' +
+          '</div>';
+      }).join('');
+    }
+
+    if (durBtn) {
+      durBtn.addEventListener('click', function() {
+        showDur = !showDur;
+        durBtn.setAttribute('aria-pressed', showDur ? 'true' : 'false');
+        render();
+      });
+    }
+    rootEl.querySelectorAll('[data-nx-tr-lvl]').forEach(function(b) {
+      b.addEventListener('click', function() {
+        var k = b.getAttribute('data-nx-tr-lvl');
+        activeLvls[k] = !activeLvls[k];
+        b.setAttribute('aria-pressed', activeLvls[k] ? 'true' : 'false');
+        render();
+      });
+    });
+    if (searchEl) {
+      searchEl.addEventListener('input', function() {
+        searchQ = searchEl.value || '';
+        render();
+      });
+    }
+    lanesEl.addEventListener('click', function(e) {
+      var seg = e.target.closest('[data-tr-jump]');
+      if (!seg) return;
+      var id = seg.getAttribute('data-tr-jump');
+      expanded[id] = true;
+      render();
+      var row = document.getElementById('nx-tr-row-' + id);
+      if (row) {
+        row.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        row.classList.add('is-flash');
+        setTimeout(function() { row.classList.remove('is-flash'); }, 1100);
+      }
+    });
+    listEl.addEventListener('click', function(e) {
+      var hd = e.target.closest('[data-tr-toggle]');
+      if (!hd) return;
+      var id = hd.getAttribute('data-tr-toggle');
+      expanded[id] = !expanded[id];
+      render();
+    });
+
+    render();
   })();
 
   /* === NX80_ORCA_HERDR_AGENTS_JS === */
