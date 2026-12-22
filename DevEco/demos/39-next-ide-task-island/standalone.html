@@ -7969,19 +7969,22 @@ html, body, .nx-viewport { background: var(--nx-stage); }
     background: var(--nx-drawer-bg, var(--nx-s1)) !important;
     backdrop-filter: blur(24px) !important;
     -webkit-backdrop-filter: blur(24px) !important;
-    z-index: 45;
+    z-index: 85 !important;
     border-right: 1px solid var(--nx-line-strong);
-    box-shadow: 14px 0 40px rgb(0 0 0 / 50%);
+    box-shadow: 14px 0 40px rgb(0 0 0 / 28%);
   }
+  .nx-center { min-width: 280px !important; }
+  .nx-right { min-width: 320px !important; }
+  .nx-pane__bar { overflow-x: auto; scrollbar-width: none; }
 }
 @media (max-width: 959px) {
   .nx-sidebar {
     background: var(--nx-drawer-bg, var(--nx-s1)) !important;
     backdrop-filter: blur(24px) !important;
     -webkit-backdrop-filter: blur(24px) !important;
-    z-index: 45;
+    z-index: 85 !important;
     border-right: 1px solid var(--nx-line-strong);
-    box-shadow: 14px 0 40px rgb(0 0 0 / 50%);
+    box-shadow: 14px 0 40px rgb(0 0 0 / 28%);
   }
 }
 
@@ -13190,6 +13193,10 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
   overflow: hidden !important;
   padding-bottom: 0 !important;
 }
+#ide-root .nx-sidebar[hidden],
+#ide-root.is-side-closed .nx-sidebar {
+  display: none !important;
+}
 .nx-tree-scroll {
   flex: 1 1 auto;
   min-height: 0;
@@ -14106,11 +14113,14 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
 #pane-device .nx-dev-subbar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 8px;
-  padding: 8px 12px 6px !important;
+  padding: 6px 12px 4px !important;
   position: relative;
   z-index: 25;
+}
+#pane-device #device-anchor {
+  display: none !important;
 }
 #pane-device .nx-run-split {
   position: relative;
@@ -19341,7 +19351,7 @@ cindy@deveco Healthy_life % </pre>
   function setRightVisible(open, targetPane, subView) {
     if (targetPane) lastRightPane = targetPane;
     rightExpanded = !!open;
-    if (rightExpanded && mqNarrowDual.matches && leftExpanded) {
+    if (rightExpanded && (mqNarrowDual.matches || mqCompactLeft.matches) && leftExpanded) {
       setLeftVisible(false);
     }
     root.classList.toggle('has-right-open', rightExpanded);
@@ -20376,6 +20386,16 @@ cindy@deveco Healthy_life % </pre>
   }
   mqCompactLeft.addEventListener('change', syncResponsiveLayout);
   mqNarrowDual.addEventListener('change', syncResponsiveLayout);
+  window.addEventListener('resize', syncResponsiveLayout);
+  // Click outside sidebar drawer dismisses overlay on narrow viewports
+  [centerPanel, rightPanel].forEach(function(area){
+    if (!area) return;
+    area.addEventListener('pointerdown', function(){
+      if ((mqCompactLeft.matches || mqNarrowDual.matches) && leftExpanded && rightExpanded) {
+        setLeftVisible(false);
+      }
+    });
+  });
   syncResponsiveLayout();
 
   document.getElementById('btn-tree-toggle').addEventListener('click', function(){
