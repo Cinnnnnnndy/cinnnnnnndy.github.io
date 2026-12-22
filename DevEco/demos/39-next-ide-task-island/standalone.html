@@ -16143,6 +16143,36 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
   display: none;
 }
 
+
+/* === Fix upward popover menus on composer toprow (.nx-proj-anchor .nx-menu specificity conflict) === */
+#ide-root .nx-proj-anchor--composer .nx-menu.nx-menu--up,
+#ide-root .nx-branch-anchor .nx-menu.nx-menu--up,
+#ide-root .nx-api-lock-anchor .nx-menu.nx-menu--up,
+#ide-root .nx-composer-toprow .nx-menu--up,
+#ide-root .nx-composer-toprow .nx-branch-anchor .nx-menu {
+  top: auto !important;
+  bottom: calc(100% + 6px) !important;
+  left: 0;
+  right: auto;
+  z-index: 160 !important;
+  min-width: 210px;
+  height: auto !important;
+  overflow: visible;
+  background: var(--surface-menu, var(--nx-island-solid, #ffffff)) !important;
+  border: 1px solid var(--nx-line-strong, var(--line)) !important;
+  box-shadow: 0 10px 28px rgb(15 23 42 / 14%), 0 2px 6px rgb(15 23 42 / 6%) !important;
+}
+#ide-root[data-theme="dark"] .nx-composer-toprow .nx-menu--up,
+#ide-root[data-theme="dark"] .nx-composer-toprow .nx-branch-anchor .nx-menu {
+  background: var(--surface-menu, #1e222b) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 48%) !important;
+}
+#ide-root .nx-composer-toprow {
+  position: relative;
+  z-index: 40;
+}
+
 </style>
 </head>
 <body>
@@ -16580,8 +16610,8 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
                 <button type="button" class="nx-proj__add" data-new-in-project="healthy" title="在该项目下新建对话" aria-label="在 Healthy_life 新建对话"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-add"/></svg></button>
               </div>
               <div class="nx-proj__list" id="proj-healthy-list">
-                <button type="button" class="nx-sess-row" data-session="s_create" data-project="healthy" data-status="running" title="无需预先创建工程，直接用对话创建工程"><span class="de-dot-status" data-tone="info" aria-hidden="true"></span><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true" style="width:13px;height:13px;flex:none;opacity:.78"><use href="#hm-ic-ide-add"/></svg><span class="nx-sess-row__title">对话创建工程</span><span class="nx-sess-row__time">新建</span></button>
-                <button type="button" class="nx-sess-row" data-session="s_intent" data-project="healthy" data-status="waiting" title="三步选定功能模块、应用类型与界面风格"><span class="de-dot-status" data-tone="info" aria-hidden="true"></span><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true" style="width:13px;height:13px;flex:none;opacity:.78"><use href="#hm-ic-ide-ai填充"/></svg><span class="nx-sess-row__title">生成式意图确认</span><span class="nx-sess-row__time">引导</span></button>
+                <button type="button" class="nx-sess-row" data-session="s_create" data-project="healthy" data-status="done" data-starred="false" title="无需预先创建工程，直接用对话创建工程"><span class="nx-done-check" title="已完成"><svg viewBox="0 0 12 12" width="11" height="11" fill="none"><circle cx="6" cy="6" r="4.8" stroke="currentColor" stroke-width="1.2"/><path d="M4 6.1l1.4 1.4 2.7-2.8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nx-ag-mini-icon nx-ag-mini-icon--glm" data-model-tip="glm-5.1" title="GLM 5.1"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><use href="#ag-logo-glm"/></svg></span><span class="nx-sess-row__title">对话创建工程</span><span class="nx-sess-model">glm-5.1</span><span class="nx-sess-row__time">3m</span><span class="nx-sess-actions"><span class="nx-sess-act" role="button" tabindex="0" data-sess-act="star" aria-pressed="false" title="置顶到顶部"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-pin"/></svg></span><span class="nx-sess-act" role="button" tabindex="0" data-sess-act="archive" title="归档"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-delete"/></svg></span></span></button>
+                <button type="button" class="nx-sess-row" data-session="s_intent" data-project="healthy" data-status="waiting" data-starred="false" title="三步选定功能模块、应用类型与界面风格"><span class="de-dot-status" data-tone="warn" title="待确认"></span><span class="nx-ag-mini-icon nx-ag-mini-icon--codex" data-model-tip="codex" title="Codex"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><use href="#ag-logo-codex"/></svg></span><span class="nx-sess-row__title">生成式意图确认</span><span class="nx-sess-model">codex</span><span class="nx-sess-row__time">6m</span><span class="nx-sess-actions"><span class="nx-sess-act" role="button" tabindex="0" data-sess-act="star" aria-pressed="false" title="置顶到顶部"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-pin"/></svg></span><span class="nx-sess-act" role="button" tabindex="0" data-sess-act="archive" title="归档"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-delete"/></svg></span></span></button>
                 <div class="nx-wt-group" data-wt-group="cart" data-wt-branch="feat/cart-checkout">
                   <div class="nx-wt-head" data-branch-tip="feat/cart-checkout" title="分支：feat/cart-checkout">
                     <span class="de-dot-status" data-tone="warn" title="待确认"></span>
