@@ -9328,18 +9328,18 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  perspective: 1000px;
+  perspective: 1180px;
   background-image: radial-gradient(circle, color-mix(in srgb, var(--text-primary) 13%, transparent) 1px, transparent 1px);
   background-size: 18px 18px;
 }
 #ide-root .nx-terrain-stack {
-  --gap: 28px;
+  --gap: 38px;
   position: relative;
-  width: 240px;
-  height: 320px;
+  width: 214px;
+  height: 368px;
   flex: none;
   transform-style: preserve-3d;
-  transform: rotateX(57deg) rotateZ(-31deg) translateY(-8px);
+  transform: rotateY(-38deg) rotateX(6deg) translateX(-18px) translateY(-10px);
   transition: transform 360ms var(--ease-standard, ease-out);
 }
 #ide-root .nx-terrain-stack[data-view="2d"] { transform: none; }
@@ -10201,6 +10201,178 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
 }
 #ide-root .nx-wt-group[data-collapsed="true"] .nx-wt-children {
   display: none !important;
+}
+
+
+/* === NX_INTENT_DOCK_OVERRIDE (参考权限确认卡，底部覆盖输入框) === */
+.nx-intent-dock {
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--nx-island-solid, var(--surface-window));
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--text-primary) 10%, transparent);
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.nx-intent-dock[hidden] { display: none !important; }
+.nx-composer-wrap.is-intent-dock .de-composer,
+.nx-composer-wrap.is-intent-dock .de-composer__disclaimer,
+.nx-composer-wrap.is-intent-dock .nx-composer-toprow {
+  display: none !important;
+}
+.nx-intent-dock__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.nx-intent-dock__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.nx-intent-dock__badge {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--surface-banner-info);
+  color: var(--color-info);
+  font-size: 11px;
+  font-weight: 500;
+}
+.nx-intent-dock__steps {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--nx-s3, var(--surface-field));
+  padding: 2px;
+  border-radius: 999px;
+}
+.nx-intent-dock__step {
+  border: 0;
+  background: transparent;
+  color: var(--text-tertiary);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.nx-intent-dock__step[data-state="done"] { color: var(--color-success, #16a34a); }
+.nx-intent-dock__step[data-state="active"] {
+  background: var(--surface-window);
+  color: var(--color-info);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0,0,0,.08);
+}
+.nx-intent-dock__opts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.nx-intent-dock__opts--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.nx-intent-dock__opt {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface-card, var(--nx-s3, var(--surface-field)));
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+.nx-intent-dock__opt:hover { border-color: color-mix(in srgb, var(--color-info) 55%, var(--line)); }
+.nx-intent-dock__opt[aria-pressed="true"] {
+  border-color: var(--color-info);
+  background: color-mix(in srgb, var(--color-info) 8%, var(--surface-window));
+}
+.nx-intent-dock__opt-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.nx-intent-dock__opt-title { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+.nx-intent-dock__opt-desc { font-size: 11.5px; color: var(--text-secondary); line-height: 1.35; }
+.nx-intent-dock__opt-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: color-mix(in srgb, var(--text-primary) 6%, transparent);
+  flex: none;
+}
+.nx-intent-dock__opt[aria-pressed="true"] .nx-intent-dock__opt-num {
+  background: var(--color-info);
+  color: #fff;
+}
+.nx-intent-dock__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.nx-intent-dock__hint {
+  font-size: 11.5px;
+  color: var(--text-tertiary);
+}
+.nx-intent-dock__btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.nx-intent-dock__confirm-btn {
+  height: 30px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--text-primary);
+  color: var(--surface-window);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.nx-intent-dock__confirm-btn:disabled { opacity: .45; cursor: not-allowed; }
+.nx-intent-wait-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--color-info) 6%, var(--surface-window));
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+.nx-intent-wait-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-info);
+  flex: none;
 }
 
 </style>
@@ -11161,7 +11333,8 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
           </div>
           <button type="button" class="de-chip nx-composer-chip" id="btn-composer-term" title="打开 / 收起终端"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-terminal"/></svg><span class="nx-term-chip-text">终端</span></button>
           </div>
-          <div class="de-composer">
+          <div class="nx-intent-dock" id="nx-intent-dock" hidden role="region" aria-label="生成式意图确认"></div>
+      <div class="de-composer">
             <div class="nx-hm-bg" aria-hidden="true">
               <div class="nx-hm-scene">
                 <div class="nx-hm-upper">
@@ -12755,7 +12928,7 @@ cindy@deveco Healthy_life % </pre>
       html: [
         '<div class="de-unit-user"><span>我想做一个鸿蒙购物应用，先在对话里帮我把功能范围、应用类型和界面风格定下来。</span></div>',
         '<div class="de-unit-prose"><p>好，先用三张可点击的卡片把需求收敛清楚。你随时可以回退调整，确认后我会直接在当前对话里生成开发计划，也能一键转入工程创建。</p></div>',
-        '<div class="nx-chat-inline-card" id="nx-chat-intent-card"></div>',
+        '<div class="nx-intent-wait-note" id="nx-intent-wait-note"><span class="nx-intent-wait-dot" aria-hidden="true"></span><span>等待确认 · 请在下方卡片完成 3 步选择（模块 → 类型 → 风格），确认后自动生成开发计划</span></div>',
         '<div class="nx-chat-inline-result" id="nx-chat-intent-result"></div>'
       ].join('')
     },
@@ -13596,13 +13769,27 @@ cindy@deveco Healthy_life % </pre>
       '</div>';
   }
 
+  function syncIntentDockState(active) {
+    var wrap = document.querySelector('.nx-composer-wrap');
+    var dock = document.getElementById('nx-intent-dock');
+    var waitNote = document.getElementById('nx-intent-wait-note');
+    if (wrap) wrap.classList.toggle('is-intent-dock', !!active);
+    if (dock) dock.hidden = !active;
+    if (waitNote) waitNote.hidden = !active;
+  }
+
   function renderChatIntentCard() {
-    var card = document.getElementById('nx-chat-intent-card');
-    if (!card) return;
+    var dock = document.getElementById('nx-intent-dock');
+    if (!dock) return;
+    if (chatIntentState.confirmed) {
+      syncIntentDockState(false);
+      renderChatIntentResult();
+      return;
+    }
+    syncIntentDockState(true);
     var step = chatIntentState.step;
     function stepState(n) { return n < step ? 'done' : (n === step ? 'active' : ''); }
     var modNames = chatIntentState.modules.map(function (k) { return CHAT_INTENT_MODULE_LABELS[k]; });
-    var modSummary = modNames.length ? modNames.join('、') : '待选择模块';
     var typeLabel = CHAT_INTENT_TYPE_LABELS[chatIntentState.type];
     var styleLabel = CHAT_INTENT_STYLE_LABELS[chatIntentState.style];
     var okSvg = svgIcon('hm-ic-ide-ok');
@@ -13615,76 +13802,117 @@ cindy@deveco Healthy_life % </pre>
         ['order', '订单', '确认订单、状态与物流追踪'],
         ['payment', '支付', '收银台、优惠券与支付回调']
       ];
-      paneHtml =
-        '<div class="nx-intent-pane-title">需要哪些功能模块？</div>' +
-        '<p class="nx-intent-pane-note">可多选。先搭出核心购物链路，其余模块可在生成后继续补充。</p>' +
-        '<div class="nx-intent-grid">' +
-          modOpts.map(function (o) {
-            var on = chatIntentState.modules.indexOf(o[0]) !== -1;
-            return '<button type="button" class="nx-intent-option" data-chat-intent-module="' + o[0] + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
-              '<span class="nx-intent-option__copy"><span class="nx-intent-option__title">' + o[1] + '</span><span class="nx-intent-option__desc">' + o[2] + '</span></span>' +
-              '<span class="nx-intent-option__mark">' + okSvg + '</span></button>';
-          }).join('') +
-        '</div>';
+      paneHtml = '<div class="nx-intent-dock__opts">' + modOpts.map(function (o, idx) {
+        var on = chatIntentState.modules.indexOf(o[0]) !== -1;
+        return '<button type="button" class="nx-intent-dock__opt" data-chat-intent-module="' + o[0] + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+          '<div class="nx-intent-dock__opt-row"><span class="nx-intent-dock__opt-title">' + (idx + 1) + '. ' + o[1] + '</span><span class="nx-intent-dock__opt-num">' + (on ? okSvg : (idx + 1)) + '</span></div>' +
+          '<span class="nx-intent-dock__opt-desc">' + o[2] + '</span></button>';
+      }).join('') + '</div>';
     } else if (step === 2) {
       var typeOpts = [
-        ['shop', '电商购物', '聚焦浏览、对比、加购与交易转化'],
-        ['content', '内容资讯', '以推荐流、详情阅读与互动为主'],
-        ['service', '生活服务', '围绕预约、进度追踪与附近服务']
+        ['shop', '电商购物', '浏览、对比、加购与交易转化'],
+        ['content', '内容资讯', '推荐流、详情阅读与互动'],
+        ['service', '生活服务', '预约、进度追踪与附近服务']
       ];
-      paneHtml =
-        '<div class="nx-intent-pane-title">属于哪类应用？</div>' +
-        '<p class="nx-intent-pane-note">单选，AI 会按对应信息架构生成首页与导航骨架。</p>' +
-        '<div class="nx-intent-grid nx-intent-grid--type">' +
-          typeOpts.map(function (o) {
-            var on = chatIntentState.type === o[0];
-            return '<button type="button" class="nx-intent-option" data-chat-intent-type="' + o[0] + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
-              '<span class="nx-intent-option__copy"><span class="nx-intent-option__title">' + o[1] + '</span><span class="nx-intent-option__desc">' + o[2] + '</span></span>' +
-              '<span class="nx-intent-option__mark">' + okSvg + '</span></button>';
-          }).join('') +
-        '</div>';
+      paneHtml = '<div class="nx-intent-dock__opts nx-intent-dock__opts--3">' + typeOpts.map(function (o, idx) {
+        var on = chatIntentState.type === o[0];
+        return '<button type="button" class="nx-intent-dock__opt" data-chat-intent-type="' + o[0] + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+          '<div class="nx-intent-dock__opt-row"><span class="nx-intent-dock__opt-title">' + (idx + 1) + '. ' + o[1] + '</span><span class="nx-intent-dock__opt-num">' + (on ? okSvg : (idx + 1)) + '</span></div>' +
+          '<span class="nx-intent-dock__opt-desc">' + o[2] + '</span></button>';
+      }).join('') + '</div>';
     } else {
       var styleOpts = [
         ['immersive', '沉浸卡片', '大视觉焦点，卡片承载核心内容'],
         ['classic', '经典分栏', '导航与内容并列，结构清晰稳定'],
         ['compact', '紧凑效率', '高密度列表，突出查找与操作效率']
       ];
-      paneHtml =
-        '<div class="nx-intent-pane-title">选择偏好的界面风格</div>' +
-        '<p class="nx-intent-pane-note">对照三种线框简图单选，确认后直接在对话里生成开发计划。</p>' +
-        '<div class="nx-intent-grid nx-intent-grid--style">' +
-          styleOpts.map(function (o) {
-            var on = chatIntentState.style === o[0];
-            return '<button type="button" class="nx-intent-option nx-intent-option--style" data-chat-intent-style="' + o[0] + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
-              '<span class="nx-intent-option__mark">' + okSvg + '</span>' +
-              intentSketchHtml(o[0]) +
-              '<span class="nx-intent-option__copy"><span class="nx-intent-option__title">' + o[1] + '</span><span class="nx-intent-option__desc">' + o[2] + '</span></span></button>';
-          }).join('') +
-        '</div>' +
-        '<div class="nx-intent-summary"><strong>意图预览：</strong><span>' + typeLabel + '应用 · ' + modSummary + ' · ' + styleLabel + '</span></div>';
+      paneHtml = '<div class="nx-intent-dock__opts nx-intent-dock__opts--3">' + styleOpts.map(function (o, idx) {
+        var on = chatIntentState.style === o[0];
+        return '<button type="button" class="nx-intent-dock__opt" data-chat-intent-style="' + o[0] + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+          '<div class="nx-intent-dock__opt-row"><span class="nx-intent-dock__opt-title">' + (idx + 1) + '. ' + o[1] + '</span><span class="nx-intent-dock__opt-num">' + (on ? okSvg : (idx + 1)) + '</span></div>' +
+          intentSketchHtml(o[0]) +
+          '<span class="nx-intent-dock__opt-desc">' + o[2] + '</span></button>';
+      }).join('') + '</div>';
     }
 
-    var selText = (modNames.length ? '已选 ' + modNames.length + ' 个模块' : '至少选择 1 个模块') + ' · ' + typeLabel + ' · ' + styleLabel;
-    card.innerHTML =
-      '<div class="nx-chat-inline-card__head">' +
-        '<span class="nx-chat-inline-card__title">生成式意图确认</span>' +
-        '<span class="de-tag de-tag--brand">对话内引导 · 可随时修改</span>' +
+    var selText = (modNames.length ? '已选 ' + modNames.length + ' 模块' : '至少选 1 个') + ' · ' + typeLabel + ' · ' + styleLabel;
+    dock.innerHTML =
+      '<div class="nx-intent-dock__head">' +
+        '<span class="nx-intent-dock__title">需要确认 · 生成式意图<span class="nx-intent-dock__badge">' + selText + '</span></span>' +
+        '<div class="nx-intent-dock__steps" role="tablist" aria-label="意图确认进度">' +
+          '<button type="button" class="nx-intent-dock__step" data-chat-intent-step="1" data-state="' + stepState(1) + '">01 模块</button>' +
+          '<button type="button" class="nx-intent-dock__step" data-chat-intent-step="2" data-state="' + stepState(2) + '">02 类型</button>' +
+          '<button type="button" class="nx-intent-dock__step" data-chat-intent-step="3" data-state="' + stepState(3) + '">03 风格</button>' +
+        '</div>' +
       '</div>' +
-      '<div class="de-phase-bar" role="tablist" aria-label="意图确认进度">' +
-        '<button type="button" class="de-phase-step" data-chat-intent-step="1" data-state="' + stepState(1) + '">01 · 功能模块</button>' +
-        '<button type="button" class="de-phase-step" data-chat-intent-step="2" data-state="' + stepState(2) + '">02 · 应用类型</button>' +
-        '<button type="button" class="de-phase-step" data-chat-intent-step="3" data-state="' + stepState(3) + '">03 · 界面风格</button>' +
-      '</div>' +
-      '<div>' + paneHtml + '</div>' +
-      '<div class="nx-chat-inline-card__foot">' +
-        '<span class="nx-chat-inline-card__meta">' + selText + '</span>' +
-        '<div class="nx-chat-inline-card__btns">' +
+      paneHtml +
+      '<div class="nx-intent-dock__foot">' +
+        '<span class="nx-intent-dock__hint">使用 Tab / 方向键选择，回车确认</span>' +
+        '<div class="nx-intent-dock__btns">' +
           '<button type="button" class="de-button de-button--secondary de-button--s" data-chat-intent-action="prev"' + (step === 1 ? ' disabled' : '') + '>上一步</button>' +
-          '<button type="button" class="de-button de-button--primary de-button--s" data-chat-intent-action="next"' + (step === 1 && !modNames.length ? ' disabled' : '') + '>' + (step === 3 ? '确认意图并生成计划' : '下一步') + '</button>' +
+          '<button type="button" class="nx-intent-dock__confirm-btn" data-chat-intent-action="next"' + (step === 1 && !modNames.length ? ' disabled' : '') + '>' + (step === 3 ? '确认并生成计划' : '下一步') + '</button>' +
         '</div>' +
       '</div>';
     renderChatIntentResult();
   }
+
+  // Delegate clicks on bottom-docked #nx-intent-dock
+  (function bindIntentDock() {
+    var dock = document.getElementById('nx-intent-dock');
+    if (!dock || dock.dataset.bound) return;
+    dock.dataset.bound = '1';
+    dock.addEventListener('click', function (e) {
+      var stBtn = e.target.closest('[data-chat-intent-step]');
+      if (stBtn) {
+        var tStep = Number(stBtn.getAttribute('data-chat-intent-step'));
+        if (tStep === 1 || chatIntentState.modules.length > 0) {
+          chatIntentState.step = tStep;
+          renderChatIntentCard();
+        }
+        return;
+      }
+      var mBtn = e.target.closest('[data-chat-intent-module]');
+      if (mBtn) {
+        var mk = mBtn.getAttribute('data-chat-intent-module');
+        var mi = chatIntentState.modules.indexOf(mk);
+        if (mi === -1) chatIntentState.modules.push(mk);
+        else chatIntentState.modules.splice(mi, 1);
+        renderChatIntentCard();
+        return;
+      }
+      var tBtn = e.target.closest('[data-chat-intent-type]');
+      if (tBtn) {
+        chatIntentState.type = tBtn.getAttribute('data-chat-intent-type');
+        renderChatIntentCard();
+        return;
+      }
+      var sBtn = e.target.closest('[data-chat-intent-style]');
+      if (sBtn) {
+        chatIntentState.style = sBtn.getAttribute('data-chat-intent-style');
+        renderChatIntentCard();
+        return;
+      }
+      var aBtn = e.target.closest('[data-chat-intent-action]');
+      if (aBtn) {
+        var act = aBtn.getAttribute('data-chat-intent-action');
+        if (act === 'prev' && chatIntentState.step > 1) {
+          chatIntentState.step -= 1;
+          renderChatIntentCard();
+        } else if (act === 'next') {
+          if (chatIntentState.step < 3) {
+            if (chatIntentState.step === 1 && !chatIntentState.modules.length) return;
+            chatIntentState.step += 1;
+            renderChatIntentCard();
+          } else {
+            chatIntentState.confirmed = true;
+            syncIntentDockState(false);
+            renderChatIntentResult();
+            showToast('已确认意图并在当前对话生成开发计划');
+          }
+        }
+      }
+    });
+  })();
 
   window.nxOpenInlineCreate = function (stage) {
     if (stage === 'brief' || stage === 'plan' || stage === 'ready') currentCreateStage = stage;
@@ -13692,6 +13920,7 @@ cindy@deveco Healthy_life % </pre>
   };
   window.nxOpenInlineIntent = function (stepKey) {
     var map = { modules: 1, type: 2, style: 3 };
+    chatIntentState.confirmed = false;
     chatIntentState.step = map[stepKey] || 1;
     loadSession('s_intent');
   };
@@ -13701,6 +13930,7 @@ cindy@deveco Healthy_life % </pre>
       if (btn.getAttribute('data-session') === key) btn.setAttribute('aria-current', 'page');
       else btn.removeAttribute('aria-current');
     });
+    if (key !== 's_intent') syncIntentDockState(false);
     if (key === 'empty') {
       btnNewSession.setAttribute('aria-current', 'page');
       contexts = [];
@@ -14224,8 +14454,8 @@ cindy@deveco Healthy_life % </pre>
         loadSession('s_create');
         showToast('已携带确认意图进入工程方案确认');
       } else if (iAct === 're-edit') {
-        var cEl = document.getElementById('nx-chat-intent-card');
-        if (cEl && cEl.scrollIntoView) cEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        chatIntentState.confirmed = false;
+        renderChatIntentCard();
       } else if (iAct === 'open-preview') {
         setRightVisible(true);
         switchRightTab('pane-device', 'inspector');
@@ -17107,7 +17337,8 @@ cindy@deveco Healthy_life % </pre>
     var prevLoadSessionV2 = loadSession;
     loadSession = function(key, opts) {
       prevLoadSessionV2(key, opts);
-      if (key === 'empty') {
+      if (key !== 's_intent') syncIntentDockState(false);
+    if (key === 'empty') {
         setRightVisible(false);
         syncFloatVisibility();
       } else {
