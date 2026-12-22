@@ -12672,7 +12672,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
     renderChatCanvas();
   }
 
-  function startNewChatSession() {
+  function startNewChatSession(silent) {
     var existing = SESSIONS.find(function (s) { return s.id === 'draft'; });
     if (!existing) {
       existing = { id: 'draft', group: 'today', title: '新对话', status: 'running', time: 'now', starred: false, turns: [] };
@@ -12693,8 +12693,8 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
     syncCenterView();
     renderDockFeed();
     var inp = document.getElementById('ct-chat-input');
-    if (inp) inp.focus();
-    toast('已新建对话');
+    if (inp && !silent) inp.focus();
+    if (!silent) toast('已新建对话');
   }
 
   function pushAiContext(msg, patchType) {
@@ -14315,7 +14315,9 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
     });
     try {
       var qAg = new URLSearchParams(window.location.search);
-      if (qAg.get('agents') === '1') {
+      if (qAg.get('new') === '1') {
+        startNewChatSession(true);
+      } else if (qAg.get('agents') === '1') {
         state.chatSubView = 'agents';
         state.activeCenter = 'chat';
         syncCenterView();

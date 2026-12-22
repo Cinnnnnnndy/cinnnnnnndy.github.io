@@ -380,6 +380,22 @@ window.DEVECO_CATALOG = {
           note: '默认纯深色并支持纯浅色切换；预览与真机继承 Device Box（点阵画布 / 悬浮液态玻璃胶囊 / 4 槽检查器）；涵盖多机器 Worktree 并发树、轨迹预览与插件市场',
           thumb: { type: 'image', src: 'site/thumbs/41-contemporary-ide-fusion.jpg?v=20261221p' },
         },
+        {
+          title: 'DevEco 8.0 双版本用户旅程无限画布（Next × 当代）',
+          subtitle: 'Dual-Edition User Journey Infinite Canvas · 12 Scenarios × 72 Interactive Screens',
+          desc: '把 Next 版（Demo 39 · HDesign 2.0）与当代版（Demo 41 · IntelliJ NewUI）放进同一张可拖拽缩放的无限画布中对照查看。1 行 = 1 个真实开发场景与用户操作（A1–H1 覆盖 8 大阶段、12 个场景），横向展开「操作 1 → 操作 2 → 操作 3」共 72 屏实拍图；支持按版本筛选、浅色/深色画布切换、左侧目录一键定位、卡片放大双版对照以及直达对应状态的可交互原型，并附本次缺口审计与补全记录（补齐当代版 ?new=1 空对话深链）。',
+          view: 'ready', date: '2026-12-22', href: 'demos/42-dual-journey-canvas/index.html',
+          links: [
+            { label: '打开无限画布', href: 'demos/42-dual-journey-canvas/index.html' },
+            { label: '适应全览', href: 'demos/42-dual-journey-canvas/index.html?fit=1' },
+            { label: '深色画布', href: 'demos/42-dual-journey-canvas/index.html?theme=dark' },
+            { label: '补全审计记录', href: 'demos/42-dual-journey-canvas/index.html?audit=1' },
+            { label: '单文件入口', href: 'demos/42-dual-journey-canvas/standalone.html' },
+          ],
+          tags: ['8.0', '双版对照', '无限画布', '用户旅程', '72 屏实拍'],
+          note: '同一张画布内横向展开双版本操作流；点击任意卡片可切换 Next / 当代对照放大或直达可交互原型',
+          thumb: { type: 'image', src: 'site/thumbs/42-dual-journey-canvas.jpg?v=20261222a' },
+        },
       ],
     },
 
