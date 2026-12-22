@@ -4543,8 +4543,8 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
   position: relative;
   flex: 1 1 auto;
   min-height: 0;
-  perspective: 1400px;
-  perspective-origin: 50% 46%;
+  perspective: 1200px;
+  perspective-origin: 62% 45%;
 }
 .ct-terrain-3d { position: absolute; inset: 0; transform-style: preserve-3d; }
 /* 页面基准平面：3D 时倾斜成地形，2D 时压平回页面边界 */
@@ -4552,10 +4552,10 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 236px;
-  height: 460px;
-  margin: -230px 0 0 -118px;
-  transform: rotateY(-34deg) rotateX(5deg) translateX(-18px) scale(0.86);
+  width: 248px;
+  height: 468px;
+  margin: -234px 0 0 -124px;
+  transform: rotateY(24deg) rotateX(4deg) translateX(-14px) scale(0.88);
   transform-style: preserve-3d;
   border: 1px dashed color-mix(in srgb, var(--text-primary) 24%, transparent);
   border-radius: 8px;
@@ -4572,7 +4572,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
   border: 1px solid color-mix(in srgb, var(--color-info) 55%, transparent);
   border-radius: 4px;
   background: color-mix(in srgb, var(--color-info) 7%, transparent);
-  box-shadow: 7px 0 0 -1px color-mix(in srgb, var(--color-info) 26%, transparent);
+  box-shadow: -8px 14px 26px color-mix(in srgb, #000 32%, transparent);
   transition: transform 360ms cubic-bezier(0.22, 0.61, 0.36, 1),
     background 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
   cursor: pointer;
@@ -4581,7 +4581,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
 .ct-terrain-layer[aria-selected="true"] {
   border-color: var(--color-info);
   background: color-mix(in srgb, var(--color-info) 30%, transparent);
-  box-shadow: 0 0 0 1px var(--color-info), 7px 0 0 -1px color-mix(in srgb, var(--color-info) 46%, transparent);
+  box-shadow: 0 0 0 1px var(--color-info), -8px 14px 26px color-mix(in srgb, #000 38%, transparent);
 }
 .ct-terrain-3d[data-view="2d"] .ct-terrain-layer { transform: none; box-shadow: none; }
 .ct-terrain-3d[data-view="2d"] .ct-terrain-layer .ct-terrain-layer__tag { opacity: 0; }
@@ -5956,6 +5956,117 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
   .ct-code-create-entry,
   .ct-code-create-row { transition: none; animation: none; }
 }
+
+/* === Next-aligned session hierarchy and ordinary inline conversations === */
+.ct-ai-dock { flex: 0 0 300px; width: 300px; min-width: 280px; }
+.ct-sess-filter { margin: 6px 10px 2px; }
+.ct-sess-new { margin: 6px 10px; }
+.ct-pinned-section { padding: 0 2px 4px; margin: 6px 0 8px; }
+.ct-pinned-section[hidden] { display: none !important; }
+.ct-pinned-heading {
+  display: flex; align-items: center; gap: 5px; padding: 2px 6px 4px;
+  color: var(--text-tertiary); font-size: 11px; font-weight: 600; letter-spacing: .01em;
+}
+.ct-pinned-heading .de-svg-icon { width: 12px; height: 12px; }
+.ct-pinned-cnt { margin-left: auto; font-size: 10.5px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.ct-pinned-list { display: flex; flex-direction: column; gap: 2px; }
+.ct-pinned-row .de-nav__item { min-height: 32px; height: 32px; padding: 0 10px; border-radius: 8px; font-size: 13px; }
+.ct-pinned-row .de-nav__meta { font-size: 10.5px; }
+.ct-pinned-row .ct-sess-acts { right: 6px; background: var(--surface-sidebar); }
+.ct-pinned-row .ct-sess-acts [data-del-sess] { display: none; }
+.ct-pinned-row .ct-sess-act .de-svg-icon { width: 13px; height: 13px; }
+.ct-done-check {
+  width: 11px; height: 11px; flex: none; display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid currentColor; border-radius: 50%; color: #16a34a;
+}
+.ct-done-check .de-svg-icon { width: 7px; height: 7px; }
+.ct-session-tree { gap: 0; padding: 2px 6px 12px; }
+.ct-host-grp,
+.ct-host-grp:first-child { margin: 0 0 10px; padding: 0; border: 0; gap: 0; }
+.ct-host-bar {
+  min-height: 24px; padding: 3px 4px; border-radius: 4px; gap: 5px;
+  font-size: 11px; font-weight: 500; letter-spacing: 0;
+}
+.ct-host-bar:hover { background: transparent; color: var(--text-primary); }
+.ct-host-body { margin-top: 2px; padding-left: 4px; }
+.ct-tree-chevron { width: 11px; height: 11px; flex: none; color: var(--text-tertiary); transition: transform 140ms ease; }
+[aria-expanded="false"] > .ct-tree-chevron { transform: rotate(-90deg); }
+.ct-project-blk { display: flex; flex-direction: column; min-width: 0; }
+.ct-project-bar {
+  width: 100%; min-height: 26px; display: flex; align-items: center; gap: 5px;
+  padding: 2px 4px; border: 0; border-radius: 4px; background: transparent;
+  color: var(--text-primary); font: inherit; font-size: 12px; font-weight: 600;
+  text-align: left; cursor: pointer;
+}
+.ct-project-bar:hover { background: color-mix(in srgb, var(--text-primary) 4.5%, transparent); }
+.ct-project-bar > .de-svg-icon:not(.ct-tree-chevron) { width: 13px; height: 13px; color: var(--text-secondary); }
+.ct-project-bar__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ct-project-list { margin-left: 11px; padding-left: 8px; border-left: 1px solid var(--line); }
+.ct-wt-blk { margin: 2px 0 0; padding: 0; border-left: 0; gap: 0; }
+.ct-wt-bar { min-height: 25px; padding: 0; gap: 2px; font-size: 11.5px; }
+.ct-wt-toggle {
+  flex: 1 1 auto; min-width: 0; min-height: 25px; display: flex; align-items: center; gap: 5px;
+  padding: 2px; border: 0; border-radius: 4px; background: transparent;
+  color: var(--text-primary); font: inherit; font-weight: 600; text-align: left; cursor: pointer;
+}
+.ct-wt-toggle:hover { background: var(--surface-hover); }
+.ct-wt-children { display: flex; flex-direction: column; gap: 2px; }
+.ct-wt-branch { padding: 0 4px 3px 36px; font-family: var(--font-mono); font-size: 10px; }
+.ct-wt-add-btn .de-svg-icon { width: 11px; height: 11px; }
+.ct-sess-row { margin-left: 10px; border-radius: 5px; }
+.ct-sess-row .de-nav__item { min-height: 28px; height: 28px; padding: 0 6px; gap: 7px; }
+.ct-sess-row .de-nav__item[aria-current="page"] { background: var(--surface-selected); color: var(--text-primary); }
+.ct-pinned-row { margin-left: 0; }
+.ct-tree-empty { padding: 4px 8px; color: var(--text-tertiary); font-size: 10.5px; }
+
+.ct-chat-inline-slot { width: 100%; min-width: 0; }
+.ct-intent-card.ct-chat-inline-card,
+.ct-code-create-card.ct-chat-inline-card {
+  position: relative; width: 100%; height: auto; max-height: none; min-height: 0;
+  overflow: visible; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--surface-card); box-shadow: none; animation: none;
+}
+.ct-intent-card.ct-chat-inline-card .ct-intent-head { padding: 12px 14px 8px; }
+.ct-intent-head__selection {
+  display: inline-flex; align-items: center; min-height: 22px; padding: 2px 8px;
+  border-radius: 999px; background: var(--surface-banner-info); color: var(--text-primary);
+  font-size: 10.5px; font-weight: 500; white-space: nowrap;
+}
+.ct-intent-card.ct-chat-inline-card .ct-intent-sub { display: none; }
+.ct-intent-card.ct-chat-inline-card .ct-intent-steps { margin: 0 14px 10px; }
+.ct-intent-card.ct-chat-inline-card .ct-intent-body { padding: 0 14px 12px; }
+.ct-intent-card.ct-chat-inline-card .ct-intent-summary { margin: 0 14px 12px; }
+.ct-intent-card.ct-chat-inline-card .ct-intent-foot { padding: 10px 14px; }
+#ct-intent-close,
+#ct-intent-close-x,
+#ct-code-create-close,
+#ct-code-create-close-x { display: none !important; }
+.ct-intent-mini-composer {
+  display: flex; align-items: center; gap: 6px; padding: 8px 12px;
+  border-top: 1px solid var(--line); background: var(--surface-editor);
+  border-radius: 0 0 12px 12px;
+}
+.ct-intent-mini-composer__input { flex: 1 1 auto; min-width: 0; height: 28px; }
+.ct-intent-mini-composer__input input { font-size: 11.5px; }
+.ct-code-create-card.ct-chat-inline-card .ct-code-create-head { flex-wrap: wrap; }
+.ct-code-create-card.ct-chat-inline-card .ct-code-create-body { display: flex; flex-direction: column; overflow: visible; }
+.ct-code-create-card.ct-chat-inline-card .ct-code-create-chat { border-right: 0; }
+.ct-code-create-card.ct-chat-inline-card .ct-code-create-chat__head { display: none; }
+.ct-code-create-card.ct-chat-inline-card .ct-code-create-feed { overflow: visible; }
+.ct-code-create-card.ct-chat-inline-card .ct-code-create-side { border-top: 1px solid var(--line); }
+.ct-code-create-card.ct-chat-inline-card .ct-code-create-side__body { overflow: visible; }
+.ct-code-create-card.ct-chat-inline-card .ct-code-create-foot__hint { white-space: normal; }
+.ct-chat-canvas--docked .ct-intent-opts--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ct-chat-canvas--docked .ct-intent-opts--3,
+.ct-chat-canvas--docked .ct-code-create-plancard__grid { grid-template-columns: 1fr; }
+@media (max-width: 760px) {
+  .ct-ai-dock { flex-basis: 260px; width: 260px; min-width: 240px; }
+  .ct-intent-head__selection { white-space: normal; }
+  .ct-intent-card.ct-chat-inline-card .ct-intent-opts--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ct-tree-chevron { transition: none; }
+}
 </style>
 </head>
 <body>
@@ -6243,26 +6354,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
             </button>
           </div>
         </div>
-        <button type="button" class="de-session-sidebar__new ct-sess-new" id="btn-dock-new" title="新建对话 (⌘N)">
-          <span class="ct-sess-new__left">
-            <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-add"/></svg>
-            <span>新对话</span>
-          </span>
-          <kbd class="de-kbd">⌘N</kbd>
-        </button>
         <div class="ct-dock-more">
-          <button type="button" class="ct-dock-more__item" data-cc-open="brief" aria-haspopup="dialog" title="无需预先创建工程，直接用 DevEco Code 对话创建工程">
-            <span class="ct-dock-more__item-left">
-              <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-toolwindow-project"/></svg>
-              <span>对话创建工程</span>
-            </span>
-          </button>
-          <button type="button" class="ct-dock-more__item" data-intent-open="modules" aria-haspopup="dialog" title="三步选定功能模块、应用类型与界面风格">
-            <span class="ct-dock-more__item-left">
-              <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-toolwindow-spark"/></svg>
-              <span>生成式意图确认</span>
-            </span>
-          </button>
           <button type="button" class="ct-dock-more__item" id="btn-dock-skills">
             <span class="ct-dock-more__item-left">
               <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-skill"/></svg>
@@ -6290,8 +6382,29 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
             </span>
           </button>
         </div>
+        <div class="de-segmented de-segmented--full ct-sess-filter" role="tablist" aria-label="会话状态筛选">
+          <button type="button" class="de-segmented__item" role="tab" data-sfilter="all" aria-selected="true">全部</button>
+          <button type="button" class="de-segmented__item" role="tab" data-sfilter="running" aria-selected="false">运行</button>
+          <button type="button" class="de-segmented__item" role="tab" data-sfilter="waiting" aria-selected="false">待审</button>
+          <button type="button" class="de-segmented__item" role="tab" data-sfilter="starred" aria-selected="false">收藏</button>
+        </div>
+        <button type="button" class="de-session-sidebar__new ct-sess-new" id="btn-dock-new" title="新建对话 (⌘N)">
+          <span class="ct-sess-new__left">
+            <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-add"/></svg>
+            <span>新对话</span>
+          </span>
+          <kbd class="de-kbd">⌘N</kbd>
+        </button>
+        <section class="ct-pinned-section" id="ct-pinned-section" aria-label="置顶对话">
+          <div class="ct-pinned-heading">
+            <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-pin"/></svg>
+            <span>置顶对话</span>
+            <span class="ct-pinned-cnt" id="ct-pinned-cnt">0</span>
+          </div>
+          <div class="ct-pinned-list" id="ct-pinned-list"></div>
+        </section>
         <div class="ct-tree-bar">
-          <span class="ct-tree-bar__label">对话</span>
+          <span class="ct-tree-bar__label">Projects</span>
           <div style="display:inline-flex;align-items:center">
             <span class="ct-filter-badge" id="ct-filter-badge" hidden></span>
             <button type="button" class="ct-filter-btn" id="btn-sess-filter-pop" aria-expanded="false" aria-haspopup="menu" title="对话筛选、添加机器与查看用量" aria-label="对话更多操作">
@@ -6327,7 +6440,6 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
           <div class="ct-tabs-list" role="tablist" aria-label="已打开视图">
             <div class="de-tab ct-tab" data-file-tab="__chat__" data-selected="true">
               <button type="button" role="tab" class="de-tab__main" aria-selected="true">
-                <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-tool-windows-aiassistanttoolwindow"/></svg>
                 <span>DevEco Code</span>
               </button>
               <button type="button" class="ct-tab__close" aria-label="关闭 DevEco Code" title="关闭页签">×</button>
@@ -6799,18 +6911,19 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
   </div>
 
   <!-- 生成式意图确认卡片（三步：功能模块 → 应用类型 → 界面风格） -->
-  <div class="ct-intent-backdrop" id="ct-intent-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="ct-intent-title">
-    <div class="ct-intent-card">
+  <div class="ct-intent-backdrop" id="ct-intent-backdrop" hidden aria-hidden="true">
+    <div class="ct-intent-card" id="ct-intent-card">
       <div class="ct-intent-head">
         <span class="ct-intent-head__lead">
           <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-toolwindow-spark"/></svg>
-          <strong id="ct-intent-title">生成式意图确认</strong>
+          <strong id="ct-intent-title">需要确认 · 生成式意图</strong>
+          <span class="ct-intent-head__selection" id="ct-intent-head-selection">已选 3 模块 · 电商购物 · 沉浸卡片</span>
         </span>
         <button type="button" class="de-icon-button de-icon-button--s" id="ct-intent-close-x" aria-label="关闭生成式意图确认" title="关闭 (Esc)">
           <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-close"/></svg>
         </button>
       </div>
-      <div class="ct-intent-sub">三步确认需求要素，确认后生成完整中文需求并预填到对话输入框（不会自动发送）。</div>
+      <div class="ct-intent-sub">三步确认需求要素，确认后生成开发计划与完整中文需求，并预填到对话输入框（不会自动发送）。</div>
       <ol class="ct-intent-steps" id="ct-intent-steps" aria-label="意图确认进度">
         <li class="ct-intent-step" data-intent-step="modules" data-state="active" aria-current="step">
           <span class="ct-intent-step__idx"><span class="ct-intent-step__num">1</span><svg class="de-svg-icon ct-intent-step__tick" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-actions-checked"/></svg></span>
@@ -6892,7 +7005,13 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
         <span style="font-size:11px;color:var(--text-tertiary);">使用 Tab / 上下键选择，回车确认</span><span class="ct-intent-foot__spacer"></span>
         <button type="button" class="de-button de-button--quiet de-button--s" id="ct-intent-close">关闭</button>
         <button type="button" class="de-button de-button--primary de-button--s" id="ct-intent-next">下一步</button>
-        <button type="button" class="de-button de-button--primary de-button--s" id="ct-intent-confirm" hidden>生成任务意图</button>
+        <button type="button" class="de-button de-button--primary de-button--s" id="ct-intent-confirm" hidden>确认并生成计划</button>
+      </div>
+      <div class="ct-intent-mini-composer">
+        <label class="de-input ct-intent-mini-composer__input">
+          <input type="text" id="ct-intent-note" aria-label="补充意图需求" placeholder="补充其他需求（可选），确认时一并加入…">
+        </label>
+        <button type="button" class="de-button de-button--secondary de-button--s" id="ct-intent-note-add">加入意图</button>
       </div>
     </div>
   </div>
@@ -7035,7 +7154,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
   </div>
 
   <!-- 对话创建工程（无工程起始场景：左聊天对话 + 右工程配置 / 脚手架预览，最大 960×600） -->
-  <div class="ct-code-create-backdrop" id="ct-code-create-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="ct-code-create-title">
+  <div class="ct-code-create-backdrop" id="ct-code-create-backdrop" hidden aria-hidden="true">
     <div class="ct-code-create-card" id="ct-code-create-card">
       <div class="ct-code-create-head">
         <span class="ct-code-create-head__lead">
@@ -7167,6 +7286,8 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
     ],
     extraHosts: [],
     collapsedHosts: {},
+    collapsedProjects: {},
+    collapsedWorktrees: {},
     ctSpawnSeq: 1,
     traceDur: true,
     traceLvls: { turn: true, call: true, sub: true },
@@ -7208,6 +7329,46 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
 
   var SESSIONS = [
     {
+      id: 's_create',
+      group: 'today',
+      host: 'local',
+      project: 'Healthy_life',
+      worktree: '需求启动与建工程',
+      branch: 'main',
+      primary: true,
+      agent: 'glm',
+      model: 'glm-5.1',
+      title: '对话创建工程',
+      status: 'waiting',
+      time: '3m',
+      starred: false,
+      inline: 'create',
+      turns: [
+        { role: 'user', text: '帮我创建一个社区团购 HarmonyOS 应用，包含商品、团购、订单，适配手机和折叠屏。' },
+        { role: 'ai', summary: '可以，这次不需要你先手动建工程。我已在对话里拆好 3 步流程，确认方案后即可直接生成可运行的 HarmonyOS Stage 工程。' }
+      ]
+    },
+    {
+      id: 's_intent',
+      group: 'today',
+      host: 'local',
+      project: 'Healthy_life',
+      worktree: '需求启动与建工程',
+      branch: 'main',
+      primary: false,
+      agent: 'codex',
+      model: 'codex',
+      title: '生成式意图确认',
+      status: 'waiting',
+      time: '6m',
+      starred: false,
+      inline: 'intent',
+      turns: [
+        { role: 'user', text: '我想做一个鸿蒙购物应用，先在对话里帮我把功能范围、应用类型和界面风格定下来。' },
+        { role: 'ai', summary: '好，先用三张可点击的卡片把需求收敛清楚。你随时可以回退调整，确认后我会生成开发计划，并把完整任务意图预填到当前对话输入框。' }
+      ]
+    },
+    {
       id: 's_pin',
       group: 'starred',
       host: 'local',
@@ -7219,7 +7380,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
       title: 'SafeArea 规范与复验',
       status: 'done',
       time: '12m',
-      starred: true,
+      starred: false,
       turns: [
         { role: 'user', text: '整理折叠屏展开态底部操作栏安全区避让规范' },
         {
@@ -7241,10 +7402,10 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
       primary: true,
       agent: 'glm',
       model: 'glm-5.1',
-      title: '结算底栏安全区避让',
+      title: '结算底栏避让与拾取',
       status: 'waiting',
       time: 'now',
-      starred: false,
+      starred: true,
       turns: [
         { role: 'user', text: '修复 Mate X6 展开态底部去结算按钮被手势条遮挡 12vp 的问题' },
         {
@@ -7279,12 +7440,12 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
       worktree: '增量构建与性能',
       branch: 'wt/perf',
       primary: false,
-      agent: 'ds',
-      model: 'ds-v4',
-      title: '冷启动主线程耗时优化',
-      status: 'running',
-      time: '8m',
-      starred: false,
+      agent: 'glm',
+      model: 'glm-5.1',
+      title: '首装冷启动耗时优化',
+      status: 'done',
+      time: '25m',
+      starred: true,
       turns: [
         { role: 'user', text: '冷启动 1180ms 超出基线 900ms，帮我把主线程阻塞项挪到 TaskPool' },
         {
@@ -8008,6 +8169,35 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
     return '<span class="de-dot-status" aria-hidden="true"></span>';
   }
 
+  var SESSION_AGENT_ICONS = {
+    glm: '<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><use href="#ag-logo-glm"/></svg>',
+    codex: '<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><use href="#ag-logo-codex"/></svg>',
+    ds: '<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><use href="#ag-logo-ds"/></svg>',
+    claude: '<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><use href="#ag-logo-claude"/></svg>'
+  };
+
+  function sessionRowHtml(s, pinned) {
+    var active = (state.chatSubView === 'chat' && s.id === state.activeSessionId);
+    var ag = s.agent || 'glm';
+    var stDot = s.status === 'running'
+      ? '<span class="ct-run-ring" title="运行中"></span>'
+      : (s.status === 'done'
+        ? '<span class="ct-done-check" title="已完成"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-checkmark"/></svg></span>'
+        : statusDotHtml(s.status));
+    return '<div class="ct-sess-row' + (pinned ? ' ct-pinned-row' : '') + '" role="treeitem" aria-selected="' + (active ? 'true' : 'false') + '">' +
+      '<button type="button" class="de-nav__item" data-select-sess="' + escHtml(s.id) + '"' + (active ? ' aria-current="page"' : '') + ' title="' + escHtml(s.title) + '">' +
+        stDot +
+        '<span class="ct-ag-ico ct-ag-ico--' + ag + '" data-model-tip="' + escHtml(s.model || 'glm-5.1') + '" title="模型：' + escHtml(s.model || 'glm-5.1') + '" aria-label="模型：' + escHtml(s.model || 'glm-5.1') + '">' + (SESSION_AGENT_ICONS[ag] || SESSION_AGENT_ICONS.glm) + '</span>' +
+        '<span class="de-nav__text">' + escHtml(s.title) + '</span>' +
+        '<span class="de-nav__meta">' + escHtml(s.time) + '</span>' +
+      '</button>' +
+      '<div class="ct-sess-acts">' +
+        '<button type="button" class="ct-sess-act" data-star-sess="' + escHtml(s.id) + '" aria-pressed="' + (s.starred ? 'true' : 'false') + '" title="' + (s.starred ? '取消置顶' : '置顶对话') + '" aria-label="' + (s.starred ? '取消置顶' : '置顶对话') + '"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-pin"/></svg></button>' +
+        '<button type="button" class="ct-sess-act" data-del-sess="' + escHtml(s.id) + '" title="删除对话" aria-label="删除"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-delete"/></svg></button>' +
+      '</div>' +
+    '</div>';
+  }
+
   function renderSessionTree() {
     var box = document.getElementById('ct-session-tree');
     if (!box) return;
@@ -8039,8 +8229,18 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
       filterBadge.hidden = (state.sessionFilter === 'all');
     }
     document.querySelectorAll('[data-sfilter]').forEach(function (b) {
-      b.setAttribute('aria-current', b.getAttribute('data-sfilter') === state.sessionFilter ? 'true' : 'false');
+      var selected = b.getAttribute('data-sfilter') === state.sessionFilter;
+      b.setAttribute('aria-current', selected ? 'true' : 'false');
+      b.setAttribute('aria-selected', selected ? 'true' : 'false');
     });
+
+    var pinned = SESSIONS.filter(function (s) { return !!s.starred; });
+    var pinnedSection = document.getElementById('ct-pinned-section');
+    var pinnedList = document.getElementById('ct-pinned-list');
+    var pinnedCnt = document.getElementById('ct-pinned-cnt');
+    if (pinnedSection) pinnedSection.hidden = pinned.length === 0;
+    if (pinnedCnt) pinnedCnt.textContent = String(pinned.length);
+    if (pinnedList) pinnedList.innerHTML = pinned.map(function (s) { return sessionRowHtml(s, true); }).join('');
 
     var filtered = SESSIONS.filter(function (s) {
       if (state.sessionFilter === 'starred') return !!s.starred;
@@ -8053,22 +8253,20 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
       return;
     }
 
-    var agIcoSvg = {
-      glm: '<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><use href="#ag-logo-glm"/></svg>',
-      codex: '<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><use href="#ag-logo-codex"/></svg>',
-      ds: '<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><use href="#ag-logo-ds"/></svg>',
-      claude: '<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><use href="#ag-logo-claude"/></svg>'
-    };
     var hosts = [
-      { id: 'local', name: '本机 Mac', sub: '', icon: 'desktop' },
-      { id: 'build', name: '鸿蒙构建机', sub: 'hm-build.local', icon: 'server' },
-      { id: 'cloud', name: '云测节点', sub: 'cloud-hm.vps', icon: 'cloud' }
+      { id: 'local', name: '本机 Mac', sub: '', icon: 'desktop', project: 'Healthy_life' },
+      { id: 'build', name: '鸿蒙构建机', sub: 'hm-build.local', icon: 'server', project: 'HarmonyPay_Kit' },
+      { id: 'cloud', name: '云测节点', sub: 'cloud-hm.vps', icon: 'cloud', project: 'SmartHome_Wearable' }
     ].concat(state.extraHosts || []);
+    var chevron = '<svg class="de-svg-icon ct-tree-chevron" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-chevrondown"/></svg>';
 
     box.innerHTML = hosts.map(function (h) {
       var hList = filtered.filter(function (s) { return (s.host || 'local') === h.id; });
       if (!hList.length && !h.isExtra) return '';
       var collapsed = !!(state.collapsedHosts && state.collapsedHosts[h.id]);
+      var projectName = h.project || (hList[0] && hList[0].project) || '未分配工程';
+      var projectKey = h.id + '|' + projectName;
+      var projectCollapsed = !!state.collapsedProjects[projectKey];
       var wtMap = {};
       var wtOrder = [];
       hList.forEach(function (s) {
@@ -8081,56 +8279,50 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
       });
       var wtHtml = wtOrder.map(function (wk) {
         var w = wtMap[wk];
+        var wtKey = projectKey + '|' + wk;
+        var wtCollapsed = !!state.collapsedWorktrees[wtKey];
         var aggStatus = w.list.some(function (x) { return x.status === 'waiting'; }) ? 'waiting'
           : (w.list.some(function (x) { return x.status === 'running'; }) ? 'running' : 'done');
         var aggDot = aggStatus === 'running'
           ? '<span class="ct-run-ring" title="运行中"></span>'
           : statusDotHtml(aggStatus);
-        var rowsHtml = w.list.map(function (s) {
-          var active = (state.chatSubView === 'chat' && s.id === state.activeSessionId);
-          var ag = s.agent || 'glm';
-          var stDot = s.status === 'running'
-            ? '<span class="ct-run-ring" title="运行中"></span>'
-            : statusDotHtml(s.status);
-          return '<div class="ct-sess-row" role="treeitem" aria-selected="' + (active ? 'true' : 'false') + '">' +
-            '<button type="button" class="de-nav__item" data-select-sess="' + escHtml(s.id) + '"' + (active ? ' aria-current="page"' : '') + ' title="' + escHtml(s.title) + '">' +
-              stDot +
-              '<span class="ct-ag-ico ct-ag-ico--' + ag + '" data-model-tip="' + escHtml(s.model || 'glm-5.1') + '" title="模型：' + escHtml(s.model || 'glm-5.1') + '" aria-label="模型：' + escHtml(s.model || 'glm-5.1') + '">' + (agIcoSvg[ag] || agIcoSvg.glm) + '</span>' +
-              '<span class="de-nav__text">' + escHtml(s.title) + '</span>' +
-              '<span class="de-nav__meta">' + escHtml(s.time) + '</span>' +
-            '</button>' +
-            '<div class="ct-sess-acts">' +
-              '<button type="button" class="ct-sess-act" data-star-sess="' + escHtml(s.id) + '" aria-pressed="' + (s.starred ? 'true' : 'false') + '" title="' + (s.starred ? '取消收藏' : '收藏') + '" aria-label="收藏"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-nodes-favorites"/></svg></button>' +
-              '<button type="button" class="ct-sess-act" data-del-sess="' + escHtml(s.id) + '" title="删除对话" aria-label="删除"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-delete"/></svg></button>' +
-            '</div>' +
-          '</div>';
-        }).join('');
+        var rowsHtml = w.list.map(function (s) { return sessionRowHtml(s, false); }).join('');
         return '<div class="ct-wt-blk">' +
           '<div class="ct-wt-bar">' +
-            aggDot +
-            '<span class="ct-wt-bar__name">' + escHtml(w.name) + '</span>' +
-            '<button type="button" class="ct-wt-add-btn" data-ct-wt-add="' + escHtml(h.id + '|' + w.name + '|' + w.branch) + '" title="在此 Worktree 新增并发 Agent" aria-label="新增并发 Agent"><svg viewBox="0 0 14 14" width="11" height="11" fill="none"><path d="M7 2.5v9M2.5 7h9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>' +
+            '<button type="button" class="ct-wt-toggle" data-ct-wt-toggle="' + escHtml(wtKey) + '" aria-expanded="' + (wtCollapsed ? 'false' : 'true') + '">' +
+              chevron + aggDot + '<span class="ct-wt-bar__name">' + escHtml(w.name) + '</span>' +
+            '</button>' +
+            '<button type="button" class="ct-wt-add-btn" data-ct-wt-add="' + escHtml(h.id + '|' + w.name + '|' + w.branch) + '" title="在此 Worktree 新增并发 Agent" aria-label="新增并发 Agent"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-add"/></svg></button>' +
           '</div>' +
-          '<div class="ct-wt-branch" title="对话：' + escHtml(w.list.map(function (s) { return s.title; }).join('、')) + '" aria-label="对话：' + escHtml(w.list.map(function (s) { return s.title; }).join('、')) + '">' + escHtml(w.branch) + '</div>' +
-          rowsHtml +
+          (wtCollapsed ? '' : '<div class="ct-wt-children">' +
+            '<div class="ct-wt-branch" title="分支：' + escHtml(w.branch) + '">' + escHtml(w.branch) + '</div>' +
+            rowsHtml +
+          '</div>') +
         '</div>';
-      }).join('') || '<div style="padding:3px 8px;font-size:10.5px;color:var(--text-tertiary)">已在线 · 等待派发任务</div>';
+      }).join('') || '<div class="ct-tree-empty">已在线 · 等待派发任务</div>';
 
       var hIcon = h.icon === 'desktop'
         ? '<svg viewBox="0 0 16 16" width="12" height="12" fill="none" style="flex:none;opacity:.8"><rect x="2" y="3" width="12" height="8" rx="1.4" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 13h5M8 11v2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>'
         : (h.icon === 'cloud'
           ? '<svg viewBox="0 0 16 16" width="12" height="12" fill="none" style="flex:none;opacity:.8"><path d="M4.5 11.5h7.2a2.6 2.6 0 0 0 .3-5.18A3.8 3.8 0 0 0 4.6 5.6 2.9 2.9 0 0 0 4.5 11.5Z" stroke="currentColor" stroke-width="1.25"/></svg>'
           : '<svg viewBox="0 0 16 16" width="12" height="12" fill="none" style="flex:none;opacity:.8"><rect x="2" y="2.5" width="12" height="4.5" rx="1" stroke="currentColor" stroke-width="1.25"/><rect x="2" y="9" width="12" height="4.5" rx="1" stroke="currentColor" stroke-width="1.25"/></svg>');
+      var projectHtml = '<div class="ct-project-blk">' +
+        '<button type="button" class="ct-project-bar" data-ct-project-toggle="' + escHtml(projectKey) + '" aria-expanded="' + (projectCollapsed ? 'false' : 'true') + '">' +
+          chevron + '<svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-toolwindow-project"/></svg>' +
+          '<span class="ct-project-bar__name">' + escHtml(projectName) + '</span>' +
+        '</button>' +
+        (projectCollapsed ? '' : '<div class="ct-project-list">' + wtHtml + '</div>') +
+      '</div>';
 
       return '<div class="ct-host-grp">' +
         '<button type="button" class="ct-host-bar" data-ct-host-toggle="' + escHtml(h.id) + '" aria-expanded="' + (collapsed ? 'false' : 'true') + '">' +
-          hIcon +
+          chevron + hIcon +
           '<span class="ct-host-bar__name">' + escHtml(h.name) + '</span>' +
           (h.sub ? '<span class="ct-host-bar__sub">' + escHtml(h.sub) + '</span>' : '') +
           '<span class="ct-host-bar__dot" title="在线"></span>' +
           '<span class="ct-host-bar__cnt">' + wtOrder.length + '</span>' +
         '</button>' +
-        (collapsed ? '' : wtHtml) +
+        (collapsed ? '' : '<div class="ct-host-body">' + projectHtml + '</div>') +
       '</div>';
     }).join('');
   }
@@ -8166,9 +8358,34 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
     '</div>';
   }
 
+  function restoreInlineSessionCards() {
+    [
+      { card: 'ct-intent-card', home: 'ct-intent-backdrop' },
+      { card: 'ct-code-create-card', home: 'ct-code-create-backdrop' }
+    ].forEach(function (pair) {
+      var card = document.getElementById(pair.card);
+      var home = document.getElementById(pair.home);
+      if (home) home.hidden = true;
+      if (card && home && card.parentElement !== home) home.appendChild(card);
+      if (card) card.classList.remove('ct-chat-inline-card');
+    });
+  }
+
+  function mountInlineSessionCard(kind) {
+    var isIntent = kind === 'intent';
+    var card = document.getElementById(isIntent ? 'ct-intent-card' : 'ct-code-create-card');
+    var slot = document.getElementById(isIntent ? 'ct-intent-inline-slot' : 'ct-create-inline-slot');
+    if (!card || !slot) return;
+    slot.appendChild(card);
+    card.classList.add('ct-chat-inline-card');
+    card.setAttribute('role', 'region');
+    card.setAttribute('aria-label', isIntent ? '生成式意图确认' : '对话创建工程');
+  }
+
   function renderChatCanvas() {
     var canvas = document.getElementById('chat-canvas');
     if (!canvas) return;
+    restoreInlineSessionCards();
 
     if (state.chatSubView === 'agents') {
       var agList = state.agents || [];
@@ -8366,10 +8583,11 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
           '<h2>Let\'s build.</h2>' +
           '<p>一站式鸿蒙应用开发 AI Agent</p>' +
           buildComposerHtml(true) +
-          '<div class="ct-starter-row">' +
-            '<button type="button" class="de-next-action" data-starter="排查折叠屏底部手势条遮挡 12vp 问题">修复折叠屏安全区遮挡</button>' +
-            '<button type="button" class="de-next-action" data-starter="分析冷启动 1180ms 热点并生成 TaskPool 补丁">冷启动性能调优</button>' +
-            '<button type="button" class="de-next-action" data-starter="执行上架 AGC 3.6 条款预检并自动修复">上架合规预检</button>' +
+          '<div class="ct-starter-row" aria-label="推荐快捷起点">' +
+            '<button type="button" class="de-chip" data-cc-open="brief"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-add"/></svg><span>对话创建工程</span></button>' +
+            '<button type="button" class="de-chip" data-intent-open="modules"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-toolwindow-spark"/></svg><span>生成式意图确认</span></button>' +
+            '<button type="button" class="de-chip" data-starter="把 @Design:Checkout.pix 设计稿转成 ArkTS 页面与组件"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-filetypes-html"/></svg><span>设计稿转ArkTS</span></button>' +
+            '<button type="button" class="de-chip" data-starter="排查折叠屏底部手势条遮挡 12vp 问题并定位根因"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-search"/></svg><span>问题分析定位</span></button>' +
           '</div>' +
         '</div>';
       return;
@@ -8409,6 +8627,11 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
       return thinkHtml + toolHtml +
         '<div class="de-unit-prose"><p>' + escHtml(t.summary || '') + fileChip + '</p>' + bulletsHtml + actsHtml + '</div>';
     }).join('');
+    if (sess.inline === 'intent') {
+      turnsHtml += '<div class="ct-chat-inline-slot" id="ct-intent-inline-slot"></div>';
+    } else if (sess.inline === 'create') {
+      turnsHtml += '<div class="ct-chat-inline-slot" id="ct-create-inline-slot"></div>';
+    }
 
     canvas.innerHTML =
       '<div class="ct-chat-head">' +
@@ -8421,6 +8644,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
       '</div>' +
       '<div class="ct-chat-scroll" id="ct-chat-scroll"><div class="ct-chat-col">' + turnsHtml + '</div></div>' +
       buildComposerHtml(false);
+    if (sess.inline) mountInlineSessionCard(sess.inline);
     var sc = document.getElementById('ct-chat-scroll');
     if (sc) sc.scrollTop = sc.scrollHeight;
   }
@@ -9961,7 +10185,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
         filterMenu.hidden = !open;
         filterBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
       });
-      filterMenu.querySelectorAll('[data-sfilter]').forEach(function (opt) {
+      aiDock.querySelectorAll('[data-sfilter]').forEach(function (opt) {
         opt.addEventListener('click', function (e) {
           e.stopPropagation();
           state.sessionFilter = opt.getAttribute('data-sfilter');
@@ -9978,11 +10202,25 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
       });
     }
 
-    if (tree) tree.addEventListener('click', function (e) {
+    if (aiDock) aiDock.addEventListener('click', function (e) {
       var hTog = e.target.closest('[data-ct-host-toggle]');
       if (hTog) {
         var hid = hTog.getAttribute('data-ct-host-toggle');
         state.collapsedHosts[hid] = !state.collapsedHosts[hid];
+        renderSessionTree();
+        return;
+      }
+      var projectTog = e.target.closest('[data-ct-project-toggle]');
+      if (projectTog) {
+        var projectKey = projectTog.getAttribute('data-ct-project-toggle');
+        state.collapsedProjects[projectKey] = !state.collapsedProjects[projectKey];
+        renderSessionTree();
+        return;
+      }
+      var wtTog = e.target.closest('[data-ct-wt-toggle]');
+      if (wtTog) {
+        var wtKey = wtTog.getAttribute('data-ct-wt-toggle');
+        state.collapsedWorktrees[wtKey] = !state.collapsedWorktrees[wtKey];
         renderSessionTree();
         return;
       }
@@ -10025,7 +10263,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
         if (item) {
           item.starred = !item.starred;
           renderSessionTree();
-          toast(item.starred ? '已收藏对话' : '已取消收藏');
+          toast(item.starred ? '已置顶对话' : '已取消置顶');
         }
         return;
       }
@@ -10261,6 +10499,10 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
         } else if (k === 'resolve-r2') {
           state.reviewResolved.r2 = true; state.verifyStates.perm = 'ok'; renderEditor(); renderRight(); renderDockFeed();
           toast('已修复并核销 module.json5:9');
+        } else if (k === 'edit-intent') {
+          document.dispatchEvent(new CustomEvent('ct:intent', { detail: 'modules' }));
+        } else if (k === 'open-create') {
+          document.dispatchEvent(new CustomEvent('ct:createproject', { detail: 'brief' }));
         } else if (k === 'back-chat') {
           state.chatSubView = 'chat'; renderDockFeed();
         }
@@ -10310,9 +10552,10 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
       var reqCtSess = qAg.get('session');
       if (reqCtSess && SESSIONS.some(function (s) { return s.id === reqCtSess; })) {
         state.activeSessionId = reqCtSess;
+        state.chatSubView = 'chat';
+        state.activeCenter = 'chat';
         syncCenterView();
         renderDockFeed();
-        renderRight();
       }
       if (qAg.get('new') === '1') {
         startNewChatSession(true);
@@ -10334,9 +10577,12 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
   /* === CT_V21_GENERATIVE_INTENT_JS === */
   (function initCtGenerativeIntent() {
     var backdrop = document.getElementById('ct-intent-backdrop');
-    if (!backdrop) return;
+    var card = document.getElementById('ct-intent-card');
+    if (!backdrop || !card) return;
     var hintEl = document.getElementById('ct-intent-hint');
     var summaryEl = document.getElementById('ct-intent-summary-text');
+    var headSummaryEl = document.getElementById('ct-intent-head-selection');
+    var noteEl = document.getElementById('ct-intent-note');
     var stepsEl = document.getElementById('ct-intent-steps');
     var btnPrev = document.getElementById('ct-intent-prev');
     var btnNext = document.getElementById('ct-intent-next');
@@ -10361,7 +10607,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
     function stepIndex() { return ORDER.indexOf(intent.step); }
 
     function optButtons(kind) {
-      return Array.prototype.slice.call(backdrop.querySelectorAll('[data-intent-' + kind + ']'));
+      return Array.prototype.slice.call(card.querySelectorAll('[data-intent-' + kind + ']'));
     }
 
     function render() {
@@ -10373,7 +10619,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
         if (st === 'active') li.setAttribute('aria-current', 'step');
         else li.removeAttribute('aria-current');
       });
-      Array.prototype.forEach.call(backdrop.querySelectorAll('[data-intent-pane]'), function (pane) {
+      Array.prototype.forEach.call(card.querySelectorAll('[data-intent-pane]'), function (pane) {
         pane.hidden = pane.getAttribute('data-intent-pane') !== intent.step;
       });
       hintEl.textContent = HINTS[intent.step] || '';
@@ -10388,6 +10634,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
       });
       summaryEl.textContent = '模块：' + (intent.modules.length ? intent.modules.join(' / ') : '未选择') +
         ' · 类型：' + intent.type + ' · 风格：' + intent.style;
+      if (headSummaryEl) headSummaryEl.textContent = '已选 ' + intent.modules.length + ' 模块 · ' + intent.type + ' · ' + intent.style;
       var noModule = intent.modules.length === 0;
       var last = idx === ORDER.length - 1;
       btnPrev.disabled = idx === 0;
@@ -10416,12 +10663,27 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
 
     function openIntent(step) {
       intent.step = ORDER.indexOf(step) !== -1 ? step : 'modules';
-      lastFocus = document.activeElement;
-      alignToComposer();
-      backdrop.hidden = false;
+      backdrop.hidden = true;
+      var intentSession = SESSIONS.find(function (s) { return s.id === 's_intent'; });
+      if (intentSession) intentSession.inline = 'intent';
+      state.activeSessionId = 's_intent';
+      state.chatSubView = 'chat';
+      state.activeCenter = 'chat';
+      if (state.activeRight === 'chat') {
+        state.activeRight = 'none';
+        renderRight();
+      }
+      if (state.viewMode === 'light') {
+        state.leftPanelMode = 'chat';
+        projectPane.hidden = true;
+        aiDock.hidden = false;
+        syncLeftSwapBtns();
+      }
+      syncCenterView();
+      renderDockFeed();
       render();
-      var first = backdrop.querySelector('.ct-intent-opt[aria-pressed="true"]') || backdrop.querySelector('.ct-intent-opt');
-      if (first && first.focus) first.focus();
+      var first = card.querySelector('.ct-intent-opt[aria-pressed="true"]') || card.querySelector('.ct-intent-opt');
+      if (first && first.focus) first.focus({ preventScroll: true });
     }
 
     function closeIntent(refocus) {
@@ -10441,8 +10703,10 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
 
     function buildRequirement() {
       var mods = intent.modules.length ? intent.modules.join('、') : '商品';
+      var note = noteEl ? noteEl.value.trim() : '';
       return '请为 Healthy_life 生成' + intent.type + '应用需求：覆盖' + mods +
-        ' 功能模块，界面风格采用「' + intent.style + '」，并输出页面结构、关键交互与 API 22 适配要点。';
+        ' 功能模块，界面风格采用「' + intent.style + '」，并输出页面结构、关键交互与 API 22 适配要点。' +
+        (note ? ' 补充要求：' + note + '。' : '');
     }
 
     function prefillComposer(text) {
@@ -10472,13 +10736,34 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
 
     function confirmIntent() {
       var text = buildRequirement();
+      var sess = SESSIONS.find(function (s) { return s.id === 's_intent'; });
+      if (sess) {
+        sess.inline = null;
+        sess.status = 'done';
+        sess.time = 'now';
+        sess.turns = sess.turns.filter(function (turn) { return !turn.intentPlan; });
+        sess.turns.push({
+          role: 'ai',
+          intentPlan: true,
+          thinking: '已完成生成式意图确认，并将补充需求合并到开发约束。',
+          summary: '开发计划已生成：先建立「' + intent.type + ' · ' + intent.style + '」页面骨架，再实现 ' + intent.modules.join('、') + ' 模块，最后进行 ArkUI 规范与多设备安全区复验。',
+          tools: ['分析 ' + intent.modules.length + ' 个功能模块', '生成页面与路由计划', '校验 API 22 / ArkTS 约束'],
+          actions: [{ k: 'edit-intent', label: '调整意图' }, { k: 'open-create', label: '转入工程创建' }]
+        });
+      }
       closeIntent(false);
+      renderSessionTree();
+      renderDockFeed();
       var ok = prefillComposer(text);
-      toast(ok ? '已生成任务意图，已预填到对话输入框（未发送）' : '已生成任务意图');
+      toast(ok ? '意图已确认，开发计划已生成；任务描述已预填（未发送）' : '意图已确认，开发计划已生成');
     }
 
-    backdrop.addEventListener('click', function (e) {
-      if (e.target === backdrop) { closeIntent(); return; }
+    card.addEventListener('click', function (e) {
+      if (e.target.closest('#ct-intent-note-add')) {
+        var note = noteEl ? noteEl.value.trim() : '';
+        toast(note ? '补充需求已加入当前意图' : '请先输入补充需求');
+        return;
+      }
       var modBtn = e.target.closest('[data-intent-module]');
       if (modBtn) { toggleModule(modBtn.getAttribute('data-intent-module')); return; }
       var typeBtn = e.target.closest('[data-intent-type]');
@@ -10497,6 +10782,13 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
       if (e.target.closest('#ct-intent-confirm')) { confirmIntent(); }
     });
 
+    if (noteEl) noteEl.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        document.getElementById('ct-intent-note-add').click();
+      }
+    });
+
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && !backdrop.hidden) {
         e.stopPropagation();
@@ -10509,6 +10801,9 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
       if (!opener) return;
       e.preventDefault();
       openIntent(opener.getAttribute('data-intent-open') || 'modules');
+    });
+    document.addEventListener('ct:intent', function (e) {
+      openIntent(e.detail || 'modules');
     });
 
     try {
@@ -11154,7 +11449,8 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
   /* === CT_V24_CODE_CREATE_PROJECT_JS === */
   (function initCtCodeCreateProject() {
     var backdrop = document.getElementById('ct-code-create-backdrop');
-    if (!backdrop) return;
+    var card = document.getElementById('ct-code-create-card');
+    if (!backdrop || !card) return;
     var feedEl = document.getElementById('ct-code-create-feed');
     var chatHeadEl = document.getElementById('ct-code-create-chat-head');
     var composerEl = document.getElementById('ct-code-create-composer');
@@ -11448,16 +11744,36 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
       opts = opts || {};
       if (ORDER.indexOf(stage) === -1) stage = 'brief';
       cur = stage;
+      var createSession = SESSIONS.find(function (s) { return s.id === 's_create'; });
+      if (createSession) {
+        createSession.status = stage === 'ready' ? 'done' : 'waiting';
+        createSession.time = 'now';
+      }
+      renderSessionTree();
       render();
       announce();
       if (opts.focus !== false) focusPrimary();
     }
 
     function openCreate(stage) {
-      if (backdrop.hidden) lastFocus = document.activeElement;
       if (ORDER.indexOf(stage) === -1) stage = 'brief';
       cur = stage;
-      backdrop.hidden = false;
+      backdrop.hidden = true;
+      state.activeSessionId = 's_create';
+      state.chatSubView = 'chat';
+      state.activeCenter = 'chat';
+      if (state.activeRight === 'chat') {
+        state.activeRight = 'none';
+        renderRight();
+      }
+      if (state.viewMode === 'light') {
+        state.leftPanelMode = 'chat';
+        projectPane.hidden = true;
+        aiDock.hidden = false;
+        syncLeftSwapBtns();
+      }
+      syncCenterView();
+      renderDockFeed();
       render();
       announce();
       focusPrimary();
@@ -11493,8 +11809,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
       toast('已进入工程会话：CommunityGroupBuy');
     }
 
-    backdrop.addEventListener('click', function (e) {
-      if (e.target === backdrop) { closeCreate(); return; }
+    card.addEventListener('click', function (e) {
       var t = e.target && e.target.closest ? e.target : null;
       if (!t) return;
       if (t.closest('#ct-code-create-close') || t.closest('#ct-code-create-close-x')) { closeCreate(); return; }
