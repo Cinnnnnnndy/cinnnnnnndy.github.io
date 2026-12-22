@@ -10129,6 +10129,15 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
   z-index: 40;
 }
 
+
+/* Hero quick-start chips: welcome screen only, hidden in active sessions */
+#ide-root .nx-center:not(.is-welcome) .nx-hero-chips {
+  display: none !important;
+}
+#ide-root .nx-center.is-welcome .nx-hero-chips {
+  display: flex !important;
+}
+
 </style>
 </head>
 <body>
