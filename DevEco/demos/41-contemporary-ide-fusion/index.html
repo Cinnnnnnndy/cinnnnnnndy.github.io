@@ -612,14 +612,15 @@
   .ct-undo-banner[hidden] { display: none !important; }
 
   .ct-tabs-bar {
-    height: 40px;
-    flex: 0 0 40px;
+    height: 30px;
+    min-height: 30px;
+    flex: 0 0 30px;
     display: flex;
     align-items: stretch;
     justify-content: space-between;
     background: var(--surface-tabstrip);
     border-bottom: 1px solid var(--line);
-    padding-right: 8px;
+    padding-right: 6px;
     overflow: hidden;
   }
   .ct-tabs-list {
@@ -633,8 +634,17 @@
   .ct-tab {
     flex: 0 0 auto;
     height: 100% !important;
+    min-height: 0 !important;
     border-radius: 0 !important;
     white-space: nowrap;
+  }
+  .ct-tab[data-selected="true"] {
+    box-shadow: inset 0 -1.5px 0 color-mix(in srgb, var(--text-primary) 50%, transparent) !important;
+    border-bottom-color: transparent !important;
+  }
+  .ct-tab[data-selected="true"]::after,
+  .ct-tab[data-selected="true"]::before {
+    height: 1.5px !important;
   }
   .ct-editor-quickbar {
     display: flex;
@@ -3440,9 +3450,28 @@
 .ct-breadcrumb-bar[hidden],
 .ct-editor-quickbar[hidden],
 .ct-editor-wrap[hidden] { display: none !important; }
-.ct-tab .de-tab__main { padding: 0 8px !important; font-size: 11.5px !important; }
+.ct-tab .de-tab__main {
+  height: 100% !important;
+  min-height: 0 !important;
+  padding: 0 8px !important;
+  gap: 4px !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+}
+.ct-tab[data-selected="true"] .de-tab__main {
+  font-weight: 560 !important;
+}
+.ct-tab .de-svg-icon {
+  width: 12px !important;
+  height: 12px !important;
+  opacity: 0.72;
+}
+.ct-tab[data-selected="true"] .de-svg-icon {
+  opacity: 0.95;
+}
 .ct-editor-quickbar { gap: 4px !important; }
-.ct-editor-quickbar .ct-ed-chip { padding: 0 6px !important; font-size: 10.5px !important; white-space: nowrap; }
+.ct-editor-quickbar .ct-ed-chip { height: 20px !important; padding: 0 6px !important; font-size: 10.5px !important; white-space: nowrap; }
 .ct-overlay-bar span { white-space: nowrap; }
 .ct-dock-msg code {
   font-family: var(--font-mono);
