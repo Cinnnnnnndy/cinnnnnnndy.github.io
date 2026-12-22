@@ -14585,14 +14585,14 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
 
 /* Next IDE: use the same elevated surfaces and breathing room as Code, not wireframe columns. */
 #ide-root .nx-ide-full {
-  gap: 8px;
-  padding: 8px;
+  gap: 6px;
+  padding: 4px 8px 8px;
   overflow: hidden;
   background: transparent;
 }
 #ide-root .nx-ide-full__topbar {
-  height: 44px;
-  padding: 0 12px;
+  height: 32px;
+  padding: 0 6px;
   border: 0;
   border-radius: 0;
   background: transparent; /* 顶栏直接落在背景底板上，不再使用卡片底 */
@@ -14604,11 +14604,23 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
   border: 0;
   background: var(--nx-s3, var(--surface-field));
 }
+#ide-root .nx-ide-full__proj-pill {
+  height: 26px;
+  padding: 0 9px;
+}
+#ide-root .nx-ide-sync-pill {
+  height: 26px;
+}
 #ide-root .nx-ide-full__topbar .de-button--secondary,
 #ide-root .nx-ide-full__topbar .de-icon-button {
   border-color: transparent;
   background: var(--nx-s3, var(--surface-field));
   box-shadow: none;
+}
+#ide-root .nx-ide-full__topbar-right .de-icon-button {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
 }
 #ide-root .nx-ide-full__topbar .de-button--secondary:hover,
 #ide-root .nx-ide-full__topbar .de-icon-button:hover {
@@ -14625,9 +14637,9 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
   display: inline-flex;
   align-items: center;
   gap: 2px;
-  height: 30px;
-  padding: 2px 4px;
-  border-radius: 9px;
+  height: 26px;
+  padding: 1px 4px;
+  border-radius: 7px;
   background: var(--nx-s3, var(--surface-field));
   border: 0;
 }
@@ -14635,7 +14647,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  height: 24px;
+  height: 22px;
   padding: 0 8px;
   border: 0;
   border-radius: 6px;
@@ -14668,8 +14680,8 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
   flex: none;
 }
 #ide-root .nx-ide-run-capsule .de-icon-button {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   background: transparent;
 }
 #ide-root .nx-ide-run-capsule .de-icon-button:hover {
