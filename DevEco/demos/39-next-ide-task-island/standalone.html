@@ -14966,6 +14966,208 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
 #ide-root .nx-ide-composer .de-composer__bar-left{flex:1 1 auto;flex-wrap:nowrap;overflow:visible;gap:0}
 #ide-root .nx-ide-composer .de-composer__bar-right{display:flex;align-items:center;gap:4px;flex:none}
 #ide-root .nx-ide-composer .de-context-pill{height:22px}
+
+/* === Inline in-chat cards for s_create & s_intent (no modal popups) === */
+#ide-root .nx-composer-toprow .nx-hero-chips {
+  flex-wrap: wrap !important;
+  overflow-x: visible !important;
+  row-gap: 6px;
+}
+#ide-root .nx-chat-inline-card {
+  width: 100%;
+  max-width: 720px;
+  border-radius: 14px;
+  border: 1px solid var(--nx-line, var(--line));
+  background: var(--nx-island-solid, var(--surface-card));
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 2px 10px rgb(15 23 42 / 4%);
+}
+#ide-root[data-theme="dark"] .nx-chat-inline-card {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.10);
+  box-shadow: none;
+}
+#ide-root .nx-chat-inline-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#ide-root .nx-chat-inline-card__title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+#ide-root .nx-chat-inline-card .de-phase-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--nx-s3, var(--surface-field));
+  border: 1px solid var(--nx-line, var(--line));
+}
+#ide-root[data-theme="dark"] .nx-chat-inline-card .de-phase-bar {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+#ide-root .nx-chat-inline-card .de-phase-step {
+  flex: 1 1 0;
+  justify-content: center;
+  height: 28px;
+  padding: 0 10px;
+  font-size: 11.5px;
+  font-weight: 500;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  transition: background 140ms ease, color 140ms ease;
+}
+#ide-root .nx-chat-inline-card .de-phase-step:hover {
+  color: var(--text-primary);
+  background: color-mix(in srgb, var(--text-primary) 6%, transparent);
+}
+#ide-root .nx-chat-inline-card .de-phase-step[data-state="active"] {
+  background: var(--nx-island-solid, var(--surface-window));
+  color: var(--color-brand, #0A59F7);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgb(15 23 42 / 8%);
+}
+#ide-root[data-theme="dark"] .nx-chat-inline-card .de-phase-step[data-state="active"] {
+  background: rgba(255, 255, 255, 0.12);
+  color: #7ab3ff;
+  box-shadow: none;
+}
+#ide-root .nx-chat-inline-card .de-phase-step[data-state="done"] {
+  color: var(--color-success, #16a34a);
+}
+#ide-root .nx-chat-inline-card .nx-intent-pane-title {
+  margin: 0 0 3px;
+  font-size: 14px;
+}
+#ide-root .nx-chat-inline-card .nx-intent-pane-note {
+  margin: 0 0 10px;
+  font-size: 12px;
+}
+#ide-root .nx-chat-inline-card .nx-intent-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+#ide-root .nx-chat-inline-card .nx-intent-grid--type,
+#ide-root .nx-chat-inline-card .nx-intent-grid--style {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#ide-root .nx-chat-inline-card .nx-intent-option {
+  padding: 11px 12px;
+  border-radius: 10px;
+  gap: 8px;
+  text-align: left;
+  background: var(--nx-s3, var(--surface-field));
+  border: 1px solid var(--nx-line, var(--line));
+}
+#ide-root[data-theme="dark"] .nx-chat-inline-card .nx-intent-option {
+  background: rgba(255, 255, 255, 0.035);
+  border-color: rgba(255, 255, 255, 0.10);
+}
+#ide-root .nx-chat-inline-card .nx-intent-option[aria-pressed="true"] {
+  border-color: var(--color-brand, #0A59F7);
+  background: color-mix(in srgb, var(--color-brand, #0A59F7) 8%, var(--nx-island-solid, var(--surface-card)));
+}
+#ide-root[data-theme="dark"] .nx-chat-inline-card .nx-intent-option[aria-pressed="true"] {
+  border-color: #5b9dff;
+  background: rgba(91, 157, 255, 0.13);
+}
+#ide-root .nx-chat-inline-card .nx-intent-option--style {
+  flex-direction: column;
+  align-items: stretch;
+  position: relative;
+}
+#ide-root .nx-chat-inline-card .nx-intent-option--style .nx-intent-option__mark {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+#ide-root .nx-chat-inline-card .nx-intent-sketch {
+  width: 100%;
+  height: 62px;
+}
+#ide-root .nx-chat-inline-card .nx-intent-summary {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  font-size: 12px;
+}
+#ide-root .nx-chat-inline-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 10px;
+  border-top: 1px solid var(--nx-line, var(--line));
+}
+#ide-root[data-theme="dark"] .nx-chat-inline-card__foot {
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+#ide-root .nx-chat-inline-card__meta {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+#ide-root .nx-chat-inline-card__btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#ide-root .nx-chat-create-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#ide-root .nx-chat-create-config {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+#ide-root .nx-chat-create-config .nx-create-config__row {
+  padding: 8px 10px;
+  font-size: 11.5px;
+}
+#ide-root .nx-chat-create-tree {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--nx-s3, var(--surface-field));
+  border: 1px solid var(--nx-line, var(--line));
+}
+#ide-root[data-theme="dark"] .nx-chat-create-tree {
+  background: rgba(255, 255, 255, 0.035);
+  border-color: rgba(255, 255, 255, 0.09);
+}
+#ide-root .nx-chat-inline-result {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+#ide-root .nx-chat-inline-result:empty {
+  display: none;
+}
+@media (max-width: 900px) {
+  #ide-root .nx-chat-inline-card .nx-intent-grid--type,
+  #ide-root .nx-chat-inline-card .nx-intent-grid--style,
+  #ide-root .nx-chat-create-config {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 #ide-root .nx-ide-side-panel { padding: 6px 8px 8px; }
 #ide-root .nx-ide-full__tree-item {
   height: 30px;
@@ -15803,6 +16005,135 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
   #ide-root .nx-intent-option:hover { transform: none; }
 }
 
+
+/* === Inline s_create label nowrap + Sidebar hierarchy cleanup & Pinned chats === */
+#ide-root .nx-chat-create-config .nx-create-config__row span {
+  white-space: nowrap;
+  flex: none;
+}
+
+/* Remove device/host background cards */
+#ide-root .nx-host__bar,
+#ide-root[data-theme="dark"] .nx-host__bar {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 4px 6px 2px !important;
+  min-height: 22px !important;
+  font-size: 11px !important;
+  color: var(--text-tertiary) !important;
+}
+#ide-root .nx-host__bar:hover,
+#ide-root[data-theme="dark"] .nx-host__bar:hover {
+  background: transparent !important;
+  color: var(--text-primary) !important;
+}
+#ide-root .nx-host__name {
+  color: var(--text-secondary) !important;
+  font-weight: 600 !important;
+}
+#ide-root .nx-host + .nx-host {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--nx-line, var(--line));
+}
+#ide-root .nx-host__body {
+  padding-left: 4px;
+  margin-top: 2px;
+}
+
+/* Remove Project active/selected card highlight */
+#ide-root .nx-proj[data-active="true"] > .nx-proj__row,
+#ide-root[data-theme="dark"] .nx-proj[data-active="true"] > .nx-proj__row,
+#ide-root .nx-proj[data-active="true"] .nx-proj__row,
+#ide-root[data-theme="dark"] .nx-proj[data-active="true"] .nx-proj__row {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+#ide-root .nx-proj__row {
+  background: transparent;
+  border: 0;
+  border-radius: 7px;
+  padding: 0 2px;
+}
+#ide-root .nx-proj__row:hover {
+  background: color-mix(in srgb, var(--text-primary) 4.5%, transparent) !important;
+}
+#ide-root .nx-proj__name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Clear tree indentation (Host -> Project -> Worktree -> Session) */
+#ide-root .nx-proj__list {
+  margin-left: 11px !important;
+  padding-left: 8px !important;
+  border-left: 1px solid var(--nx-line, var(--line));
+}
+#ide-root[data-theme="dark"] .nx-proj__list {
+  border-left-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Top Pinned Conversations section */
+#ide-root .nx-pinned-section {
+  padding: 0 2px 8px;
+  margin: 6px 0 6px;
+  border-bottom: 1px solid var(--nx-line, var(--line));
+}
+#ide-root[data-theme="dark"] .nx-pinned-section {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+#ide-root .nx-pinned-section[hidden] {
+  display: none !important;
+}
+#ide-root .nx-pinned-heading {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 6px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  letter-spacing: 0.01em;
+}
+#ide-root .nx-pinned-cnt {
+  margin-left: auto;
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+}
+#ide-root .nx-pinned-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+#ide-root .nx-pinned-row .nx-pinned-unpin {
+  margin-left: auto;
+  opacity: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-tertiary);
+  flex: none;
+}
+#ide-root .nx-pinned-row:hover .nx-pinned-unpin,
+#ide-root .nx-pinned-row .nx-pinned-unpin:focus-visible {
+  opacity: 1;
+}
+#ide-root .nx-pinned-row .nx-pinned-unpin:hover {
+  background: color-mix(in srgb, var(--text-primary) 8%, transparent);
+  color: var(--text-primary);
+}
+#ide-root .nx-pinned-row:hover .nx-sess-row__time {
+  display: none;
+}
+
 </style>
 </head>
 <body>
@@ -16202,6 +16533,14 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
         <span class="nx-side-waiting-bar__txt"><strong>待确认 (1)</strong> · Mate X6 底部遮挡</span>
       </button>
 
+      <div class="nx-pinned-section" id="nx-pinned-section">
+        <div class="nx-pinned-heading">
+          <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true" style="width:12px;height:12px;opacity:.7"><use href="#hm-ic-ide-pin"/></svg>
+          <span>置顶对话</span>
+          <span class="nx-pinned-cnt" id="nx-pinned-cnt">1</span>
+        </div>
+        <div class="nx-pinned-list" id="nx-pinned-list"></div>
+      </div>
       <div class="nx-sessions-heading nx-sessions-heading--flex">
         <span>Projects</span>
         <button type="button" class="nx-side-filter-btn" id="btn-side-filter-pop" aria-expanded="false" aria-haspopup="menu" title="筛选会话状态" aria-label="筛选会话状态">
@@ -16232,8 +16571,8 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
                 <button type="button" class="nx-proj__add" data-new-in-project="healthy" title="在该项目下新建对话" aria-label="在 Healthy_life 新建对话"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-add"/></svg></button>
               </div>
               <div class="nx-proj__list" id="proj-healthy-list">
-                <button type="button" class="nx-sess-row" data-create-open="brief" title="无需预先创建工程，直接用对话创建工程"><span class="de-dot-status" data-tone="info" aria-hidden="true"></span><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true" style="width:13px;height:13px;flex:none;opacity:.78"><use href="#hm-ic-ide-add"/></svg><span class="nx-sess-row__title">对话创建工程</span><span class="nx-sess-row__time">新建</span></button>
-                <button type="button" class="nx-sess-row" data-intent-open="modules" title="三步选定功能模块、应用类型与界面风格"><span class="de-dot-status" data-tone="info" aria-hidden="true"></span><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true" style="width:13px;height:13px;flex:none;opacity:.78"><use href="#hm-ic-ide-ai填充"/></svg><span class="nx-sess-row__title">生成式意图确认</span><span class="nx-sess-row__time">引导</span></button>
+                <button type="button" class="nx-sess-row" data-session="s_create" data-project="healthy" data-status="running" title="无需预先创建工程，直接用对话创建工程"><span class="de-dot-status" data-tone="info" aria-hidden="true"></span><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true" style="width:13px;height:13px;flex:none;opacity:.78"><use href="#hm-ic-ide-add"/></svg><span class="nx-sess-row__title">对话创建工程</span><span class="nx-sess-row__time">新建</span></button>
+                <button type="button" class="nx-sess-row" data-session="s_intent" data-project="healthy" data-status="waiting" title="三步选定功能模块、应用类型与界面风格"><span class="de-dot-status" data-tone="info" aria-hidden="true"></span><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true" style="width:13px;height:13px;flex:none;opacity:.78"><use href="#hm-ic-ide-ai填充"/></svg><span class="nx-sess-row__title">生成式意图确认</span><span class="nx-sess-row__time">引导</span></button>
                 <div class="nx-wt-group" data-wt-group="cart" data-wt-branch="feat/cart-checkout">
                   <div class="nx-wt-head" data-branch-tip="feat/cart-checkout" title="分支：feat/cart-checkout">
                     <span class="de-dot-status" data-tone="warn" title="待确认"></span>
@@ -16811,6 +17150,8 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
           </div>
           <button type="button" class="de-chip nx-composer-chip" id="btn-composer-term" title="打开 / 收起终端"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-工具栏-ic-ide-terminal"/></svg><span class="nx-term-chip-text">终端</span></button>
           <div class="nx-hero-chips" aria-label="推荐快捷起点">
+            <button type="button" class="de-chip" data-quick-session="s_create"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-add"/></svg><span>对话创建工程</span></button>
+            <button type="button" class="de-chip" data-quick-session="s_intent"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-ai填充"/></svg><span>生成式意图确认</span></button>
             <button type="button" class="de-chip" data-quick-session="s2"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-工具栏-ic-ide-gallery"/></svg><span>设计稿转ArkTS</span></button>
             <button type="button" class="de-chip" data-quick-session="s4"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-工具栏-ic-ide-codelineter"/></svg><span>问题分析定位</span></button>
           </div>
@@ -19017,6 +19358,27 @@ cindy@deveco Healthy_life % </pre>
 
   // 5 个融合场景会话数据（对齐方案 A：右侧 3 视角 + 子视角精准直达）
   var sessions = {
+    s_create: {
+      title: '对话创建工程 · CommunityGroupBuy',
+      tab: 'pane-code',
+      crumb: 'DevEco Code › <strong>对话创建工程</strong>',
+      html: [
+        '<div class="de-unit-user"><span>帮我创建一个社区团购 HarmonyOS 应用，包含商品、团购、订单，适配手机和折叠屏。</span></div>',
+        '<div class="de-unit-prose"><p>可以，这次不需要你先手动建工程。我已在对话里为你拆好 3 步流程，确认方案后即可直接生成可运行的 HarmonyOS Stage 工程。</p></div>',
+        '<div class="nx-chat-inline-card" id="nx-chat-create-card" data-create-stage="brief"></div>'
+      ].join('')
+    },
+    s_intent: {
+      title: '生成式意图确认 · 鸿蒙购物应用',
+      tab: 'pane-code',
+      crumb: 'Healthy_life › DevEco Code › <strong>生成式意图确认</strong>',
+      html: [
+        '<div class="de-unit-user"><span>我想做一个鸿蒙购物应用，先在对话里帮我把功能范围、应用类型和界面风格定下来。</span></div>',
+        '<div class="de-unit-prose"><p>好，先用三张可点击的卡片把需求收敛清楚。你随时可以回退调整，确认后我会直接在当前对话里生成开发计划，也能一键转入工程创建。</p></div>',
+        '<div class="nx-chat-inline-card" id="nx-chat-intent-card"></div>',
+        '<div class="nx-chat-inline-result" id="nx-chat-intent-result"></div>'
+      ].join('')
+    },
     s1: {
       title: '购物车结算重构 · 批注与 UI 局部修改',
       tab: 'pane-code',
@@ -19711,6 +20073,249 @@ cindy@deveco Healthy_life % </pre>
 
   var btnNewSession = document.getElementById('btn-new-session');
 
+  /* === Inline in-chat state & renderers for s_create & s_intent === */
+  var currentCreateStage = 'brief';
+  var chatIntentState = {
+    step: 1,
+    modules: ['product', 'cart', 'order'],
+    type: 'shop',
+    style: 'immersive',
+    confirmed: false
+  };
+  var CHAT_INTENT_MODULE_LABELS = { product: '商品', cart: '购物车', order: '订单', payment: '支付' };
+  var CHAT_INTENT_TYPE_LABELS = { shop: '电商购物', content: '内容资讯', service: '生活服务' };
+  var CHAT_INTENT_STYLE_LABELS = { immersive: '沉浸卡片', classic: '经典分栏', compact: '紧凑效率' };
+
+  function intentSketchHtml(kind) {
+    return '<span class="nx-intent-sketch nx-intent-sketch--' + kind + '" aria-hidden="true">' +
+      '<span class="nx-intent-sketch__top"></span>' +
+      '<span class="nx-intent-sketch__body">' +
+        '<span class="nx-intent-sketch__side"></span>' +
+        '<span class="nx-intent-sketch__main">' +
+          '<span class="nx-intent-sketch__hero"></span>' +
+          '<span class="nx-intent-sketch__cards">' +
+            '<span class="nx-intent-sketch__card"></span>' +
+            '<span class="nx-intent-sketch__card"></span>' +
+            '<span class="nx-intent-sketch__card"></span>' +
+          '</span>' +
+        '</span>' +
+      '</span>' +
+    '</span>';
+  }
+
+  function renderChatCreateCard(stage) {
+    if (stage === 'brief' || stage === 'plan' || stage === 'ready') currentCreateStage = stage;
+    var card = document.getElementById('nx-chat-create-card');
+    if (!card) return;
+    card.setAttribute('data-create-stage', currentCreateStage);
+    var order = { brief: 1, plan: 2, ready: 3 };
+    var cur = order[currentCreateStage] || 1;
+    function stepState(n) { return n < cur ? 'done' : (n === cur ? 'active' : ''); }
+    var headBadge = currentCreateStage === 'brief'
+      ? '<span class="de-tag de-tag--brand">0 → 1 · 未关联工程</span>'
+      : (currentCreateStage === 'plan'
+        ? '<span class="de-tag de-tag--warn">待确认方案</span>'
+        : '<span class="de-tag de-tag--success">已创建 · CommunityGroupBuy</span>');
+
+    var bodyHtml = '';
+    var footMeta = '';
+    var footBtns = '';
+    if (currentCreateStage === 'brief') {
+      bodyHtml =
+        '<div class="nx-intent-pane-title">已提取首版应用需求</div>' +
+        '<p class="nx-intent-pane-note">无需手动打开新建工程向导。确认无误后直接生成工程方案，或先切到生成式意图卡片继续细化。</p>' +
+        '<div class="nx-chat-create-tags">' +
+          '<span class="de-tag">社区团购</span>' +
+          '<span class="de-tag">商品 / 团购 / 订单</span>' +
+          '<span class="de-tag">Phone + Foldable</span>' +
+          '<span class="de-tag de-tag--success">API 22 · Stage · V2</span>' +
+        '</div>' +
+        '<div class="nx-create-summary">当前会话尚未关联工程目录。进入下一步后，Code 会给出工程名、模块拆分、目标设备与依赖配置供你确认。</div>';
+      footMeta = '步骤 1 / 3 · 需求拆解完成';
+      footBtns =
+        '<button type="button" class="de-button de-button--secondary de-button--s" data-chat-create-action="to-intent">先用生成式意图细化</button>' +
+        '<button type="button" class="de-button de-button--primary de-button--s" data-chat-create-action="to-plan">生成工程方案</button>';
+    } else if (currentCreateStage === 'plan') {
+      bodyHtml =
+        '<div class="nx-intent-pane-title">确认工程方案：CommunityGroupBuy</div>' +
+        '<p class="nx-intent-pane-note">采用 HarmonyOS API 22、Stage 模型与 ArkTS V2，默认适配直板手机与折叠屏 Mate X6。</p>' +
+        '<div class="nx-chat-create-config">' +
+          '<div class="nx-create-config__row"><span>工程名称</span><strong>CommunityGroupBuy</strong></div>' +
+          '<div class="nx-create-config__row"><span>项目位置</span><strong>~/DevEcoProjects/</strong></div>' +
+          '<div class="nx-create-config__row"><span>模型 / 语言</span><strong>Stage 模型 · ArkTS V2 · API 22</strong></div>' +
+          '<div class="nx-create-config__row"><span>目标设备</span><strong>直板手机 + 折叠屏 Mate X6</strong></div>' +
+          '<div class="nx-create-config__row" style="grid-column:1 / -1"><span>首版模块</span><strong>entry / HomePage / GroupBuyPage / OrderPage</strong></div>' +
+        '</div>';
+      footMeta = '步骤 2 / 3 · 等待你确认配置';
+      footBtns =
+        '<button type="button" class="de-button de-button--secondary de-button--s" data-chat-create-action="to-brief">返回上一步</button>' +
+        '<button type="button" class="de-button de-button--primary de-button--s" data-chat-create-action="to-ready">确认并创建工程</button>';
+    } else {
+      var tRow = function (name, depth, isNew) {
+        return '<div class="nx-create-tree__row" data-depth="' + depth + '" data-new="' + (isNew ? 'true' : 'false') + '">' + svgIcon('hm-ic-ide-file') + '<span>' + name + '</span></div>';
+      };
+      bodyHtml =
+        '<div class="nx-create-success"><strong>工程已创建并初始化完成。</strong> 依赖与构建脚本已就绪，你可以直接查看源码、打开预览画布，或切到完整 IDE 视图继续开发。</div>' +
+        '<div class="nx-chat-create-tree">' +
+          '<div class="nx-create-tree">' +
+            tRow('CommunityGroupBuy/', 0, false) +
+            tRow('build-profile.json5', 1, true) +
+            tRow('oh-package.json5', 1, true) +
+            tRow('entry/src/main/ets/pages/', 1, false) +
+            tRow('HomePage.ets', 2, true) +
+            tRow('GroupBuyPage.ets', 2, true) +
+            tRow('OrderPage.ets', 2, true) +
+          '</div>' +
+        '</div>' +
+        '<div class="de-next-actions" style="margin-top:2px">' +
+          '<button type="button" class="de-next-action" data-chat-create-action="open-code">在右侧查看源码</button>' +
+          '<button type="button" class="de-next-action" data-chat-create-action="open-preview">打开预览画布</button>' +
+          '<button type="button" class="de-next-action" data-chat-create-action="open-ide">切到完整 IDE 视图</button>' +
+        '</div>';
+      footMeta = '步骤 3 / 3 · 脚手架已生成';
+      footBtns =
+        '<button type="button" class="de-button de-button--secondary de-button--s" data-chat-create-action="to-plan">回看工程方案</button>';
+    }
+
+    card.innerHTML =
+      '<div class="nx-chat-inline-card__head">' +
+        '<span class="nx-chat-inline-card__title">对话创建工程</span>' +
+        headBadge +
+      '</div>' +
+      '<div class="de-phase-bar" role="tablist" aria-label="工程创建进度">' +
+        '<button type="button" class="de-phase-step" data-chat-create-step="brief" data-state="' + stepState(1) + '">01 · 需求拆解</button>' +
+        '<button type="button" class="de-phase-step" data-chat-create-step="plan" data-state="' + stepState(2) + '">02 · 工程方案确认</button>' +
+        '<button type="button" class="de-phase-step" data-chat-create-step="ready" data-state="' + stepState(3) + '">03 · 生成工程脚手架</button>' +
+      '</div>' +
+      '<div>' + bodyHtml + '</div>' +
+      '<div class="nx-chat-inline-card__foot">' +
+        '<span class="nx-chat-inline-card__meta">' + footMeta + '</span>' +
+        '<div class="nx-chat-inline-card__btns">' + footBtns + '</div>' +
+      '</div>';
+  }
+
+  function renderChatIntentResult() {
+    var box = document.getElementById('nx-chat-intent-result');
+    if (!box) return;
+    if (!chatIntentState.confirmed) { box.innerHTML = ''; return; }
+    var mods = chatIntentState.modules.map(function (k) { return CHAT_INTENT_MODULE_LABELS[k]; }).join('、');
+    var tName = CHAT_INTENT_TYPE_LABELS[chatIntentState.type];
+    var sName = CHAT_INTENT_STYLE_LABELS[chatIntentState.style];
+    box.innerHTML =
+      '<div class="de-unit-user"><span>确认意图：' + tName + '应用，包含 ' + mods + ' 模块，采用「' + sName + '」风格，遵循 API 22 / Stage / ArkTS V2。</span></div>' +
+      '<div class="de-unit-prose">' +
+        '<p><strong>已生成开发计划（HarmonyOS API 22 · Stage · ArkTS V2）</strong></p>' +
+        '<p>1. 信息架构：按「' + sName + '」布局搭建主框架，首屏承载 ' + mods + ' 核心入口。</p>' +
+        '<p>2. 多形态适配：默认配置直板（sm）、折叠展开（md）与三折叠（lg）响应式断点与 SafeArea 避让。</p>' +
+        '<p>3. 工程规范：锁定 <code>build-profile.json5</code> API 22 与 ArkTS V2 状态管理（<code>@ObservedV2</code> / <code>@Trace</code>）。</p>' +
+      '</div>' +
+      '<div class="de-next-actions">' +
+        '<button type="button" class="de-next-action" data-chat-intent-action="to-create">直接用此意图创建工程</button>' +
+        '<button type="button" class="de-next-action" data-chat-intent-action="re-edit">重新调整选项</button>' +
+        '<button type="button" class="de-next-action" data-chat-intent-action="open-preview">打开右侧预览画布</button>' +
+      '</div>';
+  }
+
+  function renderChatIntentCard() {
+    var card = document.getElementById('nx-chat-intent-card');
+    if (!card) return;
+    var step = chatIntentState.step;
+    function stepState(n) { return n < step ? 'done' : (n === step ? 'active' : ''); }
+    var modNames = chatIntentState.modules.map(function (k) { return CHAT_INTENT_MODULE_LABELS[k]; });
+    var modSummary = modNames.length ? modNames.join('、') : '待选择模块';
+    var typeLabel = CHAT_INTENT_TYPE_LABELS[chatIntentState.type];
+    var styleLabel = CHAT_INTENT_STYLE_LABELS[chatIntentState.style];
+    var okSvg = svgIcon('hm-ic-ide-ok');
+
+    var paneHtml = '';
+    if (step === 1) {
+      var modOpts = [
+        ['product', '商品', '列表、详情、搜索与分类浏览'],
+        ['cart', '购物车', '加购、改数量与结算栏避让'],
+        ['order', '订单', '确认订单、状态与物流追踪'],
+        ['payment', '支付', '收银台、优惠券与支付回调']
+      ];
+      paneHtml =
+        '<div class="nx-intent-pane-title">需要哪些功能模块？</div>' +
+        '<p class="nx-intent-pane-note">可多选。先搭出核心购物链路，其余模块可在生成后继续补充。</p>' +
+        '<div class="nx-intent-grid">' +
+          modOpts.map(function (o) {
+            var on = chatIntentState.modules.indexOf(o[0]) !== -1;
+            return '<button type="button" class="nx-intent-option" data-chat-intent-module="' + o[0] + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+              '<span class="nx-intent-option__copy"><span class="nx-intent-option__title">' + o[1] + '</span><span class="nx-intent-option__desc">' + o[2] + '</span></span>' +
+              '<span class="nx-intent-option__mark">' + okSvg + '</span></button>';
+          }).join('') +
+        '</div>';
+    } else if (step === 2) {
+      var typeOpts = [
+        ['shop', '电商购物', '聚焦浏览、对比、加购与交易转化'],
+        ['content', '内容资讯', '以推荐流、详情阅读与互动为主'],
+        ['service', '生活服务', '围绕预约、进度追踪与附近服务']
+      ];
+      paneHtml =
+        '<div class="nx-intent-pane-title">属于哪类应用？</div>' +
+        '<p class="nx-intent-pane-note">单选，AI 会按对应信息架构生成首页与导航骨架。</p>' +
+        '<div class="nx-intent-grid nx-intent-grid--type">' +
+          typeOpts.map(function (o) {
+            var on = chatIntentState.type === o[0];
+            return '<button type="button" class="nx-intent-option" data-chat-intent-type="' + o[0] + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+              '<span class="nx-intent-option__copy"><span class="nx-intent-option__title">' + o[1] + '</span><span class="nx-intent-option__desc">' + o[2] + '</span></span>' +
+              '<span class="nx-intent-option__mark">' + okSvg + '</span></button>';
+          }).join('') +
+        '</div>';
+    } else {
+      var styleOpts = [
+        ['immersive', '沉浸卡片', '大视觉焦点，卡片承载核心内容'],
+        ['classic', '经典分栏', '导航与内容并列，结构清晰稳定'],
+        ['compact', '紧凑效率', '高密度列表，突出查找与操作效率']
+      ];
+      paneHtml =
+        '<div class="nx-intent-pane-title">选择偏好的界面风格</div>' +
+        '<p class="nx-intent-pane-note">对照三种线框简图单选，确认后直接在对话里生成开发计划。</p>' +
+        '<div class="nx-intent-grid nx-intent-grid--style">' +
+          styleOpts.map(function (o) {
+            var on = chatIntentState.style === o[0];
+            return '<button type="button" class="nx-intent-option nx-intent-option--style" data-chat-intent-style="' + o[0] + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+              '<span class="nx-intent-option__mark">' + okSvg + '</span>' +
+              intentSketchHtml(o[0]) +
+              '<span class="nx-intent-option__copy"><span class="nx-intent-option__title">' + o[1] + '</span><span class="nx-intent-option__desc">' + o[2] + '</span></span></button>';
+          }).join('') +
+        '</div>' +
+        '<div class="nx-intent-summary"><strong>意图预览：</strong><span>' + typeLabel + '应用 · ' + modSummary + ' · ' + styleLabel + '</span></div>';
+    }
+
+    var selText = (modNames.length ? '已选 ' + modNames.length + ' 个模块' : '至少选择 1 个模块') + ' · ' + typeLabel + ' · ' + styleLabel;
+    card.innerHTML =
+      '<div class="nx-chat-inline-card__head">' +
+        '<span class="nx-chat-inline-card__title">生成式意图确认</span>' +
+        '<span class="de-tag de-tag--brand">对话内引导 · 可随时修改</span>' +
+      '</div>' +
+      '<div class="de-phase-bar" role="tablist" aria-label="意图确认进度">' +
+        '<button type="button" class="de-phase-step" data-chat-intent-step="1" data-state="' + stepState(1) + '">01 · 功能模块</button>' +
+        '<button type="button" class="de-phase-step" data-chat-intent-step="2" data-state="' + stepState(2) + '">02 · 应用类型</button>' +
+        '<button type="button" class="de-phase-step" data-chat-intent-step="3" data-state="' + stepState(3) + '">03 · 界面风格</button>' +
+      '</div>' +
+      '<div>' + paneHtml + '</div>' +
+      '<div class="nx-chat-inline-card__foot">' +
+        '<span class="nx-chat-inline-card__meta">' + selText + '</span>' +
+        '<div class="nx-chat-inline-card__btns">' +
+          '<button type="button" class="de-button de-button--secondary de-button--s" data-chat-intent-action="prev"' + (step === 1 ? ' disabled' : '') + '>上一步</button>' +
+          '<button type="button" class="de-button de-button--primary de-button--s" data-chat-intent-action="next"' + (step === 1 && !modNames.length ? ' disabled' : '') + '>' + (step === 3 ? '确认意图并生成计划' : '下一步') + '</button>' +
+        '</div>' +
+      '</div>';
+    renderChatIntentResult();
+  }
+
+  window.nxOpenInlineCreate = function (stage) {
+    if (stage === 'brief' || stage === 'plan' || stage === 'ready') currentCreateStage = stage;
+    loadSession('s_create');
+  };
+  window.nxOpenInlineIntent = function (stepKey) {
+    var map = { modules: 1, type: 2, style: 3 };
+    chatIntentState.step = map[stepKey] || 1;
+    loadSession('s_intent');
+  };
+
   function loadSession(key) {
     document.querySelectorAll('.nx-sess-row[data-session]').forEach(function(btn){
       if (btn.getAttribute('data-session') === key) btn.setAttribute('aria-current', 'page');
@@ -19751,6 +20356,16 @@ cindy@deveco Healthy_life % </pre>
     centerTitle.textContent = s.title;
     statusCrumb.innerHTML = s.crumb;
     feed.innerHTML = s.html;
+    if (key === 's_create') {
+      renderChatCreateCard(currentCreateStage);
+      if (typeof setRightVisible === 'function') setRightVisible(false);
+      return;
+    }
+    if (key === 's_intent') {
+      renderChatIntentCard();
+      if (typeof setRightVisible === 'function') setRightVisible(false);
+      return;
+    }
     switchRightTab(s.tab, s.sub);
   }
   loadSession('empty');
@@ -20159,6 +20774,84 @@ cindy@deveco Healthy_life % </pre>
 
   // 中间对话区交互委托（含点击 Subagent 卡片联动右侧轨迹视图）
   feed.addEventListener('click', function(e){
+    var createStepBtn = e.target.closest('[data-chat-create-step]');
+    if (createStepBtn) {
+      renderChatCreateCard(createStepBtn.getAttribute('data-chat-create-step'));
+      return;
+    }
+    var createActBtn = e.target.closest('[data-chat-create-action]');
+    if (createActBtn) {
+      var cAct = createActBtn.getAttribute('data-chat-create-action');
+      if (cAct === 'to-brief') renderChatCreateCard('brief');
+      else if (cAct === 'to-plan') { renderChatCreateCard('plan'); showToast('已生成工程方案，请核对配置后创建'); }
+      else if (cAct === 'to-ready') { renderChatCreateCard('ready'); showToast('已创建 CommunityGroupBuy 工程脚手架'); }
+      else if (cAct === 'to-intent') { chatIntentState.step = 1; loadSession('s_intent'); }
+      else if (cAct === 'open-code') { setRightVisible(true); switchRightTab('pane-code'); }
+      else if (cAct === 'open-preview') { setRightVisible(true); switchRightTab('pane-device', 'inspector'); }
+      else if (cAct === 'open-ide') { if (typeof window.setAppMode === 'function') window.setAppMode('ide'); }
+      return;
+    }
+    var intentStepBtn = e.target.closest('[data-chat-intent-step]');
+    if (intentStepBtn) {
+      var targetStep = Number(intentStepBtn.getAttribute('data-chat-intent-step'));
+      if (targetStep === 1 || chatIntentState.modules.length > 0) {
+        chatIntentState.step = targetStep;
+        renderChatIntentCard();
+      }
+      return;
+    }
+    var intentModBtn = e.target.closest('[data-chat-intent-module]');
+    if (intentModBtn) {
+      var mk = intentModBtn.getAttribute('data-chat-intent-module');
+      var mi = chatIntentState.modules.indexOf(mk);
+      if (mi === -1) chatIntentState.modules.push(mk);
+      else chatIntentState.modules.splice(mi, 1);
+      renderChatIntentCard();
+      return;
+    }
+    var intentTypeBtn = e.target.closest('[data-chat-intent-type]');
+    if (intentTypeBtn) {
+      chatIntentState.type = intentTypeBtn.getAttribute('data-chat-intent-type');
+      renderChatIntentCard();
+      return;
+    }
+    var intentStyleBtn = e.target.closest('[data-chat-intent-style]');
+    if (intentStyleBtn) {
+      chatIntentState.style = intentStyleBtn.getAttribute('data-chat-intent-style');
+      renderChatIntentCard();
+      return;
+    }
+    var intentActBtn = e.target.closest('[data-chat-intent-action]');
+    if (intentActBtn) {
+      var iAct = intentActBtn.getAttribute('data-chat-intent-action');
+      if (iAct === 'prev' && chatIntentState.step > 1) {
+        chatIntentState.step -= 1;
+        renderChatIntentCard();
+      } else if (iAct === 'next') {
+        if (chatIntentState.step < 3) {
+          if (chatIntentState.step === 1 && !chatIntentState.modules.length) return;
+          chatIntentState.step += 1;
+          renderChatIntentCard();
+        } else {
+          chatIntentState.confirmed = true;
+          renderChatIntentResult();
+          var resEl = document.getElementById('nx-chat-intent-result');
+          if (resEl && resEl.scrollIntoView) resEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          showToast('已确认意图并在当前对话生成开发计划');
+        }
+      } else if (iAct === 'to-create') {
+        currentCreateStage = 'plan';
+        loadSession('s_create');
+        showToast('已携带确认意图进入工程方案确认');
+      } else if (iAct === 're-edit') {
+        var cEl = document.getElementById('nx-chat-intent-card');
+        if (cEl && cEl.scrollIntoView) cEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else if (iAct === 'open-preview') {
+        setRightVisible(true);
+        switchRightTab('pane-device', 'inspector');
+      }
+      return;
+    }
     var tpl = e.target.closest('.nx-tpl-chip');
     if (tpl) {
       var cur = tpl.getAttribute('aria-pressed') === 'true';
@@ -23471,9 +24164,10 @@ cindy@deveco Healthy_life % </pre>
           var nextStar = row.getAttribute('data-starred') !== 'true';
           row.setAttribute('data-starred', nextStar ? 'true' : 'false');
           actEl.setAttribute('aria-pressed', nextStar ? 'true' : 'false');
-          actEl.setAttribute('title', nextStar ? '取消收藏' : '收藏');
+          actEl.setAttribute('title', nextStar ? '取消置顶' : '置顶到顶部');
           applyRichSessionFilter();
-          showToast(nextStar ? '已收藏至星标会话' : '已取消收藏');
+          if (typeof window.nxSyncPinnedSessions === 'function') window.nxSyncPinnedSessions();
+          showToast(nextStar ? '已置顶到顶部' : '已取消置顶');
         } else if (act === 'stop') {
           row.setAttribute('data-status', 'done');
           var runDot = row.querySelector('.nx-sess-dot-run');
@@ -23484,6 +24178,7 @@ cindy@deveco Healthy_life % </pre>
         } else if (act === 'archive') {
           row.setAttribute('data-archived', 'true');
           applyRichSessionFilter();
+          if (typeof window.nxSyncPinnedSessions === 'function') window.nxSyncPinnedSessions();
           showToast('已归档会话至历史记录');
         }
       });
@@ -25324,6 +26019,126 @@ cindy@deveco Healthy_life % </pre>
     });
   })();
 
+  /* === Pinned Conversations section + post-init inline right-pane guard === */
+  (function initNxPinnedAndInlineGuard() {
+    var pinnedSection = document.getElementById('nx-pinned-section');
+    var pinnedList = document.getElementById('nx-pinned-list');
+    var pinnedCnt = document.getElementById('nx-pinned-cnt');
+
+    function syncPinnedActive(activeKey) {
+      if (!pinnedList) return;
+      pinnedList.querySelectorAll('.nx-pinned-row').forEach(function (btn) {
+        if (btn.getAttribute('data-pinned-session') === activeKey) btn.setAttribute('aria-current', 'page');
+        else btn.removeAttribute('aria-current');
+      });
+    }
+
+    function syncPinnedSessions() {
+      if (!pinnedSection || !pinnedList) return;
+      var sources = Array.prototype.slice.call(
+        document.querySelectorAll('#nx-tree-scroll .nx-sess-row[data-starred="true"]:not([data-archived="true"])')
+      );
+      if (pinnedCnt) pinnedCnt.textContent = String(sources.length);
+      if (sources.length === 0) {
+        pinnedSection.hidden = true;
+        pinnedList.innerHTML = '';
+        return;
+      }
+      pinnedSection.hidden = false;
+      var frag = document.createDocumentFragment();
+      sources.forEach(function (src) {
+        var sessKey = src.getAttribute('data-session') || '';
+        var projId = src.getAttribute('data-project') || '';
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'nx-sess-row nx-pinned-row';
+        btn.setAttribute('data-pinned-session', sessKey);
+        if (projId) btn.setAttribute('data-project', projId);
+        if (src.getAttribute('aria-current') === 'page') btn.setAttribute('aria-current', 'page');
+        btn.title = (src.querySelector('.nx-sess-row__title') ? src.querySelector('.nx-sess-row__title').textContent : '') + '（置顶）';
+
+        var statusEl = src.querySelector('.de-dot-status, .nx-done-check, .nx-sess-dot-run, .nx-sess-dot-idle');
+        if (statusEl) btn.appendChild(statusEl.cloneNode(true));
+
+        var leadIcon = src.querySelector('.nx-ag-mini-icon');
+        if (!leadIcon) {
+          var svgs = src.querySelectorAll(':scope > svg.de-svg-icon');
+          if (svgs.length) leadIcon = svgs[0];
+        }
+        if (leadIcon) btn.appendChild(leadIcon.cloneNode(true));
+
+        var titleEl = src.querySelector('.nx-sess-row__title');
+        if (titleEl) btn.appendChild(titleEl.cloneNode(true));
+
+        var timeEl = src.querySelector('.nx-sess-row__time');
+        if (timeEl) btn.appendChild(timeEl.cloneNode(true));
+
+        var unpin = document.createElement('span');
+        unpin.className = 'nx-pinned-unpin';
+        unpin.setAttribute('role', 'button');
+        unpin.setAttribute('tabindex', '0');
+        unpin.setAttribute('data-unpin-session', sessKey);
+        unpin.setAttribute('title', '取消置顶');
+        unpin.setAttribute('aria-label', '取消置顶');
+        unpin.innerHTML = svgIcon('hm-ic-ide-pin');
+        btn.appendChild(unpin);
+
+        frag.appendChild(btn);
+      });
+      pinnedList.innerHTML = '';
+      pinnedList.appendChild(frag);
+    }
+
+    window.nxSyncPinnedSessions = syncPinnedSessions;
+    window.nxSyncPinnedActive = syncPinnedActive;
+
+    if (pinnedList) {
+      pinnedList.addEventListener('click', function (e) {
+        var unpinBtn = e.target.closest('[data-unpin-session]');
+        if (unpinBtn) {
+          e.stopPropagation();
+          var uk = unpinBtn.getAttribute('data-unpin-session');
+          var srcRow = document.querySelector('#nx-tree-scroll .nx-sess-row[data-session="' + uk + '"]');
+          if (srcRow) {
+            srcRow.setAttribute('data-starred', 'false');
+            var starBtn = srcRow.querySelector('[data-sess-act="star"]');
+            if (starBtn) {
+              starBtn.setAttribute('aria-pressed', 'false');
+              starBtn.setAttribute('title', '置顶到顶部');
+            }
+          }
+          syncPinnedSessions();
+          if (typeof applyRichSessionFilter === 'function') applyRichSessionFilter();
+          if (typeof showToast === 'function') showToast('已取消置顶');
+          return;
+        }
+        var rowBtn = e.target.closest('.nx-pinned-row');
+        if (!rowBtn) return;
+        var pid = rowBtn.getAttribute('data-project');
+        var sk = rowBtn.getAttribute('data-pinned-session');
+        if (pid && typeof setActiveProject === 'function') setActiveProject(pid, false);
+        if (sk && typeof loadSession === 'function') loadSession(sk);
+        if ((typeof mqNarrowDual !== 'undefined' && mqNarrowDual.matches) || (typeof mqCompactLeft !== 'undefined' && mqCompactLeft.matches && typeof rightExpanded !== 'undefined' && rightExpanded)) {
+          if (typeof setLeftVisible === 'function') setLeftVisible(false);
+        }
+      });
+    }
+
+    if (typeof loadSession === 'function') {
+      var prevLoadSessionFinal = loadSession;
+      loadSession = function (key, opts) {
+        var res = prevLoadSessionFinal.apply(this, arguments);
+        if (key === 's_create' || key === 's_intent') {
+          if (typeof setRightVisible === 'function') setRightVisible(false);
+        }
+        syncPinnedActive(key);
+        return res;
+      };
+    }
+
+    syncPinnedSessions();
+  })();
+
   /* Code-first project creation: a confirmed conversation becomes a new scaffold. */
   (function initNxCodeProjectCreation() {
     var layer = document.getElementById('nx-create-layer');
@@ -25435,7 +26250,7 @@ cindy@deveco Healthy_life % </pre>
     });
     try {
       var requestedCreate = new URLSearchParams(window.location.search).get('createproject');
-      if (requestedCreate === 'brief' || requestedCreate === 'plan' || requestedCreate === 'ready') openCreate(requestedCreate, null);
+      if (requestedCreate === 'brief' || requestedCreate === 'plan' || requestedCreate === 'ready') { if (typeof window.nxOpenInlineCreate === 'function') window.nxOpenInlineCreate(requestedCreate); }
     } catch (createError) {}
   })();
 
@@ -25796,7 +26611,7 @@ cindy@deveco Healthy_life % </pre>
     });
     try {
       var requestedIntent = new URLSearchParams(window.location.search).get('intent');
-      if (stepMap[requestedIntent]) openIntentCards(requestedIntent, null);
+      if (stepMap[requestedIntent]) { if (typeof window.nxOpenInlineIntent === 'function') window.nxOpenInlineIntent(requestedIntent); }
     } catch (intentError) {}
   })();
 
