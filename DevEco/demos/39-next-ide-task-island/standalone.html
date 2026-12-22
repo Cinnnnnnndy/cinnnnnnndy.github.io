@@ -13343,13 +13343,67 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
   color: var(--text-primary);
 }
 .nx-wt-branch {
+  display: none;
+}
+.nx-wt-head[data-branch-tip] {
+  position: relative;
+}
+.nx-wt-head[data-branch-tip]:hover::after {
+  content: attr(data-branch-tip);
+  position: absolute;
+  left: 20px;
+  top: calc(100% + 2px);
+  z-index: 90;
+  padding: 2px 7px;
+  border-radius: 6px;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 10px;
-  color: var(--text-tertiary);
-  padding: 0 4px 3px 15px;
+  font-size: 10.5px;
+  font-weight: 500;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  color: var(--text-primary);
+  background: var(--nx-s1, #ffffff);
+  box-shadow: 0 4px 14px rgba(15,23,42,0.14), 0 0 0 1px color-mix(in srgb, var(--text-primary) 10%, transparent);
+  pointer-events: none;
+}
+#ide-root[data-theme="dark"] .nx-wt-head[data-branch-tip]:hover::after {
+  background: #1d212b;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.1);
+}
+.nx-ide-full__topbar {
+  height: 44px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 12px;
+  background: var(--surface-nav, var(--bg-panel));
+  border-bottom: 1px solid var(--border-subtle, color-mix(in srgb, var(--text-primary) 8%, transparent));
+}
+.nx-ide-full__topbar-left,
+.nx-ide-full__topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.nx-ide-full__proj-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: color-mix(in srgb, var(--text-primary) 5%, transparent);
+  white-space: nowrap;
+}
+.nx-ide-full__proj-pill small {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-tertiary);
 }
 .nx-ag-mini-icon {
   position: relative;
@@ -14159,12 +14213,17 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
   color: var(--text-secondary);
 }
 .nx-quota-sep { flex: none; opacity: .45; }
+.nx-quota-icon-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
 .nx-quota-pop {
-  position: absolute;
-  left: 4px;
-  right: 4px;
-  bottom: calc(100% + 6px);
-  z-index: 260;
+  position: fixed;
+  left: 16px;
+  bottom: 48px;
+  width: 224px;
+  z-index: 420;
   padding: 10px 11px;
   border-radius: 12px;
   background: var(--nx-s1, #ffffff);
@@ -14182,15 +14241,15 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
   content: "";
   position: absolute;
   left: 0; right: 0; top: 100%;
-  height: 8px;
+  height: 12px;
 }
 #ide-root[data-theme="dark"] .nx-quota-pop {
   background: #1d212b;
   box-shadow: 0 14px 36px rgba(0,0,0,0.52), 0 0 0 1px rgba(255,255,255,0.09);
 }
-.nx-side-quota:hover .nx-quota-pop,
-.nx-side-quota:focus-within .nx-quota-pop,
-.nx-side-quota[data-open="true"] .nx-quota-pop {
+.nx-quota-icon-wrap:hover .nx-quota-pop,
+.nx-quota-icon-wrap:focus-within .nx-quota-pop,
+.nx-quota-icon-wrap[data-open="true"] .nx-quota-pop {
   opacity: 1;
   pointer-events: auto;
   transform: translateY(0);
@@ -14718,10 +14777,9 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
               </div>
               <div class="nx-proj__list" id="proj-healthy-list">
                 <div class="nx-wt-group" data-wt-group="cart" data-wt-branch="feat/cart-checkout">
-                  <div class="nx-wt-head">
+                  <div class="nx-wt-head" data-branch-tip="feat/cart-checkout" title="分支：feat/cart-checkout">
                     <span class="de-dot-status" data-tone="warn" title="待确认"></span>
                     <span class="nx-wt-head__title">购物车结算重构</span>
-                    <span class="nx-wt-primary">primary</span>
                     <button type="button" class="nx-wt-add" data-wt-add="cart" title="在此 Worktree 新增并发 Agent" aria-label="新增并发 Agent"><svg viewBox="0 0 14 14" width="12" height="12" fill="none" aria-hidden="true"><path d="M7 2.5v9M2.5 7h9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
                   </div>
                   <div class="nx-wt-branch">feat/cart-checkout</div>
@@ -14730,7 +14788,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
                 </div>
 
                 <div class="nx-wt-group" data-wt-group="perf" data-wt-branch="wt/perf">
-                  <div class="nx-wt-head">
+                  <div class="nx-wt-head" data-branch-tip="wt/perf" title="分支：wt/perf">
                     <span class="nx-run-ring" title="运行中"></span>
                     <span class="nx-wt-head__title">增量构建与性能画像</span>
                     <button type="button" class="nx-wt-add" data-wt-add="perf" title="在此 Worktree 新增并发 Agent" aria-label="新增并发 Agent"><svg viewBox="0 0 14 14" width="12" height="12" fill="none" aria-hidden="true"><path d="M7 2.5v9M2.5 7h9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
@@ -14764,7 +14822,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
               </div>
               <div class="nx-proj__list" id="proj-pay-list" hidden>
                 <div class="nx-wt-group" data-wt-group="signing" data-wt-branch="fix/agc-signing">
-                  <div class="nx-wt-head">
+                  <div class="nx-wt-head" data-branch-tip="fix/agc-signing" title="分支：fix/agc-signing">
                     <span class="nx-done-check" title="已完成"><svg viewBox="0 0 12 12" width="11" height="11" fill="none"><circle cx="6" cy="6" r="4.8" stroke="currentColor" stroke-width="1.2"/><path d="M4 6.1l1.4 1.4 2.7-2.8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                     <span class="nx-wt-head__title">AGC 签名与门禁</span>
                     <button type="button" class="nx-wt-add" data-wt-add="signing" title="在此 Worktree 新增并发 Agent" aria-label="新增并发 Agent"><svg viewBox="0 0 14 14" width="12" height="12" fill="none" aria-hidden="true"><path d="M7 2.5v9M2.5 7h9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
@@ -14797,7 +14855,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
               </div>
               <div class="nx-proj__list" id="proj-wear-list" hidden>
                 <div class="nx-wt-group" data-wt-group="watch" data-wt-branch="wt/watch-ui">
-                  <div class="nx-wt-head">
+                  <div class="nx-wt-head" data-branch-tip="wt/watch-ui" title="分支：wt/watch-ui">
                     <span class="nx-done-check"><svg viewBox="0 0 12 12" width="11" height="11" fill="none"><circle cx="6" cy="6" r="4.8" stroke="currentColor" stroke-width="1.2"/><path d="M4 6.1l1.4 1.4 2.7-2.8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                     <span class="nx-wt-head__title">穿戴端 UI 回归</span>
                     <button type="button" class="nx-wt-add" data-wt-add="watch" title="在此 Worktree 新增并发 Agent" aria-label="新增并发 Agent"><svg viewBox="0 0 14 14" width="12" height="12" fill="none" aria-hidden="true"><path d="M7 2.5v9M2.5 7h9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
@@ -14812,54 +14870,42 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
         </div>
       </div>
 
-      <div class="nx-side-add-machine">
-        <button type="button" class="nx-add-machine-btn" id="btn-nx-add-machine" aria-expanded="false" aria-haspopup="menu">
-          <svg viewBox="0 0 14 14" width="12" height="12" fill="none" aria-hidden="true"><path d="M7 2.5v9M2.5 7h9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-          <span>添加机器</span>
-        </button>
-      </div>
-
       <div class="nx-side-footer" aria-label="账号与设置">
         <button type="button" class="nx-account-btn" id="btn-tb-account" title="华为开发者账号 · 在线" aria-label="华为开发者账号">
           <span class="nx-user-avatar">C<span class="nx-user-avatar__dot"></span></span>
           <span class="nx-side-account-name">Cindy</span>
         </button>
         <div class="nx-side-footer__acts">
+          <div class="nx-quota-icon-wrap" id="nx-quota-wrap">
+            <button type="button" class="de-icon-button de-icon-button--s" id="btn-quota-icon" aria-label="模型周期配额（悬停查看）" title="模型周期配额">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2.6 10.6a6 6 0 1 1 10.8 0"/>
+                <path d="M8 8.4l2.9-2.4"/>
+                <circle cx="8" cy="8.6" r="1" fill="currentColor" stroke="none"/>
+              </svg>
+            </button>
+            <div class="nx-quota-pop" role="tooltip" aria-label="模型周期配额详情">
+              <div class="nx-quota-pop__head"><span>模型周期配额</span><span>本周期</span></div>
+              <div class="nx-quota-pop__row">
+                <div class="nx-quota-pop__meta"><strong><svg viewBox="0 0 24 24" width="12" height="12" style="color:#3859FF" aria-hidden="true"><use href="#ag-logo-glm"/></svg>GLM 5.1</strong><span>42% · 2h 48m</span></div>
+                <div class="nx-quota-track"><div class="nx-quota-fill nx-quota-fill--glm"></div></div>
+              </div>
+              <div class="nx-quota-pop__row">
+                <div class="nx-quota-pop__meta"><strong><svg viewBox="0 0 24 24" width="12" height="12" style="color:#D97757" aria-hidden="true"><use href="#ag-logo-claude"/></svg>Claude 4</strong><span>59% · 4d 6h</span></div>
+                <div class="nx-quota-track"><div class="nx-quota-fill nx-quota-fill--claude"></div></div>
+              </div>
+              <div class="nx-quota-pop__row">
+                <div class="nx-quota-pop__meta"><strong><svg viewBox="0 0 24 24" width="12" height="12" style="color:#10A37F" aria-hidden="true"><use href="#ag-logo-codex"/></svg>Codex 5.3</strong><span>18% · 6h 12m</span></div>
+                <div class="nx-quota-track"><div class="nx-quota-fill nx-quota-fill--codex"></div></div>
+              </div>
+              <div class="nx-quota-pop__row">
+                <div class="nx-quota-pop__meta"><strong><svg viewBox="0 0 24 24" width="12" height="12" style="color:#4D6BFE" aria-hidden="true"><use href="#ag-logo-ds"/></svg>DeepSeek V4</strong><span>31% · 1d 14h</span></div>
+                <div class="nx-quota-track"><div class="nx-quota-fill nx-quota-fill--ds"></div></div>
+              </div>
+            </div>
+          </div>
           <button type="button" class="de-icon-button de-icon-button--s nx-tb-notif" id="btn-notif-center" title="通知中心 · 2 待确认" aria-label="通知中心"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-工具栏-ic-ide-ring"/></svg><span class="nx-tb-dot"></span></button>
-          <button type="button" class="de-icon-button de-icon-button--s" id="btn-tb-settings" title="设置（外观主题 / 模型 / MCP / 技能 / 智能体）" aria-label="设置"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-工具栏-ic-ide-set"/></svg></button>
-        </div>
-      </div>
-
-      <div class="nx-side-quota" tabindex="0" aria-label="模型配额（悬停查看详情）">
-        <div class="nx-quota-mini">
-          <svg viewBox="0 0 24 24" width="11" height="11" style="color:#3859FF" aria-hidden="true"><use href="#ag-logo-glm"/></svg>
-          <span class="nx-quota-mini__track"><span class="nx-quota-mini__fill nx-quota-mini__fill--glm"></span></span>
-          <span class="nx-quota-mini__pct">42%</span>
-        </div>
-        <span class="nx-quota-sep" aria-hidden="true">·</span>
-        <div class="nx-quota-mini">
-          <span class="nx-quota-mini__pct">59%</span>
-          <svg viewBox="0 0 24 24" width="11" height="11" style="color:#D97757" aria-hidden="true"><use href="#ag-logo-claude"/></svg>
-          <span class="nx-quota-mini__track"><span class="nx-quota-mini__fill nx-quota-mini__fill--claude"></span></span>
-        </div>
-        <div class="nx-quota-pop" role="tooltip" aria-label="模型周期配额详情">
-          <div class="nx-quota-pop__head"><span>模型周期配额</span><span>本周期</span></div>
-          <div class="nx-quota-pop__row">
-            <div class="nx-quota-pop__meta"><strong><svg viewBox="0 0 24 24" width="12" height="12" style="color:#3859FF" aria-hidden="true"><use href="#ag-logo-glm"/></svg>GLM 5.1</strong><span>42% · 2h 48m</span></div>
-            <div class="nx-quota-track"><div class="nx-quota-fill nx-quota-fill--glm"></div></div>
-          </div>
-          <div class="nx-quota-pop__row">
-            <div class="nx-quota-pop__meta"><strong><svg viewBox="0 0 24 24" width="12" height="12" style="color:#D97757" aria-hidden="true"><use href="#ag-logo-claude"/></svg>Claude 4</strong><span>59% · 4d 6h</span></div>
-            <div class="nx-quota-track"><div class="nx-quota-fill nx-quota-fill--claude"></div></div>
-          </div>
-          <div class="nx-quota-pop__row">
-            <div class="nx-quota-pop__meta"><strong><svg viewBox="0 0 24 24" width="12" height="12" style="color:#10A37F" aria-hidden="true"><use href="#ag-logo-codex"/></svg>Codex 5.3</strong><span>18% · 6h 12m</span></div>
-            <div class="nx-quota-track"><div class="nx-quota-fill nx-quota-fill--codex"></div></div>
-          </div>
-          <div class="nx-quota-pop__row">
-            <div class="nx-quota-pop__meta"><strong><svg viewBox="0 0 24 24" width="12" height="12" style="color:#4D6BFE" aria-hidden="true"><use href="#ag-logo-ds"/></svg>DeepSeek V4</strong><span>31% · 1d 14h</span></div>
-            <div class="nx-quota-track"><div class="nx-quota-fill nx-quota-fill--ds"></div></div>
-          </div>
+          <button type="button" class="de-icon-button de-icon-button--s" id="btn-tb-settings" title="设置（外观主题 / 模型 / MCP / 技能 / 智能体 / 机器）" aria-label="设置"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-工具栏-ic-ide-set"/></svg></button>
         </div>
       </div>
 
@@ -14868,11 +14914,6 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
         <button type="button" role="menuitem" data-spawn-model="claude" data-spawn-cls="claude"><span><svg viewBox="0 0 24 24" width="12" height="12" style="color:#D97757" aria-hidden="true"><use href="#ag-logo-claude"/></svg>Claude 4</span><small>架构重构</small></button>
         <button type="button" role="menuitem" data-spawn-model="codex" data-spawn-cls="codex"><span><svg viewBox="0 0 24 24" width="12" height="12" style="color:#10A37F" aria-hidden="true"><use href="#ag-logo-codex"/></svg>Codex 5.3</span><small>并行验证</small></button>
         <button type="button" role="menuitem" data-spawn-model="ds-v4" data-spawn-cls="ds"><span><svg viewBox="0 0 24 24" width="12" height="12" style="color:#4D6BFE" aria-hidden="true"><use href="#ag-logo-ds"/></svg>DeepSeek V4</span><small>性能调优</small></button>
-      </div>
-      <div class="nx-side-popover" id="nx-add-machine-pop" role="menu" hidden>
-        <button type="button" role="menuitem" data-add-host="Mac mini" data-add-sub="mac-mini.local"><span>Mac mini</span><small>SSH</small></button>
-        <button type="button" role="menuitem" data-add-host="远端编译机" data-add-sub="hm-linux-02"><span>远端鸿蒙编译机</span><small>Linux</small></button>
-        <button type="button" role="menuitem" data-add-host="AGC 云真机池" data-add-sub="agc-cloud.hw"><span>AGC 云真机节点</span><small>Cloud</small></button>
       </div>
     </aside>
 
@@ -16278,69 +16319,108 @@ I  Ability: foldStatus expanded</pre>
         </div>
       </div>
 
-      <!-- 02 自己开发自己：自定义扩展面板 -->
+      <!-- 02 规范体检 · 上架预检 · 签名发版（三段式递进流程） -->
       <div class="nx-pane" id="pane-custom-ext">
         <div class="nx-pane__bar">
-          <strong>鸿蒙规范与埋点自检</strong>
-          <span class="de-tag de-tag--brand">AI 自建面板</span>
+          <div class="de-segmented" role="group" aria-label="规范与上架步骤">
+            <button type="button" class="de-segmented__item" data-extsub="lint" aria-selected="true">规范体检</button>
+            <button type="button" class="de-segmented__item" data-extsub="agc" aria-selected="false">上架预检</button>
+            <button type="button" class="de-segmented__item" data-extsub="sign" aria-selected="false">签名发版</button>
+          </div>
           <div class="nx-bar-right">
-            <button type="button" class="de-button de-button--secondary de-button--s" id="btn-pin-ext-pane">固定到右轨</button>
+            <button type="button" class="de-button de-button--secondary de-button--s" id="btn-pin-ext-pane">固定</button>
           </div>
         </div>
         <div class="nx-pane__body">
-          <div class="nx-ext-card">
-            <div class="nx-ext-card__row">
-              <strong>1. HDesign 2.0 语义 Token 门禁</strong>
-              <span class="de-tag de-tag--success">通过</span>
+          <!-- 步骤 1：规范体检 -->
+          <div id="ext-sub-lint" style="display:flex;flex-direction:column;gap:10px">
+            <div class="nx-ext-card">
+              <div class="nx-ext-card__row">
+                <strong>1. HDesign 2.0 语义 Token 门禁</strong>
+                <span class="de-tag de-tag--success">通过</span>
+              </div>
+              <span style="font-size:12px;color:var(--text-secondary)">dark/color.json 与 CartFooter.ets 均已对齐语义 Token</span>
             </div>
-            <span style="font-size:12px;color:var(--text-secondary)">dark/color.json 与 CartFooter.ets 均已对齐语义 Token</span>
-          </div>
-          <div class="nx-ext-card">
-            <div class="nx-ext-card__row">
-              <strong>2. 折叠屏 SafeArea 避让规则</strong>
-              <span class="de-tag de-tag--danger">1 告警</span>
+            <div class="nx-ext-card">
+              <div class="nx-ext-card__row">
+                <strong>2. 折叠屏 SafeArea 避让规则</strong>
+                <span class="de-tag de-tag--danger">1 告警</span>
+              </div>
+              <span style="font-size:12px;color:var(--text-secondary)">CartFooter.ets:L28 底部手势区遮挡 12vp，建议补全 expandSafeArea</span>
             </div>
-            <span style="font-size:12px;color:var(--text-secondary)">CartFooter.ets:L28 底部手势区遮挡 12vp，建议补全 expandSafeArea</span>
-          </div>
-          <div class="nx-ext-card">
-            <div class="nx-ext-card__row">
-              <strong>3. 端云埋点与隐私 API 合规</strong>
-              <span class="de-tag de-tag--success">通过</span>
+            <div class="nx-ext-card">
+              <div class="nx-ext-card__row">
+                <strong>3. 端云埋点与隐私 API 合规</strong>
+                <span class="de-tag de-tag--success">通过</span>
+              </div>
+              <span style="font-size:12px;color:var(--text-secondary)">结算页点击上报与权限 reason 声明校验全部通过</span>
             </div>
-            <span style="font-size:12px;color:var(--text-secondary)">结算页点击上报与权限 reason 声明校验全部通过</span>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
-            <button type="button" class="de-button de-button--primary de-button--s" id="btn-ext-fix-ai">AI 修复</button>
-            <button type="button" class="de-button de-button--secondary de-button--s" id="btn-pane-create-ext">+ 生成新工具面板</button>
-          </div>
-          <div class="nx-release-card" id="release-delivery-card">
-            <div class="nx-release-card__head">
-              <strong>签名与上架</strong>
-              <span class="de-tag de-tag--brand" id="sign-env-badge">Debug</span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
+              <button type="button" class="de-button de-button--primary de-button--s" id="btn-ext-fix-ai">AI 修复告警</button>
+              <button type="button" class="de-button de-button--secondary de-button--s" id="btn-pane-create-ext">+ 生成规则面板</button>
+              <button type="button" class="de-button de-button--secondary de-button--s" id="btn-ext-next-agc" style="margin-left:auto">下一步：上架预检 →</button>
             </div>
-            <div class="nx-release-sign-row">
-              <span style="font-size:11.5px;color:var(--text-secondary)">签名环境</span>
-              <div class="de-segmented" role="group" aria-label="切换签名环境">
-                <button type="button" class="de-segmented__item" data-sign-env="debug" aria-selected="true">Debug</button>
-                <button type="button" class="de-segmented__item" data-sign-env="release" aria-selected="false">Release</button>
+          </div>
+
+          <!-- 步骤 2：上架预检 -->
+          <div id="ext-sub-agc" style="display:flex;flex-direction:column;gap:10px" hidden>
+            <div class="nx-release-card" id="release-agc-card">
+              <div class="nx-release-card__head">
+                <strong>AGC 上架预检</strong>
+                <span class="de-tag de-tag--warning" id="agc-status-badge">待提审</span>
+              </div>
+              <div style="font-size:12px;color:var(--text-secondary);line-height:1.5">提交前先采集三端规格截图，再比对历史驳回条款提前排雷。</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button type="button" class="de-button de-button--secondary de-button--s" id="btn-agc-shots">采集上架截图</button>
+                <button type="button" class="de-button de-button--secondary de-button--s" id="btn-agc-reject">导入驳回记录</button>
+              </div>
+              <div class="nx-agc-shots" id="nx-agc-shots" hidden>
+                <div class="nx-agc-shot"><div class="nx-agc-shot__box">1260×2720</div><strong>Mate 70 Pro</strong><span class="de-tag de-tag--success">Pass</span></div>
+                <div class="nx-agc-shot"><div class="nx-agc-shot__box">2240×2440</div><strong>Mate X6</strong><span class="de-tag de-tag--success">Pass</span></div>
+                <div class="nx-agc-shot"><div class="nx-agc-shot__box">3184×2232</div><strong>Mate XT</strong><span class="de-tag de-tag--success">Pass</span></div>
+              </div>
+              <div class="nx-release-reject-box" id="agc-reject-box" hidden>
+                <span><strong>条款 3.6 驳回：</strong>应用图标圆角与规范不符（media/app_icon.png），且缺少权限用途描述。</span>
+                <div style="display:flex;gap:6px">
+                  <button type="button" class="nx-inline-link" id="btn-agc-jump-src">定位资源</button>
+                  <button type="button" class="de-button de-button--primary de-button--s" id="btn-agc-fix-verify">AI 修复并复验</button>
+                </div>
               </div>
             </div>
-            <div class="nx-release-hint" id="sign-env-hint">build-profile.json5 · Debug</div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button type="button" class="de-button de-button--secondary de-button--s" id="btn-agc-shots">采集上架截图</button>
-              <button type="button" class="de-button de-button--secondary de-button--s" id="btn-agc-reject">导入驳回记录</button>
+            <div style="display:flex;justify-content:flex-end">
+              <button type="button" class="de-button de-button--primary de-button--s" id="btn-ext-next-sign">通过后去签名发版 →</button>
             </div>
-            <div class="nx-agc-shots" id="nx-agc-shots" hidden>
-              <div class="nx-agc-shot"><div class="nx-agc-shot__box">1260×2720</div><strong>Mate 70 Pro</strong><span class="de-tag de-tag--success">Pass</span></div>
-              <div class="nx-agc-shot"><div class="nx-agc-shot__box">2240×2440</div><strong>Mate X6</strong><span class="de-tag de-tag--success">Pass</span></div>
-              <div class="nx-agc-shot"><div class="nx-agc-shot__box">3184×2232</div><strong>Mate XT</strong><span class="de-tag de-tag--success">Pass</span></div>
-            </div>
-            <div class="nx-release-reject-box" id="agc-reject-box" hidden>
-              <span><strong>条款 3.6 驳回：</strong>应用图标圆角与规范不符（media/app_icon.png），且缺少权限用途描述。</span>
-              <div style="display:flex;gap:6px">
-                <button type="button" class="nx-inline-link" id="btn-agc-jump-src">定位资源</button>
-                <button type="button" class="de-button de-button--primary de-button--s" id="btn-agc-fix-verify">AI 修复并复验</button>
+          </div>
+
+          <!-- 步骤 3：签名发版 -->
+          <div id="ext-sub-sign" style="display:flex;flex-direction:column;gap:10px" hidden>
+            <div class="nx-release-card" id="release-delivery-card">
+              <div class="nx-release-card__head">
+                <strong>签名与发版就绪</strong>
+                <span class="de-tag de-tag--brand" id="sign-env-badge">Debug</span>
               </div>
+              <div class="nx-release-sign-row">
+                <span style="font-size:11.5px;color:var(--text-secondary)">签名环境</span>
+                <div class="de-segmented" role="group" aria-label="切换签名环境">
+                  <button type="button" class="de-segmented__item" data-sign-env="debug" aria-selected="true">Debug</button>
+                  <button type="button" class="de-segmented__item" data-sign-env="release" aria-selected="false">Release</button>
+                </div>
+              </div>
+              <div class="nx-release-hint" id="sign-env-hint">build-profile.json5 · Debug</div>
+              <div class="nx-ext-card" style="padding:10px 12px">
+                <div class="nx-ext-card__row">
+                  <strong style="font-size:12px">发版前置检查</strong>
+                  <span class="de-tag de-tag--success">3 / 3 就绪</span>
+                </div>
+                <span style="font-size:11.5px;color:var(--text-secondary);line-height:1.55">
+                  - 证书与 Profile：harmony_release.p12（有效至 2027-11）<br>
+                  - 混淆与权限：已声明 reason，无废弃 API<br>
+                  - 三端截图：Mate 70 Pro / X6 / XT 已归档
+                </span>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:flex-end">
+              <button type="button" class="de-button de-button--primary de-button--s" id="btn-ext-next-git">去 Git 提交代码 →</button>
             </div>
           </div>
         </div>
@@ -16426,6 +16506,23 @@ I  Ability: foldStatus expanded</pre>
 
   <!-- 同窗完整 IDE 态视口（决策点 01 主路径：共享顶部外框架与同一 AI 会话） -->
   <div class="nx-ide-full" id="ide-full-stage" hidden aria-label="DevEco Studio 完整 IDE 视图">
+    <header class="nx-ide-full__topbar" aria-label="IDE 顶部工具栏">
+      <div class="nx-ide-full__topbar-left">
+        <img class="nx-brand-logo" src="../deveco-code-logo/assets/dir01-user-flow-mark.png" alt="DevEco Code" width="22" height="22">
+        <div class="nx-mode-switch" role="group" aria-label="工作台形态切换">
+          <button type="button" class="nx-mode-switch__btn" id="btn-ide-mode-code" aria-pressed="false">Code</button>
+          <button type="button" class="nx-mode-switch__btn" id="btn-ide-mode-ide" aria-pressed="true">IDE</button>
+        </div>
+        <span class="nx-ide-full__proj-pill">Healthy_life <small>feat/cart-checkout</small></span>
+        <span class="nx-ide-sync-pill" id="ide-sync-badge" hidden><span class="nx-ide-sync-dot"></span><span>已同步 · 副屏 IDE</span></span>
+      </div>
+      <div class="nx-ide-full__topbar-right">
+        <button type="button" class="de-button de-button--secondary de-button--s" id="btn-ide-device-box"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#nu-general-externallink"/></svg><span>跳出 Device Box</span></button>
+        <button type="button" class="de-button de-button--secondary de-button--s" id="btn-ide-drawer-toggle">底栏工具</button>
+        <button type="button" class="de-button de-button--secondary de-button--s" id="btn-ide-popout">独立窗口弹出 ↗</button>
+        <button type="button" class="de-icon-button de-icon-button--s" id="btn-ide-ai-toggle" aria-pressed="true" title="折叠 / 展开右侧 AI 侧栏" aria-label="切换 AI 侧栏"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-调优-ic-ide-layout-right"/></svg></button>
+      </div>
+    </header>
     <div class="nx-ide-full__main">
       <nav class="de-stripe nx-ide-full__stripe" aria-label="IDE 左侧工程功能栏">
         <div class="de-stripe__group">
@@ -16481,13 +16578,6 @@ I  Ability: foldStatus expanded</pre>
       <div class="nx-ide-full__editor-col">
         <div class="nx-pane__bar">
           <span id="ide-full-crumb" style="font-size:12px;color:var(--text-secondary)">Healthy_life › entry › CartFooter.ets</span>
-          <span class="nx-ide-sync-pill" id="ide-sync-badge" hidden><span class="nx-ide-sync-dot"></span><span>已同步 · 副屏 IDE</span></span>
-          <div class="nx-bar-right">
-            <button type="button" class="de-button de-button--secondary de-button--s" id="btn-ide-device-box"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#nu-general-externallink"/></svg><span>跳出 Device Box</span></button>
-            <button type="button" class="de-button de-button--secondary de-button--s" id="btn-ide-drawer-toggle">底栏工具</button>
-            <button type="button" class="de-button de-button--secondary de-button--s" id="btn-ide-popout">独立窗口弹出 ↗</button>
-            <button type="button" class="de-icon-button de-icon-button--s" id="btn-ide-ai-toggle" aria-pressed="true" title="折叠 / 展开右侧 AI 侧栏" aria-label="切换 AI 侧栏"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-调优-ic-ide-layout-right"/></svg></button>
-          </div>
         </div>
         <div class="nx-ide-full__code" id="ide-full-code"></div>
         <div class="nx-ide-full__drawer" id="ide-full-drawer">
@@ -16507,7 +16597,6 @@ cindy@deveco Healthy_life % </pre>
       <aside class="nx-ide-full__ai" id="ide-ai-sidebar" aria-label="IDE 态共享 AI 侧栏">
         <div class="nx-pane__bar">
           <strong id="ide-ai-title" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">共享 AI 会话</strong>
-          <button type="button" class="de-button de-button--secondary de-button--s" id="btn-ide-back-code">回 Code 态</button>
         </div>
         <div class="nx-ide-full__ai-feed" id="ide-ai-feed"></div>
         <div class="nx-ide-full__ai-foot">
@@ -16633,6 +16722,7 @@ cindy@deveco Healthy_life % </pre>
     <button type="button" class="de-segmented__item" data-set-tab="skill" aria-selected="false">技能 12</button>
     <button type="button" class="de-segmented__item" data-set-tab="agent" aria-selected="false">智能体 7</button>
     <button type="button" class="de-segmented__item" data-set-tab="ext" aria-selected="false">扩展</button>
+    <button type="button" class="de-segmented__item" data-set-tab="machines" aria-selected="false">机器</button>
   </div>
   <div class="nx-settings-pane" id="set-pane-theme">
     <div class="nx-settings-row">
@@ -16672,6 +16762,19 @@ cindy@deveco Healthy_life % </pre>
     <div class="nx-skill-row"><span>鸿蒙规范与埋点自检（固定到右轨）</span><input type="checkbox" role="switch" class="de-switch" id="chk-ext-pin" aria-label="固定自定义扩展到右轨"></div>
     <div class="nx-skill-row"><span>允许 AI 基于 CLI/MCP 现场生成面板</span><input type="checkbox" role="switch" class="de-switch" checked aria-label="启用生成式扩展面板"></div>
     <div style="display:flex;justify-content:flex-end;margin-top:6px"><button type="button" class="de-button de-button--primary de-button--s" id="btn-set-create-ext">+ 用 AI 生成新工具面板</button></div>
+  </div>
+  <div class="nx-settings-pane" id="set-pane-machines" hidden>
+    <div id="settings-host-list" style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px">
+      <div class="nx-skill-row"><span><strong>本机 Mac</strong> · local</span><span class="de-tag de-tag--success">在线</span></div>
+      <div class="nx-skill-row"><span><strong>鸿蒙构建机</strong> · hm-build.local</span><span class="de-tag de-tag--success">在线</span></div>
+      <div class="nx-skill-row"><span><strong>云测节点</strong> · cloud-hm.vps</span><span class="de-tag de-tag--success">在线</span></div>
+    </div>
+    <div style="font-size:12px;color:var(--text-secondary);margin-bottom:8px">添加机器（纳管后自动同步到左侧工作树）</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="de-button de-button--secondary de-button--s" data-add-host="Mac mini" data-add-sub="mac-mini.local">+ Mac mini · SSH</button>
+      <button type="button" class="de-button de-button--secondary de-button--s" data-add-host="远端编译机" data-add-sub="hm-linux-02">+ 远端鸿蒙编译机 · Linux</button>
+      <button type="button" class="de-button de-button--secondary de-button--s" data-add-host="AGC 云真机池" data-add-sub="agc-cloud.hw">+ AGC 云真机池 · Cloud</button>
+    </div>
   </div>
 </div>
 <!-- Cmd+K 全局快捷命令面板 (06) -->
@@ -20803,6 +20906,10 @@ cindy@deveco Healthy_life % </pre>
     var btnOpenIde2 = document.getElementById('btn-open-ide');
     var btnIdePopout2 = document.getElementById('btn-ide-popout');
     var btnIdeBackCode2 = document.getElementById('btn-ide-back-code');
+    var btnIdeModeCode = document.getElementById('btn-ide-mode-code');
+    if (btnIdeModeCode) btnIdeModeCode.addEventListener('click', function(){
+      if (typeof window.setAppMode === 'function') window.setAppMode('code');
+    });
     var appShell2 = document.querySelector('.nx-app');
 
     // === 1. Canvas-on-Demand & Rail Idle State ===
@@ -21416,22 +21523,48 @@ cindy@deveco Healthy_life % </pre>
     // 4. 上架交付闭环：签名切换 / 三形态截图 / AGC 驳回定位
     var signBadge = document.getElementById('sign-env-badge');
     var signHint = document.getElementById('sign-env-hint');
+    function switchExtSub(sub) {
+      var target = (sub === 'agc' || sub === 'sign') ? sub : 'lint';
+      document.querySelectorAll('[data-extsub]').forEach(function(b){
+        b.setAttribute('aria-selected', b.getAttribute('data-extsub') === target ? 'true' : 'false');
+      });
+      ['lint', 'agc', 'sign'].forEach(function(k){
+        var el = document.getElementById('ext-sub-' + k);
+        if (el) el.hidden = (k !== target);
+      });
+    }
+    window.switchExtSub = switchExtSub;
+    document.querySelectorAll('[data-extsub]').forEach(function(btn){
+      btn.addEventListener('click', function(){ switchExtSub(btn.getAttribute('data-extsub')); });
+    });
+    var btnExtNextAgc = document.getElementById('btn-ext-next-agc');
+    if (btnExtNextAgc) btnExtNextAgc.addEventListener('click', function(){ switchExtSub('agc'); });
+    var btnExtNextSign = document.getElementById('btn-ext-next-sign');
+    if (btnExtNextSign) btnExtNextSign.addEventListener('click', function(){ switchExtSub('sign'); });
+    var btnExtNextGit = document.getElementById('btn-ext-next-git');
+    if (btnExtNextGit) btnExtNextGit.addEventListener('click', function(){ switchRightTab('pane-git'); });
+
+    function applySignEnv(env, silent) {
+      var target = env === 'release' ? 'release' : 'debug';
+      document.querySelectorAll('[data-sign-env]').forEach(function(b){
+        b.setAttribute('aria-selected', b.getAttribute('data-sign-env') === target ? 'true' : 'false');
+      });
+      if (signBadge) signBadge.textContent = target === 'release' ? 'Release' : 'Debug';
+      if (signHint) signHint.textContent = target === 'release'
+        ? 'build-profile.json5 · Release'
+        : 'build-profile.json5 · Debug';
+      if (!silent) showToast('已切换签名：' + (target === 'release' ? 'Release' : 'Debug'));
+    }
     document.querySelectorAll('[data-sign-env]').forEach(function(btn){
       btn.addEventListener('click', function(){
-        var env = btn.getAttribute('data-sign-env');
-        document.querySelectorAll('[data-sign-env]').forEach(function(b){
-          b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
-        });
-        if (signBadge) signBadge.textContent = env === 'release' ? 'Release' : 'Debug';
-        if (signHint) signHint.textContent = env === 'release'
-          ? 'build-profile.json5 · Release'
-          : 'build-profile.json5 · Debug';
-        showToast('已切换签名：' + (env === 'release' ? 'Release' : 'Debug'));
+        applySignEnv(btn.getAttribute('data-sign-env'), false);
       });
     });
     var btnAgcShots = document.getElementById('btn-agc-shots');
+    var agcShotsEl = document.getElementById('nx-agc-shots');
     if (btnAgcShots) {
       btnAgcShots.addEventListener('click', function(){
+        if (agcShotsEl) agcShotsEl.hidden = false;
         showToast('已采集直板 / 折叠 / 三折叠 3 套 AGC 上架规格截图');
       });
     }
@@ -21451,7 +21584,7 @@ cindy@deveco Healthy_life % </pre>
       });
     }
 
-    // 5. Deep links: ?session=s1, ?compare=1, ?hr=1, ?reject=1 (sync proof card!)
+    // 5. Deep links: ?session=s1, ?compare=1, ?hr=1, ?reject=1, ?extsub=lint|agc|sign
     try {
       var qsV16 = new URLSearchParams(window.location.search);
       var reqSess = qsV16.get('session');
@@ -21480,11 +21613,18 @@ cindy@deveco Healthy_life % </pre>
         updateProofDeviceState(true);
       }
       if (qsV16.get('sign') === 'release') {
-        var relBtn = document.querySelector('[data-sign-env="release"]');
-        if (relBtn) relBtn.click();
+        applySignEnv('release', true);
       }
       if (qsV16.get('reject') === '1' && rejectBox) {
         rejectBox.hidden = false;
+      }
+      var reqExtSub = qsV16.get('extsub');
+      if (reqExtSub) {
+        switchExtSub(reqExtSub);
+      } else if (qsV16.get('shots') === '1' || qsV16.get('reject') === '1') {
+        switchExtSub('agc');
+      } else if (qsV16.get('sign') === 'release') {
+        switchExtSub('sign');
       }
     } catch (eV16) { console.error('V16 init error', eV16); }
   })();
@@ -22424,7 +22564,7 @@ cindy@deveco Healthy_life % </pre>
       'pane-problems': { label: 'Problems', icon: 'hm-工具栏-ic-ide-syntax-alarm' },
       'pane-git': { label: 'Git', icon: 'hm-工具栏-ic-ide-git' },
       'pane-services': { label: '服务与 TODO', icon: 'hm-工具栏-ic-ide-folder' },
-      'pane-custom-ext': { label: '规范自检', icon: 'hm-ic-ide-pin' }
+      'pane-custom-ext': { label: '规范与上架', icon: 'hm-ic-ide-pin' }
     };
     var uidSeq = 10;
     var typeSeq = { 'pane-code': 1, 'pane-device': 1, 'pane-artifacts': 1, 'pane-terminal': 1 };
@@ -22663,7 +22803,7 @@ cindy@deveco Healthy_life % </pre>
         window.nxOpenAgentsPage();
       }
       if (q20.get('trace') === '1') {
-        if (typeof loadSession === 'function') loadSession('s1');
+        if (!q20.get('session') && typeof loadSession === 'function') loadSession('s1');
         if (typeof setRightVisible === 'function') setRightVisible(true, 'pane-subagent');
         else if (typeof switchRightTab === 'function') switchRightTab('pane-subagent');
       }
@@ -23498,20 +23638,10 @@ cindy@deveco Healthy_life % </pre>
       });
     }
 
-    if (addMachineBtn && addMachinePop) {
-      addMachineBtn.addEventListener('click', function(e) {
-        e.stopPropagation();
-        if (wtPop) wtPop.hidden = true;
-        var opening = addMachinePop.hidden;
-        if (opening) {
-          placePop(addMachinePop, addMachineBtn, true);
-          addMachineBtn.setAttribute('aria-expanded', 'true');
-        } else {
-          addMachinePop.hidden = true;
-          addMachineBtn.setAttribute('aria-expanded', 'false');
-        }
-      });
-      addMachinePop.addEventListener('click', function(e) {
+    var setPaneMachines = document.getElementById('set-pane-machines');
+    var setHostList = document.getElementById('settings-host-list');
+    if (setPaneMachines) {
+      setPaneMachines.addEventListener('click', function(e) {
         var opt = e.target.closest('[data-add-host]');
         if (!opt || !treeScroll) return;
         var name = opt.getAttribute('data-add-host');
@@ -23530,18 +23660,18 @@ cindy@deveco Healthy_life % </pre>
           '<div class="nx-host__body" id="' + bid + '"><div style="padding:4px 10px;font-size:11px;color:var(--text-tertiary)">已连接在线 · 等待派发工程或 Agent</div></div>';
         treeScroll.appendChild(div);
         treeScroll.scrollTop = treeScroll.scrollHeight;
-        addMachinePop.hidden = true;
-        addMachineBtn.setAttribute('aria-expanded', 'false');
+        if (setHostList) {
+          var row = document.createElement('div');
+          row.className = 'nx-skill-row';
+          row.innerHTML = '<span><strong>' + name + '</strong> · ' + sub + '</span><span class="de-tag de-tag--success">在线</span>';
+          setHostList.appendChild(row);
+        }
         if (typeof showToast === 'function') showToast('已纳管机器：' + name + ' (' + sub + ')');
       });
     }
 
     document.addEventListener('click', function(e) {
       if (wtPop && !wtPop.hidden && !e.target.closest('#nx-wt-agent-pop') && !e.target.closest('[data-wt-add]')) wtPop.hidden = true;
-      if (addMachinePop && !addMachinePop.hidden && !e.target.closest('#nx-add-machine-pop') && !e.target.closest('#btn-nx-add-machine')) {
-        addMachinePop.hidden = true;
-        if (addMachineBtn) addMachineBtn.setAttribute('aria-expanded', 'false');
-      }
     });
   })();
 

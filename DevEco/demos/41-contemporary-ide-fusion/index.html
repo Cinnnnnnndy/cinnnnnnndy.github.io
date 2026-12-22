@@ -7571,6 +7571,13 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
     });
     try {
       var qAg = new URLSearchParams(window.location.search);
+      var reqCtSess = qAg.get('session');
+      if (reqCtSess && SESSIONS.some(function (s) { return s.id === reqCtSess; })) {
+        state.activeSessionId = reqCtSess;
+        syncCenterView();
+        renderDockFeed();
+        renderRight();
+      }
       if (qAg.get('new') === '1') {
         startNewChatSession(true);
       } else if (qAg.get('agents') === '1') {

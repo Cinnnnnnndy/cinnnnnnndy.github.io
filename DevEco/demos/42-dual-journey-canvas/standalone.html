@@ -1028,11 +1028,26 @@
     <div class="audit-drawer__body">
       <div class="audit-card">
         <div class="audit-card__head">
-          <span>本次实际补全（1 项深链缺口）</span>
-          <span class="audit-tag is-ok">已修复上线</span>
+          <span>本次流程梳理与交互重构</span>
+          <span class="audit-tag is-ok">已更新上线</span>
         </div>
         <ul>
-          <li><strong>当代版 Demo 41 · 行 A1「新建空白对话页」</strong>：原本有 <code>startNewChatSession()</code> 但没有 URL 参数入口，已补齐 <code>?new=1&amp;right=none</code> 深链（静默不弹 toast），并重新打包 <code>standalone.html</code> 与 <code>design-handoff/prototype/standalone.html</code>，通过还原度门禁。</li>
+          <li><strong>拆清 Next 版 F2/H1 杂糅面板</strong>：原本把「规范自检 / 上架预检 / 签名发版」堆在同一张长卡片里，现已拆为三段式页签 <code>规范体检 | 上架预检 | 签名发版</code>（支持 <code>?extsub=lint|agc|sign</code>），每步底部提供明确的「下一步」引导并串联到 Git 提交与产物归档。</li>
+          <li><strong>修复按钮联动</strong>：Next 版点击「采集上架截图」已真实展开三端截图；URL 带 <code>?sign=release</code> 不再弹出浮层 toast；<code>?trace=1</code> 不再覆盖传入的 <code>?session=</code>。</li>
+          <li><strong>左侧对话随故事线演进</strong>：当代版补齐 <code>?session=</code> 深链；两版 12 个场景行均按真实开发节奏切换对话上下文（Next：<code>s1→s11→s3→s6→s9→s12→s2/s4→s13→s5</code>；当代：<code>new→s1→s_pin→s5→s3→s2→s4→s6</code>）。</li>
+          <li><strong>收起 Next 侧栏底部的冗余常驻项</strong>：底部模型配额条改为通知图标旁的仪表盘 hover 图标（悬停向上弹出 4 模型详情）；「+ 添加机器」移入「工作台设置 → 机器」页签；移除 <code>primary</code> 徽标；分支名（如 <code>feat/cart-checkout</code>）改为悬停 worktree 行时浮出显示。</li>
+          <li><strong>恢复 Next IDE 态统一顶栏</strong>：IDE 态补回 44px 顶部工具栏，左上角保持与 Code 态完全一致的 Logo 与 <code>Code | IDE</code> 切换胶囊，并承接跳出 Device Box / 底栏工具 / 独立窗口弹出 / AI 侧栏开关。</li>
+          <li><strong>理顺当代版 F2 顺序</strong>：改为自然的「四阶段验收清单 → 采集三端截图 → 拦截 AGC 驳回并修复」。</li>
+        </ul>
+      </div>
+
+      <div class="audit-card">
+        <div class="audit-card__head">
+          <span>先前补全记录</span>
+          <span class="audit-tag is-ok">保留有效</span>
+        </div>
+        <ul>
+          <li><strong>当代版 Demo 41 · 行 A1「新建空白对话页」</strong>：已补齐 <code>?new=1&amp;right=none</code> 深链（静默不弹 toast），并重新打包 <code>standalone.html</code> 与 <code>design-handoff/prototype/standalone.html</code>。</li>
         </ul>
       </div>
 
@@ -1136,8 +1151,8 @@
       ],
       ct: [
         { img: 'assets/ct-a1-1.jpg', url: CT_BASE + '?new=1&right=none', fixed: true, title: '新建空白对话页', note: '一键新建独立会话，保留熟悉的左侧导航与顶部操作栏。' },
-        { img: 'assets/ct-a1-2.jpg', url: CT_BASE + '?right=none', title: '发起任务生成方案', note: '在轻量对话流里给出思路、任务进度与待确认项。' },
-        { img: 'assets/ct-a1-3.jpg', url: CT_BASE + '?right=preview', title: '展开右侧实时预览', note: '右栏直接展示真机比例预览框，边聊边看页面变化。' }
+        { img: 'assets/ct-a1-2.jpg', url: CT_BASE + '?session=s1&right=none', title: '发起任务生成方案', note: '在轻量对话流里给出思路、任务进度与待确认项。' },
+        { img: 'assets/ct-a1-3.jpg', url: CT_BASE + '?session=s1&right=preview', title: '展开右侧实时预览', note: '右栏直接展示真机比例预览框，边聊边看页面变化。' }
       ]
     },
     {
@@ -1146,14 +1161,14 @@
       userDo: '打开 Spec 规则页核对工程约定 → 看 Harness 门禁 → 确认环境/记忆就绪。',
       diff: 'Next 用全幅子页承载 4 页签（含独立环境自检 env）；当代用轻弹窗承载 spec/harness/memory。',
       nx: [
-        { img: 'assets/nx-a2-1.jpg', url: NX_BASE + '?harness=1&htab=spec', title: '查看 Spec 工程规约', note: '集中维护目录规范、ArkTS 约束与 UI 避让规则。' },
-        { img: 'assets/nx-a2-2.jpg', url: NX_BASE + '?harness=1&htab=harness', title: '配置 Harness 门禁', note: '把编译、Lint、安全检查写成自动拦截门禁。' },
-        { img: 'assets/nx-a2-3.jpg', url: NX_BASE + '?harness=1&htab=env', title: '一键检测 SDK 与签名', note: '缺依赖或签名过期直接给出修复入口，不盲跑任务。' }
+        { img: 'assets/nx-a2-1.jpg', url: NX_BASE + '?session=s11&harness=1&htab=spec', title: '查看 Spec 工程规约', note: '集中维护目录规范、ArkTS 约束与 UI 避让规则。' },
+        { img: 'assets/nx-a2-2.jpg', url: NX_BASE + '?session=s11&harness=1&htab=harness', title: '配置 Harness 门禁', note: '把编译、Lint、安全检查写成自动拦截门禁。' },
+        { img: 'assets/nx-a2-3.jpg', url: NX_BASE + '?session=s11&harness=1&htab=env', title: '一键检测 SDK 与签名', note: '缺依赖或签名过期直接给出修复入口，不盲跑任务。' }
       ],
       ct: [
-        { img: 'assets/ct-a2-1.jpg', url: CT_BASE + '?modal=harness&htab=spec', title: '打开 Spec 规约弹窗', note: '不打断当前编辑器与预览上下文，弹窗内一键同步 SPEC.md。' },
-        { img: 'assets/ct-a2-2.jpg', url: CT_BASE + '?modal=harness&htab=harness', title: '查看 Harness 门禁', note: '支持导出 AGENTS.md 与 CI 门禁配置，和老工程无缝对接。' },
-        { img: 'assets/ct-a2-3.jpg', url: CT_BASE + '?modal=harness&htab=memory', title: '管理项目记忆与偏好', note: '沉淀踩坑经验与构建约束，下次开会话自动继承。' }
+        { img: 'assets/ct-a2-1.jpg', url: CT_BASE + '?session=s_pin&modal=harness&htab=spec', title: '打开 Spec 规约弹窗', note: '不打断当前编辑器与预览上下文，弹窗内一键同步 SPEC.md。' },
+        { img: 'assets/ct-a2-2.jpg', url: CT_BASE + '?session=s_pin&modal=harness&htab=harness', title: '查看 Harness 门禁', note: '支持导出 AGENTS.md 与 CI 门禁配置，和老工程无缝对接。' },
+        { img: 'assets/ct-a2-3.jpg', url: CT_BASE + '?session=s_pin&modal=harness&htab=memory', title: '管理项目记忆与偏好', note: '沉淀踩坑经验与构建约束，下次开会话自动继承。' }
       ]
     },
     {
@@ -1163,13 +1178,13 @@
       diff: 'Next 用悬浮摘要卡 + 右侧分屏让多任务互不打架；当代可在轻量文件树与完整态 chat 之间切换。',
       nx: [
         { img: 'assets/nx-b1-1.jpg', url: NX_BASE + '?agents=1', title: '多 Agent 调度总览', note: '统一查看各模型官方标识、运行状态、worktree 与配额。' },
-        { img: 'assets/nx-b1-2.jpg', url: NX_BASE + '?session=s1&summary=1&noright=1', title: '右上角轻量摘要卡', note: '参考 Codex/DeepSeek 悬浮摘要，不切页也能看进度与输出。' },
+        { img: 'assets/nx-b1-2.jpg', url: NX_BASE + '?session=s3&summary=1&noright=1', title: '右上角轻量摘要卡', note: '切到多设备验证会话，悬浮摘要卡展示并行任务进度。' },
         { img: 'assets/nx-b1-3.jpg', url: NX_BASE + '?session=s1&pane=device&split=1', title: '右侧分屏并行验收', note: '代码变更与设备预览同屏展开，缩短来回切换路径。' }
       ],
       ct: [
         { img: 'assets/ct-b1-1.jpg', url: CT_BASE + '?agents=1&right=preview', title: '多 Agent 调度台', note: '与 Next 共享同一套多模型标识与状态心智，可直达验证或轨迹。' },
-        { img: 'assets/ct-b1-2.jpg', url: CT_BASE + '?right=preview&ltool=project', title: '左侧切工程文件树', note: '需要翻工程目录时随时切回 Project 树，不丢失预览状态。' },
-        { img: 'assets/ct-b1-3.jpg', url: CT_BASE + '?mode=full&right=chat', title: '完整态并行看代码与对话', note: '多任务跑完后回到完整 IDE，左边看代码右边核对 AI 反馈。' }
+        { img: 'assets/ct-b1-2.jpg', url: CT_BASE + '?session=s_pin&right=preview&ltool=project', title: '左侧切工程文件树', note: '需要翻工程目录时随时切回 Project 树，不丢失预览状态。' },
+        { img: 'assets/ct-b1-3.jpg', url: CT_BASE + '?session=s1&mode=full&right=chat', title: '完整态并行看代码与对话', note: '多任务跑完后回到完整 IDE，左边看代码右边核对 AI 反馈。' }
       ]
     },
     {
@@ -1183,9 +1198,9 @@
         { img: 'assets/nx-c1-3.jpg', url: NX_BASE + '?session=s1&pane=artifacts&drawer=1', title: '查看产物与底部终端', note: '产出文件、报告与底部终端联动，直接核对构建结果。' }
       ],
       ct: [
-        { img: 'assets/ct-c1-1.jpg', url: CT_BASE + '?mode=full&modal=inline', title: '行内 AI 改码与锁提醒', note: '在配置文件里直接唤起行内修改，遇锁版本主动提示风险。' },
-        { img: 'assets/ct-c1-2.jpg', url: CT_BASE + '?mode=full&right=preview&file=CartFooter.ets&edview=diff', title: '主编辑器并排 Diff', note: '符合老用户审阅习惯，左代码 Diff 右预览图实时对照。' },
-        { img: 'assets/ct-c1-3.jpg', url: CT_BASE + '?mode=full&modal=intention', title: '就地 Intention 建议', note: '光标旁给出快捷修复建议，不用跳回聊天框重复描述。' }
+        { img: 'assets/ct-c1-1.jpg', url: CT_BASE + '?session=s1&mode=full&modal=inline', title: '行内 AI 改码与锁提醒', note: '在配置文件里直接唤起行内修改，遇锁版本主动提示风险。' },
+        { img: 'assets/ct-c1-2.jpg', url: CT_BASE + '?session=s1&mode=full&right=preview&file=CartFooter.ets&edview=diff', title: '主编辑器并排 Diff', note: '符合老用户审阅习惯，左代码 Diff 右预览图实时对照。' },
+        { img: 'assets/ct-c1-3.jpg', url: CT_BASE + '?session=s1&mode=full&modal=intention', title: '就地 Intention 建议', note: '光标旁给出快捷修复建议，不用跳回聊天框重复描述。' }
       ]
     },
     {
@@ -1194,14 +1209,14 @@
       userDo: '一键切到完整 IDE → 搜文件或命令 → 在终端/构建窗口里敲命令跑编译。',
       diff: 'Next 用顶部开关平滑过渡到完整态 IDE；当代本身就在 NewUI 底座内，通过模式切换展开全量面板。',
       nx: [
-        { img: 'assets/nx-c2-1.jpg', url: NX_BASE + '?mode=ide', title: '一键切入完整 IDE', note: '保留当前会话与打开的文件，左侧功能栏与编辑器完整回归。' },
-        { img: 'assets/nx-c2-2.jpg', url: NX_BASE + '?ext=1&cmdk=1', title: 'Cmd+K 全局指令搜索', note: '快速跳文件、调扩展或切工具视图，减少深层菜单点击。' },
-        { img: 'assets/nx-c2-3.jpg', url: NX_BASE + '?session=s1&pane=terminal', title: '内置终端运行编译', note: '直接在右侧终端页签跑命令，不打断主对话阅读流。' }
+        { img: 'assets/nx-c2-1.jpg', url: NX_BASE + '?session=s6&mode=ide', title: '一键切入完整 IDE', note: '携状态刷新与卡顿会话切入完整 IDE，功能栏与编辑器完整回归。' },
+        { img: 'assets/nx-c2-2.jpg', url: NX_BASE + '?session=s6&ext=1&cmdk=1', title: 'Cmd+K 全局指令搜索', note: '快速跳文件、调扩展或切工具视图，减少深层菜单点击。' },
+        { img: 'assets/nx-c2-3.jpg', url: NX_BASE + '?session=s6&pane=terminal', title: '内置终端运行编译', note: '直接在右侧终端页签跑命令，不打断主对话阅读流。' }
       ],
       ct: [
-        { img: 'assets/ct-c2-1.jpg', url: CT_BASE + '?mode=full&right=preview', title: '切到完整 NewUI 工作台', note: '完整工具窗、主编辑器与右侧预览同屏协作，熟悉零学习成本。' },
-        { img: 'assets/ct-c2-2.jpg', url: CT_BASE + '?mode=full&modal=search', title: '全局搜索文件与符号', note: '保留 IntelliJ 级快速搜索体验，大工程秒级定位。' },
-        { img: 'assets/ct-c2-3.jpg', url: CT_BASE + '?mode=full&drawer=build&right=preview', title: '打开 Build 输出抽屉', note: '底部宽幅显示构建输出与告警，点错行直接回源码。' }
+        { img: 'assets/ct-c2-1.jpg', url: CT_BASE + '?session=s5&mode=full&right=preview', title: '切到完整 NewUI 工作台', note: '携 ArkTS V2 迁移会话进入完整态，工具窗与主编辑器同屏。' },
+        { img: 'assets/ct-c2-2.jpg', url: CT_BASE + '?session=s5&mode=full&modal=search', title: '全局搜索文件与符号', note: '保留 IntelliJ 级快速搜索体验，大工程秒级定位。' },
+        { img: 'assets/ct-c2-3.jpg', url: CT_BASE + '?session=s5&mode=full&drawer=build&right=preview', title: '打开 Build 输出抽屉', note: '底部宽幅显示构建输出与告警，点错行直接回源码。' }
       ]
     },
     {
@@ -1210,14 +1225,14 @@
       userDo: '打开轨迹预览回放耗时与步骤 → 查 HiLog 日志 → 定位到具体报错代码或断点。',
       diff: 'Next 在右侧页签提供轨迹/日志/Problems；当代利用底部宽幅抽屉承载轨迹、HiLog 与 LLDB 断点调试。',
       nx: [
-        { img: 'assets/nx-d1-1.jpg', url: NX_BASE + '?trace=1', title: 'AI 执行轨迹回放', note: '按时间泳道展示模型思考、工具调用与子 Agent 耗时。' },
-        { img: 'assets/nx-d1-2.jpg', url: NX_BASE + '?session=s1&pane=logs', title: '查看 HiLog 运行日志', note: '聚焦关键错误日志与上下文，快速分辨代码还是环境问题。' },
-        { img: 'assets/nx-d1-3.jpg', url: NX_BASE + '?session=s1&pane=problems', title: '集中排查 Problems', note: '按文件汇总 ArkTS 编译与语法告警，一键跳回修复。' }
+        { img: 'assets/nx-d1-1.jpg', url: NX_BASE + '?session=s9&trace=1', title: 'AI 执行轨迹回放', note: '围绕组件复用状态丢失会话，按泳道回放模型思考与工具调用。' },
+        { img: 'assets/nx-d1-2.jpg', url: NX_BASE + '?session=s9&pane=logs', title: '查看 HiLog 运行日志', note: '聚焦关键错误日志与上下文，快速分辨代码还是环境问题。' },
+        { img: 'assets/nx-d1-3.jpg', url: NX_BASE + '?session=s9&pane=problems', title: '集中排查 Problems', note: '按文件汇总 ArkTS 编译与语法告警，一键跳回修复。' }
       ],
       ct: [
-        { img: 'assets/ct-d1-1.jpg', url: CT_BASE + '?drawer=trace&right=preview', title: '底部轨迹预览抽屉', note: '宽幅泳道支持按轮次/调用/子调用过滤并搜索关键工具。' },
-        { img: 'assets/ct-d1-2.jpg', url: CT_BASE + '?drawer=hilog&right=preview', title: 'HiLog 历史日志诊断包', note: '支持加载历史日志与诊断包，复杂线上问题也能复盘。' },
-        { img: 'assets/ct-d1-3.jpg', url: CT_BASE + '?mode=full&drawer=lldb&right=preview', title: '切入 LLDB 断点调试', note: 'C++/Native 深度问题直接走完整态断点调试闭环。' }
+        { img: 'assets/ct-d1-1.jpg', url: CT_BASE + '?session=s3&drawer=trace&right=preview', title: '底部轨迹预览抽屉', note: '围绕音频空指针排查会话，宽幅过滤轮次/调用/子调用。' },
+        { img: 'assets/ct-d1-2.jpg', url: CT_BASE + '?session=s3&drawer=hilog&right=preview', title: 'HiLog 历史日志诊断包', note: '支持加载历史日志与诊断包，复杂线上问题也能复盘。' },
+        { img: 'assets/ct-d1-3.jpg', url: CT_BASE + '?session=s3&mode=full&drawer=lldb&right=preview', title: '切入 LLDB 断点调试', note: 'C++/Native 深度问题直接走完整态断点调试闭环。' }
       ]
     },
     {
@@ -1226,14 +1241,14 @@
       userDo: '打开真实比例预览 → 切换直板/折叠/三折叠形态 → 观察安全区与布局响应。',
       diff: '两版均继承 Device Box 视觉语言（点阵画布、液态玻璃工具条、4 页签检查器），区别在各自容器形态。',
       nx: [
-        { img: 'assets/nx-e1-1.jpg', url: NX_BASE + '?session=s1&pane=device&form=bar&vform=bar', title: '直板真机框（Mate 70 Pro）', note: '按真实毫米比例显示屏幕尺寸，底部 Dock 清晰易达。' },
-        { img: 'assets/nx-e1-2.jpg', url: NX_BASE + '?session=s1&pane=device&form=fold&vform=fold', title: '折叠屏展开态（Mate X6）', note: '一键切到方屏比例，直观检查分栏与按钮间距是否错位。' },
-        { img: 'assets/nx-e1-3.jpg', url: NX_BASE + '?session=s1&pane=device&form=tri&vform=tri', title: '三折叠宽屏（Mate XT）', note: '验证超大断点下的自适应排版，无需反复插拔真机。' }
+        { img: 'assets/nx-e1-1.jpg', url: NX_BASE + '?session=s12&pane=device&form=bar&vform=bar', title: '直板真机框（Mate 70 Pro）', note: '按折展断点适配会话，真实毫米比例核对底部 Dock 避让。' },
+        { img: 'assets/nx-e1-2.jpg', url: NX_BASE + '?session=s12&pane=device&form=fold&vform=fold', title: '折叠屏展开态（Mate X6）', note: '一键切到方屏比例，直观检查分栏与按钮间距是否错位。' },
+        { img: 'assets/nx-e1-3.jpg', url: NX_BASE + '?session=s12&pane=device&form=tri&vform=tri', title: '三折叠宽屏（Mate XT）', note: '验证超大断点下的自适应排版，无需反复插拔真机。' }
       ],
       ct: [
-        { img: 'assets/ct-e1-1.jpg', url: CT_BASE + '?right=preview&bp=sm', title: '直板断点预览（sm）', note: '内嵌 Device Box 同款画布与检查器，一眼核对底部避让。' },
-        { img: 'assets/ct-e1-2.jpg', url: CT_BASE + '?right=preview&bp=md', title: '折叠屏断点预览（md）', note: '下拉切换 Mate X6 比例，即时验证 md 断点响应效果。' },
-        { img: 'assets/ct-e1-3.jpg', url: CT_BASE + '?right=preview&bp=lg', title: '平板宽屏断点预览（lg）', note: '大屏布局与导航切换直接在右侧预览框核验。' }
+        { img: 'assets/ct-e1-1.jpg', url: CT_BASE + '?session=s1&right=preview&bp=sm', title: '直板断点预览（sm）', note: '内嵌 Device Box 同款画布与检查器，一眼核对底部避让。' },
+        { img: 'assets/ct-e1-2.jpg', url: CT_BASE + '?session=s1&right=preview&bp=md', title: '折叠屏断点预览（md）', note: '下拉切换 Mate X6 比例，即时验证 md 断点响应效果。' },
+        { img: 'assets/ct-e1-3.jpg', url: CT_BASE + '?session=s1&right=preview&bp=lg', title: '平板宽屏断点预览（lg）', note: '大屏布局与导航切换直接在右侧预览框核验。' }
       ]
     },
     {
@@ -1242,46 +1257,47 @@
       userDo: '开双设备对照 → 叠加设计稿查偏差 → 切亮暗色或触发真机联动回归。',
       diff: 'Next 支持双机同屏热重载与设备池动态加机；当代侧重预览叠层比对、亮暗色切换与运行态联动。',
       nx: [
-        { img: 'assets/nx-e2-1.jpg', url: NX_BASE + '?session=s1&pane=device&dual=1&hr=1', title: '双设备同屏热重载', note: '改一次代码同时刷新两台屏幕，一眼抓出断点差异。' },
-        { img: 'assets/nx-e2-2.jpg', url: NX_BASE + '?session=s1&pane=verify&opendev=1', title: '设备池动态加减真机', note: '从验证设备池里按需拉起平板或测试机并行跑验证。' },
-        { img: 'assets/nx-e2-3.jpg', url: NX_BASE + '?session=s1&pane=verify&adddev=pad&overlay=1', title: '叠加设计稿查像素偏差', note: '半透明叠层直接看清安全区偏移，一键塞回 AI 上下文修正。' }
+        { img: 'assets/nx-e2-1.jpg', url: NX_BASE + '?session=s3&pane=device&dual=1&hr=1', title: '双设备同屏热重载', note: '多形态并行自验证会话下，改一次代码同时刷新两台屏幕。' },
+        { img: 'assets/nx-e2-2.jpg', url: NX_BASE + '?session=s3&pane=verify&opendev=1', title: '设备池动态加减真机', note: '从验证设备池里按需拉起平板或测试机并行跑验证。' },
+        { img: 'assets/nx-e2-3.jpg', url: NX_BASE + '?session=s3&pane=verify&adddev=pad&overlay=1', title: '叠加设计稿查像素偏差', note: '半透明叠层直接看清安全区偏移，一键塞回 AI 上下文修正。' }
       ],
       ct: [
-        { img: 'assets/ct-e2-1.jpg', url: CT_BASE + '?right=preview&overlay=1', title: '设计稿透明叠层比对', note: '在预览框内直接对齐视觉稿，减少肉眼来回切图比对。' },
-        { img: 'assets/ct-e2-2.jpg', url: CT_BASE + '?theme=light&right=preview', title: '浅色主题一键核对', note: '验证浅色/深色两套配色对比度与边框清晰度。' },
-        { img: 'assets/ct-e2-3.jpg', url: CT_BASE + '?run=1&right=preview&bp=md', title: '构建运行态真机联动', note: '点击运行后实时同步断点画面与运行状态反馈。' }
+        { img: 'assets/ct-e2-1.jpg', url: CT_BASE + '?session=s_pin&right=preview&overlay=1', title: '设计稿透明叠层比对', note: 'SafeArea 规范复验会话下直接对齐视觉稿，减少来回切图。' },
+        { img: 'assets/ct-e2-2.jpg', url: CT_BASE + '?session=s_pin&theme=light&right=preview', title: '浅色主题一键核对', note: '验证浅色/深色两套配色对比度与边框清晰度。' },
+        { img: 'assets/ct-e2-3.jpg', url: CT_BASE + '?session=s_pin&run=1&right=preview&bp=md', title: '构建运行态真机联动', note: '点击运行后实时同步断点画面与运行状态反馈。' }
       ]
     },
     {
       id: 'F1', stage: 'F', title: '性能调优：查卡顿与帧率热点',
       scene: '页面虽然画出来了，但滑动有点卡、启动有点慢，需要顺着热点泳道定位到慢函数。',
       userDo: '打开性能概览 → 展开耗时泳道找掉帧 → 对照代码与终端复测验证。',
-      diff: 'Next 用独立性能泳道页签呈现关键指标；当代可在完整态一边盯右侧性能面板一边改源码。',
+      diff: 'Next 用独立性能泳道页签串联构建画像与冷启动；当代可在完整态边盯性能面板边改源码。',
       nx: [
-        { img: 'assets/nx-f1-1.jpg', url: NX_BASE + '?session=s1&pane=perf&sub=build', title: '打开构建性能画像', note: '直观给出增量编译耗时、瓶颈模块与冷启动基线数字。' },
-        { img: 'assets/nx-f1-2.jpg', url: NX_BASE + '?session=s1&pane=perf&sub=lane', title: '展开耗时泳道查热点', note: '标出渲染与主线程耗时尖峰，方便针对性拆解优化。' },
-        { img: 'assets/nx-f1-3.jpg', url: NX_BASE + '?session=s1&pane=terminal&drawer=1', title: '终端复测回归指标', note: '联动底部终端重新运行压测，确认卡顿已经消失。' }
+        { img: 'assets/nx-f1-1.jpg', url: NX_BASE + '?session=s2&pane=perf&sub=build', title: '打开构建性能画像', note: '增量构建性能画像会话下，定位编译瓶颈模块与优化收益。' },
+        { img: 'assets/nx-f1-2.jpg', url: NX_BASE + '?session=s4&pane=perf&sub=lane', title: '展开冷启动耗时泳道', note: '冷启动调优会话下，标出主线程阻塞热点并支持一键异步修复。' },
+        { img: 'assets/nx-f1-3.jpg', url: NX_BASE + '?session=s4&pane=terminal&drawer=1', title: '终端复测回归指标', note: '联动底部终端重新运行压测，确认冷启动回落到基线内。' }
       ],
       ct: [
-        { img: 'assets/ct-f1-1.jpg', url: CT_BASE + '?right=perf', title: '右侧性能分析面板', note: '轻量态也能直接调出性能指标与热点告警列表。' },
-        { img: 'assets/ct-f1-2.jpg', url: CT_BASE + '?mode=full&right=perf&file=CartFooter.ets', title: '左代码右性能联调', note: '边改 CartFooter.ets 边盯帧率变化，调优不用频繁切窗。' },
-        { img: 'assets/ct-f1-3.jpg', url: CT_BASE + '?drawer=term&right=perf', title: '联动终端看采样输出', note: '底部终端查看采样命令行结果，方便复现与对比。' }
+        { img: 'assets/ct-f1-1.jpg', url: CT_BASE + '?session=s2&right=perf', title: '右侧性能分析面板', note: '冷启动耗时优化会话下，轻量态直接调出性能指标与热点。' },
+        { img: 'assets/ct-f1-2.jpg', url: CT_BASE + '?session=s2&mode=full&right=perf&file=CartFooter.ets', title: '左代码右性能联调', note: '边改源码边盯帧率与启动耗时变化，调优不用频繁切窗。' },
+        { img: 'assets/ct-f1-3.jpg', url: CT_BASE + '?session=s2&drawer=term&right=perf', title: '联动终端看采样输出', note: '底部终端查看采样命令行结果，方便复现与对比。' }
       ]
     },
     {
       id: 'F2', stage: 'F', title: '上架前合规体检与驳回预警',
-      scene: '发版最怕卡在应用市场驳回，提前把多设备截图和隐私/合规风险一次性扫干净。',
-      userDo: '生成多设备上架截图 → 看 AGC 驳回预警 → 逐项复核通过后准备发版。',
-      diff: '双端共用一套体检语义（截图 + 驳回风险 + 验收清单），Next 偏向卡片流，当代偏向紧凑工具面板。',
+      fixed: '已拆清三段式交互',
+      scene: '发版最怕卡在应用市场驳回，提审前按「规范 → 截图 → 驳回排雷」递进扫干净。',
+      userDo: '先过规范体检 → 采集三端规格截图 → 导入并修复 AGC 驳回条款。',
+      diff: 'Next 已把杂糅长卡拆为「规范体检 | 上架预检 | 签名发版」三段页签；当代按清单 → 截图 → 驳回顺畅推进。',
       nx: [
-        { img: 'assets/nx-f2-1.jpg', url: NX_BASE + '?session=s1&ext=1&shots=1', title: '一键生成多设备截图', note: '自动覆盖直板、折叠与平板尺寸，直接用于上架材料。' },
-        { img: 'assets/nx-f2-2.jpg', url: NX_BASE + '?session=s1&ext=1&reject=1', title: 'AGC 驳回风险预警', note: '提审前提前拦出权限说明、遮挡等高频驳回问题。' },
-        { img: 'assets/nx-f2-3.jpg', url: NX_BASE + '?session=s1&pane=verify', title: '回到清单确认复测', note: '全部检查项转绿后一键进入签发提审环节。' }
+        { img: 'assets/nx-f2-1.jpg', url: NX_BASE + '?session=s13&ext=1&extsub=lint', fixed: true, title: '第一步：规范与合规体检', note: '聚焦 Token 门禁、SafeArea 避让与隐私声明，底部引导下一步。' },
+        { img: 'assets/nx-f2-2.jpg', url: NX_BASE + '?session=s13&ext=1&extsub=agc&shots=1', fixed: true, title: '第二步：采集三端上架截图', note: '切到「上架预检」页签，一键生成 Mate 70 Pro / X6 / XT 截图。' },
+        { img: 'assets/nx-f2-3.jpg', url: NX_BASE + '?session=s13&ext=1&extsub=agc&reject=1', fixed: true, title: '第三步：拦截 AGC 驳回并修复', note: '同页导入条款 3.6 驳回单，定位图标资源并一键 AI 修复复验。' }
       ],
       ct: [
-        { img: 'assets/ct-f2-1.jpg', url: CT_BASE + '?right=verify&shots=1', title: '上架多设备截图预览', note: '右侧直接查看自动截取的各端图集，检查裁切与排版。' },
-        { img: 'assets/ct-f2-2.jpg', url: CT_BASE + '?right=verify&reject=1', title: '驳回风险项快速定位', note: '清晰标出风险等级与修复动作，避免提交后被动打回。' },
-        { img: 'assets/ct-f2-3.jpg', url: CT_BASE + '?right=verify', title: '基础验收清单核对', note: '一屏收口设备状态、构建校验与合规结论。' }
+        { img: 'assets/ct-f2-1.jpg', url: CT_BASE + '?session=s4&right=verify', title: '第一步：四阶段验收清单核对', note: 'AGC 合规预检会话下，一屏先看静态检查、编译与三形态状态。' },
+        { img: 'assets/ct-f2-2.jpg', url: CT_BASE + '?session=s4&right=verify&shots=1', title: '第二步：采集三端上架截图', note: '展开直板 / 折叠 / 三折叠截图预览，检查裁切与排版。' },
+        { img: 'assets/ct-f2-3.jpg', url: CT_BASE + '?session=s4&right=verify&reject=1', title: '第三步：拦截驳回并修复', note: '标出 AGC 条款 3.6 风险项，支持直接定位源码或 AI 修复。' }
       ]
     },
     {
@@ -1295,25 +1311,26 @@
         { img: 'assets/nx-g1-3.jpg', url: NX_BASE + '?plugins=1&ptab=dev', title: '本地开发调试插件', note: '内置模板创建、联调与打包入口，鼓励生态自建扩展。' }
       ],
       ct: [
-        { img: 'assets/ct-g1-1.jpg', url: CT_BASE + '?plugins=1&ptab=installed&right=preview', title: '已安装插件管理', note: '左侧管理插件启停，右侧预览框依然保持可用。' },
-        { img: 'assets/ct-g1-2.jpg', url: CT_BASE + '?plugins=1&ptab=market&right=preview', title: '浏览扩展市场', note: '支持搜寻鸿蒙生态与自定义 Agent 技能扩展。' },
-        { img: 'assets/ct-g1-3.jpg', url: CT_BASE + '?plugins=1&ptab=dev&right=preview', title: '本地插件开发调试', note: '与 Next 同构的三段式工作流，团队插件可双端复用。' }
+        { img: 'assets/ct-g1-1.jpg', url: CT_BASE + '?session=s4&plugins=1&ptab=installed&right=preview', title: '已安装插件管理', note: '左侧管理插件启停，右侧预览框依然保持可用。' },
+        { img: 'assets/ct-g1-2.jpg', url: CT_BASE + '?session=s4&plugins=1&ptab=market&right=preview', title: '浏览扩展市场', note: '支持搜寻鸿蒙生态与自定义 Agent 技能扩展。' },
+        { img: 'assets/ct-g1-3.jpg', url: CT_BASE + '?session=s4&plugins=1&ptab=dev&right=preview', title: '本地插件开发调试', note: '与 Next 同构的三段式工作流，团队插件可双端复用。' }
       ]
     },
     {
       id: 'H1', stage: 'H', title: '签名打包与代码提交交付',
+      fixed: '已拆清发版交付流',
       scene: '最后一步收尾交付：签名不能漏、高风险改动提交前要有确认拦截、产物要归档可追溯。',
-      userDo: '确认签名与环境状态 → 审阅变更并提交 → 留存构建产物与诊断记录。',
-      diff: 'Next 用右侧验证/Git/产物页签串成一条线；当代沿用诊断、提交确认与设置三类桌面弹窗。',
+      userDo: '切换 Release 签名核对前置项 → AI 生成 Commit 提交 → 归档构建产物。',
+      diff: 'Next 从「签名发版」页签一键跳 Git 提交与产物归档；当代沿用诊断、提交确认与设置三类弹窗。',
       nx: [
-        { img: 'assets/nx-h1-1.jpg', url: NX_BASE + '?session=s1&ext=1&sign=release', title: '确认签名与构建就绪', note: '把签名状态与发版条件放在一起，缺项直接高亮提示。' },
-        { img: 'assets/nx-h1-2.jpg', url: NX_BASE + '?session=s1&pane=git', title: 'AI 生成提交说明', note: '按本次 Diff 自动草拟清晰提交信息，核对后直接提交。' },
-        { img: 'assets/nx-h1-3.jpg', url: NX_BASE + '?session=s1&pane=artifacts', title: '归档构建产物', note: '集中保留 Hap 包、验证截图与报告，方便随时回溯。' }
+        { img: 'assets/nx-h1-1.jpg', url: NX_BASE + '?session=s5&ext=1&extsub=sign&sign=release', fixed: true, title: '第一步：切换 Release 签名就绪', note: '团队门禁与发版会话下，集中确认证书、混淆与截图 3/3 就绪。' },
+        { img: 'assets/nx-h1-2.jpg', url: NX_BASE + '?session=s5&pane=git', title: '第二步：Git AI 生成 Commit', note: '由「去 Git 提交代码」直达，自动草拟提交信息并核对本地变更。' },
+        { img: 'assets/nx-h1-3.jpg', url: NX_BASE + '?session=s5&pane=artifacts', title: '第三步：归档构建产物', note: '集中保留 Hap 包、验证截图与报告，方便随时回溯发版记录。' }
       ],
       ct: [
-        { img: 'assets/ct-h1-1.jpg', url: CT_BASE + '?modal=diag&right=preview', title: '诊断与环境核对弹窗', note: '提交发版前一键确认工程诊断与日志包是否齐全。' },
-        { img: 'assets/ct-h1-2.jpg', url: CT_BASE + '?modal=commit&right=preview', title: '提交确认与风险拦截', note: '针对高风险文件或锁版本改动弹出二次确认把关。' },
-        { img: 'assets/ct-h1-3.jpg', url: CT_BASE + '?modal=settings&right=preview', title: '设置与签名策略', note: '集中管理主题、构建参数与本地签名策略配置。' }
+        { img: 'assets/ct-h1-1.jpg', url: CT_BASE + '?session=s6&modal=diag&right=preview', title: '第一步：工程诊断与环境核对', note: 'API 22 版本锁校验会话下，提审前确认工程诊断与日志包齐全。' },
+        { img: 'assets/ct-h1-2.jpg', url: CT_BASE + '?session=s6&modal=commit&right=preview', title: '第二步：提交确认与风险拦截', note: '针对高风险文件或锁版本改动弹出二次确认把关。' },
+        { img: 'assets/ct-h1-3.jpg', url: CT_BASE + '?session=s6&modal=settings&right=preview', title: '第三步：签名与发版策略配置', note: '集中管理主题、构建参数与本地签名策略配置。' }
       ]
     }
   ];
