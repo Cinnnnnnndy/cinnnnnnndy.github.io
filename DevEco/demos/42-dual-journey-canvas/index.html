@@ -930,7 +930,7 @@
   <header class="hud-top">
     <div class="hud-group">
       <button type="button" class="hud-btn" id="btn-toggle-nav" aria-pressed="true" title="展开/收起旅程目录">
-        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2.5 4h11M2.5 8h11M2.5 12h11"/></svg>
+        <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" data-icon-source="sprite.svg#nu-general-windowsmenu-20x20"><use href="../../design-system/icons/sprite.svg#nu-general-windowsmenu-20x20"/></svg>
         目录
       </button>
       <div class="hud-sep"></div>
@@ -958,8 +958,8 @@
   <!-- Left Stage Navigator -->
   <aside class="hud-nav" id="hud-nav" aria-label="用户旅程阶段导航">
     <div class="hud-nav__head">
-      <span class="hud-nav__title">8 个阶段 · 12 个场景</span>
-      <span class="hud-nav__count">72 屏</span>
+      <span class="hud-nav__title">8 个阶段 · 16 个场景</span>
+      <span class="hud-nav__count">96 屏</span>
     </div>
     <nav class="hud-nav__list" id="nav-list"></nav>
   </aside>
@@ -971,7 +971,7 @@
         <div>
           <div class="cv-hero__kicker">同一张无限画布 · 1 行 = 1 场景与操作 · 横向展开步骤</div>
           <h1 class="cv-hero__title">DevEco 8.0 双版本用户旅程对照（Next 版 × 当代版）</h1>
-          <p class="cv-hero__desc">把鸿蒙原生 <strong>Next 版（Demo 39 · HDesign 2.0）</strong> 与桌面 <strong>当代版（Demo 41 · IntelliJ NewUI）</strong> 放进同一张可缩放拖拽的画布里。每一行代表一个真实开发场景，上轨看 Next 怎么做，下轨看当代怎么做，三列横向展开具体操作与界面反馈；点击任意卡片可放大对比或直接打开对应状态的可交互原型。</p>
+          <p class="cv-hero__desc">把鸿蒙原生 <strong>Next 版（Demo 39 · Next-Gen V4「浸屿」 · HDesign 2.0）</strong> 与桌面 <strong>当代版（Demo 41 · IntelliJ NewUI）</strong> 放进同一张可缩放拖拽的画布里。每一行代表一个真实开发场景，上轨看 Next 怎么做，下轨看当代怎么做，三列横向展开具体操作与界面反馈；点击任意卡片可放大对比或直接打开对应状态的可交互原型。</p>
         </div>
         <div class="cv-hero__legend">
           <div class="cv-legend-chip">
@@ -979,7 +979,7 @@
               <span class="cv-legend-chip__dot is-nx"></span>
               Next 版 · 鸿蒙原生
             </div>
-            <div class="cv-legend-chip__sub">Demo 39 · 默认浅色 · 以对话与任务岛为核心，按需展开右侧工具与完整 IDE。</div>
+            <div class="cv-legend-chip__sub">Demo 39 · Next-Gen V4「浸屿」 · 默认浅色 · 以对话与任务岛为核心，按需展开右侧工具与完整 IDE。</div>
           </div>
           <div class="cv-legend-chip">
             <div class="cv-legend-chip__top">
@@ -1032,11 +1032,17 @@
           <span class="audit-tag is-ok">已更新上线</span>
         </div>
         <ul>
+          <li><strong>新增 A0 Code 对话从零创建工程</strong>：把「无工程空会话描述需求 → 对话内确认配置 → 生成脚手架并进入工程」放到整个旅程第一步，双版支持 <code>?createproject=brief|plan|ready</code>；无需预先手动建项目，也不使用传统表单向导。</li>
+          <li><strong>新增 A2 生成式意图确认</strong>：双版已加入「功能模块多选 → 应用类型单选 → 界面简图风格选择」三步卡片，支持 <code>?intent=modules|type|style</code> 深链；确认后把完整任务意图预填到输入区，由用户决定是否发送。</li>
+          <li><strong>新增 E3 3D 组件层级山地</strong>：双版把 CheckoutOrderPage 的组件层级通过 CSS 3D 逐层拉开，展示页面边界、尺寸和位置约束；组件树与 3D 图层共享选中状态，支持双向定位与 <code>?scene3d=open|exploded|linked</code> 深链。</li>
+          <li><strong>新增 E4 Running Flow 业务解析</strong>：六步业务运行流、页面预览和四层代码调用链同屏联动；支持流程与预览双向选中、逐步回放和订单成功状态核对，提供 <code>?runningflow=overview|trace|result</code> 深链。</li>
+          <li><strong>同步双版最新原型</strong>：96 张实拍图已从当前 Demo 39 / 41 重新生成；当代 Code 轻量态不再显示工程名与 Git 分支胶囊，浅色态 DevEco Studio 的「D」保持白色，同时补齐 Next-Gen V4「浸屿」命名。</li>
+          <li><strong>校正旅程状态与设备文案</strong>：Next 的 HiLog 卡片改用 <code>?pane=logs&amp;sub=hilog</code> 直达设备日志；当代 <code>bp=lg</code> 明确标为 Mate XT 三折叠 LG 三栏，不再误写为平板；多 Agent 调度卡改指页内真实提供的派发入口。</li>
           <li><strong>拆清 Next 版 F2/H1 杂糅面板</strong>：原本把「规范自检 / 上架预检 / 签名发版」堆在同一张长卡片里，现已拆为三段式页签 <code>规范体检 | 上架预检 | 签名发版</code>（支持 <code>?extsub=lint|agc|sign</code>），每步底部提供明确的「下一步」引导并串联到 Git 提交与产物归档。</li>
           <li><strong>修复按钮联动</strong>：Next 版点击「采集上架截图」已真实展开三端截图；URL 带 <code>?sign=release</code> 不再弹出浮层 toast；<code>?trace=1</code> 不再覆盖传入的 <code>?session=</code>。</li>
-          <li><strong>左侧对话随故事线演进</strong>：当代版补齐 <code>?session=</code> 深链；两版 12 个场景行均按真实开发节奏切换对话上下文（Next：<code>s1→s11→s3→s6→s9→s12→s2/s4→s13→s5</code>；当代：<code>new→s1→s_pin→s5→s3→s2→s4→s6</code>）。</li>
+          <li><strong>左侧对话随故事线演进</strong>：当代版补齐 <code>?session=</code> 深链；两版 16 个场景行均按真实开发节奏切换对话上下文（Next：<code>s1→s11→s3→s6→s9→s12→s2/s4→s13→s5</code>；当代：<code>new→s1→s_pin→s5→s3→s2→s4→s6</code>）。</li>
           <li><strong>收起 Next 侧栏底部的冗余常驻项</strong>：底部模型配额条改为通知图标旁的仪表盘 hover 图标（悬停向上弹出 4 模型详情）；「+ 添加机器」移入「工作台设置 → 机器」页签；移除 <code>primary</code> 徽标；分支名（如 <code>feat/cart-checkout</code>）改为悬停 worktree 行时浮出显示。</li>
-          <li><strong>恢复 Next IDE 态统一顶栏</strong>：IDE 态补回 44px 顶部工具栏，左上角保持与 Code 态完全一致的 Logo 与 <code>Code | IDE</code> 切换胶囊，并承接跳出 Device Box / 底栏工具 / 独立窗口弹出 / AI 侧栏开关。</li>
+          <li><strong>统一 Next IDE 态卡片化表面</strong>：IDE 态保留 44px 顶部工具栏与 <code>Code | IDE</code> 切换，同时移除树、编辑器、AI 侧栏和底部抽屉之间的线框式分割，改用与 Code 一致的圆角卡片、表面色阶和留白间距。</li>
           <li><strong>理顺当代版 F2 顺序</strong>：改为自然的「四阶段验收清单 → 采集三端截图 → 拦截 AGC 驳回并修复」。</li>
         </ul>
       </div>
@@ -1054,7 +1060,7 @@
       <div class="audit-card">
         <div class="audit-card__head">
           <span>盘点确认已完备（双端齐备）</span>
-          <span class="audit-tag is-ok">12 / 12 覆盖</span>
+          <span class="audit-tag is-ok">16 / 16 覆盖</span>
         </div>
         <ul>
           <li><strong>多 Agent 调度台</strong>：Next <code>?agents=1</code>、当代 <code>?agents=1</code></li>
@@ -1072,7 +1078,7 @@
           <span class="audit-tag is-warn">保留差异</span>
         </div>
         <ul>
-          <li><strong>Next 版</strong>：A2 单独提供 <code>env</code> 环境检测页签；H1 通过独立 <code>Git</code> 面板生成 AI 提交说明；默认浅色。</li>
+          <li><strong>Next 版</strong>：A3 单独提供 <code>env</code> 环境检测页签；H1 通过独立 <code>Git</code> 面板生成 AI 提交说明；默认浅色。</li>
           <li><strong>当代版</strong>：沿用 IntelliJ NewUI 底座，通过底部抽屉承接 <code>HiLog / LLDB / Build / Trace</code>，通过弹窗承接 <code>Search / Commit / Diag / Settings</code>；默认深色。</li>
         </ul>
       </div>
@@ -1083,8 +1089,8 @@
           <span class="audit-tag is-ok">全部通过</span>
         </div>
         <ul>
-          <li>设计系统还原度检查 <code>verify-fidelity.js</code>：34 个文件 0 断链、0 缺失 Token。</li>
-          <li>72 张 960x600 实拍图全部为本地相对路径 <code>./assets/*.jpg</code>，无外部依赖。</li>
+          <li>设计系统还原度检查 <code>verify-fidelity.js</code>：画布双入口均为 0 Error、0 Warning。</li>
+          <li>96 条原型深链已逐条复核；96 张 960×600 实拍图全部为本地相对路径 <code>./assets/*.jpg</code>，无外部图片依赖。</li>
         </ul>
       </div>
     </div>
@@ -1139,11 +1145,28 @@
 
   var ROWS = [
     {
-      id: 'A1', stage: 'A', title: '新开项目与发起任务',
-      fixed: '已补全当代 ?new=1',
-      scene: '开发者刚打开工具准备开新活，希望不被一堆面板吓到，一句话先跑起来。',
-      userDo: '从空白页说出需求 → 看 AI 生成计划 → 需要验证时再打开右侧预览。',
-      diff: 'Next 默认整洁欢迎态，面板按需展开；当代补齐 ?new=1 新建空对话页，与 NewUI 外壳平滑切换。',
+      id: 'A0', stage: 'A', title: 'Code 对话从零创建工程',
+      fixed: '新增对话式 0 → 1',
+      scene: '用户只有一个产品想法，本地还没有任何工程，不希望先理解传统新建项目向导里的模型、构建和目录概念。',
+      userDo: '直接在 Code 空会话描述需求 → 在对话中确认工程配置 → 自动生成脚手架并进入新工程会话。',
+      diff: '双版都以聊天为唯一入口，不做传统表单向导；Next 用卡片化工程方案与文件树，当代用 NewUI 对话与紧凑配置面板承接。',
+      nx: [
+        { img: 'assets/nx-a0-create-1.jpg', url: NX_BASE + '?createproject=brief', fixed: true, title: '无工程空会话描述需求', note: '无需预先建项目，直接把社区团购应用想法告诉 Code。' },
+        { img: 'assets/nx-a0-create-2.jpg', url: NX_BASE + '?createproject=plan', fixed: true, title: '对话内确认工程方案', note: '确认 CommunityGroupBuy、Stage、ArkTS V2、API 22 与首版业务模块。' },
+        { img: 'assets/nx-a0-create-3.jpg', url: NX_BASE + '?createproject=ready', fixed: true, title: '生成脚手架并进入工程', note: '工程树、依赖与构建配置生成完成，一键进入新工程会话继续开发。' }
+      ],
+      ct: [
+        { img: 'assets/ct-a0-create-1.jpg', url: CT_BASE + '?createproject=brief', fixed: true, title: '无工程空会话描述需求', note: '保留熟悉的 NewUI 外壳，但第一步不需要手动创建工程。' },
+        { img: 'assets/ct-a0-create-2.jpg', url: CT_BASE + '?createproject=plan', fixed: true, title: '对话内确认工程方案', note: '在聊天上下文中核对项目配置、目标设备与业务模块，再确认创建。' },
+        { img: 'assets/ct-a0-create-3.jpg', url: CT_BASE + '?createproject=ready', fixed: true, title: '生成脚手架并进入工程', note: '查看已生成的工程树与验证结果，直接进入 CommunityGroupBuy 会话。' }
+      ]
+    },
+    {
+      id: 'A1', stage: 'A', title: '进入已有工程并发起任务',
+      fixed: '明确承接已有工程',
+      scene: '开发者已经打开 Healthy_life 等已有工程，希望不被一堆面板吓到，一句话先跑起来。',
+      userDo: '在已有工程空白会话说出需求 → 看 AI 生成计划 → 需要验证时再打开右侧预览。',
+      diff: 'Next 默认整洁欢迎态，面板按需展开；当代以 ?new=1 新建已有工程内的空对话页，与 NewUI 外壳平滑切换。',
       nx: [
         { img: 'assets/nx-a1-1.jpg', url: NX_BASE, title: '空态欢迎页直接开聊', note: '不预设杂乱工具栏，输入任务或点推荐动作即可开干。' },
         { img: 'assets/nx-a1-2.jpg', url: NX_BASE + '?session=s1&noright=1', title: '聚焦对话生成执行方案', note: '右侧保持收起，先看清需求拆解与改动范围。' },
@@ -1156,7 +1179,24 @@
       ]
     },
     {
-      id: 'A2', stage: 'A', title: '对齐团队规则与环境自检',
+      id: 'A2', stage: 'A', title: '生成式卡片确认用户意图',
+      fixed: '新增三步意图确认',
+      scene: '用户知道想做一个应用，却很难一次说清功能范围、产品类型和界面风格，需要 AI 把模糊想法变成可确认的生成式选项。',
+      userDo: '选卡确认功能模块 → 单选应用类型 → 对照界面简图选择风格，生成可继续编辑的任务意图。',
+      diff: '双版采用相同的三步意图模型；Next 以 HDesign 2.0 沉浸选卡呈现，当代以 NewUI 紧凑卡片与 CSS 线框简图呈现。',
+      nx: [
+        { img: 'assets/nx-a2-intent-1.jpg', url: NX_BASE + '?intent=modules', fixed: true, title: '选卡确认功能模块', note: '商品、购物车、订单与支付支持多选，已选数量和当前意图实时汇总。' },
+        { img: 'assets/nx-a2-intent-2.jpg', url: NX_BASE + '?intent=type', fixed: true, title: '选卡确认应用类型', note: '在电商购物、内容资讯与生活服务中单选，匹配对应信息架构。' },
+        { img: 'assets/nx-a2-intent-3.jpg', url: NX_BASE + '?intent=style', fixed: true, title: '通过简图确认界面风格', note: '对照沉浸卡片、经典分栏与紧凑效率三种线框简图，生成完整任务意图。' }
+      ],
+      ct: [
+        { img: 'assets/ct-a2-intent-1.jpg', url: CT_BASE + '?intent=modules', fixed: true, title: '选卡确认功能模块', note: '沿用熟悉的 NewUI 卡片与选中反馈，多选核心功能并保留上一步、下一步。' },
+        { img: 'assets/ct-a2-intent-2.jpg', url: CT_BASE + '?intent=type', fixed: true, title: '选卡确认应用类型', note: '三步进度持续可见，类型选择与前后步骤的选择摘要同步更新。' },
+        { img: 'assets/ct-a2-intent-3.jpg', url: CT_BASE + '?intent=style', fixed: true, title: '通过简图确认界面风格', note: '三张 CSS 线框简图降低描述成本，确认后预填聊天输入区而不自动发送。' }
+      ]
+    },
+    {
+      id: 'A3', stage: 'A', title: '对齐团队规则与环境自检',
       scene: '进新工程最怕 AI 不按规范写、或者本机 SDK/签名缺东西跑不起来。',
       userDo: '打开 Spec 规则页核对工程约定 → 看 Harness 门禁 → 确认环境/记忆就绪。',
       diff: 'Next 用全幅子页承载 4 页签（含独立环境自检 env）；当代用轻弹窗承载 spec/harness/memory。',
@@ -1177,7 +1217,7 @@
       userDo: '进多 Agent 调度台看状态 → 切回目标会话看右上角摘要 → 边看改动边分屏验收。',
       diff: 'Next 用悬浮摘要卡 + 右侧分屏让多任务互不打架；当代可在轻量文件树与完整态 chat 之间切换。',
       nx: [
-        { img: 'assets/nx-b1-1.jpg', url: NX_BASE + '?agents=1', title: '多 Agent 调度总览', note: '统一查看各模型官方标识、运行状态、worktree 与配额。' },
+        { img: 'assets/nx-b1-1.jpg', url: NX_BASE + '?agents=1', title: '多 Agent 调度总览', note: '统一查看各模型官方标识、运行状态、worktree 与派发入口。' },
         { img: 'assets/nx-b1-2.jpg', url: NX_BASE + '?session=s3&summary=1&noright=1', title: '右上角轻量摘要卡', note: '切到多设备验证会话，悬浮摘要卡展示并行任务进度。' },
         { img: 'assets/nx-b1-3.jpg', url: NX_BASE + '?session=s1&pane=device&split=1', title: '右侧分屏并行验收', note: '代码变更与设备预览同屏展开，缩短来回切换路径。' }
       ],
@@ -1207,9 +1247,9 @@
       id: 'C2', stage: 'C', title: '切入完整工作台深度编辑',
       scene: '遇到复杂重构、全工程搜索或命令调试，轻量化视图不够用，需要无缝切回完整 IDE。',
       userDo: '一键切到完整 IDE → 搜文件或命令 → 在终端/构建窗口里敲命令跑编译。',
-      diff: 'Next 用顶部开关平滑过渡到完整态 IDE；当代本身就在 NewUI 底座内，通过模式切换展开全量面板。',
+      diff: 'Next 用顶部开关平滑过渡到完整态 IDE，并与 Code 统一为圆角卡片和面性分区；当代本身就在 NewUI 底座内，通过模式切换展开全量面板。',
       nx: [
-        { img: 'assets/nx-c2-1.jpg', url: NX_BASE + '?session=s6&mode=ide', title: '一键切入完整 IDE', note: '携状态刷新与卡顿会话切入完整 IDE，功能栏与编辑器完整回归。' },
+        { img: 'assets/nx-c2-1.jpg', url: NX_BASE + '?session=s6&mode=ide', title: '一键切入卡片化完整 IDE', note: '携状态刷新与卡顿会话切入完整 IDE，树、编辑器、AI 与底栏沿用 Code 的圆角卡片和面性层级。' },
         { img: 'assets/nx-c2-2.jpg', url: NX_BASE + '?session=s6&ext=1&cmdk=1', title: 'Cmd+K 全局指令搜索', note: '快速跳文件、调扩展或切工具视图，减少深层菜单点击。' },
         { img: 'assets/nx-c2-3.jpg', url: NX_BASE + '?session=s6&pane=terminal', title: '内置终端运行编译', note: '直接在右侧终端页签跑命令，不打断主对话阅读流。' }
       ],
@@ -1226,7 +1266,7 @@
       diff: 'Next 在右侧页签提供轨迹/日志/Problems；当代利用底部宽幅抽屉承载轨迹、HiLog 与 LLDB 断点调试。',
       nx: [
         { img: 'assets/nx-d1-1.jpg', url: NX_BASE + '?session=s9&trace=1', title: 'AI 执行轨迹回放', note: '围绕组件复用状态丢失会话，按泳道回放模型思考与工具调用。' },
-        { img: 'assets/nx-d1-2.jpg', url: NX_BASE + '?session=s9&pane=logs', title: '查看 HiLog 运行日志', note: '聚焦关键错误日志与上下文，快速分辨代码还是环境问题。' },
+        { img: 'assets/nx-d1-2.jpg', url: NX_BASE + '?session=s9&pane=logs&sub=hilog', title: '查看 HiLog 运行日志', note: '聚焦关键错误日志与上下文，快速分辨代码还是环境问题。' },
         { img: 'assets/nx-d1-3.jpg', url: NX_BASE + '?session=s9&pane=problems', title: '集中排查 Problems', note: '按文件汇总 ArkTS 编译与语法告警，一键跳回修复。' }
       ],
       ct: [
@@ -1248,7 +1288,7 @@
       ct: [
         { img: 'assets/ct-e1-1.jpg', url: CT_BASE + '?session=s1&right=preview&bp=sm', title: '直板断点预览（sm）', note: '内嵌 Device Box 同款画布与检查器，一眼核对底部避让。' },
         { img: 'assets/ct-e1-2.jpg', url: CT_BASE + '?session=s1&right=preview&bp=md', title: '折叠屏断点预览（md）', note: '下拉切换 Mate X6 比例，即时验证 md 断点响应效果。' },
-        { img: 'assets/ct-e1-3.jpg', url: CT_BASE + '?session=s1&right=preview&bp=lg', title: '平板宽屏断点预览（lg）', note: '大屏布局与导航切换直接在右侧预览框核验。' }
+        { img: 'assets/ct-e1-3.jpg', url: CT_BASE + '?session=s1&right=preview&bp=lg', title: '三折叠宽屏断点预览（lg）', note: 'LG 三栏布局与导航切换直接在右侧预览框核验。' }
       ]
     },
     {
@@ -1265,6 +1305,40 @@
         { img: 'assets/ct-e2-1.jpg', url: CT_BASE + '?session=s_pin&right=preview&overlay=1', title: '设计稿透明叠层比对', note: 'SafeArea 规范复验会话下直接对齐视觉稿，减少来回切图。' },
         { img: 'assets/ct-e2-2.jpg', url: CT_BASE + '?session=s_pin&theme=light&right=preview', title: '浅色主题一键核对', note: '验证浅色/深色两套配色对比度与边框清晰度。' },
         { img: 'assets/ct-e2-3.jpg', url: CT_BASE + '?session=s_pin&run=1&right=preview&bp=md', title: '构建运行态真机联动', note: '点击运行后实时同步断点画面与运行状态反馈。' }
+      ]
+    },
+    {
+      id: 'E3', stage: 'E', title: '3D 组件层级解析与组件树联动',
+      fixed: '新增 3D 层级山地',
+      scene: '页面嵌套一层层变深，平面预览很难看清组件包含关系；开发者需要把层级拉开，同时快速对照组件树里的真实位置。',
+      userDo: '打开 3D 层级山地 → 选择拉开的图层查看预览边界 → 点击组件树或 3D 图层双向定位。',
+      diff: '双版共享同一组组件树节点与 3D 联动逻辑；Next 延续 Code 的圆角卡片和面性层级，当代沿用 IntelliJ NewUI 的紧凑检查工作台。',
+      nx: [
+        { img: 'assets/nx-e3-terrain-1.jpg', url: NX_BASE + '?session=s12&pane=device&scene3d=open', fixed: true, title: '打开 3D 组件层级山地', note: '从页面根节点开始查看层级山地，组件树、3D 预览和节点详情同屏呈现。' },
+        { img: 'assets/nx-e3-terrain-2.jpg', url: NX_BASE + '?session=s12&pane=device&scene3d=exploded', fixed: true, title: '拉开图层查看页面边界', note: '选中 ContentScroll，3D 图层与预览边界同步高亮，尺寸和位置约束清晰可见。' },
+        { img: 'assets/nx-e3-terrain-3.jpg', url: NX_BASE + '?session=s12&pane=device&scene3d=linked', fixed: true, title: '组件树与 3D 双向定位', note: '点击树节点或 CheckoutBtn 图层，另一侧即时同步选中并显示完整组件路径。' }
+      ],
+      ct: [
+        { img: 'assets/ct-e3-terrain-1.jpg', url: CT_BASE + '?session=s1&right=preview&scene3d=open', fixed: true, title: '打开 3D 组件层级山地', note: '在 NewUI 检查工作台中把页面组件按层级拉开，保留熟悉的树与属性检查方式。' },
+        { img: 'assets/ct-e3-terrain-2.jpg', url: CT_BASE + '?session=s1&right=preview&scene3d=exploded', fixed: true, title: '拉开图层查看页面边界', note: 'ContentScroll 的边界、尺寸与约束随图层选择同步更新，嵌套关系不再靠猜。' },
+        { img: 'assets/ct-e3-terrain-3.jpg', url: CT_BASE + '?session=s1&right=preview&scene3d=linked', fixed: true, title: '组件树与 3D 双向定位', note: '树节点和 3D 图层共享选中状态，点击任一侧都能快速定位 CheckoutBtn 所在层级。' }
+      ]
+    },
+    {
+      id: 'E4', stage: 'E', title: 'Running Flow 业务逻辑与预览联动',
+      fixed: '新增业务运行流',
+      scene: '用户不仅需要看到页面长什么样，还要理解每次点击背后的业务逻辑、数据变化与代码调用链。',
+      userDo: '打开 Running Flow → 点击业务步骤或预览组件双向对照 → 播放完整运行流并核对页面结果。',
+      diff: '双版都把六步业务流、页面反馈与四层调用链放在同一工作台；Next 使用卡片化运行时间线，当代沿用 NewUI 的调试与调用栈心智。',
+      nx: [
+        { img: 'assets/nx-e4-flow-1.jpg', url: NX_BASE + '?session=s12&pane=device&runningflow=overview', fixed: true, title: '展开完整业务 Running Flow', note: '从页面就绪到唤起支付，六个业务步骤、状态与耗时在一条运行时间线上完整展开。' },
+        { img: 'assets/nx-e4-flow-2.jpg', url: NX_BASE + '?session=s12&pane=device&runningflow=trace', fixed: true, title: '对照预览与代码调用链', note: '选中 CheckoutBtn 提交步骤，预览按钮、业务说明和 UI → ViewModel → Service → Repository 调用链同步。' },
+        { img: 'assets/nx-e4-flow-3.jpg', url: NX_BASE + '?session=s12&pane=device&runningflow=result', fixed: true, title: '回放运行结果与页面状态', note: '播放到订单创建成功，页面出现订单号和支付路由反馈，同时核对最终调用帧与状态。' }
+      ],
+      ct: [
+        { img: 'assets/ct-e4-flow-1.jpg', url: CT_BASE + '?session=s1&right=preview&runningflow=overview', fixed: true, title: '展开完整业务 Running Flow', note: '在 NewUI 工作台中逐步查看 UI、领域与数据任务，理解页面背后的完整业务路径。' },
+        { img: 'assets/ct-e4-flow-2.jpg', url: CT_BASE + '?session=s1&right=preview&runningflow=trace', fixed: true, title: '对照预览与代码调用链', note: '点击流程或预览中的提交按钮，双向定位调用栈、源码位置和当前页面状态。' },
+        { img: 'assets/ct-e4-flow-3.jpg', url: CT_BASE + '?session=s1&right=preview&runningflow=result', fixed: true, title: '回放运行结果与页面状态', note: '完整回放后同时核对订单成功反馈、支付路由与最终数据返回。' }
       ]
     },
     {
@@ -1338,14 +1412,14 @@
   // ===== Render Rows & Left Navigator =====
   var rowsEl = document.getElementById('journey-rows');
   var navEl = document.getElementById('nav-list');
-  var arrowSvg = '<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9h10.5M9.5 4.5 14 9l-4.5 4.5"/></svg>';
+  var arrowSvg = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" data-icon-source="sprite.svg#nu-general-right"><use href="../../design-system/icons/sprite.svg#nu-general-right"/></svg>';
 
   function renderStepCard(row, edition, step, idx) {
     var badge = step.fixed ? '<span class="jr-step__gap-pill">已补全</span>' : '';
     return '' +
       '<article class="jr-step" data-row="' + row.id + '" data-edition="' + edition + '" data-step="' + idx + '">' +
         '<div class="jr-step__shot">' +
-          '<img decoding="async" src="' + step.img + '" alt="' + row.title + ' ' + step.title + '" />' +
+          "<img decoding='async' src='" + step.img + "' alt='" + row.title + ' ' + step.title + "' />" +
           '<span class="jr-step__tag">操作 ' + (idx + 1) + '</span>' +
           badge +
         '</div>' +
@@ -1354,7 +1428,7 @@
           '<div class="jr-step__note">' + step.note + '</div>' +
           '<div class="jr-step__foot">' +
             '<span class="jr-step__hint">点击放大对比</span>' +
-            '<a class="jr-step__open" href="' + step.url + '" target="_blank" rel="noopener" data-stop-lb="1">打开原型 ↗</a>' +
+            "<a class='jr-step__open' href='" + step.url + "' target='_blank' rel='noopener' data-stop-lb='1'>打开原型 ↗</a>" +
           '</div>' +
         '</div>' +
       '</article>';
@@ -1625,7 +1699,7 @@
 
   // Lightbox Modal
   var lbBackdrop = document.getElementById('lb-backdrop');
-  var lbState = { rowId: 'A1', edition: 'nx', step: 0 };
+  var lbState = { rowId: 'A0', edition: 'nx', step: 0 };
 
   function renderLightbox() {
     var row = ROWS.find(function (r) { return r.id === lbState.rowId; });

@@ -3725,7 +3725,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
 #ct-root[data-center="preview"] .ct-right-pane--editor .ct-right-body {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 360px;
-  grid-template-rows: auto auto auto minmax(0, 1fr);
+  grid-template-rows: auto auto auto auto auto minmax(0, 1fr);
   overflow: hidden !important;
 }
 #ct-root[data-center="preview"] .ct-right-pane--editor #ct-db-sync-bar { grid-column: 1 / -1; grid-row: 1; }
@@ -3737,7 +3737,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
 #ct-root[data-center="preview"] .ct-right-pane--editor .ct-dev-select { max-width: 520px; }
 #ct-root[data-center="preview"] .ct-right-pane--editor .ct-db-stage {
   grid-column: 1;
-  grid-row: 3 / 5;
+  grid-row: 3 / 7;
   min-height: 0;
   box-sizing: border-box;
   border-right: 1px solid var(--line);
@@ -3757,9 +3757,18 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
   grid-row: 3;
   margin: 12px 16px 8px;
 }
-#ct-root[data-center="preview"] .ct-right-pane--editor .ct-db-insp-body {
+#ct-root[data-center="preview"] .ct-right-pane--editor .ct-terrain-entry-row {
   grid-column: 2;
   grid-row: 4;
+  padding: 0 16px 8px;
+}
+#ct-root[data-center="preview"] .ct-right-pane--editor .ct-running-flow-entry-row {
+  grid-column: 2;
+  grid-row: 5;
+}
+#ct-root[data-center="preview"] .ct-right-pane--editor .ct-db-insp-body {
+  grid-column: 2;
+  grid-row: 6;
   padding: 8px 16px 16px;
   overflow: auto;
 }
@@ -3791,6 +3800,1882 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
   .ct-editor-float,
   .ct-composer-inner .de-composer,
   .ct-composer-inner::before { animation: none; }
+}
+/* === CT_V21_GENERATIVE_INTENT_CSS === */
+/* 生成式意图确认卡片：三步（功能模块 / 应用类型 / 界面风格），100% 走 ct-* 前缀 + 现有 Token */
+.ct-intent-entry-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 6px;
+}
+.ct-intent-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--border-focus);
+  border-radius: 6px;
+  background: var(--surface-banner-info);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 120ms ease;
+}
+.ct-intent-entry:hover { background: var(--surface-hover); }
+.ct-intent-entry .de-svg-icon { width: 13px; height: 13px; color: var(--color-info); }
+.ct-intent-entry__hint { font-size: 11px; color: var(--text-secondary); }
+.ct-intent-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 88;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: color-mix(in srgb, var(--surface-window) 62%, transparent);
+  backdrop-filter: blur(2px);
+}
+.ct-intent-backdrop[hidden] { display: none !important; }
+.ct-intent-card {
+  width: 100%;
+  max-width: 600px;
+  max-height: calc(100vh - 40px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border-popup);
+  border-radius: 8px;
+  background: var(--surface-dialog);
+  box-shadow: var(--shadow-dialog);
+  animation: ctIntentIn 160ms ease-out;
+}
+@keyframes ctIntentIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.ct-intent-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.ct-intent-head__lead {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+.ct-intent-head__lead .de-svg-icon { width: 14px; height: 14px; color: var(--color-info); }
+.ct-intent-sub {
+  padding: 8px 12px 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+.ct-intent-steps {
+  list-style: none;
+  margin: 8px 12px 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.ct-intent-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface-editor);
+  color: var(--text-tertiary);
+  font-size: 11.5px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.ct-intent-step__idx {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font-size: 10px;
+  font-weight: 600;
+}
+.ct-intent-step__num { line-height: 1; }
+.ct-intent-step__tick { display: none; width: 11px; height: 11px; }
+.ct-intent-step__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.ct-intent-step[data-state="active"] {
+  border-color: var(--border-focus);
+  background: var(--surface-banner-info);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+.ct-intent-step[data-state="active"] .ct-intent-step__idx {
+  border-color: var(--color-info);
+  background: var(--color-info);
+  color: var(--text-on-solid);
+}
+.ct-intent-step[data-state="done"] { color: var(--text-secondary); }
+.ct-intent-step[data-state="done"] .ct-intent-step__idx { border-color: var(--color-success); color: var(--color-success); }
+.ct-intent-step[data-state="done"] .ct-intent-step__num { display: none; }
+.ct-intent-step[data-state="done"] .ct-intent-step__tick { display: inline-block; }
+.ct-intent-body {
+  padding: 10px 12px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  overflow-y: auto;
+}
+.ct-intent-hint { font-size: 11.5px; line-height: 1.5; color: var(--text-secondary); }
+.ct-intent-pane { display: flex; flex-direction: column; gap: 8px; }
+.ct-intent-pane[hidden] { display: none !important; }
+.ct-intent-opts { display: grid; gap: 8px; }
+.ct-intent-opts--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ct-intent-opts--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ct-intent-opt {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  padding: 8px 9px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface-editor);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 120ms ease, background 120ms ease;
+}
+.ct-intent-opt:hover { background: var(--surface-hover); }
+.ct-intent-opt[aria-pressed="true"] {
+  border-color: var(--border-focus);
+  background: var(--surface-banner-info);
+}
+.ct-intent-opt[aria-pressed="true"] .ct-intent-opt__label { font-weight: 600; }
+.ct-intent-opt__top { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.ct-intent-opt__mark {
+  position: relative;
+  width: 13px;
+  height: 13px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--surface-dialog);
+}
+.ct-intent-opt--single .ct-intent-opt__mark { border-radius: 50%; }
+.ct-intent-opt__mark .de-svg-icon { display: none; width: 10px; height: 10px; color: var(--text-on-solid); }
+.ct-intent-opt[aria-pressed="true"] .ct-intent-opt__mark { border-color: var(--color-info); background: var(--color-info); }
+.ct-intent-opt[aria-pressed="true"] .ct-intent-opt__mark .de-svg-icon { display: inline-block; }
+.ct-intent-opt__label {
+  min-width: 0;
+  font-size: 12.5px;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ct-intent-opt__desc { font-size: 11px; line-height: 1.4; color: var(--text-tertiary); }
+/* 第三步：3 张纯 CSS 线框简图（零手绘 SVG） */
+.ct-intent-wire {
+  display: flex;
+  gap: 4px;
+  height: 58px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.ct-intent-wire[data-wire="immersive"] { flex-direction: column; }
+.ct-intent-wire[data-wire="split"] { flex-direction: row; }
+.ct-intent-wire[data-wire="dense"] { flex-direction: column; }
+.ct-intent-wire__hero { flex: 1 1 auto; border-radius: 3px; background: var(--surface-tag); }
+.ct-intent-wire__pill {
+  height: 8px;
+  width: 56%;
+  margin: 4px auto 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-info) 72%, transparent);
+}
+.ct-intent-wire__list { flex: 0 0 36%; border-radius: 3px; background: var(--surface-tag); }
+.ct-intent-wire__detail { flex: 1 1 auto; border: 1px solid var(--line); border-radius: 3px; background: var(--surface-chip); }
+.ct-intent-wire__row { flex: 1 1 auto; border-radius: 2px; background: var(--surface-tag); }
+.ct-intent-wire__row:first-child { background: color-mix(in srgb, var(--color-info) 60%, transparent); }
+.ct-intent-summary {
+  margin: 10px 12px 0;
+  padding: 7px 9px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface-chip);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+.ct-intent-summary__label { flex: none; font-size: 11px; color: var(--text-tertiary); }
+.ct-intent-summary__text { min-width: 0; color: var(--text-primary); }
+.ct-intent-foot {
+  margin-top: 10px;
+  padding: 9px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid var(--line);
+}
+.ct-intent-foot__spacer { flex: 1 1 auto; }
+.ct-intent-foot [hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .ct-intent-card { animation: none; }
+  .ct-intent-entry,
+  .ct-intent-opt { transition: none; }
+}
+/* === CT_V22_3D_COMPONENT_TERRAIN_CSS === */
+/* 3D 组件层级山地：纯 HTML/CSS 3D（零手绘 SVG、零 Emoji、统一走 --font-ui），深色默认 / 浅色兼容 */
+.ct-terrain-entry-row { display: flex; padding: 6px 12px 0; }
+.ct-terrain-entry {
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--border-focus);
+  border-radius: 6px;
+  background: var(--surface-banner-info);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 120ms ease;
+}
+.ct-terrain-entry:hover { background: var(--surface-hover); }
+.ct-terrain-entry .de-svg-icon { width: 13px; height: 13px; color: var(--color-info); }
+.ct-terrain-entry__hint {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+.ct-terrain-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 89;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: color-mix(in srgb, var(--surface-window) 68%, transparent);
+  backdrop-filter: blur(2px);
+}
+.ct-terrain-backdrop[hidden] { display: none !important; }
+.ct-terrain-card {
+  width: min(960px, calc(100vw - 40px));
+  height: min(600px, calc(100vh - 40px));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border-popup);
+  border-radius: 10px;
+  background: var(--surface-dialog);
+  box-shadow: var(--shadow-dialog);
+  animation: ctTerrainIn 180ms ease-out;
+}
+@keyframes ctTerrainIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.ct-terrain-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.ct-terrain-head__lead {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+.ct-terrain-head__lead .de-svg-icon { width: 14px; height: 14px; color: var(--color-info); }
+.ct-terrain-head__page {
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+.ct-terrain-head__spacer { flex: 1 1 auto; }
+.ct-terrain-seg {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--text-primary) 8%, transparent);
+}
+.ct-terrain-seg button {
+  height: 22px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease;
+}
+.ct-terrain-seg button:hover { color: var(--text-primary); }
+.ct-terrain-seg button[aria-pressed="true"] {
+  background: var(--surface-segmented-selected);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+.ct-terrain-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 214px minmax(0, 1fr) 218px;
+}
+.ct-terrain-tree {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  border-right: 1px solid var(--line);
+  background: var(--surface-sidebar);
+}
+.ct-terrain-colhead {
+  flex: none;
+  padding: 8px 10px 5px;
+  font-size: 11px;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+.ct-terrain-tree__list {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0 6px 8px;
+  list-style: none;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.ct-terrain-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  height: 24px;
+  padding: 0 6px 0 calc(8px + var(--depth) * 14px);
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  line-height: 1;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 120ms ease;
+}
+.ct-terrain-row:hover { background: var(--surface-tree-hover); }
+.ct-terrain-row[aria-selected="true"] {
+  background: var(--surface-tree-selected);
+  box-shadow: inset 0 0 0 1px var(--border-focus);
+  font-weight: 600;
+}
+.ct-terrain-row__guides {
+  position: absolute;
+  left: 8px;
+  top: 0;
+  bottom: 0;
+  width: calc(var(--depth) * 14px);
+  background-image: repeating-linear-gradient(to right, color-mix(in srgb, var(--text-primary) 16%, transparent) 0 1px, transparent 1px 14px);
+  pointer-events: none;
+}
+.ct-terrain-row__caret { width: 12px; height: 12px; flex: none; color: var(--text-tertiary); }
+.ct-terrain-row__caret--leaf { visibility: hidden; }
+.ct-terrain-row__ico { width: 13px; height: 13px; flex: none; color: var(--text-secondary); }
+.ct-terrain-row[aria-selected="true"] .ct-terrain-row__ico { color: var(--color-info); }
+.ct-terrain-row__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ct-terrain-row__meta {
+  flex: none;
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-tertiary);
+}
+.ct-terrain-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background-color: var(--surface-editor);
+  background-image: radial-gradient(color-mix(in srgb, var(--text-primary) 9%, transparent) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+.ct-terrain-persp {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  perspective: 1400px;
+  perspective-origin: 50% 46%;
+}
+.ct-terrain-3d { position: absolute; inset: 0; transform-style: preserve-3d; }
+/* 页面基准平面：3D 时倾斜成地形，2D 时压平回页面边界 */
+.ct-terrain-page {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 264px;
+  height: 572px;
+  margin: -286px 0 0 -132px;
+  transform: rotateX(-54deg);
+  transform-style: preserve-3d;
+  border: 1px dashed color-mix(in srgb, var(--text-primary) 24%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--surface-dialog) 30%, transparent);
+  transition: transform 360ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.ct-terrain-3d[data-view="2d"] .ct-terrain-page { transform: scale(0.74); }
+/* 每一层 = 该组件在页面上的边界高原，层级越深抬得越高 */
+.ct-terrain-layer {
+  position: absolute;
+  display: block;
+  transform-style: preserve-3d;
+  transform: translateZ(var(--terr-z));
+  border: 1px solid color-mix(in srgb, var(--color-info) 55%, transparent);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--color-info) 7%, transparent);
+  box-shadow: 0 9px 0 -1px color-mix(in srgb, var(--color-info) 26%, transparent);
+  transition: transform 360ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    background 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+  cursor: pointer;
+}
+.ct-terrain-layer:hover { background: color-mix(in srgb, var(--color-info) 15%, transparent); }
+.ct-terrain-layer[aria-selected="true"] {
+  border-color: var(--color-info);
+  background: color-mix(in srgb, var(--color-info) 30%, transparent);
+  box-shadow: 0 0 0 1px var(--color-info), 0 9px 0 -1px color-mix(in srgb, var(--color-info) 46%, transparent);
+}
+.ct-terrain-3d[data-view="2d"] .ct-terrain-layer { transform: none; box-shadow: none; }
+.ct-terrain-3d[data-view="2d"] .ct-terrain-layer .ct-terrain-layer__tag { opacity: 0; }
+.ct-terrain-3d[data-view="2d"] .ct-terrain-layer[aria-selected="true"] { z-index: 3; }
+.ct-terrain-3d[data-view="2d"] .ct-terrain-layer[aria-selected="true"] .ct-terrain-layer__tag { opacity: 1; }
+.ct-terrain-layer__tag {
+  position: absolute;
+  left: 3px;
+  top: 2px;
+  display: inline-flex;
+  align-items: center;
+  height: 14px;
+  padding: 0 5px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--surface-dialog) 92%, transparent);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  line-height: 1;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  transform: rotateX(54deg);
+  transform-origin: left top;
+  transition: opacity 160ms ease;
+}
+.ct-terrain-3d[data-view="2d"] .ct-terrain-layer__tag { transform: none; }
+.ct-terrain-layer[data-terrain-node="root"] .ct-terrain-layer__tag { top: auto; bottom: 2px; left: auto; right: 3px; transform-origin: right bottom; }
+.ct-terrain-layer[aria-selected="true"] .ct-terrain-layer__tag {
+  border-color: var(--border-focus);
+  background: var(--surface-banner-info);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+.ct-terrain-bars {
+  position: absolute;
+  inset: 3px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ct-terrain-bars i {
+  display: block;
+  height: 3px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--color-info) 42%, transparent);
+}
+.ct-terrain-bars i:nth-child(2) { width: 72%; }
+.ct-terrain-bars i:nth-child(3) { width: 48%; }
+.ct-terrain-cap {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 7px 12px;
+  border-top: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface-dialog) 88%, transparent);
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+.ct-terrain-cap__k { flex: none; color: var(--text-tertiary); }
+.ct-terrain-cap__v {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-primary);
+}
+.ct-terrain-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  min-height: 0;
+  padding: 9px 10px;
+  overflow-y: auto;
+  border-left: 1px solid var(--line);
+  background: var(--surface-sidebar);
+}
+.ct-terrain-detail__head { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.ct-terrain-detail__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.ct-terrain-detail__kind {
+  flex: none;
+  margin-left: auto;
+  padding: 1px 5px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+.ct-terrain-path {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px 3px;
+  padding: 6px 7px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface-chip);
+}
+.ct-terrain-path__seg {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.ct-terrain-path__seg:hover { color: var(--color-info); }
+.ct-terrain-path__seg--cur { color: var(--text-primary); font-weight: 600; cursor: default; }
+.ct-terrain-path__sep { font-size: 10.5px; line-height: 1.5; color: var(--text-tertiary); }
+.ct-terrain-kv {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+.ct-terrain-kv span { flex: none; }
+.ct-terrain-kv strong {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: right;
+  font-weight: 500;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+.ct-terrain-meter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-secondary);
+}
+.ct-terrain-meter__k { flex: none; color: var(--text-tertiary); }
+.ct-terrain-meter__track {
+  flex: 1 1 auto;
+  height: 5px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text-primary) 10%, transparent);
+  overflow: hidden;
+}
+.ct-terrain-meter__track i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--color-info);
+}
+.ct-terrain-meter__v { flex: none; width: 42px; text-align: right; font-variant-numeric: tabular-nums; }
+.ct-terrain-note {
+  padding: 6px 7px;
+  border: 1px solid var(--border-banner-info);
+  border-radius: 5px;
+  background: var(--surface-banner-info);
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+.ct-terrain-foot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--line);
+}
+.ct-terrain-foot__hint {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+.ct-terrain-foot__spacer { flex: 1 1 auto; }
+.ct-terrain-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ct-terrain-card { animation: none; }
+  .ct-terrain-layer,
+  .ct-terrain-layer__tag,
+  .ct-terrain-region,
+  .ct-terrain-row,
+  .ct-terrain-seg button,
+  .ct-terrain-entry { transition: none; }
+}
+/* === CT_V23_RUNNING_FLOW_CSS === */
+/* Running Flow 业务逻辑可视化：纯 HTML/CSS 三列浮层（零手绘 SVG、零 Emoji、统一走 --font-ui） */
+.ct-running-flow-entry-row { display: flex; padding: 0 16px 8px; }
+.ct-running-flow-entry {
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface-card);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+.ct-running-flow-entry:hover { background: var(--surface-hover); border-color: var(--border-focus); }
+.ct-running-flow-entry .de-svg-icon { width: 13px; height: 13px; color: var(--color-info); }
+.ct-running-flow-entry__hint {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+.ct-running-flow-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  background: color-mix(in srgb, var(--surface-window) 68%, transparent);
+  backdrop-filter: blur(2px);
+}
+.ct-running-flow-backdrop[hidden] { display: none !important; }
+.ct-running-flow-card {
+  width: min(960px, calc(100vw - 16px));
+  height: min(600px, calc(100vh - 16px));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border-popup);
+  border-radius: 10px;
+  background: var(--surface-dialog);
+  box-shadow: var(--shadow-dialog);
+  animation: ctRunningFlowIn 180ms ease-out;
+}
+@keyframes ctRunningFlowIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.ct-running-flow-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.ct-running-flow-head__lead {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+.ct-running-flow-head__lead .de-svg-icon { width: 14px; height: 14px; color: var(--color-info); }
+.ct-running-flow-head__page {
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+.ct-running-flow-head__spacer { flex: 1 1 auto; }
+.ct-running-flow-head__count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ct-running-flow-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 272px minmax(0, 1fr) 356px;
+}
+.ct-running-flow-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.ct-running-flow-col--flow { border-right: 1px solid var(--line); background: var(--surface-sidebar); }
+.ct-running-flow-col--preview {
+  border-right: 1px solid var(--line);
+  background-color: var(--surface-editor);
+  background-image: radial-gradient(color-mix(in srgb, var(--text-primary) 8%, transparent) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+.ct-running-flow-col--trace { background: var(--surface-sidebar); }
+.ct-running-flow-colhead {
+  flex: none;
+  padding: 6px 10px 4px;
+  font-size: 11px;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+/* —— 左列：业务流程步骤 —— */
+.ct-running-flow-steps {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0 8px 8px;
+  list-style: none;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.ct-running-flow-steps > li { flex: none; }
+.ct-running-flow-step {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface-card);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 10px;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+.ct-running-flow-step:hover { background: var(--surface-hover); }
+.ct-running-flow-step[aria-current="true"] {
+  border-color: var(--border-focus);
+  background: var(--surface-tree-selected);
+  box-shadow: inset 0 0 0 1px var(--border-focus);
+}
+.ct-running-flow-step[data-state="pending"] { opacity: .6; }
+.ct-running-flow-step__top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.ct-running-flow-step__idx {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--text-primary) 10%, transparent);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.ct-running-flow-step[data-state="done"] .ct-running-flow-step__idx {
+  background: var(--surface-banner-success);
+  color: var(--color-success);
+}
+.ct-running-flow-step[data-state="running"] .ct-running-flow-step__idx {
+  background: var(--surface-banner-info);
+  color: var(--text-link);
+}
+.ct-running-flow-step__label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 16px;
+  color: var(--text-primary);
+}
+.ct-running-flow-step__state {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 14px;
+  padding: 0 5px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--surface-tag);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.ct-running-flow-step__state .de-svg-icon { width: 9px; height: 9px; }
+.ct-running-flow-step[data-state="done"] .ct-running-flow-step__state {
+  border-color: var(--border-banner-success);
+  background: var(--surface-banner-success);
+  color: var(--color-success);
+}
+.ct-running-flow-step[data-state="running"] .ct-running-flow-step__state {
+  border-color: var(--border-focus);
+  background: var(--surface-banner-info);
+  color: var(--text-link);
+  animation: ctRunningFlowPulse 1.2s ease-in-out infinite;
+}
+@keyframes ctRunningFlowPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .5; }
+}
+.ct-running-flow-step__call {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 12px;
+  color: var(--text-secondary);
+}
+.ct-running-flow-step__lanes {
+  display: block;
+  min-width: 0;
+  margin-top: 1px;
+}
+.ct-running-flow-lane {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  font-size: 10px;
+  line-height: 12px;
+}
+.ct-running-flow-lane__k {
+  flex: none;
+  width: 26px;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+.ct-running-flow-lane__v {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-secondary);
+}
+.ct-running-flow-step[aria-current="true"] .ct-running-flow-lane__v,
+.ct-running-flow-step[aria-current="true"] .ct-running-flow-step__call { color: var(--text-primary); }
+/* —— 中列：CheckoutOrderPage 页面预览 —— */
+.ct-running-flow-preview {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px 12px;
+}
+.ct-running-flow-phone {
+  position: relative;
+  width: 100%;
+  max-width: 264px;
+  height: 100%;
+  max-height: 484px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface-card);
+  box-shadow: var(--shadow-float);
+  font-size: 10.5px;
+  line-height: 1.3;
+  color: var(--text-primary);
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+.ct-running-flow-phone.ct-running-flow-hl-frame {
+  border-color: var(--border-focus);
+  box-shadow: inset 0 0 0 1px var(--border-focus), var(--shadow-float);
+}
+.ct-running-flow-pv-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 20px;
+  padding: 0 12px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+.ct-running-flow-pv-signal {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 8px;
+}
+.ct-running-flow-pv-signal i {
+  display: block;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--text-tertiary);
+}
+.ct-running-flow-pv-signal i:nth-child(1) { height: 3px; }
+.ct-running-flow-pv-signal i:nth-child(2) { height: 5px; }
+.ct-running-flow-pv-signal i:nth-child(3) { height: 7px; }
+.ct-running-flow-pv-signal i:nth-child(4) { height: 8px; }
+.ct-running-flow-pv-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+}
+.ct-running-flow-pv-back { flex: none; width: 12px; height: 12px; color: var(--text-secondary); }
+.ct-running-flow-pv-more { flex: none; width: 12px; height: 12px; color: var(--text-tertiary); }
+.ct-running-flow-pv-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.ct-running-flow-pv-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 8px 9px;
+  overflow: hidden;
+}
+.ct-running-flow-pv-card {
+  flex: none;
+  padding: 6px 7px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface-sidebar);
+  transition: box-shadow 140ms ease, background 140ms ease;
+}
+.ct-running-flow-pv-cardhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 4px;
+  font-size: 10px;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+.ct-running-flow-pv-tag {
+  padding: 0 5px;
+  border-radius: 8px;
+  background: var(--surface-tag);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  line-height: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.ct-running-flow-pv-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  padding: 3px 0;
+}
+.ct-running-flow-pv-thumb {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--text-primary) 8%, transparent);
+}
+.ct-running-flow-pv-itemmain {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.ct-running-flow-pv-itemmain strong {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.ct-running-flow-pv-itemmain em {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 10px;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.ct-running-flow-pv-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 0;
+  border-radius: 4px;
+  font-size: 10.5px;
+  color: var(--text-secondary);
+}
+.ct-running-flow-pv-row strong {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ct-running-flow-pv-row em {
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--text-tertiary);
+}
+.ct-running-flow-pv-pay {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10.5px;
+  color: var(--text-secondary);
+}
+.ct-running-flow-pv-payico {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface-card);
+}
+.ct-running-flow-pv-payico .de-svg-icon { width: 12px; height: 12px; color: var(--text-secondary); }
+.ct-running-flow-pv-foot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 9px;
+  border-top: 1px solid var(--line);
+  background: var(--surface-card);
+}
+.ct-running-flow-pv-total {
+  min-width: 0;
+  font-size: 10px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.ct-running-flow-pv-total strong {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+.ct-running-flow-pv-submit {
+  flex: none;
+  height: 26px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: var(--surface-primary);
+  color: var(--text-on-primary);
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 120ms ease, opacity 120ms ease;
+}
+.ct-running-flow-pv-submit:hover { background: var(--surface-primary-hover); }
+.ct-running-flow-phone[data-rf-stage="submitting"] .ct-running-flow-pv-submit {
+  border-color: var(--border-focus);
+  background: var(--surface-primary-hover);
+}
+.ct-running-flow-pv-success {
+  position: absolute;
+  left: 9px;
+  right: 9px;
+  bottom: 46px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 9px;
+  border: 1px solid var(--border-banner-success);
+  border-radius: 7px;
+  background: var(--surface-banner-success);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-float);
+}
+.ct-running-flow-pv-success[hidden] { display: none !important; }
+.ct-running-flow-pv-successico { flex: none; display: inline-flex; }
+.ct-running-flow-pv-successico .de-svg-icon { width: 15px; height: 15px; color: var(--color-success); }
+.ct-running-flow-pv-success strong {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ct-running-flow-pv-success em {
+  display: block;
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 9.5px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.ct-running-flow-hl {
+  border-color: var(--border-focus) !important;
+  background: color-mix(in srgb, var(--color-info) 12%, transparent);
+  box-shadow: inset 0 0 0 1.5px var(--border-focus);
+}
+/* 主操作按钮本身即蓝色，高亮改为外圈描边以保证可见 */
+.ct-running-flow-pv-submit.ct-running-flow-hl {
+  background: var(--surface-primary-hover);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-info) 45%, transparent);
+}
+/* —— 右列：调用栈 / 业务说明 / IO 与状态 diff / 源码位置 —— */
+.ct-running-flow-trace {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 0 12px 10px;
+  overflow-y: auto;
+}
+.ct-running-flow-tr__title {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+.ct-running-flow-tr__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 4px 0 0;
+}
+.ct-running-flow-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 18px;
+  padding: 0 6px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface-card);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.ct-running-flow-chip .de-svg-icon { width: 10px; height: 10px; }
+.ct-running-flow-chip--done {
+  border-color: var(--border-banner-success);
+  background: var(--surface-banner-success);
+  color: var(--color-success);
+}
+.ct-running-flow-chip--running {
+  border-color: var(--border-focus);
+  background: var(--surface-banner-info);
+  color: var(--text-link);
+}
+.ct-running-flow-tr__desc {
+  margin: 6px 0 0;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+.ct-running-flow-sect {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.ct-running-flow-sect__k {
+  font-size: 10.5px;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+.ct-running-flow-stack__row {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 3px 6px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+}
+.ct-running-flow-stack__row[data-active="true"] {
+  border-color: var(--line);
+  background: var(--surface-card);
+}
+.ct-running-flow-stack__frame {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 13px;
+  color: var(--text-primary);
+}
+.ct-running-flow-stack__row[data-active="false"] .ct-running-flow-stack__frame { color: var(--text-tertiary); }
+.ct-running-flow-stack__meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+.ct-running-flow-stack__layer {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  line-height: 12px;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+.ct-running-flow-stack__row[data-active="true"] .ct-running-flow-stack__layer { color: var(--color-info); }
+.ct-running-flow-stack__loc {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  line-height: 12px;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+.ct-running-flow-kv {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  padding: 2px 6px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface-card);
+}
+.ct-running-flow-kv__k {
+  flex: none;
+  width: 26px;
+  font-size: 10px;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+.ct-running-flow-kv__v {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.4;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.ct-running-flow-kv__v em {
+  font-style: normal;
+  color: var(--color-info);
+}
+.ct-running-flow-kv--stack {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1px;
+}
+.ct-running-flow-kv--stack .ct-running-flow-kv__k { width: auto; }
+.ct-running-flow-kv__k--wide { width: auto; }
+.ct-running-flow-foot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-top: 1px solid var(--line);
+}
+.ct-running-flow-foot__hint {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+.ct-running-flow-foot__spacer { flex: 1 1 auto; }
+.ct-running-flow-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ct-running-flow-card { animation: none; }
+  .ct-running-flow-step,
+  .ct-running-flow-step__state,
+  .ct-running-flow-entry,
+  .ct-running-flow-phone,
+  .ct-running-flow-pv-card,
+  .ct-running-flow-pv-submit { transition: none; animation: none; }
+  .ct-running-flow-step[data-state="running"] .ct-running-flow-step__state { animation: none; }
+}
+/* === CT_V24_CODE_CREATE_PROJECT_CSS === */
+/* 对话创建工程（无工程起始场景）：左聊天对话 + 右工程配置 / 脚手架预览，最大 960×600 */
+.ct-code-create-entry-row { display: flex; justify-content: center; margin-top: 6px; }
+.ct-code-create-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface-card);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+.ct-code-create-entry:hover { background: var(--surface-hover); border-color: var(--border-focus); }
+.ct-code-create-entry .de-svg-icon { width: 13px; height: 13px; color: var(--color-info); }
+.ct-code-create-entry__hint { font-size: 11px; color: var(--text-secondary); }
+.ct-code-create-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 91;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  background: color-mix(in srgb, var(--surface-window) 68%, transparent);
+  backdrop-filter: blur(2px);
+}
+.ct-code-create-backdrop[hidden] { display: none !important; }
+.ct-code-create-card {
+  position: relative;
+  width: min(960px, calc(100vw - 16px));
+  height: min(600px, calc(100vh - 16px));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border-popup);
+  border-radius: 10px;
+  background: var(--surface-dialog);
+  box-shadow: var(--shadow-dialog);
+  animation: ctCodeCreateIn 180ms ease-out;
+}
+@keyframes ctCodeCreateIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.ct-code-create-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.ct-code-create-head__lead {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+.ct-code-create-head__lead .de-svg-icon { width: 14px; height: 14px; color: var(--color-info); }
+.ct-code-create-head__chip {
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.ct-code-create-head__spacer { flex: 1 1 auto; }
+.ct-code-create-stages {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px 2px 7px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface-editor);
+  white-space: nowrap;
+}
+.ct-code-create-stage {
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+.ct-code-create-stage[data-state="active"] { color: var(--text-primary); font-weight: 600; }
+.ct-code-create-stage[data-state="done"] { color: var(--color-success); }
+.ct-code-create-stage__sep { flex: none; width: 11px; height: 11px; color: var(--text-tertiary); }
+.ct-code-create-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 352px;
+}
+.ct-code-create-chat {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  border-right: 1px solid var(--line);
+  background: var(--surface-canvas);
+}
+.ct-code-create-chat__head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.ct-code-create-chat__head strong { font-size: 12.5px; font-weight: 600; color: var(--text-primary); }
+.ct-code-create-feed {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ct-code-create-feed .de-unit-prose,
+.ct-code-create-feed .de-unit-user { max-width: none; overflow-wrap: anywhere; }
+.ct-code-create-feed .de-next-actions { flex-wrap: wrap; }
+.ct-code-create-feed ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+.ct-code-create-feed ul strong { color: var(--text-primary); font-weight: 600; }
+.ct-code-create-composer {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 12px 10px;
+  border-top: 1px solid var(--line);
+  background: var(--surface-card);
+}
+.ct-code-create-composer[hidden] { display: none !important; }
+.ct-code-create-composer__hint {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--text-tertiary);
+}
+.ct-code-create-composer__hint .de-svg-icon { flex: none; width: 12px; height: 12px; color: var(--color-info); }
+.ct-code-create-composer__row { display: flex; align-items: center; gap: 6px; }
+.ct-code-create-composer__input { flex: 1 1 auto; min-width: 0; }
+.ct-code-create-side {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--surface-sidebar);
+}
+.ct-code-create-side__head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.ct-code-create-side__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 10px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ct-code-create-sec { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.ct-code-create-sec__title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+.ct-code-create-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.ct-code-create-chipx {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-chip);
+  color: var(--text-secondary);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.ct-code-create-kv {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+.ct-code-create-kv:nth-child(odd) { background: var(--surface-row-odd); }
+.ct-code-create-kv__k { flex: 0 0 58px; color: var(--text-tertiary); white-space: nowrap; }
+.ct-code-create-kv__v {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+.ct-code-create-kv__v--ui { font-family: var(--font-ui); font-size: 12px; }
+.ct-code-create-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 20px 12px;
+  border: 1px dashed var(--line);
+  border-radius: 6px;
+  background: var(--surface-editor);
+  color: var(--text-tertiary);
+  font-size: 11.5px;
+  line-height: 1.5;
+  text-align: center;
+}
+.ct-code-create-empty .de-svg-icon { width: 20px; height: 20px; color: var(--text-tertiary); }
+.ct-code-create-tree { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.ct-code-create-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 6px 0 calc(6px + var(--depth) * 12px);
+  border-radius: 4px;
+  color: var(--text-primary);
+  font-size: 11.5px;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.ct-code-create-row:hover { background: var(--surface-tree-hover); }
+.ct-code-create-row[data-state="new"] { color: var(--text-secondary); }
+.ct-code-create-row__ico { flex: none; width: 12px; height: 12px; color: var(--text-secondary); }
+.ct-code-create-row[data-kind="dir"] .ct-code-create-row__ico { color: var(--color-warning); }
+.ct-code-create-row__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.ct-code-create-row__meta {
+  flex: none;
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+.ct-code-create-result {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-banner-success);
+  border-radius: 6px;
+  background: var(--surface-banner-success);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+.ct-code-create-result__top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ct-code-create-result__top .de-svg-icon { flex: none; width: 13px; height: 13px; color: var(--color-success); }
+.ct-code-create-result__line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.ct-code-create-plancard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-focus);
+  border-radius: 8px;
+  background: var(--surface-banner-info);
+}
+.ct-code-create-plancard__head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+.ct-code-create-plancard__head strong { font-weight: 600; }
+.ct-code-create-plancard__head .de-svg-icon { flex: none; width: 13px; height: 13px; color: var(--color-info); }
+.ct-code-create-plancard__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 10px;
+}
+.ct-code-create-spec {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  padding: 5px 7px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface-dialog);
+}
+.ct-code-create-spec__k { font-size: 10.5px; line-height: 1.4; color: var(--text-tertiary); white-space: nowrap; }
+.ct-code-create-spec__v {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ct-code-create-spec__v--mono { font-family: var(--font-mono); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.ct-code-create-plancard__hint { font-size: 11px; line-height: 1.5; color: var(--text-secondary); }
+.ct-code-create-plancard__acts { display: flex; align-items: center; gap: 6px; }
+.ct-code-create-plancard__acts .de-button { flex: none; }
+.ct-code-create-done-acts { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.ct-code-create-foot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--line);
+  background: var(--surface-foot);
+}
+.ct-code-create-foot__hint {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+.ct-code-create-foot__spacer { flex: 1 1 auto; }
+.ct-code-create-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.ct-code-create-caret { flex: none; width: 14px; height: 14px; }
+.ct-code-create-callout-ico { flex: none; width: 14px; height: 14px; margin-top: 2px; color: var(--color-warning); }
+.ct-code-create-check { flex: none; width: 12px; height: 12px; color: var(--color-success); }
+.ct-code-create-plan__dur {
+  flex: none;
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ct-code-create-card { animation: none; }
+  .ct-code-create-entry,
+  .ct-code-create-row { transition: none; animation: none; }
 }
 </style>
 </head>
@@ -4584,6 +6469,289 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
         <button type="button" class="de-button de-button--secondary de-button--m" id="btn-s3-cancel">Cancel</button>
         <button type="button" class="de-button de-button--primary de-button--m" id="btn-s3-ok">OK</button>
       </div>
+    </div>
+  </div>
+
+  <!-- 生成式意图确认卡片（三步：功能模块 → 应用类型 → 界面风格） -->
+  <div class="ct-intent-backdrop" id="ct-intent-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="ct-intent-title">
+    <div class="ct-intent-card">
+      <div class="ct-intent-head">
+        <span class="ct-intent-head__lead">
+          <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-toolwindow-spark"/></svg>
+          <strong id="ct-intent-title">生成式意图确认</strong>
+        </span>
+        <button type="button" class="de-icon-button de-icon-button--s" id="ct-intent-close-x" aria-label="关闭生成式意图确认" title="关闭 (Esc)">
+          <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-close"/></svg>
+        </button>
+      </div>
+      <div class="ct-intent-sub">三步确认需求要素，确认后生成完整中文需求并预填到对话输入框（不会自动发送）。</div>
+      <ol class="ct-intent-steps" id="ct-intent-steps" aria-label="意图确认进度">
+        <li class="ct-intent-step" data-intent-step="modules" data-state="active" aria-current="step">
+          <span class="ct-intent-step__idx"><span class="ct-intent-step__num">1</span><svg class="de-svg-icon ct-intent-step__tick" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-actions-checked"/></svg></span>
+          <span class="ct-intent-step__label">功能模块</span>
+        </li>
+        <li class="ct-intent-step" data-intent-step="type" data-state="todo">
+          <span class="ct-intent-step__idx"><span class="ct-intent-step__num">2</span><svg class="de-svg-icon ct-intent-step__tick" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-actions-checked"/></svg></span>
+          <span class="ct-intent-step__label">应用类型</span>
+        </li>
+        <li class="ct-intent-step" data-intent-step="style" data-state="todo">
+          <span class="ct-intent-step__idx"><span class="ct-intent-step__num">3</span><svg class="de-svg-icon ct-intent-step__tick" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-actions-checked"/></svg></span>
+          <span class="ct-intent-step__label">界面风格</span>
+        </li>
+      </ol>
+      <div class="ct-intent-body">
+        <div class="ct-intent-hint" id="ct-intent-hint">第一步 · 选择本次需求要覆盖的功能模块，可多选。</div>
+        <div class="ct-intent-pane" data-intent-pane="modules">
+          <div class="ct-intent-opts ct-intent-opts--4" role="group" aria-label="功能模块（多选）">
+            <button type="button" class="ct-intent-opt" data-intent-module="商品" aria-pressed="true">
+              <span class="ct-intent-opt__top"><span class="ct-intent-opt__mark" aria-hidden="true"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-actions-checked"/></svg></span><span class="ct-intent-opt__label">商品</span></span>
+              <span class="ct-intent-opt__desc">列表 · 详情 · 搜索</span>
+            </button>
+            <button type="button" class="ct-intent-opt" data-intent-module="购物车" aria-pressed="true">
+              <span class="ct-intent-opt__top"><span class="ct-intent-opt__mark" aria-hidden="true"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-actions-checked"/></svg></span><span class="ct-intent-opt__label">购物车</span></span>
+              <span class="ct-intent-opt__desc">加购 · 结算底栏</span>
+            </button>
+            <button type="button" class="ct-intent-opt" data-intent-module="订单" aria-pressed="true">
+              <span class="ct-intent-opt__top"><span class="ct-intent-opt__mark" aria-hidden="true"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-actions-checked"/></svg></span><span class="ct-intent-opt__label">订单</span></span>
+              <span class="ct-intent-opt__desc">列表 · 状态流转</span>
+            </button>
+            <button type="button" class="ct-intent-opt" data-intent-module="支付" aria-pressed="false">
+              <span class="ct-intent-opt__top"><span class="ct-intent-opt__mark" aria-hidden="true"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-actions-checked"/></svg></span><span class="ct-intent-opt__label">支付</span></span>
+              <span class="ct-intent-opt__desc">支付方式 · 结果页</span>
+            </button>
+          </div>
+        </div>
+        <div class="ct-intent-pane" data-intent-pane="type" hidden>
+          <div class="ct-intent-opts ct-intent-opts--3" role="group" aria-label="应用类型（单选）">
+            <button type="button" class="ct-intent-opt ct-intent-opt--single" data-intent-type="电商购物" aria-pressed="true">
+              <span class="ct-intent-opt__top"><span class="ct-intent-opt__mark" aria-hidden="true"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-actions-checked"/></svg></span><span class="ct-intent-opt__label">电商购物</span></span>
+              <span class="ct-intent-opt__desc">商品 → 下单闭环</span>
+            </button>
+            <button type="button" class="ct-intent-opt ct-intent-opt--single" data-intent-type="内容资讯" aria-pressed="false">
+              <span class="ct-intent-opt__top"><span class="ct-intent-opt__mark" aria-hidden="true"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-actions-checked"/></svg></span><span class="ct-intent-opt__label">内容资讯</span></span>
+              <span class="ct-intent-opt__desc">信息流与详情阅读</span>
+            </button>
+            <button type="button" class="ct-intent-opt ct-intent-opt--single" data-intent-type="生活服务" aria-pressed="false">
+              <span class="ct-intent-opt__top"><span class="ct-intent-opt__mark" aria-hidden="true"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-actions-checked"/></svg></span><span class="ct-intent-opt__label">生活服务</span></span>
+              <span class="ct-intent-opt__desc">到店预约与履约</span>
+            </button>
+          </div>
+        </div>
+        <div class="ct-intent-pane" data-intent-pane="style" hidden>
+          <div class="ct-intent-opts ct-intent-opts--3" role="group" aria-label="界面风格（单选）">
+            <button type="button" class="ct-intent-opt ct-intent-opt--single" data-intent-style="沉浸卡片" aria-pressed="true">
+              <span class="ct-intent-wire" data-wire="immersive" aria-hidden="true"><span class="ct-intent-wire__hero"></span><span class="ct-intent-wire__pill"></span></span>
+              <span class="ct-intent-opt__top"><span class="ct-intent-opt__mark" aria-hidden="true"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-actions-checked"/></svg></span><span class="ct-intent-opt__label">沉浸卡片</span></span>
+              <span class="ct-intent-opt__desc">大图沉浸，卡片承载主操作</span>
+            </button>
+            <button type="button" class="ct-intent-opt ct-intent-opt--single" data-intent-style="经典分栏" aria-pressed="false">
+              <span class="ct-intent-wire" data-wire="split" aria-hidden="true"><span class="ct-intent-wire__list"></span><span class="ct-intent-wire__detail"></span></span>
+              <span class="ct-intent-opt__top"><span class="ct-intent-opt__mark" aria-hidden="true"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-actions-checked"/></svg></span><span class="ct-intent-opt__label">经典分栏</span></span>
+              <span class="ct-intent-opt__desc">列表 + 详情双栏对照</span>
+            </button>
+            <button type="button" class="ct-intent-opt ct-intent-opt--single" data-intent-style="紧凑效率" aria-pressed="false">
+              <span class="ct-intent-wire" data-wire="dense" aria-hidden="true"><span class="ct-intent-wire__row"></span><span class="ct-intent-wire__row"></span><span class="ct-intent-wire__row"></span><span class="ct-intent-wire__row"></span></span>
+              <span class="ct-intent-opt__top"><span class="ct-intent-opt__mark" aria-hidden="true"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-actions-checked"/></svg></span><span class="ct-intent-opt__label">紧凑效率</span></span>
+              <span class="ct-intent-opt__desc">高密度单行信息流</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="ct-intent-summary">
+        <span class="ct-intent-summary__label">当前选择</span>
+        <span class="ct-intent-summary__text" id="ct-intent-summary-text">模块：商品 / 购物车 / 订单 · 类型：电商购物 · 风格：沉浸卡片</span>
+      </div>
+      <div class="ct-intent-foot">
+        <button type="button" class="de-button de-button--secondary de-button--s" id="ct-intent-prev" disabled>上一步</button>
+        <span class="ct-intent-foot__spacer"></span>
+        <button type="button" class="de-button de-button--quiet de-button--s" id="ct-intent-close">关闭</button>
+        <button type="button" class="de-button de-button--primary de-button--s" id="ct-intent-next">下一步</button>
+        <button type="button" class="de-button de-button--primary de-button--s" id="ct-intent-confirm" hidden>生成任务意图</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3D 组件层级山地（固定居中浮层，最大 960×600；左侧真实组件树 + 中央 CSS 3D 层级 + 右侧节点详情） -->
+  <div class="ct-terrain-backdrop" id="ct-terrain-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="ct-terrain-title">
+    <div class="ct-terrain-card" id="ct-terrain-card">
+      <div class="ct-terrain-head">
+        <span class="ct-terrain-head__lead">
+          <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-toolwindow-hierarchy"/></svg>
+          <strong id="ct-terrain-title">3D 组件层级山地</strong>
+          <span class="ct-terrain-head__page">CheckoutOrderPage.ets</span>
+        </span>
+        <span class="ct-terrain-head__spacer"></span>
+        <span class="de-tag de-tag--brand" id="ct-terrain-linked-badge" hidden>联动选中</span>
+        <div class="ct-terrain-seg" role="group" aria-label="层级视图切换">
+          <button type="button" data-terrain-view="3d" aria-pressed="true">3D 拉开</button>
+          <button type="button" data-terrain-view="2d" aria-pressed="false">2D 叠合</button>
+        </div>
+        <button type="button" class="de-icon-button de-icon-button--s" id="ct-terrain-close-x" aria-label="关闭 3D 组件层级山地" title="关闭 (Esc)">
+          <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-close"/></svg>
+        </button>
+      </div>
+      <div class="ct-terrain-body">
+        <div class="ct-terrain-tree">
+          <div class="ct-terrain-colhead">组件树 · 7 个节点</div>
+          <div class="ct-terrain-tree__list" id="ct-terrain-tree" role="tree" aria-label="CheckoutOrderPage 组件树"></div>
+        </div>
+        <div class="ct-terrain-stage">
+          <div class="ct-terrain-persp">
+            <div class="ct-terrain-3d" id="ct-terrain-3d" data-view="3d" role="listbox" aria-label="3D 组件层级图层"></div>
+          </div>
+          <div class="ct-terrain-cap">
+            <span class="ct-terrain-cap__k">当前选中</span>
+            <strong class="ct-terrain-cap__v" id="ct-terrain-cap-path">—</strong>
+          </div>
+        </div>
+        <div class="ct-terrain-detail" id="ct-terrain-detail"></div>
+      </div>
+      <div class="ct-terrain-foot">
+        <span class="ct-terrain-foot__hint">点 3D 内组件区域或左侧树行双向同步选中 · 3D 拉开 / 2D 叠合 · Esc 关闭</span>
+        <span class="ct-terrain-foot__spacer"></span>
+        <button type="button" class="de-button de-button--quiet de-button--s" id="ct-terrain-close">关闭</button>
+      </div>
+      <span class="ct-terrain-sr" id="ct-terrain-live" role="status" aria-live="polite"></span>
+    </div>
+  </div>
+
+  <!-- Running Flow 业务逻辑可视化（固定居中浮层，最大 960×600；左侧业务流程 + 中央页面预览 + 右侧调用链） -->
+  <div class="ct-running-flow-backdrop" id="ct-running-flow-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="ct-running-flow-title">
+    <div class="ct-running-flow-card" id="ct-running-flow-card">
+      <div class="ct-running-flow-head">
+        <span class="ct-running-flow-head__lead">
+          <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-toolwindow-debug"/></svg>
+          <strong id="ct-running-flow-title">Running Flow</strong>
+          <span class="ct-running-flow-head__page">CheckoutOrderPage.ets</span>
+        </span>
+        <span class="ct-running-flow-head__spacer"></span>
+        <span class="ct-running-flow-head__count" id="ct-running-flow-count">步骤 1 / 6</span>
+        <button type="button" class="de-icon-button de-icon-button--s" id="ct-running-flow-close-x" aria-label="关闭 Running Flow" title="关闭 (Esc)">
+          <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-close"/></svg>
+        </button>
+      </div>
+      <div class="ct-running-flow-body">
+        <div class="ct-running-flow-col ct-running-flow-col--flow">
+          <div class="ct-running-flow-colhead">业务流程 · 6 步</div>
+          <ol class="ct-running-flow-steps" id="ct-running-flow-steps" aria-label="业务流程步骤"></ol>
+        </div>
+        <div class="ct-running-flow-col ct-running-flow-col--preview">
+          <div class="ct-running-flow-colhead">页面预览 · CheckoutOrderPage</div>
+          <div class="ct-running-flow-preview">
+            <div class="ct-running-flow-phone" id="ct-running-flow-phone" data-rf-region="page" data-rf-stage="init">
+              <div class="ct-running-flow-pv-bar">
+                <span>9:41</span>
+                <span class="ct-running-flow-pv-signal" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              </div>
+              <div class="ct-running-flow-pv-head" data-rf-region="header">
+                <svg class="de-svg-icon ct-running-flow-pv-back" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-chevronleft"/></svg>
+                <strong class="ct-running-flow-pv-title">确认订单</strong>
+                <svg class="de-svg-icon ct-running-flow-pv-more" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-morehorizontal"/></svg>
+              </div>
+              <div class="ct-running-flow-pv-body">
+                <div class="ct-running-flow-pv-card" data-rf-region="goods">
+                  <div class="ct-running-flow-pv-cardhead"><span>商品清单</span><span class="ct-running-flow-pv-tag">2 件</span></div>
+                  <div class="ct-running-flow-pv-item">
+                    <span class="ct-running-flow-pv-thumb" aria-hidden="true"></span>
+                    <span class="ct-running-flow-pv-itemmain"><strong>Mate 70 Pro 12+512</strong><em>×1 · ¥12,999</em></span>
+                  </div>
+                  <div class="ct-running-flow-pv-item">
+                    <span class="ct-running-flow-pv-thumb" aria-hidden="true"></span>
+                    <span class="ct-running-flow-pv-itemmain"><strong>MatePad Pro 13.2</strong><em>×1 · ¥4,998</em></span>
+                  </div>
+                </div>
+                <div class="ct-running-flow-pv-card" data-rf-region="price">
+                  <div class="ct-running-flow-pv-cardhead"><span>价格明细</span><span class="ct-running-flow-pv-tag">PriceEngine</span></div>
+                  <div class="ct-running-flow-pv-row"><span>商品总额</span><strong>¥17,997.00</strong></div>
+                  <div class="ct-running-flow-pv-row" data-rf-region="verify">
+                    <span>优惠券 <em id="ct-running-flow-coupon">待校验</em></span>
+                    <strong id="ct-running-flow-discount">—</strong>
+                  </div>
+                  <div class="ct-running-flow-pv-row"><span>运费</span><strong>¥0.00</strong></div>
+                </div>
+                <div class="ct-running-flow-pv-card">
+                  <div class="ct-running-flow-pv-cardhead"><span>支付方式</span></div>
+                  <div class="ct-running-flow-pv-pay">
+                    <span class="ct-running-flow-pv-payico" aria-hidden="true"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-actions-checked"/></svg></span>
+                    <span>Huawei Pay · 已绑定</span>
+                  </div>
+                </div>
+              </div>
+              <div class="ct-running-flow-pv-foot">
+                <span class="ct-running-flow-pv-total">合计 <strong id="ct-running-flow-total">¥17,997.00</strong></span>
+                <button type="button" class="ct-running-flow-pv-submit" id="ct-running-flow-submit" data-rf-region="submit" aria-label="页面预览中的提交订单按钮（选中对应流程步骤）">提交订单</button>
+              </div>
+              <div class="ct-running-flow-pv-success" id="ct-running-flow-success" data-rf-region="result" hidden>
+                <span class="ct-running-flow-pv-successico" aria-hidden="true"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-actions-checked"/></svg></span>
+                <span>
+                  <strong>订单创建成功</strong>
+                  <em>ORD-20261222-0417 · 已唤起支付</em>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ct-running-flow-col ct-running-flow-col--trace">
+          <div class="ct-running-flow-colhead">调用栈 · 4 层</div>
+          <div class="ct-running-flow-trace" id="ct-running-flow-trace"></div>
+        </div>
+      </div>
+      <div class="ct-running-flow-foot">
+        <button type="button" class="de-button de-button--secondary de-button--s" id="ct-running-flow-prev">上一步</button>
+        <button type="button" class="de-button de-button--secondary de-button--s" id="ct-running-flow-play" aria-pressed="false">播放</button>
+        <button type="button" class="de-button de-button--secondary de-button--s" id="ct-running-flow-next">下一步</button>
+        <span class="ct-running-flow-foot__hint">点流程节点或页面区域双向同步 · 播放逐步推进至末尾自动停止 · Esc 关闭</span>
+        <span class="ct-running-flow-foot__spacer"></span>
+        <button type="button" class="de-button de-button--quiet de-button--s" id="ct-running-flow-close">关闭</button>
+      </div>
+      <span class="ct-running-flow-sr" id="ct-running-flow-live" role="status" aria-live="polite"></span>
+    </div>
+  </div>
+
+  <!-- 对话创建工程（无工程起始场景：左聊天对话 + 右工程配置 / 脚手架预览，最大 960×600） -->
+  <div class="ct-code-create-backdrop" id="ct-code-create-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="ct-code-create-title">
+    <div class="ct-code-create-card" id="ct-code-create-card">
+      <div class="ct-code-create-head">
+        <span class="ct-code-create-head__lead">
+          <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-toolwindow-project"/></svg>
+          <strong id="ct-code-create-title">对话创建工程</strong>
+          <span class="ct-code-create-head__chip" id="ct-code-create-chip">无工程 · Code 空会话</span>
+        </span>
+        <span class="ct-code-create-head__spacer"></span>
+        <span class="ct-code-create-stages" id="ct-code-create-stages" aria-label="创建进度">
+          <span class="ct-code-create-stage" data-cc-stage="brief" data-state="active">需求理解</span>
+          <svg class="de-svg-icon ct-code-create-stage__sep" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-chevronright"/></svg>
+          <span class="ct-code-create-stage" data-cc-stage="plan" data-state="todo">生成方案</span>
+          <svg class="de-svg-icon ct-code-create-stage__sep" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-chevronright"/></svg>
+          <span class="ct-code-create-stage" data-cc-stage="ready" data-state="todo">工程就绪</span>
+        </span>
+        <button type="button" class="de-icon-button de-icon-button--s" id="ct-code-create-close-x" aria-label="关闭对话创建工程" title="关闭 (Esc)">
+          <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-close"/></svg>
+        </button>
+      </div>
+      <div class="ct-code-create-body">
+        <div class="ct-code-create-chat">
+          <div class="ct-code-create-chat__head" id="ct-code-create-chat-head"></div>
+          <div class="ct-code-create-feed" id="ct-code-create-feed"></div>
+          <div class="ct-code-create-composer" id="ct-code-create-composer" hidden>
+            <div class="ct-code-create-composer__hint" id="ct-code-create-composer-hint"></div>
+            <div class="ct-code-create-composer__row">
+              <label class="de-input ct-code-create-composer__input"><input type="text" id="ct-code-create-input" aria-label="对话创建工程输入框" placeholder="继续用对话描述工程需求..."></label>
+              <button type="button" class="de-button de-button--primary de-button--s" id="ct-code-create-send">发送</button>
+            </div>
+          </div>
+        </div>
+        <div class="ct-code-create-side">
+          <div class="ct-code-create-side__head" id="ct-code-create-side-head">工程配置 · 脚手架预览</div>
+          <div class="ct-code-create-side__body" id="ct-code-create-side-body"></div>
+        </div>
+      </div>
+      <div class="ct-code-create-foot">
+        <span class="ct-code-create-foot__hint" id="ct-code-create-foot-hint"></span>
+        <span class="ct-code-create-foot__spacer"></span>
+        <button type="button" class="de-button de-button--quiet de-button--s" id="ct-code-create-close">关闭</button>
+      </div>
+      <span class="ct-code-create-sr" id="ct-code-create-live" role="status" aria-live="polite"></span>
     </div>
   </div>
 
@@ -5871,6 +8039,20 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
             '<button type="button" class="de-next-action" data-starter="分析冷启动 1180ms 热点并生成 TaskPool 补丁">冷启动性能调优</button>' +
             '<button type="button" class="de-next-action" data-starter="执行上架 AGC 3.6 条款预检并自动修复">上架合规预检</button>' +
           '</div>' +
+          '<div class="ct-intent-entry-row">' +
+            '<button type="button" class="ct-intent-entry" data-intent-open="modules">' +
+              '<svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-toolwindow-spark"/></svg>' +
+              '<span>生成式意图确认</span>' +
+              '<span class="ct-intent-entry__hint">三步选定模块 · 类型 · 风格</span>' +
+            '</button>' +
+          '</div>' +
+          '<div class="ct-code-create-entry-row">' +
+            '<button type="button" class="ct-code-create-entry" data-cc-open="brief" aria-haspopup="dialog" title="无需预先创建工程，直接用 DevEco Code 对话创建工程">' +
+              '<svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-toolwindow-project"/></svg>' +
+              '<span>对话创建工程</span>' +
+              '<span class="ct-code-create-entry__hint">无工程起始 · 从对话生成工程与脚手架</span>' +
+            '</button>' +
+          '</div>' +
         '</div>';
       return;
     }
@@ -6165,6 +8347,20 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
           [['pick', '拾取'], ['settings', '设置'], ['scene', '场景'], ['diag', '诊断']].map(function (t) {
             return '<button type="button" role="tab" data-ct-dbtab="' + t[0] + '" aria-selected="' + (dbTab === t[0]) + '">' + t[1] + '</button>';
           }).join('') +
+        '</div>' +
+        '<div class="ct-terrain-entry-row">' +
+          '<button type="button" class="ct-terrain-entry" id="btn-ct-terrain-open" aria-haspopup="dialog" title="打开 3D 组件层级山地 (CheckoutOrderPage)">' +
+            '<svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-toolwindow-hierarchy"/></svg>' +
+            '<span>3D 层级</span>' +
+            '<span class="ct-terrain-entry__hint">CheckoutOrderPage · 7 层</span>' +
+          '</button>' +
+        '</div>' +
+        '<div class="ct-running-flow-entry-row">' +
+          '<button type="button" class="ct-running-flow-entry" id="btn-ct-running-flow-open" aria-haspopup="dialog" title="打开 Running Flow 业务逻辑可视化 (CheckoutOrderPage)">' +
+            '<svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-toolwindow-debug"/></svg>' +
+            '<span>Running Flow</span>' +
+            '<span class="ct-running-flow-entry__hint">6 步 · 调用链同步</span>' +
+          '</button>' +
         '</div>' +
         '<div class="ct-db-insp-body">' + inspContent + '</div>';
       rightBody.querySelectorAll('[data-ct-dbtab]').forEach(function (b) {
@@ -7000,7 +9196,8 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
       { label: '快捷场景' },
       { text: 'Alt+Enter 版本守卫', run: function () { state.activeFile = 'CartFooter.ets'; state.editorFloat = 'intention'; syncFileTabs(); renderEditor(); } },
       { text: 'HiLog 历史日志与诊断包', run: function () { state.activeDrawer = 'hilog'; state.historyLoaded = true; renderDrawer(); } },
-      { text: 'Cmd+K 高风险提交', kbd: 'Cmd+K', run: function () { commitBackdrop.hidden = false; } }
+      { text: 'Cmd+K 高风险提交', kbd: 'Cmd+K', run: function () { commitBackdrop.hidden = false; } },
+      { text: '对话创建工程（无工程起始）', run: function () { document.dispatchEvent(new CustomEvent('ct:createproject')); } }
     ]);
   });
   var devAnchor = document.getElementById('btn-device-anchor');
@@ -7595,6 +9792,1210 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
         renderDockFeed();
       }
     } catch (eAg) {}
+  })();
+
+  /* === CT_V21_GENERATIVE_INTENT_JS === */
+  (function initCtGenerativeIntent() {
+    var backdrop = document.getElementById('ct-intent-backdrop');
+    if (!backdrop) return;
+    var hintEl = document.getElementById('ct-intent-hint');
+    var summaryEl = document.getElementById('ct-intent-summary-text');
+    var stepsEl = document.getElementById('ct-intent-steps');
+    var btnPrev = document.getElementById('ct-intent-prev');
+    var btnNext = document.getElementById('ct-intent-next');
+    var btnConfirm = document.getElementById('ct-intent-confirm');
+    if (!hintEl || !summaryEl || !stepsEl || !btnPrev || !btnNext || !btnConfirm) return;
+
+    var ORDER = ['modules', 'type', 'style'];
+    var MODULE_ORDER = ['商品', '购物车', '订单', '支付'];
+    var HINTS = {
+      modules: '第一步 · 选择本次需求要覆盖的功能模块，可多选。',
+      type: '第二步 · 选择应用类型，决定信息架构与导航形态。',
+      style: '第三步 · 选择界面风格，确认视觉取向与信息密度。'
+    };
+    var intent = {
+      step: 'modules',
+      modules: ['商品', '购物车', '订单'],
+      type: '电商购物',
+      style: '沉浸卡片'
+    };
+    var lastFocus = null;
+
+    function stepIndex() { return ORDER.indexOf(intent.step); }
+
+    function optButtons(kind) {
+      return Array.prototype.slice.call(backdrop.querySelectorAll('[data-intent-' + kind + ']'));
+    }
+
+    function render() {
+      var idx = stepIndex();
+      Array.prototype.forEach.call(stepsEl.querySelectorAll('[data-intent-step]'), function (li) {
+        var i = ORDER.indexOf(li.getAttribute('data-intent-step'));
+        var st = i === idx ? 'active' : (i < idx ? 'done' : 'todo');
+        li.setAttribute('data-state', st);
+        if (st === 'active') li.setAttribute('aria-current', 'step');
+        else li.removeAttribute('aria-current');
+      });
+      Array.prototype.forEach.call(backdrop.querySelectorAll('[data-intent-pane]'), function (pane) {
+        pane.hidden = pane.getAttribute('data-intent-pane') !== intent.step;
+      });
+      hintEl.textContent = HINTS[intent.step] || '';
+      optButtons('module').forEach(function (b) {
+        b.setAttribute('aria-pressed', intent.modules.indexOf(b.getAttribute('data-intent-module')) !== -1 ? 'true' : 'false');
+      });
+      optButtons('type').forEach(function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-intent-type') === intent.type ? 'true' : 'false');
+      });
+      optButtons('style').forEach(function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-intent-style') === intent.style ? 'true' : 'false');
+      });
+      summaryEl.textContent = '模块：' + (intent.modules.length ? intent.modules.join(' / ') : '未选择') +
+        ' · 类型：' + intent.type + ' · 风格：' + intent.style;
+      var noModule = intent.modules.length === 0;
+      var last = idx === ORDER.length - 1;
+      btnPrev.disabled = idx === 0;
+      btnNext.hidden = last;
+      btnNext.disabled = noModule;
+      btnNext.title = noModule ? '至少选择 1 个功能模块' : '下一步';
+      btnConfirm.hidden = !last;
+      btnConfirm.disabled = noModule;
+      btnConfirm.title = noModule ? '至少选择 1 个功能模块' : '生成任务意图';
+    }
+
+    function openIntent(step) {
+      intent.step = ORDER.indexOf(step) !== -1 ? step : 'modules';
+      lastFocus = document.activeElement;
+      backdrop.hidden = false;
+      render();
+      var first = backdrop.querySelector('.ct-intent-opt[aria-pressed="true"]') || backdrop.querySelector('.ct-intent-opt');
+      if (first && first.focus) first.focus();
+    }
+
+    function closeIntent(refocus) {
+      if (backdrop.hidden) return;
+      backdrop.hidden = true;
+      if (refocus !== false && lastFocus && lastFocus.focus && document.contains(lastFocus)) lastFocus.focus();
+      lastFocus = null;
+    }
+
+    function toggleModule(name) {
+      var i = intent.modules.indexOf(name);
+      if (i === -1) intent.modules.push(name);
+      else intent.modules.splice(i, 1);
+      intent.modules = MODULE_ORDER.filter(function (x) { return intent.modules.indexOf(x) !== -1; });
+      render();
+    }
+
+    function buildRequirement() {
+      var mods = intent.modules.length ? intent.modules.join('、') : '商品';
+      return '请为 Healthy_life 生成' + intent.type + '应用需求：覆盖' + mods +
+        ' 功能模块，界面风格采用「' + intent.style + '」，并输出页面结构、关键交互与 API 22 适配要点。';
+    }
+
+    function prefillComposer(text) {
+      var inp = document.getElementById('ct-chat-input');
+      if (!inp || state.activeCenter !== 'chat' || state.chatSubView !== 'chat') {
+        state.chatSubView = 'chat';
+        state.activeCenter = 'chat';
+        if (state.viewMode === 'light') {
+          state.leftPanelMode = 'chat';
+          if (projectPane) projectPane.hidden = true;
+          if (aiDock) aiDock.hidden = false;
+          syncLeftSwapBtns();
+        } else {
+          state.activeRight = 'chat';
+          renderRight();
+        }
+        syncCenterView();
+        renderDockFeed();
+        inp = document.getElementById('ct-chat-input');
+      }
+      if (!inp) return false;
+      inp.value = text;
+      if (inp.focus) inp.focus();
+      try { inp.setSelectionRange(text.length, text.length); } catch (eCaret) {}
+      return true;
+    }
+
+    function confirmIntent() {
+      var text = buildRequirement();
+      closeIntent(false);
+      var ok = prefillComposer(text);
+      toast(ok ? '已生成任务意图，已预填到对话输入框（未发送）' : '已生成任务意图');
+    }
+
+    backdrop.addEventListener('click', function (e) {
+      if (e.target === backdrop) { closeIntent(); return; }
+      var modBtn = e.target.closest('[data-intent-module]');
+      if (modBtn) { toggleModule(modBtn.getAttribute('data-intent-module')); return; }
+      var typeBtn = e.target.closest('[data-intent-type]');
+      if (typeBtn) { intent.type = typeBtn.getAttribute('data-intent-type'); render(); return; }
+      var styleBtn = e.target.closest('[data-intent-style]');
+      if (styleBtn) { intent.style = styleBtn.getAttribute('data-intent-style'); render(); return; }
+      if (e.target.closest('#ct-intent-prev')) {
+        if (stepIndex() > 0) { intent.step = ORDER[stepIndex() - 1]; render(); }
+        return;
+      }
+      if (e.target.closest('#ct-intent-next')) {
+        if (stepIndex() < ORDER.length - 1 && intent.modules.length) { intent.step = ORDER[stepIndex() + 1]; render(); }
+        return;
+      }
+      if (e.target.closest('#ct-intent-close') || e.target.closest('#ct-intent-close-x')) { closeIntent(); return; }
+      if (e.target.closest('#ct-intent-confirm')) { confirmIntent(); }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !backdrop.hidden) {
+        e.stopPropagation();
+        closeIntent();
+      }
+    }, true);
+
+    document.addEventListener('click', function (e) {
+      var opener = e.target && e.target.closest ? e.target.closest('[data-intent-open]') : null;
+      if (!opener) return;
+      e.preventDefault();
+      openIntent(opener.getAttribute('data-intent-open') || 'modules');
+    });
+
+    try {
+      var qIntent = new URLSearchParams(window.location.search).get('intent');
+      if (qIntent && ORDER.indexOf(qIntent) !== -1) openIntent(qIntent);
+    } catch (eIntent) {}
+
+    render();
+  })();
+
+  /* === CT_V22_3D_COMPONENT_TERRAIN_JS === */
+  (function initCtTerrainScene() {
+    var backdrop = document.getElementById('ct-terrain-backdrop');
+    if (!backdrop) return;
+    var treeEl = document.getElementById('ct-terrain-tree');
+    var sceneEl = document.getElementById('ct-terrain-3d');
+    var detailEl = document.getElementById('ct-terrain-detail');
+    var capEl = document.getElementById('ct-terrain-cap-path');
+    var liveEl = document.getElementById('ct-terrain-live');
+    var badgeEl = document.getElementById('ct-terrain-linked-badge');
+    var PAGE = { w: 360, h: 780 };
+    var ICON_TREE = 'nu-toolwindow-hierarchy';
+    var ICON_LEAF = 'hm-文件类型-树结构-arkts';
+    var ICON_CARET = 'nu-general-chevrondown';
+
+    /* 同一份节点 data 同时驱动组件树与 3D 图层（id 一致） */
+    var NODES = [
+      { id: 'root', name: 'RootColumn', kind: 'Column', parent: null, x: 0, y: 0, w: 360, h: 780, bars: 0, src: 'CheckoutOrderPage:18', note: '页面根列容器，纵向排布 HeaderBar / ContentScroll / CartFooter。' },
+      { id: 'header', name: 'HeaderBar', kind: 'Row', parent: 'root', x: 0, y: 0, w: 360, h: 120, bars: 2, src: 'CheckoutOrderPage:31', note: '返回键 + 标题「确认订单」+ 更多菜单。' },
+      { id: 'content', name: 'ContentScroll', kind: 'Scroll', parent: 'root', x: 0, y: 120, w: 360, h: 540, bars: 0, src: 'CheckoutOrderPage:48', note: '可滚动内容区，承载商品摘要与价格明细。' },
+      { id: 'product', name: 'ProductSummary', kind: 'Card', parent: 'content', x: 12, y: 136, w: 336, h: 248, bars: 3, src: 'ProductSummary:12', note: '收货地址 + 商品摘要卡片。' },
+      { id: 'price', name: 'PriceDetails', kind: 'Column', parent: 'content', x: 12, y: 400, w: 336, h: 236, bars: 3, src: 'PriceDetails:9', note: '支付方式 / 优惠券 / 运费 / 发票明细。' },
+      { id: 'footer', name: 'CartFooter', kind: 'Row', parent: 'root', x: 0, y: 660, w: 360, h: 120, bars: 2, src: 'CartFooter:14', note: '底部合计条，含实付金额与结算按钮。' },
+      { id: 'checkout', name: 'CheckoutBtn', kind: 'Button', parent: 'footer', x: 90, y: 674, w: 180, h: 44, bars: 1, src: 'CartFooter:31', note: '主操作按钮「提交订单」：width 180vp · bottom 8vp。' }
+    ];
+    var byId = {};
+    NODES.forEach(function (n, i) { n.index = i; byId[n.id] = n; });
+
+    var selectedId = 'checkout';
+    var view = '3d';
+    var lastFocus = null;
+
+    function icon(id, cls) {
+      return '<svg class="de-svg-icon ' + cls + '" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#' + id + '"/></svg>';
+    }
+    function hasChildren(n) {
+      return NODES.some(function (o) { return o.parent === n.id; });
+    }
+    function pathOf(id) {
+      var out = [];
+      var cur = byId[id];
+      while (cur) { out.unshift(cur); cur = cur.parent ? byId[cur.parent] : null; }
+      return out;
+    }
+    function pct(n, key, total) { return Math.round(n[key] / total * 1000) / 10; }
+    function rectStyle(n) {
+      return 'left:' + pct(n, 'x', PAGE.w) + '%;top:' + pct(n, 'y', PAGE.h) + '%;width:' + pct(n, 'w', PAGE.w) + '%;height:' + pct(n, 'h', PAGE.h) + '%';
+    }
+    function barsHtml(n) {
+      if (!n.bars) return '';
+      var s = '<span class="ct-terrain-bars" aria-hidden="true">';
+      for (var i = 0; i < n.bars; i++) s += '<i></i>';
+      return s + '</span>';
+    }
+
+    function buildTree() {
+      var html = '';
+      NODES.forEach(function (n) {
+        var depth = pathOf(n.id).length - 1;
+        html +=
+          '<button type="button" class="ct-terrain-row" role="treeitem" aria-level="' + (depth + 1) +
+            '" aria-selected="' + (n.id === selectedId ? 'true' : 'false') +
+            '" data-terrain-node="' + n.id + '" style="--depth:' + depth + '">' +
+            '<span class="ct-terrain-row__guides" aria-hidden="true"></span>' +
+            icon(ICON_CARET, 'ct-terrain-row__caret' + (hasChildren(n) ? '' : ' ct-terrain-row__caret--leaf')) +
+            icon(hasChildren(n) ? ICON_TREE : ICON_LEAF, 'ct-terrain-row__ico') +
+            '<span class="ct-terrain-row__label">' + escHtml(n.name) + '</span>' +
+            '<span class="ct-terrain-row__meta">L' + (depth + 1) + '</span>' +
+          '</button>';
+      });
+      treeEl.innerHTML = html;
+    }
+
+    function buildScene() {
+      var html = '';
+      NODES.forEach(function (n) {
+        var depth = pathOf(n.id).length - 1;
+        html +=
+          '<div class="ct-terrain-layer" role="option" aria-selected="' + (n.id === selectedId ? 'true' : 'false') +
+            '" data-terrain-node="' + n.id + '" style="' + rectStyle(n) +
+            ';--terr-z:' + (depth * 46) + 'px">' +
+            '<span class="ct-terrain-layer__tag">' + escHtml(n.name) + '</span>' +
+            barsHtml(n) +
+          '</div>';
+      });
+      sceneEl.innerHTML = '<div class="ct-terrain-page">' + html + '</div>';
+    }
+
+    function renderDetail() {
+      var n = byId[selectedId];
+      var chain = pathOf(selectedId);
+      var wPct = pct(n, 'w', PAGE.w);
+      var hPct = pct(n, 'h', PAGE.h);
+      var pathHtml = '';
+      chain.forEach(function (c, i) {
+        if (i) pathHtml += '<span class="ct-terrain-path__sep" aria-hidden="true">›</span>';
+        pathHtml += (i === chain.length - 1)
+          ? '<span class="ct-terrain-path__seg ct-terrain-path__seg--cur" aria-current="true">' + escHtml(c.name) + '</span>'
+          : '<button type="button" class="ct-terrain-path__seg" data-terrain-node="' + c.id + '">' + escHtml(c.name) + '</button>';
+      });
+      detailEl.innerHTML =
+        '<div class="ct-terrain-detail__head">' +
+          '<span class="ct-terrain-detail__name">' + escHtml(n.name) + '</span>' +
+          '<span class="ct-terrain-detail__kind">' + escHtml(n.kind) + '</span>' +
+        '</div>' +
+        '<div class="ct-terrain-path" aria-label="节点路径">' + pathHtml + '</div>' +
+        '<div class="ct-terrain-kv"><span>边界尺寸</span><strong>' + n.w + ' × ' + n.h + ' vp</strong></div>' +
+        '<div class="ct-terrain-kv"><span>页面占比</span><strong>' + wPct + '% × ' + hPct + '%</strong></div>' +
+        '<div class="ct-terrain-kv"><span>节点位置</span><strong>left ' + n.x + ' · top ' + n.y + ' vp</strong></div>' +
+        '<div class="ct-terrain-kv"><span>层级深度</span><strong>L' + chain.length + ' · 第 ' + chain.length + ' 层</strong></div>' +
+        '<div class="ct-terrain-kv"><span>父级节点</span><strong>' + (n.parent ? escHtml(byId[n.parent].name) : '—') + '</strong></div>' +
+        '<div class="ct-terrain-kv"><span>源文件</span><strong>' + escHtml(n.src) + '</strong></div>' +
+        '<div class="ct-terrain-meter"><span class="ct-terrain-meter__k">宽</span><span class="ct-terrain-meter__track"><i style="width:' + wPct + '%"></i></span><span class="ct-terrain-meter__v">' + wPct + '%</span></div>' +
+        '<div class="ct-terrain-meter"><span class="ct-terrain-meter__k">高</span><span class="ct-terrain-meter__track"><i style="width:' + hPct + '%"></i></span><span class="ct-terrain-meter__v">' + hPct + '%</span></div>' +
+        '<div class="ct-terrain-note">' + escHtml(n.note) + '</div>';
+      capEl.textContent = chain.map(function (c) { return c.name; }).join(' › ');
+    }
+
+    function select(id, opts) {
+      if (!byId[id]) return;
+      var changed = id !== selectedId;
+      selectedId = id;
+      treeEl.querySelectorAll('[data-terrain-node]').forEach(function (el) {
+        el.setAttribute('aria-selected', el.getAttribute('data-terrain-node') === id ? 'true' : 'false');
+      });
+      sceneEl.querySelectorAll('.ct-terrain-layer').forEach(function (el) {
+        el.setAttribute('aria-selected', el.getAttribute('data-terrain-node') === id ? 'true' : 'false');
+      });
+      renderDetail();
+      if (opts && opts.revealTree) {
+        var row = treeEl.querySelector('[data-terrain-node="' + id + '"]');
+        if (row && row.scrollIntoView) {
+          try { row.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (eScroll) { row.scrollIntoView(false); }
+        }
+      }
+      if (changed && liveEl) {
+        liveEl.textContent = '已选中 ' + byId[id].name + '，路径 ' + pathOf(id).map(function (c) { return c.name; }).join(' > ');
+      }
+    }
+
+    function setView(next) {
+      view = next === '2d' ? '2d' : '3d';
+      sceneEl.setAttribute('data-view', view);
+      backdrop.querySelectorAll('[data-terrain-view]').forEach(function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-terrain-view') === view ? 'true' : 'false');
+      });
+    }
+
+    function openScene(opts) {
+      opts = opts || {};
+      lastFocus = document.activeElement;
+      backdrop.hidden = false;
+      if (opts.view) setView(opts.view);
+      if (opts.node) select(opts.node, { revealTree: true });
+      badgeEl.hidden = !opts.linked;
+      var focusTarget = backdrop.querySelector('.ct-terrain-row[aria-selected="true"]');
+      if (focusTarget && focusTarget.focus) {
+        try { focusTarget.focus({ preventScroll: true }); } catch (eFocus) { focusTarget.focus(); }
+      }
+    }
+
+    function closeScene(refocus) {
+      if (backdrop.hidden) return;
+      backdrop.hidden = true;
+      badgeEl.hidden = true;
+      if (refocus !== false) {
+        var opener = document.querySelector('#btn-ct-terrain-open');
+        var back = opener && document.contains(opener) ? opener : lastFocus;
+        if (back && back.focus && document.contains(back)) {
+          try { back.focus({ preventScroll: true }); } catch (eBack) { back.focus(); }
+        }
+      }
+      lastFocus = null;
+    }
+
+    treeEl.addEventListener('click', function (e) {
+      var hit = e.target && e.target.closest ? e.target.closest('[data-terrain-node]') : null;
+      if (hit) select(hit.getAttribute('data-terrain-node'), { revealTree: true });
+    });
+    sceneEl.addEventListener('click', function (e) {
+      var hit = e.target && e.target.closest ? e.target.closest('[data-terrain-node]') : null;
+      if (hit) select(hit.getAttribute('data-terrain-node'), { revealTree: true });
+    });
+    detailEl.addEventListener('click', function (e) {
+      var hit = e.target && e.target.closest ? e.target.closest('[data-terrain-node]') : null;
+      if (hit) select(hit.getAttribute('data-terrain-node'), { revealTree: true });
+    });
+    backdrop.addEventListener('click', function (e) {
+      if (e.target === backdrop) { closeScene(); return; }
+      if (e.target.closest && (e.target.closest('#ct-terrain-close') || e.target.closest('#ct-terrain-close-x'))) { closeScene(); return; }
+      var seg = e.target.closest ? e.target.closest('[data-terrain-view]') : null;
+      if (seg) setView(seg.getAttribute('data-terrain-view'));
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !backdrop.hidden) {
+        e.stopPropagation();
+        closeScene();
+      }
+    }, true);
+    document.addEventListener('click', function (e) {
+      var opener = e.target && e.target.closest ? e.target.closest('#btn-ct-terrain-open') : null;
+      if (!opener) return;
+      e.preventDefault();
+      openScene({});
+    });
+
+    buildTree();
+    buildScene();
+    renderDetail();
+    setView('3d');
+
+    /* URL 深链：?scene3d=open|exploded|linked（与 Demo 39 语义一致，不触碰其它会话状态） */
+    try {
+      var qScene = new URLSearchParams(window.location.search).get('scene3d');
+      if (qScene === 'open' || qScene === 'exploded' || qScene === 'linked') {
+        openScene({
+          view: '3d',
+          node: qScene === 'exploded' ? 'content' : (qScene === 'linked' ? 'checkout' : 'root'),
+          linked: qScene === 'linked'
+        });
+      }
+    } catch (eScene) {}
+  })();
+
+  /* === CT_V23_RUNNING_FLOW_JS === */
+  (function initCtRunningFlow() {
+    var backdrop = document.getElementById('ct-running-flow-backdrop');
+    if (!backdrop) return;
+    var stepsEl = document.getElementById('ct-running-flow-steps');
+    var traceEl = document.getElementById('ct-running-flow-trace');
+    var phoneEl = document.getElementById('ct-running-flow-phone');
+    var liveEl = document.getElementById('ct-running-flow-live');
+    var countEl = document.getElementById('ct-running-flow-count');
+    var playBtn = document.getElementById('ct-running-flow-play');
+    var prevBtn = document.getElementById('ct-running-flow-prev');
+    var nextBtn = document.getElementById('ct-running-flow-next');
+    var successEl = document.getElementById('ct-running-flow-success');
+    var couponEl = document.getElementById('ct-running-flow-coupon');
+    var discountEl = document.getElementById('ct-running-flow-discount');
+    var totalEl = document.getElementById('ct-running-flow-total');
+    var submitEl = document.getElementById('ct-running-flow-submit');
+
+    var ICON_PLAY = 'nu-general-actions-playback';
+    var ICON_PAUSE = 'nu-run-pause';
+    var ICON_DONE = 'nu-general-actions-checked';
+    var ICON_RUN = 'nu-general-actions-playforward';
+
+    /* 图标统一走 sprite（单文件打包时 inline.py 会把相对前缀替换为页内 #id） */
+    function icon(id, cls) {
+      return '<svg class="de-svg-icon ' + cls + '" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#' + id + '"/></svg>';
+    }
+
+    var LAYERS = ['UI', 'ViewModel', 'Service', 'Repository'];
+
+    /* 六步业务流程：每步含 UI / 领域 / 数据 lane、耗时或事件、调用栈 4 层、输入输出、状态 diff、源码位置 */
+    var STEPS = [
+      {
+        label: '页面就绪',
+        call: 'CheckoutOrderPage.onPageShow',
+        time: '4.2 ms',
+        event: 'onPageShow',
+        lanes: { ui: '页面挂载 · 首帧布局', domain: 'ViewModel 初始化状态', data: '无 IO · 命中内存态' },
+        desc: '页面首次显示触发 onPageShow：CheckoutOrderPage 完成首帧布局，CheckoutViewModel.init() 建立初始 viewState = Loading，本步无数据 IO。',
+        stack: [
+          { frame: 'CheckoutOrderPage.onPageShow()', loc: 'CheckoutOrderPage.ets:24', active: true },
+          { frame: 'CheckoutViewModel.init()', loc: 'CheckoutViewModel.ets:18', active: true },
+          { frame: '—（本步未触达服务层）', loc: '—', active: false },
+          { frame: '—（无数据访问）', loc: '—', active: false }
+        ],
+        io: { input: 'pageParam = { cartId: "C-2049" }', output: 'viewState = Loading' },
+        diff: [['viewState', 'Idle → Loading'], ['itemCount', '0（待填充）']],
+        src: 'CheckoutOrderPage.ets:24',
+        region: 'page',
+        stage: 'init'
+      },
+      {
+        label: '加载 2 件商品',
+        call: 'CartRepository.fetch',
+        time: '86 ms',
+        event: 'fetch(cartId)',
+        lanes: { ui: '骨架屏 → 清单渲染', domain: 'CartModel 填充 2 条', data: 'RDB 查询 2 行 · 86ms' },
+        desc: 'CheckoutViewModel.loadCart() 经 CartService 调用 CartRepository.fetch() 读取购物车 2 条商品，回填 CartModel 并驱动商品清单区重绘。',
+        stack: [
+          { frame: 'CheckoutOrderPage.buildGoodsList()', loc: 'CheckoutOrderPage.ets:52', active: true },
+          { frame: 'CheckoutViewModel.loadCart()', loc: 'CheckoutViewModel.ets:34', active: true },
+          { frame: 'CartService.getCart()', loc: 'CartService.ets:21', active: true },
+          { frame: 'CartRepository.fetch()', loc: 'CartRepository.ets:16', active: true }
+        ],
+        io: { input: 'cartId = "C-2049"', output: 'items[2] = [Mate 70 Pro, MatePad Pro]' },
+        diff: [['itemCount', '0 → 2'], ['viewState', 'Loading → Loaded']],
+        src: 'CartRepository.ets:16',
+        region: 'goods',
+        stage: 'loaded'
+      },
+      {
+        label: '计算 ¥17,997',
+        call: 'PriceEngine.calculate',
+        time: '12.6 ms',
+        event: 'calculate(items)',
+        lanes: { ui: '价格明细区渲染', domain: 'PriceEngine 汇总小计', data: '读取价格缓存命中' },
+        desc: 'CheckoutViewModel.computePrice() 调用 PriceEngine.calculate() 按 skuId 取价，累加两件商品小计输出 subtotal = ¥17,997.00。',
+        stack: [
+          { frame: 'PriceDetails.build()', loc: 'PriceDetails.ets:14', active: true },
+          { frame: 'CheckoutViewModel.computePrice()', loc: 'CheckoutViewModel.ets:48', active: true },
+          { frame: 'PriceEngine.calculate()', loc: 'PriceEngine.ets:27', active: true },
+          { frame: 'PriceRepository.readCache()', loc: 'PriceRepository.ets:12', active: true }
+        ],
+        io: { input: 'items[2] → 12999 + 4998', output: 'subtotal = ¥17,997.00' },
+        diff: [['subtotal', 'null → 17997.00'], ['viewState', 'Loaded → Priced']],
+        src: 'PriceEngine.ets:27',
+        region: 'price',
+        stage: 'priced'
+      },
+      {
+        label: '校验通过',
+        call: 'InventoryService.check + CouponService.apply',
+        time: '31 ms',
+        event: 'Promise.all',
+        lanes: { ui: '校验行转成功态', domain: '库存充足 · 券 -200', data: 'SKU 锁 2 项 · 券 1 张' },
+        desc: 'CheckoutViewModel.verify() 并行校验：InventoryService.check() 锁定 2 个 SKU 库存充足，CouponService.apply() 应用 HM200 立减 ¥200。',
+        stack: [
+          { frame: 'PriceDetails.build()', loc: 'PriceDetails.ets:14', active: true },
+          { frame: 'CheckoutViewModel.verify()', loc: 'CheckoutViewModel.ets:63', active: true },
+          { frame: 'InventoryService.check() + CouponService.apply()', loc: 'InventoryService.ets:19', active: true },
+          { frame: 'SkuRepository.lock()', loc: 'SkuRepository.ets:14', active: true }
+        ],
+        io: { input: 'skuIds[2], coupon = "HM200"', output: '{ stock: ok, discount: 200.00 }' },
+        diff: [['stockState', '待校验 → OK'], ['payable', '17997.00 → 17797.00']],
+        src: 'InventoryService.ets:19',
+        region: 'verify',
+        stage: 'verified'
+      },
+      {
+        label: '提交订单',
+        call: 'CheckoutBtn.onClick → CheckoutViewModel.submit',
+        time: '18 ms',
+        event: 'onClick',
+        lanes: { ui: '按钮进入提交中', domain: 'submit 组装请求', data: '写入 pending 草稿' },
+        desc: '点击底部「提交订单」：CheckoutBtn.onClick() 先禁用按钮防重复提交，CheckoutViewModel.submit() 组装请求并经 OrderService.prepare() 取回提交票据。',
+        stack: [
+          { frame: 'CheckoutBtn.onClick()', loc: 'CartFooter.ets:31', active: true },
+          { frame: 'CheckoutViewModel.submit()', loc: 'CheckoutViewModel.ets:78', active: true },
+          { frame: 'OrderService.prepare()', loc: 'OrderService.ets:22', active: true },
+          { frame: 'OrderRepository.draft()', loc: 'OrderRepository.ets:11', active: true }
+        ],
+        io: { input: 'submitPayload { cartId, payable }', output: 'submitTicket = "T-8842"' },
+        diff: [['btnState', 'enabled → submitting'], ['submitTicket', 'null → "T-8842"']],
+        src: 'CartFooter.ets:31',
+        region: 'submit',
+        stage: 'submitting'
+      },
+      {
+        label: '创建订单并唤起支付',
+        call: 'OrderService.submit → PaymentRouter.open',
+        time: '142 ms',
+        event: 'orderCreated',
+        lanes: { ui: '订单成功反馈展示', domain: '落单 + 唤起支付', data: '订单号已持久化' },
+        desc: 'OrderService.submit() 落单并持久化订单号，PaymentRouter.open() 唤起 Huawei Pay；CheckoutViewModel.onOrderCreated() 推进到成功态。',
+        stack: [
+          { frame: 'OrderSuccessBanner.show()', loc: 'OrderSuccessBanner.ets:9', active: true },
+          { frame: 'CheckoutViewModel.onOrderCreated()', loc: 'CheckoutViewModel.ets:96', active: true },
+          { frame: 'OrderService.submit() → PaymentRouter.open()', loc: 'OrderService.ets:34', active: true },
+          { frame: 'OrderRepository.save()', loc: 'OrderRepository.ets:23', active: true }
+        ],
+        io: { input: 'submitTicket = "T-8842"', output: 'orderNo = "ORD-20261222-0417"' },
+        diff: [['viewState', 'Priced → Success'], ['orderNo', 'null → "ORD-20261222-0417"']],
+        src: 'OrderService.ets:34',
+        region: 'result',
+        stage: 'success'
+      }
+    ];
+
+    /* 页面预览区域 ↔ 流程步骤 反向映射（点击商品 / 价格 / 提交按钮可回选流程） */
+    var REGION_TO_STEP = { page: 0, header: 0, goods: 1, price: 2, verify: 3, submit: 4, result: 5 };
+
+    /* 页面预览随步骤推进的可见状态（状态 diff 的可视化落地） */
+    var STAGE_TEXT = [
+      { coupon: '待校验', discount: '—', total: '¥17,997.00', submit: '提交订单', success: false },
+      { coupon: '待校验', discount: '—', total: '¥17,997.00', submit: '提交订单', success: false },
+      { coupon: '待校验', discount: '—', total: '¥17,997.00', submit: '提交订单', success: false },
+      { coupon: 'HM200 已校验', discount: '-¥200.00', total: '¥17,797.00', submit: '提交订单', success: false },
+      { coupon: 'HM200 已校验', discount: '-¥200.00', total: '¥17,797.00', submit: '提交中…', success: false },
+      { coupon: 'HM200 已校验', discount: '-¥200.00', total: '¥17,797.00', submit: '已提交', success: true }
+    ];
+
+    var cur = 0;
+    var timer = null;
+    var lastFocus = null;
+
+    function stateOf(i) {
+      if (i < cur) return 'done';
+      if (i > cur) return 'pending';
+      return cur === STEPS.length - 1 ? 'done' : 'running';
+    }
+    function stateChip(st) {
+      if (st === 'done') return icon(ICON_DONE) + '<span>done</span>';
+      if (st === 'running') return icon(ICON_RUN) + '<span>running</span>';
+      return '<span>pending</span>';
+    }
+    function laneHtml(k, v) {
+      return '<span class="ct-running-flow-lane"><span class="ct-running-flow-lane__k">' + k +
+        '</span><span class="ct-running-flow-lane__v">' + escHtml(v) + '</span></span>';
+    }
+
+    function renderSteps() {
+      var html = '';
+      STEPS.forEach(function (s, i) {
+        var st = stateOf(i);
+        html +=
+          '<li>' +
+            '<button type="button" class="ct-running-flow-step" data-rf-step="' + i + '" data-state="' + st + '"' +
+              ' aria-current="' + (i === cur ? 'true' : 'false') + '" title="' + escHtml(s.label + ' · ' + s.call) + '">' +
+              '<span class="ct-running-flow-step__top">' +
+                '<span class="ct-running-flow-step__idx">' + (i + 1) + '</span>' +
+                '<span class="ct-running-flow-step__label">' + escHtml(s.label) + '</span>' +
+                '<span class="ct-running-flow-step__state">' + stateChip(st) + '</span>' +
+              '</span>' +
+              '<span class="ct-running-flow-step__call">' + escHtml(s.call) + ' · ' + escHtml(s.time) + '</span>' +
+              '<span class="ct-running-flow-step__lanes">' +
+                laneHtml('UI', s.lanes.ui) + laneHtml('领域', s.lanes.domain) + laneHtml('数据', s.lanes.data) +
+              '</span>' +
+            '</button>' +
+          '</li>';
+      });
+      stepsEl.innerHTML = html;
+    }
+
+    function renderTrace() {
+      var s = STEPS[cur];
+      var st = stateOf(cur);
+      var stackHtml = '';
+      LAYERS.forEach(function (name, i) {
+        var f = s.stack[i];
+        stackHtml +=
+          '<div class="ct-running-flow-stack__row" data-active="' + (f.active ? 'true' : 'false') + '">' +
+            '<span class="ct-running-flow-stack__frame">' + escHtml(f.frame) + '</span>' +
+            '<span class="ct-running-flow-stack__meta">' +
+              '<span class="ct-running-flow-stack__layer">' + name + '</span>' +
+              '<span class="ct-running-flow-stack__loc">' + escHtml(f.loc) + '</span>' +
+            '</span>' +
+          '</div>';
+      });
+      var ioHtml =
+        '<div class="ct-running-flow-kv"><span class="ct-running-flow-kv__k">输入</span><span class="ct-running-flow-kv__v">' + escHtml(s.io.input) + '</span></div>' +
+        '<div class="ct-running-flow-kv"><span class="ct-running-flow-kv__k">输出</span><span class="ct-running-flow-kv__v">' + escHtml(s.io.output) + '</span></div>';
+      var diffHtml = '';
+      s.diff.forEach(function (d) {
+        diffHtml +=
+          '<div class="ct-running-flow-kv">' +
+            '<span class="ct-running-flow-kv__k ct-running-flow-kv__k--wide">' + escHtml(d[0]) + '</span>' +
+            '<span class="ct-running-flow-kv__v">' + escHtml(d[1]).replace(/→/g, '<em>→</em>') + '</span>' +
+          '</div>';
+      });
+      traceEl.innerHTML =
+        '<div>' +
+          '<div class="ct-running-flow-tr__title">' + escHtml(s.call) + '</div>' +
+          '<div class="ct-running-flow-tr__chips">' +
+            '<span class="ct-running-flow-chip">' + escHtml(s.time) + '</span>' +
+            '<span class="ct-running-flow-chip">' + escHtml(s.event) + '</span>' +
+            '<span class="ct-running-flow-chip ct-running-flow-chip--' + st + '">' + stateChip(st) + '</span>' +
+          '</div>' +
+          '<p class="ct-running-flow-tr__desc">' + escHtml(s.desc) + '</p>' +
+        '</div>' +
+        '<div class="ct-running-flow-sect">' +
+          '<span class="ct-running-flow-sect__k">调用栈 · 4 层（UI / ViewModel / Service / Repository）</span>' +
+          stackHtml +
+        '</div>' +
+        '<div class="ct-running-flow-sect">' +
+          '<span class="ct-running-flow-sect__k">输入输出</span>' + ioHtml +
+        '</div>' +
+        '<div class="ct-running-flow-sect">' +
+          '<span class="ct-running-flow-sect__k">状态 diff</span>' + diffHtml +
+        '</div>' +
+        '<div class="ct-running-flow-sect">' +
+          '<span class="ct-running-flow-sect__k">源码位置</span>' +
+          '<div class="ct-running-flow-kv"><span class="ct-running-flow-kv__k">定位</span><span class="ct-running-flow-kv__v">' + escHtml(s.src) + '</span></div>' +
+        '</div>';
+      traceEl.scrollTop = 0;
+    }
+
+    function renderPhone() {
+      var s = STEPS[cur];
+      var t = STAGE_TEXT[cur] || STAGE_TEXT[0];
+      phoneEl.setAttribute('data-rf-stage', s.stage);
+      if (couponEl) couponEl.textContent = t.coupon;
+      if (discountEl) discountEl.textContent = t.discount;
+      if (totalEl) totalEl.textContent = t.total;
+      if (submitEl) submitEl.textContent = t.submit;
+      if (successEl) successEl.hidden = !t.success;
+      phoneEl.classList.toggle('ct-running-flow-hl-frame', s.region === 'page');
+      var regions = phoneEl.querySelectorAll('[data-rf-region]');
+      for (var i = 0; i < regions.length; i++) {
+        var el = regions[i];
+        if (el === phoneEl) continue;
+        el.classList.toggle('ct-running-flow-hl', el.getAttribute('data-rf-region') === s.region);
+      }
+    }
+
+    function syncPlayBtn() {
+      if (!playBtn) return;
+      playBtn.setAttribute('aria-pressed', timer ? 'true' : 'false');
+      playBtn.innerHTML = icon(timer ? ICON_PAUSE : ICON_PLAY) + '<span>' + (timer ? '暂停' : '播放') + '</span>';
+    }
+
+    function announce() {
+      if (!liveEl) return;
+      var s = STEPS[cur];
+      liveEl.textContent = '第 ' + (cur + 1) + ' 步 ' + s.label + '，' + s.call + '，耗时 ' + s.time + '，状态 ' + stateOf(cur);
+    }
+
+    function render() {
+      renderSteps();
+      renderTrace();
+      renderPhone();
+      if (countEl) countEl.textContent = '步骤 ' + (cur + 1) + ' / ' + STEPS.length;
+      if (prevBtn) prevBtn.disabled = cur === 0;
+      if (nextBtn) nextBtn.disabled = cur === STEPS.length - 1;
+      syncPlayBtn();
+    }
+
+    function revealStep() {
+      var row = stepsEl.querySelector('[data-rf-step="' + cur + '"]');
+      if (row && row.scrollIntoView) {
+        try { row.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (eScroll) { row.scrollIntoView(false); }
+      }
+    }
+
+    function stopPlay() {
+      if (timer) { clearInterval(timer); timer = null; }
+      syncPlayBtn();
+    }
+    function startPlay() {
+      if (timer) return;
+      if (cur >= STEPS.length - 1) { cur = 0; render(); }
+      timer = setInterval(function () {
+        if (cur >= STEPS.length - 1) { stopPlay(); return; }
+        cur += 1;
+        render();
+        revealStep();
+        announce();
+        if (cur >= STEPS.length - 1) stopPlay();
+      }, 1400);
+      syncPlayBtn();
+      announce();
+    }
+    function togglePlay() {
+      if (timer) stopPlay(); else startPlay();
+    }
+
+    function select(i) {
+      var next = Math.max(0, Math.min(STEPS.length - 1, i));
+      stopPlay();
+      var changed = next !== cur;
+      cur = next;
+      render();
+      revealStep();
+      if (changed) announce();
+    }
+
+    function openFlow(opts) {
+      opts = opts || {};
+      if (backdrop.hidden) lastFocus = document.activeElement;
+      stopPlay();
+      if (typeof opts.step === 'number') cur = Math.max(0, Math.min(STEPS.length - 1, opts.step));
+      backdrop.hidden = false;
+      render();
+      revealStep();
+      announce();
+      var target = stepsEl.querySelector('[data-rf-step="' + cur + '"]');
+      if (target && target.focus) {
+        try { target.focus({ preventScroll: true }); } catch (eFocus) { target.focus(); }
+      }
+    }
+
+    function closeFlow(refocus) {
+      if (backdrop.hidden) return;
+      stopPlay();
+      backdrop.hidden = true;
+      if (refocus !== false) {
+        var opener = document.getElementById('btn-ct-running-flow-open');
+        var back = opener && document.contains(opener) ? opener : lastFocus;
+        if (back && back.focus && document.contains(back)) {
+          try { back.focus({ preventScroll: true }); } catch (eBack) { back.focus(); }
+        }
+      }
+      lastFocus = null;
+    }
+
+    stepsEl.addEventListener('click', function (e) {
+      var hit = e.target && e.target.closest ? e.target.closest('[data-rf-step]') : null;
+      if (hit) select(parseInt(hit.getAttribute('data-rf-step'), 10) || 0);
+    });
+    /* 页面预览反向选中：点商品 / 价格 / 提交按钮回选对应流程步骤 */
+    phoneEl.addEventListener('click', function (e) {
+      var hit = e.target && e.target.closest ? e.target.closest('[data-rf-region]') : null;
+      if (!hit) return;
+      var key = hit.getAttribute('data-rf-region');
+      if (Object.prototype.hasOwnProperty.call(REGION_TO_STEP, key)) select(REGION_TO_STEP[key]);
+    });
+    backdrop.addEventListener('click', function (e) {
+      if (e.target === backdrop) { closeFlow(); return; }
+      var t = e.target && e.target.closest ? e.target : null;
+      if (!t) return;
+      if (t.closest('#ct-running-flow-close') || t.closest('#ct-running-flow-close-x')) { closeFlow(); return; }
+      if (t.closest('#ct-running-flow-prev')) { select(cur - 1); return; }
+      if (t.closest('#ct-running-flow-next')) { select(cur + 1); return; }
+      if (t.closest('#ct-running-flow-play')) togglePlay();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !backdrop.hidden) {
+        e.stopPropagation();
+        closeFlow();
+      }
+    }, true);
+    document.addEventListener('click', function (e) {
+      var opener = e.target && e.target.closest ? e.target.closest('#btn-ct-running-flow-open') : null;
+      if (!opener) return;
+      e.preventDefault();
+      openFlow({});
+    });
+
+    render();
+
+    /* URL 深链：?runningflow=overview|trace|result（只读，不改动其它会话状态） */
+    try {
+      var qFlow = new URLSearchParams(window.location.search).get('runningflow');
+      if (qFlow === 'overview') openFlow({ step: 0 });
+      else if (qFlow === 'trace') openFlow({ step: 4 });
+      else if (qFlow === 'result') openFlow({ step: 5 });
+    } catch (eFlow) {}
+  })();
+
+  /* === CT_V24_CODE_CREATE_PROJECT_JS === */
+  (function initCtCodeCreateProject() {
+    var backdrop = document.getElementById('ct-code-create-backdrop');
+    if (!backdrop) return;
+    var feedEl = document.getElementById('ct-code-create-feed');
+    var chatHeadEl = document.getElementById('ct-code-create-chat-head');
+    var composerEl = document.getElementById('ct-code-create-composer');
+    var composerHintEl = document.getElementById('ct-code-create-composer-hint');
+    var inputEl = document.getElementById('ct-code-create-input');
+    var sendBtn = document.getElementById('ct-code-create-send');
+    var sideHeadEl = document.getElementById('ct-code-create-side-head');
+    var sideEl = document.getElementById('ct-code-create-side-body');
+    var chipEl = document.getElementById('ct-code-create-chip');
+    var stagesEl = document.getElementById('ct-code-create-stages');
+    var footHintEl = document.getElementById('ct-code-create-foot-hint');
+    var liveEl = document.getElementById('ct-code-create-live');
+
+    var ORDER = ['brief', 'plan', 'ready'];
+    var STAGE_LABEL = { brief: '需求理解', plan: '生成方案', ready: '工程就绪' };
+    var cur = 'brief';
+    var lastFocus = null;
+
+    /* 图标统一走 sprite（单文件打包时 inline.py 会把相对前缀替换为页内 #id） */
+    function icon(id, cls) {
+      return '<svg class="de-svg-icon ' + (cls || '') + '" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#' + id + '"/></svg>';
+    }
+
+    var USER_MSG = '帮我创建一个社区团购 HarmonyOS 应用，包含商品、团购、订单，适配手机和折叠屏。';
+    var DRAFT = '需要商品搜索与分类筛选；下单先走模拟支付，后面再接支付。';
+
+    /* 工程配置（8 项）：brief / plan 两态共用，ready 收敛到右侧工程树 */
+    var SPEC = [
+      ['项目名', 'CommunityGroupBuy', true],
+      ['模型', 'Stage 模型', false],
+      ['语言', 'ArkTS V2', false],
+      ['SDK', 'API 22 · 6.1.0', true],
+      ['设备', 'Phone / Foldable', false],
+      ['入口模块', 'entry（HAP）', false],
+      ['业务模块', '商品 / 团购 / 订单', false],
+      ['依赖', '零第三方库', false]
+    ];
+
+    /* 右侧工程树：plan 为待生成脚手架，ready 为已生成真实工程 */
+    var PLANNED = [
+      ['dir', 0, 'CommunityGroupBuy', '待生成'],
+      ['json', 1, 'oh-package.json5', '待生成'],
+      ['json', 1, 'build-profile.json5', '待生成'],
+      ['dir', 1, 'AppScope', '待生成'],
+      ['dir', 1, 'entry', '待生成'],
+      ['arkts', 2, 'pages/Index.ets', '待生成'],
+      ['dir', 1, 'modules', '待生成'],
+      ['dir', 2, 'goods', '待生成'],
+      ['dir', 2, 'group', '待生成'],
+      ['dir', 2, 'order', '待生成']
+    ];
+    var CREATED = [
+      ['dir', 0, 'CommunityGroupBuy', '18 文件'],
+      ['dir', 1, 'AppScope', '1'],
+      ['dir', 1, 'entry', '6'],
+      ['json', 2, 'src/main/module.json5', ''],
+      ['arkts', 2, 'pages/Index.ets', ''],
+      ['arkts', 2, 'pages/GoodsDetail.ets', ''],
+      ['arkts', 2, 'pages/OrderConfirm.ets', ''],
+      ['dir', 1, 'modules', '9'],
+      ['dir', 2, 'goods', '3'],
+      ['dir', 2, 'group', '3'],
+      ['dir', 2, 'order', '3'],
+      ['json', 1, 'oh-package.json5', ''],
+      ['json', 1, 'build-profile.json5', '']
+    ];
+    var FILE_ICON = {
+      dir: 'hm-工具栏-ic-ide-folder',
+      json: 'nu-filetypes-json',
+      arkts: 'hm-文件类型-树结构-arkts',
+      js: 'nu-filetypes-javascript'
+    };
+    var STEPS_DONE = [
+      ['生成 OHPM / Hvigor 配置', '2.1 s'],
+      ['创建 entry 与页面', '6.4 s'],
+      ['安装依赖', '3.2 s'],
+      ['Git 初始化与验证', '1.8 s']
+    ];
+
+    function chipsHtml(list) {
+      return '<div class="ct-code-create-chips">' + list.map(function (t) {
+        return '<span class="ct-code-create-chipx">' + escHtml(t) + '</span>';
+      }).join('') + '</div>';
+    }
+
+    function kvHtml(rows) {
+      return rows.map(function (r) {
+        return '<div class="ct-code-create-kv"><span class="ct-code-create-kv__k">' + escHtml(r[0]) + '</span>' +
+          '<span class="ct-code-create-kv__v' + (r[2] ? ' ct-code-create-kv__v--ui' : '') + '">' + escHtml(r[1]) + '</span></div>';
+      }).join('');
+    }
+
+    function specGridHtml() {
+      return SPEC.map(function (s) {
+        return '<div class="ct-code-create-spec"><span class="ct-code-create-spec__k">' + escHtml(s[0]) + '</span>' +
+          '<span class="ct-code-create-spec__v' + (s[2] ? ' ct-code-create-spec__v--mono' : '') + '">' + escHtml(s[1]) + '</span></div>';
+      }).join('');
+    }
+
+    function treeHtml(rows, pending) {
+      return '<div class="ct-code-create-tree" role="tree" aria-label="' + (pending ? '待生成工程目录' : 'CommunityGroupBuy 工程树') + '">' +
+        rows.map(function (r) {
+          return '<div class="ct-code-create-row" role="treeitem" aria-level="' + (r[1] + 1) + '" data-kind="' + r[0] + '"' +
+            (pending ? ' data-state="new"' : '') + ' style="--depth:' + r[1] + '">' +
+            icon(FILE_ICON[r[0]] || 'nu-general-actions-addfile', 'ct-code-create-row__ico') +
+            '<span class="ct-code-create-row__name">' + escHtml(r[2]) + '</span>' +
+            (r[3] ? '<span class="ct-code-create-row__meta">' + escHtml(r[3]) + '</span>' : '') +
+            '</div>';
+        }).join('') + '</div>';
+    }
+
+    function secHtml(title, tag, body) {
+      return '<div class="ct-code-create-sec"><div class="ct-code-create-sec__title"><span>' + title + '</span>' + (tag || '') + '</div>' + body + '</div>';
+    }
+
+    /* ---------- 对话流（brief / plan / ready） ---------- */
+    function feedBrief() {
+      return '' +
+        '<div class="de-unit-user">' + escHtml(USER_MSG) + '</div>' +
+        '<details class="de-unit-thinking"><summary>' +
+          icon('hm-ic-ide-arrow', 'de-unit-thinking__arrow ct-code-create-caret') +
+          '<span class="de-unit-thinking__summary">Deep Thinking · 已思考 4 秒</span>' +
+        '</summary><div class="de-unit-thinking__body">从「社区团购」识别出三条业务线：商品（列表 / 详情）、团购（拼团 / 成团进度）、订单（下单 / 状态）。设备提到手机与折叠屏，需按 SM / MD 断点做一多适配。当前工作目录没有工程，直接走「从对话生成工程」链路，不弹传统新建工程向导。</div></details>' +
+        '<div class="de-unit-prose">' +
+          '<p>收到。这是一个从 0 到 1 的<strong>社区团购</strong>应用：商品、团购、订单三条业务线，同时适配手机与折叠屏。当前目录还没有工程，<strong>不需要你先新建工程</strong>——我会直接在这个空会话里把工程骨架生成出来。</p>' +
+          '<ul>' +
+            '<li><strong>将从对话生成工程</strong>：工程名建议 <code>CommunityGroupBuy</code>，Stage 模型 + ArkTS V2 + API 22。</li>' +
+            '<li>设备形态按 <strong>Phone / Foldable</strong> 一多适配，模块拆成 <code>entry</code> + 商品 / 团购 / 订单。</li>' +
+          '</ul>' +
+          '<p>还需要你确认 2 件事：① 是否需要商品搜索与分类筛选？② 下单后是否接真实支付，还是先走模拟支付？</p>' +
+          '<div class="de-prose-callout">' + icon('nu-nodes-warningintroduction', 'ct-code-create-callout-ico') +
+            '<span>确认方案后才会落盘：预计写入 18 个文件到 ~/DevEcoStudioProjects/CommunityGroupBuy，可随时取消。</span></div>' +
+          '<div class="de-next-actions">' +
+            '<button type="button" class="de-next-action" data-cc-act="to-plan">按此方案生成工程方案</button>' +
+            '<button type="button" class="de-next-action" data-cc-act="focus-input">我来补充需求</button>' +
+          '</div>' +
+        '</div>';
+    }
+
+    function feedPlan() {
+      return '' +
+        '<div class="de-unit-user">' + escHtml(USER_MSG) + '</div>' +
+        '<details class="de-unit-toolcall"><summary>' +
+          icon('hm-ic-ide-arrow', 'de-unit-thinking__arrow ct-code-create-caret') +
+          '<span>已检索 3 项 HarmonyOS 工程模板</span>' +
+        '</summary><div class="de-unit-toolcall__list">' +
+          '<div class="de-unit-toolcall__item"><span>HarmonyOS Stage 工程模板 · empty ability（API 22）</span></div>' +
+          '<div class="de-unit-toolcall__item"><span>ArkTS V2 状态管理规范 · @ObservedV2 / @Trace</span></div>' +
+          '<div class="de-unit-toolcall__item"><span>一多断点栅格 · SM / MD / LG 与 expandSafeArea 约定</span></div>' +
+        '</div></details>' +
+        '<div class="de-unit-prose">' +
+          '<p>方案已就绪。确认后我会在这个会话里直接生成完整工程，<strong>不需要你先新建工程</strong>；右侧是待生成的脚手架目录预览。</p>' +
+          '<div class="ct-code-create-plancard">' +
+            '<div class="ct-code-create-plancard__head">' + icon('nu-toolwindow-spark') +
+              '<strong>工程生成方案 · CommunityGroupBuy</strong>' +
+              '<span class="de-tag de-tag--warning" style="font-size:10px">待确认</span></div>' +
+            '<div class="ct-code-create-plancard__grid">' + specGridHtml() + '</div>' +
+            '<div class="ct-code-create-plancard__hint">创建将写入 oh-package.json5 · build-profile.json5 · entry 与 3 个业务模块，共 18 个文件。</div>' +
+            '<div class="ct-code-create-plancard__acts">' +
+              '<button type="button" class="de-button de-button--primary de-button--s" id="ct-code-create-confirm" data-cc-act="create">创建工程</button>' +
+              '<button type="button" class="de-button de-button--secondary de-button--s" id="ct-code-create-revise" data-cc-act="revise">修改需求</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+    }
+
+    function feedReady() {
+      var steps = STEPS_DONE.map(function (s) {
+        return '<li class="de-unit-plan__step" data-status="done">' +
+          icon('nu-general-actions-checked', 'ct-code-create-check') +
+          '<span>' + escHtml(s[0]) + '</span>' +
+          '<span class="ct-code-create-plan__dur">' + escHtml(s[1]) + '</span></li>';
+      }).join('');
+      return '' +
+        '<div class="de-unit-user">' + escHtml(USER_MSG) + '</div>' +
+        '<details class="de-unit-plan" open><summary>' +
+          '<span>工程生成 · 4 步已完成</span>' +
+          '<span class="ct-code-create-plan__dur">13.5 s</span>' +
+        '</summary><ul class="de-unit-plan__list">' + steps + '</ul></details>' +
+        '<div class="de-unit-prose">' +
+          '<p>工程已生成：<code>CommunityGroupBuy</code> 共 18 个文件，依赖安装与 Git 初始化完成，hvigor 构建验证通过。</p>' +
+          '<ul>' +
+            '<li><code>entry</code> 已含 3 个页面：商品列表 / 团购详情 / 订单确认。</li>' +
+            '<li>商品、团购、订单已拆成 3 个业务模块，Phone / Foldable 断点已预置。</li>' +
+            '<li>首次提交 <code>8f2c1ab</code> 已创建，位于 <code>main</code> 分支。</li>' +
+          '</ul>' +
+          '<div class="ct-code-create-done-acts">' +
+            '<button type="button" class="de-button de-button--primary de-button--s" id="ct-code-create-enter" data-cc-act="enter">进入工程会话</button>' +
+            '<button type="button" class="de-button de-button--secondary de-button--s" data-cc-act="copy-path">复制工程路径</button>' +
+          '</div>' +
+        '</div>';
+    }
+
+    /* ---------- 右侧：工程配置 / 脚手架预览 ---------- */
+    function sideBrief() {
+      return '' +
+        secHtml('从对话中提取', '<span class="de-tag" style="font-size:10px">6 项</span>',
+          chipsHtml(['社区团购', '商品', '团购', '订单', '手机', '折叠屏'])) +
+        secHtml('工程配置（AI 预填）', '<span class="de-tag de-tag--brand" style="font-size:10px">待确认</span>',
+          kvHtml(SPEC.map(function (s) { return [s[0], s[1], !s[2]]; }))) +
+        secHtml('工程目录预览', '',
+          '<div class="ct-code-create-empty">' + icon('nu-toolwindow-project') +
+            '<span>确认生成方案后，这里会出现真实工程树与创建结果</span></div>');
+    }
+
+    function sidePlan() {
+      return '' +
+        secHtml('工程配置（已生成方案）', '<span class="de-tag de-tag--warning" style="font-size:10px">待确认</span>',
+          kvHtml([
+            ['项目名', 'CommunityGroupBuy'],
+            ['模型', 'Stage 模型', true],
+            ['SDK', 'API 22 · 6.1.0', true],
+            ['模块', 'entry + 商品 / 团购 / 订单', true]
+          ])) +
+        secHtml('脚手架预览 · 10 项', '<span class="de-tag" style="font-size:10px">待生成</span>', treeHtml(PLANNED, true));
+    }
+
+    function sideReady() {
+      return '' +
+        secHtml('创建结果', '',
+          '<div class="ct-code-create-result">' +
+            '<div class="ct-code-create-result__top">' + icon('nu-general-actions-checked') +
+              '<span>工程创建成功 · 验证通过</span></div>' +
+            '<div class="ct-code-create-result__line"><span>18 文件</span><span>·</span><span>13.5 s</span><span>·</span><span>hvigor assembleHap 12.4 s</span></div>' +
+            '<div class="ct-code-create-result__line"><span>git init · main · 8f2c1ab</span></div>' +
+          '</div>') +
+        secHtml('工程树 · 13 项', '<span class="de-tag de-tag--success" style="font-size:10px">已落盘</span>', treeHtml(CREATED, false));
+    }
+
+    var CHIP = { brief: '无工程 · Code 空会话', plan: '方案待确认', ready: 'CommunityGroupBuy' };
+    var SIDE_HEAD = {
+      brief: '工程配置 · 脚手架预览（待确认）',
+      plan: '工程配置 · 脚手架预览（待生成）',
+      ready: '工程树 · 创建结果'
+    };
+    var FOOT_HINT = {
+      brief: '无需预先创建工程：从对话直接生成工程骨架 · 参数只读，不改动工作台其它状态',
+      plan: '确认方案后才会写入文件 · 可点「修改需求」回到对话',
+      ready: '工程已生成 · 可进入工程会话继续开发'
+    };
+    var CHAT_HEAD = {
+      brief: '<strong>新对话</strong><span>· 无工程</span><span class="de-tag de-tag--brand" style="font-size:10px">从对话生成工程</span>',
+      plan: '<strong>新对话</strong><span>· CommunityGroupBuy</span><span class="de-tag de-tag--warning" style="font-size:10px">方案待确认</span>',
+      ready: '<strong>新对话</strong><span>· CommunityGroupBuy</span><span class="de-tag de-tag--success" style="font-size:10px">已生成</span>'
+    };
+    var FEED = { brief: feedBrief, plan: feedPlan, ready: feedReady };
+    var SIDE = { brief: sideBrief, plan: sidePlan, ready: sideReady };
+
+    function focusPrimary() {
+      var sel = cur === 'plan' ? '#ct-code-create-confirm' : (cur === 'ready' ? '#ct-code-create-enter' : '#ct-code-create-input');
+      var el = document.querySelector(sel);
+      if (el && el.focus) {
+        try { el.focus({ preventScroll: true }); } catch (eF) { el.focus(); }
+      }
+    }
+
+    function announce() {
+      if (liveEl) liveEl.textContent = '对话创建工程 · ' + STAGE_LABEL[cur];
+    }
+
+    function render() {
+      if (chipEl) chipEl.textContent = CHIP[cur];
+      if (stagesEl) {
+        Array.prototype.forEach.call(stagesEl.querySelectorAll('[data-cc-stage]'), function (el) {
+          var k = el.getAttribute('data-cc-stage');
+          var st = k === cur ? 'active' : (ORDER.indexOf(k) < ORDER.indexOf(cur) ? 'done' : 'todo');
+          el.setAttribute('data-state', st);
+        });
+      }
+      if (chatHeadEl) chatHeadEl.innerHTML = CHAT_HEAD[cur];
+      if (feedEl) {
+        feedEl.innerHTML = FEED[cur]();
+        feedEl.scrollTop = 0;
+      }
+      if (composerEl) {
+        composerEl.hidden = cur !== 'brief';
+        if (composerHintEl) {
+          composerHintEl.innerHTML = icon('nu-toolwindow-spark') + '<span>AI 已预填追问答复 · 点击发送后生成工程方案（不会自动发送）</span>';
+        }
+        if (inputEl && cur === 'brief' && !inputEl.value) inputEl.value = DRAFT;
+      }
+      if (sideHeadEl) sideHeadEl.textContent = SIDE_HEAD[cur];
+      if (sideEl) {
+        sideEl.innerHTML = SIDE[cur]();
+        sideEl.scrollTop = 0;
+      }
+      if (footHintEl) footHintEl.textContent = FOOT_HINT[cur];
+    }
+
+    function setStage(stage, opts) {
+      opts = opts || {};
+      if (ORDER.indexOf(stage) === -1) stage = 'brief';
+      cur = stage;
+      render();
+      announce();
+      if (opts.focus !== false) focusPrimary();
+    }
+
+    function openCreate(stage) {
+      if (backdrop.hidden) lastFocus = document.activeElement;
+      if (ORDER.indexOf(stage) === -1) stage = 'brief';
+      cur = stage;
+      backdrop.hidden = false;
+      render();
+      announce();
+      focusPrimary();
+    }
+
+    function closeCreate(refocus) {
+      if (backdrop.hidden) return;
+      backdrop.hidden = true;
+      if (refocus !== false) {
+        var back = null;
+        if (lastFocus && lastFocus !== document.body && document.contains(lastFocus)) back = lastFocus;
+        if (!back) back = document.querySelector('[data-cc-open]');
+        if (!back) back = document.getElementById('btn-dock-new') || document.getElementById('btn-tb-newchat');
+        if (back && back.focus && document.contains(back)) {
+          try { back.focus({ preventScroll: true }); } catch (eB) { back.focus(); }
+        }
+      }
+      lastFocus = null;
+    }
+
+    function sendDraft() {
+      if (cur === 'brief') {
+        setStage('plan');
+        toast('已按对话生成工程方案，请确认后创建工程');
+      } else {
+        toast('请在方案卡上确认「创建工程」');
+      }
+    }
+
+    function enterProjectSession() {
+      closeCreate(false);
+      try { startNewChatSession(true); } catch (eS) {}
+      toast('已进入工程会话：CommunityGroupBuy');
+    }
+
+    backdrop.addEventListener('click', function (e) {
+      if (e.target === backdrop) { closeCreate(); return; }
+      var t = e.target && e.target.closest ? e.target : null;
+      if (!t) return;
+      if (t.closest('#ct-code-create-close') || t.closest('#ct-code-create-close-x')) { closeCreate(); return; }
+      var act = t.closest('[data-cc-act]');
+      if (!act) return;
+      var k = act.getAttribute('data-cc-act');
+      if (k === 'to-plan') { setStage('plan'); return; }
+      if (k === 'focus-input') {
+        if (inputEl) {
+          try { inputEl.focus({ preventScroll: true }); } catch (eI) { inputEl.focus(); }
+        }
+        return;
+      }
+      if (k === 'create') { setStage('ready'); toast('正在从对话生成工程 CommunityGroupBuy…'); return; }
+      if (k === 'revise') {
+        setStage('brief');
+        if (inputEl) {
+          try { inputEl.focus({ preventScroll: true }); } catch (eR) { inputEl.focus(); }
+        }
+        toast('已回到需求理解，可直接修改对话内容');
+        return;
+      }
+      if (k === 'enter') { enterProjectSession(); return; }
+      if (k === 'copy-path') { toast('已复制工程路径 ~/DevEcoStudioProjects/CommunityGroupBuy'); }
+    });
+
+    if (sendBtn) sendBtn.addEventListener('click', sendDraft);
+    if (inputEl) inputEl.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); sendDraft(); }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !backdrop.hidden) {
+        e.stopPropagation();
+        closeCreate();
+      }
+    }, true);
+
+    document.addEventListener('click', function (e) {
+      var opener = e.target && e.target.closest ? e.target.closest('[data-cc-open]') : null;
+      if (!opener) return;
+      e.preventDefault();
+      openCreate(opener.getAttribute('data-cc-open') || 'brief');
+    });
+
+    document.addEventListener('ct:createproject', function () { openCreate('brief'); });
+
+    render();
+
+    /* URL 深链：?createproject=brief|plan|ready（只读，不改动其它 URL 状态与会话） */
+    try {
+      var qCreate = new URLSearchParams(window.location.search).get('createproject');
+      if (qCreate && ORDER.indexOf(qCreate) !== -1) openCreate(qCreate);
+    } catch (eCreate) {}
   })();
 
 })();
