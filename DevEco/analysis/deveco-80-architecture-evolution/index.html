@@ -1468,8 +1468,8 @@
     </section>
 
     <section class="grp" id="reverse-audit-closed-loop">
-      <h2>2026-12-22 反向审计闭环：最新双端改动 × 痛点 × 竞品参考（基线 3749982 / c3c2b51）</h2>
-      <p class="lead">基于 Demo 39（鸿蒙 Next）与 Demo 41（当代 Win/Mac）最新已推送改动，反向核对用户痛点与 6 家竞品参考（Codex / Claude Code / DeepSeek / Orca / ZCode / IntelliJ NewUI），形成「用户痛点 → 竞品参考 → 双端架构边界 → 具体场景方案」完整闭环。</p>
+      <h2>2026-12-22 反向审计闭环：最新双端改动 × 痛点 × 竞品参考（基线 Demo 39 <code>50d1d15</code> / Demo 41 <code>3eb5796</code>）</h2>
+      <p class="lead">基于 Demo 39（鸿蒙 Next）与 Demo 41（当代 Win/Mac）最新已推送改动，反向核对用户痛点与《IDE 竞品分析 12.22》六家实证（<a href="../ai-experience-system-report/index.html#competitor-141">Codex / Grok Build / Qoder / WorkBuddy / TRAE / ZCode</a>，详见报告 13.12 节），形成「用户痛点 → 竞品参考 → 双端架构边界 → 具体场景方案」完整闭环。</p>
       <div class="comp-table-wrap comp-table-wide">
         <table>
           <thead>
@@ -1485,11 +1485,11 @@
           <tbody>
             <tr>
               <td><strong>GAP-01</strong></td>
-              <td>Next IDE 合并为「左工程工作屿 + 右对话屿」双屿结构</td>
-              <td>多卡碎片割裂让用户在工程树、编辑器、终端、Problems 与 AI 对话间反复跳转，视线与工作记忆被打断</td>
-              <td>IntelliJ NewUI / Islands 岛式同区组织；Claude Code / Codex 对话与代码并排保持单一上下文</td>
-              <td>Next 轻量化边界：工程区合一成屿、AI 独立成屿，终端/Problems 沉底可收起；小屏自动降级</td>
-              <td>调试复杂 ArkTS 问题时同窗切 IDE，左右双屿各司其职，不用在 4 张碎卡里找焦点</td>
+              <td>Next IDE 合并为「左工程工作屿（含底栏状态条）+ 右对话屿（DevEco Code）」双屿结构</td>
+              <td>多卡碎片割裂与独立底栏让用户在工程树、编辑器、终端、Problems、状态栏与 AI 对话间反复跳转，视线被打断</td>
+              <td>IntelliJ NewUI / Islands 岛式同区组织；Qoder 10/14 退役独立 Quest 窗口，回归单一主窗</td>
+              <td>Next 轻量化边界：工程区与状态栏合一成屿、AI 独立成屿，终端/Problems 沉底可收起；小屏自动降级</td>
+              <td>调试复杂 ArkTS 问题时同窗切 IDE，左右双屿各司其职，顶栏标题统一为 <code>DevEco Code</code> 并改用线性图标</td>
             </tr>
             <tr>
               <td><strong>GAP-02</strong></td>
@@ -1509,19 +1509,19 @@
             </tr>
             <tr>
               <td><strong>GAP-04</strong></td>
-              <td>A0（对话创建工程）/ A2（生成式意图确认）改为真正的对话内会话，欢迎页前置 4 个快捷胶囊</td>
-              <td>弹窗打断思考流，像填传统表单且难以回退修改；新手在欢迎页看到「终端」易混淆起步路径</td>
-              <td>Claude 对话内交互式计划卡片；Codex 任务式对话起步并隐藏低频工程按钮</td>
-              <td>复杂向导全部收进聊天流可回退步骤；欢迎页隐藏终端并前置 4 个高频任务起点</td>
-              <td>用户无工程时直接点「对话创建工程」或「生成式意图确认」，3 步内嵌卡片直出工程树与开发计划</td>
+              <td>A0（对话创建工程）/ A2（生成式意图确认）改为真正的对话内会话，4 个快捷胶囊移至欢迎页输入框下方</td>
+              <td>弹窗打断思考流且难以回退修改；每个会话重复显示快捷胶囊喧宾夺主；新手看到「终端」易混淆起步路径</td>
+              <td>Claude 对话内交互式计划卡片；WorkBuddy 空态场景起步；Grok Build / Codex 计划与文档联动</td>
+              <td>复杂向导全部收进聊天流可回退步骤；4 个快捷起点仅在欢迎页输入框下方出现，会话中自动隐藏</td>
+              <td>侧栏行去掉特殊“引导”样式与普通会话完全一致，归入「需求启动与建工程」任务组，直出脚手架与计划</td>
             </tr>
             <tr>
               <td><strong>GAP-05</strong></td>
-              <td>Next 左栏顶部新增「置顶对话」，去掉主机灰底卡片和工程常驻白底高亮</td>
-              <td>高频会话沉底难找；主机灰底卡与工程白底选中态抢视觉焦点，分不清到底哪个对话处于激活状态</td>
-              <td>Codex 置顶线程与安静侧栏；Orca 多主机层级树（主机 → 工程 → 工作树 → 会话）清晰缩进</td>
-              <td>仅保留当前激活会话高亮；主机只做透明分组头与细分割线，置顶区支持悬停取消并双向同步</td>
-              <td>多机器并发时，置顶核心会话永远在顶部一键直达，项目树缩进与竖线层级清晰无撞色</td>
+              <td>Next 左栏统一为四级可折叠树（主机 → 工程 → 任务组 → 会话），顶部「置顶对话」，去灰底与横线</td>
+              <td>高频会话沉底难找；主机灰底卡、工程常驻高亮与横线分割造成视觉撞色，层级归属不够直观</td>
+              <td>Codex 置顶线程与安静侧栏；ZCode 12 月并行任务汇总；Orca 多主机树清晰缩进</td>
+              <td>仅保留当前激活会话高亮；去掉横向分割线，只保留极细竖向引导线，全部任务组支持点击/键盘折叠</td>
+              <td>多机器并发时，置顶核心会话固定顶部一键直达，新建任务自动展开并归入对应工作组</td>
             </tr>
             <tr>
               <td><strong>GAP-06</strong></td>

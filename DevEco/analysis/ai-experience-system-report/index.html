@@ -4606,18 +4606,58 @@ export function BrandLiquidMark() {
 
         <!-- ================= 14 WEEKEND UPDATE ================= -->
 
-      <div class="card" style="margin-top:20px;padding:18px 20px;border:1px solid var(--line,rgba(15,23,42,.1));border-radius:12px;">
-        <h3 style="margin-top:0;">13.x · 2026-12-22 补充对标（反推自 Demo 39 / 41 最新改动）</h3>
-        <p class="muted">将最新落地改动反向映射回 6 家竞品参考机制，确保「用户痛点 → 竞品机制 → 双端方案」无断层（机制参考，不编造外部版本数据）：</p>
+      <div class="card" id="comp-1222" style="margin-top:20px;padding:18px 20px;border:1px solid var(--line,rgba(15,23,42,.1));border-radius:12px;">
+        <h3 style="margin-top:0;">13.12 · 2026-12-22 六家交互模式对比 × 近半年实证时间线 × 鸿蒙缺口原声映射</h3>
+        <p class="muted">合并《IDE 竞品分析 12.22》全部实证（观察窗口 2026-06-22 — 2026-12-22），补齐 <strong>Codex / Grok Build / Qoder / WorkBuddy / TRAE / ZCode</strong> 六款工具的交互矩阵、近半年版本节点与 6 条鸿蒙用户原声映射，并与 Demo 39（<code>50d1d15</code>）/ Demo 41（<code>3eb5796</code>）逐项闭环。</p>
+
+        <h4 style="margin:18px 0 8px;">13.12.1 · 近半年演进实证时间线（2026.06.22–12.22）</h4>
         <div class="tw">
           <table>
-            <thead><tr><th>竞品</th><th>补充核对的参考机制</th><th>在 DevEco 8.0 最新基线中的落点</th></tr></thead>
+            <thead><tr><th style="width:14%;">工具</th><th style="width:18%;">节点 1</th><th style="width:28%;">演进内容</th><th style="width:18%;">节点 2</th><th style="width:22%;">对 DevEco 8.0 的映射</th></tr></thead>
             <tbody>
-              <tr><td><strong>Codex</strong></td><td>置顶线程、安静无噪音侧栏、单一主会话锚点、欢迎页隐藏低频工具按钮</td><td>Demo 39 顶部「置顶对话」分区 + 欢迎页隐藏「终端」；Demo 41 DevEco Code 统一回到中心 <code>__chat__</code> 页签</td></tr>
-              <tr><td><strong>Claude / Claude Code</strong></td><td>对话内交互式计划/选项卡片（不弹窗截断）、上下文引用与权限审批同屏</td><td>Demo 39 <code>s_create</code> / <code>s_intent</code> 改为真正对话内会话 + 356px IDE AI 输入器保留完整审批/上下文/Token 圈</td></tr>
-              <tr><td><strong>DeepSeek / ZCode</strong></td><td>简洁专注的统一对话输入器，Code 态顶部去多余工程胶囊</td><td>Demo 39 IDE 与 Code 共用一套输入器（模式/模型双向同步）；Demo 41 Code 态隐藏顶栏工程/分支胶囊</td></tr>
-              <tr><td><strong>Orca</strong></td><td>多主机并发树（主机 → 工程 → Worktree → 会话）以弱化分组头避免撞色</td><td>Demo 39 与 Demo 41 均去除主机灰底卡片，改用透明分组头 + 细分割线，仅突出当前激活会话</td></tr>
-              <tr><td><strong>IntelliJ NewUI / Islands</strong></td><td>岛式同区布局、紧凑主工具栏、可关闭卡片页签与分屏/溢出恢复</td><td>Demo 39「左工程工作屿 + 右对话屿」与 32px 透明顶栏；Demo 41 可关闭圆角卡片页签 + 分屏对比 + 更多页签角标恢复</td></tr>
+              <tr><td><strong>TRAE</strong></td><td>10 月 27 日</td><td>会话增加浏览器、终端快捷入口；任务工作台集中展示概览与产物</td><td>11 月 17 日 · HTML 产物支持进入站点部署，完善浏览器预览与任务恢复</td><td>预览与终端收敛在右岛 / 底抽屉，任务可断点恢复</td></tr>
+              <tr><td><strong>Qoder</strong></td><td>10 月 14—15 日</td><td>对话加入交互式图表与原型；IDE 独立 Quest 窗口正式退役</td><td>12 月 18 日 · 优化长会话性能、逐文件变更审阅及冲突处理</td><td>取消独立重窗口，统一为主窗双屿 IDE 与可关闭卡片页签</td></tr>
+              <tr><td><strong>ZCode</strong></td><td>11 月 23 日</td><td>4.0 发布，持续扩展通用任务与插件工作流</td><td>12 月 1—15 日 · 右侧预览扩展至多种文件，增加并行任务汇总与暂停提示</td><td>四级可折叠树 + 置顶对话 + 扩展市场与并行状态汇总</td></tr>
+              <tr><td><strong>Grok Build</strong></td><td>11 月 5 日</td><td>Cloud Agent 可构建并发布应用，直接交付可访问链接</td><td>12 月 7 日 · 支持团队在 Slack、Teams 与 GitHub 中共同引导云端 Agent</td><td>多主机节点（本机 Mac / 构建机 / 云测节点）同树调度</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4 style="margin:18px 0 8px;">13.12.2 · 六款主流 AI 工具交互模式横向对比</h4>
+        <div class="tw">
+          <table>
+            <thead><tr><th>维度</th><th>Codex</th><th>Grok Build</th><th>Qoder</th><th>WorkBuddy</th><th>TRAE</th><th>ZCode</th></tr></thead>
+            <tbody>
+              <tr><td><strong>模式切换</strong></td><td>Local / Worktree 切换执行环境</td><td>画布、工具与会话按入口切换</td><td>Ask / Agent 分开；Quest 独立窗退役</td><td>模式入口与任务工作区分区</td><td>Agent / IDE 入口分离，输入区可配置</td><td>自主模式可在输入区切换</td></tr>
+              <tr><td><strong>画布与会话</strong></td><td>会话关联产物，右侧打开演示/文档画布</td><td>会话内带 Canvas 预览卡并排</td><td>IDE 聊天与工作区并行协作</td><td>会话旁集中展示摘要、来源或变更</td><td>同一任务内打开右侧浏览器预览</td><td>会话旁打开内置浏览器与视口控制</td></tr>
+              <tr><td><strong>产物 / 效果</strong></td><td>文档卡片、演示文稿预览与缩略图</td><td>卡片预览进入完整多标签画布</td><td>代码变更审阅 + 浏览器功能测试</td><td>产物列表及文件逐行增删变更</td><td>运行中缩略预览，完成后页面预览</td><td>HTML 产物卡片与页面效果预览</td></tr>
+              <tr><td><strong>高频快捷条</strong></td><td>打开、分享及侧栏入口</td><td>Browser / Terminal / Files 入口</td><td>代码上下文与后续操作建议</td><td>附件、审批、模型及文件入口</td><td>侧边工具栏与输入区快捷操作</td><td>产物、变更、模式与模型快捷条</td></tr>
+              <tr><td><strong>后台态势</strong></td><td>可见执行耗时与执行过程</td><td>会话内持续显示执行耗时</td><td>Agent 进度、工具调用与变更</td><td>工具执行、后台结果与模型状态</td><td>命令数、工具活动及任务运行状态</td><td>文件变更数量与任务结束状态</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4 style="margin:18px 0 8px;">13.12.3 · 机制实拍证据（Codex / Grok Build / WorkBuddy / ZCode / TRAE）</h4>
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px;">
+          <figure style="margin:0;border:1px solid var(--line,rgba(15,23,42,.1));border-radius:10px;overflow:hidden;"><img src="./assets/competitor/comp1222/codex-canvas-split.jpg" alt="Codex 会话与右侧画布并排" style="width:100%;display:block;" loading="lazy"><figcaption style="padding:6px 10px;font-size:12px;"><strong>Codex</strong>：产物卡联动右侧画布与页缩略图，边聊边迭代</figcaption></figure>
+          <figure style="margin:0;border:1px solid var(--line,rgba(15,23,42,.1));border-radius:10px;overflow:hidden;"><img src="./assets/competitor/comp1222/grok-build-plan-canvas.jpg" alt="Grok Build 多对象标签与画布" style="width:100%;display:block;" loading="lazy"><figcaption style="padding:6px 10px;font-size:12px;"><strong>Grok Build</strong>：多对象页签并列，Design / Canvas 切换</figcaption></figure>
+          <figure style="margin:0;border:1px solid var(--line,rgba(15,23,42,.1));border-radius:10px;overflow:hidden;"><img src="./assets/competitor/comp1222/workbuddy-file-diff.jpg" alt="WorkBuddy 文件变更逐行审阅" style="width:100%;display:block;" loading="lazy"><figcaption style="padding:6px 10px;font-size:12px;"><strong>WorkBuddy</strong>：会话与文件变更并排，逐行审阅增删</figcaption></figure>
+          <figure style="margin:0;border:1px solid var(--line,rgba(15,23,42,.1));border-radius:10px;overflow:hidden;"><img src="./assets/competitor/comp1222/zcode-browser-preview.jpg" alt="ZCode 内置浏览器多视口预览" style="width:100%;display:block;" loading="lazy"><figcaption style="padding:6px 10px;font-size:12px;"><strong>ZCode</strong>：HTML 产物卡片与右侧多视口浏览器并排</figcaption></figure>
+          <figure style="margin:0;border:1px solid var(--line,rgba(15,23,42,.1));border-radius:10px;overflow:hidden;"><img src="./assets/competitor/comp1222/trae-in-progress-thumb.jpg" alt="TRAE 执行中缩略预览与明细" style="width:100%;display:block;" loading="lazy"><figcaption style="padding:6px 10px;font-size:12px;"><strong>TRAE（进行中）</strong>：展示工具统计、浏览器验证与缩略预览</figcaption></figure>
+          <figure style="margin:0;border:1px solid var(--line,rgba(15,23,42,.1));border-radius:10px;overflow:hidden;"><img src="./assets/competitor/comp1222/trae-artifact-preview.jpg" alt="TRAE 完成后右侧预览与部署" style="width:100%;display:block;" loading="lazy"><figcaption style="padding:6px 10px;font-size:12px;"><strong>TRAE（完成后）</strong>：产物卡片联动右侧预览与部署控制台</figcaption></figure>
+        </div>
+
+        <h4 style="margin:18px 0 8px;">13.12.4 · 鸿蒙场景缺口 × 用户原声 × Demo 39 / 41 落点</h4>
+        <div class="tw">
+          <table>
+            <thead><tr><th>竞品参考点</th><th>前期用研原声 / 纪要</th><th>鸿蒙场景缺口</th><th>改版方向</th><th>Demo 39 / 41 已落地</th></tr></thead>
+            <tbody>
+              <tr><td><strong>TRAE</strong>：生成中缩略预览</td><td>“只能在测试时观察日志和 trace 上的具体信息……”</td><td>底层任务需通过日志与 trace 判断结果</td><td>按任务呈现验证条件、关键日志、trace 与结论</td><td>Running Flow 业务解析（E4 · 双端已实装）</td></tr>
+              <tr><td><strong>Codex / Grok Build</strong>：会话与产物联动</td><td>纪要转述：多个任务各起模拟器，分不清对应问题。</td><td>并行任务的模拟器和会话名称难对应</td><td>关联会话、工作副本、设备及验收状态</td><td>四级可折叠树 + 置顶对话 + 多主机分组（39/41）</td></tr>
+              <tr><td><strong>WorkBuddy / ZCode</strong>：集中展示变更</td><td>“它改完会列出哪个文件第几行改成了什么……”</td><td>修改说明与代码位置需要逐条对应</td><td>点击修改项定位文件与代码行，并支持追问</td><td>可关闭卡片页签 + 分屏 Diff 对比（Demo 41）</td></tr>
+              <tr><td><strong>TRAE / WorkBuddy</strong>：展示执行活动</td><td>“然后再通过编译和 UT，跑了多少用例、全部通过，这时候可信度会比较高。”</td><td>完成提示不足以判断底层修改是否可信</td><td>展示规范、修改范围、编译与 UT 证据</td><td>4 项实测验证卡 + 双屿 IDE 内置终端（39）</td></tr>
+              <tr><td><strong>Grok Build / Codex</strong>：计划与文档联动</td><td>“改完以后你还需要去维护 SDD 交付件，反而给我们开发人员增加了负担。”</td><td>代码实现改变后，Spec 仍需回头维护</td><td>提示 Spec 与实现差异，用户确认后更新</td><td>对话内 A0/A2 意图卡 + Spec 整页治理（39）</td></tr>
+              <tr><td><strong>TRAE / ZCode</strong>：会话与页面并排</td><td>纪要转述：先导出 React 再转 ArkTS；三端 UI 仍有细节偏差。</td><td>设计稿转 ArkTS 有中间转换，跨端 UI 有偏差</td><td>并排呈现设计稿与设备效果，定位可检查差异</td><td>Device Box 叠底走查 + 3D 层级山地（E3）</td></tr>
             </tbody>
           </table>
         </div>
@@ -4642,7 +4682,7 @@ export function BrandLiquidMark() {
             </div>
           </div>
 
-          <h3 style="margin-top:30px;">14.1 · 近期关键提交清单（bd191c2..3749982，含 12.22 双端闭环更新）</h3>
+          <h3 style="margin-top:30px;">14.1 · 近期关键提交清单（bd191c2..50d1d15，含 12.22 双端闭环更新）</h3>
           <div class="tw">
             <table>
               <thead>
@@ -4685,6 +4725,9 @@ export function BrandLiquidMark() {
                 <tr><td><code>b8f4013</code></td><td>Demo 39 IDE 顶栏透明无底板直接落底，IDE AI 输入器补齐审批/Token/语音/圆形发送与鸿蒙微光底板</td></tr>
                 <tr><td><code>e0f9b5a</code></td><td>Demo 39 IDE 顶栏高度收紧至 32px（顶边到双屿 60px → 42px），三组控件齐平 26px 基准线</td></tr>
                 <tr><td><code>3749982</code></td><td>Demo 39 A0/A2 改为真正的对话内会话（s_create / s_intent）+ 欢迎页 4 个快捷胶囊；左栏顶部新增置顶对话、去灰底主机与工程高亮</td></tr>
+                <tr><td><code>3eb5796</code></td><td>Demo 41 修复 <code>file</code> / <code>edview=diff</code> 深链被 <code>renderRight()</code> 覆盖；Demo 42 重截 96/96 2x 实拍（0 重复 0 报错）；Demo 39 IDE 标题统一为 <code>DevEco Code</code> 并改用线性图标</td></tr>
+                <tr><td><code>1e371da</code> / <code>e39c219</code></td><td>Demo 39 将 IDE 底栏状态条并入左工程工作屿；统一 <code>s_create</code> / <code>s_intent</code> 侧栏样式并修复输入框向上弹出菜单高度塌陷</td></tr>
+                <tr><td><code>339c43c</code> / <code>f6fc0f5</code> / <code>50d1d15</code></td><td>Demo 39 快捷胶囊仅在欢迎页显示并移至输入框下方；侧栏统一为「主机 → 工程 → 任务组 → 会话」四级可折叠树，去横线仅留极细竖向引导线</td></tr>
               </tbody>
             </table>
           </div>
