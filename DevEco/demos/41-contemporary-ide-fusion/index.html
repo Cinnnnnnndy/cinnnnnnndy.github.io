@@ -6020,6 +6020,18 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
           <kbd class="de-kbd">⌘N</kbd>
         </button>
         <div class="ct-dock-more">
+          <button type="button" class="ct-dock-more__item" data-cc-open="brief" aria-haspopup="dialog" title="无需预先创建工程，直接用 DevEco Code 对话创建工程">
+            <span class="ct-dock-more__item-left">
+              <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-toolwindow-project"/></svg>
+              <span>对话创建工程</span>
+            </span>
+          </button>
+          <button type="button" class="ct-dock-more__item" data-intent-open="modules" aria-haspopup="dialog" title="三步选定功能模块、应用类型与界面风格">
+            <span class="ct-dock-more__item-left">
+              <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-toolwindow-spark"/></svg>
+              <span>生成式意图确认</span>
+            </span>
+          </button>
           <button type="button" class="ct-dock-more__item" id="btn-dock-skills">
             <span class="ct-dock-more__item-left">
               <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-skill"/></svg>
@@ -8086,20 +8098,6 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
             '<button type="button" class="de-next-action" data-starter="排查折叠屏底部手势条遮挡 12vp 问题">修复折叠屏安全区遮挡</button>' +
             '<button type="button" class="de-next-action" data-starter="分析冷启动 1180ms 热点并生成 TaskPool 补丁">冷启动性能调优</button>' +
             '<button type="button" class="de-next-action" data-starter="执行上架 AGC 3.6 条款预检并自动修复">上架合规预检</button>' +
-          '</div>' +
-          '<div class="ct-intent-entry-row">' +
-            '<button type="button" class="ct-intent-entry" data-intent-open="modules">' +
-              '<svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-toolwindow-spark"/></svg>' +
-              '<span>生成式意图确认</span>' +
-              '<span class="ct-intent-entry__hint">三步选定模块 · 类型 · 风格</span>' +
-            '</button>' +
-          '</div>' +
-          '<div class="ct-code-create-entry-row">' +
-            '<button type="button" class="ct-code-create-entry" data-cc-open="brief" aria-haspopup="dialog" title="无需预先创建工程，直接用 DevEco Code 对话创建工程">' +
-              '<svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-toolwindow-project"/></svg>' +
-              '<span>对话创建工程</span>' +
-              '<span class="ct-code-create-entry__hint">无工程起始 · 从对话生成工程与脚手架</span>' +
-            '</button>' +
           '</div>' +
         '</div>';
       return;
