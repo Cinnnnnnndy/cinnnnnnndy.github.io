@@ -14648,18 +14648,29 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
   overflow: hidden;
   background: transparent;
 }
-#ide-root .nx-ide-full__editor-col > .nx-pane__bar {
+#ide-root .nx-ide-full__editor-card {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--nx-island-solid, var(--surface-editor));
+}
+#ide-root .nx-ide-full__editor-card > .nx-pane__bar {
   min-height: 36px;
   flex: none;
-  padding: 0 12px;
-  border-radius: 12px;
+  padding: 0 16px;
+  border-radius: 0;
   background: var(--nx-s3, var(--surface-field)) !important;
 }
 #ide-root .nx-ide-full__code {
   padding: 14px 16px;
   border: 0;
-  border-radius: 12px;
-  background: var(--nx-island-solid, var(--surface-editor));
+  border-radius: 0;
+  background: transparent;
 }
 #ide-root .nx-ide-full__drawer {
   height: 160px;
@@ -17771,10 +17782,12 @@ I  Ability: foldStatus expanded</pre>
         </div>
       </aside>
       <div class="nx-ide-full__editor-col">
-        <div class="nx-pane__bar">
-          <span id="ide-full-crumb" style="font-size:12px;color:var(--text-secondary)">Healthy_life › entry › CartFooter.ets</span>
+        <div class="nx-ide-full__editor-card">
+          <div class="nx-pane__bar">
+            <span id="ide-full-crumb" style="font-size:12px;color:var(--text-secondary)">Healthy_life › entry › CartFooter.ets</span>
+          </div>
+          <div class="nx-ide-full__code" id="ide-full-code"></div>
         </div>
-        <div class="nx-ide-full__code" id="ide-full-code"></div>
         <div class="nx-ide-full__drawer" id="ide-full-drawer">
           <div class="nx-pane__bar">
             <div class="de-segmented" role="group" aria-label="IDE 底部工具">
