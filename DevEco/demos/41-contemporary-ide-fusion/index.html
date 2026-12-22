@@ -8120,15 +8120,16 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
     }
     state.activeSessionId = existing.id;
     state.chatSubView = 'chat';
-    state.activeCenter = state.viewMode === 'full' ? 'code' : 'chat';
+    state.activeCenter = 'chat';
+    if (state.activeRight === 'chat') {
+      state.activeRight = 'none';
+      renderRight();
+    }
     if (state.viewMode === 'light') {
       state.leftPanelMode = 'chat';
       projectPane.hidden = true;
       if (aiDock) aiDock.hidden = false;
       syncLeftSwapBtns();
-    } else {
-      state.activeRight = 'chat';
-      renderRight();
     }
     syncCenterView();
     renderDockFeed();
@@ -8143,15 +8144,16 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
     sess.turns.push({ role: 'ctx', text: msg, patchType: patchType || null });
     sess.time = 'now';
     state.chatSubView = 'chat';
-    state.activeCenter = state.viewMode === 'full' ? 'code' : 'chat';
+    state.activeCenter = 'chat';
+    if (state.activeRight === 'chat') {
+      state.activeRight = 'none';
+      renderRight();
+    }
     if (state.viewMode === 'light') {
       state.leftPanelMode = 'chat';
       projectPane.hidden = true;
       if (aiDock) aiDock.hidden = false;
       syncLeftSwapBtns();
-    } else {
-      state.activeRight = 'chat';
-      renderRight();
     }
     syncCenterView();
     renderDockFeed();
@@ -8837,6 +8839,10 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
       if (key === '__chat__') {
         state.activeCenter = 'chat';
         state.chatSubView = 'chat';
+        if (state.activeRight === 'chat') {
+          state.activeRight = 'none';
+          renderRight();
+        }
         syncCenterView();
         renderDockFeed();
       } else if (key === '__preview__' || key === '__perf__' || key === '__verify__') {
@@ -9355,18 +9361,21 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
       syncLeftToggleBtn();
     });
     if (btnLeftAi && aiDock) btnLeftAi.addEventListener('click', function () {
-      if (state.viewMode === 'full') {
-        state.activeCenter = 'code';
-        state.activeRight = state.activeRight === 'chat' ? 'none' : 'chat';
-        aiDock.hidden = true;
-        projectPane.hidden = false;
-        btnLeftAi.setAttribute('aria-pressed', state.activeRight === 'chat' ? 'true' : 'false');
+      state.activeCenter = 'chat';
+      state.chatSubView = 'chat';
+      if (state.activeRight === 'chat') {
+        state.activeRight = 'none';
         renderRight();
-        syncCenterView();
-      } else {
-        aiDock.hidden = !aiDock.hidden;
-        btnLeftAi.setAttribute('aria-pressed', aiDock.hidden ? 'false' : 'true');
       }
+      if (state.viewMode === 'light') {
+        state.leftPanelMode = 'chat';
+        aiDock.hidden = false;
+        projectPane.hidden = true;
+        syncLeftSwapBtns();
+      }
+      btnLeftAi.setAttribute('aria-pressed', 'true');
+      syncCenterView();
+      renderDockFeed();
       syncLeftToggleBtn();
     });
 
@@ -9902,8 +9911,8 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
           if (projectPane) projectPane.hidden = true;
           if (aiDock) aiDock.hidden = false;
           syncLeftSwapBtns();
-        } else {
-          state.activeRight = 'chat';
+        } else if (state.activeRight === 'chat') {
+          state.activeRight = 'none';
           renderRight();
         }
         syncCenterView();
