@@ -18321,7 +18321,7 @@ I  Ability: foldStatus expanded</pre>
         <div class="nx-ide-run-capsule" role="toolbar" aria-label="构建运行与设备控制">
           <button type="button" class="de-icon-button de-icon-button--s" id="btn-ide-build" title="构建与同步 (Hvigor)" aria-label="构建与同步"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-工具栏-ic-ide-build"/></svg></button>
           <span class="nx-ide-run-sep" aria-hidden="true"></span>
-          <button type="button" class="nx-ide-run-pill" id="btn-ide-module" title="切换运行模块"><svg class="de-svg-icon" aria-hidden="true"><use href="#nu-nodes-module"/></svg><span id="ide-module-label">entry</span></button>
+          <button type="button" class="nx-ide-run-pill" id="btn-ide-module" title="切换运行模块"><svg class="de-svg-icon" aria-hidden="true"><use href="#hm-工具栏-ic-ide-folder"/></svg><span id="ide-module-label">entry</span></button>
           <button type="button" class="nx-ide-run-pill" id="btn-ide-device" title="切换目标运行设备"><svg class="de-svg-icon" aria-hidden="true"><use href="#hm-ic-ide-设备运行"/></svg><span id="ide-device-label">Mate X6</span><svg class="de-svg-icon nx-ide-chev" aria-hidden="true"><use href="#hm-ic-ide-arrow"/></svg></button>
           <span class="nx-ide-run-sep" aria-hidden="true"></span>
           <button type="button" class="de-icon-button de-icon-button--s" id="btn-ide-run" title="运行到设备" aria-label="运行到设备"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-工具栏-ic-ide-play"/></svg></button>
@@ -18416,7 +18416,7 @@ cindy@deveco Healthy_life % </pre>
       </div>
       <aside class="nx-ide-full__ai" id="ide-ai-sidebar" aria-label="IDE 态共享 AI 侧栏">
         <div class="nx-pane__bar">
-          <strong id="ide-ai-title" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px">共享 AI 会话</strong>
+          <strong id="ide-ai-title" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px">DevEco Code</strong>
           <div class="nx-ide-ai-head-actions">
             <button type="button" class="de-icon-button de-icon-button--s" id="btn-ide-ai-new" title="新建对话" aria-label="新建对话"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-add"/></svg></button>
             <button type="button" class="de-icon-button de-icon-button--s" id="btn-ide-ai-to-code" title="切回 Code 全屏对话" aria-label="切回 Code 全屏对话"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-chat"/></svg></button>
@@ -22020,7 +22020,7 @@ cindy@deveco Healthy_life % </pre>
     function syncIdeAiContext() {
       var sk = typeof currentSessKey !== 'undefined' ? currentSessKey : 'empty';
       if (ideAiTitle) {
-        ideAiTitle.textContent = (sk !== 'empty' && sessions[sk]) ? sessions[sk].title : '新建对话 · 共享上下文';
+        ideAiTitle.textContent = 'DevEco Code';
       }
       var selModeMain = document.getElementById('sel-mode');
       var selModeIde = document.getElementById('sel-ide-mode');
@@ -22797,7 +22797,7 @@ cindy@deveco Healthy_life % </pre>
         ideAiFeed.scrollTop = ideAiFeed.scrollHeight;
       }
       if (ideAiTitle && centerTitle && !centerHead.hidden) {
-        ideAiTitle.textContent = centerTitle.textContent || '共享 AI 会话';
+        ideAiTitle.textContent = 'DevEco Code';
       }
     }
 

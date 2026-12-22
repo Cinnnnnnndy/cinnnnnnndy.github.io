@@ -9854,6 +9854,11 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
   renderEditor();
   renderDrawer();
   renderRight();
+  if (qs.get('file') || qs.get('edview') === 'diff') {
+    state.activeCenter = 'code';
+    syncCenterView();
+    renderEditor();
+  }
   renderDockFeed();
   updatePreviewDot();
 

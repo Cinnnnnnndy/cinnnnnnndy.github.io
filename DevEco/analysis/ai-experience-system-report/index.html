@@ -4605,6 +4605,24 @@ export function BrandLiquidMark() {
         </section>
 
         <!-- ================= 14 WEEKEND UPDATE ================= -->
+
+      <div class="card" style="margin-top:20px;padding:18px 20px;border:1px solid var(--line,rgba(15,23,42,.1));border-radius:12px;">
+        <h3 style="margin-top:0;">13.x · 2026-12-22 补充对标（反推自 Demo 39 / 41 最新改动）</h3>
+        <p class="muted">将最新落地改动反向映射回 6 家竞品参考机制，确保「用户痛点 → 竞品机制 → 双端方案」无断层（机制参考，不编造外部版本数据）：</p>
+        <div class="tw">
+          <table>
+            <thead><tr><th>竞品</th><th>补充核对的参考机制</th><th>在 DevEco 8.0 最新基线中的落点</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Codex</strong></td><td>置顶线程、安静无噪音侧栏、单一主会话锚点、欢迎页隐藏低频工具按钮</td><td>Demo 39 顶部「置顶对话」分区 + 欢迎页隐藏「终端」；Demo 41 DevEco Code 统一回到中心 <code>__chat__</code> 页签</td></tr>
+              <tr><td><strong>Claude / Claude Code</strong></td><td>对话内交互式计划/选项卡片（不弹窗截断）、上下文引用与权限审批同屏</td><td>Demo 39 <code>s_create</code> / <code>s_intent</code> 改为真正对话内会话 + 356px IDE AI 输入器保留完整审批/上下文/Token 圈</td></tr>
+              <tr><td><strong>DeepSeek / ZCode</strong></td><td>简洁专注的统一对话输入器，Code 态顶部去多余工程胶囊</td><td>Demo 39 IDE 与 Code 共用一套输入器（模式/模型双向同步）；Demo 41 Code 态隐藏顶栏工程/分支胶囊</td></tr>
+              <tr><td><strong>Orca</strong></td><td>多主机并发树（主机 → 工程 → Worktree → 会话）以弱化分组头避免撞色</td><td>Demo 39 与 Demo 41 均去除主机灰底卡片，改用透明分组头 + 细分割线，仅突出当前激活会话</td></tr>
+              <tr><td><strong>IntelliJ NewUI / Islands</strong></td><td>岛式同区布局、紧凑主工具栏、可关闭卡片页签与分屏/溢出恢复</td><td>Demo 39「左工程工作屿 + 右对话屿」与 32px 透明顶栏；Demo 41 可关闭圆角卡片页签 + 分屏对比 + 更多页签角标恢复</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
         <section class="grp" id="weekend-update">
           <div class="section-head"><span>14</span><h2>本周末双端落地更新（12.19–12.20）：门禁加固 × Demo 39/41 高保真冲刺</h2></div>
           <p class="lede2">2026-12-19 至 12-20 仓库集中落地的三组更新：<b>设计系统语义令牌底座与保真门禁加固</b>、<b>Demo 39（Next 同窗融合 IDE）L3 成熟度冲刺</b>、<b>Demo 41（当代 Win/Mac 融合）L2 工程交付级高保真</b>，并对齐 12-20 定稿的《L2 高保真交互全链路分析与开发交付规格》。</p>
@@ -4624,7 +4642,7 @@ export function BrandLiquidMark() {
             </div>
           </div>
 
-          <h3 style="margin-top:30px;">14.1 · 本周末提交清单（bd191c2..aa62896，共 8 个提交）</h3>
+          <h3 style="margin-top:30px;">14.1 · 近期关键提交清单（bd191c2..3749982，含 12.22 双端闭环更新）</h3>
           <div class="tw">
             <table>
               <thead>
@@ -4659,7 +4677,18 @@ export function BrandLiquidMark() {
             </table>
           </div>
 
-          <h3 style="margin-top:30px;">14.2 · Demo 39「Next 同窗融合 IDE」四态实拍（点击图放大，链接直达实机演示）</h3>
+          <div class="tw" style="margin-top:12px;">
+            <table>
+              <thead><tr><th>Commit</th><th>核心更新（已同步实拍图）</th></tr></thead>
+              <tbody>
+                <tr><td><code>c3c2b51</code></td><td>Demo 39 双屿 IDE、纯图标顶栏与统一输入器；Demo 41 可关闭卡片页签、分屏/更多菜单与安静主机分组</td></tr>
+                <tr><td><code>b8f4013</code></td><td>Demo 39 IDE 顶栏透明无底板直接落底，IDE AI 输入器补齐审批/Token/语音/圆形发送与鸿蒙微光底板</td></tr>
+                <tr><td><code>e0f9b5a</code></td><td>Demo 39 IDE 顶栏高度收紧至 32px（顶边到双屿 60px → 42px），三组控件齐平 26px 基准线</td></tr>
+                <tr><td><code>3749982</code></td><td>Demo 39 A0/A2 改为真正的对话内会话（s_create / s_intent）+ 欢迎页 4 个快捷胶囊；左栏顶部新增置顶对话、去灰底主机与工程高亮</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3 style="margin-top:30px;">14.2 · Demo 39「Next 同窗融合 IDE」最新实拍（点击图放大，链接直达实机演示）</h3>
           <div class="wk-shot-grid">
             <figure class="wk-shot-card">
               <img src="./assets/weekend/n39-default.jpg" alt="Demo 39 Code 轻量态默认首屏，Mate X6 真机投屏与 12vp 遮挡标尺" loading="lazy">
@@ -4677,6 +4706,10 @@ export function BrandLiquidMark() {
               <img src="./assets/weekend/n39-verify-fold.jpg" alt="Demo 39 验证画布折叠态折痕避让带" loading="lazy">
               <figcaption><strong>验证画布 · 折叠态</strong>　折痕避让带与半折悬停，真机叠底比对入口。<a href="../../demos/39-next-ide-task-island/standalone.html?pane=verify&amp;vform=fold" target="_blank" rel="noopener">直达该状态 ↗</a></figcaption>
             </figure>
+            <figure class="wk-shot-card">
+              <img src="./assets/weekend/n39-ide-dual-island.jpg" alt="Demo 39 双屿结构 IDE 与 32px 透明顶栏" loading="lazy">
+              <figcaption><strong>双屿结构 IDE（32px 透明顶栏）</strong>　左工程工作屿合并树/编辑器/终端，右对话屿输入器与 Code 统一。<a href="../../demos/39-next-ide-task-island/standalone.html?session=s1&amp;mode=ide&amp;theme=light" target="_blank" rel="noopener">直达该状态 ↗</a></figcaption>
+            </figure>
           </div>
 
           <h3 style="margin-top:30px;">14.3 · Demo 41「当代 Win/Mac 融合」四态实拍</h3>
@@ -4687,7 +4720,7 @@ export function BrandLiquidMark() {
             </figure>
             <figure class="wk-shot-card">
               <img src="./assets/weekend/c41-full-dark.jpg" alt="Demo 41 深色完整工作台 LLDB 抽屉与 AI 助手" loading="lazy">
-              <figcaption><strong>深色完整工作台</strong>　LLDB 抽屉 + AI 助手右轨同屏并行。<a href="../../demos/41-contemporary-ide-fusion/standalone.html?theme=dark&amp;mode=full&amp;drawer=lldb&amp;right=ai" target="_blank" rel="noopener">直达该状态 ↗</a></figcaption>
+              <figcaption><strong>深色完整工作台 · 卡片页签与 Diff</strong>　可关闭圆角卡片页签 + 分屏对比 + 更多角标，统一回到中心对话页签。<a href="../../demos/41-contemporary-ide-fusion/standalone.html?theme=dark&amp;mode=full&amp;drawer=lldb&amp;right=ai" target="_blank" rel="noopener">直达该状态 ↗</a></figcaption>
             </figure>
             <figure class="wk-shot-card">
               <img src="./assets/weekend/c41-harness.jpg" alt="Demo 41 Spec 与 Harness 治理模态" loading="lazy">

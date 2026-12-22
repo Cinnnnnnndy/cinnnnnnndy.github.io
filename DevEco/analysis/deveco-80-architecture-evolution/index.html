@@ -1466,6 +1466,126 @@
       </table>
      </div>
     </section>
+
+    <section class="grp" id="reverse-audit-closed-loop">
+      <h2>2026-12-22 反向审计闭环：最新双端改动 × 痛点 × 竞品参考（基线 3749982 / c3c2b51）</h2>
+      <p class="lead">基于 Demo 39（鸿蒙 Next）与 Demo 41（当代 Win/Mac）最新已推送改动，反向核对用户痛点与 6 家竞品参考（Codex / Claude Code / DeepSeek / Orca / ZCode / IntelliJ NewUI），形成「用户痛点 → 竞品参考 → 双端架构边界 → 具体场景方案」完整闭环。</p>
+      <div class="comp-table-wrap comp-table-wide">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:7%;">编号</th>
+              <th style="width:17%;">改动点（说人话）</th>
+              <th style="width:20%;">反推用户真实痛点</th>
+              <th style="width:20%;">竞品机制参考</th>
+              <th style="width:18%;">双端架构边界</th>
+              <th style="width:18%;">具体场景方案（已验证）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>GAP-01</strong></td>
+              <td>Next IDE 合并为「左工程工作屿 + 右对话屿」双屿结构</td>
+              <td>多卡碎片割裂让用户在工程树、编辑器、终端、Problems 与 AI 对话间反复跳转，视线与工作记忆被打断</td>
+              <td>IntelliJ NewUI / Islands 岛式同区组织；Claude Code / Codex 对话与代码并排保持单一上下文</td>
+              <td>Next 轻量化边界：工程区合一成屿、AI 独立成屿，终端/Problems 沉底可收起；小屏自动降级</td>
+              <td>调试复杂 ArkTS 问题时同窗切 IDE，左右双屿各司其职，不用在 4 张碎卡里找焦点</td>
+            </tr>
+            <tr>
+              <td><strong>GAP-02</strong></td>
+              <td>Next IDE 顶栏收紧至 32px 透明无底板 + 居中运行胶囊 + 7 个纯图标按钮</td>
+              <td>顶栏过高且加卡片底板挤占代码视野；长文字按钮视觉嘈杂，构建/设备/热重载分散难找</td>
+              <td>IntelliJ NewUI 紧凑主工具栏与运行配置下拉；Claude Code 轻量状态条呈现</td>
+              <td>不隐藏关键运行状态、不做无提示纯图标；所有图标保留悬浮提示与无障碍标签</td>
+              <td>开发者一眼完成构建、选模块（entry）、选设备（Mate X6）、运行、调试与热重载</td>
+            </tr>
+            <tr>
+              <td><strong>GAP-03</strong></td>
+              <td>Next IDE 右侧 AI 侧栏加宽至 356px，输入器与 Code 模式完全统一</td>
+              <td>IDE 内 AI 面板像弱附件、输入能力残缺，与 Code 模式两套心智，切回代码时上下文/审批/模型状态断开</td>
+              <td>Claude Code 上下文引用与审批策略；DeepSeek / ZCode 统一对话输入器与模式/模型切换</td>
+              <td>禁止维护两套输入器；审批、API 22 锁、模式/模型下拉与 Token 占用圈保持双向同步</td>
+              <td>改码中途直接在右侧 356px 对话框补上下文、调模式或一键切回 Code 全屏，零学习成本</td>
+            </tr>
+            <tr>
+              <td><strong>GAP-04</strong></td>
+              <td>A0（对话创建工程）/ A2（生成式意图确认）改为真正的对话内会话，欢迎页前置 4 个快捷胶囊</td>
+              <td>弹窗打断思考流，像填传统表单且难以回退修改；新手在欢迎页看到「终端」易混淆起步路径</td>
+              <td>Claude 对话内交互式计划卡片；Codex 任务式对话起步并隐藏低频工程按钮</td>
+              <td>复杂向导全部收进聊天流可回退步骤；欢迎页隐藏终端并前置 4 个高频任务起点</td>
+              <td>用户无工程时直接点「对话创建工程」或「生成式意图确认」，3 步内嵌卡片直出工程树与开发计划</td>
+            </tr>
+            <tr>
+              <td><strong>GAP-05</strong></td>
+              <td>Next 左栏顶部新增「置顶对话」，去掉主机灰底卡片和工程常驻白底高亮</td>
+              <td>高频会话沉底难找；主机灰底卡与工程白底选中态抢视觉焦点，分不清到底哪个对话处于激活状态</td>
+              <td>Codex 置顶线程与安静侧栏；Orca 多主机层级树（主机 → 工程 → 工作树 → 会话）清晰缩进</td>
+              <td>仅保留当前激活会话高亮；主机只做透明分组头与细分割线，置顶区支持悬停取消并双向同步</td>
+              <td>多机器并发时，置顶核心会话永远在顶部一键直达，项目树缩进与竖线层级清晰无撞色</td>
+            </tr>
+            <tr>
+              <td><strong>GAP-06</strong></td>
+              <td>当代版页签栏升级为可关闭圆角卡片，新增「分屏对比」与「更多页签（带打开数角标/恢复关闭）」</td>
+              <td>代码文件、预览、性能、验证页签混杂且无法快速关闭/找回，缺乏并排对比源码与 Diff 的顺手入口</td>
+              <td>IntelliJ NewUI 可关闭编辑页签与编辑器分屏；VS Code / ZCode 标签页溢出管理与最近关闭恢复</td>
+              <td>保留当代 4 层平滑演进底座，不推翻老手标签页心智；全页签统一轻量化卡片与 × 关闭</td>
+              <td>审阅 ArkTS 改动时一键展开分屏对比，误关页签从右上角「更多」列表秒级恢复</td>
+            </tr>
+            <tr>
+              <td><strong>GAP-07</strong></td>
+              <td>当代版 DevEco Code 入口统一回中心 <code>__chat__</code> 页签；Code 态隐藏工程/分支胶囊</td>
+              <td>从多处唤醒 AI 会重复弹出右侧独立聊天窗造成双份会话混乱；Code 态顶栏保留工程胶囊分散注意力</td>
+              <td>Codex / Claude Code 单一主会话锚点；DeepSeek 简洁专注的对话顶栏</td>
+              <td>禁止右侧重复弹出独立聊天窗；统一由中心页签承载主对话，浅色态 Logo 保持高辨识白色 D</td>
+              <td>在完整 IDE 和 DevEco Code 间反复切换始终回到同一条对话上下文，不丢进度</td>
+            </tr>
+            <tr>
+              <td><strong>GAP-08</strong></td>
+              <td>当代版左栏主机分组去灰底降噪，预览与真机对齐 Device Box 并完整承接 E3 3D 层级与 E4 Running Flow</td>
+              <td>主机灰底卡片与当前选中会话撞色；设备下拉宽大双箭头冗余；复杂页面调试缺层级和业务流对照</td>
+              <td>Orca 弱化主机分组标题；IntelliJ NewUI 工具窗降噪；Xcode 级设备与层级调试直觉</td>
+              <td>当代版复用 Device Box 点阵画布与 4 页签检查器，平滑接入 3D 组件山地与业务调用链</td>
+              <td>排查折叠屏遮挡与复杂下单页时，先看 3D 层级定位节点，再回放 6 步 Running Flow 对照代码</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:18px;">
+        <figure style="margin:0;border:1px solid var(--line,rgba(15,23,42,.1));border-radius:12px;overflow:hidden;background:var(--surface-card,#fff);">
+          <img src="./assets/latest/nx-welcome-light.jpg" alt="Next 欢迎页：置顶对话、无灰底主机分组、4个快捷胶囊" style="width:100%;display:block;" loading="lazy">
+          <figcaption style="padding:8px 12px;font-size:12px;"><strong>Next 欢迎页</strong>：顶部置顶对话 + 安静主机分组 + 隐藏终端 + 4 个快捷起点</figcaption>
+        </figure>
+        <figure style="margin:0;border:1px solid var(--line,rgba(15,23,42,.1));border-radius:12px;overflow:hidden;background:var(--surface-card,#fff);">
+          <img src="./assets/latest/nx-intent-inline-light.jpg" alt="Next 对话内生成式意图确认" style="width:100%;display:block;" loading="lazy">
+          <figcaption style="padding:8px 12px;font-size:12px;"><strong>Next A2 对话内意图确认</strong>：3 步内嵌卡片可回退，不再模态弹窗</figcaption>
+        </figure>
+        <figure style="margin:0;border:1px solid var(--line,rgba(15,23,42,.1));border-radius:12px;overflow:hidden;background:var(--surface-card,#fff);">
+          <img src="./assets/latest/nx-ide-dual-island-light.jpg" alt="Next 双屿 IDE 浅色模式" style="width:100%;display:block;" loading="lazy">
+          <figcaption style="padding:8px 12px;font-size:12px;"><strong>Next 双屿 IDE（浅色）</strong>：32px 透明顶栏 + 工程工作屿 + 356px 统一对话屿</figcaption>
+        </figure>
+        <figure style="margin:0;border:1px solid var(--line,rgba(15,23,42,.1));border-radius:12px;overflow:hidden;background:var(--surface-card,#fff);">
+          <img src="./assets/latest/nx-ide-dual-island-dark.jpg" alt="Next 双屿 IDE 深色模式" style="width:100%;display:block;" loading="lazy">
+          <figcaption style="padding:8px 12px;font-size:12px;"><strong>Next 双屿 IDE（深色）</strong>：纯图标顶栏与 Code 统一输入器双主题一致</figcaption>
+        </figure>
+        <figure style="margin:0;border:1px solid var(--line,rgba(15,23,42,.1));border-radius:12px;overflow:hidden;background:var(--surface-card,#fff);">
+          <img src="./assets/latest/nx-create-inline-light.jpg" alt="Next 对话创建工程方案确认" style="width:100%;display:block;" loading="lazy">
+          <figcaption style="padding:8px 12px;font-size:12px;"><strong>Next A0 对话创建工程</strong>：对话流内确认配置后直出脚手架</figcaption>
+        </figure>
+        <figure style="margin:0;border:1px solid var(--line,rgba(15,23,42,.1));border-radius:12px;overflow:hidden;background:var(--surface-card,#fff);">
+          <img src="./assets/latest/ct-tabs-diff-dark.jpg" alt="当代版可关闭卡片页签与 Diff" style="width:100%;display:block;" loading="lazy">
+          <figcaption style="padding:8px 12px;font-size:12px;"><strong>当代版卡片页签 + 分屏 Diff（深色）</strong>：可关闭页签、分屏与更多角标</figcaption>
+        </figure>
+        <figure style="margin:0;border:1px solid var(--line,rgba(15,23,42,.1));border-radius:12px;overflow:hidden;background:var(--surface-card,#fff);">
+          <img src="./assets/latest/ct-tabs-diff-light.jpg" alt="当代版可关闭卡片页签与 Diff 浅色" style="width:100%;display:block;" loading="lazy">
+          <figcaption style="padding:8px 12px;font-size:12px;"><strong>当代版卡片页签 + 分屏 Diff（浅色）</strong>：统一回到中心对话页签</figcaption>
+        </figure>
+        <figure style="margin:0;border:1px solid var(--line,rgba(15,23,42,.1));border-radius:12px;overflow:hidden;background:var(--surface-card,#fff);">
+          <img src="./assets/latest/ct-preview-light.jpg" alt="当代版 Device Box 预览与安静主机分组" style="width:100%;display:block;" loading="lazy">
+          <figcaption style="padding:8px 12px;font-size:12px;"><strong>当代版预览与真机</strong>：去灰底主机分组 + 对齐 Device Box + E3/E4 入口</figcaption>
+        </figure>
+      </div>
+    </section>
+
    </main>
     </div>
   </div>

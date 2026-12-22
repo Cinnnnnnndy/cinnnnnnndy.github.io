@@ -1149,7 +1149,7 @@
       fixed: '新增对话式 0 → 1',
       scene: '用户只有一个产品想法，本地还没有任何工程，不希望先理解传统新建项目向导里的模型、构建和目录概念。',
       userDo: '直接在 Code 空会话描述需求 → 在对话中确认工程配置 → 自动生成脚手架并进入新工程会话。',
-      diff: '双版都以聊天为唯一入口，不做传统表单向导；Next 用卡片化工程方案与文件树，当代用 NewUI 对话与紧凑配置面板承接。',
+      diff: 'Next 将 A0 改为真正的左侧对话会话（s_create），3 步内嵌卡片直出工程树；当代在 NewUI 外壳内承接同类 0→1 创建流程。',
       nx: [
         { img: 'assets/nx-a0-create-1.jpg', url: NX_BASE + '?createproject=brief', fixed: true, title: '无工程空会话描述需求', note: '无需预先建项目，直接把社区团购应用想法告诉 Code。' },
         { img: 'assets/nx-a0-create-2.jpg', url: NX_BASE + '?createproject=plan', fixed: true, title: '对话内确认工程方案', note: '确认 CommunityGroupBuy、Stage、ArkTS V2、API 22 与首版业务模块。' },
@@ -1168,14 +1168,14 @@
       userDo: '在已有工程空白会话说出需求 → 看 AI 生成计划 → 需要验证时再打开右侧预览。',
       diff: 'Next 默认整洁欢迎态，面板按需展开；当代以 ?new=1 新建已有工程内的空对话页，与 NewUI 外壳平滑切换。',
       nx: [
-        { img: 'assets/nx-a1-1.jpg', url: NX_BASE, title: '空态欢迎页直接开聊', note: '不预设杂乱工具栏，输入任务或点推荐动作即可开干。' },
+        { img: 'assets/nx-a1-1.jpg', url: NX_BASE, title: '空态欢迎页直接开聊', note: '左栏顶部置顶对话 + 无底卡主机分组，欢迎页隐藏终端并前置对话创建/意图确认等 4 个快捷起点。' },
         { img: 'assets/nx-a1-2.jpg', url: NX_BASE + '?session=s1&noright=1', title: '聚焦对话生成执行方案', note: '右侧保持收起，先看清需求拆解与改动范围。' },
         { img: 'assets/nx-a1-3.jpg', url: NX_BASE + '?session=s1&pane=device', title: '按需展开右侧工作台', note: '改动就绪后右侧自然拉出 Device Box 预览核对结果。' }
       ],
       ct: [
         { img: 'assets/ct-a1-1.jpg', url: CT_BASE + '?new=1&right=none', fixed: true, title: '新建空白对话页', note: '一键新建独立会话，保留熟悉的左侧导航与顶部操作栏。' },
         { img: 'assets/ct-a1-2.jpg', url: CT_BASE + '?session=s1&right=none', title: '发起任务生成方案', note: '在轻量对话流里给出思路、任务进度与待确认项。' },
-        { img: 'assets/ct-a1-3.jpg', url: CT_BASE + '?session=s1&right=preview', title: '展开右侧实时预览', note: '右栏直接展示真机比例预览框，边聊边看页面变化。' }
+        { img: 'assets/ct-a1-3.jpg', url: CT_BASE + '?session=s1&right=preview&bp=sm', title: '打开直板预览页签', note: '以可关闭卡片页签打开 Mate 70 直板预览（与折叠屏 md 断点区分），对齐 Device Box。' }
       ]
     },
     {
@@ -1183,7 +1183,7 @@
       fixed: '新增三步意图确认',
       scene: '用户知道想做一个应用，却很难一次说清功能范围、产品类型和界面风格，需要 AI 把模糊想法变成可确认的生成式选项。',
       userDo: '选卡确认功能模块 → 单选应用类型 → 对照界面简图选择风格，生成可继续编辑的任务意图。',
-      diff: '双版采用相同的三步意图模型；Next 以 HDesign 2.0 沉浸选卡呈现，当代以 NewUI 紧凑卡片与 CSS 线框简图呈现。',
+      diff: '双版共享三步意图模型；Next 改为对话内会话（s_intent）与欢迎页前置胶囊，卡片嵌在聊天流中可随时回退；当代在 NewUI 会话内承接。',
       nx: [
         { img: 'assets/nx-a2-intent-1.jpg', url: NX_BASE + '?intent=modules', fixed: true, title: '选卡确认功能模块', note: '商品、购物车、订单与支付支持多选，已选数量和当前意图实时汇总。' },
         { img: 'assets/nx-a2-intent-2.jpg', url: NX_BASE + '?intent=type', fixed: true, title: '选卡确认应用类型', note: '在电商购物、内容资讯与生活服务中单选，匹配对应信息架构。' },
@@ -1215,7 +1215,7 @@
       id: 'B1', stage: 'B', title: '一人并行管理多个 Agent',
       scene: '一个需求同时拆给多个 Agent 改码、测试、查文档，人要一眼盯住谁在跑、谁等确认。',
       userDo: '进多 Agent 调度台看状态 → 切回目标会话看右上角摘要 → 边看改动边分屏验收。',
-      diff: 'Next 用悬浮摘要卡 + 右侧分屏让多任务互不打架；当代可在轻量文件树与完整态 chat 之间切换。',
+      diff: 'Next 顶部置顶对话 + 无底卡主机分组 + 无常驻工程高亮；当代统一 __chat__ 页签、去主机灰底卡片避免撞色，并提供可关闭卡片页签与分屏。',
       nx: [
         { img: 'assets/nx-b1-1.jpg', url: NX_BASE + '?agents=1', title: '多 Agent 调度总览', note: '统一查看各模型官方标识、运行状态、worktree 与派发入口。' },
         { img: 'assets/nx-b1-2.jpg', url: NX_BASE + '?session=s3&summary=1&noright=1', title: '右上角轻量摘要卡', note: '切到多设备验证会话，悬浮摘要卡展示并行任务进度。' },
@@ -1239,7 +1239,7 @@
       ],
       ct: [
         { img: 'assets/ct-c1-1.jpg', url: CT_BASE + '?session=s1&mode=full&modal=inline', title: '行内 AI 改码与锁提醒', note: '在配置文件里直接唤起行内修改，遇锁版本主动提示风险。' },
-        { img: 'assets/ct-c1-2.jpg', url: CT_BASE + '?session=s1&mode=full&right=preview&file=CartFooter.ets&edview=diff', title: '主编辑器并排 Diff', note: '符合老用户审阅习惯，左代码 Diff 右预览图实时对照。' },
+        { img: 'assets/ct-c1-2.jpg', url: CT_BASE + '?session=s1&mode=full&file=CartFooter.ets&edview=diff&right=none', title: '主编辑器并排 Diff', note: '可关闭卡片页签 + 分屏对比按钮，直接在主编辑器并排审阅 CartFooter.ets 改动。' },
         { img: 'assets/ct-c1-3.jpg', url: CT_BASE + '?session=s1&mode=full&modal=intention', title: '就地 Intention 建议', note: '光标旁给出快捷修复建议，不用跳回聊天框重复描述。' }
       ]
     },
@@ -1247,14 +1247,14 @@
       id: 'C2', stage: 'C', title: '切入完整工作台深度编辑',
       scene: '遇到复杂重构、全工程搜索或命令调试，轻量化视图不够用，需要无缝切回完整 IDE。',
       userDo: '一键切到完整 IDE → 搜文件或命令 → 在终端/构建窗口里敲命令跑编译。',
-      diff: 'Next 用顶部开关平滑过渡到完整态 IDE，并与 Code 统一为圆角卡片和面性分区；当代本身就在 NewUI 底座内，通过模式切换展开全量面板。',
+      diff: 'Next 采用「左工程工作屿 + 右对话屿」双屿结构、32px 透明无底板顶栏与纯图标操作区，右侧 356px AI 输入器与 Code 完全统一；当代提供可关闭卡片页签、分屏与更多菜单。',
       nx: [
-        { img: 'assets/nx-c2-1.jpg', url: NX_BASE + '?session=s6&mode=ide', title: '一键切入卡片化完整 IDE', note: '携状态刷新与卡顿会话切入完整 IDE，树、编辑器、AI 与底栏沿用 Code 的圆角卡片和面性层级。' },
+        { img: 'assets/nx-c2-1.jpg', url: NX_BASE + '?session=s6&mode=ide', title: '一键切入双屿完整 IDE', note: '左工程工作屿合并树/编辑器/终端，右对话屿输入器与 Code 统一；顶栏透明 32px 保留构建/运行/调试胶囊与纯图标按钮。' },
         { img: 'assets/nx-c2-2.jpg', url: NX_BASE + '?session=s6&ext=1&cmdk=1', title: 'Cmd+K 全局指令搜索', note: '快速跳文件、调扩展或切工具视图，减少深层菜单点击。' },
         { img: 'assets/nx-c2-3.jpg', url: NX_BASE + '?session=s6&pane=terminal', title: '内置终端运行编译', note: '直接在右侧终端页签跑命令，不打断主对话阅读流。' }
       ],
       ct: [
-        { img: 'assets/ct-c2-1.jpg', url: CT_BASE + '?session=s5&mode=full&right=preview', title: '切到完整 NewUI 工作台', note: '携 ArkTS V2 迁移会话进入完整态，工具窗与主编辑器同屏。' },
+        { img: 'assets/ct-c2-1.jpg', url: CT_BASE + '?session=s5&mode=full&file=CartModel.ets&right=none', title: '切到完整 NewUI 工作台', note: '携 ArkTS V2 迁移会话进入完整态，顶部统一为可关闭卡片页签并支持分屏对比与更多菜单。' },
         { img: 'assets/ct-c2-2.jpg', url: CT_BASE + '?session=s5&mode=full&modal=search', title: '全局搜索文件与符号', note: '保留 IntelliJ 级快速搜索体验，大工程秒级定位。' },
         { img: 'assets/ct-c2-3.jpg', url: CT_BASE + '?session=s5&mode=full&drawer=build&right=preview', title: '打开 Build 输出抽屉', note: '底部宽幅显示构建输出与告警，点错行直接回源码。' }
       ]
