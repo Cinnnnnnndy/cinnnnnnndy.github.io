@@ -8550,8 +8550,8 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
   height: 44px;
   padding: 0 12px;
   border: 0;
-  border-radius: 12px;
-  background: var(--nx-island-solid, var(--surface-window));
+  border-radius: 0;
+  background: transparent; /* 顶栏直接落在背景底板上，不再使用卡片底 */
   box-shadow: none;
 }
 #ide-root .nx-ide-full__topbar .nx-mode-switch,
@@ -8900,6 +8900,16 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
   border-radius: 8px;
   flex: none;
 }
+
+/* IDE 右侧 AI 输入器与 Code 模式统一：同底板、同装饰、同底栏控件 */
+#ide-root .nx-ide-full__ai-foot.nx-composer-wrap{padding:8px 10px 10px}
+#ide-root .nx-ide-composer{border:0!important;border-radius:16px;padding:10px 12px;gap:6px;position:relative;overflow:hidden}
+#ide-root .nx-ide-composer .nx-hm-scene{left:70%;width:260px}
+#ide-root .nx-ide-composer .de-composer__bar{flex-wrap:nowrap}
+#ide-root .nx-ide-composer #btn-ide-add-ctx{flex:none}
+#ide-root .nx-ide-composer .de-composer__bar-left{flex:1 1 auto;flex-wrap:nowrap;overflow:visible;gap:0}
+#ide-root .nx-ide-composer .de-composer__bar-right{display:flex;align-items:center;gap:4px;flex:none}
+#ide-root .nx-ide-composer .de-context-pill{height:22px}
 #ide-root .nx-ide-side-panel { padding: 6px 8px 8px; }
 #ide-root .nx-ide-full__tree-item {
   height: 30px;
@@ -11934,8 +11944,8 @@ cindy@deveco Healthy_life % </pre>
           </div>
         </div>
         <div class="nx-ide-full__ai-feed" id="ide-ai-feed"></div>
-        <div class="nx-ide-full__ai-foot">
-          <div class="de-composer nx-ide-composer">
+        <div class="nx-ide-full__ai-foot nx-composer-wrap">
+          <div class="de-composer nx-ide-composer"><div class="nx-hm-bg" aria-hidden="true"><div class="nx-hm-scene"><div class="nx-hm-upper"><span class="nx-hm-waves"></span><span class="nx-hm-pulse"></span><span class="nx-hm-pulse nx-hm-pulse--2"></span><span class="nx-hm-arc"></span><span class="nx-hm-sheen"></span></div><span class="nx-hm-seam"><span class="nx-hm-seam-glint"></span></span><div class="nx-hm-lower"><span class="nx-hm-reflect-waves"></span><span class="nx-hm-reflect-arc"></span><span class="nx-hm-shimmer"></span></div></div></div>
             <div class="de-composer__ctx">
               <button type="button" class="nx-ctx-trigger" id="btn-ide-ctx-trigger" title="插入当前文件或工程上下文">@ Add Contexts</button>
               <span class="de-context-pill" id="ide-ctx-file">@CartFooter.ets</span>
@@ -11950,9 +11960,9 @@ cindy@deveco Healthy_life % </pre>
                 </span>
                 <span class="de-select de-select--ghost">
                   <select aria-label="模型选择" id="sel-ide-model"><option selected>GLM 5.1</option><option>Harmony-Coder</option><option>DeepSeek-R1</option></select>
-                </span>
+                </span><span class="de-select de-select--ghost"><select aria-label="审批策略" id="sel-ide-approval"><option selected>默认审批</option><option>自动执行</option><option>仅规划</option></select></span><span class="de-context-pill" id="ide-token-pill" title="上下文 Token 占用 0%"><span class="nx-token-ring" style="--pct:0%"></span><span>0%</span></span>
               </div>
-              <button type="button" class="de-button de-button--primary de-button--s nx-ide-send-btn" id="btn-ide-ai-send" title="发送" aria-label="发送"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-send"/></svg></button>
+              <div class="de-composer__bar-right"><button type="button" class="de-icon-button de-icon-button--s" title="语音输入" aria-label="语音输入"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-mic"/></svg></button><button type="button" class="de-button de-button--primary nx-send-round" id="btn-ide-ai-send" title="发送" aria-label="发送"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-send"/></svg></button></div>
             </div>
           </div>
         </div>
