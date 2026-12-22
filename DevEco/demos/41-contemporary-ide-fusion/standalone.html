@@ -6656,40 +6656,259 @@ button.de-tree__row {
   .ct-undo-banner[hidden] { display: none !important; }
 
   .ct-tabs-bar {
-    height: 30px;
-    min-height: 30px;
-    flex: 0 0 30px;
+    height: 34px;
+    min-height: 34px;
+    flex: 0 0 34px;
     display: flex;
-    align-items: stretch;
+    align-items: center;
     justify-content: space-between;
+    gap: 6px;
     background: var(--surface-tabstrip);
     border-bottom: 1px solid var(--line);
-    padding-right: 6px;
-    overflow: hidden;
+    padding: 3px 6px;
+    overflow: visible;
+    position: relative;
+    z-index: 12;
   }
   .ct-tabs-list {
     display: flex;
-    align-items: stretch;
+    align-items: center;
+    gap: 4px;
+    flex: 1 1 auto;
     min-width: 0;
+    height: 100%;
     overflow-x: auto;
     scrollbar-width: none;
   }
   .ct-tabs-list::-webkit-scrollbar { display: none; }
   .ct-tab {
     flex: 0 0 auto;
-    height: 100% !important;
-    min-height: 0 !important;
-    border-radius: 0 !important;
+    height: 26px !important;
+    min-height: 26px !important;
+    border-radius: 6px !important;
+    border: 1px solid transparent !important;
+    padding: 0 4px 0 8px !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    background: transparent;
     white-space: nowrap;
+    box-shadow: none !important;
+    transition: background .12s ease, border-color .12s ease;
+  }
+  .ct-tab:hover {
+    background: var(--surface-hover);
+    border-color: color-mix(in srgb, var(--line) 75%, transparent) !important;
   }
   .ct-tab[data-selected="true"] {
-    box-shadow: inset 0 -1.5px 0 color-mix(in srgb, var(--text-primary) 50%, transparent) !important;
-    border-bottom-color: transparent !important;
+    background: var(--surface-editor, var(--surface-card)) !important;
+    border-color: var(--line) !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1) !important;
   }
   .ct-tab[data-selected="true"]::after,
   .ct-tab[data-selected="true"]::before {
-    height: 1.5px !important;
+    display: none !important;
   }
+  .ct-tab[hidden] { display: none !important; }
+  .ct-tab__close {
+    width: 16px;
+    height: 16px;
+    flex: none;
+    border: 0;
+    border-radius: 4px;
+    padding: 0;
+    background: transparent;
+    color: var(--text-tertiary);
+    font-size: 13px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0.42;
+    transition: opacity .12s ease, background .12s ease, color .12s ease;
+  }
+  .ct-tab:hover .ct-tab__close,
+  .ct-tab[data-selected="true"] .ct-tab__close { opacity: 0.85; }
+  .ct-tab__close:hover {
+    opacity: 1 !important;
+    background: color-mix(in srgb, var(--text-primary) 12%, transparent);
+    color: var(--text-primary);
+  }
+  .ct-tabs-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    flex: none;
+    padding-left: 4px;
+    border-left: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+  }
+  .ct-tabs-action-btn {
+    width: 24px !important;
+    height: 24px !important;
+    border-radius: 5px !important;
+  }
+  .ct-tabs-action-btn[aria-pressed="true"] {
+    background: var(--surface-selected, var(--surface-hover)) !important;
+    color: var(--text-primary) !important;
+  }
+  .ct-tabs-more-btn {
+    height: 24px;
+    padding: 0 6px;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--text-secondary);
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .ct-tabs-more-btn:hover,
+  .ct-tabs-more-btn[aria-expanded="true"] {
+    background: var(--surface-hover);
+    color: var(--text-primary);
+  }
+  .ct-tabs-more-btn .de-svg-icon { width: 13px; height: 13px; }
+  .ct-tabs-more-count {
+    font-size: 10px;
+    line-height: 1;
+    padding: 2px 4px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--text-primary) 10%, transparent);
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+  .ct-tabs-more-menu {
+    position: absolute;
+    right: 6px;
+    top: calc(100% + 4px);
+    width: 240px;
+    max-height: 480px;
+    overflow-y: auto;
+    padding: 5px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--surface-menu, var(--surface-card));
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
+    z-index: 80;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .ct-tabs-more-menu[hidden] { display: none !important; }
+  .ct-tabs-menu-label {
+    padding: 4px 8px 2px;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text-tertiary);
+    letter-spacing: 0.02em;
+  }
+  .ct-tabs-menu-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 5px 8px;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    font-size: 11.5px;
+    cursor: pointer;
+    text-align: left;
+    width: 100%;
+  }
+  .ct-tabs-menu-item:hover { background: var(--surface-hover); }
+  .ct-tabs-menu-item[data-active="true"] {
+    background: color-mix(in srgb, var(--accent, #3b82f6) 14%, transparent);
+    font-weight: 600;
+  }
+  .ct-tabs-menu-item__main {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .ct-tabs-menu-item__x {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    border: 0;
+    background: transparent;
+    color: var(--text-tertiary);
+    cursor: pointer;
+    font-size: 13px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ct-tabs-menu-item__x:hover {
+    background: color-mix(in srgb, var(--text-primary) 12%, transparent);
+    color: var(--text-primary);
+  }
+  .ct-tabs-menu-sep {
+    height: 1px;
+    margin: 4px 2px;
+    background: var(--line);
+  }
+  .ct-split-pane {
+    flex: 0 0 42%;
+    min-width: 260px;
+    max-width: 520px;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid var(--line);
+    background: var(--surface-editor);
+    overflow: hidden;
+  }
+  .ct-split-pane[hidden] { display: none !important; }
+  .ct-split-pane__head {
+    height: 34px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 8px 0 10px;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface-tabstrip);
+  }
+  .ct-split-pane__sel {
+    height: 24px;
+    padding: 0 6px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: var(--surface-field);
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    font-size: 11px;
+    max-width: 200px;
+  }
+  .ct-split-pane__body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    padding: 12px 14px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.65;
+    color: var(--text-primary);
+    white-space: pre;
+  }
+  .ct-split-pane__line { display: flex; gap: 12px; }
+  .ct-split-pane__ln { color: var(--text-tertiary); min-width: 24px; text-align: right; user-select: none; }
+  .ct-split-pane__diff-add { background: rgba(46, 160, 67, 0.14); border-radius: 3px; }
+  .ct-split-pane__diff-del { background: rgba(248, 81, 73, 0.14); border-radius: 3px; }
   .ct-editor-quickbar {
     display: flex;
     align-items: center;
@@ -8555,27 +8774,34 @@ button.de-tree__row {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
+  padding-top: 8px;
+  border-top: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+}
+.ct-host-grp:first-child {
+  padding-top: 0;
+  border-top: 0;
 }
 .ct-host-bar {
   display: flex;
   align-items: center;
   gap: 5px;
   width: 100%;
-  min-height: 23px;
-  padding: 0 7px;
+  min-height: 22px;
+  padding: 2px 6px;
   border: 0;
   border-radius: 4px;
-  background: color-mix(in srgb, var(--text-primary) 7%, transparent);
-  color: var(--text-secondary);
+  background: transparent;
+  color: var(--text-tertiary);
   font-family: inherit;
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 600;
+  letter-spacing: 0.02em;
   cursor: pointer;
   text-align: left;
 }
-.ct-host-bar:hover { background: color-mix(in srgb, var(--text-primary) 11%, transparent); color: var(--text-primary); }
-.ct-host-bar__name { color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ct-host-bar:hover { background: var(--surface-hover); color: var(--text-secondary); }
+.ct-host-bar__name { color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ct-host-bar__sub {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 9.5px;
@@ -8594,13 +8820,13 @@ button.de-tree__row {
   flex: none;
 }
 .ct-host-bar__cnt {
-  font-size: 9.5px;
-  padding: 0 4px;
-  min-width: 14px;
-  height: 14px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--text-primary) 10%, transparent);
-  color: var(--text-secondary);
+  font-size: 10px;
+  padding: 0 2px;
+  min-width: auto;
+  height: auto;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-tertiary);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -9516,8 +9742,8 @@ button.de-tree__row {
 .ct-tab .de-tab__main {
   height: 100% !important;
   min-height: 0 !important;
-  padding: 0 8px !important;
-  gap: 4px !important;
+  padding: 0 2px 0 0 !important;
+  gap: 5px !important;
   font-size: 11px !important;
   font-weight: 500 !important;
   line-height: 1 !important;
@@ -11793,6 +12019,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
   <linearGradient id="sa-shine" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
 
 <symbol id="hm-ic-ide-arrow" viewBox="0 0 24 12"><path d="M0.19 1.25L5.17 6.23C5.84 6.9 6.91 6.91 7.6 6.27L12.59 1.28C12.72 1.15 12.79 0.99 12.81 0.82C12.8 0.63 12.73 0.36 12.59 0.22C12.31 -0.06 11.86 -0.07 11.57 0.19L6.94 4.82C6.65 5.1 6.2 5.11 5.91 4.85L1.28 0.22C0.99 -0.07 0.51 -0.07 0.22 0.22C0.08 0.36 0.01 0.54 0 0.73C0.01 0.9 0.07 1.11 0.19 1.25Z" fill="currentColor" fill-opacity="0.9" transform="translate(5.59 2.63)"/></symbol>
+<symbol id="hm-ic-ide-more" viewBox="0 0 24 24"><path d="M1.75 0C2.72 0 3.5 0.78 3.5 1.75C3.5 2.72 2.72 3.5 1.75 3.5C0.78 3.5 0 2.72 0 1.75C0 0.78 0.78 0 1.75 0ZM13.25 0C14.22 0 15 0.78 15 1.75C15 2.72 14.22 3.5 13.25 3.5C12.28 3.5 11.5 2.72 11.5 1.75C11.5 0.78 12.28 0 13.25 0ZM1.75 10.5C2.72 10.5 3.5 11.28 3.5 12.25C3.5 13.22 2.72 14 1.75 14C0.78 14 0 13.22 0 12.25C0 11.28 0.78 10.5 1.75 10.5ZM13.25 10.5C14.22 10.5 15 11.28 15 12.25C15 13.22 14.22 14 13.25 14C12.28 14 11.5 13.22 11.5 12.25C11.5 11.28 12.28 10.5 13.25 10.5Z" fill="currentColor" fill-rule="evenodd" fill-opacity="0.9" transform="translate(4.5 5)"/></symbol>
 <symbol id="hm-ic-ide-pin" viewBox="0 0 24 24"><path d="M6.72 0.1L15.81 5.35C16.17 5.56 16.3 6.02 16.09 6.38C15.88 6.74 15.42 6.86 15.06 6.65L14.1 6.09L10.42 12.46C10.22 12.8 10.13 13.19 10.16 13.59L10.27 15.37C10.32 16.17 9.47 16.7 8.77 16.3L5.59 14.46L0.97 21.61C0.82 21.84 0.51 21.92 0.26 21.78C0.02 21.64 -0.07 21.33 0.06 21.08L3.94 13.51L0.76 11.67C0.07 11.27 0.1 10.26 0.81 9.91L2.42 9.12C2.77 8.94 3.06 8.67 3.26 8.32L6.94 1.96L5.97 1.4C5.61 1.19 5.49 0.73 5.69 0.38C5.9 0.02 6.36 -0.11 6.72 0.1ZM8.23 2.71L4.56 9.07C4.47 9.22 4.38 9.36 4.27 9.5C4.17 9.63 4.05 9.76 3.92 9.88C3.8 9.99 3.66 10.1 3.52 10.2C3.38 10.3 3.24 10.38 3.08 10.46L2.32 10.84L8.71 14.53L8.66 13.68C8.65 13.51 8.65 13.34 8.66 13.17C8.68 13 8.71 12.83 8.75 12.66C8.78 12.49 8.84 12.33 8.9 12.17C8.96 12.01 9.04 11.86 9.12 11.71L12.8 5.34L8.23 2.71Z" fill="currentColor" fill-rule="evenodd" fill-opacity="0.9" transform="translate(3.9 1.08)"/></symbol>
 <symbol id="hm-ic-ide-project-close" viewBox="0 0 24 24"><path d="M12.74 0.18L7.61 4.43C7.47 4.55 7.31 4.61 7.13 4.61C6.94 4.61 6.78 4.55 6.64 4.43L1.51 0.18C1.18 -0.09 0.7 -0.05 0.43 0.28C0.16 0.6 0.2 1.07 0.53 1.35L5.66 5.6C5.77 5.69 5.89 5.77 6.01 5.84C6.12 5.9 6.24 5.95 6.36 5.99C6.48 6.04 6.6 6.07 6.72 6.09C6.85 6.11 6.99 6.13 7.13 6.13C7.39 6.13 7.65 6.08 7.89 5.99C8.02 5.95 8.13 5.9 8.24 5.84C8.36 5.77 8.48 5.69 8.59 5.6L13.72 1.35C14.05 1.07 14.09 0.6 13.82 0.28C13.55 -0.05 13.07 -0.09 12.74 0.18ZM12.49 15.82L7.36 11.57C7.29 11.51 7.22 11.47 7.14 11.44C7.05 11.41 6.97 11.39 6.87 11.39C6.78 11.39 6.7 11.41 6.61 11.44C6.53 11.47 6.46 11.51 6.39 11.57L1.26 15.82C0.93 16.09 0.45 16.05 0.18 15.72C-0.09 15.4 -0.05 14.93 0.28 14.65L5.41 10.4C5.52 10.31 5.64 10.23 5.76 10.16C5.87 10.1 5.99 10.05 6.11 10.01C6.23 9.96 6.35 9.93 6.47 9.91C6.6 9.89 6.74 9.87 6.87 9.87C7.01 9.87 7.15 9.89 7.28 9.91C7.4 9.93 7.52 9.96 7.64 10.01C7.76 10.05 7.88 10.1 7.99 10.16C8.11 10.23 8.23 10.31 8.34 10.4L13.47 14.65C13.8 14.93 13.84 15.4 13.57 15.72C13.3 16.05 12.82 16.09 12.49 15.82Z" fill="currentColor" fill-rule="evenodd" fill-opacity="0.9" transform="translate(5 4)"/></symbol>
 <symbol id="hm-ic-ide-refresh" viewBox="0 0 24 24"><path d="M20.65 13.21C20.95 12.06 21.07 10.84 20.96 9.58L18.25 9.82C17.98 9.84 17.79 10.08 17.81 10.34C17.82 10.43 17.85 10.51 17.91 10.58L19.97 13.34C20.1 13.51 20.34 13.55 20.51 13.42C20.57 13.37 20.62 13.3 20.65 13.21ZM20.96 11.47C21.01 10.85 21.01 10.22 20.96 9.58C20.45 3.81 15.36 -0.46 9.58 0.04C8.84 0.11 8.11 0.25 7.41 0.46C2.71 1.91 -0.39 6.46 0.04 11.41C0.55 17.19 5.64 21.46 11.41 20.96C12.45 20.87 13.46 20.63 14.41 20.25C15.81 19.69 17.07 18.83 18.11 17.74C18.38 17.45 18.37 17 18.08 16.73C17.79 16.45 17.34 16.47 17.07 16.75C16.17 17.69 15.08 18.43 13.88 18.92C13.06 19.25 12.19 19.45 11.29 19.53C6.3 19.97 1.9 16.28 1.47 11.29C1.09 7.01 3.77 3.08 7.83 1.83C8.44 1.65 9.07 1.52 9.71 1.47C14.7 1.03 19.1 4.72 19.53 9.71C19.58 10.26 19.58 10.8 19.53 11.34C19.49 11.74 19.78 12.09 20.18 12.12C20.57 12.16 20.92 11.87 20.96 11.47Z" fill="currentColor" fill-opacity="0.9" transform="translate(1.5 1.5)"/></symbol>
@@ -11805,6 +12032,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
 <symbol id="hm-工具栏-ic-ide-build" viewBox="0 0 24 24"><path d="M13.59 0.69L12.33 0.11C12.27 0.09 12.21 0.07 12.15 0.05C12.09 0.04 12.02 0.03 11.96 0.03C11.89 0.03 11.7 0.03 11.41 0.02C10.24 0 9.26 -0.01 8.5 0.01C7.08 0.04 5.96 0.14 5.14 0.3C4.5 0.42 3.89 0.69 3.3 1.11C2.77 1.48 2.29 1.94 1.83 2.5C1.41 3.02 1.05 3.58 0.73 4.21C0.43 4.81 0.19 5.42 0.03 6.02C0 6.15 -0.01 6.28 0.02 6.41C0.04 6.54 0.09 6.66 0.17 6.76C0.31 6.96 0.5 7.08 0.74 7.12C0.99 7.15 1.21 7.1 1.4 6.96C1.76 6.7 2.2 6.5 2.72 6.34C3.16 6.21 3.64 6.12 4.16 6.07C4.29 6.06 4.41 6.05 4.53 6.05C4.79 6.03 5.05 6.03 5.31 6.03C5.46 6.04 5.59 6.04 5.68 6.05L7.95 6.59L7.98 8.17L7.18 10.18C7.16 10.23 7.14 10.28 7.13 10.34C7.12 10.39 7.12 10.44 7.12 10.5L7.12 18.14C7.12 18.27 7.13 18.4 7.16 18.53C7.18 18.64 7.22 18.75 7.26 18.86C7.31 18.97 7.36 19.07 7.43 19.17C7.5 19.27 7.57 19.36 7.66 19.45C7.75 19.54 7.85 19.62 7.95 19.69C8.05 19.75 8.15 19.8 8.26 19.85C8.37 19.89 8.48 19.93 8.59 19.95C8.72 19.98 8.85 19.99 8.99 19.99L11.84 20C11.98 20 12.12 19.98 12.26 19.95C12.37 19.93 12.47 19.9 12.57 19.85C12.68 19.81 12.78 19.75 12.88 19.69C12.98 19.62 13.08 19.55 13.17 19.46C13.26 19.37 13.34 19.27 13.4 19.17C13.47 19.08 13.52 18.98 13.57 18.87C13.62 18.76 13.65 18.65 13.68 18.54C13.7 18.41 13.72 18.28 13.72 18.15L13.72 10.51C13.72 10.45 13.71 10.39 13.7 10.33C13.69 10.27 13.67 10.21 13.64 10.15L12.75 8.15L12.75 6.38L13.66 5.8L15.11 5.8L16.01 6.22C16.07 6.25 16.13 6.27 16.2 6.29C16.26 6.3 16.32 6.31 16.39 6.31L18.13 6.31C18.26 6.31 18.39 6.29 18.52 6.27C18.64 6.24 18.75 6.21 18.86 6.16C18.97 6.12 19.07 6.06 19.16 6C19.27 5.93 19.36 5.85 19.45 5.76C19.54 5.68 19.62 5.58 19.69 5.48C19.75 5.38 19.81 5.28 19.85 5.17C19.9 5.07 19.93 4.95 19.96 4.84C19.99 4.71 20 4.59 20 4.45L20 1.89C20 1.75 19.99 1.62 19.96 1.5C19.93 1.38 19.9 1.27 19.85 1.16C19.81 1.06 19.75 0.96 19.69 0.86C19.62 0.76 19.54 0.66 19.45 0.58C19.36 0.49 19.27 0.41 19.16 0.34C19.07 0.28 18.97 0.22 18.86 0.18C18.75 0.13 18.64 0.1 18.52 0.07C18.39 0.05 18.26 0.03 18.13 0.03L16.2 0.03C16.12 0.03 16.04 0.04 15.96 0.07C15.88 0.09 15.81 0.12 15.74 0.16L14.87 0.69L13.59 0.69ZM10.98 6.78L10.98 8.34C10.98 8.4 10.98 8.46 11 8.52C11.01 8.58 11.03 8.63 11.05 8.69L11.94 10.69L11.94 18.24L11.94 18.24L8.99 18.24L8.89 10.67L9.69 8.65C9.71 8.6 9.73 8.54 9.74 8.48C9.75 8.43 9.76 8.37 9.75 8.31L9.73 6.78L10.98 6.78ZM11.6 5.02L12.92 4.18C12.99 4.14 13.07 4.1 13.15 4.08C13.23 4.06 13.31 4.04 13.4 4.04L15.31 4.04C15.37 4.04 15.44 4.05 15.5 4.06C15.57 4.08 15.63 4.1 15.69 4.13L16.59 4.55L18.13 4.55C18.13 4.54 18.23 4.47 18.23 4.45L18.23 1.89C18.22 1.88 18.14 1.79 18.13 1.79L16.45 1.79L15.58 2.31C15.51 2.36 15.44 2.39 15.36 2.41C15.28 2.43 15.2 2.44 15.12 2.44L13.4 2.44C13.33 2.44 13.27 2.44 13.21 2.42C13.15 2.41 13.09 2.39 13.03 2.36L11.76 1.79C11.66 1.79 11.53 1.78 11.37 1.78C10.22 1.75 9.28 1.75 8.54 1.77C7.22 1.79 6.2 1.88 5.48 2.02C5.1 2.1 4.71 2.27 4.32 2.55C3.93 2.82 3.56 3.17 3.21 3.6C2.97 3.9 2.75 4.22 2.54 4.57C3 4.46 3.48 4.38 3.99 4.33C4.15 4.31 4.31 4.3 4.46 4.29C4.76 4.27 5.05 4.27 5.35 4.28C5.58 4.28 5.77 4.29 5.92 4.31C5.94 4.31 6.02 4.32 6.04 4.33L8.93 5.02L11.6 5.02Z" fill="currentColor" fill-rule="evenodd" fill-opacity="0.9" transform="translate(2 2)"/></symbol>
 <symbol id="hm-工具栏-ic-ide-folder" viewBox="0 0 24 24"><path d="M3.51 0L7 0.01L10.15 4.19C10.37 4.49 10.72 4.66 11.08 4.66L17.5 4.66C17.78 4.66 18.04 4.69 18.3 4.75C18.25 4.63 18.18 4.51 18.11 4.4C18.01 4.25 17.89 4.1 17.76 3.96C17.63 3.84 17.49 3.72 17.34 3.63C17.21 3.54 17.07 3.47 16.92 3.4C16.78 3.34 16.63 3.3 16.49 3.26C16.3 3.22 16.1 3.2 15.9 3.2L10.56 3.2L8.89 1.45L15.9 1.45C16.22 1.45 16.53 1.48 16.83 1.55C17.09 1.6 17.35 1.68 17.6 1.79C17.85 1.9 18.09 2.02 18.32 2.17C18.56 2.33 18.78 2.51 18.99 2.72C19.21 2.94 19.4 3.17 19.56 3.42C19.71 3.64 19.83 3.87 19.93 4.11C20.04 4.36 20.12 4.61 20.18 4.88C20.24 5.18 20.28 5.49 20.28 5.81L20.28 6.03C20.73 6.62 21 7.36 21 8.16L21 15.16C21 17.1 19.43 18.67 17.5 18.67L3.5 18.67C1.57 18.67 0 17.1 0 15.16L0 3.5C0 1.56 1.57 0 3.51 0ZM6.13 1.76L8.75 5.25C8.89 5.43 9.04 5.59 9.22 5.74C9.39 5.88 9.58 6 9.78 6.1C9.99 6.2 10.2 6.28 10.41 6.33C10.63 6.38 10.85 6.41 11.08 6.41L17.5 6.41C17.64 6.41 17.79 6.43 17.92 6.46C18.01 6.48 18.1 6.51 18.18 6.55C18.27 6.58 18.36 6.63 18.44 6.68C18.55 6.75 18.65 6.83 18.74 6.92C18.83 7.01 18.91 7.11 18.98 7.22C19.03 7.3 19.07 7.39 19.11 7.48C19.15 7.56 19.18 7.65 19.2 7.74C19.23 7.87 19.25 8.02 19.25 8.16L19.25 15.16C19.25 15.31 19.23 15.45 19.2 15.59C19.18 15.67 19.15 15.76 19.11 15.85C19.07 15.94 19.03 16.02 18.98 16.11C18.91 16.21 18.83 16.31 18.74 16.4C18.65 16.49 18.55 16.57 18.44 16.64C18.36 16.69 18.27 16.74 18.18 16.78C18.1 16.81 18.01 16.84 17.92 16.87C17.79 16.9 17.64 16.92 17.5 16.92L3.5 16.92C3.36 16.92 3.21 16.9 3.08 16.87C2.99 16.84 2.9 16.81 2.82 16.78C2.73 16.74 2.64 16.69 2.56 16.64C2.45 16.57 2.35 16.49 2.26 16.4C2.17 16.31 2.09 16.21 2.02 16.11C1.97 16.02 1.93 15.94 1.89 15.85C1.85 15.76 1.82 15.67 1.8 15.59C1.77 15.45 1.75 15.31 1.75 15.16L1.75 3.5C1.75 3.35 1.77 3.21 1.8 3.07C1.82 2.99 1.85 2.9 1.89 2.82C1.92 2.73 1.97 2.65 2.02 2.57C2.09 2.46 2.17 2.36 2.26 2.27C2.35 2.18 2.45 2.1 2.55 2.04L2.55 2.04C2.64 1.98 2.73 1.93 2.82 1.89C2.91 1.85 2.99 1.83 3.08 1.8C3.22 1.77 3.36 1.75 3.51 1.75L6.13 1.76Z" fill="currentColor" fill-rule="evenodd" fill-opacity="0.9" transform="translate(1.5 2.67)"/></symbol>
 <symbol id="hm-工具栏-ic-ide-hotreload" viewBox="0 0 24 24"><path d="M17.04 9.9C16.54 8.78 16.06 7.82 15.6 7.02C15.41 6.69 15.22 6.39 15.04 6.11C14.98 6.05 14.88 5.97 14.78 5.95C14.7 5.93 14.61 5.92 14.51 5.93C14.41 5.93 14.32 5.95 14.24 5.99C14.13 6.03 14.06 6.1 14.01 6.18C13.87 6.43 13.72 6.68 13.56 6.92C13.37 7.22 13.2 7.46 13.06 7.64C12.85 7.92 12.66 8.13 12.48 8.28C12.43 8.33 12.39 8.37 12.34 8.4C12.41 8.06 12.44 7.72 12.44 7.39C12.44 7.33 12.44 7.27 12.44 7.21C12.43 7.02 12.41 6.82 12.38 6.62C12.24 5.7 11.89 4.77 11.33 3.83C10.61 2.63 9.57 1.45 8.2 0.29C8.01 0.09 7.81 -0.01 7.62 0C7.6 0 7.53 0.01 7.51 0.02C7.36 0.06 7.23 0.16 7.12 0.33C5.37 3.73 3.75 6.15 2.29 7.55C1.9 7.98 1.55 8.45 1.26 8.93C1.01 9.36 0.79 9.8 0.61 10.27C0.43 10.72 0.29 11.18 0.19 11.65L0.19 11.65L0.19 11.65C0.06 12.25 0 12.87 0 13.5C0 14.17 0.07 14.82 0.21 15.46L0.21 15.46C0.33 15.97 0.49 16.47 0.7 16.97C0.91 17.47 1.16 17.94 1.46 18.39C1.79 18.89 2.17 19.36 2.61 19.79C3.04 20.23 3.51 20.61 4.01 20.94C4.46 21.24 4.93 21.49 5.43 21.7C5.93 21.91 6.43 22.07 6.95 22.19C7.58 22.33 8.23 22.4 8.9 22.4C9.3 22.4 9.7 22.37 10.1 22.32L10.1 20.4C9.7 20.47 9.3 20.5 8.9 20.5C8.36 20.5 7.84 20.44 7.33 20.32C6.94 20.23 6.55 20.11 6.17 19.95C5.79 19.79 5.42 19.59 5.07 19.37C4.67 19.1 4.3 18.8 3.95 18.45C3.6 18.1 3.3 17.73 3.03 17.33C2.81 16.98 2.61 16.61 2.45 16.23C2.29 15.85 2.17 15.46 2.08 15.07C1.96 14.56 1.9 14.04 1.9 13.5C1.9 12.99 1.95 12.49 2.06 12.01C2.14 11.65 2.24 11.3 2.38 10.96C2.52 10.6 2.68 10.26 2.88 9.93C3.1 9.56 3.36 9.2 3.65 8.87C5.02 7.55 6.48 5.49 8.01 2.7C8.52 3.21 8.96 3.72 9.33 4.24C9.79 4.89 10.12 5.52 10.32 6.14C10.46 6.59 10.54 7.01 10.54 7.41C10.54 7.64 10.52 7.87 10.46 8.1C10.44 8.17 10.43 8.23 10.42 8.27C10.41 8.33 10.39 8.39 10.38 8.45C10.37 8.52 10.37 8.59 10.37 8.65C10.36 8.71 10.37 8.78 10.37 8.84C10.38 9 10.44 9.2 10.49 9.35C10.55 9.49 10.62 9.62 10.72 9.75C10.78 9.83 10.87 9.92 10.94 9.99C11.01 10.05 11.09 10.11 11.17 10.16C11.27 10.22 11.41 10.28 11.52 10.32C11.63 10.36 11.74 10.39 11.86 10.4C11.99 10.42 12.15 10.42 12.27 10.4C12.76 10.36 13.23 10.14 13.69 9.75C13.94 9.54 14.2 9.26 14.47 8.92C14.74 9.45 15.02 10.03 15.3 10.67C15.43 10.96 15.54 11.25 15.62 11.55C15.7 11.83 15.77 12.11 15.81 12.4L17.73 12.4C17.68 11.97 17.59 11.55 17.48 11.14C17.37 10.72 17.22 10.31 17.04 9.9Z" fill="currentColor" fill-rule="evenodd" fill-opacity="0.9" transform="translate(3.1 0.8)"/><path d="M0.05 9.05C0.02 8.96 0 8.87 0 8.76L0 0.84C0 0.73 0.02 0.64 0.05 0.55C0.07 0.5 0.09 0.45 0.12 0.41C0.15 0.36 0.19 0.31 0.22 0.27C0.28 0.21 0.35 0.15 0.43 0.11C0.51 0.07 0.59 0.04 0.67 0.02C0.73 0.01 0.79 0 0.85 0C0.9 0 0.95 0 1 0.01C1.1 0.03 1.19 0.07 1.28 0.12L7.99 4.08C8.07 4.13 8.15 4.2 8.21 4.27C8.24 4.31 8.27 4.35 8.3 4.4C8.33 4.45 8.35 4.5 8.36 4.55C8.39 4.63 8.4 4.71 8.4 4.8C8.4 4.89 8.39 4.97 8.36 5.05C8.35 5.1 8.33 5.15 8.3 5.2C8.27 5.25 8.24 5.29 8.21 5.33C8.15 5.4 8.07 5.47 7.99 5.52L1.28 9.48C1.19 9.53 1.1 9.57 1 9.59C0.95 9.6 0.9 9.6 0.85 9.6C0.79 9.6 0.73 9.59 0.67 9.58C0.59 9.56 0.51 9.53 0.43 9.49C0.35 9.45 0.28 9.39 0.22 9.33C0.19 9.29 0.15 9.24 0.12 9.19C0.09 9.15 0.07 9.1 0.05 9.05Z" fill="currentColor" fill-rule="evenodd" fill-opacity="0.9" transform="translate(14.4 13.2)"/></symbol>
+<symbol id="hm-工具栏-ic-ide-layout" viewBox="0 0 24 24"><path d="M17 0C18.66 0 20 1.34 20 3L20 17C20 18.66 18.66 20 17 20L3 20C1.34 20 0 18.66 0 17L0 3C0 1.34 1.34 0 3 0L17 0ZM17 1.8C17.66 1.8 18.2 2.34 18.2 3L18.2 6L7.61 6L7.61 6L5.81 6L5.81 6L1.8 6L1.8 3C1.8 2.34 2.34 1.8 3 1.8L17 1.8ZM1.8 7.8L1.8 17C1.8 17.66 2.34 18.2 3 18.2L5.81 18.2L5.81 7.8L1.8 7.8ZM7.61 18.2L17 18.2C17.66 18.2 18.2 17.66 18.2 17L18.2 7.8L7.61 7.8L7.61 18.2Z" fill="currentColor" fill-rule="evenodd" fill-opacity="0.9" transform="translate(2 2)"/></symbol>
 <symbol id="hm-工具栏-ic-ide-log" viewBox="0 0 24 24"><path d="M10.94 0.34C10.73 0.11 10.48 0 10.18 0C9.89 0 9.64 0.11 9.43 0.34L2.15 7.61C2.15 7.61 2.09 7.67 1.96 7.8L1.87 7.92L3.35 9.41C3.46 9.32 3.57 9.22 3.67 9.12L10.94 1.85C11.15 1.62 11.25 1.37 11.25 1.08C11.25 0.79 11.15 0.55 10.94 0.34ZM0.04 10.8C-0.01 10.88 -0.01 10.96 0.02 11.05C0.05 11.14 0.11 11.2 0.2 11.23C0.29 11.26 0.37 11.26 0.45 11.21L2.22 10.2C2.35 10.15 2.47 10.08 2.56 9.99L2.78 9.84L1.41 8.5C1.22 8.77 1.1 8.95 1.05 9.03L0.04 10.8Z" fill="currentColor" fill-opacity="0.9" transform="translate(11.75 7.37)"/><path d="M5.29 1.18L5.29 0.88C5.29 0.4 5.69 0 6.18 0C6.66 0 7.06 0.4 7.06 0.88L7.06 1.18L12.94 1.18L12.94 0.88C12.94 0.4 13.34 0 13.82 0C14.31 0 14.71 0.4 14.71 0.88L14.71 1.18L16.47 1.18C18.04 1.18 19.37 2.2 19.83 3.62L18.24 5.22L18.24 4.71C18.24 3.73 17.45 2.94 16.47 2.94L14.71 2.94L14.71 3.24C14.71 3.72 14.31 4.12 13.82 4.12C13.34 4.12 12.94 3.72 12.94 3.24L12.94 2.94L7.06 2.94L7.06 3.24C7.06 3.72 6.66 4.12 6.18 4.12C5.69 4.12 5.29 3.72 5.29 3.24L5.29 2.94L3.53 2.94C2.55 2.94 1.76 3.73 1.76 4.71L1.76 16.47C1.76 17.44 2.55 18.23 3.53 18.23L16.47 18.23C17.45 18.23 18.24 17.44 18.24 16.47L18.24 10.88L20 9.11L20 16.47C20 18.42 18.42 20 16.47 20L3.53 20C1.58 20 0 18.42 0 16.47L0 4.71C0 2.76 1.58 1.18 3.53 1.18L5.29 1.18Z" fill="currentColor" fill-rule="evenodd" fill-opacity="0.9" transform="translate(2 2)"/><path d="M11 0.75C11 0.34 10.66 0 10.25 0L0.75 0C0.34 0 0 0.34 0 0.75C0 1.16 0.34 1.5 0.75 1.5L10.25 1.5C10.66 1.5 11 1.16 11 0.75ZM3.5 6.25C3.5 5.84 3.16 5.5 2.75 5.5L0.75 5.5C0.34 5.5 0 5.84 0 6.25C0 6.66 0.34 7 0.75 7L2.75 7C3.16 7 3.5 6.66 3.5 6.25Z" fill="currentColor" fill-rule="evenodd" fill-opacity="0.9" transform="translate(6.5 9)"/></symbol>
 <symbol id="hm-工具栏-ic-ide-play" viewBox="0 0 24 24"><path d="M16.71 7.83L6.13 0.68C5.77 0.44 5.39 0.26 4.99 0.15C4.69 0.06 4.39 0.01 4.07 0C3.93 0 3.8 0 3.66 0.01C3.45 0.02 3.25 0.06 3.04 0.1C2.89 0.14 2.75 0.18 2.61 0.23C2.43 0.29 2.26 0.37 2.09 0.46C1.92 0.55 1.75 0.65 1.6 0.77C1.48 0.85 1.37 0.95 1.26 1.05C1.1 1.19 0.96 1.35 0.83 1.51C0.74 1.62 0.67 1.73 0.59 1.84C0.42 2.11 0.29 2.39 0.19 2.68C0.06 3.07 0 3.49 0 3.92L0 16.08C0 16.5 0.06 16.91 0.19 17.29C0.28 17.58 0.41 17.86 0.57 18.13C0.74 18.39 0.93 18.63 1.14 18.85C1.4 19.1 1.69 19.32 2.03 19.51C2.36 19.69 2.7 19.82 3.06 19.9C3.35 19.97 3.66 20 3.97 20C4.28 20 4.59 19.96 4.88 19.88C5.28 19.78 5.65 19.62 6.01 19.4L16.62 12.75C16.86 12.6 17.08 12.42 17.26 12.21C17.41 12.05 17.53 11.87 17.64 11.67C17.75 11.47 17.83 11.27 17.89 11.06C17.96 10.82 18 10.57 18 10.31C18 10.05 17.98 9.8 17.92 9.56C17.87 9.35 17.79 9.14 17.69 8.94C17.59 8.74 17.47 8.56 17.33 8.39C17.15 8.17 16.94 7.99 16.71 7.83ZM4.38 2.01C4.61 2.07 4.82 2.16 5.03 2.3L15.61 9.45C15.7 9.51 15.78 9.59 15.85 9.68C15.88 9.72 15.91 9.77 15.93 9.82C15.96 9.88 15.98 9.93 16 9.99C16.03 10.09 16.04 10.18 16.04 10.28C16.04 10.38 16.02 10.47 15.99 10.56C15.97 10.62 15.95 10.68 15.92 10.73C15.89 10.78 15.86 10.83 15.83 10.87C15.76 10.96 15.68 11.03 15.58 11.09L4.97 17.74C4.77 17.86 4.55 17.95 4.33 18C4.21 18.03 4.08 18.04 3.95 18.04C3.81 18.04 3.67 18.03 3.54 18C3.34 17.96 3.16 17.89 2.98 17.79C2.8 17.69 2.64 17.57 2.5 17.43C2.4 17.33 2.32 17.22 2.25 17.1C2.18 16.99 2.12 16.88 2.08 16.76C2 16.54 1.96 16.32 1.96 16.08L1.96 3.92C1.96 3.68 2 3.44 2.08 3.23C2.13 3.11 2.19 2.99 2.26 2.88C2.33 2.76 2.42 2.65 2.51 2.56C2.66 2.41 2.82 2.29 3.01 2.19C3.19 2.09 3.39 2.03 3.58 1.99C3.72 1.96 3.86 1.95 4 1.96C4.13 1.96 4.26 1.98 4.38 2.01Z" fill="currentColor" fill-rule="evenodd" fill-opacity="0.9" transform="translate(3.5 2)"/></symbol>
 <symbol id="hm-工具栏-ic-ide-unit-test" viewBox="0 0 24 24"><path d="M0.13 4.87C0.09 4.94 0.06 5.02 0.03 5.1C0.01 5.18 0 5.26 0 5.34L0 12.05C0 12.67 0.07 13.26 0.21 13.84L0.21 13.84C0.45 14.86 0.9 15.82 1.56 16.74C2.36 17.85 3.46 18.86 4.84 19.77C5.82 20.4 6.88 20.96 8.04 21.43C8.41 21.58 8.76 21.71 9.1 21.83C9.28 21.89 9.42 21.93 9.52 21.96C9.61 21.99 9.69 22 9.78 22C9.86 22 9.95 21.99 10.03 21.96C10.14 21.93 10.28 21.89 10.45 21.83C10.57 21.79 10.68 21.75 10.8 21.71L10.8 19.74C10.48 19.87 10.17 19.99 9.86 20.09C9.85 20.1 9.81 20.1 9.77 20.09C9.74 20.09 9.7 20.09 9.69 20.09C9.38 19.99 9.07 19.87 8.74 19.73C7.68 19.3 6.72 18.8 5.85 18.23C4.65 17.45 3.72 16.59 3.04 15.66C2.5 14.91 2.14 14.11 1.96 13.28L1.96 13.28C1.88 12.88 1.83 12.47 1.83 12.05L1.83 5.9L9.64 1.87C9.69 1.84 9.74 1.83 9.78 1.83C9.83 1.83 9.88 1.84 9.92 1.87L17.74 5.9L17.74 11.99L19.57 11.99L19.57 5.34C19.57 5.26 19.56 5.18 19.54 5.1C19.51 5.02 19.48 4.94 19.44 4.87C19.39 4.79 19.34 4.73 19.28 4.67C19.22 4.62 19.15 4.57 19.07 4.53L10.77 0.24C10.61 0.16 10.45 0.1 10.29 0.06C10.13 0.02 9.96 0 9.78 0C9.61 0 9.44 0.02 9.28 0.06C9.12 0.1 8.96 0.16 8.8 0.24L0.5 4.53C0.42 4.57 0.35 4.62 0.29 4.67C0.23 4.73 0.18 4.79 0.13 4.87Z" fill="currentColor" fill-rule="evenodd" fill-opacity="0.9" transform="translate(2.4 1.21)"/><path d="M0.05 9.05C0.02 8.96 0 8.87 0 8.76L0 0.84C0 0.73 0.02 0.64 0.05 0.55C0.07 0.5 0.09 0.45 0.12 0.41C0.15 0.36 0.19 0.31 0.22 0.27C0.28 0.21 0.35 0.15 0.43 0.11C0.51 0.07 0.59 0.04 0.67 0.02C0.73 0.01 0.79 0 0.85 0C0.9 0 0.95 0 1 0.01C1.1 0.03 1.19 0.07 1.28 0.12L7.99 4.08C8.07 4.13 8.15 4.2 8.21 4.27C8.24 4.31 8.27 4.35 8.3 4.4C8.33 4.45 8.35 4.5 8.36 4.55C8.39 4.63 8.4 4.71 8.4 4.8C8.4 4.89 8.39 4.97 8.36 5.05C8.35 5.1 8.33 5.15 8.3 5.2C8.27 5.25 8.24 5.29 8.21 5.33C8.15 5.4 8.07 5.47 7.99 5.52L1.28 9.48C1.19 9.53 1.1 9.57 1 9.59C0.95 9.6 0.9 9.6 0.85 9.6C0.79 9.6 0.73 9.59 0.67 9.58C0.59 9.56 0.51 9.53 0.43 9.49C0.35 9.45 0.28 9.39 0.22 9.33C0.19 9.29 0.15 9.24 0.12 9.19C0.09 9.15 0.07 9.1 0.05 9.05Z" fill="currentColor" fill-rule="evenodd" fill-opacity="0.9" transform="translate(14.4 13.2)"/></symbol>
@@ -12215,7 +12443,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
           </button>
         </div>
 
-        <!-- 40px NewUI 矩形页签栏（DevEco Code + 打开的文件；轻量对话态隐去省空间） -->
+        <!-- 可关闭卡片式页签栏（右侧含分屏与多 Tab 更多按钮） -->
         <div class="ct-tabs-bar">
           <div class="ct-tabs-list" role="tablist" aria-label="已打开视图">
             <div class="de-tab ct-tab" data-file-tab="__chat__" data-selected="true">
@@ -12223,56 +12451,75 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
                 <svg class="de-svg-icon" aria-hidden="true"><use href="#nu-general-tool-windows-aiassistanttoolwindow"/></svg>
                 <span>DevEco Code</span>
               </button>
+              <button type="button" class="ct-tab__close" aria-label="关闭 DevEco Code" title="关闭页签">×</button>
             </div>
             <div class="de-tab ct-tab" data-file-tab="__preview__" data-selected="false">
               <button type="button" role="tab" class="de-tab__main" aria-selected="false">
                 <svg class="de-svg-icon" aria-hidden="true"><use href="#hm-工具栏-inspector"/></svg>
                 <span>预览与真机</span>
               </button>
+              <button type="button" class="ct-tab__close" aria-label="关闭 预览与真机" title="关闭页签">×</button>
             </div>
             <div class="de-tab ct-tab" data-file-tab="__perf__" data-selected="false">
               <button type="button" role="tab" class="de-tab__main" aria-selected="false">
                 <svg class="de-svg-icon" aria-hidden="true"><use href="#nu-toolwindow-profiler"/></svg>
                 <span>性能分析</span>
               </button>
+              <button type="button" class="ct-tab__close" aria-label="关闭 性能分析" title="关闭页签">×</button>
             </div>
             <div class="de-tab ct-tab" data-file-tab="__verify__" data-selected="false">
               <button type="button" role="tab" class="de-tab__main" aria-selected="false">
                 <svg class="de-svg-icon" aria-hidden="true"><use href="#hm-工具栏-ic-ide-unit-test"/></svg>
                 <span>验证与上架</span>
               </button>
+              <button type="button" class="ct-tab__close" aria-label="关闭 验证与上架" title="关闭页签">×</button>
             </div>
             <div class="de-tab ct-tab" data-file-tab="CartFooter.ets">
               <button type="button" role="tab" class="de-tab__main" aria-selected="false">
                 <svg class="de-svg-icon" aria-hidden="true"><use href="#hm-文件类型-树结构-arkts"/></svg>
                 <span>CartFooter.ets</span>
               </button>
+              <button type="button" class="ct-tab__close" aria-label="关闭 CartFooter.ets" title="关闭页签">×</button>
             </div>
             <div class="de-tab ct-tab" data-file-tab="build-profile.json5">
               <button type="button" role="tab" class="de-tab__main" aria-selected="false">
                 <svg class="de-svg-icon" aria-hidden="true"><use href="#nu-filetypes-json"/></svg>
                 <span>build-profile.json5</span>
               </button>
+              <button type="button" class="ct-tab__close" aria-label="关闭 build-profile.json5" title="关闭页签">×</button>
             </div>
             <div class="de-tab ct-tab" data-file-tab="CartModel.ets">
               <button type="button" role="tab" class="de-tab__main" aria-selected="false">
                 <svg class="de-svg-icon" aria-hidden="true"><use href="#hm-文件类型-树结构-arkts"/></svg>
                 <span>CartModel.ets</span>
               </button>
+              <button type="button" class="ct-tab__close" aria-label="关闭 CartModel.ets" title="关闭页签">×</button>
             </div>
             <div class="de-tab ct-tab" data-file-tab="module.json5">
               <button type="button" role="tab" class="de-tab__main" aria-selected="false">
                 <svg class="de-svg-icon" aria-hidden="true"><use href="#nu-filetypes-json"/></svg>
                 <span>module.json5</span>
               </button>
+              <button type="button" class="ct-tab__close" aria-label="关闭 module.json5" title="关闭页签">×</button>
             </div>
             <div class="de-tab ct-tab" data-file-tab="audio_render.cpp">
               <button type="button" role="tab" class="de-tab__main" aria-selected="false">
                 <span class="de-tree__badge" data-ext="cpp">C</span>
                 <span>audio_render.cpp</span>
               </button>
+              <button type="button" class="ct-tab__close" aria-label="关闭 audio_render.cpp" title="关闭页签">×</button>
             </div>
           </div>
+          <div class="ct-tabs-actions">
+            <button type="button" class="de-icon-button de-icon-button--s ct-tabs-action-btn" id="btn-tabs-split" aria-pressed="false" title="分屏对比视图" aria-label="分屏对比">
+              <svg class="de-svg-icon" aria-hidden="true"><use href="#hm-工具栏-ic-ide-layout"/></svg>
+            </button>
+            <button type="button" class="ct-tabs-more-btn" id="btn-tabs-more" aria-haspopup="menu" aria-expanded="false" title="更多页签" aria-label="更多页签">
+              <svg class="de-svg-icon" aria-hidden="true"><use href="#hm-ic-ide-more"/></svg>
+              <span class="ct-tabs-more-count" id="ct-tabs-more-count">9</span>
+            </button>
+          </div>
+          <div class="ct-tabs-more-menu" id="ct-tabs-more-menu" hidden role="menu" aria-label="已打开与已关闭页签"></div>
         </div>
 
         <!-- 中央 DevEco Code 主对话画布（与代码编辑器同层切换，默认在轻量 Code 态展示） -->
@@ -12333,6 +12580,22 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
           </div>
         </div>
         <div class="ct-right-body" id="right-pane-body"></div>
+      </aside>
+
+      <!-- 可切换分屏对比面板 -->
+      <aside class="ct-split-pane" id="ct-split-pane" hidden aria-label="分屏对比视图">
+        <div class="ct-split-pane__head">
+          <select class="ct-split-pane__sel" id="ct-split-select" aria-label="选择分屏对比文件">
+            <option value="CartFooter.ets">CartFooter.ets（分屏源码）</option>
+            <option value="CartModel.ets">CartModel.ets（状态模型）</option>
+            <option value="build-profile.json5">build-profile.json5（版本锁）</option>
+            <option value="diff">Diff 变更（+24 / -8）</option>
+          </select>
+          <button type="button" class="de-icon-button de-icon-button--s" id="btn-split-close" title="关闭分屏" aria-label="关闭分屏">
+            <svg class="de-svg-icon" aria-hidden="true"><use href="#hm-ic-ide-project-close"/></svg>
+          </button>
+        </div>
+        <div class="ct-split-pane__body" id="ct-split-body"></div>
       </aside>
 
       <!-- 360px 临时叠加插件抽屉（不占常驻轨道、关闭即复原焦点） -->
@@ -14304,12 +14567,18 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
   function syncFileTabs() {
     var toolTabs = { preview: '__preview__', perf: '__perf__', verify: '__verify__' };
     var activeTabKey = (state.activeCenter === 'chat') ? '__chat__' : (toolTabs[state.activeCenter] || state.activeFile);
+    var openCount = 0;
     document.querySelectorAll('[data-file-tab]').forEach(function (t) {
-      var on = t.getAttribute('data-file-tab') === activeTabKey;
+      var k = t.getAttribute('data-file-tab');
+      if (k === activeTabKey && t.hidden) t.hidden = false;
+      var on = k === activeTabKey;
+      if (!t.hidden) openCount++;
       t.setAttribute('data-selected', on ? 'true' : 'false');
       var b = t.querySelector('[role="tab"]');
       if (b) b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
+    var cntEl = document.getElementById('ct-tabs-more-count');
+    if (cntEl) cntEl.textContent = String(openCount);
     document.querySelectorAll('[data-open-file]').forEach(function (r) {
       r.setAttribute('data-selected', (state.activeCenter === 'code' && r.getAttribute('data-open-file') === state.activeFile) ? 'true' : 'false');
     });
@@ -15636,29 +15905,234 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
   winHamburger.addEventListener('click', function () { winMenuPop.hidden = !winMenuPop.hidden; });
   document.getElementById('btn-close-win-menu').addEventListener('click', function () { winMenuPop.hidden = true; });
 
-  document.querySelectorAll('[data-file-tab]').forEach(function (t) {
-    t.addEventListener('click', function () {
-      var key = t.getAttribute('data-file-tab');
-      if (key === '__chat__') {
-        state.activeCenter = 'chat';
-        state.chatSubView = 'chat';
-        if (state.activeRight === 'chat') {
-          state.activeRight = 'none';
-          renderRight();
-        }
-        syncCenterView();
-        renderDockFeed();
-      } else if (key === '__preview__' || key === '__perf__' || key === '__verify__') {
-        state.activeRight = key.slice(2, -2);
-        state.activeCenter = state.activeRight;
+  function activateTabKey(key) {
+    var tabEl = document.querySelector('[data-file-tab="' + key + '"]');
+    if (tabEl) {
+      tabEl.hidden = false;
+      if (tabEl.scrollIntoView) tabEl.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
+    if (key === '__chat__') {
+      state.activeCenter = 'chat';
+      state.chatSubView = 'chat';
+      if (state.activeRight === 'chat') {
+        state.activeRight = 'none';
         renderRight();
-      } else {
-        state.activeFile = key;
-        state.activeCenter = 'code';
-        state.editorFloat = null;
-        syncCenterView();
-        renderEditor();
       }
+      syncCenterView();
+      renderDockFeed();
+    } else if (key === '__preview__' || key === '__perf__' || key === '__verify__') {
+      state.activeRight = key.slice(2, -2);
+      state.activeCenter = state.activeRight;
+      renderRight();
+    } else {
+      state.activeFile = key;
+      state.activeCenter = 'code';
+      state.editorFloat = null;
+      syncCenterView();
+      renderEditor();
+    }
+  }
+
+  function closeTabEl(tabEl) {
+    if (!tabEl) return;
+    var key = tabEl.getAttribute('data-file-tab');
+    var wasActive = tabEl.getAttribute('data-selected') === 'true';
+    var allTabs = Array.prototype.slice.call(document.querySelectorAll('[data-file-tab]'));
+    var visible = allTabs.filter(function (x) { return !x.hidden; });
+    if (visible.length <= 1 && key === '__chat__') {
+      toast('至少保留一个工作台页签');
+      return;
+    }
+    tabEl.hidden = true;
+    var remaining = allTabs.filter(function (x) { return !x.hidden; });
+    if (!remaining.length) {
+      activateTabKey('__chat__');
+      return;
+    }
+    if (wasActive) {
+      var idx = visible.indexOf(tabEl);
+      var next = remaining[Math.max(0, Math.min(idx, remaining.length - 1))];
+      activateTabKey(next.getAttribute('data-file-tab'));
+    } else {
+      syncFileTabs();
+    }
+  }
+
+  var btnTabsSplit = document.getElementById('btn-tabs-split');
+  var ctSplitPane = document.getElementById('ct-split-pane');
+  var ctSplitSelect = document.getElementById('ct-split-select');
+  var ctSplitBody = document.getElementById('ct-split-body');
+  var btnSplitClose = document.getElementById('btn-split-close');
+
+  var SPLIT_SNIPPETS = {
+    'CartFooter.ets': [
+      "import { display } from '@kit.ArkUI';",
+      "import { CartModel } from '../model/CartModel';",
+      "",
+      "@ComponentV2",
+      "export struct CartFooter {",
+      "  @Param readonly model: CartModel = new CartModel();",
+      "  @Local submitting: boolean = false;",
+      "  build() {",
+      "    Row({ space: 12 }) {",
+      "      Text('合计 ¥' + this.model.totalPrice)",
+      "      Button('去结算').expandSafeArea([SafeAreaType.SYSTEM])",
+      "    }",
+      "  }",
+      "}"
+    ],
+    'CartModel.ets': [
+      "@ObservedV2",
+      "export class CartModel {",
+      "  @Trace items: CartItem[] = [];",
+      "  @Trace selectedCount: number = 3;",
+      "  @Trace totalPrice: number = 299;",
+      "  get hasSelection(): boolean {",
+      "    return this.selectedCount > 0;",
+      "  }",
+      "}"
+    ],
+    'build-profile.json5': [
+      "{",
+      '  "app": {',
+      '    "signingConfigs": [],',
+      '    "products": [{',
+      '      "name": "default",',
+      '      "compatibleSdkVersion": "6.0.0(22)",',
+      '      "runtimeOS": "HarmonyOS"',
+      "    }]",
+      "  }",
+      "}"
+    ],
+    'diff': [
+      "--- a/entry/src/main/ets/components/CartFooter.ets",
+      "+++ b/entry/src/main/ets/components/CartFooter.ets",
+      "@@ -24,6 +24,8 @@ export struct CartFooter {",
+      "     Button('去结算')",
+      "-      .padding({ bottom: 4 })",
+      "+      .padding({ bottom: 16 })",
+      "+      .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])",
+      "   }"
+    ]
+  };
+
+  function renderSplitPane(kind) {
+    if (!ctSplitBody) return;
+    var lines = SPLIT_SNIPPETS[kind] || SPLIT_SNIPPETS['CartFooter.ets'];
+    ctSplitBody.innerHTML = lines.map(function (ln, idx) {
+      var cls = 'ct-split-pane__line';
+      if (kind === 'diff' && ln.charAt(0) === '+' && ln.indexOf('+++') !== 0) cls += ' ct-split-pane__diff-add';
+      else if (kind === 'diff' && ln.charAt(0) === '-' && ln.indexOf('---') !== 0) cls += ' ct-split-pane__diff-del';
+      return '<div class="' + cls + '"><span class="ct-split-pane__ln">' + (idx + 1) + '</span><span>' + ln.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span></div>';
+    }).join('');
+  }
+
+  function setSplitOpen(open) {
+    if (!ctSplitPane || !btnTabsSplit) return;
+    ctSplitPane.hidden = !open;
+    btnTabsSplit.setAttribute('aria-pressed', open ? 'true' : 'false');
+    if (open) renderSplitPane(ctSplitSelect ? ctSplitSelect.value : 'CartFooter.ets');
+  }
+
+  if (btnTabsSplit) btnTabsSplit.addEventListener('click', function () {
+    setSplitOpen(ctSplitPane ? ctSplitPane.hidden : false);
+  });
+  if (btnSplitClose) btnSplitClose.addEventListener('click', function () { setSplitOpen(false); });
+  if (ctSplitSelect) ctSplitSelect.addEventListener('change', function () { renderSplitPane(ctSplitSelect.value); });
+
+  var btnTabsMore = document.getElementById('btn-tabs-more');
+  var ctTabsMoreMenu = document.getElementById('ct-tabs-more-menu');
+
+  function renderTabsMoreMenu() {
+    if (!ctTabsMoreMenu) return;
+    var allTabs = Array.prototype.slice.call(document.querySelectorAll('[data-file-tab]'));
+    var opened = allTabs.filter(function (t) { return !t.hidden; });
+    var closed = allTabs.filter(function (t) { return t.hidden; });
+    var html = '<div class="ct-tabs-menu-label">已打开 (' + opened.length + ')</div>';
+    opened.forEach(function (t) {
+      var k = t.getAttribute('data-file-tab');
+      var lbl = (t.querySelector('.de-tab__main span:last-child') || t).textContent.trim();
+      var act = t.getAttribute('data-selected') === 'true';
+      html += '<div class="ct-tabs-menu-item" data-active="' + (act ? 'true' : 'false') + '" data-menu-tab="' + k + '" role="menuitem">' +
+        '<span class="ct-tabs-menu-item__main">' + (act ? '● ' : '') + lbl + '</span>' +
+        '<button type="button" class="ct-tabs-menu-item__x" data-menu-close="' + k + '" aria-label="关闭">×</button>' +
+      '</div>';
+    });
+    if (closed.length) {
+      html += '<div class="ct-tabs-menu-sep"></div><div class="ct-tabs-menu-label">已关闭 (' + closed.length + ')</div>';
+      closed.forEach(function (t) {
+        var k = t.getAttribute('data-file-tab');
+        var lbl = (t.querySelector('.de-tab__main span:last-child') || t).textContent.trim();
+        html += '<button type="button" class="ct-tabs-menu-item" data-menu-tab="' + k + '" role="menuitem"><span class="ct-tabs-menu-item__main">+ ' + lbl + '</span></button>';
+      });
+    }
+    html += '<div class="ct-tabs-menu-sep"></div>' +
+      '<button type="button" class="ct-tabs-menu-item" data-menu-action="close-others" role="menuitem"><span class="ct-tabs-menu-item__main">关闭其他页签</span></button>' +
+      '<button type="button" class="ct-tabs-menu-item" data-menu-action="restore-all" role="menuitem"><span class="ct-tabs-menu-item__main">恢复全部页签</span></button>';
+    ctTabsMoreMenu.innerHTML = html;
+  }
+
+  function closeTabsMoreMenu() {
+    if (!ctTabsMoreMenu || !btnTabsMore) return;
+    ctTabsMoreMenu.hidden = true;
+    btnTabsMore.setAttribute('aria-expanded', 'false');
+  }
+
+  if (btnTabsMore && ctTabsMoreMenu) {
+    btnTabsMore.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var nextOpen = ctTabsMoreMenu.hidden;
+      if (nextOpen) renderTabsMoreMenu();
+      ctTabsMoreMenu.hidden = !nextOpen;
+      btnTabsMore.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+    });
+    ctTabsMoreMenu.addEventListener('click', function (e) {
+      var xBtn = e.target.closest('[data-menu-close]');
+      if (xBtn) {
+        e.stopPropagation();
+        closeTabEl(document.querySelector('[data-file-tab="' + xBtn.getAttribute('data-menu-close') + '"]'));
+        renderTabsMoreMenu();
+        return;
+      }
+      var actBtn = e.target.closest('[data-menu-action]');
+      if (actBtn) {
+        var act = actBtn.getAttribute('data-menu-action');
+        if (act === 'close-others') {
+          document.querySelectorAll('[data-file-tab]').forEach(function (t) {
+            if (t.getAttribute('data-selected') !== 'true') t.hidden = true;
+          });
+          syncFileTabs();
+        } else if (act === 'restore-all') {
+          document.querySelectorAll('[data-file-tab]').forEach(function (t) { t.hidden = false; });
+          syncFileTabs();
+        }
+        renderTabsMoreMenu();
+        return;
+      }
+      var item = e.target.closest('[data-menu-tab]');
+      if (item) {
+        activateTabKey(item.getAttribute('data-menu-tab'));
+        closeTabsMoreMenu();
+      }
+    });
+    document.addEventListener('click', function (e) {
+      if (!ctTabsMoreMenu.hidden && !e.target.closest('#ct-tabs-more-menu') && !e.target.closest('#btn-tabs-more')) {
+        closeTabsMoreMenu();
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !ctTabsMoreMenu.hidden) closeTabsMoreMenu();
+    });
+  }
+
+  document.querySelectorAll('[data-file-tab]').forEach(function (t) {
+    t.addEventListener('click', function (e) {
+      if (e.target.closest('.ct-tab__close')) {
+        e.stopPropagation();
+        closeTabEl(t);
+        return;
+      }
+      activateTabKey(t.getAttribute('data-file-tab'));
     });
   });
   document.querySelectorAll('[data-open-file]').forEach(function (r) {

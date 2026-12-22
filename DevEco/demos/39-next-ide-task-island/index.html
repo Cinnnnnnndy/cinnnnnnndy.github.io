@@ -8570,23 +8570,97 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
 #ide-root .nx-ide-full__topbar .de-icon-button:hover {
   background: var(--surface-hover);
 }
+#ide-root .nx-ide-full__topbar-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+#ide-root .nx-ide-run-capsule {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 30px;
+  padding: 2px 4px;
+  border-radius: 9px;
+  background: var(--nx-s3, var(--surface-field));
+  border: 0;
+}
+#ide-root .nx-ide-run-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#ide-root .nx-ide-run-pill:hover {
+  background: var(--surface-hover);
+}
+#ide-root .nx-ide-run-pill .de-svg-icon {
+  width: 13px;
+  height: 13px;
+  flex: none;
+}
+#ide-root .nx-ide-run-pill .nx-ide-chev {
+  width: 11px;
+  height: 11px;
+  color: var(--text-tertiary);
+}
+#ide-root .nx-ide-run-sep {
+  width: 1px;
+  height: 14px;
+  background: var(--nx-line, var(--line));
+  margin: 0 2px;
+  flex: none;
+}
+#ide-root .nx-ide-run-capsule .de-icon-button {
+  width: 24px;
+  height: 24px;
+  background: transparent;
+}
+#ide-root .nx-ide-run-capsule .de-icon-button:hover {
+  background: var(--surface-hover);
+}
 #ide-root .nx-ide-full__main {
   gap: 8px;
   overflow: hidden;
   background: transparent;
 }
-#ide-root .nx-ide-full__stripe {
-  width: 44px;
-  flex-basis: 44px;
+#ide-root .nx-ide-full__work-island {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: row;
   border: 0;
   border-radius: 12px;
+  overflow: hidden;
+  background: var(--nx-island-solid, var(--surface-editor));
+}
+#ide-root .nx-ide-full__stripe {
+  width: 44px;
+  flex: 0 0 44px;
+  border: 0;
+  border-right: 1px solid var(--nx-line, var(--line));
+  border-radius: 0;
   background: var(--nx-s3, var(--surface-sidebar));
 }
 #ide-root .nx-ide-full__tree {
   width: 216px;
   min-width: 184px;
   border: 0;
-  border-radius: 12px;
+  border-right: 1px solid var(--nx-line, var(--line));
+  border-radius: 0;
   background: var(--nx-s3, var(--surface-card));
   overflow: hidden;
 }
@@ -8600,7 +8674,10 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
   background: transparent !important;
 }
 #ide-root .nx-ide-full__editor-col {
-  gap: 8px;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  gap: 0;
   overflow: hidden;
   background: transparent;
 }
@@ -8611,9 +8688,9 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
   display: flex;
   flex-direction: column;
   border: 0;
-  border-radius: 12px;
+  border-radius: 0;
   overflow: hidden;
-  background: var(--nx-island-solid, var(--surface-editor));
+  background: transparent;
 }
 #ide-root .nx-ide-full__editor-card > .nx-pane__bar {
   min-height: 36px;
@@ -8621,6 +8698,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
   padding: 0 16px;
   border-radius: 0;
   background: var(--nx-s3, var(--surface-field)) !important;
+  border-bottom: 1px solid var(--nx-line, var(--line)) !important;
 }
 #ide-root .nx-ide-full__code {
   padding: 14px 16px;
@@ -8631,25 +8709,26 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
 #ide-root .nx-ide-full__drawer {
   height: 160px;
   border: 0;
-  border-radius: 12px;
+  border-top: 1px solid var(--nx-line, var(--line));
+  border-radius: 0;
   overflow: hidden;
   background: var(--nx-s3, var(--surface-card));
 }
 #ide-root .nx-ide-full__drawer > .nx-pane__bar {
-  min-height: 38px;
+  min-height: 36px;
   flex: none;
   padding: 0 12px;
 }
 #ide-root .nx-ide-full__drawer-body {
-  margin: 0 8px 8px;
-  padding: 10px 12px;
+  margin: 0;
+  padding: 10px 14px;
   border: 0;
-  border-radius: 8px;
+  border-radius: 0;
   background: var(--nx-island-solid, var(--surface-editor));
   color: var(--text-secondary);
 }
 #ide-root .nx-ide-full__ai {
-  width: 304px;
+  width: 356px;
   border: 0;
   border-radius: 12px;
   overflow: hidden;
@@ -8658,22 +8737,169 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
 #ide-root .nx-ide-full__ai > .nx-pane__bar {
   min-height: 42px;
   flex: none;
-  padding: 0 14px;
+  padding: 0 12px 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid var(--nx-line, var(--line)) !important;
 }
-#ide-root .nx-ide-full__ai-feed { padding: 12px 14px; }
-#ide-root .nx-ide-full__ai-foot {
-  margin: 0 8px 8px;
-  padding: 10px;
+#ide-root .nx-ide-ai-head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+#ide-root .nx-ide-full__ai-feed { padding: 14px; }
+#ide-root .nx-ide-ai-empty {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 10px 2px;
+}
+#ide-root .nx-ide-ai-empty__title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+#ide-root .nx-ide-ai-empty__sub {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+#ide-root .nx-ide-ai-empty__ctx {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#ide-root .nx-ide-ai-prompts {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+}
+#ide-root .nx-ide-ai-prompt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 11px;
   border: 0;
   border-radius: 10px;
   background: var(--nx-s3, var(--surface-field));
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+  transition: background .12s ease;
 }
-#ide-root .nx-ide-ai-input {
+#ide-root .nx-ide-ai-prompt:hover {
+  background: var(--surface-hover);
+}
+#ide-root .nx-ide-ai-prompt__arrow {
+  color: var(--text-tertiary);
+  font-size: 12px;
+  flex: none;
+}
+#ide-root .nx-ide-full__ai-foot {
+  margin: 0;
+  padding: 8px 10px 10px;
   border: 0;
-  background: var(--nx-island-solid, var(--surface-editor));
+  border-radius: 0;
+  background: transparent;
+}
+#ide-root .nx-ide-composer {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 10px 8px;
+  border-radius: 14px;
+  border: 1px solid var(--nx-line, var(--line));
+  background: var(--nx-s3, var(--surface-field));
   box-shadow: none;
 }
-#ide-root .nx-ide-ai-input:focus { box-shadow: 0 0 0 1px var(--border-focus); }
+#ide-root .nx-ide-composer:focus-within {
+  border-color: var(--border-focus);
+}
+#ide-root .nx-ide-composer .de-composer__ctx {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+#ide-root .nx-ide-composer .nx-ctx-trigger {
+  height: 22px;
+  padding: 0 7px;
+  font-size: 11px;
+  border-radius: 6px;
+}
+#ide-root .nx-ide-composer .de-context-pill {
+  height: 22px;
+  padding: 0 7px;
+  font-size: 11px;
+}
+#ide-root .nx-ide-composer .de-composer__input {
+  width: 100%;
+  min-height: 44px;
+  max-height: 110px;
+  padding: 2px 2px;
+  border: 0;
+  outline: none;
+  resize: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  line-height: 1.5;
+  box-shadow: none;
+}
+#ide-root .nx-ide-composer .de-composer__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 2px 0 0;
+  border: 0;
+  background: transparent;
+}
+#ide-root .nx-ide-composer .de-composer__bar-left {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+#ide-root .nx-ide-composer .de-select--ghost {
+  height: 24px;
+  padding: 0 2px;
+  border-radius: 6px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+#ide-root .nx-ide-composer .de-select--ghost select {
+  width: auto;
+  font-size: 11px;
+  color: var(--text-secondary);
+  background: transparent;
+  border: 0;
+  padding: 0 18px 0 4px;
+}
+#ide-root .nx-ide-composer .de-select--ghost::after {
+  right: 4px;
+}
+#ide-root .nx-ide-composer .nx-ide-send-btn {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 8px;
+  flex: none;
+}
 #ide-root .nx-ide-side-panel { padding: 6px 8px 8px; }
 #ide-root .nx-ide-full__tree-item {
   height: 30px;
@@ -8720,7 +8946,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
 }
 @media (max-width: 1100px) {
   #ide-root .nx-ide-full__tree { width: 200px; }
-  #ide-root .nx-ide-full__ai { width: 280px; }
+  #ide-root .nx-ide-full__ai { width: 300px; }
 }
 @media (max-width: 780px) {
   #ide-root .nx-ide-full__tree { width: 176px; min-width: 156px; }
@@ -11602,15 +11828,31 @@ I  Ability: foldStatus expanded</pre>
         <span class="nx-ide-full__proj-pill">Healthy_life <small>feat/cart-checkout</small></span>
         <span class="nx-ide-sync-pill" id="ide-sync-badge" hidden><span class="nx-ide-sync-dot"></span><span>已同步 · 副屏 IDE</span></span>
       </div>
+      <div class="nx-ide-full__topbar-center">
+        <div class="nx-ide-run-capsule" role="toolbar" aria-label="构建运行与设备控制">
+          <button type="button" class="de-icon-button de-icon-button--s" id="btn-ide-build" title="构建与同步 (Hvigor)" aria-label="构建与同步"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-build"/></svg></button>
+          <span class="nx-ide-run-sep" aria-hidden="true"></span>
+          <button type="button" class="nx-ide-run-pill" id="btn-ide-module" title="切换运行模块"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-nodes-module"/></svg><span id="ide-module-label">entry</span></button>
+          <button type="button" class="nx-ide-run-pill" id="btn-ide-device" title="切换目标运行设备"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-设备运行"/></svg><span id="ide-device-label">Mate X6</span><svg class="de-svg-icon nx-ide-chev" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-arrow"/></svg></button>
+          <span class="nx-ide-run-sep" aria-hidden="true"></span>
+          <button type="button" class="de-icon-button de-icon-button--s" id="btn-ide-run" title="运行到设备" aria-label="运行到设备"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-play"/></svg></button>
+          <button type="button" class="de-icon-button de-icon-button--s" id="btn-ide-debug" title="断点调试" aria-label="断点调试"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-debug"/></svg></button>
+          <button type="button" class="de-icon-button de-icon-button--s" id="btn-ide-hotreload" title="Apply Changes 热重载" aria-label="热重载"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-hotreload"/></svg></button>
+        </div>
+      </div>
       <div class="nx-ide-full__topbar-right">
-        <button type="button" class="de-button de-button--secondary de-button--s" id="btn-ide-device-box"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-externallink"/></svg><span>跳出 Device Box</span></button>
-        <button type="button" class="de-button de-button--secondary de-button--s" id="btn-ide-drawer-toggle">底栏工具</button>
-        <button type="button" class="de-button de-button--secondary de-button--s" id="btn-ide-popout">独立窗口弹出 ↗</button>
+        <button type="button" class="de-icon-button de-icon-button--s" id="btn-ide-search" title="全局搜索 (Search Everywhere)" aria-label="全局搜索"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-search"/></svg></button>
+        <button type="button" class="de-icon-button de-icon-button--s" id="btn-ide-device-box" title="跳出 Device Box" aria-label="跳出 Device Box"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-externallink"/></svg></button>
+        <button type="button" class="de-icon-button de-icon-button--s" id="btn-ide-drawer-toggle" aria-pressed="true" title="底栏工具：终端 / Problems / 构建日志" aria-label="底栏工具"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-调优-ic-ide-layout-down"/></svg></button>
+        <button type="button" class="de-icon-button de-icon-button--s" id="btn-ide-popout" title="独立窗口弹出" aria-label="独立窗口弹出"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-arrow-up-left-and-arrow-down-right"/></svg></button>
+        <button type="button" class="de-icon-button de-icon-button--s" id="btn-ide-theme" title="切换深浅主题" aria-label="切换深浅主题"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-theme"/></svg></button>
+        <button type="button" class="de-icon-button de-icon-button--s" id="btn-ide-settings" title="工作台设置" aria-label="工作台设置"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-settings"/></svg></button>
         <button type="button" class="de-icon-button de-icon-button--s" id="btn-ide-ai-toggle" aria-pressed="true" title="折叠 / 展开右侧 AI 侧栏" aria-label="切换 AI 侧栏"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-调优-ic-ide-layout-right"/></svg></button>
       </div>
     </header>
     <div class="nx-ide-full__main">
-      <nav class="de-stripe nx-ide-full__stripe" aria-label="IDE 左侧工程功能栏">
+      <div class="nx-ide-full__work-island">
+        <nav class="de-stripe nx-ide-full__stripe" aria-label="IDE 左侧工程功能栏">
         <div class="de-stripe__group">
           <button type="button" class="de-icon-button de-icon-button--m" data-ide-ltool="project" aria-pressed="true" title="工程目录 Project" aria-label="工程目录"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-folder"/></svg></button>
           <button type="button" class="de-icon-button de-icon-button--m" data-ide-ltool="search" aria-pressed="false" title="全局搜索 Search" aria-label="全局搜索"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-search"/></svg></button>
@@ -11660,8 +11902,8 @@ I  Ability: foldStatus expanded</pre>
           <div class="nx-ide-side-row"><strong>ArkTS LSP 服务</strong><span class="nx-ide-side-row__sub">API 22 索引就绪</span></div>
           <button type="button" class="nx-ide-side-row" data-ide-jump="CartFooter.ets" data-ide-line="28"><strong>TODO · 补齐三折测试</strong><span class="nx-ide-side-row__sub">CartFooter.ets:28</span></button>
         </div>
-      </aside>
-      <div class="nx-ide-full__editor-col">
+        </aside>
+        <div class="nx-ide-full__editor-col">
         <div class="nx-ide-full__editor-card">
           <div class="nx-pane__bar">
             <span id="ide-full-crumb" style="font-size:12px;color:var(--text-secondary)">Healthy_life › entry › CartFooter.ets</span>
@@ -11681,16 +11923,37 @@ I  Ability: foldStatus expanded</pre>
 &gt; Task :entry:default@CompileArkTS 1.8s
 cindy@deveco Healthy_life % </pre>
         </div>
+        </div>
       </div>
       <aside class="nx-ide-full__ai" id="ide-ai-sidebar" aria-label="IDE 态共享 AI 侧栏">
         <div class="nx-pane__bar">
-          <strong id="ide-ai-title" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">共享 AI 会话</strong>
+          <strong id="ide-ai-title" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px">共享 AI 会话</strong>
+          <div class="nx-ide-ai-head-actions">
+            <button type="button" class="de-icon-button de-icon-button--s" id="btn-ide-ai-new" title="新建对话" aria-label="新建对话"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-add"/></svg></button>
+            <button type="button" class="de-icon-button de-icon-button--s" id="btn-ide-ai-to-code" title="切回 Code 全屏对话" aria-label="切回 Code 全屏对话"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-chat"/></svg></button>
+          </div>
         </div>
         <div class="nx-ide-full__ai-feed" id="ide-ai-feed"></div>
         <div class="nx-ide-full__ai-foot">
-          <div class="nx-ide-ai-input-row">
-            <input type="text" class="nx-ide-ai-input" id="ide-ai-input" placeholder="输入问题或指令..." aria-label="IDE 态对话输入">
-            <button type="button" class="de-button de-button--primary de-button--s nx-ide-send-btn" id="btn-ide-ai-send" title="发送" aria-label="发送"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-send"/></svg></button>
+          <div class="de-composer nx-ide-composer">
+            <div class="de-composer__ctx">
+              <button type="button" class="nx-ctx-trigger" id="btn-ide-ctx-trigger" title="插入当前文件或工程上下文">@ Add Contexts</button>
+              <span class="de-context-pill" id="ide-ctx-file">@CartFooter.ets</span>
+              <span class="de-tag">API 22 · V2</span>
+            </div>
+            <textarea class="de-composer__input" id="ide-ai-input" rows="2" placeholder="输入 @ 添加上下文，/ 快速切换功能指令" aria-label="IDE 态对话输入"></textarea>
+            <div class="de-composer__bar">
+              <div class="de-composer__bar-left">
+                <button type="button" class="de-icon-button de-icon-button--s" id="btn-ide-add-ctx" title="添加工程上下文" aria-label="添加上下文"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-add"/></svg></button>
+                <span class="de-select de-select--ghost">
+                  <select aria-label="执行模式" id="sel-ide-mode"><option value="Goal" selected>Goal</option><option value="Vibe">Vibe</option><option value="Plan">Plan</option><option value="Build">Build</option></select>
+                </span>
+                <span class="de-select de-select--ghost">
+                  <select aria-label="模型选择" id="sel-ide-model"><option selected>GLM 5.1</option><option>Harmony-Coder</option><option>DeepSeek-R1</option></select>
+                </span>
+              </div>
+              <button type="button" class="de-button de-button--primary de-button--s nx-ide-send-btn" id="btn-ide-ai-send" title="发送" aria-label="发送"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-send"/></svg></button>
+            </div>
           </div>
         </div>
       </aside>
@@ -14249,6 +14512,8 @@ cindy@deveco Healthy_life % </pre>
     function syncIdeFullCode(fileName) {
       var fname = fileName || activeCodeFile || 'CartFooter.ets';
       if (ideFullCrumb) ideFullCrumb.textContent = currentProjectName() + ' › entry › ' + fname;
+      var ideCtxFileEl = document.getElementById('ide-ctx-file');
+      if (ideCtxFileEl) ideCtxFileEl.textContent = '@' + fname;
       if (!ideFullCode) return;
       var rows = (fileSources && fileSources[fname]) ? fileSources[fname] : (fileSources ? fileSources['CartFooter.ets'] : []);
       ideFullCode.innerHTML = rows.map(function(r){
@@ -14260,16 +14525,42 @@ cindy@deveco Healthy_life % </pre>
     }
     window.syncIdeFullCode = syncIdeFullCode;
 
+    function renderIdeAiEmptyState() {
+      var fname = (typeof activeCodeFile !== 'undefined' && activeCodeFile) ? activeCodeFile : 'CartFooter.ets';
+      var proj = (typeof currentProjectName === 'function') ? currentProjectName() : 'Healthy_life';
+      return '<div class="nx-ide-ai-empty">' +
+        '<div class="nx-ide-ai-empty__title">与 ' + proj + ' 协同编码</div>' +
+        '<div class="nx-ide-ai-empty__sub">与 Code 模式共享同一套上下文、执行模式与模型设置。可直接针对当前编辑器文件发起分析、修复或生成。</div>' +
+        '<div class="nx-ide-ai-empty__ctx">' +
+          '<span class="de-context-pill">@' + fname + '</span>' +
+          '<span class="de-tag">API 22 · V2</span>' +
+        '</div>' +
+        '<div class="nx-ide-ai-prompts">' +
+          '<button type="button" class="nx-ide-ai-prompt" data-ide-prompt="检查 ' + fname + ' 在折叠屏展开态下的 SafeArea 避让问题"><span>检查 ' + fname + ' 折叠屏 SafeArea</span><span class="nx-ide-ai-prompt__arrow">↵</span></button>' +
+          '<button type="button" class="nx-ide-ai-prompt" data-ide-prompt="解释 ' + fname + ' 的核心状态流与渲染性能瓶颈"><span>解释当前组件状态流</span><span class="nx-ide-ai-prompt__arrow">↵</span></button>' +
+          '<button type="button" class="nx-ide-ai-prompt" data-ide-prompt="为 ' + fname + ' 补充三折屏适配单元测试用例"><span>为结算按钮补充单元测试</span><span class="nx-ide-ai-prompt__arrow">↵</span></button>' +
+        '</div>' +
+      '</div>';
+    }
+
     function syncIdeAiContext() {
       var sk = typeof currentSessKey !== 'undefined' ? currentSessKey : 'empty';
       if (ideAiTitle) {
         ideAiTitle.textContent = (sk !== 'empty' && sessions[sk]) ? sessions[sk].title : '新建对话 · 共享上下文';
       }
+      var selModeMain = document.getElementById('sel-mode');
+      var selModeIde = document.getElementById('sel-ide-mode');
+      if (selModeMain && selModeIde) selModeIde.value = selModeMain.value;
+      var selModelMain = document.getElementById('sel-model');
+      var selModelIde = document.getElementById('sel-ide-model');
+      if (selModelMain && selModelIde) selModelIde.value = selModelMain.value;
+      var ideCtxFileEl = document.getElementById('ide-ctx-file');
+      if (ideCtxFileEl && typeof activeCodeFile !== 'undefined') ideCtxFileEl.textContent = '@' + (activeCodeFile || 'CartFooter.ets');
       if (ideAiFeed) {
         if (sk !== 'empty' && sessions[sk]) {
           ideAiFeed.innerHTML = sessions[sk].html;
         } else {
-          ideAiFeed.innerHTML = '<div class="de-unit-prose"><p>当前会话已同步，可继续提问或调试。</p></div>';
+          ideAiFeed.innerHTML = renderIdeAiEmptyState();
         }
       }
     }
@@ -14297,6 +14588,7 @@ cindy@deveco Healthy_life % </pre>
     });
     if (btnIdeDrawerToggle && ideFullDrawer) btnIdeDrawerToggle.addEventListener('click', function(){
       ideFullDrawer.hidden = !ideFullDrawer.hidden;
+      btnIdeDrawerToggle.setAttribute('aria-pressed', ideFullDrawer.hidden ? 'false' : 'true');
     });
     document.querySelectorAll('#ide-full-tree [data-ide-file]').forEach(function(b){
       b.addEventListener('click', function(){
@@ -15065,7 +15357,118 @@ cindy@deveco Healthy_life % </pre>
     }
     if (btnIdeAiSend) btnIdeAiSend.addEventListener('click', sendFromIdeSidebar);
     if (ideAiInput) ideAiInput.addEventListener('keydown', function(e){
-      if (e.key === 'Enter') { e.preventDefault(); sendFromIdeSidebar(); }
+      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendFromIdeSidebar(); }
+    });
+    if (ideAiFeed) {
+      ideAiFeed.addEventListener('click', function(e){
+        var pBtn = e.target.closest('[data-ide-prompt]');
+        if (pBtn && ideAiInput) {
+          ideAiInput.value = pBtn.getAttribute('data-ide-prompt') || '';
+          sendFromIdeSidebar();
+        }
+      });
+    }
+    var selIdeModeEl = document.getElementById('sel-ide-mode');
+    var selMainModeEl = document.getElementById('sel-mode');
+    if (selIdeModeEl && selMainModeEl) {
+      selIdeModeEl.addEventListener('change', function(){ selMainModeEl.value = selIdeModeEl.value; });
+      selMainModeEl.addEventListener('change', function(){ selIdeModeEl.value = selMainModeEl.value; });
+    }
+    var selIdeModelEl = document.getElementById('sel-ide-model');
+    var selMainModelEl = document.getElementById('sel-model');
+    if (selIdeModelEl && selMainModelEl) {
+      selIdeModelEl.addEventListener('change', function(){ selMainModelEl.value = selIdeModelEl.value; });
+      selMainModelEl.addEventListener('change', function(){ selIdeModelEl.value = selMainModelEl.value; });
+    }
+    var btnIdeAiNew = document.getElementById('btn-ide-ai-new');
+    if (btnIdeAiNew) btnIdeAiNew.addEventListener('click', function(){
+      if (typeof startNewSession === 'function') startNewSession();
+      else currentSessKey = 'empty';
+      syncIdeAiContext();
+      showToast('已在共享会话中开启新对话');
+    });
+    var btnIdeAiToCode = document.getElementById('btn-ide-ai-to-code');
+    if (btnIdeAiToCode) btnIdeAiToCode.addEventListener('click', function(){
+      window.setAppMode('code');
+      showToast('已切回 Code 全屏对话');
+    });
+    var btnIdeAddCtx = document.getElementById('btn-ide-add-ctx');
+    var btnIdeCtxTrigger = document.getElementById('btn-ide-ctx-trigger');
+    function insertIdeFileContext() {
+      var fn = (typeof activeCodeFile !== 'undefined' && activeCodeFile) ? activeCodeFile : 'CartFooter.ets';
+      if (!ideAiInput) return;
+      if (ideAiInput.value.indexOf('@' + fn) === -1) {
+        ideAiInput.value = '@' + fn + ' ' + ideAiInput.value;
+      }
+      ideAiInput.focus();
+    }
+    if (btnIdeAddCtx) btnIdeAddCtx.addEventListener('click', insertIdeFileContext);
+    if (btnIdeCtxTrigger) btnIdeCtxTrigger.addEventListener('click', insertIdeFileContext);
+    // Topbar run/build/device/utility icon buttons
+    function appendIdeDrawerLog(line) {
+      if (ideFullDrawer) ideFullDrawer.hidden = false;
+      if (btnIdeDrawerToggle) btnIdeDrawerToggle.setAttribute('aria-pressed', 'true');
+      if (ideFullDrawerBody) {
+        ideFullDrawerBody.textContent = (ideFullDrawerBody.textContent || '').trimEnd() + '\n' + line;
+        ideFullDrawerBody.scrollTop = ideFullDrawerBody.scrollHeight;
+      }
+    }
+    var ideDevList = ['Mate X6', 'Mate 70 Pro', 'MatePad Pro', 'Watch 5'];
+    var ideDevIdx = 0;
+    var btnIdeBuild = document.getElementById('btn-ide-build');
+    if (btnIdeBuild) btnIdeBuild.addEventListener('click', function(){
+      appendIdeDrawerLog('$ hvigorw assembleHap --mode module -p product=default\n> BUILD SUCCESSFUL in 1.8s');
+      showToast('构建成功 · Hvigor 增量 1.8s');
+    });
+    var btnIdeModule = document.getElementById('btn-ide-module');
+    if (btnIdeModule) btnIdeModule.addEventListener('click', function(){
+      var lbl = document.getElementById('ide-module-label');
+      var mods = ['entry', 'feature_cart', 'common'];
+      var next = mods[(mods.indexOf(lbl ? lbl.textContent : 'entry') + 1) % mods.length];
+      if (lbl) lbl.textContent = next;
+      showToast('已切换运行模块：' + next);
+    });
+    var btnIdeDevice = document.getElementById('btn-ide-device');
+    if (btnIdeDevice) btnIdeDevice.addEventListener('click', function(){
+      ideDevIdx = (ideDevIdx + 1) % ideDevList.length;
+      var lbl = document.getElementById('ide-device-label');
+      if (lbl) lbl.textContent = ideDevList[ideDevIdx];
+      showToast('已切换目标设备：' + ideDevList[ideDevIdx]);
+    });
+    var btnIdeRun = document.getElementById('btn-ide-run');
+    if (btnIdeRun) btnIdeRun.addEventListener('click', function(){
+      var dev = (document.getElementById('ide-device-label') || {}).textContent || 'Mate X6';
+      appendIdeDrawerLog('[RUN] 安装并启动 entry -> ' + dev + ' · Done (0.9s)');
+      showToast('已运行至 ' + dev);
+    });
+    var btnIdeDebug = document.getElementById('btn-ide-debug');
+    if (btnIdeDebug) btnIdeDebug.addEventListener('click', function(){
+      if (typeof switchIdeLeftTool === 'function') switchIdeLeftTool('debug');
+      appendIdeDrawerLog('[DEBUG] 已附加 ArkTS / LLDB 调试器 (CartFooter.ets:28)');
+      showToast('已开启断点调试');
+    });
+    var btnIdeHotreload = document.getElementById('btn-ide-hotreload');
+    if (btnIdeHotreload) btnIdeHotreload.addEventListener('click', function(){
+      appendIdeDrawerLog('[HOT RELOAD] Apply Changes 已注入 · 320ms');
+      showToast('热重载已生效 (320ms)');
+    });
+    var btnIdeSearch = document.getElementById('btn-ide-search');
+    if (btnIdeSearch) btnIdeSearch.addEventListener('click', function(){
+      var lbtn = document.querySelector('[data-ide-ltool="search"]');
+      if (lbtn) lbtn.click();
+      var sinp = document.getElementById('ide-search-input');
+      if (sinp) { sinp.focus(); sinp.select(); }
+    });
+    var btnIdeTheme = document.getElementById('btn-ide-theme');
+    if (btnIdeTheme) btnIdeTheme.addEventListener('click', function(){
+      var cur = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', cur);
+      if (typeof syncThemeControls === 'function') syncThemeControls();
+      showToast(cur === 'dark' ? '已切换至深色主题' : '已切换至浅色主题');
+    });
+    var btnIdeSettings = document.getElementById('btn-ide-settings');
+    if (btnIdeSettings) btnIdeSettings.addEventListener('click', function(){
+      if (typeof openSettingsDialog === 'function') openSettingsDialog('theme');
     });
 
     // Clickable links inside IDE AI sidebar jump cleanly back or highlight IDE code

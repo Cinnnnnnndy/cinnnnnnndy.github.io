@@ -612,40 +612,259 @@
   .ct-undo-banner[hidden] { display: none !important; }
 
   .ct-tabs-bar {
-    height: 30px;
-    min-height: 30px;
-    flex: 0 0 30px;
+    height: 34px;
+    min-height: 34px;
+    flex: 0 0 34px;
     display: flex;
-    align-items: stretch;
+    align-items: center;
     justify-content: space-between;
+    gap: 6px;
     background: var(--surface-tabstrip);
     border-bottom: 1px solid var(--line);
-    padding-right: 6px;
-    overflow: hidden;
+    padding: 3px 6px;
+    overflow: visible;
+    position: relative;
+    z-index: 12;
   }
   .ct-tabs-list {
     display: flex;
-    align-items: stretch;
+    align-items: center;
+    gap: 4px;
+    flex: 1 1 auto;
     min-width: 0;
+    height: 100%;
     overflow-x: auto;
     scrollbar-width: none;
   }
   .ct-tabs-list::-webkit-scrollbar { display: none; }
   .ct-tab {
     flex: 0 0 auto;
-    height: 100% !important;
-    min-height: 0 !important;
-    border-radius: 0 !important;
+    height: 26px !important;
+    min-height: 26px !important;
+    border-radius: 6px !important;
+    border: 1px solid transparent !important;
+    padding: 0 4px 0 8px !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    background: transparent;
     white-space: nowrap;
+    box-shadow: none !important;
+    transition: background .12s ease, border-color .12s ease;
+  }
+  .ct-tab:hover {
+    background: var(--surface-hover);
+    border-color: color-mix(in srgb, var(--line) 75%, transparent) !important;
   }
   .ct-tab[data-selected="true"] {
-    box-shadow: inset 0 -1.5px 0 color-mix(in srgb, var(--text-primary) 50%, transparent) !important;
-    border-bottom-color: transparent !important;
+    background: var(--surface-editor, var(--surface-card)) !important;
+    border-color: var(--line) !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1) !important;
   }
   .ct-tab[data-selected="true"]::after,
   .ct-tab[data-selected="true"]::before {
-    height: 1.5px !important;
+    display: none !important;
   }
+  .ct-tab[hidden] { display: none !important; }
+  .ct-tab__close {
+    width: 16px;
+    height: 16px;
+    flex: none;
+    border: 0;
+    border-radius: 4px;
+    padding: 0;
+    background: transparent;
+    color: var(--text-tertiary);
+    font-size: 13px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0.42;
+    transition: opacity .12s ease, background .12s ease, color .12s ease;
+  }
+  .ct-tab:hover .ct-tab__close,
+  .ct-tab[data-selected="true"] .ct-tab__close { opacity: 0.85; }
+  .ct-tab__close:hover {
+    opacity: 1 !important;
+    background: color-mix(in srgb, var(--text-primary) 12%, transparent);
+    color: var(--text-primary);
+  }
+  .ct-tabs-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    flex: none;
+    padding-left: 4px;
+    border-left: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+  }
+  .ct-tabs-action-btn {
+    width: 24px !important;
+    height: 24px !important;
+    border-radius: 5px !important;
+  }
+  .ct-tabs-action-btn[aria-pressed="true"] {
+    background: var(--surface-selected, var(--surface-hover)) !important;
+    color: var(--text-primary) !important;
+  }
+  .ct-tabs-more-btn {
+    height: 24px;
+    padding: 0 6px;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--text-secondary);
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .ct-tabs-more-btn:hover,
+  .ct-tabs-more-btn[aria-expanded="true"] {
+    background: var(--surface-hover);
+    color: var(--text-primary);
+  }
+  .ct-tabs-more-btn .de-svg-icon { width: 13px; height: 13px; }
+  .ct-tabs-more-count {
+    font-size: 10px;
+    line-height: 1;
+    padding: 2px 4px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--text-primary) 10%, transparent);
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+  .ct-tabs-more-menu {
+    position: absolute;
+    right: 6px;
+    top: calc(100% + 4px);
+    width: 240px;
+    max-height: 480px;
+    overflow-y: auto;
+    padding: 5px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--surface-menu, var(--surface-card));
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
+    z-index: 80;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .ct-tabs-more-menu[hidden] { display: none !important; }
+  .ct-tabs-menu-label {
+    padding: 4px 8px 2px;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text-tertiary);
+    letter-spacing: 0.02em;
+  }
+  .ct-tabs-menu-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 5px 8px;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    font-size: 11.5px;
+    cursor: pointer;
+    text-align: left;
+    width: 100%;
+  }
+  .ct-tabs-menu-item:hover { background: var(--surface-hover); }
+  .ct-tabs-menu-item[data-active="true"] {
+    background: color-mix(in srgb, var(--accent, #3b82f6) 14%, transparent);
+    font-weight: 600;
+  }
+  .ct-tabs-menu-item__main {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .ct-tabs-menu-item__x {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    border: 0;
+    background: transparent;
+    color: var(--text-tertiary);
+    cursor: pointer;
+    font-size: 13px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ct-tabs-menu-item__x:hover {
+    background: color-mix(in srgb, var(--text-primary) 12%, transparent);
+    color: var(--text-primary);
+  }
+  .ct-tabs-menu-sep {
+    height: 1px;
+    margin: 4px 2px;
+    background: var(--line);
+  }
+  .ct-split-pane {
+    flex: 0 0 42%;
+    min-width: 260px;
+    max-width: 520px;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid var(--line);
+    background: var(--surface-editor);
+    overflow: hidden;
+  }
+  .ct-split-pane[hidden] { display: none !important; }
+  .ct-split-pane__head {
+    height: 34px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 8px 0 10px;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface-tabstrip);
+  }
+  .ct-split-pane__sel {
+    height: 24px;
+    padding: 0 6px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: var(--surface-field);
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    font-size: 11px;
+    max-width: 200px;
+  }
+  .ct-split-pane__body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    padding: 12px 14px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.65;
+    color: var(--text-primary);
+    white-space: pre;
+  }
+  .ct-split-pane__line { display: flex; gap: 12px; }
+  .ct-split-pane__ln { color: var(--text-tertiary); min-width: 24px; text-align: right; user-select: none; }
+  .ct-split-pane__diff-add { background: rgba(46, 160, 67, 0.14); border-radius: 3px; }
+  .ct-split-pane__diff-del { background: rgba(248, 81, 73, 0.14); border-radius: 3px; }
   .ct-editor-quickbar {
     display: flex;
     align-items: center;
@@ -2511,27 +2730,34 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
+  padding-top: 8px;
+  border-top: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+}
+.ct-host-grp:first-child {
+  padding-top: 0;
+  border-top: 0;
 }
 .ct-host-bar {
   display: flex;
   align-items: center;
   gap: 5px;
   width: 100%;
-  min-height: 23px;
-  padding: 0 7px;
+  min-height: 22px;
+  padding: 2px 6px;
   border: 0;
   border-radius: 4px;
-  background: color-mix(in srgb, var(--text-primary) 7%, transparent);
-  color: var(--text-secondary);
+  background: transparent;
+  color: var(--text-tertiary);
   font-family: inherit;
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 600;
+  letter-spacing: 0.02em;
   cursor: pointer;
   text-align: left;
 }
-.ct-host-bar:hover { background: color-mix(in srgb, var(--text-primary) 11%, transparent); color: var(--text-primary); }
-.ct-host-bar__name { color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ct-host-bar:hover { background: var(--surface-hover); color: var(--text-secondary); }
+.ct-host-bar__name { color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ct-host-bar__sub {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 9.5px;
@@ -2550,13 +2776,13 @@
   flex: none;
 }
 .ct-host-bar__cnt {
-  font-size: 9.5px;
-  padding: 0 4px;
-  min-width: 14px;
-  height: 14px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--text-primary) 10%, transparent);
-  color: var(--text-secondary);
+  font-size: 10px;
+  padding: 0 2px;
+  min-width: auto;
+  height: auto;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-tertiary);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -3472,8 +3698,8 @@
 .ct-tab .de-tab__main {
   height: 100% !important;
   min-height: 0 !important;
-  padding: 0 8px !important;
-  gap: 4px !important;
+  padding: 0 2px 0 0 !important;
+  gap: 5px !important;
   font-size: 11px !important;
   font-weight: 500 !important;
   line-height: 1 !important;
@@ -6091,7 +6317,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
           </button>
         </div>
 
-        <!-- 40px NewUI 矩形页签栏（DevEco Code + 打开的文件；轻量对话态隐去省空间） -->
+        <!-- 可关闭卡片式页签栏（右侧含分屏与多 Tab 更多按钮） -->
         <div class="ct-tabs-bar">
           <div class="ct-tabs-list" role="tablist" aria-label="已打开视图">
             <div class="de-tab ct-tab" data-file-tab="__chat__" data-selected="true">
@@ -6099,56 +6325,75 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
                 <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-tool-windows-aiassistanttoolwindow"/></svg>
                 <span>DevEco Code</span>
               </button>
+              <button type="button" class="ct-tab__close" aria-label="关闭 DevEco Code" title="关闭页签">×</button>
             </div>
             <div class="de-tab ct-tab" data-file-tab="__preview__" data-selected="false">
               <button type="button" role="tab" class="de-tab__main" aria-selected="false">
                 <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-inspector"/></svg>
                 <span>预览与真机</span>
               </button>
+              <button type="button" class="ct-tab__close" aria-label="关闭 预览与真机" title="关闭页签">×</button>
             </div>
             <div class="de-tab ct-tab" data-file-tab="__perf__" data-selected="false">
               <button type="button" role="tab" class="de-tab__main" aria-selected="false">
                 <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-toolwindow-profiler"/></svg>
                 <span>性能分析</span>
               </button>
+              <button type="button" class="ct-tab__close" aria-label="关闭 性能分析" title="关闭页签">×</button>
             </div>
             <div class="de-tab ct-tab" data-file-tab="__verify__" data-selected="false">
               <button type="button" role="tab" class="de-tab__main" aria-selected="false">
                 <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-unit-test"/></svg>
                 <span>验证与上架</span>
               </button>
+              <button type="button" class="ct-tab__close" aria-label="关闭 验证与上架" title="关闭页签">×</button>
             </div>
             <div class="de-tab ct-tab" data-file-tab="CartFooter.ets">
               <button type="button" role="tab" class="de-tab__main" aria-selected="false">
                 <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-文件类型-树结构-arkts"/></svg>
                 <span>CartFooter.ets</span>
               </button>
+              <button type="button" class="ct-tab__close" aria-label="关闭 CartFooter.ets" title="关闭页签">×</button>
             </div>
             <div class="de-tab ct-tab" data-file-tab="build-profile.json5">
               <button type="button" role="tab" class="de-tab__main" aria-selected="false">
                 <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-filetypes-json"/></svg>
                 <span>build-profile.json5</span>
               </button>
+              <button type="button" class="ct-tab__close" aria-label="关闭 build-profile.json5" title="关闭页签">×</button>
             </div>
             <div class="de-tab ct-tab" data-file-tab="CartModel.ets">
               <button type="button" role="tab" class="de-tab__main" aria-selected="false">
                 <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-文件类型-树结构-arkts"/></svg>
                 <span>CartModel.ets</span>
               </button>
+              <button type="button" class="ct-tab__close" aria-label="关闭 CartModel.ets" title="关闭页签">×</button>
             </div>
             <div class="de-tab ct-tab" data-file-tab="module.json5">
               <button type="button" role="tab" class="de-tab__main" aria-selected="false">
                 <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-filetypes-json"/></svg>
                 <span>module.json5</span>
               </button>
+              <button type="button" class="ct-tab__close" aria-label="关闭 module.json5" title="关闭页签">×</button>
             </div>
             <div class="de-tab ct-tab" data-file-tab="audio_render.cpp">
               <button type="button" role="tab" class="de-tab__main" aria-selected="false">
                 <span class="de-tree__badge" data-ext="cpp">C</span>
                 <span>audio_render.cpp</span>
               </button>
+              <button type="button" class="ct-tab__close" aria-label="关闭 audio_render.cpp" title="关闭页签">×</button>
             </div>
           </div>
+          <div class="ct-tabs-actions">
+            <button type="button" class="de-icon-button de-icon-button--s ct-tabs-action-btn" id="btn-tabs-split" aria-pressed="false" title="分屏对比视图" aria-label="分屏对比">
+              <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-layout"/></svg>
+            </button>
+            <button type="button" class="ct-tabs-more-btn" id="btn-tabs-more" aria-haspopup="menu" aria-expanded="false" title="更多页签" aria-label="更多页签">
+              <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-more"/></svg>
+              <span class="ct-tabs-more-count" id="ct-tabs-more-count">9</span>
+            </button>
+          </div>
+          <div class="ct-tabs-more-menu" id="ct-tabs-more-menu" hidden role="menu" aria-label="已打开与已关闭页签"></div>
         </div>
 
         <!-- 中央 DevEco Code 主对话画布（与代码编辑器同层切换，默认在轻量 Code 态展示） -->
@@ -6209,6 +6454,22 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
           </div>
         </div>
         <div class="ct-right-body" id="right-pane-body"></div>
+      </aside>
+
+      <!-- 可切换分屏对比面板 -->
+      <aside class="ct-split-pane" id="ct-split-pane" hidden aria-label="分屏对比视图">
+        <div class="ct-split-pane__head">
+          <select class="ct-split-pane__sel" id="ct-split-select" aria-label="选择分屏对比文件">
+            <option value="CartFooter.ets">CartFooter.ets（分屏源码）</option>
+            <option value="CartModel.ets">CartModel.ets（状态模型）</option>
+            <option value="build-profile.json5">build-profile.json5（版本锁）</option>
+            <option value="diff">Diff 变更（+24 / -8）</option>
+          </select>
+          <button type="button" class="de-icon-button de-icon-button--s" id="btn-split-close" title="关闭分屏" aria-label="关闭分屏">
+            <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-project-close"/></svg>
+          </button>
+        </div>
+        <div class="ct-split-pane__body" id="ct-split-body"></div>
       </aside>
 
       <!-- 360px 临时叠加插件抽屉（不占常驻轨道、关闭即复原焦点） -->
@@ -7547,12 +7808,18 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
   function syncFileTabs() {
     var toolTabs = { preview: '__preview__', perf: '__perf__', verify: '__verify__' };
     var activeTabKey = (state.activeCenter === 'chat') ? '__chat__' : (toolTabs[state.activeCenter] || state.activeFile);
+    var openCount = 0;
     document.querySelectorAll('[data-file-tab]').forEach(function (t) {
-      var on = t.getAttribute('data-file-tab') === activeTabKey;
+      var k = t.getAttribute('data-file-tab');
+      if (k === activeTabKey && t.hidden) t.hidden = false;
+      var on = k === activeTabKey;
+      if (!t.hidden) openCount++;
       t.setAttribute('data-selected', on ? 'true' : 'false');
       var b = t.querySelector('[role="tab"]');
       if (b) b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
+    var cntEl = document.getElementById('ct-tabs-more-count');
+    if (cntEl) cntEl.textContent = String(openCount);
     document.querySelectorAll('[data-open-file]').forEach(function (r) {
       r.setAttribute('data-selected', (state.activeCenter === 'code' && r.getAttribute('data-open-file') === state.activeFile) ? 'true' : 'false');
     });
@@ -8879,29 +9146,234 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
   winHamburger.addEventListener('click', function () { winMenuPop.hidden = !winMenuPop.hidden; });
   document.getElementById('btn-close-win-menu').addEventListener('click', function () { winMenuPop.hidden = true; });
 
-  document.querySelectorAll('[data-file-tab]').forEach(function (t) {
-    t.addEventListener('click', function () {
-      var key = t.getAttribute('data-file-tab');
-      if (key === '__chat__') {
-        state.activeCenter = 'chat';
-        state.chatSubView = 'chat';
-        if (state.activeRight === 'chat') {
-          state.activeRight = 'none';
-          renderRight();
-        }
-        syncCenterView();
-        renderDockFeed();
-      } else if (key === '__preview__' || key === '__perf__' || key === '__verify__') {
-        state.activeRight = key.slice(2, -2);
-        state.activeCenter = state.activeRight;
+  function activateTabKey(key) {
+    var tabEl = document.querySelector('[data-file-tab="' + key + '"]');
+    if (tabEl) {
+      tabEl.hidden = false;
+      if (tabEl.scrollIntoView) tabEl.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
+    if (key === '__chat__') {
+      state.activeCenter = 'chat';
+      state.chatSubView = 'chat';
+      if (state.activeRight === 'chat') {
+        state.activeRight = 'none';
         renderRight();
-      } else {
-        state.activeFile = key;
-        state.activeCenter = 'code';
-        state.editorFloat = null;
-        syncCenterView();
-        renderEditor();
       }
+      syncCenterView();
+      renderDockFeed();
+    } else if (key === '__preview__' || key === '__perf__' || key === '__verify__') {
+      state.activeRight = key.slice(2, -2);
+      state.activeCenter = state.activeRight;
+      renderRight();
+    } else {
+      state.activeFile = key;
+      state.activeCenter = 'code';
+      state.editorFloat = null;
+      syncCenterView();
+      renderEditor();
+    }
+  }
+
+  function closeTabEl(tabEl) {
+    if (!tabEl) return;
+    var key = tabEl.getAttribute('data-file-tab');
+    var wasActive = tabEl.getAttribute('data-selected') === 'true';
+    var allTabs = Array.prototype.slice.call(document.querySelectorAll('[data-file-tab]'));
+    var visible = allTabs.filter(function (x) { return !x.hidden; });
+    if (visible.length <= 1 && key === '__chat__') {
+      toast('至少保留一个工作台页签');
+      return;
+    }
+    tabEl.hidden = true;
+    var remaining = allTabs.filter(function (x) { return !x.hidden; });
+    if (!remaining.length) {
+      activateTabKey('__chat__');
+      return;
+    }
+    if (wasActive) {
+      var idx = visible.indexOf(tabEl);
+      var next = remaining[Math.max(0, Math.min(idx, remaining.length - 1))];
+      activateTabKey(next.getAttribute('data-file-tab'));
+    } else {
+      syncFileTabs();
+    }
+  }
+
+  var btnTabsSplit = document.getElementById('btn-tabs-split');
+  var ctSplitPane = document.getElementById('ct-split-pane');
+  var ctSplitSelect = document.getElementById('ct-split-select');
+  var ctSplitBody = document.getElementById('ct-split-body');
+  var btnSplitClose = document.getElementById('btn-split-close');
+
+  var SPLIT_SNIPPETS = {
+    'CartFooter.ets': [
+      "import { display } from '@kit.ArkUI';",
+      "import { CartModel } from '../model/CartModel';",
+      "",
+      "@ComponentV2",
+      "export struct CartFooter {",
+      "  @Param readonly model: CartModel = new CartModel();",
+      "  @Local submitting: boolean = false;",
+      "  build() {",
+      "    Row({ space: 12 }) {",
+      "      Text('合计 ¥' + this.model.totalPrice)",
+      "      Button('去结算').expandSafeArea([SafeAreaType.SYSTEM])",
+      "    }",
+      "  }",
+      "}"
+    ],
+    'CartModel.ets': [
+      "@ObservedV2",
+      "export class CartModel {",
+      "  @Trace items: CartItem[] = [];",
+      "  @Trace selectedCount: number = 3;",
+      "  @Trace totalPrice: number = 299;",
+      "  get hasSelection(): boolean {",
+      "    return this.selectedCount > 0;",
+      "  }",
+      "}"
+    ],
+    'build-profile.json5': [
+      "{",
+      '  "app": {',
+      '    "signingConfigs": [],',
+      '    "products": [{',
+      '      "name": "default",',
+      '      "compatibleSdkVersion": "6.0.0(22)",',
+      '      "runtimeOS": "HarmonyOS"',
+      "    }]",
+      "  }",
+      "}"
+    ],
+    'diff': [
+      "--- a/entry/src/main/ets/components/CartFooter.ets",
+      "+++ b/entry/src/main/ets/components/CartFooter.ets",
+      "@@ -24,6 +24,8 @@ export struct CartFooter {",
+      "     Button('去结算')",
+      "-      .padding({ bottom: 4 })",
+      "+      .padding({ bottom: 16 })",
+      "+      .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])",
+      "   }"
+    ]
+  };
+
+  function renderSplitPane(kind) {
+    if (!ctSplitBody) return;
+    var lines = SPLIT_SNIPPETS[kind] || SPLIT_SNIPPETS['CartFooter.ets'];
+    ctSplitBody.innerHTML = lines.map(function (ln, idx) {
+      var cls = 'ct-split-pane__line';
+      if (kind === 'diff' && ln.charAt(0) === '+' && ln.indexOf('+++') !== 0) cls += ' ct-split-pane__diff-add';
+      else if (kind === 'diff' && ln.charAt(0) === '-' && ln.indexOf('---') !== 0) cls += ' ct-split-pane__diff-del';
+      return '<div class="' + cls + '"><span class="ct-split-pane__ln">' + (idx + 1) + '</span><span>' + ln.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span></div>';
+    }).join('');
+  }
+
+  function setSplitOpen(open) {
+    if (!ctSplitPane || !btnTabsSplit) return;
+    ctSplitPane.hidden = !open;
+    btnTabsSplit.setAttribute('aria-pressed', open ? 'true' : 'false');
+    if (open) renderSplitPane(ctSplitSelect ? ctSplitSelect.value : 'CartFooter.ets');
+  }
+
+  if (btnTabsSplit) btnTabsSplit.addEventListener('click', function () {
+    setSplitOpen(ctSplitPane ? ctSplitPane.hidden : false);
+  });
+  if (btnSplitClose) btnSplitClose.addEventListener('click', function () { setSplitOpen(false); });
+  if (ctSplitSelect) ctSplitSelect.addEventListener('change', function () { renderSplitPane(ctSplitSelect.value); });
+
+  var btnTabsMore = document.getElementById('btn-tabs-more');
+  var ctTabsMoreMenu = document.getElementById('ct-tabs-more-menu');
+
+  function renderTabsMoreMenu() {
+    if (!ctTabsMoreMenu) return;
+    var allTabs = Array.prototype.slice.call(document.querySelectorAll('[data-file-tab]'));
+    var opened = allTabs.filter(function (t) { return !t.hidden; });
+    var closed = allTabs.filter(function (t) { return t.hidden; });
+    var html = '<div class="ct-tabs-menu-label">已打开 (' + opened.length + ')</div>';
+    opened.forEach(function (t) {
+      var k = t.getAttribute('data-file-tab');
+      var lbl = (t.querySelector('.de-tab__main span:last-child') || t).textContent.trim();
+      var act = t.getAttribute('data-selected') === 'true';
+      html += '<div class="ct-tabs-menu-item" data-active="' + (act ? 'true' : 'false') + '" data-menu-tab="' + k + '" role="menuitem">' +
+        '<span class="ct-tabs-menu-item__main">' + (act ? '● ' : '') + lbl + '</span>' +
+        '<button type="button" class="ct-tabs-menu-item__x" data-menu-close="' + k + '" aria-label="关闭">×</button>' +
+      '</div>';
+    });
+    if (closed.length) {
+      html += '<div class="ct-tabs-menu-sep"></div><div class="ct-tabs-menu-label">已关闭 (' + closed.length + ')</div>';
+      closed.forEach(function (t) {
+        var k = t.getAttribute('data-file-tab');
+        var lbl = (t.querySelector('.de-tab__main span:last-child') || t).textContent.trim();
+        html += '<button type="button" class="ct-tabs-menu-item" data-menu-tab="' + k + '" role="menuitem"><span class="ct-tabs-menu-item__main">+ ' + lbl + '</span></button>';
+      });
+    }
+    html += '<div class="ct-tabs-menu-sep"></div>' +
+      '<button type="button" class="ct-tabs-menu-item" data-menu-action="close-others" role="menuitem"><span class="ct-tabs-menu-item__main">关闭其他页签</span></button>' +
+      '<button type="button" class="ct-tabs-menu-item" data-menu-action="restore-all" role="menuitem"><span class="ct-tabs-menu-item__main">恢复全部页签</span></button>';
+    ctTabsMoreMenu.innerHTML = html;
+  }
+
+  function closeTabsMoreMenu() {
+    if (!ctTabsMoreMenu || !btnTabsMore) return;
+    ctTabsMoreMenu.hidden = true;
+    btnTabsMore.setAttribute('aria-expanded', 'false');
+  }
+
+  if (btnTabsMore && ctTabsMoreMenu) {
+    btnTabsMore.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var nextOpen = ctTabsMoreMenu.hidden;
+      if (nextOpen) renderTabsMoreMenu();
+      ctTabsMoreMenu.hidden = !nextOpen;
+      btnTabsMore.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+    });
+    ctTabsMoreMenu.addEventListener('click', function (e) {
+      var xBtn = e.target.closest('[data-menu-close]');
+      if (xBtn) {
+        e.stopPropagation();
+        closeTabEl(document.querySelector('[data-file-tab="' + xBtn.getAttribute('data-menu-close') + '"]'));
+        renderTabsMoreMenu();
+        return;
+      }
+      var actBtn = e.target.closest('[data-menu-action]');
+      if (actBtn) {
+        var act = actBtn.getAttribute('data-menu-action');
+        if (act === 'close-others') {
+          document.querySelectorAll('[data-file-tab]').forEach(function (t) {
+            if (t.getAttribute('data-selected') !== 'true') t.hidden = true;
+          });
+          syncFileTabs();
+        } else if (act === 'restore-all') {
+          document.querySelectorAll('[data-file-tab]').forEach(function (t) { t.hidden = false; });
+          syncFileTabs();
+        }
+        renderTabsMoreMenu();
+        return;
+      }
+      var item = e.target.closest('[data-menu-tab]');
+      if (item) {
+        activateTabKey(item.getAttribute('data-menu-tab'));
+        closeTabsMoreMenu();
+      }
+    });
+    document.addEventListener('click', function (e) {
+      if (!ctTabsMoreMenu.hidden && !e.target.closest('#ct-tabs-more-menu') && !e.target.closest('#btn-tabs-more')) {
+        closeTabsMoreMenu();
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !ctTabsMoreMenu.hidden) closeTabsMoreMenu();
+    });
+  }
+
+  document.querySelectorAll('[data-file-tab]').forEach(function (t) {
+    t.addEventListener('click', function (e) {
+      if (e.target.closest('.ct-tab__close')) {
+        e.stopPropagation();
+        closeTabEl(t);
+        return;
+      }
+      activateTabKey(t.getAttribute('data-file-tab'));
     });
   });
   document.querySelectorAll('[data-open-file]').forEach(function (r) {
