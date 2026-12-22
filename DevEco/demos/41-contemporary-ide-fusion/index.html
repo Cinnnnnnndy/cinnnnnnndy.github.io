@@ -6286,7 +6286,6 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
       <aside class="ct-project-pane" id="project-pane" hidden aria-label="左侧工程面板">
         <div class="ct-pane-head">
           <span id="ct-left-title">Project · Healthy_life</span>
-          <span class="de-tag de-tag--brand" id="ct-left-mode-tag" hidden>完整态</span>
         </div>
         <div class="ct-left-panel" id="ct-lpanel-project">
           <ul class="de-tree de-tree--compact">
@@ -9189,11 +9188,6 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
         state.activeCenter = 'chat';
       }
       syncLeftSwapBtns();
-    }
-    var leftTag = document.getElementById('ct-left-mode-tag');
-    if (leftTag) {
-      leftTag.hidden = (state.viewMode === 'light');
-      leftTag.textContent = '完整态';
     }
     var btnLeftAi = document.getElementById('btn-left-ai-dock');
     if (btnLeftAi && aiDock) btnLeftAi.setAttribute('aria-pressed', aiDock.hidden ? 'false' : 'true');
