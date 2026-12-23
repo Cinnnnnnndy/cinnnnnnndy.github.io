@@ -5046,178 +5046,6 @@ button.de-tree__row {
 }
 
 
-
-/* === NX_INTENT_DOCK_OVERRIDE (参考权限确认卡，底部覆盖输入框) === */
-.nx-intent-dock {
-  width: 100%;
-  max-width: 780px;
-  margin: 0 auto;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--nx-island-solid, var(--surface-window));
-  box-shadow: 0 10px 28px color-mix(in srgb, var(--text-primary) 10%, transparent);
-  padding: 12px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.nx-intent-dock[hidden] { display: none !important; }
-.nx-composer-wrap.is-intent-dock .de-composer,
-.nx-composer-wrap.is-intent-dock .de-composer__disclaimer,
-.nx-composer-wrap.is-intent-dock .nx-composer-toprow {
-  display: none !important;
-}
-.nx-intent-dock__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-.nx-intent-dock__title {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-.nx-intent-dock__badge {
-  display: inline-flex;
-  align-items: center;
-  height: 20px;
-  padding: 0 8px;
-  border-radius: 999px;
-  background: var(--surface-banner-info);
-  color: var(--color-info);
-  font-size: 11px;
-  font-weight: 500;
-}
-.nx-intent-dock__steps {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  background: var(--nx-s3, var(--surface-field));
-  padding: 2px;
-  border-radius: 999px;
-}
-.nx-intent-dock__step {
-  border: 0;
-  background: transparent;
-  color: var(--text-tertiary);
-  font-size: 11px;
-  font-weight: 500;
-  padding: 4px 10px;
-  border-radius: 999px;
-  cursor: pointer;
-}
-.nx-intent-dock__step[data-state="done"] { color: var(--color-success, #16a34a); }
-.nx-intent-dock__step[data-state="active"] {
-  background: var(--surface-window);
-  color: var(--color-info);
-  font-weight: 600;
-  box-shadow: 0 1px 3px rgba(0,0,0,.08);
-}
-.nx-intent-dock__opts {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-}
-.nx-intent-dock__opts--3 {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-.nx-intent-dock__opt {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
-  padding: 10px 12px;
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  background: var(--surface-card, var(--nx-s3, var(--surface-field)));
-  color: var(--text-primary);
-  text-align: left;
-  cursor: pointer;
-  transition: border-color 140ms ease, background 140ms ease;
-}
-.nx-intent-dock__opt:hover { border-color: color-mix(in srgb, var(--color-info) 55%, var(--line)); }
-.nx-intent-dock__opt[aria-pressed="true"] {
-  border-color: var(--color-info);
-  background: color-mix(in srgb, var(--color-info) 8%, var(--surface-window));
-}
-.nx-intent-dock__opt-row {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.nx-intent-dock__opt-title { font-size: 13px; font-weight: 600; color: var(--text-primary); }
-.nx-intent-dock__opt-desc { font-size: 11.5px; color: var(--text-secondary); line-height: 1.35; }
-.nx-intent-dock__opt-num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 18px;
-  height: 18px;
-  border-radius: 5px;
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--text-secondary);
-  background: color-mix(in srgb, var(--text-primary) 6%, transparent);
-  flex: none;
-}
-.nx-intent-dock__opt[aria-pressed="true"] .nx-intent-dock__opt-num {
-  background: var(--color-info);
-  color: #fff;
-}
-.nx-intent-dock__foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding-top: 8px;
-  border-top: 1px solid var(--line);
-}
-.nx-intent-dock__hint {
-  font-size: 11.5px;
-  color: var(--text-tertiary);
-}
-.nx-intent-dock__btns {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-.nx-intent-dock__confirm-btn {
-  height: 30px;
-  padding: 0 14px;
-  border: 0;
-  border-radius: 8px;
-  background: var(--text-primary);
-  color: var(--surface-window);
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.nx-intent-dock__confirm-btn:disabled { opacity: .45; cursor: not-allowed; }
-.nx-intent-wait-note {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 12px;
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--color-info) 6%, var(--surface-window));
-  color: var(--text-secondary);
-  font-size: 12px;
-}
-.nx-intent-wait-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--color-info);
-  flex: none;
-}
-
 </style>
 <style>/* inlined: ../_shared/hm-device.css */
 /* ==========================================================================
@@ -13646,19 +13474,18 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
   justify-content: center;
 }
 .nx-sess-model { display: none !important; }
-#ide-root .nx-wt-group .nx-sess-row { overflow: visible !important; }
-#ide-root .nx-wt-group .nx-sess-row {
+#ide-root .nx-proj__list > .nx-sess-row { overflow: visible !important; }
+#ide-root .nx-proj__list > .nx-sess-row {
   padding-left: 6px !important;
   padding-right: 6px !important;
   min-height: 27px !important;
   gap: 5px !important;
 }
-#ide-root .nx-wt-group .nx-sess-row .nx-wt-tag,
-#ide-root .nx-wt-group .nx-sess-row .nx-sess-flag,
-#ide-root .nx-wt-group .nx-sess-row .nx-sess-row__diff {
+#ide-root .nx-proj__list > .nx-sess-row .nx-sess-flag,
+#ide-root .nx-proj__list > .nx-sess-row .nx-sess-row__diff {
   display: none !important;
 }
-#ide-root .nx-wt-group .nx-sess-row:hover .nx-sess-model {
+#ide-root .nx-proj__list > .nx-sess-row:hover .nx-sess-model {
   display: none;
 }
 
@@ -15544,18 +15371,19 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  perspective: 1180px;
+  perspective: 1100px;
+  perspective-origin: 62% 45%;
   background-image: radial-gradient(circle, color-mix(in srgb, var(--text-primary) 13%, transparent) 1px, transparent 1px);
   background-size: 18px 18px;
 }
 #ide-root .nx-terrain-stack {
   --gap: 38px;
   position: relative;
-  width: 214px;
-  height: 368px;
+  width: 244px;
+  height: 392px;
   flex: none;
   transform-style: preserve-3d;
-  transform: rotateY(-38deg) rotateX(6deg) translateX(-18px) translateY(-10px);
+  transform: rotateY(24deg) rotateX(4deg) translateX(-16px);
   transition: transform 360ms var(--ease-standard, ease-out);
 }
 #ide-root .nx-terrain-stack[data-view="2d"] { transform: none; }
@@ -15567,10 +15395,11 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
   background: color-mix(in srgb, var(--nx-island-solid, var(--surface-window)) 68%, transparent);
   transform: translateZ(calc(var(--level, 0) * var(--gap)));
   transform-style: preserve-3d;
+  box-shadow: -8px 14px 26px color-mix(in srgb, var(--text-primary) 9%, transparent);
   pointer-events: none;
   transition: transform 360ms var(--ease-standard, ease-out), border-color 160ms var(--ease-standard, ease-out), background-color 160ms var(--ease-standard, ease-out);
 }
-#ide-root .nx-terrain-stack[data-view="2d"] .nx-terrain-plane { transform: none; border-color: transparent; background: transparent; }
+#ide-root .nx-terrain-stack[data-view="2d"] .nx-terrain-plane { transform: none; border-color: transparent; background: transparent; box-shadow: none; }
 #ide-root .nx-terrain-plane[data-selected="true"] {
   border-color: var(--border-focus);
   background: color-mix(in srgb, var(--surface-banner-info) 72%, transparent);
@@ -16248,7 +16077,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
   color: var(--text-primary);
 }
 
-/* Clear tree indentation (Host -> Project -> Worktree -> Session) */
+/* Clear tree indentation (Project -> Session) */
 #ide-root .nx-proj__list {
   margin-left: 11px !important;
   padding-left: 8px !important;
@@ -16376,53 +16205,189 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
 }
 
 
-/* === Uniform 4-level collapsible tree: Host -> Project -> Worktree -> Session === */
-#ide-root .nx-wt-group {
-  border-left: 0 !important;
-  margin-left: 0 !important;
-  padding: 2px 0 3px 0 !important;
+/* === Uniform two-level collapsible tree: Project -> Session === */
+#ide-root .nx-proj + .nx-proj { margin-top: 6px; }
+#ide-root .nx-proj__list > .nx-sess-row { margin-left: 0; }
+
+
+/* === NX_INTENT_DOCK_OVERRIDE (参考权限确认卡，底部覆盖输入框) === */
+.nx-intent-dock {
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--nx-island-solid, var(--surface-window));
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--text-primary) 10%, transparent);
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
-#ide-root .nx-wt-head {
-  cursor: pointer;
-  border-radius: 6px;
-  padding: 0 4px 0 2px;
+.nx-intent-dock[hidden] { display: none !important; }
+.nx-composer-wrap.is-intent-dock .de-composer,
+.nx-composer-wrap.is-intent-dock .de-composer__disclaimer,
+.nx-composer-wrap.is-intent-dock .nx-composer-toprow {
+  display: none !important;
+}
+.nx-intent-dock__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.nx-intent-dock__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.nx-intent-dock__badge {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--surface-banner-info);
+  color: var(--color-info);
+  font-size: 11px;
+  font-weight: 500;
+}
+.nx-intent-dock__steps {
+  display: inline-flex;
+  align-items: center;
   gap: 4px;
+  background: var(--nx-s3, var(--surface-field));
+  padding: 2px;
+  border-radius: 999px;
 }
-#ide-root .nx-wt-head:hover {
-  background: color-mix(in srgb, var(--text-primary) 4.5%, transparent);
+.nx-intent-dock__step {
+  border: 0;
+  background: transparent;
+  color: var(--text-tertiary);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
 }
-#ide-root .nx-wt-chev {
-  width: 14px;
-  height: 14px;
+.nx-intent-dock__step[data-state="done"] { color: var(--color-success, #16a34a); }
+.nx-intent-dock__step[data-state="active"] {
+  background: var(--surface-window);
+  color: var(--color-info);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0,0,0,.08);
+}
+.nx-intent-dock__opts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.nx-intent-dock__opts--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.nx-intent-dock__opt {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface-card, var(--nx-s3, var(--surface-field)));
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+.nx-intent-dock__opt:hover { border-color: color-mix(in srgb, var(--color-info) 55%, var(--line)); }
+.nx-intent-dock__opt[aria-pressed="true"] {
+  border-color: var(--color-info);
+  background: color-mix(in srgb, var(--color-info) 8%, var(--surface-window));
+}
+.nx-intent-dock__opt-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.nx-intent-dock__opt-title { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+.nx-intent-dock__opt-desc { font-size: 11.5px; color: var(--text-secondary); line-height: 1.35; }
+.nx-intent-dock__opt-num {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--text-tertiary);
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: color-mix(in srgb, var(--text-primary) 6%, transparent);
   flex: none;
-  transition: transform 140ms ease;
 }
-#ide-root .nx-wt-group[data-collapsed="true"] .nx-wt-chev {
-  transform: rotate(-90deg);
+.nx-intent-dock__opt[aria-pressed="true"] .nx-intent-dock__opt-num {
+  background: var(--color-info);
+  color: #fff;
 }
-#ide-root .nx-wt-children {
+.nx-intent-dock__foot {
   display: flex;
-  flex-direction: column;
-  gap: 1px;
-  margin-left: 8px;
-  padding-left: 8px;
-  border-left: 1px solid var(--nx-line, var(--line));
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
 }
-#ide-root[data-theme="dark"] .nx-wt-children {
-  border-left-color: rgba(255, 255, 255, 0.08);
+.nx-intent-dock__hint {
+  font-size: 11.5px;
+  color: var(--text-tertiary);
 }
-#ide-root .nx-wt-group[data-collapsed="true"] .nx-wt-children {
-  display: none !important;
+.nx-intent-dock__btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.nx-intent-dock__confirm-btn {
+  height: 30px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--text-primary);
+  color: var(--surface-window);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.nx-intent-dock__confirm-btn:disabled { opacity: .45; cursor: not-allowed; }
+.nx-intent-wait-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--color-info) 6%, var(--surface-window));
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+.nx-intent-wait-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-info);
+  flex: none;
 }
 
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+
+      <linearGradient id="hm-code-logo-c" x1="12" y1="10" x2="48" y2="55" gradientUnits="userSpaceOnUse"><stop stop-color="#D557FF"/><stop offset=".52" stop-color="#B777FF"/><stop offset="1" stop-color="#82B4FF"/></linearGradient>
+      <linearGradient id="hm-code-logo-spark" x1="43" y1="17" x2="54" y2="31" gradientUnits="userSpaceOnUse"><stop stop-color="#C268FF"/><stop offset="1" stop-color="#9297FF"/></linearGradient>
 
   <filter id="sa-bevel" x="-20%" y="-20%" width="140%" height="140%">
     <feGaussianBlur in="SourceAlpha" stdDeviation="1.1" result="blur"/>
@@ -16500,7 +16465,6 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
 <symbol id="nu-general-externallink" viewBox="0 0 16 16"><path d="M1 0.5C1 0.22 1.22 0 1.5 0L7 0L7 5.5C7 5.78 6.78 6 6.5 6C6.22 6 6 5.78 6 5.5L6 1.71L0.85 6.85C0.66 7.05 0.34 7.05 0.15 6.85C-0.05 6.66 -0.05 6.34 0.15 6.15L5.29 1L1.5 1C1.22 1 1 0.78 1 0.5Z" fill="currentColor" fill-rule="evenodd" transform="translate(4 5)"/></symbol>
 <symbol id="nu-general-settings" viewBox="0 0 16 16"><path d="M1.79 3.37C1.48 3.77 1.23 4.21 1.03 4.68L1.87 6.09C2.2 6.65 2.2 7.35 1.87 7.91L1.03 9.32C1.23 9.79 1.48 10.23 1.79 10.63L3.43 10.61C4.08 10.61 4.68 10.95 5 11.52L5.81 12.95C6.06 12.98 6.31 13 6.56 13C6.82 13 7.07 12.98 7.32 12.95L8.13 11.52C8.45 10.95 9.05 10.61 9.7 10.61L11.34 10.63C11.65 10.23 11.9 9.79 12.1 9.32L11.26 7.91C10.93 7.35 10.93 6.65 11.26 6.09L12.1 4.68C11.9 4.21 11.65 3.77 11.34 3.37L9.7 3.39C9.05 3.39 8.45 3.05 8.13 2.48L7.32 1.05C7.07 1.02 6.82 1 6.56 1C6.31 1 6.06 1.02 5.81 1.05L5 2.48C4.68 3.05 4.08 3.39 3.43 3.39L1.79 3.37ZM9.22 7C9.22 8.46 8.03 9.65 6.56 9.65C5.1 9.65 3.91 8.46 3.91 7C3.91 5.54 5.1 4.35 6.56 4.35C8.03 4.35 9.22 5.54 9.22 7ZM3.44 2.39C3.73 2.39 3.99 2.24 4.13 1.99L5 0.45C5.11 0.25 5.3 0.11 5.52 0.08C5.86 0.03 6.21 0 6.56 0C6.92 0 7.27 0.03 7.6 0.08C7.83 0.11 8.02 0.25 8.13 0.45L9 1.99C9.14 2.24 9.4 2.39 9.69 2.39L11.45 2.37C11.68 2.37 11.9 2.46 12.04 2.64C12.47 3.18 12.82 3.78 13.08 4.44C13.16 4.65 13.14 4.88 13.02 5.08L12.12 6.6C11.97 6.85 11.97 7.15 12.12 7.4L13.02 8.92C13.14 9.12 13.16 9.35 13.08 9.56C12.82 10.22 12.47 10.82 12.04 11.36C11.9 11.54 11.68 11.63 11.45 11.63L9.69 11.61C9.4 11.61 9.14 11.76 9 12.01L8.13 13.55C8.02 13.75 7.83 13.89 7.6 13.92C7.27 13.97 6.92 14 6.56 14C6.21 14 5.86 13.97 5.52 13.92C5.3 13.89 5.11 13.75 5 13.55L4.13 12.01C3.99 11.76 3.73 11.61 3.44 11.61L1.67 11.63C1.45 11.63 1.23 11.54 1.09 11.36C0.66 10.82 0.31 10.22 0.05 9.56C-0.03 9.35 -0.01 9.11 0.11 8.92L1.01 7.4C1.15 7.15 1.15 6.85 1.01 6.6L0.11 5.08C-0.01 4.89 -0.03 4.65 0.05 4.44C0.31 3.78 0.66 3.18 1.09 2.64C1.23 2.46 1.45 2.37 1.67 2.37L3.44 2.39ZM8.22 7C8.22 7.91 7.48 8.65 6.56 8.65C5.65 8.65 4.91 7.91 4.91 7C4.91 6.09 5.65 5.35 6.56 5.35C7.48 5.35 8.22 6.09 8.22 7Z" fill="currentColor" fill-rule="evenodd" transform="translate(1.44 1)"/></symbol>
 <symbol id="nu-general-undo" viewBox="0 0 16 16"><path d="M0.5 4.5C0.5 4.5 4.5 0 8 0C13 0 13 5 13 5M0 2L0 5L3 5" fill="currentColor" transform="translate(1.5 5.5)"/></symbol>
-<symbol id="nu-nodes-module" viewBox="0 0 16 16"><path d="M0 1.87C0 0.84 0.78 0 1.75 0L5.04 0C5.3 0 5.55 0.1 5.74 0.28L7.5 2L12 2C13.1 2 14 2.9 14 4L14 6.17C13.69 6.06 13.35 6 13 6L10 6C8.34 6 7 7.34 7 9L7 12L1.75 12C0.78 12 0 11.16 0 10.13L0 1.87Z" fill="currentColor" transform="translate(1 2)"/><path d="M7.09 3L12 3C12.55 3 13 3.45 13 4L13 6C13.35 6 13.69 6.06 14 6.17L14 4C14 2.9 13.1 2 12 2L7.5 2L5.74 0.28C5.55 0.1 5.3 0 5.04 0L1.75 0C0.78 0 0 0.84 0 1.87L0 10.13C0 11.16 0.78 12 1.75 12L7 12L7 11L1.75 11C1.4 11 1 10.67 1 10.13L1 1.87C1 1.33 1.4 1 1.75 1L5.04 1L7.09 3Z" fill="currentColor" transform="translate(1 2)"/><rect width="5" height="5" rx="1" fill="currentColor" stroke="var(--color-info, #3574F0)" stroke-width="1" transform="translate(10 10)"/></symbol>
 <symbol id="sa-grad-6" viewBox="0 0 24 24"><g transform="translate(0.6,1.2)" opacity=".13"><circle cx="12" cy="12" r="7.2" fill="none" stroke="#10B981" stroke-width="3.6" stroke-dasharray="7.5 3.8"/><rect x="9.1" y="9.1" width="5.8" height="5.8" rx="1.6" transform="rotate(45 12 12)" fill="#10B981"/></g><g filter="url(#sa-bevel)"><circle cx="12" cy="12" r="7.2" fill="none" stroke="url(#sa-r6)" stroke-width="3.6" stroke-dasharray="7.5 3.8"/><rect x="9.1" y="9.1" width="5.8" height="5.8" rx="1.6" transform="rotate(45 12 12)" fill="url(#sa-r6)"/></g><circle cx="11.2" cy="10.8" r="1.2" fill="#ECFDF5" opacity=".75"/></symbol>
 <symbol id="sa-grad-8" viewBox="0 0 24 24"><path d="M7.2 15.7 14.9 8a3.8 3.8 0 1 1 5.4 5.4l-7.7 7.7a5 5 0 0 1-5.4-5.4Z" fill="#8B5CF6" opacity=".13"/><g filter="url(#sa-bevel)"><path d="M6.5 14.5 14.2 6.8a3.8 3.8 0 1 1 5.4 5.4l-7.7 7.7a5 5 0 0 1-5.4-5.4Z" fill="url(#sa-r8)" opacity=".72"/><circle cx="15.8" cy="9.2" r="4" fill="url(#sa-r8)"/></g><ellipse cx="14.6" cy="7.9" rx="1.6" ry="1" transform="rotate(-35 14.6 7.9)" fill="url(#sa-shine)"/></symbol>
 </defs></svg>
@@ -16753,7 +16717,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
   <!-- 2. 主体工作区：左 DevEco Code 侧栏 | 中 AI 主画布 | 右工作画布 | 最右 44px 工具条 -->
   <div class="de-window__body">
 
-    <!-- 左侧 DevEco Code 侧栏（ZCode 布局：顶紧凑头 | 多机器工作树列表 | 添加机器 | 额度条 | 底部账号与设置） -->
+    <!-- 左侧 DevEco Code 侧栏（顶紧凑头 | Project → Session 两层列表 | 底部账号与设置） -->
     <aside class="de-nav nx-sidebar" id="side-sessions" aria-label="DevEco Code 会话与能力">
       <div class="nx-side-top">
         <img class="nx-brand-logo" src="../deveco-code-logo/assets/dir01-user-flow-mark.png" alt="DevEco Code" width="22" height="22">
@@ -16839,139 +16803,43 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
         </div>
       </div>
       <div class="nx-tree-scroll" id="nx-tree-scroll">
-        <!-- 主机 1：本机 Mac -->
-        <div class="nx-host" data-host="local">
-          <button type="button" class="nx-host__bar" data-host-toggle="host-local-body" aria-expanded="true">
-            <svg class="nx-host__icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="3" width="12" height="8" rx="1.4" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 13h5M8 11v2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-            <span class="nx-host__name">本机 Mac</span>
-            <span class="nx-host__dot" title="在线"></span>
-            <span class="nx-host__cnt">1</span>
-            <svg class="nx-host__chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5l3 3 3-3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="nx-host__body" id="host-local-body">
-            <div class="nx-proj" data-project="healthy" data-active="true">
-              <div class="nx-proj__row">
+        <!-- Project → Session：统一两层会话树，机器与 Worktree 仅在各自管理视图中呈现。 -->
+        <div class="nx-proj" data-project="healthy" data-active="true">
+          <div class="nx-proj__row">
                 <button type="button" class="nx-proj__chev" data-group-toggle="proj-healthy-list" aria-expanded="true" aria-label="折叠 Healthy_life"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="M3 4.5l3 3 3-3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                 <button type="button" class="nx-proj__name" data-open-project="healthy"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-工具栏-ic-ide-folder"/></svg><span>Healthy_life</span></button>
                 <button type="button" class="nx-proj__add" data-new-in-project="healthy" title="在该项目下新建对话" aria-label="在 Healthy_life 新建对话"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-add"/></svg></button>
               </div>
-              <div class="nx-proj__list" id="proj-healthy-list">
-                <div class="nx-wt-group" data-wt-group="init" data-wt-branch="main">
-                  <div class="nx-wt-head" data-branch-tip="main" title="分支：main" role="button" tabindex="0" aria-expanded="true">
-                    <span class="nx-wt-chev" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11" fill="none"><path d="M3 4.5l3 3 3-3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                    <span class="de-dot-status" data-tone="warn" title="待确认"></span>
-                    <span class="nx-wt-head__title">需求启动与建工程</span>
-                    <button type="button" class="nx-wt-add" data-wt-add="init" title="在此任务组新增并发 Agent" aria-label="新增并发 Agent"><svg viewBox="0 0 14 14" width="12" height="12" fill="none" aria-hidden="true"><path d="M7 2.5v9M2.5 7h9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
-                  </div>
-                  <div class="nx-wt-branch">main</div>
-                  <div class="nx-wt-children">
+          <div class="nx-proj__list" id="proj-healthy-list">
                   <button type="button" class="nx-sess-row" data-session="s_create" data-project="healthy" data-status="done" data-starred="false" title="无需预先创建工程，直接用对话创建工程"><span class="nx-done-check" title="已完成"><svg viewBox="0 0 12 12" width="11" height="11" fill="none"><circle cx="6" cy="6" r="4.8" stroke="currentColor" stroke-width="1.2"/><path d="M4 6.1l1.4 1.4 2.7-2.8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nx-ag-mini-icon nx-ag-mini-icon--glm" data-model-tip="glm-5.1" title="GLM 5.1"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><use href="#ag-logo-glm"/></svg></span><span class="nx-sess-row__title">对话创建工程</span><span class="nx-sess-model">glm-5.1</span><span class="nx-sess-row__time">3m</span><span class="nx-sess-actions"><span class="nx-sess-act" role="button" tabindex="0" data-sess-act="star" aria-pressed="false" title="置顶到顶部"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-pin"/></svg></span><span class="nx-sess-act" role="button" tabindex="0" data-sess-act="archive" title="归档"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-delete"/></svg></span></span></button>
                   <button type="button" class="nx-sess-row" data-session="s_intent" data-project="healthy" data-status="waiting" data-starred="false" title="三步选定功能模块、应用类型与界面风格"><span class="de-dot-status" data-tone="warn" title="待确认"></span><span class="nx-ag-mini-icon nx-ag-mini-icon--codex" data-model-tip="codex" title="Codex"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><use href="#ag-logo-codex"/></svg></span><span class="nx-sess-row__title">生成式意图确认</span><span class="nx-sess-model">codex</span><span class="nx-sess-row__time">6m</span><span class="nx-sess-actions"><span class="nx-sess-act" role="button" tabindex="0" data-sess-act="star" aria-pressed="false" title="置顶到顶部"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-pin"/></svg></span><span class="nx-sess-act" role="button" tabindex="0" data-sess-act="archive" title="归档"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-delete"/></svg></span></span></button>
-                  </div>
-                </div>
-
-                <div class="nx-wt-group" data-wt-group="cart" data-wt-branch="feat/cart-checkout">
-                  <div class="nx-wt-head" data-branch-tip="feat/cart-checkout" title="分支：feat/cart-checkout" role="button" tabindex="0" aria-expanded="true">
-                    <span class="nx-wt-chev" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11" fill="none"><path d="M3 4.5l3 3 3-3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                    <span class="de-dot-status" data-tone="warn" title="待确认"></span>
-                    <span class="nx-wt-head__title">购物车结算重构</span>
-                    <button type="button" class="nx-wt-add" data-wt-add="cart" title="在此 Worktree 新增并发 Agent" aria-label="新增并发 Agent"><svg viewBox="0 0 14 14" width="12" height="12" fill="none" aria-hidden="true"><path d="M7 2.5v9M2.5 7h9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
-                  </div>
-                  <div class="nx-wt-branch">feat/cart-checkout</div>
-                  <div class="nx-wt-children">
-                  <button type="button" class="nx-sess-row" data-session="s1" data-project="healthy" data-status="waiting" data-starred="true"><span class="de-dot-status" data-tone="warn" title="待确认"></span><span class="nx-ag-mini-icon nx-ag-mini-icon--glm" data-model-tip="glm-5.1" title="GLM 5.1"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><use href="#ag-logo-glm"/></svg></span><span class="nx-sess-row__title">结算底栏避让与拾取</span><span class="nx-wt-tag">wt/cart</span><span class="nx-sess-row__diff"><span class="add">+24</span><span class="del">-8</span></span><span class="nx-sess-model">glm-5.1</span><span class="nx-sess-row__time" title="2026-12-08 19:52">now</span><span class="nx-sess-actions"><span class="nx-sess-act" role="button" tabindex="0" data-sess-act="star" aria-pressed="true" title="取消收藏"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-pin"/></svg></span><span class="nx-sess-act" role="button" tabindex="0" data-sess-act="archive" title="归档"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-delete"/></svg></span></span></button>
+                  <button type="button" class="nx-sess-row" data-session="s1" data-project="healthy" data-status="waiting" data-starred="true"><span class="de-dot-status" data-tone="warn" title="待确认"></span><span class="nx-ag-mini-icon nx-ag-mini-icon--glm" data-model-tip="glm-5.1" title="GLM 5.1"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><use href="#ag-logo-glm"/></svg></span><span class="nx-sess-row__title">结算底栏避让与拾取</span><span class="nx-sess-row__diff"><span class="add">+24</span><span class="del">-8</span></span><span class="nx-sess-model">glm-5.1</span><span class="nx-sess-row__time" title="2026-12-08 19:52">now</span><span class="nx-sess-actions"><span class="nx-sess-act" role="button" tabindex="0" data-sess-act="star" aria-pressed="true" title="取消收藏"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-pin"/></svg></span><span class="nx-sess-act" role="button" tabindex="0" data-sess-act="archive" title="归档"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-delete"/></svg></span></span></button>
                   <button type="button" class="nx-sess-row" data-session="s3" data-project="healthy" data-status="error" data-starred="false"><span class="nx-done-check" title="已完成 · 含 1 项待核销"><svg viewBox="0 0 12 12" width="11" height="11" fill="none"><circle cx="6" cy="6" r="4.8" stroke="currentColor" stroke-width="1.2"/><path d="M4 6.1l1.4 1.4 2.7-2.8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nx-ag-mini-icon nx-ag-mini-icon--codex" data-model-tip="codex" title="Codex"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><use href="#ag-logo-codex"/></svg></span><span class="nx-sess-row__title">三形态 SafeArea 复验</span><span class="nx-sess-flag">最近</span><span class="nx-sess-model">codex</span><span class="nx-sess-row__time" title="2026-12-08 16:40">12m</span><span class="nx-sess-actions"><span class="nx-sess-act" role="button" tabindex="0" data-sess-act="star" aria-pressed="false" title="收藏"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-pin"/></svg></span><span class="nx-sess-act" role="button" tabindex="0" data-sess-act="archive" title="归档"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-delete"/></svg></span></span></button>
-                  </div>
-                </div>
-
-                <div class="nx-wt-group" data-wt-group="perf" data-wt-branch="wt/perf">
-                  <div class="nx-wt-head" data-branch-tip="wt/perf" title="分支：wt/perf" role="button" tabindex="0" aria-expanded="true">
-                    <span class="nx-wt-chev" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11" fill="none"><path d="M3 4.5l3 3 3-3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                    <span class="nx-run-ring" title="运行中"></span>
-                    <span class="nx-wt-head__title">增量构建与性能画像</span>
-                    <button type="button" class="nx-wt-add" data-wt-add="perf" title="在此 Worktree 新增并发 Agent" aria-label="新增并发 Agent"><svg viewBox="0 0 14 14" width="12" height="12" fill="none" aria-hidden="true"><path d="M7 2.5v9M2.5 7h9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
-                  </div>
-                  <div class="nx-wt-branch">wt/perf</div>
-                  <div class="nx-wt-children">
-                  <button type="button" class="nx-sess-row" data-session="s2" data-project="healthy" data-status="running" data-starred="false"><span class="nx-run-ring" title="运行中"></span><span class="nx-ag-mini-icon nx-ag-mini-icon--ds" data-model-tip="ds-v4" title="DeepSeek V4"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><use href="#ag-logo-ds"/></svg></span><span class="nx-sess-row__title">增量构建 4 轨画像</span><span class="nx-wt-tag">wt/perf</span><span class="nx-sess-model">ds-v4</span><span class="nx-sess-row__time" title="2026-12-08 19:44">8m</span><span class="nx-sess-actions"><span class="nx-sess-act" role="button" tabindex="0" data-sess-act="star" aria-pressed="false" title="收藏"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-pin"/></svg></span><span class="nx-sess-act nx-sess-act--stop" role="button" tabindex="0" data-sess-act="stop" title="停止任务"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-stop"/></svg></span><span class="nx-sess-act" role="button" tabindex="0" data-sess-act="archive" title="归档"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-delete"/></svg></span></span></button>
+                  <button type="button" class="nx-sess-row" data-session="s2" data-project="healthy" data-status="running" data-starred="false"><span class="nx-run-ring" title="运行中"></span><span class="nx-ag-mini-icon nx-ag-mini-icon--ds" data-model-tip="ds-v4" title="DeepSeek V4"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><use href="#ag-logo-ds"/></svg></span><span class="nx-sess-row__title">增量构建 4 轨画像</span><span class="nx-sess-model">ds-v4</span><span class="nx-sess-row__time" title="2026-12-08 19:44">8m</span><span class="nx-sess-actions"><span class="nx-sess-act" role="button" tabindex="0" data-sess-act="star" aria-pressed="false" title="收藏"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-pin"/></svg></span><span class="nx-sess-act nx-sess-act--stop" role="button" tabindex="0" data-sess-act="stop" title="停止任务"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-stop"/></svg></span><span class="nx-sess-act" role="button" tabindex="0" data-sess-act="archive" title="归档"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-delete"/></svg></span></span></button>
                   <button type="button" class="nx-sess-row" data-session="s4" data-project="healthy" data-status="done" data-starred="true"><span class="nx-done-check" title="已完成"><svg viewBox="0 0 12 12" width="11" height="11" fill="none"><circle cx="6" cy="6" r="4.8" stroke="currentColor" stroke-width="1.2"/><path d="M4 6.1l1.4 1.4 2.7-2.8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nx-ag-mini-icon nx-ag-mini-icon--glm" data-model-tip="glm-5.1" title="GLM 5.1"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><use href="#ag-logo-glm"/></svg></span><span class="nx-sess-row__title">首装冷启动耗时优化</span><span class="nx-sess-flag">置顶</span><span class="nx-sess-model">glm-5.1</span><span class="nx-sess-row__time" title="2026-12-08 19:27">25m</span><span class="nx-sess-actions"><span class="nx-sess-act" role="button" tabindex="0" data-sess-act="star" aria-pressed="true" title="取消收藏"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-pin"/></svg></span><span class="nx-sess-act" role="button" tabindex="0" data-sess-act="archive" title="归档"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-delete"/></svg></span></span></button>
                   <button type="button" class="nx-sess-row" data-session="s6" data-project="healthy" data-status="running" data-starred="false"><span class="nx-run-ring" title="运行中"></span><span class="nx-ag-mini-icon nx-ag-mini-icon--claude" data-model-tip="claude" title="Claude 4"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><use href="#ag-logo-claude"/></svg></span><span class="nx-sess-row__title">ArkTS 列表帧率排查</span><span class="nx-sess-flag">置顶</span><span class="nx-sess-model">claude</span><span class="nx-sess-row__time" title="2026-12-08 18:45">1h</span><span class="nx-sess-actions"><span class="nx-sess-act" role="button" tabindex="0" data-sess-act="star" aria-pressed="false" title="收藏"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-pin"/></svg></span><span class="nx-sess-act nx-sess-act--stop" role="button" tabindex="0" data-sess-act="stop" title="停止任务"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-stop"/></svg></span><span class="nx-sess-act" role="button" tabindex="0" data-sess-act="archive" title="归档"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-delete"/></svg></span></span></button>
-                  </div>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
-
-        <!-- 主机 2：远端鸿蒙构建机 -->
-        <div class="nx-host" data-host="build">
-          <button type="button" class="nx-host__bar" data-host-toggle="host-build-body" aria-expanded="true">
-            <svg class="nx-host__icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="2.5" width="12" height="4.5" rx="1" stroke="currentColor" stroke-width="1.25"/><rect x="2" y="9" width="12" height="4.5" rx="1" stroke="currentColor" stroke-width="1.25"/><circle cx="4.5" cy="4.75" r="0.7" fill="currentColor"/><circle cx="4.5" cy="11.25" r="0.7" fill="currentColor"/></svg>
-            <span class="nx-host__name">鸿蒙构建机</span>
-            <span class="nx-host__sub">hm-build.local</span>
-            <span class="nx-host__dot" title="在线"></span>
-            <span class="nx-host__cnt">1</span>
-            <svg class="nx-host__chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5l3 3 3-3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="nx-host__body" id="host-build-body">
-            <div class="nx-proj" data-project="pay">
-              <div class="nx-proj__row">
+        <div class="nx-proj" data-project="pay">
+          <div class="nx-proj__row">
                 <button type="button" class="nx-proj__chev" data-group-toggle="proj-pay-list" aria-expanded="false" aria-label="展开 HarmonyPay_Kit"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="M3 4.5l3 3 3-3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                 <button type="button" class="nx-proj__name" data-open-project="pay"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-工具栏-ic-ide-folder"/></svg><span>HarmonyPay_Kit</span></button>
                 <button type="button" class="nx-proj__add" data-new-in-project="pay" title="在该项目下新建对话" aria-label="在 HarmonyPay_Kit 新建对话"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-add"/></svg></button>
               </div>
-              <div class="nx-proj__list" id="proj-pay-list" hidden>
-                <div class="nx-wt-group" data-wt-group="signing" data-wt-branch="fix/agc-signing">
-                  <div class="nx-wt-head" data-branch-tip="fix/agc-signing" title="分支：fix/agc-signing" role="button" tabindex="0" aria-expanded="true">
-                    <span class="nx-wt-chev" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11" fill="none"><path d="M3 4.5l3 3 3-3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                    <span class="nx-done-check" title="已完成"><svg viewBox="0 0 12 12" width="11" height="11" fill="none"><circle cx="6" cy="6" r="4.8" stroke="currentColor" stroke-width="1.2"/><path d="M4 6.1l1.4 1.4 2.7-2.8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                    <span class="nx-wt-head__title">AGC 签名与门禁</span>
-                    <button type="button" class="nx-wt-add" data-wt-add="signing" title="在此 Worktree 新增并发 Agent" aria-label="新增并发 Agent"><svg viewBox="0 0 14 14" width="12" height="12" fill="none" aria-hidden="true"><path d="M7 2.5v9M2.5 7h9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
-                  </div>
-                  <div class="nx-wt-branch">fix/agc-signing</div>
-                  <div class="nx-wt-children">
+          <div class="nx-proj__list" id="proj-pay-list" hidden>
                   <button type="button" class="nx-sess-row" data-session="s5" data-project="pay" data-status="done" data-starred="false"><span class="nx-done-check"><svg viewBox="0 0 12 12" width="11" height="11" fill="none"><circle cx="6" cy="6" r="4.8" stroke="currentColor" stroke-width="1.2"/><path d="M4 6.1l1.4 1.4 2.7-2.8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nx-ag-mini-icon nx-ag-mini-icon--glm" data-model-tip="glm-5.1" title="GLM 5.1"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><use href="#ag-logo-glm"/></svg></span><span class="nx-sess-row__title">门禁 CLI 与签名发布</span><span class="nx-sess-model">glm-5.1</span><span class="nx-sess-row__time">4d</span></button>
                   <button type="button" class="nx-sess-row" data-session="s11" data-project="pay" data-status="done" data-starred="false"><span class="nx-done-check"><svg viewBox="0 0 12 12" width="11" height="11" fill="none"><circle cx="6" cy="6" r="4.8" stroke="currentColor" stroke-width="1.2"/><path d="M4 6.1l1.4 1.4 2.7-2.8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nx-ag-mini-icon nx-ag-mini-icon--codex" data-model-tip="codex" title="Codex"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><use href="#ag-logo-codex"/></svg></span><span class="nx-sess-row__title">依赖缺失与签名排查</span><span class="nx-sess-model">codex</span><span class="nx-sess-row__time">8d</span></button>
-                  </div>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
-
-        <!-- 主机 3：云测节点 -->
-        <div class="nx-host" data-host="cloud">
-          <button type="button" class="nx-host__bar" data-host-toggle="host-cloud-body" aria-expanded="true">
-            <svg class="nx-host__icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5h7.2a2.6 2.6 0 0 0 .3-5.18A3.8 3.8 0 0 0 4.6 5.6 2.9 2.9 0 0 0 4.5 11.5Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></svg>
-            <span class="nx-host__name">云测节点</span>
-            <span class="nx-host__sub">cloud-hm.vps</span>
-            <span class="nx-host__dot" title="在线"></span>
-            <span class="nx-host__cnt">1</span>
-            <svg class="nx-host__chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5l3 3 3-3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="nx-host__body" id="host-cloud-body">
-            <div class="nx-proj" data-project="wear">
-              <div class="nx-proj__row">
+        <div class="nx-proj" data-project="wear">
+          <div class="nx-proj__row">
                 <button type="button" class="nx-proj__chev" data-group-toggle="proj-wear-list" aria-expanded="false" aria-label="展开 SmartHome_Wearable"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="M3 4.5l3 3 3-3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                 <button type="button" class="nx-proj__name" data-open-project="wear"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-工具栏-ic-ide-folder"/></svg><span>SmartHome_Wearable</span></button>
                 <button type="button" class="nx-proj__add" data-new-in-project="wear" title="在该项目下新建对话" aria-label="在 SmartHome_Wearable 新建对话"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-add"/></svg></button>
               </div>
-              <div class="nx-proj__list" id="proj-wear-list" hidden>
-                <div class="nx-wt-group" data-wt-group="watch" data-wt-branch="wt/watch-ui">
-                  <div class="nx-wt-head" data-branch-tip="wt/watch-ui" title="分支：wt/watch-ui" role="button" tabindex="0" aria-expanded="true">
-                    <span class="nx-wt-chev" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11" fill="none"><path d="M3 4.5l3 3 3-3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                    <span class="nx-done-check"><svg viewBox="0 0 12 12" width="11" height="11" fill="none"><circle cx="6" cy="6" r="4.8" stroke="currentColor" stroke-width="1.2"/><path d="M4 6.1l1.4 1.4 2.7-2.8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                    <span class="nx-wt-head__title">穿戴端 UI 回归</span>
-                    <button type="button" class="nx-wt-add" data-wt-add="watch" title="在此 Worktree 新增并发 Agent" aria-label="新增并发 Agent"><svg viewBox="0 0 14 14" width="12" height="12" fill="none" aria-hidden="true"><path d="M7 2.5v9M2.5 7h9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
-                  </div>
-                  <div class="nx-wt-branch">wt/watch-ui</div>
-                  <div class="nx-wt-children">
+          <div class="nx-proj__list" id="proj-wear-list" hidden>
                   <button type="button" class="nx-sess-row" data-session="s7" data-project="wear" data-status="done" data-starred="false"><span class="nx-done-check"><svg viewBox="0 0 12 12" width="11" height="11" fill="none"><circle cx="6" cy="6" r="4.8" stroke="currentColor" stroke-width="1.2"/><path d="M4 6.1l1.4 1.4 2.7-2.8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nx-ag-mini-icon nx-ag-mini-icon--ds" data-model-tip="ds-v4" title="DeepSeek V4"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><use href="#ag-logo-ds"/></svg></span><span class="nx-sess-row__title">Canvas 低端机卡顿修复</span><span class="nx-sess-model">ds-v4</span><span class="nx-sess-row__time">1d</span></button>
                   <button type="button" class="nx-sess-row" data-session="s8" data-project="wear" data-status="done" data-starred="false"><span class="nx-done-check"><svg viewBox="0 0 12 12" width="11" height="11" fill="none"><circle cx="6" cy="6" r="4.8" stroke="currentColor" stroke-width="1.2"/><path d="M4 6.1l1.4 1.4 2.7-2.8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nx-ag-mini-icon nx-ag-mini-icon--claude" data-model-tip="claude" title="Claude 4"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><use href="#ag-logo-claude"/></svg></span><span class="nx-sess-row__title">深色模式主题色适配</span><span class="nx-sess-model">claude</span><span class="nx-sess-row__time">17d</span></button>
-                  </div>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </div>
@@ -17015,12 +16883,6 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
         </div>
       </div>
 
-      <div class="nx-side-popover" id="nx-wt-agent-pop" role="menu" hidden>
-        <button type="button" role="menuitem" data-spawn-model="glm-5.1" data-spawn-cls="glm"><span><svg viewBox="0 0 24 24" width="12" height="12" style="color:#3859FF" aria-hidden="true"><use href="#ag-logo-glm"/></svg>GLM 5.1</span><small>通用代码</small></button>
-        <button type="button" role="menuitem" data-spawn-model="claude" data-spawn-cls="claude"><span><svg viewBox="0 0 24 24" width="12" height="12" style="color:#D97757" aria-hidden="true"><use href="#ag-logo-claude"/></svg>Claude 4</span><small>架构重构</small></button>
-        <button type="button" role="menuitem" data-spawn-model="codex" data-spawn-cls="codex"><span><svg viewBox="0 0 24 24" width="12" height="12" style="color:#10A37F" aria-hidden="true"><use href="#ag-logo-codex"/></svg>Codex 5.3</span><small>并行验证</small></button>
-        <button type="button" role="menuitem" data-spawn-model="ds-v4" data-spawn-cls="ds"><span><svg viewBox="0 0 24 24" width="12" height="12" style="color:#4D6BFE" aria-hidden="true"><use href="#ag-logo-ds"/></svg>DeepSeek V4</span><small>性能调优</small></button>
-      </div>
     </aside>
 
     <!-- 左侧拖拽分割柄（180px-340px，<216px 隐藏时间，<150px 自动折叠） -->
@@ -18921,7 +18783,7 @@ cindy@deveco Healthy_life % </pre>
       <div class="nx-skill-row"><span><strong>鸿蒙构建机</strong> · hm-build.local</span><span class="de-tag de-tag--success">在线</span></div>
       <div class="nx-skill-row"><span><strong>云测节点</strong> · cloud-hm.vps</span><span class="de-tag de-tag--success">在线</span></div>
     </div>
-    <div style="font-size:12px;color:var(--text-secondary);margin-bottom:8px">添加机器（纳管后自动同步到左侧工作树）</div>
+    <div style="font-size:12px;color:var(--text-secondary);margin-bottom:8px">添加机器（仅用于远程构建与任务调度，不改变 Session 树层级）</div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
       <button type="button" class="de-button de-button--secondary de-button--s" data-add-host="Mac mini" data-add-sub="mac-mini.local">+ Mac mini · SSH</button>
       <button type="button" class="de-button de-button--secondary de-button--s" data-add-host="远端编译机" data-add-sub="hm-linux-02">+ 远端鸿蒙编译机 · Linux</button>
@@ -26275,126 +26137,16 @@ cindy@deveco Healthy_life % </pre>
     renderAgents();
   })();
 
-  /* === NX80_ORCA_HERDR_SIDEBAR_TREE_JS === */
-  (function initNxSidebarMultiMachineTree() {
-    var treeScroll = document.getElementById('nx-tree-scroll');
-    var wtPop = document.getElementById('nx-wt-agent-pop');
-    var addMachineBtn = document.getElementById('btn-nx-add-machine');
-    var addMachinePop = document.getElementById('nx-add-machine-pop');
-    var activeWtGroup = null;
-    var spawnSeq = 1;
-    var hostSeq = 1;
-
-    var modelIcons = {
-      glm: '<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><use href="#ag-logo-glm"/></svg>',
-      codex: '<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><use href="#ag-logo-codex"/></svg>',
-      ds: '<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><use href="#ag-logo-ds"/></svg>',
-      claude: '<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><use href="#ag-logo-claude"/></svg>'
-    };
-
-    function placePop(pop, anchor, above) {
-      var r = anchor.getBoundingClientRect();
-      pop.hidden = false;
-      var pw = pop.offsetWidth || 172;
-      var ph = pop.offsetHeight || 120;
-      var left = Math.min(Math.max(8, r.left), window.innerWidth - pw - 8);
-      var top = above ? Math.max(8, r.top - ph - 6) : Math.min(window.innerHeight - ph - 8, r.bottom + 4);
-      pop.style.left = left + 'px';
-      pop.style.top = top + 'px';
-    }
-
-    if (treeScroll) {
-      treeScroll.addEventListener('keydown', function(e) {
-        if (e.key !== 'Enter' && e.key !== ' ') return;
-        var wtHead = e.target.closest('.nx-wt-head');
-        if (!wtHead || e.target.closest('.nx-wt-add')) return;
-        e.preventDefault();
-        wtHead.click();
-      });
-      treeScroll.addEventListener('click', function(e) {
-        var hBtn = e.target.closest('[data-host-toggle]');
-        if (hBtn) {
-          var bid = hBtn.getAttribute('data-host-toggle');
-          var body = document.getElementById(bid);
-          if (body) {
-            var expanded = hBtn.getAttribute('aria-expanded') === 'true';
-            hBtn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
-            body.hidden = expanded;
-          }
-          return;
-        }
-        var wtHead = e.target.closest('.nx-wt-head');
-        if (wtHead && !e.target.closest('.nx-wt-add')) {
-          var wg = wtHead.closest('.nx-wt-group');
-          if (wg) {
-            var nextCol = wg.getAttribute('data-collapsed') !== 'true';
-            wg.setAttribute('data-collapsed', nextCol ? 'true' : 'false');
-            wtHead.setAttribute('aria-expanded', nextCol ? 'false' : 'true');
-          }
-          return;
-        }
-        var wtAdd = e.target.closest('[data-wt-add]');
-        if (wtAdd && wtPop) {
-          e.stopPropagation();
-          if (addMachinePop) addMachinePop.hidden = true;
-          activeWtGroup = wtAdd.closest('.nx-wt-group');
-          placePop(wtPop, wtAdd, false);
-          return;
-        }
-      });
-    }
-
-    if (wtPop) {
-      wtPop.addEventListener('click', function(e) {
-        var opt = e.target.closest('[data-spawn-model]');
-        if (!opt || !activeWtGroup) return;
-        var model = opt.getAttribute('data-spawn-model');
-        var cls = opt.getAttribute('data-spawn-cls') || 'glm';
-        var titleText = activeWtGroup.querySelector('.nx-wt-head__title');
-        var label = (titleText ? titleText.textContent.trim() : '任务') + ' · 并行 ' + spawnSeq++;
-        var btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'nx-sess-row';
-        btn.setAttribute('data-session', 's1');
-        btn.setAttribute('data-project', 'healthy');
-        btn.setAttribute('data-status', 'running');
-        btn.setAttribute('data-starred', 'false');
-        btn.innerHTML = '<span class="nx-run-ring" title="运行中"></span>' +
-          '<span class="nx-ag-mini-icon nx-ag-mini-icon--' + cls + '" data-model-tip="' + model + '" title="' + model + '">' + (modelIcons[cls] || modelIcons.glm) + '</span>' +
-          '<span class="nx-sess-row__title">' + label + '</span>' +
-          '<span class="nx-sess-row__time">now</span>';
-        var wtCh = activeWtGroup.querySelector('.nx-wt-children') || activeWtGroup;
-        activeWtGroup.setAttribute('data-collapsed', 'false');
-        var wtH = activeWtGroup.querySelector('.nx-wt-head');
-        if (wtH) wtH.setAttribute('aria-expanded', 'true');
-        wtCh.appendChild(btn);
-        wtPop.hidden = true;
-        if (typeof showToast === 'function') showToast('已在当前 Worktree 派发 ' + model + ' 并发 Agent');
-      });
-    }
-
+  /* === NX80_PROJECT_SESSION_TREE_JS === */
+  (function initNxSidebarProjectSessionTree() {
     var setPaneMachines = document.getElementById('set-pane-machines');
     var setHostList = document.getElementById('settings-host-list');
     if (setPaneMachines) {
       setPaneMachines.addEventListener('click', function(e) {
         var opt = e.target.closest('[data-add-host]');
-        if (!opt || !treeScroll) return;
+        if (!opt) return;
         var name = opt.getAttribute('data-add-host');
         var sub = opt.getAttribute('data-add-sub');
-        var bid = 'host-extra-body-' + hostSeq++;
-        var div = document.createElement('div');
-        div.className = 'nx-host';
-        div.innerHTML = '<button type="button" class="nx-host__bar" data-host-toggle="' + bid + '" aria-expanded="true">' +
-          '<svg class="nx-host__icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="2.5" width="12" height="4.5" rx="1" stroke="currentColor" stroke-width="1.25"/><rect x="2" y="9" width="12" height="4.5" rx="1" stroke="currentColor" stroke-width="1.25"/><circle cx="4.5" cy="4.75" r="0.7" fill="currentColor"/><circle cx="4.5" cy="11.25" r="0.7" fill="currentColor"/></svg>' +
-          '<span class="nx-host__name">' + name + '</span>' +
-          '<span class="nx-host__sub">' + sub + '</span>' +
-          '<span class="nx-host__dot" title="已连接在线"></span>' +
-          '<span class="nx-host__cnt">0</span>' +
-          '<svg class="nx-host__chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5l3 3 3-3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-          '</button>' +
-          '<div class="nx-host__body" id="' + bid + '"><div style="padding:4px 10px;font-size:11px;color:var(--text-tertiary)">已连接在线 · 等待派发工程或 Agent</div></div>';
-        treeScroll.appendChild(div);
-        treeScroll.scrollTop = treeScroll.scrollHeight;
         if (setHostList) {
           var row = document.createElement('div');
           row.className = 'nx-skill-row';
@@ -26404,10 +26156,6 @@ cindy@deveco Healthy_life % </pre>
         if (typeof showToast === 'function') showToast('已纳管机器：' + name + ' (' + sub + ')');
       });
     }
-
-    document.addEventListener('click', function(e) {
-      if (wtPop && !wtPop.hidden && !e.target.closest('#nx-wt-agent-pop') && !e.target.closest('[data-wt-add]')) wtPop.hidden = true;
-    });
   })();
 
   /* === Pinned Conversations section + post-init inline right-pane guard === */

@@ -5993,8 +5993,9 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
 .ct-tree-chevron { width: 11px; height: 11px; flex: none; color: var(--text-tertiary); transition: transform 140ms ease; }
 [aria-expanded="false"] > .ct-tree-chevron { transform: rotate(-90deg); }
 .ct-project-blk { display: flex; flex-direction: column; min-width: 0; }
+.ct-project-row { display: flex; align-items: center; min-width: 0; }
 .ct-project-bar {
-  width: 100%; min-height: 26px; display: flex; align-items: center; gap: 5px;
+  flex: 1 1 auto; width: auto; min-width: 0; min-height: 26px; display: flex; align-items: center; gap: 5px;
   padding: 2px 4px; border: 0; border-radius: 4px; background: transparent;
   color: var(--text-primary); font: inherit; font-size: 12px; font-weight: 600;
   text-align: left; cursor: pointer;
@@ -6002,7 +6003,14 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
 .ct-project-bar:hover { background: color-mix(in srgb, var(--text-primary) 4.5%, transparent); }
 .ct-project-bar > .de-svg-icon:not(.ct-tree-chevron) { width: 13px; height: 13px; color: var(--text-secondary); }
 .ct-project-bar__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ct-project-list { margin-left: 11px; padding-left: 8px; border-left: 1px solid var(--line); }
+.ct-project-add {
+  width: 24px; height: 24px; flex: none; display: inline-flex; align-items: center; justify-content: center;
+  padding: 0; border: 0; border-radius: 4px; background: transparent; color: var(--text-tertiary); cursor: pointer;
+}
+.ct-project-add:hover { background: var(--surface-hover); color: var(--text-primary); }
+.ct-project-add .de-svg-icon { width: 12px; height: 12px; }
+.ct-project-list { display: flex; flex-direction: column; gap: 2px; margin-left: 11px; padding-left: 8px; border-left: 1px solid var(--line); }
+.ct-project-list > .ct-sess-row { margin-left: 0; }
 .ct-wt-blk { margin: 2px 0 0; padding: 0; border-left: 0; gap: 0; }
 .ct-wt-bar { min-height: 25px; padding: 0; gap: 2px; font-size: 11.5px; }
 .ct-wt-toggle {
@@ -6391,46 +6399,46 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
           </div>
         </div>
         <div class="ct-dock-more">
-          <button type="button" class="ct-dock-more__item" id="btn-dock-skills">
+          <button type="button" class="ct-dock-more__item" id="btn-dock-new" title="新建对话 (⌘N)">
             <span class="ct-dock-more__item-left">
-              <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-skill"/></svg>
-              <span>技能</span>
+              <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-add"/></svg>
+              <span>新建对话</span>
             </span>
-          </button>
-          <button type="button" class="ct-dock-more__item" id="btn-dock-spec">
-            <span class="ct-dock-more__item-left">
-              <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-settings"/></svg>
-              <span>规则与 Spec</span>
-            </span>
-            <span class="de-tag de-tag--success" style="font-size:10px">API 22</span>
+            <kbd class="de-kbd">⌘N</kbd>
           </button>
           <button type="button" class="ct-dock-more__item" id="btn-dock-agents">
             <span class="ct-dock-more__item-left">
               <svg class="de-svg-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="width:14px;height:14px"><rect x="2" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.3"/><rect x="9" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.3"/><rect x="5.5" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.3"/><path d="M4.5 7v1.2c0 .6.4 1 1 1M11.5 7v1.2c0 .6-.4 1-1 1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
               <span>多 Agent 调度</span>
             </span>
-            <span class="de-tag de-tag--warning" id="ct-dock-agents-badge" style="font-size:10px">1 阻塞</span>
+            <span class="de-tag de-tag--warning" id="ct-dock-agents-badge" style="font-size:10px">1</span>
+          </button>
+          <button type="button" class="ct-dock-more__item" id="btn-dock-automations">
+            <span class="ct-dock-more__item-left">
+              <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-调优-ic-ide-time"/></svg>
+              <span>定时与自动化</span>
+            </span>
           </button>
           <button type="button" class="ct-dock-more__item" id="btn-dock-plugins">
             <span class="ct-dock-more__item-left">
               <svg class="de-svg-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="width:14px;height:14px"><path d="M6.2 3.2a1.4 1.4 0 1 1 2.8 0v.8h2.2a1 1 0 0 1 1 1v2.2h.8a1.4 1.4 0 1 1 0 2.8h-.8V12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h2.2v-.8Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></svg>
-              <span>插件市场</span>
+              <span>插件</span>
             </span>
           </button>
+          <button type="button" class="ct-dock-more__item" id="btn-dock-spec">
+            <span class="ct-dock-more__item-left">
+              <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-settings"/></svg>
+              <span>Spec 与 Harness</span>
+            </span>
+            <span class="de-tag de-tag--warning" style="font-size:10px">1</span>
+          </button>
         </div>
-        <div class="de-segmented de-segmented--full ct-sess-filter" role="tablist" aria-label="会话状态筛选">
+        <div class="de-segmented de-segmented--full ct-sess-filter" role="tablist" aria-label="会话状态筛选" hidden>
           <button type="button" class="de-segmented__item" role="tab" data-sfilter="all" aria-selected="true">全部</button>
           <button type="button" class="de-segmented__item" role="tab" data-sfilter="running" aria-selected="false">运行</button>
           <button type="button" class="de-segmented__item" role="tab" data-sfilter="waiting" aria-selected="false">待审</button>
           <button type="button" class="de-segmented__item" role="tab" data-sfilter="starred" aria-selected="false">收藏</button>
         </div>
-        <button type="button" class="de-session-sidebar__new ct-sess-new" id="btn-dock-new" title="新建对话 (⌘N)">
-          <span class="ct-sess-new__left">
-            <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-add"/></svg>
-            <span>新对话</span>
-          </span>
-          <kbd class="de-kbd">⌘N</kbd>
-        </button>
         <section class="ct-pinned-section" id="ct-pinned-section" aria-label="置顶对话">
           <div class="ct-pinned-heading">
             <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-pin"/></svg>
@@ -6443,7 +6451,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
           <span class="ct-tree-bar__label">Projects</span>
           <div style="display:inline-flex;align-items:center">
             <span class="ct-filter-badge" id="ct-filter-badge" hidden></span>
-            <button type="button" class="ct-filter-btn" id="btn-sess-filter-pop" aria-expanded="false" aria-haspopup="menu" title="对话筛选、添加机器与查看用量" aria-label="对话更多操作">
+            <button type="button" class="ct-filter-btn" id="btn-sess-filter-pop" aria-expanded="false" aria-haspopup="menu" title="对话筛选与查看用量" aria-label="对话更多操作">
               <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-morehorizontal"/></svg>
             </button>
           </div>
@@ -6453,11 +6461,10 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
             <button type="button" class="ct-filter-opt" role="menuitem" data-sfilter="waiting">待确认</button>
             <button type="button" class="ct-filter-opt" role="menuitem" data-sfilter="starred">收藏</button>
             <div class="ct-dropdown-sep" role="separator"></div>
-            <button type="button" class="ct-filter-opt" role="menuitem" id="btn-ct-add-machine">添加机器</button>
             <button type="button" class="ct-filter-opt" role="menuitem" id="btn-sess-quota">查看用量</button>
           </div>
         </div>
-        <div class="ct-session-tree" id="ct-session-tree" role="tree" aria-label="多机器与并发 Agent 列表"></div>
+        <div class="ct-session-tree" id="ct-session-tree" role="tree" aria-label="Project 与 Session 列表"></div>
       </aside>
 
       <!-- 中心主编辑区 + 宽幅底部抽屉（与左侧 DevEco Code、右侧工具并行） -->
@@ -7320,11 +7327,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
       { id: 'ag-perf', name: 'Perf-Profiler', role: '构建调优', state: 'working', branch: 'wt/perf', device: 'Mate 70 Pro', summary: '增量构建 4 轨性能画像采样中 · 预计 -3.8s' },
       { id: 'ag-spec', name: 'Spec-Guard', role: '规范审计', state: 'done', branch: 'wt/spec-lock', device: '静态门禁', summary: '已校验 18 个页面，0 处废弃 API 违规，可合并回 main' }
     ],
-    extraHosts: [],
-    collapsedHosts: {},
     collapsedProjects: {},
-    collapsedWorktrees: {},
-    ctSpawnSeq: 1,
     traceDur: true,
     traceLvls: { turn: true, call: true, sub: true },
     traceQ: '',
@@ -8249,11 +8252,11 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
       var bCnt = state.agents.filter(function (a) { return a.state === 'blocked'; }).length;
       var wCnt = state.agents.filter(function (a) { return a.state === 'working'; }).length;
       if (bCnt > 0) {
-        agBadge.textContent = bCnt + ' 阻塞';
+        agBadge.textContent = String(bCnt);
         agBadge.className = 'de-tag de-tag--warning';
         agBadge.hidden = false;
       } else if (wCnt > 0) {
-        agBadge.textContent = wCnt + ' 运行';
+        agBadge.textContent = String(wCnt);
         agBadge.className = 'de-tag de-tag--brand';
         agBadge.hidden = false;
       } else {
@@ -8293,76 +8296,35 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
       return;
     }
 
-    var hosts = [
-      { id: 'local', name: '本机 Mac', sub: '', icon: 'desktop', project: 'Healthy_life' },
-      { id: 'build', name: '鸿蒙构建机', sub: 'hm-build.local', icon: 'server', project: 'HarmonyPay_Kit' },
-      { id: 'cloud', name: '云测节点', sub: 'cloud-hm.vps', icon: 'cloud', project: 'SmartHome_Wearable' }
-    ].concat(state.extraHosts || []);
+    var hostProjects = {
+      local: 'Healthy_life',
+      build: 'HarmonyPay_Kit',
+      cloud: 'SmartHome_Wearable'
+    };
+    var projectMap = {};
+    var projectOrder = [];
+    filtered.forEach(function (s) {
+      var projectName = s.project || hostProjects[s.host || 'local'] || '未分配工程';
+      if (!projectMap[projectName]) {
+        projectMap[projectName] = [];
+        projectOrder.push(projectName);
+      }
+      projectMap[projectName].push(s);
+    });
     var chevron = '<svg class="de-svg-icon ct-tree-chevron" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-chevrondown"/></svg>';
 
-    box.innerHTML = hosts.map(function (h) {
-      var hList = filtered.filter(function (s) { return (s.host || 'local') === h.id; });
-      if (!hList.length && !h.isExtra) return '';
-      var collapsed = !!(state.collapsedHosts && state.collapsedHosts[h.id]);
-      var projectName = h.project || (hList[0] && hList[0].project) || '未分配工程';
-      var projectKey = h.id + '|' + projectName;
-      var projectCollapsed = !!state.collapsedProjects[projectKey];
-      var wtMap = {};
-      var wtOrder = [];
-      hList.forEach(function (s) {
-        var wk = s.worktree || '默认工作树';
-        if (!wtMap[wk]) {
-          wtMap[wk] = { name: wk, branch: s.branch || 'main', primary: !!s.primary, list: [] };
-          wtOrder.push(wk);
-        }
-        wtMap[wk].list.push(s);
-      });
-      var wtHtml = wtOrder.map(function (wk) {
-        var w = wtMap[wk];
-        var wtKey = projectKey + '|' + wk;
-        var wtCollapsed = !!state.collapsedWorktrees[wtKey];
-        var aggStatus = w.list.some(function (x) { return x.status === 'waiting'; }) ? 'waiting'
-          : (w.list.some(function (x) { return x.status === 'running'; }) ? 'running' : 'done');
-        var aggDot = aggStatus === 'running'
-          ? '<span class="ct-run-ring" title="运行中"></span>'
-          : statusDotHtml(aggStatus);
-        var rowsHtml = w.list.map(function (s) { return sessionRowHtml(s, false); }).join('');
-        return '<div class="ct-wt-blk">' +
-          '<div class="ct-wt-bar">' +
-            '<button type="button" class="ct-wt-toggle" data-ct-wt-toggle="' + escHtml(wtKey) + '" aria-expanded="' + (wtCollapsed ? 'false' : 'true') + '">' +
-              chevron + aggDot + '<span class="ct-wt-bar__name">' + escHtml(w.name) + '</span>' +
-            '</button>' +
-            '<button type="button" class="ct-wt-add-btn" data-ct-wt-add="' + escHtml(h.id + '|' + w.name + '|' + w.branch) + '" title="在此 Worktree 新增并发 Agent" aria-label="新增并发 Agent"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-add"/></svg></button>' +
-          '</div>' +
-          (wtCollapsed ? '' : '<div class="ct-wt-children">' +
-            '<div class="ct-wt-branch" title="分支：' + escHtml(w.branch) + '">' + escHtml(w.branch) + '</div>' +
-            rowsHtml +
-          '</div>') +
-        '</div>';
-      }).join('') || '<div class="ct-tree-empty">已在线 · 等待派发任务</div>';
-
-      var hIcon = h.icon === 'desktop'
-        ? '<svg viewBox="0 0 16 16" width="12" height="12" fill="none" style="flex:none;opacity:.8"><rect x="2" y="3" width="12" height="8" rx="1.4" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 13h5M8 11v2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>'
-        : (h.icon === 'cloud'
-          ? '<svg viewBox="0 0 16 16" width="12" height="12" fill="none" style="flex:none;opacity:.8"><path d="M4.5 11.5h7.2a2.6 2.6 0 0 0 .3-5.18A3.8 3.8 0 0 0 4.6 5.6 2.9 2.9 0 0 0 4.5 11.5Z" stroke="currentColor" stroke-width="1.25"/></svg>'
-          : '<svg viewBox="0 0 16 16" width="12" height="12" fill="none" style="flex:none;opacity:.8"><rect x="2" y="2.5" width="12" height="4.5" rx="1" stroke="currentColor" stroke-width="1.25"/><rect x="2" y="9" width="12" height="4.5" rx="1" stroke="currentColor" stroke-width="1.25"/></svg>');
-      var projectHtml = '<div class="ct-project-blk">' +
-        '<button type="button" class="ct-project-bar" data-ct-project-toggle="' + escHtml(projectKey) + '" aria-expanded="' + (projectCollapsed ? 'false' : 'true') + '">' +
-          chevron + '<svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-toolwindow-project"/></svg>' +
-          '<span class="ct-project-bar__name">' + escHtml(projectName) + '</span>' +
-        '</button>' +
-        (projectCollapsed ? '' : '<div class="ct-project-list">' + wtHtml + '</div>') +
-      '</div>';
-
-      return '<div class="ct-host-grp">' +
-        '<button type="button" class="ct-host-bar" data-ct-host-toggle="' + escHtml(h.id) + '" aria-expanded="' + (collapsed ? 'false' : 'true') + '">' +
-          chevron + hIcon +
-          '<span class="ct-host-bar__name">' + escHtml(h.name) + '</span>' +
-          (h.sub ? '<span class="ct-host-bar__sub">' + escHtml(h.sub) + '</span>' : '') +
-          '<span class="ct-host-bar__dot" title="在线"></span>' +
-          '<span class="ct-host-bar__cnt">' + wtOrder.length + '</span>' +
-        '</button>' +
-        (collapsed ? '' : '<div class="ct-host-body">' + projectHtml + '</div>') +
+    box.innerHTML = projectOrder.map(function (projectName) {
+      var projectCollapsed = !!state.collapsedProjects[projectName];
+      var rowsHtml = projectMap[projectName].map(function (s) { return sessionRowHtml(s, false); }).join('');
+      return '<div class="ct-project-blk">' +
+        '<div class="ct-project-row">' +
+          '<button type="button" class="ct-project-bar" data-ct-project-toggle="' + escHtml(projectName) + '" aria-expanded="' + (projectCollapsed ? 'false' : 'true') + '">' +
+            chevron + '<svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-toolwindow-project"/></svg>' +
+            '<span class="ct-project-bar__name">' + escHtml(projectName) + '</span>' +
+          '</button>' +
+          '<button type="button" class="ct-project-add" data-ct-project-add="' + escHtml(projectName) + '" title="在该项目下新建对话" aria-label="在 ' + escHtml(projectName) + ' 新建对话"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-add"/></svg></button>' +
+        '</div>' +
+        (projectCollapsed ? '' : '<div class="ct-project-list">' + rowsHtml + '</div>') +
       '</div>';
     }).join('');
   }
@@ -8694,12 +8656,13 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
     renderChatCanvas();
   }
 
-  function startNewChatSession(silent) {
+  function startNewChatSession(silent, projectName) {
     var existing = SESSIONS.find(function (s) { return s.id === 'draft'; });
     if (!existing) {
-      existing = { id: 'draft', group: 'today', title: '新对话', status: 'running', time: 'now', starred: false, turns: [] };
+      existing = { id: 'draft', group: 'today', project: 'Healthy_life', title: '新对话', status: 'running', time: 'now', starred: false, turns: [] };
       SESSIONS.unshift(existing);
     }
+    if (projectName) existing.project = projectName;
     state.activeSessionId = existing.id;
     state.chatSubView = 'chat';
     state.activeCenter = 'chat';
@@ -10197,22 +10160,16 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
       syncCenterView();
       renderDockFeed();
     });
-    var btnCtAddMachine = document.getElementById('btn-ct-add-machine');
-    if (btnCtAddMachine) btnCtAddMachine.addEventListener('click', function () {
-      var presets = [
-        { id: 'mini', name: 'Mac mini', sub: 'mac-mini.local', icon: 'server' },
-        { id: 'linux2', name: '鸿蒙编译机 02', sub: 'hm-linux-02', icon: 'server' },
-        { id: 'agc', name: 'AGC 云真机池', sub: 'agc-cloud.hw', icon: 'cloud' }
-      ];
-      var next = presets[(state.extraHosts || []).length % presets.length];
-      var uid = next.id + '_' + Date.now();
-      state.extraHosts.push({ id: uid, name: next.name, sub: next.sub, icon: next.icon, isExtra: true });
-      if (filterMenu) filterMenu.hidden = true;
-      if (filterBtn) filterBtn.setAttribute('aria-expanded', 'false');
-      renderSessionTree();
-      toast('已纳管远端机器：' + next.name + ' (' + next.sub + ')');
+    var btnAutomations = document.getElementById('btn-dock-automations');
+    if (btnAutomations) btnAutomations.addEventListener('click', function () {
+      startNewChatSession(true);
+      var input = document.getElementById('ct-chat-input');
+      if (input) {
+        input.value = '/loop 每日构建完成后自动跑直板/折叠/三折安全区回归并汇报异常';
+        input.focus();
+      }
+      toast('已预填定时 Loop 自动化任务指令');
     });
-
     var btnSessionQuota = document.getElementById('btn-sess-quota');
     if (btnSessionQuota) btnSessionQuota.addEventListener('click', function () {
       filterMenu.hidden = true;
@@ -10246,13 +10203,6 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
     }
 
     if (aiDock) aiDock.addEventListener('click', function (e) {
-      var hTog = e.target.closest('[data-ct-host-toggle]');
-      if (hTog) {
-        var hid = hTog.getAttribute('data-ct-host-toggle');
-        state.collapsedHosts[hid] = !state.collapsedHosts[hid];
-        renderSessionTree();
-        return;
-      }
       var projectTog = e.target.closest('[data-ct-project-toggle]');
       if (projectTog) {
         var projectKey = projectTog.getAttribute('data-ct-project-toggle');
@@ -10260,42 +10210,10 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
         renderSessionTree();
         return;
       }
-      var wtTog = e.target.closest('[data-ct-wt-toggle]');
-      if (wtTog) {
-        var wtKey = wtTog.getAttribute('data-ct-wt-toggle');
-        state.collapsedWorktrees[wtKey] = !state.collapsedWorktrees[wtKey];
-        renderSessionTree();
-        return;
-      }
-      var wtAdd = e.target.closest('[data-ct-wt-add]');
-      if (wtAdd) {
+      var projectAdd = e.target.closest('[data-ct-project-add]');
+      if (projectAdd) {
         e.stopPropagation();
-        var parts = (wtAdd.getAttribute('data-ct-wt-add') || '').split('|');
-        var models = [
-          { agent: 'claude', model: 'claude' },
-          { agent: 'codex', model: 'codex' },
-          { agent: 'ds', model: 'ds-v4' },
-          { agent: 'glm', model: 'glm-5.1' }
-        ];
-        var pick = models[(state.ctSpawnSeq - 1) % models.length];
-        var newId = 'sp_' + Date.now();
-        SESSIONS.push({
-          id: newId,
-          group: 'today',
-          host: parts[0] || 'local',
-          worktree: parts[1] || '默认工作树',
-          branch: parts[2] || 'main',
-          primary: false,
-          agent: pick.agent,
-          model: pick.model,
-          title: '并行验证 #' + state.ctSpawnSeq++,
-          status: 'running',
-          time: 'now',
-          starred: false,
-          turns: [{ role: 'ai', summary: '已在 ' + (parts[2] || 'main') + ' 独立 Worktree 启动 ' + pick.model + ' 并发 Agent，执行中…' }]
-        });
-        renderSessionTree();
-        toast('已在 ' + (parts[2] || 'main') + ' 派发 ' + pick.model + ' 并发 Agent');
+        startNewChatSession(false, projectAdd.getAttribute('data-ct-project-add'));
         return;
       }
       var starBtn = e.target.closest('[data-star-sess]');
