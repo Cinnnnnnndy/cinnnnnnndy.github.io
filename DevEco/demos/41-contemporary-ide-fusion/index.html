@@ -8667,12 +8667,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
       state.activeRight = 'none';
       renderRight();
     }
-    if (state.viewMode === 'light') {
-      state.leftPanelMode = 'chat';
-      projectPane.hidden = true;
-      if (aiDock) aiDock.hidden = false;
-      syncLeftSwapBtns();
-    }
+    showCtChatPanel();
     syncCenterView();
     renderDockFeed();
     var inp = document.getElementById('ct-chat-input');
@@ -8691,12 +8686,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
       state.activeRight = 'none';
       renderRight();
     }
-    if (state.viewMode === 'light') {
-      state.leftPanelMode = 'chat';
-      projectPane.hidden = true;
-      if (aiDock) aiDock.hidden = false;
-      syncLeftSwapBtns();
-    }
+    showCtChatPanel();
     syncCenterView();
     renderDockFeed();
     syncLeftToggleBtn();
@@ -8714,6 +8704,28 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
     if (!btn) return;
     var anyOpen = (aiDock && !aiDock.hidden) || !projectPane.hidden;
     btn.setAttribute('aria-pressed', anyOpen ? 'true' : 'false');
+    var btnLeftAi = document.getElementById('btn-left-ai-dock');
+    if (btnLeftAi && aiDock) btnLeftAi.setAttribute('aria-pressed', aiDock.hidden ? 'false' : 'true');
+  }
+
+  function showCtChatPanel() {
+    state.leftPanelMode = 'chat';
+    projectPane.hidden = true;
+    if (aiDock) aiDock.hidden = false;
+    document.querySelectorAll('[data-ct-ltool]').forEach(function (b) {
+      b.setAttribute('aria-pressed', 'false');
+    });
+    syncLeftSwapBtns();
+    syncLeftToggleBtn();
+  }
+
+  function showCtToolPanel(key) {
+    state.leftPanelMode = 'project';
+    projectPane.hidden = false;
+    if (aiDock) aiDock.hidden = true;
+    switchCtLeftTool(key || state.activeLeftTool || 'project');
+    syncLeftSwapBtns();
+    syncLeftToggleBtn();
   }
 
   function launchCtDeviceBox() {
@@ -9170,25 +9182,24 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
     });
     if (state.viewMode === 'full') {
       leftStripe.hidden = false;
-      projectPane.hidden = false;
-      if (aiDock) aiDock.hidden = true;
-      state.activeCenter = 'code';
-      switchCtLeftTool(state.activeLeftTool || 'project');
+      if (state.leftPanelMode === 'project') {
+        showCtToolPanel(state.activeLeftTool || 'project');
+        state.activeCenter = 'code';
+      } else {
+        showCtChatPanel();
+        state.activeCenter = 'chat';
+      }
       undoBanner.hidden = !showUndo;
     } else {
       leftStripe.hidden = true;
       undoBanner.hidden = true;
       if (state.leftPanelMode === 'project') {
-        switchCtLeftTool('project');
-        projectPane.hidden = false;
-        if (aiDock) aiDock.hidden = true;
+        showCtToolPanel('project');
         state.activeCenter = 'code';
       } else {
-        projectPane.hidden = true;
-        if (aiDock) aiDock.hidden = false;
+        showCtChatPanel();
         state.activeCenter = 'chat';
       }
-      syncLeftSwapBtns();
     }
     var btnLeftAi = document.getElementById('btn-left-ai-dock');
     if (btnLeftAi && aiDock) btnLeftAi.setAttribute('aria-pressed', aiDock.hidden ? 'false' : 'true');
@@ -9313,7 +9324,8 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
     if (state.viewMode === 'full') {
       var open = !projectPane.hidden || (aiDock && !aiDock.hidden);
       if (open) { projectPane.hidden = true; if (aiDock) aiDock.hidden = true; }
-      else { projectPane.hidden = false; switchCtLeftTool(state.activeLeftTool || 'project'); }
+      else if (state.leftPanelMode === 'chat') { showCtChatPanel(); }
+      else { showCtToolPanel(state.activeLeftTool || 'project'); }
     } else {
       var targetEl = (state.leftPanelMode === 'project') ? projectPane : aiDock;
       if (targetEl) targetEl.hidden = !targetEl.hidden;
@@ -9736,25 +9748,20 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
   function toggleLightProjectTree() {
     state.leftPanelMode = (state.leftPanelMode === 'project' && !projectPane.hidden) ? 'chat' : 'project';
     if (state.leftPanelMode === 'project') {
-      switchCtLeftTool('project');
-      projectPane.hidden = false;
-      if (aiDock) aiDock.hidden = true;
+      showCtToolPanel('project');
       state.activeCenter = 'code';
     } else {
-      projectPane.hidden = true;
-      if (aiDock) aiDock.hidden = false;
+      showCtChatPanel();
       state.activeCenter = 'chat';
     }
     syncCenterView();
-    syncLeftSwapBtns();
-    syncLeftToggleBtn();
   }
   document.querySelectorAll('[data-ct-ltool]').forEach(function (b) {
     b.addEventListener('click', function () {
       var k = b.getAttribute('data-ct-ltool');
-      projectPane.hidden = false;
-      switchCtLeftTool(k);
-      syncLeftToggleBtn();
+      showCtToolPanel(k);
+      state.activeCenter = 'code';
+      syncCenterView();
     });
   });
   document.querySelectorAll('[data-ct-jump]').forEach(function (b) {
@@ -10114,12 +10121,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
         state.activeRight = 'none';
         renderRight();
       }
-      if (state.viewMode === 'light') {
-        state.leftPanelMode = 'chat';
-        aiDock.hidden = false;
-        projectPane.hidden = true;
-        syncLeftSwapBtns();
-      }
+      showCtChatPanel();
       btnLeftAi.setAttribute('aria-pressed', 'true');
       syncCenterView();
       renderDockFeed();
