@@ -4270,6 +4270,180 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
   grid-column: 2;
   grid-row: 5;
 }
+
+/* === CT_INLINE_3D_FLOW_CSS === */
+.ct-pmode-seg {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--surface-field, var(--surface-sidebar));
+  gap: 2px;
+  flex: none;
+}
+.ct-pmode-seg button {
+  height: 22px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 120ms ease, color 120ms ease;
+}
+.ct-pmode-seg button:hover { color: var(--text-primary); }
+.ct-pmode-seg button[aria-selected="true"] {
+  background: var(--surface-card, var(--surface-window));
+  color: var(--color-info);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 10%);
+}
+.ct-inline-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--surface-editor);
+}
+.ct-inline-panel[hidden] { display: none !important; }
+#ct-root[data-center="preview"] .ct-right-pane--editor .ct-inline-panel {
+  grid-column: 1 / -1;
+  grid-row: 3 / 7;
+}
+.ct-inline-panel .ct-terrain-card,
+.ct-inline-panel .ct-running-flow-card {
+  width: 100% !important;
+  max-width: none !important;
+  height: 100% !important;
+  max-height: none !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  animation: none !important;
+  background: transparent !important;
+}
+.ct-inline-panel .ct-terrain-head,
+.ct-inline-panel .ct-running-flow-head {
+  padding: 6px 14px;
+  min-height: 36px;
+  background: color-mix(in srgb, var(--surface-sidebar) 65%, transparent);
+}
+.ct-inline-panel .ct-terrain-foot,
+.ct-inline-panel .ct-running-flow-foot {
+  padding: 6px 14px;
+  min-height: 38px;
+}
+.ct-inline-panel #ct-terrain-close-x,
+.ct-inline-panel #ct-terrain-close,
+.ct-inline-panel #ct-running-flow-close-x,
+.ct-inline-panel #ct-running-flow-close {
+  display: none !important;
+}
+.ct-inline-panel .ct-terrain-body {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  grid-template-rows: 380px minmax(220px, 1fr) !important;
+  overflow-y: auto !important;
+  min-height: 0 !important;
+  flex: 1 1 auto !important;
+}
+.ct-inline-panel .ct-terrain-stage {
+  grid-column: 1 / -1 !important;
+  grid-row: 1 !important;
+  height: 380px !important;
+  border-bottom: 1px solid var(--line);
+}
+.ct-inline-panel .ct-terrain-tree {
+  grid-column: 1 !important;
+  grid-row: 2 !important;
+  border-right: 1px solid var(--line);
+  min-height: 220px;
+}
+.ct-inline-panel .ct-terrain-detail {
+  grid-column: 2 !important;
+  grid-row: 2 !important;
+  border-left: 0 !important;
+  min-height: 220px;
+}
+.ct-inline-panel .ct-terrain-page {
+  transform: rotateY(34deg) rotateX(6deg) translateX(-28px) translateY(8px) scale(0.64) !important;
+}
+.ct-inline-panel .ct-terrain-3d[data-view="2d"] .ct-terrain-page {
+  transform: scale(0.66) !important;
+}
+.ct-inline-panel .ct-terrain-foot {
+  display: none !important;
+}
+.ct-inline-panel .ct-running-flow-body {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  grid-template-rows: 360px minmax(220px, 1fr) !important;
+  overflow-y: auto !important;
+  min-height: 0 !important;
+  flex: 1 1 auto !important;
+}
+.ct-inline-panel .ct-running-flow-col--preview {
+  grid-column: 1 / -1 !important;
+  grid-row: 1 !important;
+  height: 360px !important;
+  border-right: 0 !important;
+  border-bottom: 1px solid var(--line);
+}
+.ct-inline-panel .ct-running-flow-preview {
+  padding: 0 12px 6px !important;
+  overflow: hidden !important;
+}
+.ct-inline-panel .ct-running-flow-phone {
+  width: 264px !important;
+  height: 430px !important;
+  max-height: none !important;
+  flex: none !important;
+  transform: scale(0.73) !important;
+  transform-origin: center center !important;
+}
+.ct-inline-panel .ct-running-flow-col--flow {
+  grid-column: 1 !important;
+  grid-row: 2 !important;
+  border-right: 1px solid var(--line);
+  min-height: 220px;
+}
+.ct-inline-panel .ct-running-flow-col--trace {
+  grid-column: 2 !important;
+  grid-row: 2 !important;
+  min-height: 220px;
+}
+.ct-inline-panel .ct-running-flow-foot__hint {
+  display: none !important;
+}
+/* Compact right-rail mode: still usable cleanly without overflow */
+#ct-root[data-center="preview"] .ct-right-pane--editor .ct-dev-row {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#ct-root .ct-terrain-entry-row,
+#ct-root .ct-running-flow-entry-row {
+  display: none !important;
+}
+#ct-root[data-preview-submode="3d"] .ct-right-pane--editor .ct-db-stage,
+#ct-root[data-preview-submode="3d"] .ct-right-pane--editor .ct-db-insp-tabs,
+#ct-root[data-preview-submode="3d"] .ct-right-pane--editor .ct-db-insp-body,
+#ct-root[data-preview-submode="flow"] .ct-right-pane--editor .ct-db-stage,
+#ct-root[data-preview-submode="flow"] .ct-right-pane--editor .ct-db-insp-tabs,
+#ct-root[data-preview-submode="flow"] .ct-right-pane--editor .ct-db-insp-body {
+  display: none !important;
+}
+/* === /CT_INLINE_3D_FLOW_CSS === */
+
 #ct-root[data-center="preview"] .ct-right-pane--editor .ct-db-insp-body {
   grid-column: 2;
   grid-row: 6;
@@ -7620,6 +7794,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
     pluginTab: 'installed',
     pluginQ: '',
     dbInspTab: 'pick',
+    previewSubMode: 'device',
     dbFont: '标准',
     dbZoom: 100,
     pluginDraft: { name: '安全区标尺自检', id: 'safearea-ruler-local', kind: 'UI 检视面板', perm: '读取布局树与设备截图' },
@@ -8302,6 +8477,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
   function syncCenterView() {
     if (state.activeCenter !== 'chat') state.chatActionSplit = null;
     root.setAttribute('data-center', state.activeCenter);
+    root.setAttribute('data-preview-submode', state.activeCenter === 'preview' ? (state.previewSubMode || 'device') : 'device');
     root.setAttribute('data-chat-action-split', state.chatActionSplit || '');
     var splitWithCode = state.viewMode === 'full' && ['chat', 'preview', 'perf', 'verify'].indexOf(state.activeCenter) !== -1;
     root.setAttribute('data-code-split', splitWithCode ? 'true' : 'false');
@@ -9311,6 +9487,15 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
     }
     syncCenterView();
 
+    /* Safely park live 3D / Running Flow cards before any rightBody innerHTML rebuild */
+    (function parkInlineCards() {
+      var tc = document.getElementById('ct-terrain-card');
+      var tb = document.getElementById('ct-terrain-backdrop');
+      if (tc && tb && tc.parentNode !== tb) tb.appendChild(tc);
+      var fc = document.getElementById('ct-running-flow-card');
+      var fb = document.getElementById('ct-running-flow-backdrop');
+      if (fc && fb && fc.parentNode !== fb) fb.appendChild(fc);
+    })();
     if (state.activeRight === 'preview') {
       rightTitle.textContent = '预览与真机';
       var CT_SPECS = {
@@ -9405,6 +9590,11 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
             '<select class="ct-dev-select" id="ct-dev-select" aria-label="切换预览设备">' + optsHtml + '</select>' +
             '<button type="button" class="ct-ed-chip" id="btn-ct-add-dev"' + (availKeys.length ? '' : ' disabled') + '>+ 添加</button>' +
             '<button type="button" class="ct-ed-chip" id="btn-ct-pop-db"><svg class="de-svg-icon" aria-hidden="true" style="width:12px;height:12px"><use href="../../design-system/icons/sprite.svg#nu-general-externallink"/></svg><span>Device Box</span></button>' +
+            '<span class="ct-pmode-seg" role="tablist" aria-label="预览模式切换">' +
+              '<button type="button" role="tab" data-ct-pmode="device" aria-selected="' + ((state.previewSubMode || 'device') === 'device') + '">实时真机</button>' +
+              '<button type="button" role="tab" data-ct-pmode="3d" aria-selected="' + (state.previewSubMode === '3d') + '">3D 层级</button>' +
+              '<button type="button" role="tab" data-ct-pmode="flow" aria-selected="' + (state.previewSubMode === 'flow') + '">Running Flow</button>' +
+            '</span>' +
             '<button type="button" class="ct-ed-chip ct-tool-ai-btn" id="btn-preview-ai" title="携带当前设备、拾取组件与诊断结果跳转至关联 AI 会话">在 AI 中继续</button>' +
           '</div>' +
         '</div>' +
@@ -9435,21 +9625,26 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
             return '<button type="button" role="tab" data-ct-dbtab="' + t[0] + '" aria-selected="' + (dbTab === t[0]) + '">' + t[1] + '</button>';
           }).join('') +
         '</div>' +
-        '<div class="ct-terrain-entry-row">' +
-          '<button type="button" class="ct-terrain-entry" id="btn-ct-terrain-open" aria-haspopup="dialog" title="打开 3D 组件层级山地 (CheckoutOrderPage)">' +
-            '<svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-toolwindow-hierarchy"/></svg>' +
-            '<span>3D 层级</span>' +
-            '<span class="ct-terrain-entry__hint">CheckoutOrderPage · 7 层</span>' +
-          '</button>' +
-        '</div>' +
-        '<div class="ct-running-flow-entry-row">' +
-          '<button type="button" class="ct-running-flow-entry" id="btn-ct-running-flow-open" aria-haspopup="dialog" title="打开 Running Flow 业务逻辑可视化 (CheckoutOrderPage)">' +
-            '<svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-toolwindow-debug"/></svg>' +
-            '<span>Running Flow</span>' +
-            '<span class="ct-running-flow-entry__hint">6 步 · 调用链同步</span>' +
-          '</button>' +
-        '</div>' +
-        '<div class="ct-db-insp-body">' + inspContent + '</div>';
+        '<div class="ct-db-insp-body">' + inspContent + '</div>' +
+        '<div class="ct-inline-panel" id="ct-inline-3d-host"' + (state.previewSubMode === '3d' ? '' : ' hidden') + '></div>' +
+        '<div class="ct-inline-panel" id="ct-inline-flow-host"' + (state.previewSubMode === 'flow' ? '' : ' hidden') + '></div>';
+      var pmNow = state.previewSubMode || 'device';
+      root.setAttribute('data-preview-submode', pmNow);
+      if (pmNow === '3d') {
+        var h3d = document.getElementById('ct-inline-3d-host');
+        var tcIn = document.getElementById('ct-terrain-card');
+        if (h3d && tcIn) h3d.appendChild(tcIn);
+      } else if (pmNow === 'flow') {
+        var hfl = document.getElementById('ct-inline-flow-host');
+        var fcIn = document.getElementById('ct-running-flow-card');
+        if (hfl && fcIn) hfl.appendChild(fcIn);
+      }
+      rightBody.querySelectorAll('[data-ct-pmode]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          state.previewSubMode = b.getAttribute('data-ct-pmode') || 'device';
+          renderRight();
+        });
+      });
       rightBody.querySelectorAll('[data-ct-dbtab]').forEach(function (b) {
         b.addEventListener('click', function () { state.dbInspTab = b.getAttribute('data-ct-dbtab'); renderRight(); });
       });
@@ -11599,21 +11794,25 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
     function setView(next) {
       view = next === '2d' ? '2d' : '3d';
       sceneEl.setAttribute('data-view', view);
-      backdrop.querySelectorAll('[data-terrain-view]').forEach(function (b) {
+      (document.getElementById('ct-terrain-card') || backdrop).querySelectorAll('[data-terrain-view]').forEach(function (b) {
         b.setAttribute('aria-pressed', b.getAttribute('data-terrain-view') === view ? 'true' : 'false');
       });
     }
 
     function openScene(opts) {
       opts = opts || {};
-      lastFocus = document.activeElement;
-      backdrop.hidden = false;
       if (opts.view) setView(opts.view);
       if (opts.node) select(opts.node, { revealTree: true });
       badgeEl.hidden = !opts.linked;
-      var focusTarget = backdrop.querySelector('.ct-terrain-row[aria-selected="true"]');
-      if (focusTarget && focusTarget.focus) {
-        try { focusTarget.focus({ preventScroll: true }); } catch (eFocus) { focusTarget.focus(); }
+      backdrop.hidden = true;
+      if (typeof state !== 'undefined') {
+        state.viewMode = 'full';
+        state.chatActionSplit = null;
+        state.activeRight = 'preview';
+        state.activeCenter = 'preview';
+        state.previewSubMode = '3d';
+        if (typeof renderAll === 'function') renderAll();
+        else if (typeof renderRight === 'function') renderRight();
       }
     }
 
@@ -11643,11 +11842,17 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
       var hit = e.target && e.target.closest ? e.target.closest('[data-terrain-node]') : null;
       if (hit) select(hit.getAttribute('data-terrain-node'), { revealTree: true });
     });
+    var tCard = document.getElementById('ct-terrain-card');
+    if (tCard) tCard.addEventListener('click', function (e) {
+      var seg = e.target.closest ? e.target.closest('[data-terrain-view]') : null;
+      if (seg) { setView(seg.getAttribute('data-terrain-view')); return; }
+      if (e.target.closest && (e.target.closest('#ct-terrain-close') || e.target.closest('#ct-terrain-close-x'))) {
+        if (typeof state !== 'undefined') { state.previewSubMode = 'device'; if (typeof renderRight === 'function') renderRight(); }
+        else closeScene();
+      }
+    });
     backdrop.addEventListener('click', function (e) {
       if (e.target === backdrop) { closeScene(); return; }
-      if (e.target.closest && (e.target.closest('#ct-terrain-close') || e.target.closest('#ct-terrain-close-x'))) { closeScene(); return; }
-      var seg = e.target.closest ? e.target.closest('[data-terrain-view]') : null;
-      if (seg) setView(seg.getAttribute('data-terrain-view'));
     });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && !backdrop.hidden) {
@@ -12017,16 +12222,19 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
 
     function openFlow(opts) {
       opts = opts || {};
-      if (backdrop.hidden) lastFocus = document.activeElement;
       stopPlay();
       if (typeof opts.step === 'number') cur = Math.max(0, Math.min(STEPS.length - 1, opts.step));
-      backdrop.hidden = false;
       render();
       revealStep();
-      announce();
-      var target = stepsEl.querySelector('[data-rf-step="' + cur + '"]');
-      if (target && target.focus) {
-        try { target.focus({ preventScroll: true }); } catch (eFocus) { target.focus(); }
+      backdrop.hidden = true;
+      if (typeof state !== 'undefined') {
+        state.viewMode = 'full';
+        state.chatActionSplit = null;
+        state.activeRight = 'preview';
+        state.activeCenter = 'preview';
+        state.previewSubMode = 'flow';
+        if (typeof renderAll === 'function') renderAll();
+        else if (typeof renderRight === 'function') renderRight();
       }
     }
 
@@ -12055,14 +12263,22 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
       var key = hit.getAttribute('data-rf-region');
       if (Object.prototype.hasOwnProperty.call(REGION_TO_STEP, key)) select(REGION_TO_STEP[key]);
     });
-    backdrop.addEventListener('click', function (e) {
-      if (e.target === backdrop) { closeFlow(); return; }
+    var fCard = document.getElementById('ct-running-flow-card');
+    if (fCard) fCard.addEventListener('click', function (e) {
       var t = e.target && e.target.closest ? e.target : null;
       if (!t) return;
-      if (t.closest('#ct-running-flow-close') || t.closest('#ct-running-flow-close-x')) { closeFlow(); return; }
+      if (t.closest('#ct-running-flow-close') || t.closest('#ct-running-flow-close-x')) {
+        stopPlay();
+        if (typeof state !== 'undefined') { state.previewSubMode = 'device'; if (typeof renderRight === 'function') renderRight(); }
+        else closeFlow();
+        return;
+      }
       if (t.closest('#ct-running-flow-prev')) { select(cur - 1); return; }
       if (t.closest('#ct-running-flow-next')) { select(cur + 1); return; }
       if (t.closest('#ct-running-flow-play')) togglePlay();
+    });
+    backdrop.addEventListener('click', function (e) {
+      if (e.target === backdrop) { closeFlow(); return; }
     });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && !backdrop.hidden) {

@@ -15363,6 +15363,138 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
   pointer-events: none;
 }
 #ide-root .nx-terrain-stage__mode { color: var(--color-info); font-weight: 600; }
+
+/* === NX_INLINE_3D_FLOW_CSS === */
+#ide-root .nx-pmode-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+#ide-root .nx-pmode-seg {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 9px;
+  background: var(--nx-s3, var(--surface-field));
+  border: 1px solid var(--nx-line, var(--line));
+  gap: 2px;
+}
+#ide-root .nx-pmode-seg button {
+  height: 24px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 140ms ease, color 140ms ease;
+}
+#ide-root .nx-pmode-seg button:hover { color: var(--text-primary); }
+#ide-root .nx-pmode-seg button[aria-selected="true"] {
+  background: var(--nx-island-solid, var(--surface-card));
+  color: var(--color-info);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 10%);
+}
+#ide-root .nx-inline-panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+}
+#ide-root .nx-inline-panel[hidden] { display: none !important; }
+#ide-root .nx-inline-panel .nx-terrain-dialog,
+#ide-root .nx-inline-panel .nx-flow-dialog {
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  max-height: none !important;
+  margin: 0 !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  animation: none !important;
+  overflow: visible !important;
+}
+#ide-root .nx-inline-panel .nx-terrain-head,
+#ide-root .nx-inline-panel .nx-flow-head,
+#ide-root .nx-inline-panel #nx-terrain-close,
+#ide-root .nx-inline-panel #nx-flow-close {
+  display: none !important;
+}
+#ide-root .nx-inline-panel .nx-terrain-toolbar,
+#ide-root .nx-inline-panel .nx-flow-toolbar {
+  padding: 0 0 10px !important;
+}
+#ide-root .nx-inline-panel .nx-terrain-body {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  grid-template-rows: 424px auto !important;
+  gap: 10px !important;
+  padding: 0 !important;
+}
+#ide-root .nx-inline-panel .nx-terrain-stage {
+  grid-column: 1 / -1 !important;
+  grid-row: 1 !important;
+  height: 424px !important;
+}
+#ide-root .nx-inline-panel .nx-terrain-tree {
+  grid-column: 1 !important;
+  grid-row: 2 !important;
+}
+#ide-root .nx-inline-panel .nx-terrain-inspector {
+  grid-column: 2 !important;
+  grid-row: 2 !important;
+  display: block !important;
+}
+#ide-root .nx-inline-panel .nx-flow-body {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  grid-template-rows: auto auto !important;
+  gap: 10px !important;
+  padding: 0 !important;
+}
+#ide-root .nx-inline-panel .nx-flow-preview-card {
+  grid-column: 1 / -1 !important;
+  grid-row: 1 !important;
+}
+#ide-root .nx-inline-panel .nx-flow-steps-card {
+  grid-column: 1 !important;
+  grid-row: 2 !important;
+}
+#ide-root .nx-inline-panel .nx-flow-call-card {
+  grid-column: 2 !important;
+  grid-row: 2 !important;
+}
+#ide-root[data-nx-pmode="3d"] #pane-device .nx-inspector-grid,
+#ide-root[data-nx-pmode="flow"] #pane-device .nx-inspector-grid {
+  display: none !important;
+}
+#ide-root .nx-inline-panel .nx-terrain-stack {
+  --gap: 54px;
+  width: 224px;
+  height: 326px;
+  transform: rotateY(34deg) rotateX(6deg) translateX(-42px) translateY(-10px);
+}
+#ide-root .nx-inline-panel .nx-terrain-stack[data-view="2d"] {
+  transform: none;
+}
+#ide-root .nx-inline-panel .nx-terrain-region--product { top: 76px; height: 64px; }
+#ide-root .nx-inline-panel .nx-terrain-region--price { top: 148px; height: 64px; }
+#ide-root .nx-inline-panel .nx-terrain-region--header { height: 44px; }
+#ide-root .nx-inline-panel .nx-terrain-region--footer { height: 58px; }
+#ide-root .nx-inline-panel .nx-terrain-region--content { top: 50px; bottom: 64px; }
+#ide-root .nx-inline-panel .nx-terrain-page-ui__header { height: 44px; }
+#ide-root .nx-inline-panel .nx-terrain-page-ui__card { height: 64px; }
+#ide-root .nx-inline-panel .nx-terrain-page-ui__footer { height: 58px; }
+/* === /NX_INLINE_3D_FLOW_CSS === */
+
 #ide-root .nx-terrain-scene {
   position: relative;
   flex: 1;
@@ -17847,6 +17979,16 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
               </div>
             </div>
           </div>
+          <div class="nx-pmode-bar">
+            <div class="nx-pmode-seg" role="tablist" aria-label="预览画布模式">
+              <button type="button" role="tab" data-nx-pmode="device" aria-selected="true">实时真机</button>
+              <button type="button" role="tab" data-nx-pmode="3d" aria-selected="false">3D 层级</button>
+              <button type="button" role="tab" data-nx-pmode="flow" aria-selected="false">Running Flow</button>
+            </div>
+            <span style="font-size:11px;color:var(--text-tertiary)">原地切换 · 不遮挡对话</span>
+          </div>
+          <div class="nx-inline-panel" id="nx-inline-3d-host" hidden></div>
+          <div class="nx-inline-panel" id="nx-inline-flow-host" hidden></div>
           <div class="nx-inspector-grid">
             <div class="nx-sim-stage nx-db-stage">
               <div class="nx-db-cap-top">
@@ -26656,6 +26798,70 @@ cindy@deveco Healthy_life % </pre>
     } catch (createError) {}
   })();
 
+
+  /* Unified in-place preview mode controller (device | 3d | flow) — zero modal popups! */
+  window.setNxPreviewMode = function (mode) {
+    var root = document.getElementById('ide-root');
+    var next = (mode === '3d' || mode === 'flow') ? mode : 'device';
+    if (root) root.setAttribute('data-nx-pmode', next);
+    document.querySelectorAll('[data-nx-pmode]').forEach(function (btn) {
+      btn.setAttribute('aria-selected', btn.getAttribute('data-nx-pmode') === next ? 'true' : 'false');
+    });
+    var tLayer = document.getElementById('nx-terrain-layer');
+    var tDialog = document.getElementById('nx-terrain-dialog');
+    var h3d = document.getElementById('nx-inline-3d-host');
+    var fLayer = document.getElementById('nx-flow-layer');
+    var fDialog = document.getElementById('nx-flow-dialog');
+    var hfl = document.getElementById('nx-inline-flow-host');
+    if (tLayer) tLayer.hidden = true;
+    if (fLayer) fLayer.hidden = true;
+    if (next === '3d') {
+      if (fDialog && fLayer && fDialog.parentNode !== fLayer) fLayer.appendChild(fDialog);
+      if (tDialog && h3d && tDialog.parentNode !== h3d) h3d.appendChild(tDialog);
+      if (h3d) h3d.hidden = false;
+      if (hfl) hfl.hidden = true;
+      var devTab = document.querySelector('[data-rtab="pane-device"]');
+      if (devTab && devTab.getAttribute('aria-selected') !== 'true') devTab.click();
+      if (root && root.getAttribute('data-right-expanded') === 'false') {
+        var expBtn = document.getElementById('btn-expand-right');
+        if (expBtn) expBtn.click();
+      }
+      var paneDev = document.getElementById('pane-device');
+      if (paneDev) {
+        document.querySelectorAll('.nx-pane').forEach(function (p) { p.classList.toggle('active', p === paneDev); });
+      }
+      if (root && root.getAttribute('data-noright') === 'true') root.removeAttribute('data-noright');
+      var rp = document.getElementById('right-panel');
+      if (rp) rp.hidden = false;
+      if (typeof window.syncNxRightTabs === 'function') window.syncNxRightTabs('pane-device', true);
+    } else if (next === 'flow') {
+      if (tDialog && tLayer && tDialog.parentNode !== tLayer) tLayer.appendChild(tDialog);
+      if (fDialog && hfl && fDialog.parentNode !== hfl) hfl.appendChild(fDialog);
+      if (h3d) h3d.hidden = true;
+      if (hfl) hfl.hidden = false;
+      var devTab2 = document.querySelector('[data-rtab="pane-device"]');
+      if (devTab2 && devTab2.getAttribute('aria-selected') !== 'true') devTab2.click();
+      var paneDev2 = document.getElementById('pane-device');
+      if (paneDev2) {
+        document.querySelectorAll('.nx-pane').forEach(function (p) { p.classList.toggle('active', p === paneDev2); });
+      }
+      if (root && root.getAttribute('data-noright') === 'true') root.removeAttribute('data-noright');
+      var rp2 = document.getElementById('right-panel');
+      if (rp2) rp2.hidden = false;
+      if (typeof window.syncNxRightTabs === 'function') window.syncNxRightTabs('pane-device', true);
+    } else {
+      if (tDialog && tLayer && tDialog.parentNode !== tLayer) tLayer.appendChild(tDialog);
+      if (fDialog && fLayer && fDialog.parentNode !== fLayer) fLayer.appendChild(fDialog);
+      if (h3d) h3d.hidden = true;
+      if (hfl) hfl.hidden = true;
+    }
+  };
+  document.querySelectorAll('[data-nx-pmode]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      window.setNxPreviewMode(btn.getAttribute('data-nx-pmode'));
+    });
+  });
+
   /* Running Flow: a replayable business trace linked to preview and source frames. */
   (function initNxRunningFlow() {
     var layer = document.getElementById('nx-flow-layer');
@@ -26731,7 +26937,7 @@ cindy@deveco Healthy_life % </pre>
       activeIndex = nextIndex;
       var step = steps[activeIndex];
       renderFlowSteps();
-      var activeStep = layer.querySelector('[data-flow-index="' + activeIndex + '"]');
+      var activeStep = dialog.querySelector('[data-flow-index="' + activeIndex + '"]');
       if (activeStep) activeStep.scrollIntoView({ block: 'nearest' });
       document.getElementById('nx-flow-progress-label').textContent = '0' + (activeIndex + 1) + ' / 06 · ' + step.progress;
       document.getElementById('nx-flow-progress-bar').style.width = ((activeIndex + 1) / steps.length * 100) + '%';
@@ -26745,7 +26951,7 @@ cindy@deveco Healthy_life % </pre>
         return '<div class="nx-flow-stack__frame"><strong>' + (frameIndex + 1) + ' · ' + frame[0] + '</strong><span>' + frame[1] + '</span></div>';
       }).join('');
       document.getElementById('nx-flow-phone').setAttribute('data-active', activeIndex === 0 ? 'true' : 'false');
-      layer.querySelectorAll('[data-preview-node]').forEach(function (node) {
+      dialog.querySelectorAll('[data-preview-node]').forEach(function (node) {
         var key = node.getAttribute('data-preview-node');
         var active = (activeIndex === 1 && key.indexOf('load') === 0) || ((activeIndex === 2 || activeIndex === 3) && key === 'calculate') || ((activeIndex === 4 || activeIndex === 5) && key === 'checkout');
         node.setAttribute('data-active', active ? 'true' : 'false');
@@ -26763,8 +26969,8 @@ cindy@deveco Healthy_life % </pre>
       stopFlow();
       opener = trigger || document.activeElement;
       selectFlow(target === 'trace' ? 4 : (target === 'result' ? 5 : 0));
-      layer.hidden = false;
-      requestAnimationFrame(function () { dialog.focus(); });
+      layer.hidden = true;
+      if (typeof window.setNxPreviewMode === 'function') window.setNxPreviewMode('flow');
     }
 
     function closeFlow(restoreFocus) {
@@ -26788,7 +26994,7 @@ cindy@deveco Healthy_life % </pre>
         selectFlow(activeIndex + 1, true);
       }, 850);
     });
-    layer.addEventListener('click', function (e) {
+    dialog.addEventListener('click', function (e) {
       if (e.target === layer) { closeFlow(true); return; }
       var stepBtn = e.target.closest('[data-flow-index]');
       if (stepBtn) { selectFlow(Number(stepBtn.getAttribute('data-flow-index'))); return; }
@@ -26832,7 +27038,7 @@ cindy@deveco Healthy_life % </pre>
     function setTerrainView(view) {
       var nextView = view === '2d' ? '2d' : '3d';
       stack.setAttribute('data-view', nextView);
-      layer.querySelectorAll('[data-terrain-view]').forEach(function (btn) {
+      dialog.querySelectorAll('[data-terrain-view]').forEach(function (btn) {
         btn.setAttribute('aria-selected', btn.getAttribute('data-terrain-view') === nextView ? 'true' : 'false');
       });
       document.getElementById('nx-terrain-mode-label').textContent = nextView === '3d' ? '3D 层级已拉开' : '2D 边界已叠合';
@@ -26842,13 +27048,13 @@ cindy@deveco Healthy_life % </pre>
       var meta = nodes[key];
       if (!meta) return;
       activeNode = key;
-      layer.querySelectorAll('.nx-terrain-tree__item').forEach(function (btn) {
+      dialog.querySelectorAll('.nx-terrain-tree__item').forEach(function (btn) {
         btn.setAttribute('aria-selected', btn.getAttribute('data-terrain-node') === key ? 'true' : 'false');
       });
-      layer.querySelectorAll('.nx-terrain-region, .nx-terrain-page-hit').forEach(function (btn) {
+      dialog.querySelectorAll('.nx-terrain-region, .nx-terrain-page-hit').forEach(function (btn) {
         btn.setAttribute('aria-pressed', btn.getAttribute('data-terrain-node') === key ? 'true' : 'false');
       });
-      layer.querySelectorAll('[data-terrain-plane]').forEach(function (plane) {
+      dialog.querySelectorAll('[data-terrain-plane]').forEach(function (plane) {
         if (plane.getAttribute('data-terrain-plane') === key) plane.setAttribute('data-selected', 'true');
         else plane.removeAttribute('data-selected');
       });
@@ -26857,16 +27063,16 @@ cindy@deveco Healthy_life % </pre>
       document.getElementById('nx-terrain-selected-path').textContent = meta.path;
       document.getElementById('nx-terrain-selected-bounds').textContent = meta.bounds;
       document.getElementById('nx-terrain-selected-position').textContent = meta.position;
-      var selectedTree = layer.querySelector('.nx-terrain-tree__item[data-terrain-node="' + key + '"]');
+      var selectedTree = dialog.querySelector('.nx-terrain-tree__item[data-terrain-node="' + key + '"]');
       if (selectedTree) selectedTree.scrollIntoView({ block: 'nearest' });
     }
 
     function openTerrain(target, trigger) {
       opener = trigger || document.activeElement;
-      setTerrainView('3d');
+      setTerrainView(target === 'open' ? '2d' : '3d');
       selectTerrainNode(target === 'exploded' ? 'content' : (target === 'linked' ? 'checkout' : 'page'));
-      layer.hidden = false;
-      requestAnimationFrame(function () { dialog.focus(); });
+      layer.hidden = true;
+      if (typeof window.setNxPreviewMode === 'function') window.setNxPreviewMode('3d');
     }
 
     function closeTerrain(restoreFocus) {
@@ -26878,7 +27084,7 @@ cindy@deveco Healthy_life % </pre>
       btn.addEventListener('click', function () { openTerrain(btn.getAttribute('data-terrain-open'), btn); });
     });
     document.getElementById('nx-terrain-close').addEventListener('click', function () { closeTerrain(true); });
-    layer.addEventListener('click', function (e) {
+    dialog.addEventListener('click', function (e) {
       if (e.target === layer) { closeTerrain(true); return; }
       var viewBtn = e.target.closest('[data-terrain-view]');
       if (viewBtn) { setTerrainView(viewBtn.getAttribute('data-terrain-view')); return; }
