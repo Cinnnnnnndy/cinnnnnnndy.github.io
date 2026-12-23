@@ -17310,6 +17310,14 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
   }
   renderDockFeed();
   updatePreviewDot();
+  var qHandoff = qs.get('handoff');
+  if (qHandoff === 'preview' || qHandoff === 'perf' || qHandoff === 'verify') {
+    state.activeRight = qHandoff;
+    renderRight();
+    if (state.toolHandoff && typeof openAtomicAiHandoff === 'function') {
+      openAtomicAiHandoff(state.toolHandoff);
+    }
+  }
 
   /* === CT_V20_SESSION_TREE_JS === */
   (function initCtSessionTreeAndChat() {

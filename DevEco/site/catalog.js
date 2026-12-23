@@ -374,6 +374,7 @@ window.DEVECO_CATALOG = {
           view: 'ready', date: '2026-12-23', href: 'demos/41-contemporary-ide-fusion/standalone.html',
           links: [
             { label: '卡片页签 + 分屏 Diff', href: 'demos/41-contemporary-ide-fusion/standalone.html?session=s1&mode=full&file=CartFooter.ets&edview=diff&right=none&theme=light' },
+            { label: '原子能力 → AI 交接', href: 'demos/41-contemporary-ide-fusion/standalone.html?session=s1&handoff=preview&theme=light' },
             { label: '旧版四级 Session 树（归档）', href: 'analysis/overall-planning/contemporary-session-tree-v1.html' },
             { label: '55 画板设计交付', href: 'demos/41-contemporary-ide-fusion/design-handoff/index.html' },
             { label: 'Code 对话创建工程', href: 'demos/41-contemporary-ide-fusion/standalone.html?createproject=brief' },
@@ -391,7 +392,7 @@ window.DEVECO_CATALOG = {
             { label: 'Cmd+K 高风险提交', href: 'demos/41-contemporary-ide-fusion/standalone.html?commit=1' },
           ],
           tags: ['8.0', '当代版', 'IntelliJ NewUI', '插件市场', '轨迹预览', '多Agent调度'],
-          note: '默认完整 IDE 与工具/代码分屏、分层渐变 DevEco Code 新 Logo、Project → Session 两层会话树 + 置顶对话、输入区 Worktree 选择器、原子能力「在 AI 中继续」交接、底部贴合意图确认与竖向 3D 层级山地',
+          note: '默认完整 IDE 与工具/代码分屏、分层渐变 DevEco Code 新 Logo、Project → Session 两层会话树 + 置顶对话、输入区 Worktree 选择器、AI ⇄ 原子能力双向互跳（「在 AI 中继续」带上下文回传）、底部贴合意图确认与竖向 3D 层级山地',
           thumb: { type: 'image', src: 'site/thumbs/41-contemporary-ide-fusion.jpg?v=20261223b' },
         },
         {
@@ -415,8 +416,8 @@ window.DEVECO_CATALOG = {
           thumb: { type: 'image', src: 'site/thumbs/42-dual-journey-canvas.jpg?v=20261223b' },
         },
         {
-          title: 'DevEco 8.0 体验规划汇报在线版（2026-12-23 · 64 页演讲版）',
-          subtitle: 'Online Presentation Deck · 64 Visible Slides (from 89-Slide Master PPTX) · Presenter Mode',
+          title: 'DevEco 8.0 体验规划汇报在线版（2026-12-23 · 65 页演讲版）',
+          subtitle: 'Online Presentation Deck · 65 Visible Slides (from 90-Slide Master PPTX) · Presenter Mode',
           desc: '直接基于最新 89 页原生可编辑汇报稿（已通过 Keynote Creator Studio 导出验证）生成的浏览器在线演讲版，涵盖 64 张正式演讲页：含 12.22 六家竞品矩阵与近半年时间线、6 条鸿蒙用户原声映射、Next 版 A0/A2/双屿 IDE/E3/E4 以及当代版可关闭卡片页签、分屏 Diff 与 Device Box 3D/Running Flow 实拍。支持左侧章节导航、深浅模式、键盘翻页（←/→/空格）、全屏放映（F）与页码直链。',
           view: 'doc', date: '2026-12-23', href: 'reports/2026-12/deveco-80-deck/index.html',
           links: [
@@ -425,6 +426,7 @@ window.DEVECO_CATALOG = {
             { label: '15+22 策略收敛', href: 'reports/2026-12/deveco-80-deck/index.html#s=21' },
             { label: '人无我有 7 项壁垒', href: 'reports/2026-12/deveco-80-deck/index.html#s=23' },
             { label: 'A2 底部意图确认', href: 'reports/2026-12/deveco-80-deck/index.html#s=35' },
+            { label: '当代双向互跳', href: 'reports/2026-12/deveco-80-deck/index.html#s=54' },
             { label: '竖向 3D + 业务流', href: 'reports/2026-12/deveco-80-deck/index.html#s=45' },
           ],
           tags: ['8.0', '在线汇报', '64页演讲版', '12.22竞品', '全屏放映'],
