@@ -4777,7 +4777,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
   width: 248px;
   height: 468px;
   margin: -234px 0 0 -124px;
-  transform: rotateY(34deg) rotateX(6deg) translateX(-28px) scale(0.86);
+  transform: rotateY(34deg) rotateX(6deg) translateX(-34px) scale(0.88);
   transform-style: preserve-3d;
   border: 1px dashed color-mix(in srgb, var(--text-primary) 24%, transparent);
   border-radius: 8px;
@@ -4791,7 +4791,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
   display: block;
   transform-style: preserve-3d;
   transform: translateZ(var(--terr-z));
-  border: 1px solid color-mix(in srgb, var(--color-info) 55%, transparent);
+  border: 1.5px solid color-mix(in srgb, var(--color-info) 68%, transparent);
   border-radius: 4px;
   background: color-mix(in srgb, var(--color-info) 7%, transparent);
   box-shadow: -8px 14px 26px color-mix(in srgb, #000 32%, transparent);
@@ -4815,13 +4815,14 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
   top: 2px;
   display: inline-flex;
   align-items: center;
-  height: 14px;
-  padding: 0 5px;
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  background: color-mix(in srgb, var(--surface-dialog) 92%, transparent);
+  height: 18px;
+  padding: 0 6px;
+  border: 1px solid color-mix(in srgb, var(--color-info) 38%, var(--line));
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--surface-dialog) 96%, transparent);
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: 10.5px;
+  font-weight: 500;
   line-height: 1;
   color: var(--text-secondary);
   white-space: nowrap;
@@ -4831,6 +4832,8 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
 }
 .ct-terrain-3d[data-view="2d"] .ct-terrain-layer__tag { transform: none; }
 .ct-terrain-layer[data-terrain-node="root"] .ct-terrain-layer__tag { top: auto; bottom: 2px; left: auto; right: 3px; transform-origin: right bottom; }
+.ct-terrain-layer[data-terrain-node="product"] .ct-terrain-layer__tag,
+.ct-terrain-layer[data-terrain-node="price"] .ct-terrain-layer__tag { left: auto; right: 4px; top: 4px; transform-origin: right top; }
 .ct-terrain-layer[aria-selected="true"] .ct-terrain-layer__tag {
   border-color: var(--border-focus);
   background: var(--surface-banner-info);

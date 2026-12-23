@@ -9327,38 +9327,43 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  perspective: 1100px;
-  perspective-origin: 62% 45%;
+  perspective: 1200px;
+  perspective-origin: 58% 46%;
   background-image: radial-gradient(circle, color-mix(in srgb, var(--text-primary) 13%, transparent) 1px, transparent 1px);
   background-size: 18px 18px;
 }
 #ide-root .nx-terrain-stack {
-  --gap: 44px;
+  --gap: 66px;
   position: relative;
-  width: 244px;
-  height: 392px;
+  width: 248px;
+  height: 372px;
   flex: none;
   transform-style: preserve-3d;
-  transform: rotateY(32deg) rotateX(6deg) translateX(-34px);
+  transform: rotateY(34deg) rotateX(6deg) translateX(-42px);
   transition: transform 360ms var(--ease-standard, ease-out);
 }
 #ide-root .nx-terrain-stack[data-view="2d"] { transform: none; }
 #ide-root .nx-terrain-plane {
   position: absolute;
   inset: 0;
-  border: 1px solid color-mix(in srgb, var(--color-info) 23%, transparent);
+  border: 1px dashed color-mix(in srgb, var(--color-info) 24%, transparent);
   border-radius: 15px;
-  background: color-mix(in srgb, var(--nx-island-solid, var(--surface-window)) 68%, transparent);
+  background: transparent;
   transform: translateZ(calc(var(--level, 0) * var(--gap)));
   transform-style: preserve-3d;
-  box-shadow: -8px 14px 26px color-mix(in srgb, var(--text-primary) 9%, transparent);
+  box-shadow: none;
   pointer-events: none;
-  transition: transform 360ms var(--ease-standard, ease-out), border-color 160ms var(--ease-standard, ease-out), background-color 160ms var(--ease-standard, ease-out);
+  transition: transform 360ms var(--ease-standard, ease-out), border-color 160ms var(--ease-standard, ease-out);
+}
+#ide-root .nx-terrain-plane[data-terrain-plane="page"] {
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--text-primary) 18%, transparent);
+  box-shadow: -10px 16px 32px color-mix(in srgb, var(--text-primary) 14%, transparent);
 }
 #ide-root .nx-terrain-stack[data-view="2d"] .nx-terrain-plane { transform: none; border-color: transparent; background: transparent; box-shadow: none; }
-#ide-root .nx-terrain-plane[data-selected="true"] {
-  border-color: var(--border-focus);
-  background: color-mix(in srgb, var(--surface-banner-info) 72%, transparent);
+#ide-root .nx-terrain-plane[data-selected="true"]:not([data-terrain-plane="page"]) {
+  border-color: color-mix(in srgb, var(--color-info) 52%, transparent);
+  background: transparent;
 }
 #ide-root .nx-terrain-page {
   position: absolute;
@@ -9382,7 +9387,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
 #ide-root .nx-terrain-page-ui__header { height: 52px; padding: 14px; background: var(--nx-s3, var(--surface-field)); }
 #ide-root .nx-terrain-page-ui__title { width: 46%; height: 10px; border-radius: 4px; background: var(--text-tertiary); opacity: .55; }
 #ide-root .nx-terrain-page-ui__content { padding: 14px; display: grid; gap: 10px; }
-#ide-root .nx-terrain-page-ui__card { height: 82px; padding: 12px; border-radius: 10px; background: var(--nx-s3, var(--surface-field)); }
+#ide-root .nx-terrain-page-ui__card { height: 74px; padding: 12px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--text-primary) 10%, transparent); background: var(--nx-s3, var(--surface-field)); }
 #ide-root .nx-terrain-page-ui__card::before { content: ''; display: block; width: 58%; height: 8px; border-radius: 4px; background: var(--text-tertiary); opacity: .45; }
 #ide-root .nx-terrain-page-ui__card::after { content: ''; display: block; width: 78%; height: 6px; margin-top: 12px; border-radius: 3px; background: var(--line); }
 #ide-root .nx-terrain-page-ui__footer { position: absolute; left: 0; right: 0; bottom: 0; height: 68px; padding: 12px 14px; background: var(--nx-s3, var(--surface-field)); }
@@ -9393,32 +9398,36 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
   display: flex;
   align-items: flex-start;
   justify-content: flex-start;
-  padding: 5px 7px;
-  border: 1px solid color-mix(in srgb, var(--color-info) 68%, transparent);
-  border-radius: 8px;
-  background: color-mix(in srgb, var(--surface-banner-info) 74%, transparent);
+  padding: 5px 8px;
+  border: 1.5px solid color-mix(in srgb, var(--color-info) 78%, transparent);
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--color-info) 9%, transparent);
   color: var(--text-primary);
   font: inherit;
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.25;
   text-align: left;
   cursor: pointer;
   pointer-events: auto;
   white-space: nowrap;
+  text-shadow: 0 1px 0 color-mix(in srgb, var(--nx-island-solid, #fff) 85%, transparent);
 }
 #ide-root .nx-terrain-region[aria-pressed="true"] {
-  border-color: var(--border-focus);
-  background: var(--surface-banner-info);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-info) 15%, transparent);
+  border-width: 2px;
+  border-color: var(--color-info);
+  background: color-mix(in srgb, var(--color-info) 18%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-info) 20%, transparent);
 }
-#ide-root .nx-terrain-region--root { inset: 0; border-radius: 14px; }
-#ide-root .nx-terrain-region--header { left: 0; right: 0; top: 0; height: 52px; border-radius: 14px 14px 8px 8px; }
-#ide-root .nx-terrain-region--content { left: 8px; right: 8px; top: 58px; bottom: 72px; }
-#ide-root .nx-terrain-region--product { left: 14px; right: 14px; top: 66px; height: 82px; }
-#ide-root .nx-terrain-region--price { left: 14px; right: 14px; top: 158px; height: 82px; }
-#ide-root .nx-terrain-region--footer { left: 0; right: 0; bottom: 0; height: 68px; border-radius: 8px 8px 14px 14px; }
-#ide-root .nx-terrain-region--checkout { right: 14px; bottom: 16px; width: 58%; height: 36px; align-items: center; justify-content: center; }
+#ide-root .nx-terrain-region--root { inset: 0; border-radius: 14px; align-items: flex-start; background: transparent; padding-top: 0; }
+#ide-root .nx-terrain-region--root::after { content: 'RootColumn · 240 × 320 vp'; position: absolute; bottom: -22px; left: 0; padding: 2px 7px; border-radius: 5px; background: var(--nx-island-solid, #fff); border: 1px solid color-mix(in srgb, var(--color-info) 45%, transparent); font-size: 9.5px; color: var(--color-info); }
+#ide-root .nx-terrain-region--header { left: 0; right: 0; top: 0; height: 50px; border-radius: 14px 14px 8px 8px; align-items: center; }
+#ide-root .nx-terrain-region--content { left: 8px; right: 8px; top: 56px; bottom: 72px; padding-top: 4px; }
+#ide-root .nx-terrain-region--product { left: 14px; right: 14px; top: 88px; height: 72px; justify-content: flex-end; }
+#ide-root .nx-terrain-region--price { left: 14px; right: 14px; top: 170px; height: 72px; justify-content: flex-end; }
+#ide-root .nx-terrain-region--footer { left: 0; right: 0; bottom: 0; height: 66px; border-radius: 8px 8px 14px 14px; }
+#ide-root .nx-terrain-region--checkout { right: 14px; bottom: 12px; width: 52%; height: 32px; align-items: center; justify-content: center; background: var(--color-info); color: #fff; text-shadow: none; border-color: var(--color-info); }
+#ide-root .nx-terrain-region--checkout[aria-pressed="true"] { background: var(--color-info); color: #fff; box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-info) 28%, transparent); }
 #ide-root .nx-terrain-inspector { padding-bottom: 12px; }
 #ide-root .nx-terrain-inspector__body { padding: 2px 12px 0; }
 #ide-root .nx-terrain-selected-name { margin: 4px 0 3px; color: var(--text-primary); font-size: 16px; font-weight: 650; }
@@ -9438,7 +9447,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
 }
 @keyframes nxTerrainReveal { from { opacity: 0; } to { opacity: 1; } }
 @media (min-width: 1200px) {
-  #ide-root .nx-terrain-stack { --gap: 34px; width: 280px; height: 370px; }
+  #ide-root .nx-terrain-stack { --gap: 68px; width: 256px; height: 376px; }
 }
 @media (max-width: 820px) {
   #ide-root .nx-terrain-body { grid-template-columns: 190px minmax(0, 1fr); }
@@ -10520,13 +10529,13 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
                   <button type="button" class="nx-terrain-page-hit" data-terrain-node="page" aria-label="选择 CheckoutOrderPage" aria-pressed="false"></button>
                 </div>
               </div>
-              <div class="nx-terrain-plane" data-terrain-plane="root" style="--level:1"><button type="button" class="nx-terrain-region nx-terrain-region--root" data-terrain-node="root" aria-pressed="false">RootColumn · 240 × 320 vp</button></div>
+              <div class="nx-terrain-plane" data-terrain-plane="root" style="--level:1"><button type="button" class="nx-terrain-region nx-terrain-region--root" data-terrain-node="root" aria-pressed="false" aria-label="RootColumn · 240 × 320 vp"></button></div>
               <div class="nx-terrain-plane" data-terrain-plane="header" style="--level:2"><button type="button" class="nx-terrain-region nx-terrain-region--header" data-terrain-node="header" aria-pressed="false">HeaderBar · 240 × 52 vp</button></div>
-              <div class="nx-terrain-plane" data-terrain-plane="content" style="--level:3"><button type="button" class="nx-terrain-region nx-terrain-region--content" data-terrain-node="content" aria-pressed="false">ContentScroll</button></div>
-              <div class="nx-terrain-plane" data-terrain-plane="product" style="--level:4"><button type="button" class="nx-terrain-region nx-terrain-region--product" data-terrain-node="product" aria-pressed="false">ProductSummary</button></div>
-              <div class="nx-terrain-plane" data-terrain-plane="price" style="--level:5"><button type="button" class="nx-terrain-region nx-terrain-region--price" data-terrain-node="price" aria-pressed="false">PriceDetails</button></div>
-              <div class="nx-terrain-plane" data-terrain-plane="footer" style="--level:6"><button type="button" class="nx-terrain-region nx-terrain-region--footer" data-terrain-node="footer" aria-pressed="false">CartFooter · SafeArea</button></div>
-              <div class="nx-terrain-plane" data-terrain-plane="checkout" data-selected="true" style="--level:7"><button type="button" class="nx-terrain-region nx-terrain-region--checkout" data-terrain-node="checkout" aria-pressed="true">CheckoutBtn</button></div>
+              <div class="nx-terrain-plane" data-terrain-plane="content" style="--level:2"><button type="button" class="nx-terrain-region nx-terrain-region--content" data-terrain-node="content" aria-pressed="false">ContentScroll</button></div>
+              <div class="nx-terrain-plane" data-terrain-plane="product" style="--level:3"><button type="button" class="nx-terrain-region nx-terrain-region--product" data-terrain-node="product" aria-pressed="false">ProductSummary</button></div>
+              <div class="nx-terrain-plane" data-terrain-plane="price" style="--level:3"><button type="button" class="nx-terrain-region nx-terrain-region--price" data-terrain-node="price" aria-pressed="false">PriceDetails</button></div>
+              <div class="nx-terrain-plane" data-terrain-plane="footer" style="--level:2"><button type="button" class="nx-terrain-region nx-terrain-region--footer" data-terrain-node="footer" aria-pressed="false">CartFooter · SafeArea</button></div>
+              <div class="nx-terrain-plane" data-terrain-plane="checkout" data-selected="true" style="--level:3"><button type="button" class="nx-terrain-region nx-terrain-region--checkout" data-terrain-node="checkout" aria-pressed="true">CheckoutBtn</button></div>
             </div>
           </div>
         </section>
