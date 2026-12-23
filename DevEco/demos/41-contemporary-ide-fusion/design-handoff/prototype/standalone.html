@@ -8315,8 +8315,24 @@ button.de-tree__row {
   background-size: 10px 6px !important;
 }
 .ct-dev-row #btn-ct-add-dev,
-.ct-dev-row #btn-ct-pop-db { flex: 0 0 auto; height: 28px; margin: 0; border-radius: 6px; }
+.ct-dev-row #btn-ct-pop-db,
+.ct-dev-row #btn-preview-ai { flex: 0 0 auto; height: 28px; margin: 0; border-radius: 6px; }
 .ct-dev-row #btn-ct-pop-db { padding-inline: 10px; }
+.ct-tool-ai-btn {
+  border-color: var(--border-banner-info) !important;
+  background: var(--surface-banner-info) !important;
+  color: var(--text-link) !important;
+  white-space: nowrap;
+}
+.ct-chat-handoff-source {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.ct-chat-handoff-source .ct-ai-origin { margin-left: 0; }
+.ct-chat-handoff-source > span:last-child { color: var(--text-tertiary); font-size: 10.5px; }
 
 
 /* === CT_V20_SESSION_TREE_AND_CENTER_CHAT === */
@@ -14300,6 +14316,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
     historyLoaded: false,
     perfApplied: false,
     activePerfSlice: 'SyncPrefsRead',
+    toolHandoff: null, // 当前原子能力回传 AI 的上下文与返回目标
     agcShotsLoaded: false,
     rejectLoaded: false,
     deviceBoxPopped: false,
@@ -15699,10 +15716,27 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
         return '<div class="de-unit-user">' + escHtml(t.text) + '</div>';
       }
       if (t.role === 'ctx') {
-        return '<div class="ct-chat-ctx-note"><span style="display:inline-flex;align-items:center;gap:6px"><span class="de-dot-status" data-tone="warn" aria-hidden="true"></span><span>' + escHtml(t.text) + '</span></span>' +
-          (t.patchType === 'safearea'
-            ? '<div class="de-next-actions"><button type="button" class="de-next-action" data-chat-act="fix-sa">' + (state.safeAreaFixed ? '已应用 SafeArea 修复' : '一键应用 SafeArea 修复') + '</button></div>'
-            : '') +
+        var toolNames = { preview: '预览与真机', perf: '性能分析', verify: '验证与上架' };
+        var sourceHtml = t.originTool
+          ? '<div class="ct-chat-handoff-source"><span class="ct-ai-origin">' + escHtml(toolNames[t.originTool]) + ' → AI</span><span>已携带当前对象与诊断上下文</span></div>'
+          : '';
+        var ctxActions = '';
+        if (t.patchType === 'safearea') {
+          ctxActions += '<button type="button" class="de-next-action" data-chat-act="fix-sa">' + (state.safeAreaFixed ? '已应用 SafeArea 修复' : '一键应用 SafeArea 修复') + '</button>';
+        }
+        if (t.handoffAction === 'apply-perf') {
+          ctxActions += '<button type="button" class="de-next-action" data-chat-act="apply-perf">' + (state.perfApplied ? '已应用优化补丁' : '应用优化补丁') + '</button>';
+        }
+        if (t.handoffAction === 'apply-verify') {
+          var verifyDone = state.verifyStates.icon === 'ok' && state.verifyStates.perm === 'ok';
+          ctxActions += '<button type="button" class="de-next-action" data-chat-act="apply-verify">' + (verifyDone ? '已修复并复验' : 'AI 修复并复验') + '</button>';
+        }
+        if (t.originTool) {
+          ctxActions += '<button type="button" class="de-next-action" data-chat-act="return-tool" data-return-tool="' + escHtml(t.originTool) + '">返回' + escHtml(toolNames[t.originTool]) + '</button>';
+        }
+        return '<div class="ct-chat-ctx-note">' + sourceHtml +
+          '<span style="display:inline-flex;align-items:center;gap:6px"><span class="de-dot-status" data-tone="warn" aria-hidden="true"></span><span>' + escHtml(t.text) + '</span></span>' +
+          (ctxActions ? '<div class="de-next-actions">' + ctxActions + '</div>' : '') +
         '</div>';
       }
       var thinkHtml = t.thinking
@@ -15793,6 +15827,38 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
     renderDockFeed();
     syncLeftToggleBtn();
     toast('上下文已发送至 DevEco Code');
+  }
+
+  /* 原子能力 → AI：回到关联会话，携带当前对象，并保留源码分屏与返回入口。 */
+  function openAtomicAiHandoff(handoff) {
+    if (!handoff || ['preview', 'perf', 'verify'].indexOf(handoff.tool) === -1) return;
+    var sessionIds = { preview: 's1', perf: 's2', verify: 's4' };
+    var toolNames = { preview: '预览与真机', perf: '性能分析', verify: '验证与上架' };
+    var sess = SESSIONS.find(function (s) { return s.id === sessionIds[handoff.tool]; });
+    if (!sess) return;
+    state.activeSessionId = sess.id;
+    sess.turns.push({
+      role: 'ctx',
+      text: handoff.text,
+      patchType: handoff.patchType || null,
+      handoffAction: handoff.handoffAction || null,
+      originTool: handoff.tool
+    });
+    sess.time = 'now';
+    sess.status = 'running';
+    state.chatSubView = 'chat';
+    state.activeCenter = 'chat';
+    state.activeFile = handoff.file || state.activeFile;
+    state.editorView = 'code';
+    state.editorFloat = null;
+    state.chatActionSplit = 'editor';
+    state.activeRight = 'none';
+    showCtChatPanel();
+    renderRight(true);
+    renderEditor();
+    renderDockFeed();
+    syncLeftToggleBtn();
+    toast('已从' + toolNames[handoff.tool] + '跳转至「' + sess.title + '」');
   }
 
   function syncLeftSwapBtns() {
@@ -15949,6 +16015,12 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
         cta: { name: 'Button#CheckoutBtn', path: 'CheckoutPage › CartFooter › Button', props: 'width 180vp · bottom 8vp', safe: state.safeAreaFixed ? 'expandSafeArea 已声明' : '遮挡 12vp', file: 'CartFooter.ets', ln: 31 }
       };
       var nInfo = NODE_INFO[state.pickedNode] || NODE_INFO.cta;
+      state.toolHandoff = {
+        tool: 'preview',
+        text: '来自预览与真机 · ' + spCur.name + '（' + spCur.bp + '）· 选中 ' + nInfo.name + ' · ' + nInfo.safe + '。请结合 ' + nInfo.file + ':' + nInfo.ln + ' 继续分析并给出修复建议。',
+        patchType: nInfo.safe.indexOf('遮挡') !== -1 ? 'safearea' : null,
+        file: nInfo.file
+      };
       var CT_MM = {
         sm: '75.3 × 162.9 mm · sm',
         md: '156.7 × 144.2 mm · md',
@@ -16007,6 +16079,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
             '<select class="ct-dev-select" id="ct-dev-select" aria-label="切换预览设备">' + optsHtml + '</select>' +
             '<button type="button" class="ct-ed-chip" id="btn-ct-add-dev"' + (availKeys.length ? '' : ' disabled') + '>+ 添加</button>' +
             '<button type="button" class="ct-ed-chip" id="btn-ct-pop-db"><svg class="de-svg-icon" aria-hidden="true" style="width:12px;height:12px"><use href="#nu-general-externallink"/></svg><span>Device Box</span></button>' +
+            '<button type="button" class="ct-ed-chip ct-tool-ai-btn" id="btn-preview-ai" title="携带当前设备、拾取组件与诊断结果跳转至关联 AI 会话">在 AI 中继续</button>' +
           '</div>' +
         '</div>' +
         '<div class="ct-db-stage" data-guides="' + (state.simGuides ? 'true' : 'false') + '" data-livewin="' + (state.simLivewin ? 'true' : 'false') + '">' +
@@ -16090,9 +16163,11 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
         var valEl = document.getElementById('ct-overlay-val');
         if (valEl) valEl.textContent = state.overlayOpacity + '%';
       });
+      var btnPreviewAi = document.getElementById('btn-preview-ai');
+      if (btnPreviewAi) btnPreviewAi.addEventListener('click', function () { openAtomicAiHandoff(state.toolHandoff); });
       var btnOvAi = document.getElementById('btn-overlay-ai');
       if (btnOvAi) btnOvAi.addEventListener('click', function () {
-        pushAiContext('参考稿比对发现 2 处偏差：SafeArea -12vp、按钮语义色 #2563EB -> #0A59F7。', 'safearea');
+        openAtomicAiHandoff({ tool: 'preview', text: '来自预览与真机 · 参考稿比对发现 2 处偏差：SafeArea -12vp、按钮语义色 #2563EB -> #0A59F7。请继续修复并安排三形态复验。', patchType: 'safearea', file: 'CartFooter.ets' });
       });
       var btnCtLw = document.getElementById('btn-ct-livewin');
       if (btnCtLw) btnCtLw.addEventListener('click', function () { state.simLivewin = !state.simLivewin; renderRight(); });
@@ -16172,9 +16247,15 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
         hap: { title: 'hapRead · 130ms', file: 'module.json5', ln: 11, del: '- // 主包体积 18.6MB', add: '+ // 按需拆分 HSP 子包' }
       };
       var curS = SLICES[state.activePerfSlice] || SLICES.SyncPrefsRead;
+      state.toolHandoff = {
+        tool: 'perf',
+        text: '来自性能分析 · ' + curS.title + ' · 关联 ' + curS.file + ':' + curS.ln + '。当前冷启动 ' + (state.perfApplied ? '760ms，已低于 900ms 基线' : '1180ms，超出 900ms 基线') + '，请结合当前泳道与 Diff 继续优化。',
+        handoffAction: 'apply-perf',
+        file: curS.file
+      };
       rightBody.innerHTML =
         '<div class="ct-rp-sec">' +
-          '<div class="ct-card__head"><span>冷启动耗时：' + (state.perfApplied ? '760ms (-35%)' : '1180ms') + '</span><span class="de-tag ' + (state.perfApplied ? 'de-tag--success' : 'de-tag--danger') + '">基线 900ms</span></div>' +
+          '<div class="ct-card__head"><span>冷启动耗时：' + (state.perfApplied ? '760ms (-35%)' : '1180ms') + '</span><div style="display:inline-flex;align-items:center;gap:6px"><span class="de-tag ' + (state.perfApplied ? 'de-tag--success' : 'de-tag--danger') + '">基线 900ms</span><button type="button" class="ct-ed-chip ct-tool-ai-btn" id="btn-perf-ai" title="携带当前性能切片、泳道与 Diff 跳转至关联 AI 会话">在 AI 中继续</button></div></div>' +
           '<div class="ct-lane-wrap">' +
             '<div class="ct-lane-row"><span class="ct-lane-label">UI Main</span><div class="ct-lane-track"><button type="button" class="ct-slice" data-slice="Init" data-selected="' + (state.activePerfSlice === 'Init') + '" style="left:2%;width:16%">Init</button><button type="button" class="ct-slice ' + (state.perfApplied ? '' : 'ct-slice--hot') + '" data-slice="SyncPrefsRead" data-selected="' + (state.activePerfSlice === 'SyncPrefsRead') + '" id="slice-hot" style="left:20%;width:' + (state.perfApplied ? '24%' : '54%') + '">' + (state.perfApplied ? 'Async 95ms' : 'SyncPrefsRead 420ms') + '</button><span class="ct-lane-base"></span></div></div>' +
             '<div class="ct-lane-row"><span class="ct-lane-label">ArkTS Parse</span><div class="ct-lane-track"><button type="button" class="ct-slice" data-slice="ABCVerify" data-selected="' + (state.activePerfSlice === 'ABCVerify') + '" style="left:2%;width:18%">ABC</button><button type="button" class="ct-slice ct-slice--warn" data-slice="BytecodeLoad" data-selected="' + (state.activePerfSlice === 'BytecodeLoad') + '" style="left:22%;width:42%">Bytecode 185ms</button><span class="ct-lane-base"></span></div></div>' +
@@ -16196,6 +16277,8 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
       rightBody.querySelectorAll('[data-slice]').forEach(function (sb) {
         sb.addEventListener('click', function () { state.activePerfSlice = sb.getAttribute('data-slice'); renderRight(); });
       });
+      var btnPerfAi = document.getElementById('btn-perf-ai');
+      if (btnPerfAi) btnPerfAi.addEventListener('click', function () { openAtomicAiHandoff(state.toolHandoff); });
       var btnPerfJump = document.getElementById('btn-perf-jump');
       if (btnPerfJump) btnPerfJump.addEventListener('click', function () {
         state.activeFile = curS.file; state.editorView = 'code'; syncFileTabs(); renderEditor();
@@ -16231,8 +16314,15 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
             '</div>' +
           '</div>'
         : '';
+      state.toolHandoff = {
+        tool: 'verify',
+        text: '来自验证与上架 · ' + state.signEnv.toUpperCase() + ' 签名 · UI 三形态 ' + (state.safeAreaFixed ? '3/3 通过' : '2/3 通过') + ' · 权限 reason ' + (state.verifyStates.perm === 'ok' ? '通过' : '待整改') + ' · 图标规范 ' + (state.verifyStates.icon === 'ok' ? '通过' : '待整改') + (state.rejectLoaded ? ' · 已附带 AGC 条款 3.6 驳回单。' : '。') + '请继续处理未通过项并安排复验。',
+        handoffAction: 'apply-verify',
+        file: 'module.json5'
+      };
       rightBody.innerHTML =
         '<div class="ct-rp-sec">' +
+          '<div class="ct-card__head" style="margin-bottom:8px"><span>Quick-Verify</span><button type="button" class="ct-ed-chip ct-tool-ai-btn" id="btn-verify-ai" title="携带预检结果、签名环境与驳回单跳转至关联 AI 会话">在 AI 中继续</button></div>' +
           '<div class="ct-qv-strip" aria-label="Quick-Verify 四阶段进度">' +
             '<span class="ct-qv-pill" data-qv="ok"><span class="ct-qv-dot"></span>静态检查 Pass</span>' +
             '<span class="ct-qv-pill" data-qv="ok"><span class="ct-qv-dot"></span>编译 1.1s</span>' +
@@ -16267,12 +16357,16 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
           '</div>' +
           rejectHtml +
         '</div>';
+      var btnVerifyAi = document.getElementById('btn-verify-ai');
+      if (btnVerifyAi) btnVerifyAi.addEventListener('click', function () { openAtomicAiHandoff(state.toolHandoff); });
       var capBtn = document.getElementById('btn-capture-agc');
       if (capBtn) capBtn.addEventListener('click', function () { state.agcShotsLoaded = true; renderRight(); toast('已采集 3 套 AGC 上架截图'); });
       var rejLoc = document.getElementById('btn-rej-locate');
       if (rejLoc) rejLoc.addEventListener('click', function () { state.activeFile = 'module.json5'; state.editorView = 'code'; syncFileTabs(); renderEditor(); toast('已定位 module.json5:9'); });
       var rejFix = document.getElementById('btn-rej-fix');
-      if (rejFix) rejFix.addEventListener('click', function () { state.verifyStates.icon = 'ok'; state.verifyStates.perm = 'ok'; renderEditor(); renderRight(); toast('已修复条款 3.6 并通过复验'); });
+      if (rejFix) rejFix.addEventListener('click', function () {
+        openAtomicAiHandoff({ tool: 'verify', text: '来自验证与上架 · AGC 审核驳回单条款 3.6：应用图标圆角 mask 与 CAMERA 权限 reason 均待整改。请继续修复并复验。', handoffAction: 'apply-verify', file: 'module.json5' });
+      });
       document.querySelectorAll('[data-sign]').forEach(function (b) {
         b.addEventListener('click', function () {
           state.signEnv = b.getAttribute('data-sign');
@@ -16284,10 +16378,8 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
       document.querySelectorAll('[data-fix-v]').forEach(function (b) {
         b.addEventListener('click', function () {
           var k = b.getAttribute('data-fix-v');
-          state.verifyStates[k] = 'ok';
-          renderRight();
-          if (k === 'perm' && state.activeFile === 'module.json5') renderEditor();
-          toast('已修复并通过复验');
+          var itemName = k === 'perm' ? '权限 reason 声明（module.json5:9）' : '应用图标圆角规范（media/app_icon.png）';
+          openAtomicAiHandoff({ tool: 'verify', text: '来自验证与上架 · ' + itemName + ' 未通过。请带入当前预检结果继续修复并复验。', handoffAction: 'apply-verify', file: k === 'perm' ? 'module.json5' : 'CartFooter.ets' });
         });
       });
       document.getElementById('btn-import-reject').addEventListener('click', function () {
@@ -17630,6 +17722,22 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
           state.activeRight = 'verify'; renderRight();
         } else if (k === 'preview') {
           openChatActionSplit('preview'); toast('已在右侧分屏打开真机复验');
+        } else if (k === 'apply-perf') {
+          state.perfApplied = true; renderDockFeed();
+          toast('已应用性能优化补丁，可返回性能分析复验');
+        } else if (k === 'apply-verify') {
+          state.verifyStates.icon = 'ok'; state.verifyStates.perm = 'ok'; renderDockFeed();
+          toast('已修复预检问题，可返回验证与上架查看结果');
+        } else if (k === 'return-tool') {
+          var returnTool = act.getAttribute('data-return-tool');
+          var returnNames = { preview: '预览与真机', perf: '性能分析', verify: '验证与上架' };
+          if (['preview', 'perf', 'verify'].indexOf(returnTool) !== -1) {
+            state.chatActionSplit = null;
+            state.activeRight = returnTool;
+            state.activeCenter = returnTool;
+            renderRight();
+            toast('已返回' + returnNames[returnTool] + '，AI 处理状态已同步');
+          }
         } else if (k === 'fix-sa') {
           state.safeAreaFixed = true; updatePreviewDot(); openChatActionSplit('code'); renderDockFeed();
           toast('已应用 SafeArea 修复，并在右侧分屏展示源码');
