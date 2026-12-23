@@ -4158,18 +4158,6 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
   background: linear-gradient(90deg, var(--text-secondary), var(--ct-flow-mid), transparent);
   opacity: .65;
 }
-.ct-composer-inner::before {
-  content: "";
-  position: absolute;
-  z-index: 3;
-  top: -1px;
-  left: 12%;
-  width: 42%;
-  height: 1px;
-  pointer-events: none;
-  background: linear-gradient(90deg, transparent, var(--ct-flow-mid), var(--ct-flow-highlight), transparent);
-  animation: ctFlowSlide 7s ease-in-out infinite;
-}
 .ct-root[data-theme="light"] .ct-chat-head::after,
 .ct-root[data-theme="light"] .ct-right-head::after,
 .ct-root[data-theme="light"] .ct-modal__head::after { opacity: .48; }
@@ -4267,17 +4255,12 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
   0% { background-position: 0 0, 0% 50%; }
   100% { background-position: 0 0, 220% 50%; }
 }
-@keyframes ctFlowSlide {
-  0%, 100% { transform: translateX(-18%); opacity: .25; }
-  50% { transform: translateX(88%); opacity: .85; }
-}
 @media (prefers-reduced-motion: reduce) {
   .ct-modal,
   .ct-s3-dialog,
   .ct-settings-pop,
   .ct-editor-float,
-  .ct-composer-inner .de-composer,
-  .ct-composer-inner::before { animation: none; }
+  .ct-composer-inner .de-composer { animation: none; }
 }
 /* === CT_V21_GENERATIVE_INTENT_CSS === */
 /* 生成式意图确认卡片：三步（功能模块 / 应用类型 / 界面风格），100% 走 ct-* 前缀 + 现有 Token */
