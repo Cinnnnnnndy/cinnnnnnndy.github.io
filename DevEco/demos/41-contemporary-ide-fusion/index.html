@@ -3529,12 +3529,43 @@
   background: color-mix(in srgb, var(--text-primary) 14%, transparent);
   margin: 0 2px;
 }
+.ct-db-insp-head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  margin: 8px 12px 4px;
+}
+.ct-db-insp-head .ct-db-insp-tabs {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.ct-db-insp-toggle {
+  flex: none;
+  width: 26px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--text-primary) 8%, transparent);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.ct-db-insp-toggle:hover {
+  background: color-mix(in srgb, var(--text-primary) 13%, transparent);
+  color: var(--text-primary);
+}
+.ct-db-insp-toggle .de-svg-icon { width: 14px; height: 14px; }
+.ct-db-insp-toggle[aria-expanded="false"] .de-svg-icon { transform: rotate(180deg); }
 .ct-db-insp-tabs {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 2px;
   padding: 3px;
-  margin: 8px 12px 4px;
+  margin: 0;
   border-radius: 6px;
   background: color-mix(in srgb, var(--text-primary) 8%, transparent);
 }
@@ -3560,6 +3591,7 @@
   gap: 7px;
   font-size: 11.5px;
 }
+.ct-db-insp-body[hidden] { display: none !important; }
 .ct-db-opt-row {
   display: flex;
   align-items: center;
@@ -4256,7 +4288,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
   background: rgba(217, 119, 6, 0.14) !important;
   border-color: rgba(217, 119, 6, 0.28) !important;
 }
-#ct-root[data-center="preview"] .ct-right-pane--editor .ct-db-insp-tabs {
+#ct-root[data-center="preview"] .ct-right-pane--editor .ct-db-insp-head {
   grid-column: 2;
   grid-row: 3;
   margin: 12px 16px 8px;
@@ -4435,10 +4467,10 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
   display: none !important;
 }
 #ct-root[data-preview-submode="3d"] .ct-right-pane--editor .ct-db-stage,
-#ct-root[data-preview-submode="3d"] .ct-right-pane--editor .ct-db-insp-tabs,
+#ct-root[data-preview-submode="3d"] .ct-right-pane--editor .ct-db-insp-head,
 #ct-root[data-preview-submode="3d"] .ct-right-pane--editor .ct-db-insp-body,
 #ct-root[data-preview-submode="flow"] .ct-right-pane--editor .ct-db-stage,
-#ct-root[data-preview-submode="flow"] .ct-right-pane--editor .ct-db-insp-tabs,
+#ct-root[data-preview-submode="flow"] .ct-right-pane--editor .ct-db-insp-head,
 #ct-root[data-preview-submode="flow"] .ct-right-pane--editor .ct-db-insp-body {
   display: none !important;
 }
@@ -4449,6 +4481,23 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
   grid-row: 6;
   padding: 8px 16px 16px;
   overflow: auto;
+}
+#ct-root[data-center="preview"] .ct-right-pane--editor .ct-right-body[data-insp-collapsed="true"] {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+}
+#ct-root[data-center="preview"] .ct-right-pane--editor .ct-right-body[data-insp-collapsed="true"] .ct-db-stage {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  border-right: 0;
+}
+#ct-root[data-center="preview"] .ct-right-pane--editor .ct-right-body[data-insp-collapsed="true"] .ct-db-insp-head {
+  grid-column: 1 / -1;
+  grid-row: 4;
+  margin: 8px 16px 12px;
+}
+#ct-root[data-center="preview"] .ct-right-pane--editor .ct-right-body[data-insp-collapsed="true"] .ct-db-insp-tabs {
+  flex: 0 1 420px;
 }
 #ct-root[data-center="perf"] .ct-right-pane--editor .ct-right-body,
 #ct-root[data-center="verify"] .ct-right-pane--editor .ct-right-body {
@@ -7794,6 +7843,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
     pluginTab: 'installed',
     pluginQ: '',
     dbInspTab: 'pick',
+    dbInspCollapsed: false,
     previewSubMode: 'device',
     dbFont: '标准',
     dbZoom: 100,
@@ -9542,6 +9592,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
         watch: '46.8 × 46.8 mm · xs'
       };
       var dbTab = state.dbInspTab || 'pick';
+      var inspCollapsed = !!state.dbInspCollapsed;
       var inspContent = '';
       if (dbTab === 'pick') {
         inspContent =
@@ -9580,6 +9631,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
           '<div class="ct-db-opt-row"><span>参考稿叠底比对</span><button type="button" class="ct-ed-chip" id="btn-ct-overlay" aria-pressed="' + (state.overlayOn ? 'true' : 'false') + '">' + (state.overlayOn ? '已开启' : '开启') + '</button></div>';
       }
 
+      rightBody.setAttribute('data-insp-collapsed', inspCollapsed ? 'true' : 'false');
       rightBody.innerHTML =
         '<div class="ct-db-bar" id="ct-db-sync-bar" style="margin:8px 12px 0"' + (state.deviceBoxPopped ? '' : ' hidden') + '>' +
           '<span>Device Box 独立窗口同步中 · ' + escHtml(state.activeBranch) + '</span>' +
@@ -9620,12 +9672,17 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
             '<button type="button" id="btn-ct-livewin" aria-pressed="' + (state.simLivewin ? 'true' : 'false') + '">实况</button>' +
           '</div>' +
         '</div>' +
-        '<div class="ct-db-insp-tabs" role="tablist" aria-label="Device Box 检查器">' +
-          [['pick', '拾取'], ['settings', '设置'], ['scene', '场景'], ['diag', '诊断']].map(function (t) {
-            return '<button type="button" role="tab" data-ct-dbtab="' + t[0] + '" aria-selected="' + (dbTab === t[0]) + '">' + t[1] + '</button>';
-          }).join('') +
+        '<div class="ct-db-insp-head">' +
+          '<div class="ct-db-insp-tabs" role="tablist" aria-label="Device Box 检查器">' +
+            [['pick', '拾取'], ['settings', '设置'], ['scene', '场景'], ['diag', '诊断']].map(function (t) {
+              return '<button type="button" role="tab" data-ct-dbtab="' + t[0] + '" aria-selected="' + (dbTab === t[0]) + '">' + t[1] + '</button>';
+            }).join('') +
+          '</div>' +
+          '<button type="button" class="ct-db-insp-toggle" id="btn-ct-insp-collapse" aria-expanded="' + (!inspCollapsed) + '" aria-controls="ct-db-insp-body" title="' + (inspCollapsed ? '展开检查器' : '收起检查器') + '" aria-label="' + (inspCollapsed ? '展开检查器' : '收起检查器') + '">' +
+            '<svg class="de-svg-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 7.5 5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+          '</button>' +
         '</div>' +
-        '<div class="ct-db-insp-body">' + inspContent + '</div>' +
+        '<div class="ct-db-insp-body" id="ct-db-insp-body"' + (inspCollapsed ? ' hidden' : '') + '>' + inspContent + '</div>' +
         '<div class="ct-inline-panel" id="ct-inline-3d-host"' + (state.previewSubMode === '3d' ? '' : ' hidden') + '></div>' +
         '<div class="ct-inline-panel" id="ct-inline-flow-host"' + (state.previewSubMode === 'flow' ? '' : ' hidden') + '></div>';
       var pmNow = state.previewSubMode || 'device';
@@ -9646,7 +9703,16 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
         });
       });
       rightBody.querySelectorAll('[data-ct-dbtab]').forEach(function (b) {
-        b.addEventListener('click', function () { state.dbInspTab = b.getAttribute('data-ct-dbtab'); renderRight(); });
+        b.addEventListener('click', function () {
+          state.dbInspTab = b.getAttribute('data-ct-dbtab');
+          state.dbInspCollapsed = false;
+          renderRight();
+        });
+      });
+      var btnInspCollapse = document.getElementById('btn-ct-insp-collapse');
+      if (btnInspCollapse) btnInspCollapse.addEventListener('click', function () {
+        state.dbInspCollapsed = !state.dbInspCollapsed;
+        renderRight();
       });
       rightBody.querySelectorAll('[data-ct-dbbp]').forEach(function (b) {
         b.addEventListener('click', function () { state.bp = b.getAttribute('data-ct-dbbp'); renderRight(); });
