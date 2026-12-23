@@ -637,6 +637,9 @@
     scrollbar-width: none;
   }
   .ct-tabs-list::-webkit-scrollbar { display: none; }
+  .ct-tabs-pane { display: contents; }
+  .ct-tabs-pane--primary > .ct-tabs-list { flex: 0 1 auto; }
+  .ct-tabs-pane--secondary > .ct-tabs-list { flex: 1 1 auto; }
   .ct-tab {
     flex: 0 0 auto;
     height: 26px !important;
@@ -6302,7 +6305,29 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
   grid-template-rows: auto 34px 24px minmax(0, 1fr) auto auto;
 }
 #ct-root[data-code-split="true"] .ct-center > .ct-undo-banner { grid-column: 1 / -1; grid-row: 1; }
-#ct-root[data-code-split="true"] .ct-center > .ct-tabs-bar { grid-column: 1 / -1; grid-row: 2; }
+#ct-root[data-code-split="true"] .ct-center > .ct-tabs-bar {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  padding-inline: 0;
+}
+#ct-root[data-code-split="true"] .ct-tabs-pane {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: 100%;
+  padding-inline: 6px;
+}
+#ct-root[data-code-split="true"] .ct-tabs-pane--primary {
+  border-right: 1px solid var(--line);
+}
+#ct-root[data-code-split="true"] .ct-tabs-pane--primary > .ct-tabs-list,
+#ct-root[data-code-split="true"] .ct-tabs-pane--secondary > .ct-tabs-list {
+  flex: 1 1 auto;
+  min-width: 0;
+}
 #ct-root[data-code-split="true"] .ct-center > #chat-canvas,
 #ct-root[data-code-split="true"] .ct-center > #right-pane.ct-right-pane--editor {
   grid-column: 1;
@@ -6724,9 +6749,10 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
           </button>
         </div>
 
-        <!-- 可关闭卡片式页签栏（右侧含分屏与多 Tab 更多按钮） -->
+        <!-- 可关闭卡片式页签栏；分屏时对齐左右内容，裂成两组独立页签 -->
         <div class="ct-tabs-bar">
-          <div class="ct-tabs-list" role="tablist" aria-label="已打开视图">
+          <div class="ct-tabs-pane ct-tabs-pane--primary">
+            <div class="ct-tabs-list" role="tablist" aria-label="对话与工具页签">
             <div class="de-tab ct-tab" data-file-tab="__chat__" data-selected="true">
               <button type="button" role="tab" class="de-tab__main" aria-selected="true">
                 <span>DevEco Code</span>
@@ -6754,6 +6780,10 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
               </button>
               <button type="button" class="ct-tab__close" aria-label="关闭 验证与上架" title="关闭页签">×</button>
             </div>
+            </div>
+          </div>
+          <div class="ct-tabs-pane ct-tabs-pane--secondary">
+            <div class="ct-tabs-list" role="tablist" aria-label="文件页签">
             <div class="de-tab ct-tab" data-file-tab="CartFooter.ets">
               <button type="button" role="tab" class="de-tab__main" aria-selected="false">
                 <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-文件类型-树结构-arkts"/></svg>
@@ -6798,6 +6828,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
               <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-more"/></svg>
               <span class="ct-tabs-more-count" id="ct-tabs-more-count">9</span>
             </button>
+          </div>
           </div>
           <div class="ct-tabs-more-menu" id="ct-tabs-more-menu" hidden role="menu" aria-label="已打开与已关闭页签"></div>
         </div>
@@ -9923,9 +9954,15 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
       state.activeCenter = state.activeRight;
       renderRight();
     } else {
+      var keepPrimarySplit = root.getAttribute('data-code-split') === 'true';
       state.activeFile = key;
-      state.activeCenter = 'code';
+      if (!keepPrimarySplit) state.activeCenter = 'code';
       state.editorFloat = null;
+      if (keepPrimarySplit && state.chatActionSplit === 'preview') {
+        state.activeRight = 'none';
+        state.chatActionSplit = 'editor';
+        renderRight(true);
+      }
       syncCenterView();
       renderEditor();
     }
