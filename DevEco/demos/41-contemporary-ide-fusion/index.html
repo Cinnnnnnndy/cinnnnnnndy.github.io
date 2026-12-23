@@ -6065,6 +6065,42 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
   .ct-intent-head__selection { white-space: normal; }
   .ct-intent-card.ct-chat-inline-card .ct-intent-opts--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+/* === IDE default tool + code split workspace === */
+#ct-root[data-mode="full"][data-code-split="true"] .ct-center {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto 34px 24px minmax(0, 1fr) auto auto;
+}
+#ct-root[data-code-split="true"] .ct-center > .ct-undo-banner { grid-column: 1 / -1; grid-row: 1; }
+#ct-root[data-code-split="true"] .ct-center > .ct-tabs-bar { grid-column: 1 / -1; grid-row: 2; }
+#ct-root[data-code-split="true"] .ct-center > #chat-canvas,
+#ct-root[data-code-split="true"] .ct-center > #right-pane.ct-right-pane--editor {
+  grid-column: 1;
+  grid-row: 3 / 5;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  border-right: 1px solid var(--line);
+}
+#ct-root[data-code-split="true"][data-center="chat"] .ct-center > #chat-canvas { display: flex !important; }
+#ct-root[data-code-split="true"] .ct-center > #editor-breadcrumb {
+  grid-column: 2;
+  grid-row: 3;
+  display: flex !important;
+  min-width: 0;
+}
+#ct-root[data-code-split="true"] .ct-center > #editor-wrap {
+  grid-column: 2;
+  grid-row: 4;
+  display: block !important;
+  min-width: 0;
+}
+#ct-root[data-code-split="true"] .ct-center > .ct-editor-float-layer {
+  left: calc(50% + 24px);
+  width: min(680px, calc(50% - 48px));
+}
+#ct-root[data-code-split="true"] .ct-center > #drawer-splitter { grid-column: 1 / -1; grid-row: 5; }
+#ct-root[data-code-split="true"] .ct-center > #bottom-drawer { grid-column: 1 / -1; grid-row: 6; }
 @media (prefers-reduced-motion: reduce) {
   .ct-tree-chevron { transition: none; }
 }
@@ -7246,7 +7282,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
     activeModule: 'entry',
     activeFile: 'CartFooter.ets',
     editorView: 'code', // code | diff
-    activeRight: 'preview', // preview | perf | verify | none
+    activeRight: 'none', // preview | perf | verify | chat | none
     activeDrawer: null, // hilog | build | term | lldb | null
     activeBranch: 'feat/cart-checkout',
     activeDeviceLabel: 'Mate X6',
@@ -7965,6 +8001,9 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
 
   function syncCenterView() {
     root.setAttribute('data-center', state.activeCenter);
+    var splitWithCode = state.viewMode === 'full' && ['chat', 'preview', 'perf', 'verify'].indexOf(state.activeCenter) !== -1;
+    root.setAttribute('data-code-split', splitWithCode ? 'true' : 'false');
+    centerPane.classList.toggle('ct-center--code-split', splitWithCode);
     var chatEl = document.getElementById('chat-canvas');
     if (chatEl) chatEl.hidden = (state.activeCenter !== 'chat' && !chatEl.classList.contains('ct-chat-canvas--docked'));
     if (rightPane.classList.contains('ct-right-pane--editor')) rightPane.hidden = (state.activeCenter !== state.activeRight);
@@ -7974,11 +8013,12 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
   function syncFileTabs() {
     var toolTabs = { preview: '__preview__', perf: '__perf__', verify: '__verify__' };
     var activeTabKey = (state.activeCenter === 'chat') ? '__chat__' : (toolTabs[state.activeCenter] || state.activeFile);
+    var splitWithCode = root.getAttribute('data-code-split') === 'true';
     var openCount = 0;
     document.querySelectorAll('[data-file-tab]').forEach(function (t) {
       var k = t.getAttribute('data-file-tab');
       if (k === activeTabKey && t.hidden) t.hidden = false;
-      var on = k === activeTabKey;
+      var on = k === activeTabKey || (splitWithCode && k === state.activeFile);
       if (!t.hidden) openCount++;
       t.setAttribute('data-selected', on ? 'true' : 'false');
       var b = t.querySelector('[role="tab"]');
@@ -10089,6 +10129,12 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
     state.activeCenter = 'code';
     syncCenterView();
     renderEditor();
+  }
+  if (state.viewMode === 'full' && state.leftPanelMode === 'chat' && !qs.get('right') && !qs.get('rview') && !qs.get('file') && !qs.get('edview')) {
+    state.activeRight = 'none';
+    state.activeCenter = 'chat';
+    rightPane.hidden = true;
+    syncCenterView();
   }
   renderDockFeed();
   updatePreviewDot();
