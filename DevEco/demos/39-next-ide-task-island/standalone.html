@@ -16172,6 +16172,136 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
 }
 
 
+/* Branch + Worktree picker: aligned with the contemporary IDE composer. */
+#ide-root .nx-worktree-pop {
+  width: 348px;
+  min-width: 348px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  color: var(--text-primary);
+}
+.nx-worktree-pop[hidden] { display: none !important; }
+.nx-worktree-pop__head {
+  min-height: 42px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.nx-worktree-base { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.nx-worktree-base select {
+  max-width: 132px;
+  border: 0;
+  padding: 0 14px 0 0;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  outline: none;
+  cursor: pointer;
+}
+.nx-worktree-base option { background: var(--surface-menu); color: var(--text-primary); }
+.nx-worktree-create { display: inline-flex; align-items: center; gap: 6px; color: var(--text-primary); cursor: pointer; white-space: nowrap; }
+.nx-worktree-create input { width: 14px; height: 14px; margin: 0; accent-color: var(--color-brand); }
+.nx-worktree-search {
+  height: 36px;
+  margin: 0 10px 8px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface-field);
+  color: var(--text-tertiary);
+}
+.nx-worktree-search:focus-within { border-color: var(--border-focus); box-shadow: 0 0 0 2px color-mix(in srgb, var(--border-focus) 18%, transparent); }
+.nx-worktree-search input,
+.nx-worktree-new input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 12px;
+}
+.nx-worktree-search input::placeholder,
+.nx-worktree-new input::placeholder { color: var(--text-tertiary); }
+.nx-worktree-list { min-height: 0; max-height: 256px; overflow-y: auto; padding: 0 6px 6px; }
+.nx-worktree-pop__head,
+.nx-worktree-search,
+.nx-worktree-new,
+.nx-worktree-manage { flex: none; }
+.nx-worktree-item {
+  width: 100%;
+  min-height: 32px;
+  padding: 5px 8px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+.nx-worktree-item:hover,
+.nx-worktree-item[aria-current="true"] { background: var(--surface-hover); }
+.nx-worktree-item svg { flex: none; color: var(--text-secondary); }
+.nx-worktree-item__name { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-mono); }
+.nx-worktree-item__badge { flex: none; padding: 1px 5px; border-radius: 4px; background: var(--surface-field); color: var(--text-tertiary); font-size: 10px; }
+.nx-worktree-item__check { flex: none; width: 12px; color: var(--color-brand); font-size: 14px; }
+.nx-worktree-section { padding: 8px 9px 4px; color: var(--text-tertiary); font-size: 10.5px; }
+.nx-worktree-empty { padding: 20px 12px; text-align: center; color: var(--text-tertiary); font-size: 12px; }
+.nx-worktree-empty[hidden] { display: none; }
+.nx-worktree-new {
+  min-height: 40px;
+  padding: 7px 12px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border-top: 1px solid var(--line);
+}
+.nx-worktree-new__plus { color: var(--text-secondary); font-size: 15px; }
+.nx-worktree-new button {
+  flex: none;
+  border: 0;
+  padding: 4px 0 4px 8px;
+  background: transparent;
+  color: var(--text-tertiary);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+.nx-worktree-new button:hover { color: var(--color-brand); }
+.nx-worktree-manage {
+  width: 100%;
+  min-height: 36px;
+  padding: 7px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: var(--surface-field);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+.nx-worktree-manage:hover { color: var(--color-brand); background: var(--surface-hover); }
+
 /* Hero quick-start chips: below composer on welcome screen only, hidden in active sessions */
 #ide-root .nx-center:not(.is-welcome) .nx-hero-chips {
   display: none !important;
@@ -17035,7 +17165,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
           <div class="nx-ph-title">
             <div class="nx-ph-name" id="home-project-name">Healthy_life</div>
             <div class="nx-ph-branch">
-              <button type="button" class="nx-branch-pill" id="btn-home-branch" data-branch-trigger aria-expanded="false" aria-haspopup="menu"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-工具栏-ic-ide-git"/></svg><span id="home-branch-label">feat/cart-checkout ▾</span></button>
+              <button type="button" class="nx-branch-pill" id="btn-home-branch" data-branch-trigger aria-expanded="false" aria-haspopup="dialog"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-工具栏-ic-ide-git"/></svg><span id="home-branch-label">feat/cart-checkout ▾</span></button>
             </div>
           </div>
           <div class="nx-ph-actions">
@@ -17306,7 +17436,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
             </div>
           <span class="nx-toprow-sep" aria-hidden="true"></span>
           <div class="nx-branch-anchor">
-            <button type="button" class="de-chip nx-composer-chip" id="btn-composer-branch" data-branch-trigger aria-expanded="false" aria-haspopup="menu" title="切换 Git 分支"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-工具栏-ic-ide-git"/></svg><span class="nx-composer-chip__branch" id="composer-branch-label">feat/cart-checkout ▾</span></button>
+            <button type="button" class="de-chip nx-composer-chip" id="btn-composer-branch" data-branch-trigger aria-expanded="false" aria-haspopup="dialog" title="切换 Git 分支"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-工具栏-ic-ide-git"/></svg><span class="nx-composer-chip__branch" id="composer-branch-label">feat/cart-checkout ▾</span></button>
           </div>
           <button type="button" class="de-chip nx-composer-chip" id="btn-composer-diff" title="查看工作区 Diff 变更"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-diff"/></svg><span class="nx-diff-stat"><span class="add">+24</span> <span class="del">-8</span></span></button>
           <div class="nx-api-lock-anchor">
@@ -18456,11 +18586,30 @@ I  Ability: foldStatus expanded</pre>
 
       <footer class="de-statusbar nx-dock" id="ide-statusbar">
         <div class="nx-branch-anchor">
-          <button type="button" class="nx-branch-pill" id="btn-branch-pill" data-branch-trigger aria-expanded="false" aria-haspopup="menu"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-工具栏-ic-ide-git"/></svg><span id="branch-pill-label">feat/cart-checkout ▾</span></button>
-          <div class="nx-menu" id="branch-popover" role="menu" hidden>
-            <button type="button" class="nx-menu__item" data-branch="feat/cart-checkout" aria-current="true">feat/cart-checkout</button>
-            <button type="button" class="nx-menu__item" data-branch="main">main</button>
-            <button type="button" class="nx-menu__item" data-branch="fix/fold-safe-area">fix/fold-safe-area</button>
+          <button type="button" class="nx-branch-pill" id="btn-branch-pill" data-branch-trigger aria-expanded="false" aria-haspopup="dialog"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-工具栏-ic-ide-git"/></svg><span id="branch-pill-label">feat/cart-checkout ▾</span></button>
+          <div class="nx-menu nx-worktree-pop" id="branch-popover" role="dialog" aria-label="分支与 Worktree" hidden>
+            <div class="nx-worktree-pop__head">
+              <label class="nx-worktree-base">基于
+                <select id="worktree-base" aria-label="新工作树基线分支">
+                  <option value="main" selected>main</option>
+                  <option value="develop">develop</option>
+                  <option value="feat/cart-checkout">feat/cart-checkout</option>
+                </select>
+              </label>
+              <label class="nx-worktree-create"><input type="checkbox" id="worktree-create" checked><span>新建工作树</span></label>
+            </div>
+            <label class="nx-worktree-search">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.3"/><path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+              <input type="search" id="worktree-search" placeholder="搜索分支" aria-label="搜索分支" autocomplete="off">
+            </label>
+            <div class="nx-worktree-list" id="worktree-branch-list" role="listbox" aria-label="可用分支"></div>
+            <div class="nx-worktree-empty" id="worktree-empty" hidden>未找到匹配分支</div>
+            <div class="nx-worktree-new">
+              <span class="nx-worktree-new__plus" aria-hidden="true">＋</span>
+              <input type="text" id="worktree-new-branch" placeholder="指定新分支名称…" aria-label="指定新分支名称，回车创建">
+              <button type="button" id="worktree-auto-name" title="自动命名并创建 Worktree">自动命名</button>
+            </div>
+            <button type="button" class="nx-worktree-manage" data-worktree-manage><span>管理 Worktree</span><span>4 个隔离工作树 →</span></button>
           </div>
         </div>
         <span class="de-crumb" id="status-crumb">Healthy_life › entry › src › main › ets › <strong>CartFooter.ets</strong></span>
@@ -19453,6 +19602,18 @@ cindy@deveco Healthy_life % </pre>
   var root = document.getElementById('ide-root');
   var currentProjectId = 'healthy';
   var currentBranch = 'feat/cart-checkout';
+  var worktreeBase = 'main';
+  var worktreeCreate = true;
+  var worktreeSeq = 1;
+  var worktreeBranches = [
+    { name: 'feat/cart-checkout', kind: 'local' },
+    { name: 'fix/fold-safe-area', kind: 'local' },
+    { name: 'wt/perf', kind: 'local' },
+    { name: 'wt/verify-3form', kind: 'local' },
+    { name: 'develop', kind: 'local' },
+    { name: 'upstream/main', kind: 'remote', remoteDefault: true },
+    { name: 'origin/main', kind: 'remote', remoteDefault: true }
+  ];
   var sideSessions = document.getElementById('side-sessions');
   var centerHead = document.getElementById('center-head');
   var centerWelcome = document.getElementById('center-welcome');
@@ -21846,6 +22007,69 @@ cindy@deveco Healthy_life % </pre>
     var hint = document.getElementById('log-filter-hint');
     if (hint) hint.textContent = (m === 'build' ? '构建日志' : '设备 Hilog') + ' · 未过滤';
   }
+  function worktreeEsc(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function(ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+  function worktreeRowHtml(item, isCurrent) {
+    var badge = isCurrent ? '当前分支' : (item.remoteDefault ? '远程默认' : '');
+    return '<button type="button" class="nx-worktree-item" role="option" data-branch="' + worktreeEsc(item.name) + '" aria-current="' + (isCurrent ? 'true' : 'false') + '" aria-selected="' + (isCurrent ? 'true' : 'false') + '">' +
+      '<svg viewBox="0 0 16 16" width="13" height="13" fill="none" aria-hidden="true"><circle cx="4" cy="4" r="2" stroke="currentColor" stroke-width="1.2"/><circle cx="12" cy="12" r="2" stroke="currentColor" stroke-width="1.2"/><path d="M4 6v6m2-8h2a4 4 0 0 1 4 4v2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>' +
+      '<span class="nx-worktree-item__name">' + worktreeEsc(item.name) + '</span>' +
+      (badge ? '<span class="nx-worktree-item__badge">' + badge + '</span>' : '') +
+      (isCurrent ? '<span class="nx-worktree-item__check" aria-hidden="true">✓</span>' : '') +
+    '</button>';
+  }
+  function renderWorktreeBranches() {
+    var list = document.getElementById('worktree-branch-list');
+    if (!list) return;
+    var search = document.getElementById('worktree-search');
+    var query = search ? search.value.trim().toLowerCase() : '';
+    var items = worktreeBranches.filter(function(item) { return item.name.toLowerCase().indexOf(query) !== -1; });
+    if (items.every(function(item) { return item.name !== currentBranch; }) && currentBranch.toLowerCase().indexOf(query) !== -1) {
+      items.unshift({ name: currentBranch, kind: 'local' });
+    }
+    var current = items.filter(function(item) { return item.name === currentBranch; });
+    var remote = items.filter(function(item) { return item.kind === 'remote' && item.name !== currentBranch; });
+    var local = items.filter(function(item) { return item.kind !== 'remote' && item.name !== currentBranch; });
+    var html = current.map(function(item) { return worktreeRowHtml(item, true); }).join('') +
+      remote.map(function(item) { return worktreeRowHtml(item, false); }).join('') +
+      (local.length ? '<div class="nx-worktree-section">本地分支</div>' + local.map(function(item) { return worktreeRowHtml(item, false); }).join('') : '');
+    list.innerHTML = html;
+    list.hidden = !items.length;
+    var empty = document.getElementById('worktree-empty');
+    if (empty) empty.hidden = !!items.length;
+  }
+  function selectWorktreeBranch(name) {
+    if (!name) return;
+    currentBranch = name;
+    syncBranchLabels();
+    renderWorktreeBranches();
+    setBranchMenu(false);
+    showToast(worktreeCreate ? '已基于 ' + worktreeBase + ' 创建并切换 Worktree：' + name : '已切换分支：' + name);
+  }
+  function createWorktreeBranch(name) {
+    var clean = String(name || '').trim().replace(/\s+/g, '-').replace(/^\/+|\/+$/g, '');
+    if (!clean) { showToast('请输入新分支名称，或点击自动命名'); return; }
+    if (worktreeBranches.some(function(item) { return item.name === clean; })) { showToast('分支已存在：' + clean); return; }
+    worktreeBranches.push({ name: clean, kind: 'local' });
+    var input = document.getElementById('worktree-new-branch');
+    if (input) input.value = '';
+    selectWorktreeBranch(clean);
+  }
+  function positionWorktreePopover(menu, anchor) {
+    if (!menu || !anchor || !anchor.closest('.nx-composer-toprow')) return;
+    var anchorRect = anchor.getBoundingClientRect();
+    menu.style.setProperty('max-height', 'none', 'important');
+    var naturalHeight = menu.scrollHeight || 434;
+    var height = Math.min(naturalHeight, window.innerHeight - 24);
+    var desiredTop = anchorRect.top - 48;
+    var top = Math.max(12, Math.min(desiredTop, window.innerHeight - height - 12));
+    menu.style.setProperty('max-height', height + 'px', 'important');
+    menu.style.setProperty('top', (top - anchorRect.top) + 'px', 'important');
+    menu.style.setProperty('bottom', 'auto', 'important');
+  }
   function toggleBranch(anchor, e) {
     if (e) e.stopPropagation();
     var menu = document.getElementById('branch-popover');
@@ -21858,6 +22082,13 @@ cindy@deveco Healthy_life % </pre>
       var host = b.closest('.nx-branch-anchor, .nx-ph-branch');
       b.setAttribute('aria-expanded', (!menu.hidden && host === anchor) ? 'true' : 'false');
     });
+    if (will) {
+      var search = document.getElementById('worktree-search');
+      if (search) search.value = '';
+      renderWorktreeBranches();
+      positionWorktreePopover(menu, anchor);
+      setTimeout(function() { if (search) search.focus(); }, 0);
+    }
   }
 
   var projectPill = document.getElementById('btn-project-pill');
@@ -21947,14 +22178,37 @@ cindy@deveco Healthy_life % </pre>
       toggleBranch(b.closest('.nx-branch-anchor, .nx-ph-branch'), e);
     });
   });
-  document.querySelectorAll('[data-branch]').forEach(function(b){
-    b.addEventListener('click', function(){
-      currentBranch = b.getAttribute('data-branch');
-      syncBranchLabels();
+  document.addEventListener('click', function(e) {
+    var branchItem = e.target.closest('[data-branch]');
+    if (branchItem) {
+      selectWorktreeBranch(branchItem.getAttribute('data-branch'));
+      return;
+    }
+    if (e.target.closest('#worktree-auto-name')) {
+      createWorktreeBranch('wt/cart-checkout-' + worktreeSeq++);
+      return;
+    }
+    if (e.target.closest('[data-worktree-manage]')) {
       setBranchMenu(false);
-      showToast('已切换分支：' + currentBranch);
-    });
+      if (typeof window.nxOpenAgentsPage === 'function') window.nxOpenAgentsPage();
+      else { var agentsBtn = document.getElementById('btn-side-agents'); if (agentsBtn) agentsBtn.click(); }
+    }
   });
+  document.addEventListener('input', function(e) {
+    if (e.target && e.target.id === 'worktree-search') renderWorktreeBranches();
+  });
+  document.addEventListener('change', function(e) {
+    if (!e.target) return;
+    if (e.target.id === 'worktree-base') worktreeBase = e.target.value;
+    if (e.target.id === 'worktree-create') worktreeCreate = e.target.checked;
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.target && e.target.id === 'worktree-new-branch' && e.key === 'Enter') {
+      e.preventDefault();
+      createWorktreeBranch(e.target.value);
+    }
+  });
+  renderWorktreeBranches();
   var btnRunMenu = document.getElementById('btn-run-menu');
   if (btnRunMenu) btnRunMenu.addEventListener('click', function(e){
     e.stopPropagation();

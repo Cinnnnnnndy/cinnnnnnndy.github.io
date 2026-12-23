@@ -2584,6 +2584,193 @@
 }
 .ct-chat-review-card:last-child { border-bottom: 0; }
 
+/* Composer parity with Next: project / branch tools, quick starts, and Worktree picker. */
+.ct-composer-wrap,
+.ct-composer-inner,
+.ct-composer-toprow { overflow: visible; }
+.ct-composer-toprow {
+  min-width: 0;
+  margin-bottom: 2px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 40;
+}
+.ct-composer-chip {
+  height: 26px;
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface-field);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 11.5px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ct-composer-chip:hover { background: var(--surface-hover); color: var(--text-primary); }
+.ct-composer-chip__branch { max-width: 132px; overflow: hidden; text-overflow: ellipsis; }
+.ct-composer-chip--lock { color: var(--color-success); }
+.ct-worktree-anchor { position: relative; flex: none; }
+.ct-worktree-pop {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 6px);
+  z-index: 160;
+  width: 348px;
+  max-width: calc(100vw - 32px);
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line-strong, var(--line));
+  border-radius: 10px;
+  background: var(--surface-menu);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 36%);
+  color: var(--text-primary);
+}
+.ct-worktree-pop[hidden] { display: none !important; }
+.ct-worktree-pop__head {
+  min-height: 42px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+.ct-worktree-base { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.ct-worktree-base select {
+  max-width: 132px;
+  border: 0;
+  padding: 0 14px 0 0;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  outline: none;
+  cursor: pointer;
+}
+.ct-worktree-base option { background: var(--surface-menu); color: var(--text-primary); }
+.ct-worktree-create { display: inline-flex; align-items: center; gap: 6px; color: var(--text-primary); cursor: pointer; white-space: nowrap; }
+.ct-worktree-create input { width: 14px; height: 14px; margin: 0; accent-color: var(--color-brand); }
+.ct-worktree-search {
+  height: 36px;
+  margin: 0 10px 8px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface-window);
+  color: var(--text-tertiary);
+}
+.ct-worktree-search:focus-within { border-color: var(--border-focus); box-shadow: 0 0 0 2px color-mix(in srgb, var(--border-focus) 18%, transparent); }
+.ct-worktree-search input,
+.ct-worktree-new input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 12px;
+}
+.ct-worktree-search input::placeholder,
+.ct-worktree-new input::placeholder { color: var(--text-tertiary); }
+.ct-worktree-list { min-height: 0; max-height: 256px; overflow-y: auto; padding: 0 6px 6px; }
+.ct-worktree-pop__head,
+.ct-worktree-search,
+.ct-worktree-new,
+.ct-worktree-manage { flex: none; }
+.ct-worktree-item {
+  width: 100%;
+  min-height: 32px;
+  padding: 5px 8px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+.ct-worktree-item:hover,
+.ct-worktree-item[aria-current="true"] { background: var(--surface-hover); }
+.ct-worktree-item svg { flex: none; color: var(--text-secondary); }
+.ct-worktree-item__name { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-mono); }
+.ct-worktree-item__badge { flex: none; padding: 1px 5px; border-radius: 4px; background: var(--surface-field); color: var(--text-tertiary); font-size: 10px; }
+.ct-worktree-item__check { flex: none; width: 12px; color: var(--color-brand); font-size: 14px; }
+.ct-worktree-section { padding: 8px 9px 4px; color: var(--text-tertiary); font-size: 10.5px; }
+.ct-worktree-empty { padding: 20px 12px; text-align: center; color: var(--text-tertiary); font-size: 12px; }
+.ct-worktree-empty[hidden] { display: none; }
+.ct-worktree-new {
+  min-height: 40px;
+  padding: 7px 12px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border-top: 1px solid var(--line);
+}
+.ct-worktree-new__plus { color: var(--text-secondary); font-size: 15px; }
+.ct-worktree-new button {
+  flex: none;
+  border: 0;
+  padding: 4px 0 4px 8px;
+  background: transparent;
+  color: var(--text-tertiary);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+.ct-worktree-new button:hover { color: var(--color-brand); }
+.ct-worktree-manage {
+  width: 100%;
+  min-height: 36px;
+  padding: 7px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: var(--surface-field);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+.ct-worktree-manage:hover { color: var(--color-brand); background: var(--surface-hover); }
+.ct-hero-chips { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; padding: 4px 0 2px; }
+.ct-hero-chip {
+  min-height: 32px;
+  padding: 5px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--line-strong, var(--line));
+  border-radius: 9px;
+  background: var(--surface-field);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.ct-hero-chip:hover { border-color: var(--border-focus); background: var(--surface-hover); }
+.ct-hero-chip svg { color: var(--text-secondary); }
+
 /* === CT80_ORCA_HERDR_AGENTS_CSS === */
 .ct-chat-head__lead {
   display: inline-flex;
@@ -6109,6 +6296,20 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
 }
 #ct-root[data-code-split="true"] .ct-center > #drawer-splitter { grid-column: 1 / -1; grid-row: 5; }
 #ct-root[data-code-split="true"] .ct-center > #bottom-drawer { grid-column: 1 / -1; grid-row: 6; }
+/* 会话动作始终在右侧分屏承接：左侧保留对话，右侧切换源码 / Diff / 真机。 */
+#ct-root[data-mode="full"][data-code-split="true"][data-center="chat"][data-chat-action-split="preview"] .ct-center > #right-pane.ct-right-pane--editor {
+  grid-column: 2;
+  grid-row: 3 / 5;
+  border-right: 0;
+  border-left: 1px solid var(--line);
+}
+#ct-root[data-mode="full"][data-code-split="true"][data-center="chat"][data-chat-action-split="preview"] .ct-center > #right-pane.ct-right-pane--editor > .ct-pane-head {
+  display: flex !important;
+}
+#ct-root[data-mode="full"][data-code-split="true"][data-center="chat"][data-chat-action-split="preview"] .ct-center > #editor-breadcrumb,
+#ct-root[data-mode="full"][data-code-split="true"][data-center="chat"][data-chat-action-split="preview"] .ct-center > #editor-wrap {
+  display: none !important;
+}
 @media (prefers-reduced-motion: reduce) {
   .ct-tree-chevron { transition: none; }
 }
@@ -7293,6 +7494,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
     viewMode: 'full', // light (Code) | full (IDE)
     leftPanelMode: 'chat', // chat | project (used in light mode)
     activeCenter: 'chat', // chat | code
+    chatActionSplit: 'editor', // editor | preview | null（会话动作右侧分屏）
     chatSubView: 'chat', // chat | review
     activeSessionId: 's1',
     sessionFilter: 'all', // all | running | waiting | starred
@@ -7302,6 +7504,18 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
     activeRight: 'none', // preview | perf | verify | chat | none
     activeDrawer: null, // hilog | build | term | lldb | null
     activeBranch: 'feat/cart-checkout',
+    worktreeBase: 'main',
+    worktreeCreate: true,
+    worktreeSeq: 1,
+    worktreeBranches: [
+      { name: 'feat/cart-checkout', kind: 'local' },
+      { name: 'fix/fold-safe-area', kind: 'local' },
+      { name: 'wt/perf', kind: 'local' },
+      { name: 'wt/verify-3form', kind: 'local' },
+      { name: 'develop', kind: 'local' },
+      { name: 'upstream/main', kind: 'remote', remoteDefault: true },
+      { name: 'origin/main', kind: 'remote', remoteDefault: true }
+    ],
     activeDeviceLabel: 'Mate X6',
     running: false,
     safeAreaFixed: false,
@@ -8013,13 +8227,18 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
   }
 
   function syncCenterView() {
+    if (state.activeCenter !== 'chat') state.chatActionSplit = null;
     root.setAttribute('data-center', state.activeCenter);
+    root.setAttribute('data-chat-action-split', state.chatActionSplit || '');
     var splitWithCode = state.viewMode === 'full' && ['chat', 'preview', 'perf', 'verify'].indexOf(state.activeCenter) !== -1;
     root.setAttribute('data-code-split', splitWithCode ? 'true' : 'false');
     centerPane.classList.toggle('ct-center--code-split', splitWithCode);
     var chatEl = document.getElementById('chat-canvas');
     if (chatEl) chatEl.hidden = (state.activeCenter !== 'chat' && !chatEl.classList.contains('ct-chat-canvas--docked'));
-    if (rightPane.classList.contains('ct-right-pane--editor')) rightPane.hidden = (state.activeCenter !== state.activeRight);
+    if (rightPane.classList.contains('ct-right-pane--editor')) {
+      var keepPreviewSplit = state.chatActionSplit === 'preview' && state.activeRight === 'preview' && state.activeCenter === 'chat';
+      rightPane.hidden = keepPreviewSplit ? false : (state.activeCenter !== state.activeRight);
+    }
     syncFileTabs();
   }
 
@@ -8339,12 +8558,116 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
     }).join('');
   }
 
+  function ctWorktreeRowHtml(item, isCurrent) {
+    var badge = isCurrent ? '当前分支' : (item.remoteDefault ? '远程默认' : '');
+    return '<button type="button" class="ct-worktree-item" role="option" data-ct-branch="' + escHtml(item.name) + '" aria-current="' + (isCurrent ? 'true' : 'false') + '" aria-selected="' + (isCurrent ? 'true' : 'false') + '">' +
+      '<svg viewBox="0 0 16 16" width="13" height="13" fill="none" aria-hidden="true"><circle cx="4" cy="4" r="2" stroke="currentColor" stroke-width="1.2"/><circle cx="12" cy="12" r="2" stroke="currentColor" stroke-width="1.2"/><path d="M4 6v6m2-8h2a4 4 0 0 1 4 4v2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>' +
+      '<span class="ct-worktree-item__name">' + escHtml(item.name) + '</span>' +
+      (badge ? '<span class="ct-worktree-item__badge">' + badge + '</span>' : '') +
+      (isCurrent ? '<span class="ct-worktree-item__check" aria-hidden="true">✓</span>' : '') +
+    '</button>';
+  }
+
+  function ctWorktreeListHtml(query) {
+    var q = String(query || '').trim().toLowerCase();
+    var items = state.worktreeBranches.filter(function (item) { return item.name.toLowerCase().indexOf(q) !== -1; });
+    if (items.every(function (item) { return item.name !== state.activeBranch; }) && state.activeBranch.toLowerCase().indexOf(q) !== -1) {
+      items.unshift({ name: state.activeBranch, kind: 'local' });
+    }
+    var current = items.filter(function (item) { return item.name === state.activeBranch; });
+    var remote = items.filter(function (item) { return item.kind === 'remote' && item.name !== state.activeBranch; });
+    var local = items.filter(function (item) { return item.kind !== 'remote' && item.name !== state.activeBranch; });
+    return current.map(function (item) { return ctWorktreeRowHtml(item, true); }).join('') +
+      remote.map(function (item) { return ctWorktreeRowHtml(item, false); }).join('') +
+      (local.length ? '<div class="ct-worktree-section">本地分支</div>' + local.map(function (item) { return ctWorktreeRowHtml(item, false); }).join('') : '');
+  }
+
+  function buildCtWorktreePopoverHtml() {
+    return '<div class="ct-worktree-pop" id="ct-worktree-popover" role="dialog" aria-label="分支与 Worktree" hidden>' +
+      '<div class="ct-worktree-pop__head">' +
+        '<label class="ct-worktree-base">基于 <select id="ct-worktree-base" aria-label="新工作树基线分支">' +
+          ['main', 'develop', 'feat/cart-checkout'].map(function (name) { return '<option value="' + name + '"' + (state.worktreeBase === name ? ' selected' : '') + '>' + name + '</option>'; }).join('') +
+        '</select></label>' +
+        '<label class="ct-worktree-create"><input type="checkbox" id="ct-worktree-create"' + (state.worktreeCreate ? ' checked' : '') + '><span>新建工作树</span></label>' +
+      '</div>' +
+      '<label class="ct-worktree-search"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.3"/><path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><input type="search" id="ct-worktree-search" placeholder="搜索分支" aria-label="搜索分支" autocomplete="off"></label>' +
+      '<div class="ct-worktree-list" id="ct-worktree-branch-list" role="listbox" aria-label="可用分支">' + ctWorktreeListHtml('') + '</div>' +
+      '<div class="ct-worktree-empty" id="ct-worktree-empty" hidden>未找到匹配分支</div>' +
+      '<div class="ct-worktree-new"><span class="ct-worktree-new__plus" aria-hidden="true">＋</span><input type="text" id="ct-worktree-new-branch" placeholder="指定新分支名称…" aria-label="指定新分支名称，回车创建"><button type="button" id="ct-worktree-auto-name" title="自动命名并创建 Worktree">自动命名</button></div>' +
+      '<button type="button" class="ct-worktree-manage" data-ct-worktree-manage><span>管理 Worktree</span><span>4 个隔离工作树 →</span></button>' +
+    '</div>';
+  }
+
+  function renderCtWorktreeBranches(query) {
+    var list = document.getElementById('ct-worktree-branch-list');
+    if (!list) return;
+    var html = ctWorktreeListHtml(query);
+    list.innerHTML = html;
+    list.hidden = !html;
+    var empty = document.getElementById('ct-worktree-empty');
+    if (empty) empty.hidden = !!html;
+  }
+
+  function syncCtWorktreeLabels() {
+    var label = document.getElementById('ct-worktree-label');
+    if (label) label.textContent = state.activeBranch + ' ▾';
+  }
+
+  function closeCtWorktreeMenu() {
+    var menu = document.getElementById('ct-worktree-popover');
+    var trigger = document.getElementById('ct-btn-worktree');
+    if (menu) menu.hidden = true;
+    if (trigger) trigger.setAttribute('aria-expanded', 'false');
+  }
+
+  function selectCtWorktreeBranch(name) {
+    if (!name) return;
+    state.activeBranch = name;
+    var sess = getActiveSession();
+    if (sess) sess.branch = name;
+    syncCtWorktreeLabels();
+    closeCtWorktreeMenu();
+    toast(state.worktreeCreate ? '已基于 ' + state.worktreeBase + ' 创建并切换 Worktree：' + name : '已切换分支：' + name);
+  }
+
+  function createCtWorktreeBranch(name) {
+    var clean = String(name || '').trim().replace(/\s+/g, '-').replace(/^\/+|\/+$/g, '');
+    if (!clean) { toast('请输入新分支名称，或点击自动命名'); return; }
+    if (state.worktreeBranches.some(function (item) { return item.name === clean; })) { toast('分支已存在：' + clean); return; }
+    state.worktreeBranches.push({ name: clean, kind: 'local' });
+    selectCtWorktreeBranch(clean);
+  }
+
+  function positionCtWorktreePopover(menu, anchor) {
+    if (!menu || !anchor) return;
+    var anchorRect = anchor.getBoundingClientRect();
+    menu.style.maxHeight = 'none';
+    var naturalHeight = menu.scrollHeight || 434;
+    var height = Math.min(naturalHeight, window.innerHeight - 24);
+    var desiredTop = anchorRect.top - 48;
+    var top = Math.max(12, Math.min(desiredTop, window.innerHeight - height - 12));
+    menu.style.maxHeight = height + 'px';
+    menu.style.top = (top - anchorRect.top) + 'px';
+    menu.style.bottom = 'auto';
+  }
+
   function buildComposerHtml(isHero) {
     var ctxHtml = state.chatContexts.map(function (c, i) {
       return '<span class="ct-ctx-chip"><span>' + escHtml(c) + '</span><button type="button" class="ct-ctx-chip__x" data-rm-ctx="' + i + '" aria-label="移除上下文">×</button></span>';
     }).join('');
     return '<div class="ct-composer-wrap">' +
       '<div class="ct-composer-inner">' +
+        '<div class="ct-composer-toprow">' +
+          '<button type="button" class="ct-composer-chip" data-ct-project-pill title="当前工程"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-toolwindow-project"/></svg><span>Healthy_life ▾</span></button>' +
+          '<div class="ct-worktree-anchor">' +
+            '<button type="button" class="ct-composer-chip" id="ct-btn-worktree" aria-expanded="false" aria-haspopup="dialog" title="选择分支或创建 Worktree"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-git"/></svg><span class="ct-composer-chip__branch" id="ct-worktree-label">' + escHtml(state.activeBranch) + ' ▾</span></button>' +
+            buildCtWorktreePopoverHtml() +
+          '</div>' +
+          (isHero ? '' :
+            '<button type="button" class="ct-composer-chip" data-ct-composer-diff title="查看工作区 Diff"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-diff"/></svg><span><span style="color:var(--color-success)">+24</span> <span style="color:var(--color-error)">-8</span></span></button>' +
+            '<span class="ct-composer-chip ct-composer-chip--lock">API 22 · V2</span>' +
+            '<button type="button" class="ct-composer-chip" data-ct-composer-term title="打开或收起终端"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-terminal"/></svg><span>终端</span></button>') +
+        '</div>' +
         '<div class="de-composer">' +
           '<div class="de-composer__ctx">' + ctxHtml + '</div>' +
           '<textarea class="de-composer__input" id="ct-chat-input" rows="' + (isHero ? 3 : 2) + '" placeholder="输入 @ 添加上下文，/ 使用快捷指令"></textarea>' +
@@ -8365,6 +8688,12 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
             '<button type="button" class="ct-dock-send" id="btn-chat-send" title="发送" aria-label="发送"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-send"/></svg></button>' +
           '</div>' +
         '</div>' +
+        (isHero ? '<div class="ct-hero-chips" aria-label="推荐快捷起点">' +
+          '<button type="button" class="ct-hero-chip" data-ct-quick-session="s_create"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-add"/></svg><span>对话创建工程</span></button>' +
+          '<button type="button" class="ct-hero-chip" data-ct-quick-session="s_intent"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-toolwindow-spark"/></svg><span>生成式意图确认</span></button>' +
+          '<button type="button" class="ct-hero-chip" data-ct-quick-session="s2"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-gallery"/></svg><span>设计稿转ArkTS</span></button>' +
+          '<button type="button" class="ct-hero-chip" data-ct-quick-session="s4"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-codelineter"/></svg><span>问题分析定位</span></button>' +
+        '</div>' : '') +
         '<div class="de-composer__disclaimer"><span>内容由 AI 生成，仅供参考 · 服务条款与隐私政策</span></div>' +
       '</div>' +
     '</div>';
@@ -8595,12 +8924,6 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
           '<h2>Let\'s build.</h2>' +
           '<p>一站式鸿蒙应用开发 AI Agent</p>' +
           buildComposerHtml(true) +
-          '<div class="ct-starter-row" aria-label="推荐快捷起点">' +
-            '<button type="button" class="de-chip" data-cc-open="brief"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-add"/></svg><span>对话创建工程</span></button>' +
-            '<button type="button" class="de-chip" data-intent-open="modules"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-toolwindow-spark"/></svg><span>生成式意图确认</span></button>' +
-            '<button type="button" class="de-chip" data-starter="把 @Design:Checkout.pix 设计稿转成 ArkTS 页面与组件"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-filetypes-html"/></svg><span>设计稿转ArkTS</span></button>' +
-            '<button type="button" class="de-chip" data-starter="排查折叠屏底部手势条遮挡 12vp 问题并定位根因"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-search"/></svg><span>问题分析定位</span></button>' +
-          '</div>' +
         '</div>';
       return;
     }
@@ -8768,7 +9091,35 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
     renderChatCanvas();
   }
 
-  function renderRight() {
+  function openChatActionSplit(view) {
+    if (state.viewMode !== 'full') setViewMode('full');
+    showCtChatPanel();
+    state.chatSubView = 'chat';
+    state.activeCenter = 'chat';
+    state.editorFloat = null;
+    if (view === 'preview') {
+      state.chatActionSplit = 'preview';
+      state.activeRight = 'preview';
+      renderRight(true);
+      return;
+    }
+    state.activeFile = 'CartFooter.ets';
+    state.editorView = view === 'diff' ? 'diff' : 'code';
+    state.chatActionSplit = 'editor';
+    state.activeRight = 'none';
+    renderRight(true);
+    renderEditor();
+    if (view === 'code') {
+      var line31 = editorWrap.querySelector('.ct-code-row[data-ln="31"]');
+      if (line31 && line31.scrollIntoView) line31.scrollIntoView({ block: 'center', inline: 'nearest' });
+    }
+  }
+
+  function renderRight(preserveChatActionSplit) {
+    var keepChatActionSplit = preserveChatActionSplit === true ||
+      (state.chatActionSplit === 'preview' && state.activeRight === 'preview' && state.activeCenter === 'chat') ||
+      (state.chatActionSplit === 'editor' && state.activeRight === 'none' && state.activeCenter === 'chat');
+    if (!keepChatActionSplit) state.chatActionSplit = null;
     if (state.activeRight === 'ai') state.activeRight = 'chat';
     if (state.activeRight !== 'chat') restoreChatCanvas();
     var toolCenters = ['preview', 'perf', 'verify'];
@@ -8776,7 +9127,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
     if (editorTool) {
       rightPane.classList.add('ct-right-pane--editor');
       centerPane.insertBefore(rightPane, drawerSplitter);
-      state.activeCenter = state.activeRight;
+      state.activeCenter = state.chatActionSplit === 'preview' ? 'chat' : state.activeRight;
     } else {
       rightPane.classList.remove('ct-right-pane--editor');
       centerPane.parentElement.insertBefore(rightPane, pluginDrawer);
@@ -8785,7 +9136,9 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
       b.setAttribute('aria-pressed', b.getAttribute('data-right-slot') === state.activeRight ? 'true' : 'false');
     });
     if (!state.activeRight || state.activeRight === 'none') {
-      if (state.viewMode === 'full' || toolCenters.indexOf(state.activeCenter) !== -1) {
+      if (state.chatActionSplit === 'editor') {
+        state.activeCenter = 'chat';
+      } else if (state.viewMode === 'full' || toolCenters.indexOf(state.activeCenter) !== -1) {
         state.activeCenter = state.viewMode === 'full' ? 'code' : 'chat';
       }
       rightPane.hidden = true;
@@ -9669,7 +10022,17 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
       renderRight();
     });
   });
-  document.getElementById('btn-right-close').addEventListener('click', function () { state.activeRight = 'none'; renderRight(); });
+  document.getElementById('btn-right-close').addEventListener('click', function () {
+    var returnToEditor = state.chatActionSplit === 'preview' && state.activeCenter === 'chat';
+    state.activeRight = 'none';
+    if (returnToEditor) {
+      state.chatActionSplit = 'editor';
+      renderRight(true);
+      renderEditor();
+    } else {
+      renderRight();
+    }
+  });
   document.getElementById('btn-open-plugin').addEventListener('click', function () { openPlugin('Resource Manager'); });
   document.getElementById('btn-plugin-close').addEventListener('click', function () { pluginDrawer.hidden = true; });
   document.getElementById('btn-plugin-pin').addEventListener('click', function () { toast('已固定到右轨 (1/2)'); });
@@ -10308,6 +10671,46 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
 
     if (canvas) {
       canvas.addEventListener('click', function (e) {
+        var wtTrigger = e.target.closest('#ct-btn-worktree');
+        if (wtTrigger) {
+          e.stopPropagation();
+          var wtMenu = document.getElementById('ct-worktree-popover');
+          var willOpen = wtMenu && wtMenu.hidden;
+          if (wtMenu) wtMenu.hidden = !willOpen;
+          wtTrigger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+          if (willOpen) {
+            var wtSearch = document.getElementById('ct-worktree-search');
+            if (wtSearch) { wtSearch.value = ''; wtSearch.focus(); }
+            renderCtWorktreeBranches('');
+            positionCtWorktreePopover(wtMenu, wtTrigger.parentElement);
+          }
+          return;
+        }
+        var wtBranch = e.target.closest('[data-ct-branch]');
+        if (wtBranch) { selectCtWorktreeBranch(wtBranch.getAttribute('data-ct-branch')); return; }
+        if (e.target.closest('#ct-worktree-auto-name')) { createCtWorktreeBranch('wt/cart-checkout-' + state.worktreeSeq++); return; }
+        if (e.target.closest('[data-ct-worktree-manage]')) {
+          closeCtWorktreeMenu();
+          var manageBtn = document.getElementById('btn-dock-agents');
+          if (manageBtn) manageBtn.click();
+          return;
+        }
+        if (e.target.closest('[data-ct-project-pill]')) { toast('当前工程：Healthy_life · 可在左侧 Projects 切换'); return; }
+        if (e.target.closest('[data-ct-composer-diff]')) { openChatActionSplit('diff'); return; }
+        if (e.target.closest('[data-ct-composer-term]')) {
+          state.activeDrawer = state.activeDrawer === 'term' ? null : 'term';
+          renderDrawer();
+          return;
+        }
+        var quickSession = e.target.closest('[data-ct-quick-session]');
+        if (quickSession) {
+          state.activeSessionId = quickSession.getAttribute('data-ct-quick-session');
+          state.chatSubView = 'chat';
+          state.activeCenter = 'chat';
+          syncCenterView();
+          renderDockFeed();
+          return;
+        }
         if (e.target.closest('#btn-chat-send')) { sendCenterMessage(); return; }
         var st = e.target.closest('[data-starter]');
         if (st) { sendCenterMessage(st.getAttribute('data-starter')); return; }
@@ -10441,8 +10844,8 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
         if (!act) return;
         var k = act.getAttribute('data-chat-act');
         if (k === 'open-code' || k === 'jump-l31') {
-          state.activeFile = 'CartFooter.ets'; state.editorView = 'code'; state.activeCenter = 'code'; syncCenterView(); renderEditor();
-          toast('已定位 CartFooter.ets:31');
+          openChatActionSplit('code');
+          toast('已在右侧分屏定位 CartFooter.ets:31');
         } else if (k === 'jump-model') {
           state.activeFile = 'CartModel.ets'; state.editorView = 'code'; state.activeCenter = 'code'; syncCenterView(); renderEditor();
         } else if (k === 'jump-cpp') {
@@ -10450,7 +10853,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
         } else if (k === 'jump-mod') {
           state.activeFile = 'module.json5'; state.editorView = 'code'; state.activeCenter = 'code'; syncCenterView(); renderEditor();
         } else if (k === 'open-diff') {
-          state.activeFile = 'CartFooter.ets'; state.editorView = 'diff'; state.activeCenter = 'code'; syncCenterView(); renderEditor();
+          openChatActionSplit('diff');
         } else if (k === 'open-lldb') {
           state.activeDrawer = 'lldb'; renderDrawer();
         } else if (k === 'open-trace') {
@@ -10460,10 +10863,10 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
         } else if (k === 'open-verify') {
           state.activeRight = 'verify'; renderRight();
         } else if (k === 'preview') {
-          state.activeRight = 'preview'; renderRight(); toast('已切至右轨真机复验');
+          openChatActionSplit('preview'); toast('已在右侧分屏打开真机复验');
         } else if (k === 'fix-sa') {
-          state.safeAreaFixed = true; renderEditor(); renderRight(); renderDockFeed(); updatePreviewDot();
-          toast('已应用 SafeArea 修复，可在右轨热重载');
+          state.safeAreaFixed = true; updatePreviewDot(); openChatActionSplit('code'); renderDockFeed();
+          toast('已应用 SafeArea 修复，并在右侧分屏展示源码');
         } else if (k === 'resolve-r1') {
           state.reviewResolved.r1 = true; state.safeAreaFixed = true; renderEditor(); renderRight(); renderDockFeed(); updatePreviewDot();
           toast('已修复并核销 CartFooter.ets:31');
@@ -10479,12 +10882,23 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
         }
       });
       canvas.addEventListener('keydown', function (e) {
+        if (e.target && e.target.id === 'ct-worktree-new-branch' && e.key === 'Enter') {
+          e.preventDefault();
+          createCtWorktreeBranch(e.target.value);
+          return;
+        }
+        if (e.key === 'Escape' && e.target.closest('.ct-worktree-pop')) {
+          closeCtWorktreeMenu();
+          return;
+        }
         if (e.target && e.target.id === 'ct-chat-input' && e.key === 'Enter' && !e.shiftKey) {
           e.preventDefault();
           sendCenterMessage();
         }
       });
       canvas.addEventListener('change', function (e) {
+        if (e.target && e.target.id === 'ct-worktree-base') state.worktreeBase = e.target.value;
+        if (e.target && e.target.id === 'ct-worktree-create') state.worktreeCreate = e.target.checked;
         if (e.target && e.target.id === 'ct-chat-mode') state.aiMode = e.target.value;
         if (e.target && e.target.id === 'ct-chat-model') state.aiModel = e.target.value;
         if (e.target && e.target.matches('[data-cp-tog]')) {
@@ -10501,6 +10915,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
       });
       canvas.addEventListener('input', function (e) {
         if (!e.target) return;
+        if (e.target.id === 'ct-worktree-search') { renderCtWorktreeBranches(e.target.value); return; }
         if (e.target.id === 'ct-plg-search') { state.pluginQ = e.target.value; renderChatCanvas(); var s = document.getElementById('ct-plg-search'); if (s) { s.focus(); s.setSelectionRange(s.value.length, s.value.length); } return; }
         if (e.target.id === 'ct-pd-name') state.pluginDraft.name = e.target.value;
         if (e.target.id === 'ct-pd-id') state.pluginDraft.id = e.target.value;
@@ -10512,7 +10927,12 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
       });
     }
 
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.ct-worktree-anchor')) closeCtWorktreeMenu();
+    });
+
     document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeCtWorktreeMenu();
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'n') {
         e.preventDefault();
         startNewChatSession();
