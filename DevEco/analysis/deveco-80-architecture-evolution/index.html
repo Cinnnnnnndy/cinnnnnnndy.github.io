@@ -1468,8 +1468,8 @@
     </section>
 
     <section class="grp" id="reverse-audit-closed-loop">
-      <h2>2026-12-22 反向审计闭环：最新双端改动 × 痛点 × 竞品参考（基线 Demo 39 <code>50d1d15</code> / Demo 41 <code>3eb5796</code>）</h2>
-      <p class="lead">基于 Demo 39（鸿蒙 Next）与 Demo 41（当代 Win/Mac）最新已推送改动，反向核对用户痛点与《IDE 竞品分析 12.22》六家实证（<a href="../ai-experience-system-report/index.html#competitor-141">Codex / Grok Build / Qoder / WorkBuddy / TRAE / ZCode</a>，详见报告 13.12 节），形成「用户痛点 → 竞品参考 → 双端架构边界 → 具体场景方案」完整闭环。</p>
+      <h2>2026-12-23 反向审计闭环：最新双端改动 × 痛点 × 竞品参考（基线 <code>b14c0f6</code>）</h2>
+      <p class="lead">基于 Demo 39（鸿蒙 Next）与 Demo 41（当代 Win/Mac）最新已推送改动（含 <code>Project → Session</code> 两层会话树、输入区 <code>Branch / Worktree</code> 选择器、当代版默认 IDE 分屏、原子能力「在 AI 中继续」交接、底部覆盖式意图确认与竖向 3D 层级），反向核对用户痛点与《IDE 竞品分析 12.22》六家实证（<a href="../ai-experience-system-report/index.html#comp-1222">Codex / Grok Build / Qoder / WorkBuddy / TRAE / ZCode</a>，详见报告 13.12 节），形成完整闭环。</p>
       <div class="comp-table-wrap comp-table-wide">
         <table>
           <thead>
@@ -1517,11 +1517,11 @@
             </tr>
             <tr>
               <td><strong>GAP-05</strong></td>
-              <td>Next 左栏统一为四级可折叠树（主机 → 工程 → 任务组 → 会话），顶部「置顶对话」，去灰底与横线</td>
-              <td>高频会话沉底难找；主机灰底卡、工程常驻高亮与横线分割造成视觉撞色，层级归属不够直观</td>
-              <td>Codex 置顶线程与安静侧栏；ZCode 12 月并行任务汇总；Orca 多主机树清晰缩进</td>
-              <td>仅保留当前激活会话高亮；去掉横向分割线，只保留极细竖向引导线，全部任务组支持点击/键盘折叠</td>
-              <td>多机器并发时，置顶核心会话固定顶部一键直达，新建任务自动展开并归入对应工作组</td>
+              <td>Next 与当代统一收敛为 <code>Project → Session</code> 两层会话树 + 顶部「置顶对话」；<code>Branch / Worktree</code> 收归输入区</td>
+              <td>四级树（主机 → 工程 → 任务组 → 会话）层级偏深、频繁折叠且容易挤压标题宽度；高频会话沉底难找</td>
+              <td>Codex 置顶线程与极简两层侧栏；ZCode 12 月并行任务汇总；Orca 工作副本与机器按需管理</td>
+              <td>仅保留 <code>Project → Session</code> 两层树并突出激活会话；机器与 Worktree 留在各自管理视图与输入区选择器</td>
+              <td>侧栏一眼看清工程与对话归属，置顶核心会话直达；切换分支与新建工作副本在输入区原地完成（旧四级树已归档）</td>
             </tr>
             <tr>
               <td><strong>GAP-06</strong></td>
@@ -1541,23 +1541,23 @@
             </tr>
             <tr>
               <td><strong>GAP-08</strong></td>
-              <td>当代版左栏主机分组去灰底降噪，预览与真机对齐 Device Box 并完整承接 E3 3D 层级与 E4 Running Flow</td>
-              <td>主机灰底卡片与当前选中会话撞色；设备下拉宽大双箭头冗余；复杂页面调试缺层级和业务流对照</td>
-              <td>Orca 弱化主机分组标题；IntelliJ NewUI 工具窗降噪；Xcode 级设备与层级调试直觉</td>
-              <td>当代版复用 Device Box 点阵画布与 4 页签检查器，平滑接入 3D 组件山地与业务调用链</td>
-              <td>排查折叠屏遮挡与复杂下单页时，先看 3D 层级定位节点，再回放 6 步 Running Flow 对照代码</td>
+              <td>当代版默认进入完整 IDE 并默认「工具/AI + 代码」分屏，原子能力新增「在 AI 中继续」一键交接，预览升级竖向 3D 与 Running Flow</td>
+              <td>存量老手打开工具要反复切模式和代码页；从预览、性能、验证跳回 AI 时丢失当前设备/对象/诊断上下文</td>
+              <td>IntelliJ NewUI 默认编辑器主台；TRAE / WorkBuddy 预览与变更同屏联动；Xcode 级层级检查直觉</td>
+              <td>当代版默认 <code>mode=full</code> 与代码分屏，保留分层渐变 DevEco Code Logo；原子工具携带对象上下文无缝交接给关联 AI 会话</td>
+              <td>排查折叠屏遮挡、慢帧或驳回项时点「在 AI 中继续」直达对话并保留源码分屏；E3 竖向 3D（<code>rotateY 32–34°</code>）分层更清晰</td>
             </tr>
           </tbody>
         </table>
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:18px;">
         <figure style="margin:0;border:1px solid var(--line,rgba(15,23,42,.1));border-radius:12px;overflow:hidden;background:var(--surface-card,#fff);">
-          <img src="./assets/latest/nx-welcome-light.jpg" alt="Next 欢迎页：置顶对话、无灰底主机分组、4个快捷胶囊" style="width:100%;display:block;" loading="lazy">
-          <figcaption style="padding:8px 12px;font-size:12px;"><strong>Next 欢迎页</strong>：顶部置顶对话 + 安静主机分组 + 隐藏终端 + 4 个快捷起点</figcaption>
+          <img src="./assets/latest/nx-welcome-light.jpg" alt="Next 欢迎页：两层会话树、置顶对话、输入区下方4个快捷胶囊" style="width:100%;display:block;" loading="lazy">
+          <figcaption style="padding:8px 12px;font-size:12px;"><strong>Next 欢迎页</strong>：置顶对话 + Project→Session 两层树 + 隐藏终端 + 4 个快捷起点</figcaption>
         </figure>
         <figure style="margin:0;border:1px solid var(--line,rgba(15,23,42,.1));border-radius:12px;overflow:hidden;background:var(--surface-card,#fff);">
-          <img src="./assets/latest/nx-intent-inline-light.jpg" alt="Next 对话内生成式意图确认" style="width:100%;display:block;" loading="lazy">
-          <figcaption style="padding:8px 12px;font-size:12px;"><strong>Next A2 对话内意图确认</strong>：3 步内嵌卡片可回退，不再模态弹窗</figcaption>
+          <img src="./assets/latest/nx-intent-inline-light.jpg" alt="Next 底部覆盖式生成式意图确认" style="width:100%;display:block;" loading="lazy">
+          <figcaption style="padding:8px 12px;font-size:12px;"><strong>Next A2 底部覆盖意图确认</strong>：参考权限确认卡覆盖输入框，不打断上方对话流</figcaption>
         </figure>
         <figure style="margin:0;border:1px solid var(--line,rgba(15,23,42,.1));border-radius:12px;overflow:hidden;background:var(--surface-card,#fff);">
           <img src="./assets/latest/nx-ide-dual-island-light.jpg" alt="Next 双屿 IDE 浅色模式" style="width:100%;display:block;" loading="lazy">
@@ -1580,8 +1580,8 @@
           <figcaption style="padding:8px 12px;font-size:12px;"><strong>当代版卡片页签 + 分屏 Diff（浅色）</strong>：统一回到中心对话页签</figcaption>
         </figure>
         <figure style="margin:0;border:1px solid var(--line,rgba(15,23,42,.1));border-radius:12px;overflow:hidden;background:var(--surface-card,#fff);">
-          <img src="./assets/latest/ct-preview-light.jpg" alt="当代版 Device Box 预览与安静主机分组" style="width:100%;display:block;" loading="lazy">
-          <figcaption style="padding:8px 12px;font-size:12px;"><strong>当代版预览与真机</strong>：去灰底主机分组 + 对齐 Device Box + E3/E4 入口</figcaption>
+          <img src="./assets/latest/ct-preview-light.jpg" alt="当代版默认 IDE 工具与代码分屏及在 AI 中继续交接" style="width:100%;display:block;" loading="lazy">
+          <figcaption style="padding:8px 12px;font-size:12px;"><strong>当代版默认 IDE 分屏与交接</strong>：工具/预览 + 源码分屏 +「在 AI 中继续」+ 竖向 3D/Running Flow</figcaption>
         </figure>
       </div>
     </section>

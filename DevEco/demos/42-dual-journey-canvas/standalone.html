@@ -1168,14 +1168,14 @@
       userDo: '在已有工程空白会话说出需求 → 看 AI 生成计划 → 需要验证时再打开右侧预览。',
       diff: 'Next 默认整洁欢迎态，面板按需展开；当代以 ?new=1 新建已有工程内的空对话页，与 NewUI 外壳平滑切换。',
       nx: [
-        { img: 'assets/nx-a1-1.jpg', url: NX_BASE, title: '空态欢迎页直接开聊', note: '左栏顶部置顶对话 + 无底卡主机分组，欢迎页隐藏终端并前置对话创建/意图确认等 4 个快捷起点。' },
+        { img: 'assets/nx-a1-1.jpg', url: NX_BASE, title: '空态欢迎页直接开聊', note: '左栏置顶对话 + Project→Session 两层会话树，欢迎页隐藏终端并前置对话创建/意图确认等 4 个快捷起点。' },
         { img: 'assets/nx-a1-2.jpg', url: NX_BASE + '?session=s1&noright=1', title: '聚焦对话生成执行方案', note: '右侧保持收起，先看清需求拆解与改动范围。' },
         { img: 'assets/nx-a1-3.jpg', url: NX_BASE + '?session=s1&pane=device', title: '按需展开右侧工作台', note: '改动就绪后右侧自然拉出 Device Box 预览核对结果。' }
       ],
       ct: [
         { img: 'assets/ct-a1-1.jpg', url: CT_BASE + '?new=1&right=none', fixed: true, title: '新建空白对话页', note: '一键新建独立会话，保留熟悉的左侧导航与顶部操作栏。' },
         { img: 'assets/ct-a1-2.jpg', url: CT_BASE + '?session=s1&right=none', title: '发起任务生成方案', note: '在轻量对话流里给出思路、任务进度与待确认项。' },
-        { img: 'assets/ct-a1-3.jpg', url: CT_BASE + '?session=s1&right=preview&bp=sm', title: '打开直板预览页签', note: '以可关闭卡片页签打开 Mate 70 直板预览（与折叠屏 md 断点区分），对齐 Device Box。' }
+        { img: 'assets/ct-a1-3.jpg', url: CT_BASE + '?session=s1&right=preview&bp=sm&mode=light', title: '打开直板预览页签', note: '以可关闭卡片页签打开轻量态 Mate 70 直板预览（与完整 IDE 态 e1-1 区分），对齐 Device Box。' }
       ]
     },
     {
@@ -1215,7 +1215,7 @@
       id: 'B1', stage: 'B', title: '一人并行管理多个 Agent',
       scene: '一个需求同时拆给多个 Agent 改码、测试、查文档，人要一眼盯住谁在跑、谁等确认。',
       userDo: '进多 Agent 调度台看状态 → 切回目标会话看右上角摘要 → 边看改动边分屏验收。',
-      diff: 'Next 顶部置顶对话 + 无底卡主机分组 + 无常驻工程高亮；当代统一 __chat__ 页签、去主机灰底卡片避免撞色，并提供可关闭卡片页签与分屏。',
+      diff: 'Next 与当代均收敛为 Project→Session 两层会话树 + 置顶对话 + 输入区 Branch/Worktree 选择器；当代版默认 IDE 工具/代码分屏，支持可关闭卡片页签与「在 AI 中继续」上下文交接。',
       nx: [
         { img: 'assets/nx-b1-1.jpg', url: NX_BASE + '?agents=1', title: '多 Agent 调度总览', note: '统一查看各模型官方标识、运行状态、worktree 与派发入口。' },
         { img: 'assets/nx-b1-2.jpg', url: NX_BASE + '?session=s3&summary=1&noright=1', title: '右上角轻量摘要卡', note: '切到多设备验证会话，悬浮摘要卡展示并行任务进度。' },

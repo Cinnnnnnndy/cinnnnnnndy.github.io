@@ -4617,8 +4617,8 @@ export function BrandLiquidMark() {
             <tbody>
               <tr><td><strong>TRAE</strong></td><td>10 月 27 日</td><td>会话增加浏览器、终端快捷入口；任务工作台集中展示概览与产物</td><td>11 月 17 日 · HTML 产物支持进入站点部署，完善浏览器预览与任务恢复</td><td>预览与终端收敛在右岛 / 底抽屉，任务可断点恢复</td></tr>
               <tr><td><strong>Qoder</strong></td><td>10 月 14—15 日</td><td>对话加入交互式图表与原型；IDE 独立 Quest 窗口正式退役</td><td>12 月 18 日 · 优化长会话性能、逐文件变更审阅及冲突处理</td><td>取消独立重窗口，统一为主窗双屿 IDE 与可关闭卡片页签</td></tr>
-              <tr><td><strong>ZCode</strong></td><td>11 月 23 日</td><td>4.0 发布，持续扩展通用任务与插件工作流</td><td>12 月 1—15 日 · 右侧预览扩展至多种文件，增加并行任务汇总与暂停提示</td><td>四级可折叠树 + 置顶对话 + 扩展市场与并行状态汇总</td></tr>
-              <tr><td><strong>Grok Build</strong></td><td>11 月 5 日</td><td>Cloud Agent 可构建并发布应用，直接交付可访问链接</td><td>12 月 7 日 · 支持团队在 Slack、Teams 与 GitHub 中共同引导云端 Agent</td><td>多主机节点（本机 Mac / 构建机 / 云测节点）同树调度</td></tr>
+              <tr><td><strong>ZCode</strong></td><td>11 月 23 日</td><td>4.0 发布，持续扩展通用任务与插件工作流</td><td>12 月 1—15 日 · 右侧预览扩展至多种文件，增加并行任务汇总与暂停提示</td><td>Project → Session 两层树 + 置顶对话 + 扩展市场与并行状态汇总</td></tr>
+              <tr><td><strong>Grok Build</strong></td><td>11 月 5 日</td><td>Cloud Agent 可构建并发布应用，直接交付可访问链接</td><td>12 月 7 日 · 支持团队在 Slack、Teams 与 GitHub 中共同引导云端 Agent</td><td>输入区 Branch / Worktree 选择器 + 远程构建与多任务按需调度</td></tr>
             </tbody>
           </table>
         </div>
@@ -4653,7 +4653,7 @@ export function BrandLiquidMark() {
             <thead><tr><th>竞品参考点</th><th>前期用研原声 / 纪要</th><th>鸿蒙场景缺口</th><th>改版方向</th><th>Demo 39 / 41 已落地</th></tr></thead>
             <tbody>
               <tr><td><strong>TRAE</strong>：生成中缩略预览</td><td>“只能在测试时观察日志和 trace 上的具体信息……”</td><td>底层任务需通过日志与 trace 判断结果</td><td>按任务呈现验证条件、关键日志、trace 与结论</td><td>Running Flow 业务解析（E4 · 双端已实装）</td></tr>
-              <tr><td><strong>Codex / Grok Build</strong>：会话与产物联动</td><td>纪要转述：多个任务各起模拟器，分不清对应问题。</td><td>并行任务的模拟器和会话名称难对应</td><td>关联会话、工作副本、设备及验收状态</td><td>四级可折叠树 + 置顶对话 + 多主机分组（39/41）</td></tr>
+              <tr><td><strong>Codex / Grok Build</strong>：会话与产物联动</td><td>纪要转述：多个任务各起模拟器，分不清对应问题。</td><td>并行任务的模拟器和会话名称难对应</td><td>关联会话、工作副本、设备及验收状态</td><td>Project → Session 两层树 + 置顶 + 输入区 Worktree 选择器（39/41）</td></tr>
               <tr><td><strong>WorkBuddy / ZCode</strong>：集中展示变更</td><td>“它改完会列出哪个文件第几行改成了什么……”</td><td>修改说明与代码位置需要逐条对应</td><td>点击修改项定位文件与代码行，并支持追问</td><td>可关闭卡片页签 + 分屏 Diff 对比（Demo 41）</td></tr>
               <tr><td><strong>TRAE / WorkBuddy</strong>：展示执行活动</td><td>“然后再通过编译和 UT，跑了多少用例、全部通过，这时候可信度会比较高。”</td><td>完成提示不足以判断底层修改是否可信</td><td>展示规范、修改范围、编译与 UT 证据</td><td>4 项实测验证卡 + 双屿 IDE 内置终端（39）</td></tr>
               <tr><td><strong>Grok Build / Codex</strong>：计划与文档联动</td><td>“改完以后你还需要去维护 SDD 交付件，反而给我们开发人员增加了负担。”</td><td>代码实现改变后，Spec 仍需回头维护</td><td>提示 Spec 与实现差异，用户确认后更新</td><td>对话内 A0/A2 意图卡 + Spec 整页治理（39）</td></tr>
@@ -4682,7 +4682,7 @@ export function BrandLiquidMark() {
             </div>
           </div>
 
-          <h3 style="margin-top:30px;">14.1 · 近期关键提交清单（bd191c2..50d1d15，含 12.22 双端闭环更新）</h3>
+          <h3 style="margin-top:30px;">14.1 · 近期关键提交清单（bd191c2..b14c0f6，含 12.23 双端架构收敛与材料同步）</h3>
           <div class="tw">
             <table>
               <thead>
@@ -4727,7 +4727,10 @@ export function BrandLiquidMark() {
                 <tr><td><code>3749982</code></td><td>Demo 39 A0/A2 改为真正的对话内会话（s_create / s_intent）+ 欢迎页 4 个快捷胶囊；左栏顶部新增置顶对话、去灰底主机与工程高亮</td></tr>
                 <tr><td><code>3eb5796</code></td><td>Demo 41 修复 <code>file</code> / <code>edview=diff</code> 深链被 <code>renderRight()</code> 覆盖；Demo 42 重截 96/96 2x 实拍（0 重复 0 报错）；Demo 39 IDE 标题统一为 <code>DevEco Code</code> 并改用线性图标</td></tr>
                 <tr><td><code>1e371da</code> / <code>e39c219</code></td><td>Demo 39 将 IDE 底栏状态条并入左工程工作屿；统一 <code>s_create</code> / <code>s_intent</code> 侧栏样式并修复输入框向上弹出菜单高度塌陷</td></tr>
-                <tr><td><code>339c43c</code> / <code>f6fc0f5</code> / <code>50d1d15</code></td><td>Demo 39 快捷胶囊仅在欢迎页显示并移至输入框下方；侧栏统一为「主机 → 工程 → 任务组 → 会话」四级可折叠树，去横线仅留极细竖向引导线</td></tr>
+                <tr><td><code>339c43c</code> / <code>f6fc0f5</code> / <code>50d1d15</code></td><td>Demo 39 快捷胶囊仅在欢迎页显示并移至输入框下方；侧栏统一为「主机 → 工程 → 任务组 → 会话」四级可折叠树（后续已收敛为两层树并归档）</td></tr>
+                <tr><td><code>15333dd</code> / <code>6d7e1b2</code> / <code>a02bc28</code></td><td>Demo 41 对齐置顶对话与分层渐变 DevEco Code Logo；默认进入完整 IDE 并默认「工具/AI + 代码」分屏协作</td></tr>
+                <tr><td><code>303a94a</code> / <code>008d715</code></td><td>双端统一收敛为 <code>Project → Session</code> 两层会话树（旧四级树归档至 <code>contemporary-session-tree-v1.html</code>），对齐输入区 <code>Branch / Worktree</code> 选择器</td></tr>
+                <tr><td><code>26de0de</code> / <code>c0aef0c</code> / <code>92f2b90</code> / <code>b14c0f6</code></td><td>Demo 41 原子能力新增「在 AI 中继续」上下文交接、意图确认贴合输入框、移除多余流光线；刷新双端各 27 画板 <code>.sketch</code>；竖向 3D 层级透视优化（<code>rotateY 32–34°</code>）并同步 Demo 42 / PPTX / 在线汇报</td></tr>
               </tbody>
             </table>
           </div>
