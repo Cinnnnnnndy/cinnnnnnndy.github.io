@@ -2289,6 +2289,41 @@
 }
 .ct-chat-handoff-source .ct-ai-origin { margin-left: 0; }
 .ct-chat-handoff-source > span:last-child { color: var(--text-tertiary); font-size: 10.5px; }
+.ct-handoff-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-tertiary);
+  font-size: 10.5px;
+}
+.ct-handoff-switch-btn {
+  padding: 1px 6px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-default);
+  background: var(--surface-subtle);
+  color: var(--text-link);
+  font-size: 10.5px;
+  cursor: pointer;
+}
+.ct-handoff-switch-btn:hover { background: var(--surface-hover); }
+.ct-handoff-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 4px 0 6px;
+}
+.ct-handoff-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-default);
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  line-height: 1.5;
+}
 
 
 /* === CT_V20_SESSION_TREE_AND_CENTER_CHAT === */
@@ -8097,6 +8132,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
         '<div class="ct-editor-float__head"><span>Alt+Enter · 意图修复</span><button type="button" class="ct-ed-chip" id="btn-float-close">Esc</button></div>' +
         '<button type="button" class="ct-float-opt ct-float-opt--primary" id="btn-fix-router"><span><strong>AI 迁移：</strong>将 @ohos.router 切换为 Navigation + V2</span><span class="de-tag de-tag--brand">API 22</span></button>' +
         '<button type="button" class="ct-float-opt ct-float-opt--primary" id="btn-fix-safearea"><span><strong>AI 修复：</strong>补全 expandSafeArea</span><span class="de-tag de-tag--success">预览 Diff</span></button>' +
+        '<button type="button" class="ct-float-opt" id="btn-editor-handoff-ai"><span><strong>带此报错问 AI：</strong>携带文件行号与规则上下文</span><span class="de-tag de-tag--brand">进对话</span></button>' +
         '<button type="button" class="ct-float-opt" id="btn-fix-native"><span>Suppress warning / Extract method...</span><span class="ct-subtext">原生</span></button>' +
       '</div>';
     } else if (state.editorFloat === 'inline') {
@@ -8181,6 +8217,17 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
       renderRight();
       updatePreviewDot();
       toast('已补全 expandSafeArea');
+    });
+    var btnEdHandoff = document.getElementById('btn-editor-handoff-ai');
+    if (btnEdHandoff) btnEdHandoff.addEventListener('click', function () {
+      state.editorFloat = null;
+      openAtomicAiHandoff({
+        tool: 'editor',
+        file: 'CartFooter.ets',
+        chips: ['@CartFooter.ets:31', '@ArkTS V2 避让告警', '@expandSafeArea'],
+        text: '编辑器告警：第 31 行去结算按钮缺少安全区避让声明，请结合上下文生成修复方案。',
+        patchType: 'safearea'
+      });
     });
     var btnNat = document.getElementById('btn-fix-native');
     if (btnNat) btnNat.addEventListener('click', function () {
@@ -8295,8 +8342,13 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
         toast('已拉取 crash-20261218.log');
       });
       document.getElementById('btn-log-ask-ai').addEventListener('click', function () {
-        pushAiContext('已附带 HiLog 崩溃栈（CartFooter.ets:44），建议补全 expandSafeArea 避让参数。', 'safearea');
-        state.activeFile = 'CartFooter.ets'; syncFileTabs(); renderEditor();
+        openAtomicAiHandoff({
+          tool: 'hilog',
+          file: 'CartFooter.ets',
+          chips: ['@JsCrash CartFooter.ets:44', '@已脱敏(IP/Token)', '@Mate X6'],
+          text: 'HiLog 报错：bottomInset 空值异常，已自动脱敏设备隐私并关联源码第 44 行。',
+          patchType: 'safearea'
+        });
       });
     } else if (state.activeDrawer === 'build') {
       drawerBody.innerHTML =
@@ -8305,7 +8357,13 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
           '<div class="ct-log-line"><span>关联文件：build-profile.json5 · oh-package.json5 · 签名 Profile</span></div>' +
         '</div>';
       document.getElementById('btn-build-ai').addEventListener('click', function () {
-        pushAiContext('已自动打包 Hvigor 失败栈 + build-profile.json5 + oh-package.json5，定位到 @ohos/hypium 版本冲突，已生成修复建议。');
+        openAtomicAiHandoff({
+          tool: 'build',
+          file: 'build-profile.json5',
+          chips: ['@Hvigor: CompileArkTS', '@build-profile.json5', '@oh-package.json5'],
+          text: '编译失败：@ohos/hypium 依赖版本冲突，已附带构建配置与报错栈。',
+          handoffAction: 'apply-build'
+        });
       });
     } else if (state.activeDrawer === 'term') {
       drawerBody.innerHTML =
@@ -8332,11 +8390,14 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
           '<div class="ct-log-line"><span>Variables: bufPtr = 0x0000 (null)  |  sampleRate = 48000  |  frameIdx = 142</span></div>' +
         '</div>';
       document.getElementById('btn-lldb-full').addEventListener('click', function () {
-        state.activeFile = 'audio_render.cpp';
-        syncFileTabs();
-        renderEditor();
         setViewMode('full');
-        pushAiContext('已从 LLDB 注入当前帧快照：audio_render.cpp:118，bufPtr = 0x0000 (null)，建议在访问 length 前补充空指针守卫。');
+        openAtomicAiHandoff({
+          tool: 'lldb',
+          file: 'audio_render.cpp',
+          chips: ['@audio_render.cpp:118', '@bufPtr = null', '@调用栈 2 帧'],
+          text: 'LLDB 命中空指针崩溃：bufPtr = 0x0000，已附带当前栈帧与局部变量快照。',
+          handoffAction: 'apply-lldb'
+        });
       });
     } else if (state.activeDrawer === 'trace') {
       var trEvents = [
@@ -8930,9 +8991,12 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
         return '<div class="de-unit-user">' + escHtml(t.text) + '</div>';
       }
       if (t.role === 'ctx') {
-        var toolNames = { preview: '预览与真机', perf: '性能分析', verify: '验证与上架' };
+        var toolNames = { preview: '预览与真机', perf: '性能分析', verify: '验证与上架', build: 'Build 构建', hilog: 'HiLog 日志', lldb: '断点调试', editor: '代码编辑器' };
         var sourceHtml = t.originTool
-          ? '<div class="ct-chat-handoff-source"><span class="ct-ai-origin">' + escHtml(toolNames[t.originTool]) + ' → AI</span><span>已携带当前对象与诊断上下文</span></div>'
+          ? '<div class="ct-chat-handoff-source"><span class="ct-ai-origin">' + escHtml(toolNames[t.originTool]) + ' → AI</span><span class="ct-handoff-meta"><span>已接入当前会话</span><button type="button" class="ct-handoff-switch-btn" data-chat-act="move-new-session">改用新对话</button></span></div>'
+          : '';
+        var chipsHtml = (t.chips && t.chips.length)
+          ? '<div class="ct-handoff-chips" aria-label="已携带上下文">' + t.chips.map(function (c) { return '<span class="ct-handoff-chip">' + escHtml(c) + '</span>'; }).join('') + '</div>'
           : '';
         var ctxActions = '';
         if (t.patchType === 'safearea') {
@@ -8945,10 +9009,16 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
           var verifyDone = state.verifyStates.icon === 'ok' && state.verifyStates.perm === 'ok';
           ctxActions += '<button type="button" class="de-next-action" data-chat-act="apply-verify">' + (verifyDone ? '已修复并复验' : 'AI 修复并复验') + '</button>';
         }
+        if (t.handoffAction === 'apply-build') {
+          ctxActions += '<button type="button" class="de-next-action" data-chat-act="apply-build">' + (state.buildFixed ? '已修复依赖冲突' : '修复依赖并重跑') + '</button>';
+        }
+        if (t.handoffAction === 'apply-lldb') {
+          ctxActions += '<button type="button" class="de-next-action" data-chat-act="apply-lldb">' + (state.lldbFixed ? '已补空指针守卫' : '补空指针守卫') + '</button>';
+        }
         if (t.originTool) {
           ctxActions += '<button type="button" class="de-next-action" data-chat-act="return-tool" data-return-tool="' + escHtml(t.originTool) + '">返回' + escHtml(toolNames[t.originTool]) + '</button>';
         }
-        return '<div class="ct-chat-ctx-note">' + sourceHtml +
+        return '<div class="ct-chat-ctx-note">' + sourceHtml + chipsHtml +
           '<span style="display:inline-flex;align-items:center;gap:6px"><span class="de-dot-status" data-tone="warn" aria-hidden="true"></span><span>' + escHtml(t.text) + '</span></span>' +
           (ctxActions ? '<div class="de-next-actions">' + ctxActions + '</div>' : '') +
         '</div>';
@@ -9041,21 +9111,29 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
     toast('上下文已发送至 DevEco Code');
   }
 
-  /* 原子能力 → AI：回到关联会话，携带当前对象，并保留源码分屏与返回入口。 */
+  /* IDE 原始功能 / 原子能力 → AI：7 类入口四步精细交接（就近触发 / 可读可删芯片 / 会话可控 / 留分屏原位复验）。 */
   function openAtomicAiHandoff(handoff) {
-    if (!handoff || ['preview', 'perf', 'verify'].indexOf(handoff.tool) === -1) return;
-    var sessionIds = { preview: 's1', perf: 's2', verify: 's4' };
-    var toolNames = { preview: '预览与真机', perf: '性能分析', verify: '验证与上架' };
+    var allowed = ['preview', 'perf', 'verify', 'build', 'hilog', 'lldb', 'editor'];
+    if (!handoff || allowed.indexOf(handoff.tool) === -1) return;
+    var sessionIds = { preview: 's1', editor: 's1', hilog: 's1', build: 's1', perf: 's2', lldb: 's2', verify: 's4' };
+    var toolNames = { preview: '预览与真机', perf: '性能分析', verify: '验证与上架', build: 'Build 构建', hilog: 'HiLog 日志', lldb: '断点调试', editor: '代码编辑器' };
     var sess = SESSIONS.find(function (s) { return s.id === sessionIds[handoff.tool]; });
     if (!sess) return;
+    var chips = (handoff.chips && handoff.chips.length) ? handoff.chips.slice(0, 4) : [];
     state.activeSessionId = sess.id;
     sess.turns.push({
       role: 'ctx',
       text: handoff.text,
+      chips: chips,
       patchType: handoff.patchType || null,
       handoffAction: handoff.handoffAction || null,
       originTool: handoff.tool
     });
+    if (chips.length) {
+      state.chatContexts = state.chatContexts.filter(function (x) { return chips.indexOf(x) === -1; });
+      chips.forEach(function (c) { state.chatContexts.push(c); });
+      if (state.chatContexts.length > 5) state.chatContexts = state.chatContexts.slice(-5);
+    }
     sess.time = 'now';
     sess.status = 'running';
     state.chatSubView = 'chat';
@@ -9066,11 +9144,12 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
     state.chatActionSplit = 'editor';
     state.activeRight = 'none';
     showCtChatPanel();
+    syncFileTabs();
     renderRight(true);
     renderEditor();
     renderDockFeed();
     syncLeftToggleBtn();
-    toast('已从' + toolNames[handoff.tool] + '跳转至「' + sess.title + '」');
+    toast('已从' + toolNames[handoff.tool] + '携带 ' + chips.length + ' 项上下文进入「' + sess.title + '」');
   }
 
   function syncLeftSwapBtns() {
@@ -9229,6 +9308,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
       var nInfo = NODE_INFO[state.pickedNode] || NODE_INFO.cta;
       state.toolHandoff = {
         tool: 'preview',
+        chips: ['@' + spCur.name + ' ' + spCur.bp, '@' + nInfo.name, '@' + nInfo.safe],
         text: '来自预览与真机 · ' + spCur.name + '（' + spCur.bp + '）· 选中 ' + nInfo.name + ' · ' + nInfo.safe + '。请结合 ' + nInfo.file + ':' + nInfo.ln + ' 继续分析并给出修复建议。',
         patchType: nInfo.safe.indexOf('遮挡') !== -1 ? 'safearea' : null,
         file: nInfo.file
@@ -9461,6 +9541,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
       var curS = SLICES[state.activePerfSlice] || SLICES.SyncPrefsRead;
       state.toolHandoff = {
         tool: 'perf',
+        chips: ['@' + curS.title.replace(/\s+/g, ' '), '@主线程慢帧', '@' + curS.file + ':' + curS.ln],
         text: '来自性能分析 · ' + curS.title + ' · 关联 ' + curS.file + ':' + curS.ln + '。当前冷启动 ' + (state.perfApplied ? '760ms，已低于 900ms 基线' : '1180ms，超出 900ms 基线') + '，请结合当前泳道与 Diff 继续优化。',
         handoffAction: 'apply-perf',
         file: curS.file
@@ -9528,6 +9609,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
         : '';
       state.toolHandoff = {
         tool: 'verify',
+        chips: [state.rejectLoaded ? '@AGC 条款 3.6' : '@Quick-Verify 预检', '@module.json5', '@' + state.signEnv.toUpperCase() + ' 签名'],
         text: '来自验证与上架 · ' + state.signEnv.toUpperCase() + ' 签名 · UI 三形态 ' + (state.safeAreaFixed ? '3/3 通过' : '2/3 通过') + ' · 权限 reason ' + (state.verifyStates.perm === 'ok' ? '通过' : '待整改') + ' · 图标规范 ' + (state.verifyStates.icon === 'ok' ? '通过' : '待整改') + (state.rejectLoaded ? ' · 已附带 AGC 条款 3.6 驳回单。' : '。') + '请继续处理未通过项并安排复验。',
         handoffAction: 'apply-verify',
         file: 'module.json5'
@@ -10551,6 +10633,19 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
     if (state.toolHandoff && typeof openAtomicAiHandoff === 'function') {
       openAtomicAiHandoff(state.toolHandoff);
     }
+  } else if (qHandoff === 'build' || qHandoff === 'hilog' || qHandoff === 'lldb') {
+    state.activeDrawer = qHandoff;
+    renderDrawer();
+    var presetMap = {
+      build: { tool: 'build', file: 'build-profile.json5', chips: ['@Hvigor: CompileArkTS', '@build-profile.json5', '@oh-package.json5'], text: '编译失败：@ohos/hypium 依赖版本冲突，已附带构建配置与报错栈。', handoffAction: 'apply-build' },
+      hilog: { tool: 'hilog', file: 'CartFooter.ets', chips: ['@JsCrash CartFooter.ets:44', '@已脱敏(IP/Token)', '@Mate X6'], text: 'HiLog 报错：bottomInset 空值异常，已自动脱敏设备隐私并关联源码第 44 行。', patchType: 'safearea' },
+      lldb: { tool: 'lldb', file: 'audio_render.cpp', chips: ['@audio_render.cpp:118', '@bufPtr = null', '@调用栈 2 帧'], text: 'LLDB 命中空指针崩溃：bufPtr = 0x0000，已附带当前栈帧与局部变量快照。', handoffAction: 'apply-lldb' }
+    };
+    if (typeof openAtomicAiHandoff === 'function') openAtomicAiHandoff(presetMap[qHandoff]);
+  } else if (qHandoff === 'editor') {
+    if (typeof openAtomicAiHandoff === 'function') {
+      openAtomicAiHandoff({ tool: 'editor', file: 'CartFooter.ets', chips: ['@CartFooter.ets:31', '@ArkTS V2 避让告警', '@expandSafeArea'], text: '编辑器告警：第 31 行去结算按钮缺少安全区避让声明，请结合上下文生成修复方案。', patchType: 'safearea' });
+    }
   }
 
   /* === CT_V20_SESSION_TREE_JS === */
@@ -10948,15 +11043,52 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
         } else if (k === 'apply-verify') {
           state.verifyStates.icon = 'ok'; state.verifyStates.perm = 'ok'; renderDockFeed();
           toast('已修复预检问题，可返回验证与上架查看结果');
+        } else if (k === 'move-new-session') {
+          var curS = getActiveSession();
+          var lastCtx = null;
+          if (curS && curS.turns.length) {
+            for (var ti = curS.turns.length - 1; ti >= 0; ti--) {
+              if (curS.turns[ti].role === 'ctx' && curS.turns[ti].originTool) {
+                lastCtx = curS.turns.splice(ti, 1)[0];
+                break;
+              }
+            }
+          }
+          if (lastCtx) {
+            var newId = 'handoff_' + Date.now();
+            var toolLabel = { preview: '预览排查', perf: '性能排查', verify: '上架预检', build: '构建诊断', hilog: '日志排查', lldb: '断点排查', editor: '代码报错' }[lastCtx.originTool] || '排查任务';
+            SESSIONS.unshift({ id: newId, group: 'today', project: 'Healthy_life', title: toolLabel + '（新对话）', status: 'running', time: 'now', starred: false, turns: [lastCtx] });
+            state.activeSessionId = newId;
+            renderDockFeed();
+            toast('已切至新对话，不打扰原任务');
+          }
+        } else if (k === 'apply-build') {
+          state.buildFixed = true; renderDockFeed();
+          toast('已修复 @ohos/hypium 依赖冲突，可返回 Build 构建重跑');
+        } else if (k === 'apply-lldb') {
+          state.lldbFixed = true; renderDockFeed();
+          toast('已补充 bufPtr 空指针守卫，可返回断点调试继续单步');
         } else if (k === 'return-tool') {
           var returnTool = act.getAttribute('data-return-tool');
-          var returnNames = { preview: '预览与真机', perf: '性能分析', verify: '验证与上架' };
+          var returnNames = { preview: '预览与真机', perf: '性能分析', verify: '验证与上架', build: 'Build 构建', hilog: 'HiLog 日志', lldb: '断点调试', editor: '代码编辑器' };
           if (['preview', 'perf', 'verify'].indexOf(returnTool) !== -1) {
             state.chatActionSplit = null;
             state.activeRight = returnTool;
             state.activeCenter = returnTool;
             renderRight();
             toast('已返回' + returnNames[returnTool] + '，AI 处理状态已同步');
+          } else if (['build', 'hilog', 'lldb'].indexOf(returnTool) !== -1) {
+            state.activeDrawer = returnTool;
+            renderDrawer();
+            toast('已返回' + returnNames[returnTool] + '抽屉，可继续复验');
+          } else if (returnTool === 'editor') {
+            state.activeCenter = 'editor';
+            state.chatActionSplit = null;
+            state.activeFile = 'CartFooter.ets';
+            syncFileTabs();
+            syncCenterView();
+            renderEditor();
+            toast('已返回代码编辑器原位置');
           }
         } else if (k === 'fix-sa') {
           state.safeAreaFixed = true; updatePreviewDot(); openChatActionSplit('code'); renderDockFeed();
