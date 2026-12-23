@@ -33,7 +33,7 @@
    `python3 site/tools/thumb.py <slug>` 出缩略图；然后在这里把对应条目的 view 改成 'ready'、补 href 与 thumb。
    ===================================================================== */
 window.DEVECO_CATALOG = {
-  updated: '2026-12-20',
+  updated: '2026-12-23',
   title: '鸿蒙开发工具体验',
   lede: '围绕 DevEco Studio / DevEco Code / DevEco CLI 的体验设计：29 条创新点各一个可点的界面稿 demo（其中 9 条是新一轮规划重点），全部按鸿蒙电脑版蓝本与 AI Coding / 多 Agent 场景重做；加上设计系统、分析与汇报材料。全部是本地静态文件，双击即开。',
 
@@ -432,20 +432,20 @@ window.DEVECO_CATALOG = {
           thumb: { type: 'image', src: 'site/thumbs/deveco-80-deck.jpg?v=20261222v2' },
         },
         {
-          title: 'DevEco 8.0 设计稿与工程交付包（Pixso 55 画板 × 双端 .sketch × L2 规格）',
-          subtitle: 'Design Handoff Pack · 55 Artboards (1920×1080) · Dual .sketch Exports · L2 Dev Spec',
-          desc: '面向设计与研发落地的完整交付包：在线浏览当代版 55 张 1920×1080 分组画板（含总览/步骤大图/打包下载），并直接提供双端 Pixso 可导入 .sketch 文件（Next 浸屿 + 当代 Win/Mac）、55 画板 ZIP 包、《L2 高保真交互全链路分析与开发交付规格》以及五方向色阶与 9 视角响应式规范。',
-          view: 'ready', date: '2026-12-22', href: 'demos/41-contemporary-ide-fusion/design-handoff/index.html',
+          title: 'DevEco 8.0 设计稿与工程交付包（Pixso 55 画板 × 双端各 27 画板 .sketch × L2 规格）',
+          subtitle: 'Design Handoff Pack · 55 + 27 × 2 Artboards (1920×1080) · Dual Editable .sketch · L2 Dev Spec',
+          desc: '面向设计与研发落地的完整交付包：在线浏览当代版 55 张 1920×1080 分组画板（含总览/步骤大图/打包下载），并直接提供双端 Pixso 可导入、文本与形状可编辑的 .sketch 文件（Next 浸屿 + 当代 Win/Mac，各 27 张 1920×1080 画板）。本轮补齐 Project → Session 两层树、Worktree 分支选择、默认 AI 与代码/Diff 分屏、意图确认输入区、Device Box、多形态验证、Git、性能与 AGC 关键状态；另含 55 画板 ZIP 包、《L2 高保真交互全链路分析与开发交付规格》以及五方向色阶与 9 视角响应式规范。',
+          view: 'ready', date: '2026-12-23', href: 'demos/41-contemporary-ide-fusion/design-handoff/index.html',
           links: [
-            { label: 'Next · .sketch', href: 'exports/DevEco-8.0-Next-Immerse.sketch' },
-            { label: '当代版 · .sketch', href: 'exports/DevEco-8.0-Contemporary-WinMac.sketch' },
+            { label: 'Next · 27 画板 .sketch', href: 'exports/DevEco-8.0-Next-Immerse.sketch' },
+            { label: '当代版 · 27 画板 .sketch', href: 'exports/DevEco-8.0-Contemporary-WinMac.sketch' },
             { label: '55 画板 ZIP 包', href: 'demos/41-contemporary-ide-fusion/design-handoff/deveco-1920x1080-pixso.zip' },
             { label: 'L2 开发交付规格', href: 'reports/2026-12/DevEco8.0_L2高保真交互全链路分析与开发交付规格_20261220.md' },
             { label: '色阶与 9 视角规范', href: 'design-system/references/layout-responsive-rules.html' },
           ],
-          tags: ['8.0', '设计交付', 'Pixso', 'Sketch', '55画板', 'L2规格'],
-          note: '一键下载双端 .sketch 导入 Pixso，或按步骤查阅 1920×1080 画板与 L2 交互规格',
-          thumb: { type: 'image', src: 'site/thumbs/deveco-80-handoff.jpg?v=20261222' },
+          tags: ['8.0', '设计交付', 'Pixso', 'Sketch', '55画板', '双端各27画板', 'Worktree', 'L2规格'],
+          note: '2026-12-23 刷新：双端最新各 27 画板；一键下载可编辑 .sketch 导入 Pixso，原 55 画板与 L2 规格保留',
+          thumb: { type: 'image', src: 'site/thumbs/deveco-80-handoff.jpg?v=20261223' },
         },
       ],
     },
