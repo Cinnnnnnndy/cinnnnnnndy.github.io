@@ -6214,7 +6214,12 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
 .ct-pinned-row { margin-left: 0; }
 .ct-tree-empty { padding: 4px 8px; color: var(--text-tertiary); font-size: 10.5px; }
 
-.ct-chat-inline-slot { width: 100%; min-width: 0; }
+.ct-chat-inline-slot,
+#ct-intent-composer-slot { width: 100%; min-width: 0; }
+#ct-intent-composer-slot:empty { display: none; }
+.ct-composer-wrap.is-intent-dock .ct-composer-toprow,
+.ct-composer-wrap.is-intent-dock .de-composer,
+.ct-composer-wrap.is-intent-dock .de-composer__disclaimer { display: none !important; }
 .ct-intent-card.ct-chat-inline-card,
 .ct-code-create-card.ct-chat-inline-card {
   position: relative; width: 100%; height: auto; max-height: none; min-height: 0;
@@ -6236,13 +6241,6 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
 #ct-intent-close-x,
 #ct-code-create-close,
 #ct-code-create-close-x { display: none !important; }
-.ct-intent-mini-composer {
-  display: flex; align-items: center; gap: 6px; padding: 8px 12px;
-  border-top: 1px solid var(--line); background: var(--surface-editor);
-  border-radius: 0 0 12px 12px;
-}
-.ct-intent-mini-composer__input { flex: 1 1 auto; min-width: 0; height: 28px; }
-.ct-intent-mini-composer__input input { font-size: 11.5px; }
 .ct-code-create-card.ct-chat-inline-card .ct-code-create-head { flex-wrap: wrap; }
 .ct-code-create-card.ct-chat-inline-card .ct-code-create-body { display: flex; flex-direction: column; overflow: visible; }
 .ct-code-create-card.ct-chat-inline-card .ct-code-create-chat { border-right: 0; }
@@ -7259,12 +7257,6 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
         <button type="button" class="de-button de-button--quiet de-button--s" id="ct-intent-close">关闭</button>
         <button type="button" class="de-button de-button--primary de-button--s" id="ct-intent-next">下一步</button>
         <button type="button" class="de-button de-button--primary de-button--s" id="ct-intent-confirm" hidden>确认并生成计划</button>
-      </div>
-      <div class="ct-intent-mini-composer">
-        <label class="de-input ct-intent-mini-composer__input">
-          <input type="text" id="ct-intent-note" aria-label="补充意图需求" placeholder="补充其他需求（可选），确认时一并加入…">
-        </label>
-        <button type="button" class="de-button de-button--secondary de-button--s" id="ct-intent-note-add">加入意图</button>
       </div>
     </div>
   </div>
@@ -8657,6 +8649,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
     }).join('');
     return '<div class="ct-composer-wrap">' +
       '<div class="ct-composer-inner">' +
+        '<div id="ct-intent-composer-slot"></div>' +
         '<div class="ct-composer-toprow">' +
           '<button type="button" class="ct-composer-chip" data-ct-project-pill title="当前工程"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-toolwindow-project"/></svg><span>Healthy_life ▾</span></button>' +
           '<div class="ct-worktree-anchor">' +
@@ -8715,12 +8708,16 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
   function mountInlineSessionCard(kind) {
     var isIntent = kind === 'intent';
     var card = document.getElementById(isIntent ? 'ct-intent-card' : 'ct-code-create-card');
-    var slot = document.getElementById(isIntent ? 'ct-intent-inline-slot' : 'ct-create-inline-slot');
+    var slot = document.getElementById(isIntent ? 'ct-intent-composer-slot' : 'ct-create-inline-slot');
     if (!card || !slot) return;
     slot.appendChild(card);
     card.classList.add('ct-chat-inline-card');
     card.setAttribute('role', 'region');
     card.setAttribute('aria-label', isIntent ? '生成式意图确认' : '对话创建工程');
+    if (isIntent) {
+      var wrap = slot.closest('.ct-composer-wrap');
+      if (wrap) wrap.classList.add('is-intent-dock');
+    }
   }
 
   function renderChatCanvas() {
@@ -8979,9 +8976,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
       return thinkHtml + toolHtml +
         '<div class="de-unit-prose"><p>' + escHtml(t.summary || '') + fileChip + '</p>' + bulletsHtml + actsHtml + '</div>';
     }).join('');
-    if (sess.inline === 'intent') {
-      turnsHtml += '<div class="ct-chat-inline-slot" id="ct-intent-inline-slot"></div>';
-    } else if (sess.inline === 'create') {
+    if (sess.inline === 'create') {
       turnsHtml += '<div class="ct-chat-inline-slot" id="ct-create-inline-slot"></div>';
     }
 
@@ -11064,7 +11059,6 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
     var hintEl = document.getElementById('ct-intent-hint');
     var summaryEl = document.getElementById('ct-intent-summary-text');
     var headSummaryEl = document.getElementById('ct-intent-head-selection');
-    var noteEl = document.getElementById('ct-intent-note');
     var stepsEl = document.getElementById('ct-intent-steps');
     var btnPrev = document.getElementById('ct-intent-prev');
     var btnNext = document.getElementById('ct-intent-next');
@@ -11185,10 +11179,8 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
 
     function buildRequirement() {
       var mods = intent.modules.length ? intent.modules.join('、') : '商品';
-      var note = noteEl ? noteEl.value.trim() : '';
       return '请为 Healthy_life 生成' + intent.type + '应用需求：覆盖' + mods +
-        ' 功能模块，界面风格采用「' + intent.style + '」，并输出页面结构、关键交互与 API 22 适配要点。' +
-        (note ? ' 补充要求：' + note + '。' : '');
+        ' 功能模块，界面风格采用「' + intent.style + '」，并输出页面结构、关键交互与 API 22 适配要点。';
     }
 
     function prefillComposer(text) {
@@ -11227,7 +11219,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
         sess.turns.push({
           role: 'ai',
           intentPlan: true,
-          thinking: '已完成生成式意图确认，并将补充需求合并到开发约束。',
+          thinking: '已完成生成式意图确认，完整任务描述已预填到主输入框，可继续补充后再发送。',
           summary: '开发计划已生成：先建立「' + intent.type + ' · ' + intent.style + '」页面骨架，再实现 ' + intent.modules.join('、') + ' 模块，最后进行 ArkUI 规范与多设备安全区复验。',
           tools: ['分析 ' + intent.modules.length + ' 个功能模块', '生成页面与路由计划', '校验 API 22 / ArkTS 约束'],
           actions: [{ k: 'edit-intent', label: '调整意图' }, { k: 'open-create', label: '转入工程创建' }]
@@ -11241,11 +11233,6 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
     }
 
     card.addEventListener('click', function (e) {
-      if (e.target.closest('#ct-intent-note-add')) {
-        var note = noteEl ? noteEl.value.trim() : '';
-        toast(note ? '补充需求已加入当前意图' : '请先输入补充需求');
-        return;
-      }
       var modBtn = e.target.closest('[data-intent-module]');
       if (modBtn) { toggleModule(modBtn.getAttribute('data-intent-module')); return; }
       var typeBtn = e.target.closest('[data-intent-type]');
@@ -11262,13 +11249,6 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
       }
       if (e.target.closest('#ct-intent-close') || e.target.closest('#ct-intent-close-x')) { closeIntent(); return; }
       if (e.target.closest('#ct-intent-confirm')) { confirmIntent(); }
-    });
-
-    if (noteEl) noteEl.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        document.getElementById('ct-intent-note-add').click();
-      }
     });
 
     document.addEventListener('keydown', function (e) {
