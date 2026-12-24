@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DevEco 8.0 当代版（Win / Mac · NewUI 平滑融合）</title>
 <link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../../../deveco-intui-kit/fonts/harmonyos-sans-sc-demo.css?v=20261221a" data-inline="false">
 <meta name="color-scheme" content="light dark">
 <style>/* inlined: ../../design-system/tokens/index.css */
 /* ==========================================================================
@@ -7022,11 +7023,21 @@ button.de-tree__row {
     border: 1px solid color-mix(in srgb, var(--color-warning) 55%, var(--line));
     background: color-mix(in srgb, var(--color-warning) 16%, transparent);
     color: var(--text-primary);
-    cursor: pointer;
+    cursor: default;
   }
+  button.ct-inline-hint { appearance: none; }
   .ct-inline-hint--err {
     border-color: color-mix(in srgb, var(--color-error) 62%, var(--line));
     background: color-mix(in srgb, var(--color-error) 18%, transparent);
+  }
+  .ct-inline-hint--action { cursor: pointer; }
+  .ct-inline-hint--action:hover {
+    border-color: color-mix(in srgb, var(--color-error) 82%, var(--line));
+    background: color-mix(in srgb, var(--color-error) 26%, transparent);
+  }
+  .ct-inline-hint--action:focus-visible {
+    outline: 2px solid var(--border-focus);
+    outline-offset: 2px;
   }
   .ct-inline-hint--ok {
     border-color: color-mix(in srgb, var(--color-success) 55%, var(--line));
@@ -12653,7 +12664,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
 <symbol id="nu-toolwindow-profiler" viewBox="0 0 16 16"><path d="M11.66 4.7C11.92 4.49 11.96 4.12 11.75 3.86C11.54 3.6 11.16 3.56 10.91 3.77L8.43 5.76C8.16 5.59 7.84 5.5 7.5 5.5C6.51 5.5 5.7 6.31 5.7 7.3C5.7 8.29 6.51 9.1 7.5 9.1C8.49 9.1 9.3 8.29 9.3 7.3C9.3 7.08 9.26 6.88 9.19 6.68L11.66 4.7ZM8.3 7.3C8.3 7.74 7.94 8.1 7.5 8.1C7.06 8.1 6.7 7.74 6.7 7.3C6.7 6.86 7.06 6.5 7.5 6.5C7.94 6.5 8.3 6.86 8.3 7.3Z" fill="currentColor" fill-rule="evenodd" transform="translate(0.5 2.5)"/><path d="M7.5 1C3.91 1 1 3.91 1 7.5C1 8.39 1.27 9.59 1.64 10.5L13.36 10.5C13.73 9.59 14 8.39 14 7.5C14 3.91 11.09 1 7.5 1ZM0 7.5C0 3.36 3.36 0 7.5 0C11.64 0 15 3.36 15 7.5C15 8.66 14.62 10.18 14.13 11.23C14.06 11.4 13.88 11.5 13.7 11.5L1.3 11.5C1.12 11.5 0.94 11.4 0.87 11.23C0.38 10.18 0 8.66 0 7.5Z" fill="currentColor" fill-rule="evenodd" transform="translate(0.5 2.5)"/></symbol>
 <symbol id="nu-toolwindow-project" viewBox="0 0 20 20"><path d="M2.25 0L6.64 0C6.87 0 7.1 0.08 7.28 0.23L10 2.5L16 2.5C17.1 2.5 18 3.4 18 4.5L18 12.67C18 13.96 16.99 15 15.75 15L2.25 15C1.01 15 0 13.96 0 12.67L0 2.33C0 1.04 1.01 0 2.25 0Z" fill="currentColor" transform="translate(1 2.5)"/></symbol>
 <symbol id="nu-toolwindow-services" viewBox="0 0 16 16"><path d="M12.5 3.46C12.81 3.64 13 3.97 13 4.33L13 10.67C13 11.03 12.81 11.36 12.5 11.54L7 14.71C6.69 14.89 6.31 14.89 6 14.71L0.5 11.54C0.19 11.36 0 11.03 0 10.67L0 4.33C0 3.97 0.19 3.64 0.5 3.46L6 0.29C6.31 0.11 6.69 0.11 7 0.29L12.5 3.46Z" fill="currentColor" transform="matrix(0 1 -1 0 15.5 1.5)"/></symbol>
-<symbol id="nu-toolwindow-spark" viewBox="0 0 16 16"><path d="M4.23 9.43L5.04 13.44C5.15 14 5.87 14.2 6.25 13.77L9 10.69L13.22 11.17C13.8 11.24 14.2 10.6 13.89 10.1L11.68 6.62L13.41 2.93C13.66 2.4 13.19 1.83 12.63 1.95L8.57 2.85L5.5 0.17C5.07 -0.2 4.4 0.07 4.34 0.63L3.97 4.59L0.36 6.57C-0.15 6.85 -0.11 7.6 0.43 7.83L4.23 9.43Z" fill="currentColor" transform="translate(1 1)"/></symbol>
+<symbol id="hm-ic-ide-magic" viewBox="0 0 24 24"><path d="M8.83 5.45L18.56 15.32C19.15 15.92 19.15 16.88 18.56 17.48L17.5 18.55C16.91 19.15 15.96 19.15 15.38 18.55L5.65 8.68C5.06 8.08 5.06 7.12 5.65 6.52L6.71 5.45C7.29 4.85 8.24 4.85 8.83 5.45ZM10.05 8.84L8.99 9.92L16.44 17.48L17.5 16.4L10.05 8.84ZM4.38 12.18L4.01 12.89C3.88 13.12 3.81 13.38 3.8 13.64C3.82 13.92 3.89 14.18 4.02 14.42L4.41 15.14C4.49 15.31 4.33 15.47 4.17 15.39L3.46 15C3.21 14.87 2.94 14.8 2.68 14.78C2.41 14.8 2.14 14.87 1.89 15L1.18 15.39C1.02 15.47 0.86 15.31 0.94 15.14L1.33 14.42C1.46 14.18 1.53 13.92 1.55 13.64C1.54 13.38 1.47 13.12 1.34 12.89L0.97 12.18C0.89 12.02 1.05 11.86 1.21 11.94L1.91 12.31C2.15 12.44 2.41 12.51 2.68 12.52C2.94 12.51 3.2 12.44 3.45 12.31L4.14 11.94C4.3 11.86 4.46 12.02 4.38 12.18ZM7.77 6.52L6.71 7.6L7.93 8.84L8.99 7.76L7.77 6.52ZM4.75 0.38L4.26 1.35C4.1 1.65 4.01 1.99 4 2.33C4.01 2.71 4.1 3.08 4.28 3.41L4.8 4.41C4.91 4.64 4.68 4.88 4.45 4.77L3.46 4.24C3.13 4.08 2.77 3.98 2.41 3.97C2.05 3.98 1.69 4.08 1.36 4.24L0.38 4.77C0.15 4.88 -0.08 4.64 0.03 4.41L0.55 3.41C0.73 3.08 0.82 2.71 0.83 2.33C0.81 1.99 0.73 1.65 0.56 1.35L0.07 0.38C-0.04 0.15 0.2 -0.08 0.42 0.03L1.38 0.53C1.71 0.69 2.06 0.78 2.41 0.79C2.77 0.78 3.12 0.69 3.45 0.53L4.41 0.03C4.63 -0.08 4.86 0.15 4.75 0.38ZM15.54 0.33L15.23 0.92C15.13 1.11 15.08 1.32 15.07 1.53C15.07 1.76 15.13 1.99 15.24 2.19L15.56 2.81C15.63 2.95 15.49 3.09 15.35 3.02L14.75 2.7C14.54 2.6 14.32 2.54 14.1 2.53C13.87 2.54 13.65 2.6 13.45 2.7L12.84 3.02C12.7 3.09 12.56 2.95 12.63 2.81L12.95 2.19C13.06 1.99 13.12 1.76 13.13 1.53C13.12 1.32 13.06 1.11 12.96 0.92L12.66 0.33C12.59 0.19 12.73 0.04 12.87 0.11L13.46 0.42C13.66 0.52 13.88 0.57 14.1 0.58C14.31 0.57 14.53 0.52 14.74 0.42L15.32 0.11C15.46 0.04 15.6 0.19 15.54 0.33Z" fill="currentColor" fill-opacity="0.9" transform="translate(2.5 2.5)"/></symbol>
 <symbol id="nu-toolwindow-terminal" viewBox="0 0 16 16"><rect width="14" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1" transform="translate(1 2)"/><path d="M0 2.8L2.8 2.8L2.8 0" fill="currentColor" transform="matrix(0.71 -0.71 0.71 0.71 2.5 7.5)"/><path d="M0 0L3 0" fill="currentColor" transform="translate(7.5 10.5)"/></symbol>
 <symbol id="nu-toolwindow-vcs" viewBox="0 0 16 16"><ellipse cx="2.5" cy="2.5" rx="2.5" ry="2.5" fill="none" stroke="currentColor" stroke-width="1" transform="translate(8 3.5)"/><ellipse cx="2.5" cy="2.5" rx="2.5" ry="2.5" fill="none" stroke="currentColor" stroke-width="1" transform="translate(2 1.5)"/><path d="M0 0L8 0" fill="currentColor" transform="matrix(0 1 -1 0 4.5 6.5)"/><path d="M6 0L6 1.5C6 2.6 5.1 3.5 4 3.5L0 3.5" fill="currentColor" transform="translate(4.5 8)"/></symbol>
 <symbol id="nu-vcs-branch" viewBox="0 0 16 16"><path d="M6.71 0.29L0.29 6.71C-0.1 7.1 -0.1 7.73 0.29 8.12L4.88 12.71C5.27 13.1 5.9 13.1 6.29 12.71L12.71 6.29C12.89 6.11 13 5.85 13 5.59L13 1C13 0.45 12.55 0 12 0L7.41 0C7.15 0 6.89 0.11 6.71 0.29ZM1 7.41L7.41 1L12 1L12 5.59L5.59 12L1 7.41Z" fill="currentColor" fill-rule="evenodd" transform="translate(1 2)"/><ellipse cx="2" cy="2" rx="2" ry="2" fill="none" stroke="currentColor" stroke-width="1" transform="translate(8 4)"/></symbol>
@@ -13360,7 +13371,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
             <div class="ct-card__head">
               <span>Commit Message</span>
               <button type="button" class="de-button de-button--primary de-button--s" id="btn-ai-commit-msg">
-                <svg class="de-svg-icon" aria-hidden="true"><use href="#nu-toolwindow-spark"/></svg>
+                <svg class="de-svg-icon" aria-hidden="true"><use href="#hm-ic-ide-magic"/></svg>
                 <span>AI 生成摘要</span>
               </button>
             </div>
@@ -13511,7 +13522,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
     <div class="ct-intent-card" id="ct-intent-card">
       <div class="ct-intent-head">
         <span class="ct-intent-head__lead">
-          <svg class="de-svg-icon" aria-hidden="true"><use href="#nu-toolwindow-spark"/></svg>
+          <svg class="de-svg-icon" aria-hidden="true"><use href="#hm-ic-ide-magic"/></svg>
           <strong id="ct-intent-title">需要确认 · 生成式意图</strong>
           <span class="ct-intent-head__selection" id="ct-intent-head-selection">已选 3 模块 · 电商购物 · 沉浸卡片</span>
         </span>
@@ -15058,9 +15069,20 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
       var bpKey = state.activeFile + ':' + r.ln;
       var bpHtml = state.breakpoints[bpKey] ? '<span class="ct-bp-dot" aria-label="断点"></span>' : '';
       var bulbHtml = (r.warn || r.err)
-        ? '<button type="button" class="ct-bulb-btn" data-open-bulb="' + r.ln + '" title="Alt+Enter 意图修复" aria-label="意图修复"><svg class="de-svg-icon" style="width:12px;height:12px" aria-hidden="true"><use href="#nu-toolwindow-spark"/></svg></button>'
+        ? '<button type="button" class="ct-bulb-btn" data-open-bulb="' + r.ln + '" title="Alt+Enter 意图修复" aria-label="意图修复"><svg class="de-svg-icon" style="width:12px;height:12px" aria-hidden="true"><use href="#hm-ic-ide-magic"/></svg></button>'
         : '';
-      var hintHtml = r.hint ? '<span class="ct-inline-hint ' + r.hint.cls + '">' + escHtml(r.hint.txt) + '</span>' : '';
+      var hintAction = '';
+      if (r.hint && r.hint.cls.indexOf('ct-inline-hint--err') !== -1) {
+        if (state.activeFile === 'module.json5' && r.ln === 9) hintAction = 'verify';
+        else if (state.activeFile === 'audio_render.cpp' && r.ln === 18) hintAction = 'lldb';
+        else hintAction = 'editor';
+      }
+      var hintHtml = '';
+      if (r.hint) {
+        hintHtml = hintAction
+          ? '<button type="button" class="ct-inline-hint ' + r.hint.cls + ' ct-inline-hint--action" data-hint-ai="' + hintAction + '" data-hint-line="' + r.ln + '" title="携带当前行与原子能力上下文问 AI" aria-label="' + escHtml(r.hint.txt) + '，携带上下文问 AI">' + escHtml(r.hint.txt) + '</button>'
+          : '<span class="ct-inline-hint ' + r.hint.cls + '">' + escHtml(r.hint.txt) + '</span>';
+      }
       var originHtml = '';
       if (state.activeFile === 'CartFooter.ets' && r.ln === 2 && state.routerMigrated) {
         originHtml = '<span class="ct-ai-origin">AI 迁移 · <button type="button" class="ct-ai-undo-btn" data-undo-ai="router">撤销此行</button></span>';
@@ -15129,6 +15151,42 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
         e.stopPropagation();
         state.editorFloat = 'intention';
         renderEditor();
+      });
+    });
+
+    editorWrap.querySelectorAll('[data-hint-ai]').forEach(function (b) {
+      b.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var kind = b.getAttribute('data-hint-ai');
+        var file = state.activeFile;
+        var ln = b.getAttribute('data-hint-line');
+        var handoff = {
+          tool: 'editor',
+          file: file,
+          chips: ['@' + file + ':' + ln, '@ArkTS V2 避让告警', '@expandSafeArea'],
+          text: '编辑器告警：' + file + ':' + ln + ' 去结算按钮缺少安全区避让声明，请结合上下文生成修复方案。',
+          patchType: 'safearea'
+        };
+        if (kind === 'verify') {
+          handoff = {
+            tool: 'verify',
+            file: 'module.json5',
+            chips: ['@module.json5:9', '@ohos.permission.CAMERA', '@Quick-Verify 预检'],
+            text: '来自验证与上架 · module.json5:9 的 CAMERA 权限缺少 reason 国际化用途说明，上架预检已拦截。请补齐权限说明并重新预检。',
+            handoffAction: 'apply-verify'
+          };
+        } else if (kind === 'lldb') {
+          handoff = {
+            tool: 'lldb',
+            file: 'audio_render.cpp',
+            chips: ['@audio_render.cpp:18', '@bufPtr = null', '@LLDB 调用栈'],
+            text: '来自断点调试 · audio_render.cpp:18 命中 SIGSEGV，bufPtr = 0x0000。请结合调用栈与局部变量给出修复并复验。',
+            handoffAction: 'apply-lldb'
+          };
+        }
+        state.editorFloat = null;
+        openAtomicAiHandoff(handoff);
       });
     });
 
@@ -15689,7 +15747,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
         '</div>' +
         (isHero ? '<div class="ct-hero-chips" aria-label="推荐快捷起点">' +
           '<button type="button" class="ct-hero-chip" data-ct-quick-session="s_create"><svg class="de-svg-icon" aria-hidden="true"><use href="#nu-general-add"/></svg><span>对话创建工程</span></button>' +
-          '<button type="button" class="ct-hero-chip" data-ct-quick-session="s_intent"><svg class="de-svg-icon" aria-hidden="true"><use href="#nu-toolwindow-spark"/></svg><span>生成式意图确认</span></button>' +
+          '<button type="button" class="ct-hero-chip" data-ct-quick-session="s_intent"><svg class="de-svg-icon" aria-hidden="true"><use href="#hm-ic-ide-magic"/></svg><span>生成式意图确认</span></button>' +
           '<button type="button" class="ct-hero-chip" data-ct-quick-session="s2"><svg class="de-svg-icon" aria-hidden="true"><use href="#hm-工具栏-ic-ide-gallery"/></svg><span>设计稿转ArkTS</span></button>' +
           '<button type="button" class="ct-hero-chip" data-ct-quick-session="s4"><svg class="de-svg-icon" aria-hidden="true"><use href="#hm-工具栏-ic-ide-codelineter"/></svg><span>问题分析定位</span></button>' +
         '</div>' : '') +
@@ -19191,7 +19249,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
         '<div class="de-unit-prose">' +
           '<p>方案已就绪。确认后我会在这个会话里直接生成完整工程，<strong>不需要你先新建工程</strong>；右侧是待生成的脚手架目录预览。</p>' +
           '<div class="ct-code-create-plancard">' +
-            '<div class="ct-code-create-plancard__head">' + icon('nu-toolwindow-spark') +
+            '<div class="ct-code-create-plancard__head">' + icon('hm-ic-ide-magic') +
               '<strong>工程生成方案 · CommunityGroupBuy</strong>' +
               '<span class="de-tag de-tag--warning" style="font-size:10px">待确认</span></div>' +
             '<div class="ct-code-create-plancard__grid">' + specGridHtml() + '</div>' +
@@ -19315,7 +19373,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
       if (composerEl) {
         composerEl.hidden = cur !== 'brief';
         if (composerHintEl) {
-          composerHintEl.innerHTML = icon('nu-toolwindow-spark') + '<span>AI 已预填追问答复 · 点击发送后生成工程方案（不会自动发送）</span>';
+          composerHintEl.innerHTML = icon('hm-ic-ide-magic') + '<span>AI 已预填追问答复 · 点击发送后生成工程方案（不会自动发送）</span>';
         }
         if (inputEl && cur === 'brief' && !inputEl.value) inputEl.value = DRAFT;
       }

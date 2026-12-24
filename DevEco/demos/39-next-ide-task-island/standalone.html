@@ -6,6 +6,7 @@
 <title>DevEco Next-Gen V4 · Immerse · 浸屿（HDesign 2.0）</title>
 <meta name="description" content="Immerse · 浸屿。关键词：星海破晓底、任务沉浸、调度归底、主岛直切、焦点抬升。面向 Agent-Native 终局形态的单任务沉浸架构。历史会话沉入呈鸿蒙破晓浅蓝紫（深空靛青）渐变的 S0 调度底，当前任务浮升为一体主岛并无边距直切右侧工程画布与专属底栏，右侧面板开关就近落于对话区右上角，聚焦单一目标闭环。">
 <link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../deveco-intui-kit/fonts/harmonyos-sans-sc-demo.css?v=20261221a" data-inline="false">
 <style>/* inlined: ../../design-system/tokens/index.css */
 /* ==========================================================================
    DevEco Design System — Foundation Tokens (v2 · Pixso AST Direct Extraction)
@@ -6062,6 +6063,7 @@ html, body {
   width: 100%;
   height: 100%;
   overflow: hidden;
+  font-family: var(--font-ui);
   background: var(--surface-level-0, #131416);
 }
 
@@ -8042,7 +8044,7 @@ html, body, .nx-viewport { background: var(--nx-stage); }
   padding: 0 24px 20px;
 }
 .nx-welcome-title {
-  font-family: "Iowan Old Style", "New York", Georgia, "Times New Roman", serif;
+  font-family: var(--font-ui);
   font-size: 46px;
   font-weight: 700;
   line-height: 1.12;

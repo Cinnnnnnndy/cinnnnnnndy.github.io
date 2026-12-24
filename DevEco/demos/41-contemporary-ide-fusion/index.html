@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DevEco 8.0 当代版（Win / Mac · NewUI 平滑融合）</title>
 <link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../deveco-intui-kit/fonts/harmonyos-sans-sc-demo.css?v=20261221a" data-inline="false">
 <meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="../../design-system/tokens/index.css?v=20261219a">
 <link rel="stylesheet" href="../_shared/hm-device.css">
@@ -981,11 +982,21 @@
     border: 1px solid color-mix(in srgb, var(--color-warning) 55%, var(--line));
     background: color-mix(in srgb, var(--color-warning) 16%, transparent);
     color: var(--text-primary);
-    cursor: pointer;
+    cursor: default;
   }
+  button.ct-inline-hint { appearance: none; }
   .ct-inline-hint--err {
     border-color: color-mix(in srgb, var(--color-error) 62%, var(--line));
     background: color-mix(in srgb, var(--color-error) 18%, transparent);
+  }
+  .ct-inline-hint--action { cursor: pointer; }
+  .ct-inline-hint--action:hover {
+    border-color: color-mix(in srgb, var(--color-error) 82%, var(--line));
+    background: color-mix(in srgb, var(--color-error) 26%, transparent);
+  }
+  .ct-inline-hint--action:focus-visible {
+    outline: 2px solid var(--border-focus);
+    outline-offset: 2px;
   }
   .ct-inline-hint--ok {
     border-color: color-mix(in srgb, var(--color-success) 55%, var(--line));
@@ -7307,7 +7318,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
             <div class="ct-card__head">
               <span>Commit Message</span>
               <button type="button" class="de-button de-button--primary de-button--s" id="btn-ai-commit-msg">
-                <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-toolwindow-spark"/></svg>
+                <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-magic"/></svg>
                 <span>AI 生成摘要</span>
               </button>
             </div>
@@ -7458,7 +7469,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
     <div class="ct-intent-card" id="ct-intent-card">
       <div class="ct-intent-head">
         <span class="ct-intent-head__lead">
-          <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-toolwindow-spark"/></svg>
+          <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-magic"/></svg>
           <strong id="ct-intent-title">需要确认 · 生成式意图</strong>
           <span class="ct-intent-head__selection" id="ct-intent-head-selection">已选 3 模块 · 电商购物 · 沉浸卡片</span>
         </span>
@@ -8373,9 +8384,20 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
       var bpKey = state.activeFile + ':' + r.ln;
       var bpHtml = state.breakpoints[bpKey] ? '<span class="ct-bp-dot" aria-label="断点"></span>' : '';
       var bulbHtml = (r.warn || r.err)
-        ? '<button type="button" class="ct-bulb-btn" data-open-bulb="' + r.ln + '" title="Alt+Enter 意图修复" aria-label="意图修复"><svg class="de-svg-icon" style="width:12px;height:12px" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-toolwindow-spark"/></svg></button>'
+        ? '<button type="button" class="ct-bulb-btn" data-open-bulb="' + r.ln + '" title="Alt+Enter 意图修复" aria-label="意图修复"><svg class="de-svg-icon" style="width:12px;height:12px" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-magic"/></svg></button>'
         : '';
-      var hintHtml = r.hint ? '<span class="ct-inline-hint ' + r.hint.cls + '">' + escHtml(r.hint.txt) + '</span>' : '';
+      var hintAction = '';
+      if (r.hint && r.hint.cls.indexOf('ct-inline-hint--err') !== -1) {
+        if (state.activeFile === 'module.json5' && r.ln === 9) hintAction = 'verify';
+        else if (state.activeFile === 'audio_render.cpp' && r.ln === 18) hintAction = 'lldb';
+        else hintAction = 'editor';
+      }
+      var hintHtml = '';
+      if (r.hint) {
+        hintHtml = hintAction
+          ? '<button type="button" class="ct-inline-hint ' + r.hint.cls + ' ct-inline-hint--action" data-hint-ai="' + hintAction + '" data-hint-line="' + r.ln + '" title="携带当前行与原子能力上下文问 AI" aria-label="' + escHtml(r.hint.txt) + '，携带上下文问 AI">' + escHtml(r.hint.txt) + '</button>'
+          : '<span class="ct-inline-hint ' + r.hint.cls + '">' + escHtml(r.hint.txt) + '</span>';
+      }
       var originHtml = '';
       if (state.activeFile === 'CartFooter.ets' && r.ln === 2 && state.routerMigrated) {
         originHtml = '<span class="ct-ai-origin">AI 迁移 · <button type="button" class="ct-ai-undo-btn" data-undo-ai="router">撤销此行</button></span>';
@@ -8444,6 +8466,42 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
         e.stopPropagation();
         state.editorFloat = 'intention';
         renderEditor();
+      });
+    });
+
+    editorWrap.querySelectorAll('[data-hint-ai]').forEach(function (b) {
+      b.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var kind = b.getAttribute('data-hint-ai');
+        var file = state.activeFile;
+        var ln = b.getAttribute('data-hint-line');
+        var handoff = {
+          tool: 'editor',
+          file: file,
+          chips: ['@' + file + ':' + ln, '@ArkTS V2 避让告警', '@expandSafeArea'],
+          text: '编辑器告警：' + file + ':' + ln + ' 去结算按钮缺少安全区避让声明，请结合上下文生成修复方案。',
+          patchType: 'safearea'
+        };
+        if (kind === 'verify') {
+          handoff = {
+            tool: 'verify',
+            file: 'module.json5',
+            chips: ['@module.json5:9', '@ohos.permission.CAMERA', '@Quick-Verify 预检'],
+            text: '来自验证与上架 · module.json5:9 的 CAMERA 权限缺少 reason 国际化用途说明，上架预检已拦截。请补齐权限说明并重新预检。',
+            handoffAction: 'apply-verify'
+          };
+        } else if (kind === 'lldb') {
+          handoff = {
+            tool: 'lldb',
+            file: 'audio_render.cpp',
+            chips: ['@audio_render.cpp:18', '@bufPtr = null', '@LLDB 调用栈'],
+            text: '来自断点调试 · audio_render.cpp:18 命中 SIGSEGV，bufPtr = 0x0000。请结合调用栈与局部变量给出修复并复验。',
+            handoffAction: 'apply-lldb'
+          };
+        }
+        state.editorFloat = null;
+        openAtomicAiHandoff(handoff);
       });
     });
 
@@ -9004,7 +9062,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
         '</div>' +
         (isHero ? '<div class="ct-hero-chips" aria-label="推荐快捷起点">' +
           '<button type="button" class="ct-hero-chip" data-ct-quick-session="s_create"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-general-add"/></svg><span>对话创建工程</span></button>' +
-          '<button type="button" class="ct-hero-chip" data-ct-quick-session="s_intent"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#nu-toolwindow-spark"/></svg><span>生成式意图确认</span></button>' +
+          '<button type="button" class="ct-hero-chip" data-ct-quick-session="s_intent"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-magic"/></svg><span>生成式意图确认</span></button>' +
           '<button type="button" class="ct-hero-chip" data-ct-quick-session="s2"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-gallery"/></svg><span>设计稿转ArkTS</span></button>' +
           '<button type="button" class="ct-hero-chip" data-ct-quick-session="s4"><svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-codelineter"/></svg><span>问题分析定位</span></button>' +
         '</div>' : '') +
@@ -12528,7 +12586,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
         '<div class="de-unit-prose">' +
           '<p>方案已就绪。确认后我会在这个会话里直接生成完整工程，<strong>不需要你先新建工程</strong>；右侧是待生成的脚手架目录预览。</p>' +
           '<div class="ct-code-create-plancard">' +
-            '<div class="ct-code-create-plancard__head">' + icon('nu-toolwindow-spark') +
+            '<div class="ct-code-create-plancard__head">' + icon('hm-ic-ide-magic') +
               '<strong>工程生成方案 · CommunityGroupBuy</strong>' +
               '<span class="de-tag de-tag--warning" style="font-size:10px">待确认</span></div>' +
             '<div class="ct-code-create-plancard__grid">' + specGridHtml() + '</div>' +
@@ -12652,7 +12710,7 @@ body:has(#ct-root[data-theme="light"]) .ct-composer-inner .de-composer {
       if (composerEl) {
         composerEl.hidden = cur !== 'brief';
         if (composerHintEl) {
-          composerHintEl.innerHTML = icon('nu-toolwindow-spark') + '<span>AI 已预填追问答复 · 点击发送后生成工程方案（不会自动发送）</span>';
+          composerHintEl.innerHTML = icon('hm-ic-ide-magic') + '<span>AI 已预填追问答复 · 点击发送后生成工程方案（不会自动发送）</span>';
         }
         if (inputEl && cur === 'brief' && !inputEl.value) inputEl.value = DRAFT;
       }
