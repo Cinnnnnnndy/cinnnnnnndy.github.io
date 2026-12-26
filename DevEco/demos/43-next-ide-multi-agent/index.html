@@ -1,0 +1,1603 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DevEco Studio NEXT · IDE 多 Agent 并行工作台（HDesign 2.0）</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../design-system/tokens/index.css">
+<link rel="stylesheet" href="../../deveco-intui-kit/fonts/harmonyos-sans-sc-demo.css" data-inline="false">
+<meta name="color-scheme" content="dark light">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: var(--font-ui);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===== HDesign 2.0 Next Multi-Agent IDE Shell ===== */
+  .ma-viewport {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--surface-window);
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  /* Next subtle ambient tint */
+  .ma-viewport[data-theme="dark"] {
+    --ma-shell-bg: #141518;
+    --ma-rail-bg: #18191D;
+    --ma-lane-bg: #141518;
+    --ma-lane-active-bg: #17191E;
+    --ma-topbar-bg: #18191D;
+    --ma-bubble-bg: #23252C;
+    --ma-composer-bg: #1C1E24;
+    --ma-chip-bg: #23262E;
+    --ma-pill-bg: #22242B;
+    --ma-line: rgb(255 255 255 / 9%);
+    --ma-line-strong: rgb(255 255 255 / 15%);
+  }
+  .ma-viewport[data-theme="light"] {
+    --ma-shell-bg: #F3F5FA;
+    --ma-rail-bg: #ECEFF6;
+    --ma-lane-bg: #F8F9FC;
+    --ma-lane-active-bg: #FFFFFF;
+    --ma-topbar-bg: #ECEFF6;
+    --ma-bubble-bg: #EBEEF6;
+    --ma-composer-bg: #FFFFFF;
+    --ma-chip-bg: #ECEFF6;
+    --ma-pill-bg: #FFFFFF;
+    --ma-line: rgb(15 23 42 / 9%);
+    --ma-line-strong: rgb(15 23 42 / 15%);
+  }
+
+  .ma-viewport {
+    background: var(--ma-shell-bg);
+  }
+
+  /* ===== Topbar (44px HDesign 2.0) ===== */
+  .ma-topbar {
+    height: 44px;
+    flex: none;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 12px;
+    padding: 0 14px;
+    background: var(--ma-topbar-bg);
+    border-bottom: 1px solid var(--ma-line);
+    user-select: none;
+  }
+  .ma-topbar__left,
+  .ma-topbar__center,
+  .ma-topbar__right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .ma-topbar__center { justify-content: center; }
+  .ma-topbar__right { justify-content: flex-end; }
+
+  .ma-traffic {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-right: 4px;
+  }
+  .ma-traffic i {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    display: block;
+    background: color-mix(in srgb, var(--text-tertiary) 36%, transparent);
+  }
+  .ma-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+    white-space: nowrap;
+  }
+  .ma-brand svg { width: 18px; height: 18px; display: block; }
+
+  .ma-seg {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px;
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--text-primary) 7%, transparent);
+    gap: 2px;
+  }
+  .ma-seg button {
+    height: 24px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-secondary);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 120ms ease, color 120ms ease;
+  }
+  .ma-seg button:hover { color: var(--text-primary); }
+  .ma-seg button[aria-pressed="true"] {
+    background: var(--ma-pill-bg);
+    color: var(--text-primary);
+    font-weight: 600;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 16%);
+  }
+
+  .ma-repo-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 320px;
+    height: 28px;
+    padding: 0 14px;
+    border-radius: 8px;
+    border: 1px solid var(--ma-line);
+    background: color-mix(in srgb, var(--surface-field) 65%, var(--ma-topbar-bg));
+    color: var(--text-secondary);
+    font: inherit;
+    font-size: 12.5px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color 120ms ease, color 120ms ease;
+  }
+  .ma-repo-pill:hover { border-color: var(--ma-line-strong); color: var(--text-primary); }
+  .ma-repo-pill strong { color: var(--text-primary); font-weight: 600; }
+  .ma-repo-pill__sep { opacity: 0.35; }
+  .ma-repo-pill__branch { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-tertiary); }
+  .ma-repo-pill .de-svg-icon { width: 14px; height: 14px; color: var(--text-tertiary); }
+
+  .ma-run-mini {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    height: 28px;
+    padding: 0 6px;
+    border-radius: 8px;
+    border: 1px solid var(--ma-line);
+    background: color-mix(in srgb, var(--surface-field) 50%, var(--ma-topbar-bg));
+  }
+  .ma-run-mini__dev {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0 6px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
+  .ma-run-mini__dev .de-svg-icon { width: 13px; height: 13px; }
+
+  .ma-top-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 28px;
+    padding: 0 9px;
+    border-radius: 7px;
+    border: 1px solid var(--ma-line);
+    background: transparent;
+    color: var(--text-secondary);
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+  }
+  .ma-top-btn:hover { background: var(--surface-hover); color: var(--text-primary); }
+  .ma-top-btn[aria-pressed="true"] {
+    background: color-mix(in srgb, var(--color-info) 15%, transparent);
+    border-color: color-mix(in srgb, var(--color-info) 42%, transparent);
+    color: var(--color-info);
+  }
+  .ma-top-btn .de-svg-icon { width: 14px; height: 14px; }
+  .ma-icon-btn {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--text-secondary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex: none;
+  }
+  .ma-icon-btn:hover { background: var(--surface-hover); color: var(--text-primary); }
+  .ma-icon-btn .de-svg-icon { width: 15px; height: 15px; }
+
+  /* ===== Workspace Body ===== */
+  .ma-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    overflow: hidden;
+  }
+
+  /* ===== Left Sessions Rail ===== */
+  .ma-rail {
+    width: 248px;
+    flex: 0 0 248px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    background: var(--ma-rail-bg);
+    border-right: 1px solid var(--ma-line);
+  }
+  .ma-rail[hidden] { display: none !important; }
+  .ma-rail__head {
+    height: 44px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px 0 16px;
+  }
+  .ma-rail__title {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+  }
+  .ma-rail__list {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 2px 10px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .ma-sess-item {
+    width: 100%;
+    min-height: 34px;
+    padding: 6px 10px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-secondary);
+    font: inherit;
+    font-size: 13px;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    cursor: pointer;
+    transition: background 120ms ease, color 120ms ease;
+  }
+  .ma-sess-item:hover {
+    background: color-mix(in srgb, var(--text-primary) 5%, transparent);
+    color: var(--text-primary);
+  }
+  .ma-sess-item[data-focused="true"] {
+    background: color-mix(in srgb, var(--text-primary) 10%, transparent);
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+  .ma-sess-item__title {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .ma-sess-item__lane {
+    flex: none;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--color-info) 14%, transparent);
+    color: var(--color-info);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Status glyphs echoing screenshot (6-dot grid for running, blue dot for ready, muted dot for idle) */
+  .ma-st {
+    width: 14px;
+    height: 14px;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ma-st--dot i {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    display: block;
+    background: var(--color-info);
+  }
+  .ma-st--idle i {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    display: block;
+    background: color-mix(in srgb, var(--text-tertiary) 55%, transparent);
+  }
+  .ma-st--run {
+    display: grid;
+    grid-template-columns: repeat(2, 3px);
+    gap: 2px;
+    width: 8px;
+    height: 11px;
+    margin: 0 3px;
+  }
+  .ma-st--run i {
+    width: 2.6px;
+    height: 2.6px;
+    border-radius: 50%;
+    display: block;
+    background: var(--color-info);
+    animation: maPulse 1.5s ease-in-out infinite;
+  }
+  .ma-st--run i:nth-child(2n) { animation-delay: 0.25s; }
+  .ma-st--run i:nth-child(3n) { animation-delay: 0.5s; }
+  @keyframes maPulse {
+    0%, 100% { opacity: 0.35; }
+    50% { opacity: 1; }
+  }
+
+  .ma-rail__foot {
+    flex: none;
+    padding: 8px 10px;
+    border-top: 1px solid var(--ma-line);
+  }
+  .ma-custom-btn {
+    width: 100%;
+    height: 32px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-secondary);
+    font: inherit;
+    font-size: 12.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+  .ma-custom-btn:hover { background: var(--surface-hover); color: var(--text-primary); }
+  .ma-custom-btn[aria-expanded="true"] { background: color-mix(in srgb, var(--color-info) 12%, transparent); color: var(--color-info); }
+  .ma-custom-btn .de-svg-icon { width: 12px; height: 12px; }
+
+  /* ===== Main Parallel Lanes + Optional IDE Code Split ===== */
+  .ma-stage-wrap {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    overflow: hidden;
+  }
+
+  .ma-lanes {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: hidden;
+    background: var(--ma-lane-bg);
+  }
+  .ma-lanes[data-cols="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ma-lanes[data-cols="1"] { grid-template-columns: minmax(0, 1fr); }
+
+  .ma-lane {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    background: var(--ma-lane-bg);
+    border-right: 1px solid var(--ma-line);
+    transition: background 140ms ease;
+  }
+  .ma-lane:last-child { border-right: 0; }
+  .ma-lane[data-active="true"] { background: var(--ma-lane-active-bg); }
+
+  .ma-lane__head {
+    height: 44px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 14px 0 18px;
+  }
+  .ma-lane__brand {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+  }
+  .ma-lane__brand svg { width: 16px; height: 16px; display: block; }
+  .ma-lane__title {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-primary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .ma-lane__wt {
+    flex: none;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--text-tertiary);
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: color-mix(in srgb, var(--text-primary) 5%, transparent);
+    max-width: 120px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .ma-lane__acts {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    opacity: 0;
+    transition: opacity 120ms ease;
+  }
+  .ma-lane:hover .ma-lane__acts,
+  .ma-lane[data-active="true"] .ma-lane__acts { opacity: 1; }
+
+  /* Stream area: calm bottom-weighted conversation just like reference screenshot */
+  .ma-lane__stream {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 24px 20px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 16px;
+  }
+
+  .ma-turn-user {
+    align-self: flex-end;
+    max-width: 88%;
+    padding: 11px 14px;
+    border-radius: 12px;
+    background: var(--ma-bubble-bg);
+    color: var(--text-primary);
+    font-size: 13.5px;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  /* AI Prose: strictly NO card, NO border (HDesign 2.0 rule) */
+  .ma-turn-ai {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    color: var(--text-primary);
+    font-size: 13.5px;
+    line-height: 1.62;
+  }
+  .ma-turn-ai p {
+    margin: 0;
+    color: var(--text-secondary);
+  }
+  .ma-turn-ai strong { color: var(--text-primary); font-weight: 600; }
+
+  .ma-code-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 1px 6px;
+    border-radius: 5px;
+    background: var(--ma-chip-bg);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.45;
+    vertical-align: baseline;
+  }
+  button.ma-file-pill {
+    appearance: none;
+    border: 1px solid var(--ma-line);
+    background: var(--ma-chip-bg);
+    color: var(--text-primary);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 1px 7px;
+    border-radius: 5px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.45;
+    cursor: pointer;
+    vertical-align: baseline;
+    transition: border-color 120ms ease, background 120ms ease;
+  }
+  button.ma-file-pill:hover {
+    border-color: var(--color-info);
+    background: color-mix(in srgb, var(--color-info) 12%, var(--ma-chip-bg));
+  }
+  .ma-ext {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--color-info);
+  }
+  .ma-ext--json { color: var(--color-warning); }
+
+  /* Tool calls: strictly NO outer card (HDesign 2.0 rule + screenshot match) */
+  .ma-tools {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding-left: 10px;
+    border-left: 1px solid var(--ma-line);
+    font-size: 12.5px;
+    color: var(--text-tertiary);
+  }
+  .ma-tool-line {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    line-height: 1.4;
+  }
+  .ma-tool-line .de-svg-icon { width: 13px; height: 13px; color: var(--text-tertiary); flex: none; }
+  .ma-working {
+    font-size: 12.5px;
+    color: var(--text-tertiary);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .ma-working--shimmer {
+    background: linear-gradient(90deg, var(--text-tertiary) 0%, var(--text-primary) 50%, var(--text-tertiary) 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: maShimmer 2.1s linear infinite;
+  }
+  @keyframes maShimmer {
+    0% { background-position: 100% 0; }
+    100% { background-position: -100% 0; }
+  }
+
+  /* Lightweight inline approval / artifact strip */
+  .ma-inline-confirm {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 8px 11px;
+    border-radius: 9px;
+    border: 1px solid var(--ma-line-strong);
+    background: color-mix(in srgb, var(--color-warning) 8%, var(--ma-composer-bg));
+    font-size: 12px;
+    color: var(--text-primary);
+  }
+  .ma-inline-confirm__acts { display: flex; gap: 6px; }
+  .ma-mini-btn {
+    height: 24px;
+    padding: 0 9px;
+    border-radius: 6px;
+    border: 1px solid var(--ma-line-strong);
+    background: var(--ma-pill-bg);
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 11.5px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .ma-mini-btn:hover { background: var(--surface-hover); }
+  .ma-mini-btn--primary {
+    border-color: var(--color-info);
+    background: var(--color-info);
+    color: #fff;
+    font-weight: 500;
+  }
+  .ma-mini-btn--primary:hover { filter: brightness(1.08); background: var(--color-info); }
+
+  .ma-meta-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 11.5px;
+    color: var(--text-tertiary);
+    font-variant-numeric: tabular-nums;
+  }
+  .ma-diff-stat { display: inline-flex; gap: 5px; font-family: var(--font-mono); font-size: 11.5px; }
+  .ma-diff-stat__add { color: var(--color-success); }
+  .ma-diff-stat__del { color: var(--color-error); }
+
+  /* ===== Per-Column Composer ===== */
+  .ma-lane__foot {
+    flex: none;
+    padding: 0 14px 14px;
+  }
+  .ma-composer {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 11px 12px 9px;
+    border-radius: 12px;
+    border: 1px solid var(--ma-line-strong);
+    background: var(--ma-composer-bg);
+    transition: border-color 140ms ease;
+  }
+  .ma-composer:focus-within {
+    border-color: color-mix(in srgb, var(--color-info) 65%, var(--ma-line-strong));
+  }
+  .ma-composer__input {
+    width: 100%;
+    min-height: 36px;
+    max-height: 96px;
+    border: 0;
+    outline: none;
+    resize: none;
+    background: transparent;
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .ma-composer__input::placeholder { color: var(--text-tertiary); }
+  .ma-composer__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: nowrap;
+  }
+  .ma-composer__left,
+  .ma-composer__right {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+  }
+  .ma-agent-sel {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 24px;
+    padding: 0 6px;
+    border-radius: 6px;
+    color: var(--text-secondary);
+    font-size: 12px;
+    cursor: pointer;
+    min-width: 0;
+  }
+  .ma-agent-sel:hover { background: var(--surface-hover); color: var(--text-primary); }
+  .ma-agent-sel svg { width: 14px; height: 14px; flex: none; }
+  .ma-agent-sel select {
+    appearance: none;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    max-width: 130px;
+  }
+  .ma-send-btn {
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: 0;
+    border-radius: 7px;
+    background: color-mix(in srgb, var(--text-primary) 10%, transparent);
+    color: var(--text-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex: none;
+  }
+  .ma-send-btn:hover { background: var(--color-info); color: #fff; }
+  .ma-send-btn[data-stop="true"] {
+    background: color-mix(in srgb, var(--text-primary) 14%, transparent);
+  }
+  .ma-send-btn[data-stop="true"]:hover { background: var(--color-error); color: #fff; }
+  .ma-send-btn .de-svg-icon { width: 13px; height: 13px; }
+
+  /* ===== Right IDE Code & Diff Drawer ===== */
+  .ma-code-drawer {
+    width: 460px;
+    flex: 0 0 460px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    background: var(--surface-editor);
+    border-left: 1px solid var(--ma-line);
+  }
+  .ma-code-drawer[hidden] { display: none !important; }
+  .ma-code-drawer__head {
+    height: 44px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 10px 0 12px;
+    border-bottom: 1px solid var(--ma-line);
+    background: var(--ma-topbar-bg);
+  }
+  .ma-code-tabs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    overflow-x: auto;
+  }
+  .ma-code-tab {
+    height: 26px;
+    padding: 0 9px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .ma-code-tab:hover { background: var(--surface-hover); color: var(--text-primary); }
+  .ma-code-tab[aria-selected="true"] {
+    background: color-mix(in srgb, var(--text-primary) 10%, transparent);
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+  .ma-code-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    padding: 12px 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.65;
+    font-variant-numeric: tabular-nums;
+  }
+  .ma-code-line {
+    display: flex;
+    padding: 0 14px 0 0;
+    white-space: pre;
+  }
+  .ma-code-line--add { background: color-mix(in srgb, var(--color-success) 13%, transparent); }
+  .ma-code-line--del { background: color-mix(in srgb, var(--color-error) 13%, transparent); }
+  .ma-code-ln {
+    width: 42px;
+    flex: none;
+    text-align: right;
+    padding-right: 12px;
+    color: var(--text-tertiary);
+    user-select: none;
+  }
+  .ma-code-foot {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    border-top: 1px solid var(--ma-line);
+    background: var(--ma-topbar-bg);
+    font-size: 11.5px;
+    color: var(--text-tertiary);
+  }
+
+  /* ===== Customizations Drawer ===== */
+  .ma-custom-panel {
+    position: fixed;
+    left: 12px;
+    bottom: 52px;
+    width: 310px;
+    border-radius: 14px;
+    border: 1px solid var(--ma-line-strong);
+    background: var(--surface-dialog, var(--ma-topbar-bg));
+    box-shadow: 0 18px 48px rgb(0 0 0 / 32%);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 40;
+  }
+  .ma-custom-panel[hidden] { display: none !important; }
+  .ma-custom-panel__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .ma-custom-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 9px;
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--text-primary) 4.5%, transparent);
+    font-size: 12px;
+  }
+  .ma-custom-row small { display: block; font-size: 11px; color: var(--text-tertiary); font-family: var(--font-mono); }
+  .ma-tag-ok {
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--color-success) 15%, transparent);
+    color: var(--color-success);
+    font-size: 10.5px;
+    font-weight: 600;
+    flex: none;
+  }
+
+  /* ===== Toast ===== */
+  .ma-toast {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    padding: 8px 14px;
+    border-radius: 9px;
+    border: 1px solid var(--ma-line-strong);
+    background: var(--surface-dialog, var(--ma-topbar-bg));
+    color: var(--text-primary);
+    font-size: 12.5px;
+    box-shadow: 0 10px 28px rgb(0 0 0 / 28%);
+    z-index: 80;
+  }
+  .ma-toast[hidden] { display: none !important; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ma-st--run i, .ma-working--shimmer { animation: none; }
+  }
+</style>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none" aria-hidden="true">
+  <defs>
+<symbol id="i-ag-claude" viewBox="0 0 24 24"><path d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z" fill="#D97757" fill-rule="nonzero"/></symbol>
+    <symbol id="i-ag-codex" viewBox="0 0 24 24"><path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z" fill="currentColor" fill-rule="evenodd"/></symbol>
+    <symbol id="i-ag-ds" viewBox="0 0 24 24"><path d="M23.748 4.482c-.254-.124-.364.113-.512.234-.051.039-.094.09-.137.136-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.156-.708-.311-.955-.65-.172-.241-.219-.51-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.093.172.187.129.323-.082.28-.18.552-.266.833-.055.179-.137.217-.329.14a5.526 5.526 0 01-1.736-1.18c-.857-.828-1.631-1.742-2.597-2.458a11.365 11.365 0 00-.689-.471c-.985-.957.13-1.743.388-1.836.27-.098.093-.432-.779-.428-.872.004-1.67.295-2.687.684a3.055 3.055 0 01-.465.137 9.597 9.597 0 00-2.883-.102c-1.885.21-3.39 1.102-4.497 2.623C.082 8.606-.231 10.684.152 12.85c.403 2.284 1.569 4.175 3.36 5.653 1.858 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.133-.284 4.994-1.86.47.234.962.327 1.78.397.63.059 1.236-.03 1.705-.128.735-.156.684-.837.419-.961-2.155-1.004-1.682-.595-2.113-.926 1.096-1.296 2.746-2.642 3.392-7.003.05-.347.007-.565 0-.845-.004-.17.035-.237.23-.256a4.173 4.173 0 001.545-.475c1.396-.763 1.96-2.015 2.093-3.517.02-.23-.004-.467-.247-.588zM11.581 18c-2.089-1.642-3.102-2.183-3.52-2.16-.392.024-.321.471-.235.763.09.288.207.486.371.739.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.167-1.361-.802-2.5-1.86-3.301-3.307-.774-1.393-1.224-2.887-1.298-4.482-.02-.386.093-.522.477-.592a4.696 4.696 0 011.529-.039c2.132.312 3.946 1.265 5.468 2.774.868.86 1.525 1.887 2.202 2.891.72 1.066 1.494 2.082 2.48 2.914.348.292.625.514.891.677-.802.09-2.14.11-3.054-.614zm1-6.44a.306.306 0 01.415-.287.302.302 0 01.2.288.306.306 0 01-.31.307.303.303 0 01-.304-.308zm3.11 1.596c-.2.081-.399.151-.59.16a1.245 1.245 0 01-.798-.254c-.274-.23-.47-.358-.552-.758a1.73 1.73 0 01.016-.588c.07-.327-.008-.537-.239-.727-.187-.156-.426-.199-.688-.199a.559.559 0 01-.254-.078c-.11-.054-.2-.19-.114-.358.028-.054.16-.186.192-.21.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.391.451.462.576.685.914.176.265.336.537.445.848.067.195-.019.354-.25.452z" fill="#4D6BFE"/></symbol>
+    <symbol id="i-ag-glm" viewBox="0 0 24 24"><path d="M11.991 23.503a.24.24 0 00-.244.248.24.24 0 00.244.249.24.24 0 00.245-.249.24.24 0 00-.22-.247l-.025-.001zM9.671 5.365a1.697 1.697 0 011.099 2.132l-.071.172-.016.04-.018.054c-.07.16-.104.32-.104.498-.035.71.47 1.279 1.186 1.314h.366c1.309.053 2.338 1.173 2.286 2.523-.052 1.332-1.152 2.38-2.478 2.327h-.174c-.715.018-1.274.64-1.239 1.368 0 .124.018.23.053.337.209.373.54.658.96.8.75.23 1.517-.125 1.9-.782l.018-.035c.402-.64 1.17-.96 1.92-.711.854.284 1.378 1.226 1.099 2.167a1.661 1.661 0 01-2.077 1.102 1.711 1.711 0 01-.907-.711l-.017-.035c-.2-.323-.463-.58-.851-.711l-.056-.018a1.646 1.646 0 00-1.954.746 1.66 1.66 0 01-1.065.764 1.677 1.677 0 01-1.989-1.279c-.209-.906.332-1.83 1.257-2.043a1.51 1.51 0 01.296-.035h.018c.68-.071 1.151-.622 1.116-1.333a1.307 1.307 0 00-.227-.693 2.515 2.515 0 01-.366-1.403 2.39 2.39 0 01.366-1.208c.14-.195.21-.444.227-.693.018-.71-.506-1.261-1.186-1.332l-.07-.018a1.43 1.43 0 01-.299-.07l-.05-.019a1.7 1.7 0 01-1.047-2.114 1.68 1.68 0 012.094-1.101zm-5.575 10.11c.26-.264.639-.367.994-.27.355.096.633.379.728.74.095.362-.007.748-.267 1.013-.402.41-1.053.41-1.455 0a1.062 1.062 0 010-1.482zm14.845-.294c.359-.09.738.024.992.297.254.274.344.665.237 1.025-.107.36-.396.634-.756.718-.551.128-1.1-.22-1.23-.781a1.05 1.05 0 01.757-1.26zm-.064-4.39c.314.32.49.753.49 1.206 0 .452-.176.886-.49 1.206-.315.32-.74.5-1.185.5-.444 0-.87-.18-1.184-.5a1.727 1.727 0 010-2.412 1.654 1.654 0 012.369 0zm-11.243.163c.364.484.447 1.128.218 1.691a1.665 1.665 0 01-2.188.923c-.855-.36-1.26-1.358-.907-2.228a1.68 1.68 0 011.33-1.038c.593-.08 1.183.169 1.547.652zm11.545-4.221c.368 0 .708.2.892.524.184.324.184.724 0 1.048a1.026 1.026 0 01-.892.524c-.568 0-1.03-.47-1.03-1.048 0-.579.462-1.048 1.03-1.048zm-14.358 0c.368 0 .707.2.891.524.184.324.184.724 0 1.048a1.026 1.026 0 01-.891.524c-.569 0-1.03-.47-1.03-1.048 0-.579.461-1.048 1.03-1.048zm10.031-1.475c.925 0 1.675.764 1.675 1.706s-.75 1.705-1.675 1.705-1.674-.763-1.674-1.705c0-.942.75-1.706 1.674-1.706zm-2.626-.684c.362-.082.653-.356.761-.718a1.062 1.062 0 00-.238-1.028 1.017 1.017 0 00-.996-.294c-.547.14-.881.7-.752 1.257.13.558.675.907 1.225.783zm0 16.876c.359-.087.644-.36.75-.72a1.062 1.062 0 00-.237-1.019 1.018 1.018 0 00-.985-.301 1.037 1.037 0 00-.762.717c-.108.361-.017.754.239 1.028.245.263.606.377.953.305l.043-.01zM17.19 3.5a.631.631 0 00.628-.64c0-.355-.279-.64-.628-.64a.631.631 0 00-.628.64c0 .355.28.64.628.64zm-10.38 0a.631.631 0 00.628-.64c0-.355-.28-.64-.628-.64a.631.631 0 00-.628.64c0 .355.279.64.628.64zm-5.182 7.852a.631.631 0 00-.628.64c0 .354.28.639.628.639a.63.63 0 00.627-.606l.001-.034a.62.62 0 00-.628-.64zm5.182 9.13a.631.631 0 00-.628.64c0 .355.279.64.628.64a.631.631 0 00.628-.64c0-.355-.28-.64-.628-.64zm10.38.018a.631.631 0 00-.628.64c0 .355.28.64.628.64a.631.631 0 00.628-.64c0-.355-.279-.64-.628-.64zm5.182-9.148a.631.631 0 00-.628.64c0 .354.279.639.628.639a.631.631 0 00.628-.64c0-.355-.28-.64-.628-.64zm-.384-4.992a.24.24 0 00.244-.249.24.24 0 00-.244-.249.24.24 0 00-.244.249c0 .142.122.249.244.249zM11.991.497a.24.24 0 00.245-.248A.24.24 0 0011.99 0a.24.24 0 00-.244.249c0 .133.108.236.223.247l.021.001zM2.011 6.36a.24.24 0 00.245-.249.24.24 0 00-.244-.249.24.24 0 00-.244.249.24.24 0 00.244.249zm0 11.263a.24.24 0 00-.243.248.24.24 0 00.244.249.24.24 0 00.244-.249.252.252 0 00-.244-.248zm19.995-.018a.24.24 0 00-.245.248.24.24 0 00.245.25.24.24 0 00.244-.25.252.252 0 00-.244-.248z" fill="#3859FF" fill-rule="nonzero"/></symbol>
+    <linearGradient id="ma-code-logo-c" x1="12" y1="10" x2="48" y2="55" gradientUnits="userSpaceOnUse"><stop stop-color="#D557FF"/><stop offset=".52" stop-color="#B777FF"/><stop offset="1" stop-color="#82B4FF"/></linearGradient>
+    <linearGradient id="ma-code-logo-spark" x1="43" y1="17" x2="54" y2="31" gradientUnits="userSpaceOnUse"><stop stop-color="#C268FF"/><stop offset="1" stop-color="#9297FF"/></linearGradient>
+    <symbol id="i-ag-deveco" viewBox="0 0 64 64">
+      <path d="M44 12.5A23 23 0 1 0 44 51.5" fill="none" stroke="url(#ma-code-logo-c)" stroke-width="6.4" stroke-linecap="round"/>
+      <rect x="24.2" y="26.2" width="4.4" height="8.4" rx="2.2" fill="#BC64F3"/>
+      <rect x="35.4" y="26.2" width="4.4" height="8.4" rx="2.2" fill="#A98AF8"/>
+      <path d="M46.8 18.2C47.4 22.1 48.6 23.5 52.3 24.3C48.6 25.1 47.4 26.5 46.8 30.4C46.2 26.5 45 25.1 41.2 24.3C45 23.5 46.2 22.1 46.8 18.2Z" fill="url(#ma-code-logo-spark)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="ma-viewport" id="ma-root" data-system="harmony" data-theme="dark">
+  <!-- 44px HDesign 2.0 顶栏 -->
+  <header class="ma-topbar">
+    <div class="ma-topbar__left">
+      <span class="ma-traffic" aria-hidden="true"><i></i><i></i><i></i></span>
+      <button type="button" class="ma-icon-btn" id="btn-toggle-rail" title="收起 / 展开 Sessions 侧栏" aria-label="切换 Sessions 侧栏">
+        <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-调优-ic-ide-layout-left"/></svg>
+      </button>
+      <span class="ma-brand">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-ag-deveco"/></svg>
+        <span>DevEco NEXT</span>
+      </span>
+      <div class="ma-seg" role="group" aria-label="工作台视图">
+        <button type="button" data-view="agents" aria-pressed="true">多 Agent</button>
+        <button type="button" data-view="ide" aria-pressed="false">IDE + 代码</button>
+      </div>
+    </div>
+
+    <div class="ma-topbar__center">
+      <button type="button" class="ma-repo-pill" id="btn-repo-pill" title="当前 IDE 工程与 Worktree 隔离上下文">
+        <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-folder"/></svg>
+        <strong>Healthy_life</strong>
+        <span class="ma-repo-pill__sep">·</span>
+        <span class="ma-repo-pill__branch">feat/cart-checkout</span>
+      </button>
+      <div class="ma-run-mini" aria-label="构建与运行">
+        <span class="ma-run-mini__dev">
+          <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-设备运行"/></svg>
+          <span>Mate X6</span>
+        </span>
+        <button type="button" class="ma-icon-btn" id="btn-build" title="Hvigor 增量构建" aria-label="构建">
+          <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-build"/></svg>
+        </button>
+        <button type="button" class="ma-icon-btn" id="btn-run" title="运行至 Mate X6" aria-label="运行">
+          <svg class="de-svg-icon" style="color:var(--color-success)" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-工具栏-ic-ide-play"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="ma-topbar__right">
+      <div class="ma-seg" role="group" aria-label="并行列数">
+        <button type="button" data-cols="2" aria-pressed="false">2 列</button>
+        <button type="button" data-cols="3" aria-pressed="true">3 列</button>
+      </div>
+      <button type="button" class="ma-top-btn" id="btn-code-drawer" aria-pressed="false" title="并排展开代码与 Diff">
+        <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-diff"/></svg>
+        <span>代码 / Diff</span>
+      </button>
+      <button type="button" class="ma-top-btn" id="btn-theme" title="切换深浅主题">
+        <span id="theme-label">浅色</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="ma-body">
+    <!-- 左侧 Sessions 列表 -->
+    <aside class="ma-rail" id="ma-rail" aria-label="多 Agent 会话列表">
+      <div class="ma-rail__head">
+        <span class="ma-rail__title">Sessions</span>
+        <button type="button" class="ma-icon-btn" id="btn-new-session" title="新建并行 Agent 会话" aria-label="新建会话">
+          <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-add"/></svg>
+        </button>
+      </div>
+      <div class="ma-rail__list" id="ma-session-list"></div>
+      <div class="ma-rail__foot">
+        <button type="button" class="ma-custom-btn" id="btn-customizations" aria-expanded="false">
+          <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-arrow"/></svg>
+          <span>Customizations</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- 主工作区：三列并行 Agent + 可选右侧 IDE 代码/Diff 面板 -->
+    <div class="ma-stage-wrap">
+      <main class="ma-lanes" id="ma-lanes" data-cols="3" aria-label="多 Agent 并行协同列"></main>
+
+      <aside class="ma-code-drawer" id="ma-code-drawer" hidden aria-label="IDE 代码与 Diff 审阅">
+        <div class="ma-code-drawer__head">
+          <div class="ma-code-tabs" id="ma-code-tabs" role="tablist"></div>
+          <button type="button" class="ma-icon-btn" id="btn-close-code" title="收起代码面板" aria-label="关闭代码面板">
+            <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-project-close"/></svg>
+          </button>
+        </div>
+        <div class="ma-code-body" id="ma-code-body"></div>
+        <div class="ma-code-foot">
+          <span id="ma-code-status">Worktree 隔离校验通过 · API 22</span>
+          <button type="button" class="ma-mini-btn ma-mini-btn--primary" id="btn-accept-file">采纳此文件变更</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Customizations 浮层 -->
+  <div class="ma-custom-panel" id="ma-custom-panel" hidden role="dialog" aria-label="本机 Agent 与规则配置">
+    <div class="ma-custom-panel__head">
+      <span>Customizations · 本机 Agent 配置</span>
+      <button type="button" class="ma-icon-btn" id="btn-close-custom" aria-label="关闭">
+        <svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-project-close"/></svg>
+      </button>
+    </div>
+    <div class="ma-custom-row">
+      <div><strong>Claude Code</strong><small>~/.claude/settings.json · Sonnet 4</small></div>
+      <span class="ma-tag-ok">已接入</span>
+    </div>
+    <div class="ma-custom-row">
+      <div><strong>DevEco Fusion</strong><small>HarmonyOS API 22 · Native MCP</small></div>
+      <span class="ma-tag-ok">运行中</span>
+    </div>
+    <div class="ma-custom-row">
+      <div><strong>Codex CLI</strong><small>~/.codex/config.toml · GPT-5.3-Codex</small></div>
+      <span class="ma-tag-ok">已接入</span>
+    </div>
+    <div class="ma-custom-row">
+      <div><strong>HARNESS.md 规则锁</strong><small>API 22 · V2 状态管理 · 禁用旧 router</small></div>
+      <span class="ma-tag-ok">生效中</span>
+    </div>
+  </div>
+
+  <div class="ma-toast" id="ma-toast" hidden role="status" aria-live="polite"></div>
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById('ma-root');
+  var listEl = document.getElementById('ma-session-list');
+  var lanesEl = document.getElementById('ma-lanes');
+  var codeDrawer = document.getElementById('ma-code-drawer');
+  var codeTabs = document.getElementById('ma-code-tabs');
+  var codeBody = document.getElementById('ma-code-body');
+  var codeStatus = document.getElementById('ma-code-status');
+  var customPanel = document.getElementById('ma-custom-panel');
+  var toastEl = document.getElementById('ma-toast');
+
+  var AGENTS = {
+    claude: { label: 'Claude', model: 'Claude Sonnet 4', icon: 'ag-claude', placeholder: '向 Claude 发送指令…' },
+    deveco: { label: 'DevEco Fusion', model: 'DevEco Fusion', icon: 'ag-deveco', placeholder: '向 DevEco Agent 发送指令…' },
+    codex:  { label: 'Codex', model: 'GPT-5.3-Codex', icon: 'ag-codex', placeholder: '向 Codex 发送指令…' }
+  };
+
+  var CODE_FILES = {
+    'CartFooter.ets': {
+      status: 'feat/cart-checkout · SafeArea 避让改动 (+2 -1)',
+      lines: [
+        { ln: 26, kind: 'ctx', txt: "      Text(this.getTotalLabel()).fontSize(16).fontWeight(FontWeight.Bold)" },
+        { ln: 27, kind: 'ctx', txt: "    }.alignItems(HorizontalAlign.Start)" },
+        { ln: 28, kind: 'ctx', txt: "    Blank()" },
+        { ln: 29, kind: 'ctx', txt: "    Button('去结算').width(this.isExpanded ? 180 : 128)" },
+        { ln: 30, kind: 'del', txt: "-     .padding({ bottom: 8 }) // 折叠态手势条遮挡 12vp" },
+        { ln: 31, kind: 'add', txt: "+     .padding({ left: 16, right: 16 })" },
+        { ln: 32, kind: 'add', txt: "+     .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])" },
+        { ln: 33, kind: 'ctx', txt: "      .onClick(() => this.onCheckout())" },
+        { ln: 34, kind: 'ctx', txt: "  }" }
+      ]
+    },
+    'CheckoutPage.ets': {
+      status: 'wt/v2-router · @ComponentV2 与 NavPathStack 迁移 (+38 -24)',
+      lines: [
+        { ln: 1, kind: 'del', txt: "- import router from '@ohos.router';" },
+        { ln: 1, kind: 'add', txt: "+ import { NavPathStack } from '@kit.ArkUI';" },
+        { ln: 2, kind: 'ctx', txt: "import { CartModel } from '../model/CartModel';" },
+        { ln: 3, kind: 'ctx', txt: "" },
+        { ln: 4, kind: 'del', txt: "- @Component" },
+        { ln: 4, kind: 'add', txt: "+ @ComponentV2" },
+        { ln: 5, kind: 'ctx', txt: "export struct CheckoutPage {" },
+        { ln: 6, kind: 'add', txt: "+   @Param readonly model: CartModel = new CartModel();" },
+        { ln: 7, kind: 'add', txt: "+   private pathStack: NavPathStack = new NavPathStack();" },
+        { ln: 8, kind: 'ctx', txt: "}" }
+      ]
+    },
+    'CartModel.ets': {
+      status: 'wt/fold-refresh · 时间戳单位统一为毫秒 (+3 -1)',
+      lines: [
+        { ln: 38, kind: 'ctx', txt: "  shouldRefresh(nowMs: number): boolean {" },
+        { ln: 39, kind: 'del', txt: "-   return nowMs - this.lastFoldTs > 1500; // lastFoldTs 为秒导致恒为真" },
+        { ln: 40, kind: 'add', txt: "+   const elapsedMs = nowMs - this.lastFoldTsMs;" },
+        { ln: 41, kind: 'add', txt: "+   return elapsedMs >= CartModel.FOLD_DEBOUNCE_MS;" },
+        { ln: 42, kind: 'ctx', txt: "  }" }
+      ]
+    },
+    'build-profile.json5': {
+      status: '待批准改动 · API 22 严格版本锁',
+      lines: [
+        { ln: 8, kind: 'ctx', txt: '    "products": [{' },
+        { ln: 9, kind: 'ctx', txt: '      "name": "default",' },
+        { ln: 10, kind: 'add', txt: '+     "compileSdkVersion": "6.1.0(22)",' },
+        { ln: 11, kind: 'ctx', txt: '      "compatibleSdkVersion": "6.1.0(22)",' },
+        { ln: 12, kind: 'ctx', txt: '      "runtimeOS": "HarmonyOS"' },
+        { ln: 13, kind: 'ctx', txt: '    }]' }
+      ]
+    },
+    'HARNESS.md': {
+      status: '只读工程约束 · 3 个并行 Agent 共享',
+      lines: [
+        { ln: 1, kind: 'ctx', txt: '# Healthy_life HarmonyOS Harness 规范' },
+        { ln: 2, kind: 'ctx', txt: '1. 全工程锁定 HarmonyOS API 22，严禁退回旧版 API 12。' },
+        { ln: 3, kind: 'ctx', txt: '2. 状态管理统一使用 @ObservedV2 / @ComponentV2。' },
+        { ln: 4, kind: 'ctx', txt: '3. 修改 build-profile.json5 或签名配置前必须先征询开发者确认。' }
+      ]
+    }
+  };
+
+  var SESSIONS = [
+    {
+      id: 's_safearea',
+      title: '迁移结算底栏 SafeArea',
+      agent: 'deveco',
+      status: 'running',
+      worktree: 'feat/cart-checkout',
+      approved: false,
+      diff: { add: 2, del: 1, file: 'CartFooter.ets' },
+      turns: [
+        {
+          role: 'user',
+          text: '完成 Healthy_life 结算底栏折叠屏避让改造。先读取 CartFooter.ets 和 HARNESS.md，改动 build-profile.json5 前先向我确认。'
+        },
+        {
+          role: 'ai',
+          html: '<p><button type="button" class="ma-file-pill" data-open-code="CartFooter.ets"><span class="ma-ext">ETS</span>CartFooter.ets</button> 与 <button type="button" class="ma-file-pill" data-open-code="CheckoutPage.ets"><span class="ma-ext">ETS</span>CheckoutPage.ets</button> 仍使用固定 <span class="ma-code-pill">padding({ bottom: 8 })</span>，Mate X6 展开态底部被系统手势条遮挡 12vp。</p>',
+          tools: [
+            { icon: 'hm-文件类型-树结构-arkts', text: 'Read', file: 'CartFooter.ets', ext: 'ETS' },
+            { icon: 'hm-ic-ide-search', text: 'Searched for text', code: 'expandSafeArea', tail: ', 3 results' }
+          ],
+          working: true,
+          needConfirm: true
+        }
+      ]
+    },
+    {
+      id: 's_v2',
+      title: 'ArkTS V2 路由与状态迁移',
+      agent: 'claude',
+      status: 'ready',
+      worktree: 'wt/v2-router',
+      diff: { add: 38, del: 24, file: 'CheckoutPage.ets' },
+      turns: [
+        {
+          role: 'user',
+          text: '将结算与登录流迁移至 @ComponentV2 和 NavPathStack，保留原有对外属性接口。'
+        },
+        {
+          role: 'ai',
+          html: '<p>所有页面路由已切换为 <span class="ma-code-pill">NavPathStack</span>，状态装饰器已更新为 <span class="ma-code-pill">@ComponentV2</span>。下一步正在同步账号页引用。</p>',
+          meta: '已改 2 文件 · <button type="button" class="ma-file-pill" data-open-code="CheckoutPage.ets"><span class="ma-ext">ETS</span>CheckoutPage.ets</button>'
+        }
+      ]
+    },
+    {
+      id: 's_skew',
+      title: '修复折叠态刷新抖动',
+      agent: 'codex',
+      status: 'ready',
+      worktree: 'wt/fold-refresh',
+      diff: { add: 3, del: 1, file: 'CartModel.ets' },
+      turns: [
+        {
+          role: 'user',
+          text: 'shouldRefresh 在折叠屏展开/收起切换时每次都触发整页重刷，查明原因并修复。'
+        },
+        {
+          role: 'ai',
+          html: '<p>已修复。<span class="ma-code-pill">lastFoldTs</span> 存的是秒级时间戳，而 <span class="ma-code-pill">systemDateTime.getTime()</span> 返回毫秒，导致差值恒大于防抖阈值。现已统一为毫秒比较。</p>',
+          meta: 'Hvigor 编译通过 1.2s · <button type="button" class="ma-file-pill" data-open-code="CartModel.ets"><span class="ma-ext">ETS</span>CartModel.ets:40</button>'
+        }
+      ]
+    },
+    {
+      id: 's_plan',
+      title: '三形态 SafeArea 走查计划',
+      agent: 'claude',
+      status: 'idle',
+      worktree: 'wt/qa-plan',
+      diff: { add: 12, del: 0, file: 'HARNESS.md' },
+      turns: [
+        { role: 'user', text: '生成直板、双折 Mate X6 与三折 Mate XT 的避让验收清单。' },
+        { role: 'ai', html: '<p>已整理 3 种物理形态（sm / md / lg）的底部手势条与中线折痕校验点，并同步写入 <button type="button" class="ma-file-pill" data-open-code="HARNESS.md"><span class="ma-ext">MD</span>HARNESS.md</button>。</p>' }
+      ]
+    },
+    {
+      id: 's_router',
+      title: '清理废弃 @ohos.router 调用',
+      agent: 'deveco',
+      status: 'running',
+      worktree: 'wt/clean-router',
+      diff: { add: 9, del: 14, file: 'CheckoutPage.ets' },
+      turns: [
+        { role: 'user', text: '全仓扫描剩余 @ohos.router 导入并替换为 Navigation 路由栈。' },
+        {
+          role: 'ai',
+          html: '<p>已定位 4 处历史调用，正在逐一替换并校验 API 22 编译通过率。</p>',
+          tools: [{ icon: 'hm-ic-ide-search', text: 'Searched for text', code: '@ohos.router', tail: ', 4 results' }],
+          working: true
+        }
+      ]
+    },
+    {
+      id: 's_agc',
+      title: 'AGC 权限与签名证书预检',
+      agent: 'codex',
+      status: 'running',
+      worktree: 'wt/agc-check',
+      diff: { add: 4, del: 1, file: 'build-profile.json5' },
+      turns: [
+        { role: 'user', text: '上架前核对 Release 签名配置与 CAMERA 权限多语言 reason。' },
+        {
+          role: 'ai',
+          html: '<p>正在比对 <button type="button" class="ma-file-pill" data-open-code="build-profile.json5"><span class="ma-ext ma-ext--json">JSON</span>build-profile.json5</button> 中的 Release 证书路径与 AGC 条款 3.6 清单。</p>',
+          working: true
+        }
+      ]
+    },
+    {
+      id: 's_release',
+      title: '发布 HarmonyOS 6.0 打包',
+      agent: 'deveco',
+      status: 'idle',
+      worktree: 'release/v6.0',
+      diff: { add: 1, del: 1, file: 'build-profile.json5' },
+      turns: [
+        { role: 'user', text: '待上述 3 个并行分支合并后，打一个 Release HAP 包。' },
+        { role: 'ai', html: '<p>已就绪，等待并行 Worktree 验收合并后即可一键执行 <span class="ma-code-pill">hvigorw assembleApp</span>。</p>' }
+      ]
+    }
+  ];
+
+  var state = {
+    cols: 3,
+    lanes: ['s_v2', 's_safearea', 's_skew'],
+    focusedLane: 1,
+    activeCodeFile: 'CartFooter.ets',
+    codeOpen: false
+  };
+
+  var toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.hidden = true; }, 2600);
+  }
+
+  function escHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function findSess(id) {
+    for (var i = 0; i < SESSIONS.length; i++) if (SESSIONS[i].id === id) return SESSIONS[i];
+    return SESSIONS[0];
+  }
+
+  function statusGlyphHtml(st) {
+    if (st === 'running') {
+      return '<span class="ma-st ma-st--run" title="运行中"><i></i><i></i><i></i><i></i><i></i><i></i></span>';
+    }
+    if (st === 'ready') {
+      return '<span class="ma-st ma-st--dot" title="有最新进展"><i></i></span>';
+    }
+    return '<span class="ma-st ma-st--idle" title="待执行"><i></i></span>';
+  }
+
+  function renderSessionList() {
+    var activeIds = state.lanes.slice(0, state.cols);
+    var focusedId = state.lanes[state.focusedLane];
+    listEl.innerHTML = SESSIONS.map(function (s) {
+      var laneIdx = activeIds.indexOf(s.id);
+      var laneBadge = laneIdx !== -1 ? '<span class="ma-sess-item__lane">列 ' + (laneIdx + 1) + '</span>' : '';
+      return '<button type="button" class="ma-sess-item" data-sess-id="' + s.id + '" data-focused="' + (s.id === focusedId ? 'true' : 'false') + '">' +
+        statusGlyphHtml(s.status) +
+        '<span class="ma-sess-item__title">' + escHtml(s.title) + '</span>' +
+        laneBadge +
+      '</button>';
+    }).join('');
+  }
+
+  function renderLanes() {
+    lanesEl.setAttribute('data-cols', String(state.cols));
+    var visibleIds = state.lanes.slice(0, state.cols);
+    lanesEl.innerHTML = visibleIds.map(function (sid, idx) {
+      var s = findSess(sid);
+      var ag = AGENTS[s.agent] || AGENTS.deveco;
+      var isRunning = s.status === 'running';
+      var turnsHtml = s.turns.map(function (t) {
+        if (t.role === 'user') {
+          return '<div class="ma-turn-user">' + escHtml(t.text) + '</div>';
+        }
+        var toolsHtml = '';
+        if (t.tools && t.tools.length) {
+          toolsHtml = '<div class="ma-tools">' + t.tools.map(function (tl) {
+            var inner = '<svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#' + tl.icon + '"/></svg>' +
+              '<span>' + escHtml(tl.text) + '</span>';
+            if (tl.file) {
+              inner += '<button type="button" class="ma-file-pill" data-open-code="' + escHtml(tl.file) + '"><span class="ma-ext">' + escHtml(tl.ext || 'ETS') + '</span>' + escHtml(tl.file) + '</button>';
+            }
+            if (tl.code) {
+              inner += '<span class="ma-code-pill">' + escHtml(tl.code) + '</span>';
+            }
+            if (tl.tail) {
+              inner += '<span>' + escHtml(tl.tail) + '</span>';
+            }
+            return '<div class="ma-tool-line">' + inner + '</div>';
+          }).join('') + '</div>';
+        }
+        var workHtml = (t.working && isRunning)
+          ? '<div class="ma-working"><span class="ma-working--shimmer">Working</span></div>'
+          : (t.working && !isRunning ? '<div class="ma-working">已暂停 · 可继续发送指令</div>' : '');
+        var confirmHtml = (t.needConfirm && !s.approved)
+          ? '<div class="ma-inline-confirm">' +
+              '<span>修改 <strong>build-profile.json5</strong> 前需要你的确认</span>' +
+              '<div class="ma-inline-confirm__acts">' +
+                '<button type="button" class="ma-mini-btn" data-open-code="build-profile.json5">看 Diff</button>' +
+                '<button type="button" class="ma-mini-btn ma-mini-btn--primary" data-approve-sess="' + s.id + '">批准继续</button>' +
+              '</div>' +
+            '</div>'
+          : '';
+        var metaHtml = t.meta
+          ? '<div class="ma-meta-row">' +
+              (s.diff ? '<span class="ma-diff-stat"><span class="ma-diff-stat__add">+' + s.diff.add + '</span><span class="ma-diff-stat__del">-' + s.diff.del + '</span></span>' : '') +
+              '<span>' + t.meta + '</span>' +
+            '</div>'
+          : '';
+        return '<div class="ma-turn-ai">' + t.html + toolsHtml + workHtml + confirmHtml + metaHtml + '</div>';
+      }).join('');
+
+      var sendIcon = isRunning ? 'hm-工具栏-stop' : 'hm-ic-ide-send';
+      var sendTitle = isRunning ? '停止当前 Agent' : '发送指令';
+      return '<section class="ma-lane" data-lane-idx="' + idx + '" data-sess-id="' + s.id + '" data-active="' + (idx === state.focusedLane ? 'true' : 'false') + '">' +
+        '<header class="ma-lane__head">' +
+          '<span class="ma-lane__brand"><svg viewBox="0 0 ' + (s.agent === 'deveco' ? '64 64' : '24 24') + '" aria-hidden="true"><use href="#i-' + ag.icon + '"/></svg></span>' +
+          '<span class="ma-lane__title">' + escHtml(s.title) + '</span>' +
+          '<span class="ma-lane__wt" title="Worktree 物理隔离分支">' + escHtml(s.worktree) + '</span>' +
+          '<div class="ma-lane__acts">' +
+            '<button type="button" class="ma-icon-btn" data-open-code="' + escHtml((s.diff && s.diff.file) || 'CartFooter.ets') + '" title="查看本列代码 Diff" aria-label="查看代码 Diff">' +
+              '<svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-diff"/></svg>' +
+            '</button>' +
+          '</div>' +
+        '</header>' +
+        '<div class="ma-lane__stream">' + turnsHtml + '</div>' +
+        '<div class="ma-lane__foot">' +
+          '<div class="ma-composer">' +
+            '<textarea class="ma-composer__input" rows="2" data-lane-input="' + s.id + '" placeholder="' + escHtml(ag.placeholder) + '"></textarea>' +
+            '<div class="ma-composer__bar">' +
+              '<div class="ma-composer__left">' +
+                '<button type="button" class="ma-icon-btn" data-attach-ctx="' + s.id + '" title="附加工程文件上下文" aria-label="添加上下文">' +
+                  '<svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-add"/></svg>' +
+                '</button>' +
+                '<label class="ma-agent-sel" title="切换该列使用的 Agent">' +
+                  '<svg viewBox="0 0 ' + (s.agent === 'deveco' ? '64 64' : '24 24') + '" aria-hidden="true"><use href="#i-' + ag.icon + '"/></svg>' +
+                  '<select data-lane-agent="' + s.id + '" aria-label="选择 Agent">' +
+                    '<option value="claude"' + (s.agent === 'claude' ? ' selected' : '') + '>Claude</option>' +
+                    '<option value="deveco"' + (s.agent === 'deveco' ? ' selected' : '') + '>DevEco Fusion</option>' +
+                    '<option value="codex"' + (s.agent === 'codex' ? ' selected' : '') + '>GPT-5.3-Codex</option>' +
+                  '</select>' +
+                '</label>' +
+              '</div>' +
+              '<div class="ma-composer__right">' +
+                '<button type="button" class="ma-icon-btn" title="语音输入" aria-label="语音输入">' +
+                  '<svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#hm-ic-ide-mic"/></svg>' +
+                '</button>' +
+                '<button type="button" class="ma-send-btn" data-lane-send="' + s.id + '" data-stop="' + (isRunning ? 'true' : 'false') + '" title="' + sendTitle + '" aria-label="' + sendTitle + '">' +
+                  '<svg class="de-svg-icon" aria-hidden="true"><use href="../../design-system/icons/sprite.svg#' + sendIcon + '"/></svg>' +
+                '</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</section>';
+    }).join('');
+  }
+
+  function renderCodeDrawer() {
+    codeDrawer.hidden = !state.codeOpen;
+    document.getElementById('btn-code-drawer').setAttribute('aria-pressed', state.codeOpen ? 'true' : 'false');
+    document.querySelectorAll('[data-view]').forEach(function (b) {
+      var isIde = b.getAttribute('data-view') === 'ide';
+      b.setAttribute('aria-pressed', (state.codeOpen ? isIde : !isIde) ? 'true' : 'false');
+    });
+    if (!state.codeOpen) return;
+    var names = Object.keys(CODE_FILES);
+    codeTabs.innerHTML = names.map(function (fn) {
+      return '<button type="button" class="ma-code-tab" role="tab" data-code-tab="' + fn + '" aria-selected="' + (fn === state.activeCodeFile ? 'true' : 'false') + '">' + fn + '</button>';
+    }).join('');
+    var f = CODE_FILES[state.activeCodeFile] || CODE_FILES['CartFooter.ets'];
+    codeStatus.textContent = f.status;
+    codeBody.innerHTML = f.lines.map(function (ln) {
+      var cls = 'ma-code-line' + (ln.kind === 'add' ? ' ma-code-line--add' : (ln.kind === 'del' ? ' ma-code-line--del' : ''));
+      return '<div class="' + cls + '"><span class="ma-code-ln">' + ln.ln + '</span><span>' + escHtml(ln.txt) + '</span></div>';
+    }).join('');
+  }
+
+  function openCodeFile(fn) {
+    if (CODE_FILES[fn]) state.activeCodeFile = fn;
+    state.codeOpen = true;
+    renderCodeDrawer();
+    showToast('已在 IDE 侧栏打开 ' + state.activeCodeFile);
+  }
+
+  function sendInSession(sid) {
+    var s = findSess(sid);
+    var ta = document.querySelector('[data-lane-input="' + sid + '"]');
+    var text = ta ? ta.value.trim() : '';
+    if (!text) {
+      if (s.status === 'running') {
+        s.status = 'ready';
+        showToast('已暂停「' + s.title + '」生成');
+        renderSessionList();
+        renderLanes();
+      }
+      return;
+    }
+    s.turns.push({ role: 'user', text: text });
+    s.status = 'ready';
+    var ag = AGENTS[s.agent] || AGENTS.deveco;
+    s.turns.push({
+      role: 'ai',
+      html: '<p>已收到指令，' + escHtml(ag.label) + ' 已在隔离分支 <span class="ma-code-pill">' + escHtml(s.worktree) + '</span> 内完成增量分析并同步检查 API 22 规范，可直接点击文件芯片审阅 Diff。</p>',
+      meta: '刚刚完成 · <button type="button" class="ma-file-pill" data-open-code="' + escHtml((s.diff && s.diff.file) || 'CartFooter.ets') + '"><span class="ma-ext">ETS</span>' + escHtml((s.diff && s.diff.file) || 'CartFooter.ets') + '</button>'
+    });
+    renderSessionList();
+    renderLanes();
+  }
+
+  // Events
+  listEl.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-sess-id]');
+    if (!btn) return;
+    var sid = btn.getAttribute('data-sess-id');
+    var vis = state.lanes.slice(0, state.cols);
+    var exist = vis.indexOf(sid);
+    if (exist !== -1) {
+      state.focusedLane = exist;
+    } else {
+      state.lanes[state.focusedLane] = sid;
+    }
+    renderSessionList();
+    renderLanes();
+  });
+
+  lanesEl.addEventListener('mousedown', function (e) {
+    var lane = e.target.closest('.ma-lane');
+    if (!lane) return;
+    var idx = Number(lane.getAttribute('data-lane-idx'));
+    if (idx !== state.focusedLane) {
+      state.focusedLane = idx;
+      renderSessionList();
+      document.querySelectorAll('.ma-lane').forEach(function (el, i) {
+        el.setAttribute('data-active', i === state.focusedLane ? 'true' : 'false');
+      });
+    }
+  });
+
+  lanesEl.addEventListener('click', function (e) {
+    var fileBtn = e.target.closest('[data-open-code]');
+    if (fileBtn) { openCodeFile(fileBtn.getAttribute('data-open-code')); return; }
+    var appBtn = e.target.closest('[data-approve-sess]');
+    if (appBtn) {
+      var s = findSess(appBtn.getAttribute('data-approve-sess'));
+      s.approved = true;
+      s.status = 'ready';
+      s.turns.push({
+        role: 'ai',
+        html: '<p>已获批准，已锁定 <button type="button" class="ma-file-pill" data-open-code="build-profile.json5"><span class="ma-ext ma-ext--json">JSON</span>build-profile.json5</button> API 22 配置并完成 Mate X6 热重载验证。</p>',
+        meta: '3 形态复验 3/3 Pass'
+      });
+      renderSessionList();
+      renderLanes();
+      showToast('已批准 build-profile.json5 变更并完成复验');
+      return;
+    }
+    var sendBtn = e.target.closest('[data-lane-send]');
+    if (sendBtn) { sendInSession(sendBtn.getAttribute('data-lane-send')); return; }
+    var ctxBtn = e.target.closest('[data-attach-ctx]');
+    if (ctxBtn) {
+      var ta = document.querySelector('[data-lane-input="' + ctxBtn.getAttribute('data-attach-ctx') + '"]');
+      if (ta) { ta.value = (ta.value ? ta.value + ' ' : '') + '@CartFooter.ets:31 '; ta.focus(); }
+      return;
+    }
+  });
+
+  lanesEl.addEventListener('change', function (e) {
+    var sel = e.target.closest('[data-lane-agent]');
+    if (!sel) return;
+    var s = findSess(sel.getAttribute('data-lane-agent'));
+    s.agent = sel.value;
+    renderLanes();
+    showToast('已将该列切换为 ' + AGENTS[s.agent].label);
+  });
+
+  lanesEl.addEventListener('keydown', function (e) {
+    var ta = e.target.closest('[data-lane-input]');
+    if (ta && e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      sendInSession(ta.getAttribute('data-lane-input'));
+    }
+  });
+
+  document.getElementById('btn-new-session').addEventListener('click', function () {
+    var n = SESSIONS.length + 1;
+    var agKeys = ['claude', 'deveco', 'codex'];
+    var agKey = agKeys[n % agKeys.length];
+    var ns = {
+      id: 's_new_' + n,
+      title: '新并行任务 #' + n,
+      agent: agKey,
+      status: 'ready',
+      worktree: 'wt/task-' + n,
+      diff: { add: 0, del: 0, file: 'CartFooter.ets' },
+      turns: [
+        { role: 'ai', html: '<p>已在独立 Worktree <span class="ma-code-pill">wt/task-' + n + '</span> 就绪，请输入任务或点击 <span class="ma-code-pill">+</span> 挂载当前工程文件。</p>' }
+      ]
+    };
+    SESSIONS.unshift(ns);
+    state.lanes[state.focusedLane] = ns.id;
+    renderSessionList();
+    renderLanes();
+    showToast('已新建隔离 Worktree 会话：' + ns.title);
+  });
+
+  document.getElementById('btn-toggle-rail').addEventListener('click', function () {
+    var rail = document.getElementById('ma-rail');
+    rail.hidden = !rail.hidden;
+  });
+
+  document.querySelectorAll('[data-cols]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.cols = Number(b.getAttribute('data-cols'));
+      if (state.focusedLane >= state.cols) state.focusedLane = state.cols - 1;
+      document.querySelectorAll('[data-cols]').forEach(function (x) {
+        x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+      });
+      renderSessionList();
+      renderLanes();
+    });
+  });
+
+  document.querySelectorAll('[data-view]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.codeOpen = b.getAttribute('data-view') === 'ide';
+      renderCodeDrawer();
+    });
+  });
+
+  document.getElementById('btn-code-drawer').addEventListener('click', function () {
+    state.codeOpen = !state.codeOpen;
+    renderCodeDrawer();
+  });
+  document.getElementById('btn-close-code').addEventListener('click', function () {
+    state.codeOpen = false;
+    renderCodeDrawer();
+  });
+  codeTabs.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-code-tab]');
+    if (!t) return;
+    state.activeCodeFile = t.getAttribute('data-code-tab');
+    renderCodeDrawer();
+  });
+  document.getElementById('btn-accept-file').addEventListener('click', function () {
+    showToast('已采纳 ' + state.activeCodeFile + ' 变更至主工作区');
+  });
+
+  document.getElementById('btn-build').addEventListener('click', function () { showToast('Hvigor 增量构建通过 · 1.1s'); });
+  document.getElementById('btn-run').addEventListener('click', function () { showToast('已热重载至 Mate X6 (API 22)'); });
+  document.getElementById('btn-repo-pill').addEventListener('click', function () { showToast('当前工程：Healthy_life · 3 个 Worktree 并行隔离中'); });
+
+  var btnTheme = document.getElementById('btn-theme');
+  var themeLabel = document.getElementById('theme-label');
+  function applyTheme(t) {
+    root.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+    themeLabel.textContent = t === 'light' ? '深色' : '浅色';
+  }
+  btnTheme.addEventListener('click', function () {
+    applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+
+  var btnCustom = document.getElementById('btn-customizations');
+  btnCustom.addEventListener('click', function () {
+    var open = customPanel.hidden;
+    customPanel.hidden = !open;
+    btnCustom.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.getElementById('btn-close-custom').addEventListener('click', function () {
+    customPanel.hidden = true;
+    btnCustom.setAttribute('aria-expanded', 'false');
+  });
+
+  // URL params support (?theme=light|dark&cols=2|3&code=1)
+  try {
+    var qs = new URLSearchParams(window.location.search);
+    if (qs.get('theme') === 'light') applyTheme('light');
+    if (qs.get('cols') === '2') {
+      state.cols = 2;
+      document.querySelectorAll('[data-cols]').forEach(function (x) {
+        x.setAttribute('aria-pressed', x.getAttribute('data-cols') === '2' ? 'true' : 'false');
+      });
+    }
+    if (qs.get('code') === '1') state.codeOpen = true;
+  } catch (e) {}
+
+  renderSessionList();
+  renderLanes();
+  renderCodeDrawer();
+})();
+</script>
+</body>
+</html>
