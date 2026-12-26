@@ -15507,6 +15507,141 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
 #ide-root .nx-inline-panel .nx-terrain-page-ui__footer { height: 58px; }
 /* === /NX_INLINE_3D_FLOW_CSS === */
 
+/* === NX_V26_MULTI_FEATURE_CSS === */
+/* 1. Session Project row: Open in IDE Window button */
+.nx-proj__ide {
+  width: 22px; height: 22px; padding: 0; display: inline-flex; align-items: center;
+  justify-content: center; border: 0; border-radius: 6px; background: transparent;
+  color: var(--text-tertiary); flex: none; cursor: pointer; opacity: 0.72;
+  transition: opacity 120ms ease, background 120ms ease, color 120ms ease;
+}
+.nx-proj__row:hover .nx-proj__ide,
+.nx-proj__ide:focus-visible,
+.nx-proj__ide[data-current="true"] { opacity: 1; }
+.nx-proj__ide[data-current="true"] { color: var(--color-info); }
+.nx-proj__ide:hover { background: var(--surface-hover); color: var(--text-primary); }
+.nx-proj__ide svg { width: 13px; height: 13px; display: block; }
+
+/* 2. Agent Onboarding (Full-screen + In-composer no-token banner) */
+.nx-side-badge-ok {
+  margin-left: auto; padding: 1px 6px; border-radius: 999px;
+  background: color-mix(in srgb, var(--color-success, #16a34a) 14%, transparent);
+  color: var(--color-success, #16a34a); font-size: 10px; font-weight: 600; line-height: 1.4;
+}
+.nx-notoken-banner {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  padding: 8px 12px; margin-bottom: 8px; border-radius: 10px;
+  border: 1px solid color-mix(in srgb, #d97706 42%, transparent);
+  background: color-mix(in srgb, #d97706 10%, var(--nx-s3, var(--surface-card)));
+  color: var(--text-primary); font-size: 12px; line-height: 1.4;
+}
+.nx-notoken-banner[hidden] { display: none !important; }
+.nx-notoken-banner__left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1 1 200px; }
+.nx-notoken-banner__dot { width: 7px; height: 7px; border-radius: 50%; flex: none; background: #d97706; }
+.nx-notoken-banner__acts { display: flex; align-items: center; gap: 6px; flex: none; }
+.nx-notoken-banner__btn {
+  height: 24px; padding: 0 10px; border-radius: 7px;
+  border: 1px solid var(--nx-line, var(--line)); background: var(--surface-window, var(--surface-card));
+  color: var(--text-primary); font-family: var(--font-ui); font-size: 11.5px; font-weight: 500;
+  cursor: pointer; white-space: nowrap;
+}
+.nx-notoken-banner__btn:hover { background: var(--surface-hover); }
+.nx-notoken-banner__btn--primary {
+  border-color: var(--color-info); background: var(--color-info); color: #fff;
+}
+.nx-notoken-banner__btn--primary:hover { filter: brightness(1.08); background: var(--color-info); }
+.nx-send-round[data-notoken="true"] {
+  opacity: 0.52;
+  background: color-mix(in srgb, #d97706 32%, var(--surface-field)) !important;
+  color: var(--text-secondary) !important;
+}
+
+.nx-agent-onb {
+  position: fixed; inset: 0; z-index: 260;
+  display: flex; align-items: center; justify-content: center; padding: 24px;
+  background: color-mix(in srgb, var(--nx-s0, var(--surface-window)) 92%, transparent);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+}
+.nx-agent-onb[hidden] { display: none !important; }
+.nx-agent-onb__card {
+  width: min(760px, 100%); max-height: calc(100vh - 48px); overflow-y: auto;
+  display: flex; flex-direction: column; gap: 18px;
+  padding: 28px 30px 24px; border-radius: 18px;
+  border: 1px solid var(--nx-line, var(--line));
+  background: var(--nx-island-solid, var(--surface-window));
+  box-shadow: 0 24px 64px color-mix(in srgb, #000 18%, transparent);
+}
+.nx-agent-onb__kicker {
+  display: inline-flex; align-items: center; align-self: flex-start;
+  padding: 3px 10px; border-radius: 999px;
+  background: color-mix(in srgb, #d97706 14%, transparent);
+  color: #b45309; font-size: 11px; font-weight: 600;
+}
+#ide-root[data-theme="dark"] .nx-agent-onb__kicker { color: #fbbf24; }
+.nx-agent-onb__title { margin: 6px 0 0; font-size: 20px; font-weight: 700; color: var(--text-primary); }
+.nx-agent-onb__desc { margin: 6px 0 0; font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
+.nx-agent-onb__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.nx-agent-src {
+  display: flex; flex-direction: column; gap: 6px; padding: 13px 14px; border-radius: 12px;
+  border: 1px solid var(--nx-line, var(--line)); background: var(--nx-s3, var(--surface-field));
+  cursor: pointer; transition: border-color 140ms ease, background 140ms ease;
+}
+.nx-agent-src:hover { border-color: color-mix(in srgb, var(--color-info) 45%, var(--nx-line, var(--line))); }
+.nx-agent-src[data-checked="true"] {
+  border-color: var(--color-info);
+  background: color-mix(in srgb, var(--color-info) 8%, var(--nx-s3, var(--surface-field)));
+}
+.nx-agent-src__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.nx-agent-src__name { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 600; color: var(--text-primary); }
+.nx-agent-src__tag {
+  padding: 1px 6px; border-radius: 999px; font-size: 10px; font-weight: 600;
+  background: color-mix(in srgb, var(--color-success, #16a34a) 14%, transparent);
+  color: var(--color-success, #16a34a);
+}
+.nx-agent-src__chk {
+  width: 16px; height: 16px; border-radius: 5px; flex: none;
+  border: 1.5px solid var(--text-tertiary); display: inline-flex; align-items: center; justify-content: center;
+  font-size: 11px; color: transparent;
+}
+.nx-agent-src[data-checked="true"] .nx-agent-src__chk {
+  border-color: var(--color-info); background: var(--color-info); color: #fff;
+}
+.nx-agent-src__path { font-family: var(--font-mono); font-size: 11px; color: var(--text-tertiary); }
+.nx-agent-src__meta { font-size: 12px; color: var(--text-secondary); line-height: 1.45; }
+.nx-agent-onb__custom {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+  padding: 12px 14px; border-radius: 12px;
+  border: 1px solid var(--nx-line, var(--line)); background: var(--nx-s3, var(--surface-field));
+}
+.nx-agent-onb__custom[hidden] { display: none !important; }
+.nx-agent-onb__field { display: flex; flex-direction: column; gap: 4px; }
+.nx-agent-onb__field label { font-size: 11px; color: var(--text-tertiary); }
+.nx-agent-onb__field input {
+  height: 30px; padding: 0 9px; border-radius: 8px;
+  border: 1px solid var(--nx-line, var(--line)); background: var(--surface-window);
+  color: var(--text-primary); font-family: var(--font-mono); font-size: 11.5px; outline: none;
+}
+.nx-agent-onb__field input:focus { border-color: var(--color-info); }
+.nx-agent-onb__foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding-top: 10px; border-top: 1px solid var(--nx-line, var(--line));
+}
+.nx-agent-onb__hint { font-size: 11.5px; color: var(--text-tertiary); }
+.nx-agent-onb__btns { display: flex; align-items: center; gap: 8px; }
+.nx-agent-onb__btn {
+  height: 34px; padding: 0 15px; border-radius: 9px;
+  border: 1px solid var(--nx-line, var(--line)); background: var(--nx-s3, var(--surface-field));
+  color: var(--text-primary); font-family: var(--font-ui); font-size: 13px; font-weight: 500;
+  cursor: pointer; white-space: nowrap;
+}
+.nx-agent-onb__btn:hover { background: var(--surface-hover); }
+.nx-agent-onb__btn--primary {
+  border-color: var(--color-info); background: var(--color-info); color: #fff; font-weight: 600;
+}
+.nx-agent-onb__btn--primary:hover { filter: brightness(1.08); background: var(--color-info); }
+/* === /NX_V26_MULTI_FEATURE_CSS === */
+
+
 #ide-root .nx-terrain-scene {
   position: relative;
   flex: 1;
@@ -16760,6 +16895,71 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
   </defs>
 </svg>
 <div class="nx-viewport" id="ide-root" data-system="harmony" data-theme="light" data-visual-dir="task-island">
+<!-- 全屏 AI Agent 与本地模型首次配置引导页（无免费模型额度） -->
+<div class="nx-agent-onb" id="nx-agent-onboarding" role="dialog" aria-modal="true" aria-labelledby="nx-agent-onb-title" hidden>
+  <div class="nx-agent-onb__card">
+    <div>
+      <span class="nx-agent-onb__kicker">无内置免费模型额度 · 已扫描本机配置</span>
+      <h2 class="nx-agent-onb__title" id="nx-agent-onb-title">欢迎使用 DevEco Code · 一键接入本机 AI Agent 与模型</h2>
+      <p class="nx-agent-onb__desc">当前账号暂无免费模型 Token。已自动识别本机开发工具中的模型、MCP 与 Rules 配置，勾选即可在 DevEco Code 中一键完成接入。</p>
+    </div>
+    <div class="nx-agent-onb__grid" id="nx-agent-src-grid">
+      <div class="nx-agent-src" role="checkbox" aria-checked="true" tabindex="0" data-nx-agent-src="claude" data-checked="true">
+        <div class="nx-agent-src__top">
+          <span class="nx-agent-src__name">Claude Code <span class="nx-agent-src__tag">已检出</span></span>
+          <span class="nx-agent-src__chk" aria-hidden="true">✓</span>
+        </div>
+        <div class="nx-agent-src__path">~/.claude/settings.json</div>
+        <div class="nx-agent-src__meta">识别到 Claude Sonnet 4 / Opus 4 · 3 个 MCP 服务 · 5 条工程 Rules</div>
+      </div>
+      <div class="nx-agent-src" role="checkbox" aria-checked="true" tabindex="0" data-nx-agent-src="codex" data-checked="true">
+        <div class="nx-agent-src__top">
+          <span class="nx-agent-src__name">Codex CLI <span class="nx-agent-src__tag">已检出</span></span>
+          <span class="nx-agent-src__chk" aria-hidden="true">✓</span>
+        </div>
+        <div class="nx-agent-src__path">~/.codex/config.toml</div>
+        <div class="nx-agent-src__meta">识别到 GPT-5.3-Codex · 2 个 Skills · 复用现有 OAuth 凭证</div>
+      </div>
+      <div class="nx-agent-src" role="checkbox" aria-checked="false" tabindex="0" data-nx-agent-src="ollama" data-checked="false">
+        <div class="nx-agent-src__top">
+          <span class="nx-agent-src__name">本地 Ollama / 私有网关 <span class="nx-agent-src__tag">离线可用</span></span>
+          <span class="nx-agent-src__chk" aria-hidden="true">✓</span>
+        </div>
+        <div class="nx-agent-src__path">http://127.0.0.1:11434</div>
+        <div class="nx-agent-src__meta">识别到 Qwen3-Coder 32B · 本地推理，不消耗云端 Token</div>
+      </div>
+      <div class="nx-agent-src" role="checkbox" aria-checked="false" tabindex="0" data-nx-agent-src="custom" data-checked="false">
+        <div class="nx-agent-src__top">
+          <span class="nx-agent-src__name">自定义 API Key</span>
+          <span class="nx-agent-src__chk" aria-hidden="true">✓</span>
+        </div>
+        <div class="nx-agent-src__path">OpenAI / Anthropic 兼容接口</div>
+        <div class="nx-agent-src__meta">手动填入自有中转网关、企业端点或个人 API Key</div>
+      </div>
+    </div>
+    <div class="nx-agent-onb__custom" id="nx-agent-custom-form" hidden>
+      <div class="nx-agent-onb__field">
+        <label for="nx-custom-url">Base URL</label>
+        <input id="nx-custom-url" type="text" value="https://api.openai.com/v1" placeholder="https://.../v1">
+      </div>
+      <div class="nx-agent-onb__field">
+        <label for="nx-custom-key">API Key</label>
+        <input id="nx-custom-key" type="password" placeholder="sk-...">
+      </div>
+      <div class="nx-agent-onb__field">
+        <label for="nx-custom-model">Model ID</label>
+        <input id="nx-custom-model" type="text" value="gpt-4.1" placeholder="claude-sonnet-4">
+      </div>
+    </div>
+    <div class="nx-agent-onb__foot">
+      <span class="nx-agent-onb__hint" id="nx-agent-onb-hint">已勾选 2 项本机配置 · 仅读取本地凭证路径，不上传私钥</span>
+      <div class="nx-agent-onb__btns">
+        <button type="button" class="nx-agent-onb__btn" id="btn-nx-agent-skip">暂不配置，先进入工作台</button>
+        <button type="button" class="nx-agent-onb__btn nx-agent-onb__btn--primary" id="btn-nx-agent-apply">一键配置并进入 DevEco Code</button>
+      </div>
+    </div>
+  </div>
+</div>
   <div class="nx-terrain-layer" id="nx-terrain-layer" hidden>
     <section class="nx-terrain-dialog" id="nx-terrain-dialog" role="dialog" aria-modal="true" aria-labelledby="nx-terrain-title" aria-describedby="nx-terrain-subtitle" tabindex="-1">
       <div class="nx-terrain-head">
@@ -17051,6 +17251,11 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
           <span>Spec 与 Harness</span>
           <span class="nx-side-badge-warn" id="side-harness-badge">1</span>
         </button>
+        <button type="button" class="nx-side-entry" id="btn-side-agent-setup" title="配置本机 AI Agent 与本地模型">
+          <svg class="de-svg-icon de-svg-icon--s" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="width:14px;height:14px"><path d="M6.5 3.5h3M8 3.5v2M3.5 8.5A3 3 0 0 1 6.5 5.5h3a3 3 0 0 1 3 3v2.5a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2V8.5Z" stroke="currentColor" stroke-width="1.25"/><circle cx="6.2" cy="9" r="0.9" fill="currentColor"/><circle cx="9.8" cy="9" r="0.9" fill="currentColor"/></svg>
+          <span>Agent 接入</span>
+          <span class="nx-side-badge-ok" id="side-agent-badge">已接入</span>
+        </button>
       </div>
 
       <div class="de-segmented de-segmented--full nx-side-filter" role="group" aria-label="会话状态筛选">
@@ -17091,7 +17296,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
           <div class="nx-proj__row">
                 <button type="button" class="nx-proj__chev" data-group-toggle="proj-healthy-list" aria-expanded="true" aria-label="折叠 Healthy_life"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="M3 4.5l3 3 3-3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                 <button type="button" class="nx-proj__name" data-open-project="healthy"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-工具栏-ic-ide-folder"/></svg><span>Healthy_life</span></button>
-                <button type="button" class="nx-proj__add" data-new-in-project="healthy" title="在该项目下新建对话" aria-label="在 Healthy_life 新建对话"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-add"/></svg></button>
+                <button type="button" class="nx-proj__ide" data-open-project-ide="healthy" data-current="true" title="在 IDE 窗口中打开 Healthy_life 工程" aria-label="在 IDE 窗口中打开 Healthy_life"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="1.6" stroke="currentColor" stroke-width="1.25"/><path d="M2 6h12" stroke="currentColor" stroke-width="1.2"/><path d="M7.5 8.5h3v3m0-3-3.2 3.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="nx-proj__add" data-new-in-project="healthy" title="在该项目下新建对话" aria-label="在 Healthy_life 新建对话"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-add"/></svg></button>
               </div>
           <div class="nx-proj__list" id="proj-healthy-list">
                   <button type="button" class="nx-sess-row" data-session="s_create" data-project="healthy" data-status="done" data-starred="false" title="无需预先创建工程，直接用对话创建工程"><span class="nx-done-check" title="已完成"><svg viewBox="0 0 12 12" width="11" height="11" fill="none"><circle cx="6" cy="6" r="4.8" stroke="currentColor" stroke-width="1.2"/><path d="M4 6.1l1.4 1.4 2.7-2.8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nx-ag-mini-icon nx-ag-mini-icon--glm" data-model-tip="glm-5.1" title="GLM 5.1"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><use href="#ag-logo-glm"/></svg></span><span class="nx-sess-row__title">对话创建工程</span><span class="nx-sess-model">glm-5.1</span><span class="nx-sess-row__time">3m</span><span class="nx-sess-actions"><span class="nx-sess-act" role="button" tabindex="0" data-sess-act="star" aria-pressed="false" title="置顶到顶部"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-pin"/></svg></span><span class="nx-sess-act" role="button" tabindex="0" data-sess-act="archive" title="归档"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-delete"/></svg></span></span></button>
@@ -17107,7 +17312,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
           <div class="nx-proj__row">
                 <button type="button" class="nx-proj__chev" data-group-toggle="proj-pay-list" aria-expanded="false" aria-label="展开 HarmonyPay_Kit"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="M3 4.5l3 3 3-3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                 <button type="button" class="nx-proj__name" data-open-project="pay"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-工具栏-ic-ide-folder"/></svg><span>HarmonyPay_Kit</span></button>
-                <button type="button" class="nx-proj__add" data-new-in-project="pay" title="在该项目下新建对话" aria-label="在 HarmonyPay_Kit 新建对话"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-add"/></svg></button>
+                <button type="button" class="nx-proj__ide" data-open-project-ide="pay" data-current="false" title="在 IDE 窗口中打开 HarmonyPay_Kit 工程" aria-label="在 IDE 窗口中打开 HarmonyPay_Kit"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="1.6" stroke="currentColor" stroke-width="1.25"/><path d="M2 6h12" stroke="currentColor" stroke-width="1.2"/><path d="M7.5 8.5h3v3m0-3-3.2 3.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="nx-proj__add" data-new-in-project="pay" title="在该项目下新建对话" aria-label="在 HarmonyPay_Kit 新建对话"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-add"/></svg></button>
               </div>
           <div class="nx-proj__list" id="proj-pay-list" hidden>
                   <button type="button" class="nx-sess-row" data-session="s5" data-project="pay" data-status="done" data-starred="false"><span class="nx-done-check"><svg viewBox="0 0 12 12" width="11" height="11" fill="none"><circle cx="6" cy="6" r="4.8" stroke="currentColor" stroke-width="1.2"/><path d="M4 6.1l1.4 1.4 2.7-2.8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nx-ag-mini-icon nx-ag-mini-icon--glm" data-model-tip="glm-5.1" title="GLM 5.1"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><use href="#ag-logo-glm"/></svg></span><span class="nx-sess-row__title">门禁 CLI 与签名发布</span><span class="nx-sess-model">glm-5.1</span><span class="nx-sess-row__time">4d</span></button>
@@ -17118,7 +17323,7 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
           <div class="nx-proj__row">
                 <button type="button" class="nx-proj__chev" data-group-toggle="proj-wear-list" aria-expanded="false" aria-label="展开 SmartHome_Wearable"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="M3 4.5l3 3 3-3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                 <button type="button" class="nx-proj__name" data-open-project="wear"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-工具栏-ic-ide-folder"/></svg><span>SmartHome_Wearable</span></button>
-                <button type="button" class="nx-proj__add" data-new-in-project="wear" title="在该项目下新建对话" aria-label="在 SmartHome_Wearable 新建对话"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-add"/></svg></button>
+                <button type="button" class="nx-proj__ide" data-open-project-ide="wear" data-current="false" title="在 IDE 窗口中打开 SmartHome_Wearable 工程" aria-label="在 IDE 窗口中打开 SmartHome_Wearable"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="1.6" stroke="currentColor" stroke-width="1.25"/><path d="M2 6h12" stroke="currentColor" stroke-width="1.2"/><path d="M7.5 8.5h3v3m0-3-3.2 3.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="nx-proj__add" data-new-in-project="wear" title="在该项目下新建对话" aria-label="在 SmartHome_Wearable 新建对话"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="#hm-ic-ide-add"/></svg></button>
               </div>
           <div class="nx-proj__list" id="proj-wear-list" hidden>
                   <button type="button" class="nx-sess-row" data-session="s7" data-project="wear" data-status="done" data-starred="false"><span class="nx-done-check"><svg viewBox="0 0 12 12" width="11" height="11" fill="none"><circle cx="6" cy="6" r="4.8" stroke="currentColor" stroke-width="1.2"/><path d="M4 6.1l1.4 1.4 2.7-2.8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nx-ag-mini-icon nx-ag-mini-icon--ds" data-model-tip="ds-v4" title="DeepSeek V4"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><use href="#ag-logo-ds"/></svg></span><span class="nx-sess-row__title">Canvas 低端机卡顿修复</span><span class="nx-sess-model">ds-v4</span><span class="nx-sess-row__time">1d</span></button>
@@ -17621,6 +17826,13 @@ body.nx-is-resizing, body.nx-is-resizing * { cursor: col-resize !important; user
                   <span class="nx-hm-reflect-arc"></span>
                   <span class="nx-hm-shimmer"></span>
                 </div>
+              </div>
+            </div>
+            <div class="nx-notoken-banner" id="nx-notoken-code" role="alert" hidden>
+              <div class="nx-notoken-banner__left"><span class="nx-notoken-banner__dot" aria-hidden="true"></span><span><strong>当前无可用免费 Token</strong> · 已检测到本机 Claude Code / Codex CLI 等 2 项配置，可一键接入继续对话</span></div>
+              <div class="nx-notoken-banner__acts">
+                <button type="button" class="nx-notoken-banner__btn nx-notoken-banner__btn--primary" data-nx-notoken-import>一键导入本机配置</button>
+                <button type="button" class="nx-notoken-banner__btn" data-nx-notoken-open>打开全屏配置页</button>
               </div>
             </div>
             <div class="de-composer__ctx" id="ctx-bar">
@@ -18921,6 +19133,13 @@ cindy@deveco Healthy_life % </pre>
         <div class="nx-ide-full__ai-feed" id="ide-ai-feed"></div>
         <div class="nx-ide-full__ai-foot nx-composer-wrap">
           <div class="de-composer nx-ide-composer"><div class="nx-hm-bg" aria-hidden="true"><div class="nx-hm-scene"><div class="nx-hm-upper"><span class="nx-hm-waves"></span><span class="nx-hm-pulse"></span><span class="nx-hm-pulse nx-hm-pulse--2"></span><span class="nx-hm-arc"></span><span class="nx-hm-sheen"></span></div><span class="nx-hm-seam"><span class="nx-hm-seam-glint"></span></span><div class="nx-hm-lower"><span class="nx-hm-reflect-waves"></span><span class="nx-hm-reflect-arc"></span><span class="nx-hm-shimmer"></span></div></div></div>
+            <div class="nx-notoken-banner" id="nx-notoken-ide" role="alert" hidden>
+              <div class="nx-notoken-banner__left"><span class="nx-notoken-banner__dot" aria-hidden="true"></span><span><strong>当前无可用免费 Token</strong> · 已检测到本机 Claude Code / Codex CLI 等 2 项配置，可一键接入继续对话</span></div>
+              <div class="nx-notoken-banner__acts">
+                <button type="button" class="nx-notoken-banner__btn nx-notoken-banner__btn--primary" data-nx-notoken-import>一键导入本机配置</button>
+                <button type="button" class="nx-notoken-banner__btn" data-nx-notoken-open>打开全屏配置页</button>
+              </div>
+            </div>
             <div class="de-composer__ctx">
               <button type="button" class="nx-ctx-trigger" id="btn-ide-ctx-trigger" title="插入当前文件或工程上下文">@ Add Contexts</button>
               <span class="de-context-pill" id="ide-ctx-file">@CartFooter.ets</span>
@@ -27237,5 +27456,166 @@ cindy@deveco Healthy_life % </pre>
 
 })();
 </script>
+
+<script>
+(function(){
+  var PROJ_META = {
+    healthy: { name: 'Healthy_life', branch: 'feat/cart-checkout' },
+    pay:     { name: 'HarmonyPay_Kit', branch: 'feat/agc-sign' },
+    wear:    { name: 'SmartHome_Wearable', branch: 'main' }
+  };
+  var activeIdeProjId = 'healthy';
+  var agentMode = 'configured'; // configured | notoken | onboarding
+  var agentSrc = { claude: true, codex: true, ollama: false, custom: false };
+
+  function notify(msg) {
+    var wrap = document.getElementById('toast-wrap');
+    var el = document.getElementById('toast-msg');
+    if (wrap && el) {
+      el.textContent = msg;
+      wrap.hidden = false;
+      clearTimeout(window.__nxV26Toast);
+      window.__nxV26Toast = setTimeout(function(){ wrap.hidden = true; }, 2800);
+    }
+  }
+
+  function updateIdeProjectBtns() {
+    document.querySelectorAll('[data-open-project-ide]').forEach(function(b){
+      var id = b.getAttribute('data-open-project-ide');
+      var cur = (id === activeIdeProjId);
+      var nm = (PROJ_META[id] && PROJ_META[id].name) || id;
+      b.setAttribute('data-current', cur ? 'true' : 'false');
+      b.setAttribute('title', cur ? ('切到当前 IDE 工程窗口：' + nm) : ('在新 IDE 窗口打开 ' + nm + ' 工程'));
+    });
+  }
+
+  document.addEventListener('click', function(e){
+    var ideBtn = e.target.closest('[data-open-project-ide]');
+    if (ideBtn) {
+      e.stopPropagation();
+      var id = ideBtn.getAttribute('data-open-project-ide');
+      var meta = PROJ_META[id] || { name: id, branch: 'main' };
+      var isSame = (id === activeIdeProjId);
+      activeIdeProjId = id;
+      var pill = document.querySelector('.nx-ide-full__proj-pill');
+      if (pill) pill.innerHTML = meta.name + ' <small>' + meta.branch + '</small>';
+      updateIdeProjectBtns();
+      if (typeof window.setAppMode === 'function') window.setAppMode('ide');
+      notify(isSame ? ('已切到当前 IDE 工程窗口：' + meta.name) : ('已在新 IDE 窗口打开工程：' + meta.name + '（独立工程窗口）'));
+      return;
+    }
+    var srcCard = e.target.closest('[data-nx-agent-src]');
+    if (srcCard) {
+      var k = srcCard.getAttribute('data-nx-agent-src');
+      agentSrc[k] = !agentSrc[k];
+      syncAgentUi();
+      return;
+    }
+    if (e.target.closest('#btn-side-agent-setup') || e.target.closest('[data-nx-notoken-open]')) {
+      agentMode = 'onboarding';
+      syncAgentUi();
+      return;
+    }
+    if (e.target.closest('#btn-nx-agent-skip')) {
+      agentMode = 'notoken';
+      syncAgentUi();
+      notify('已进入工作台，可在输入框上方随时一键接入本机模型');
+      return;
+    }
+    if (e.target.closest('#btn-nx-agent-apply') || e.target.closest('[data-nx-notoken-import]')) {
+      applyNxAgent();
+      return;
+    }
+  });
+
+  function configuredModelLabel() {
+    if (agentSrc.claude) return 'Claude Sonnet 4 · 本机';
+    if (agentSrc.codex) return 'GPT-5.3-Codex · 本机';
+    if (agentSrc.ollama) return 'Qwen3-Coder 32B · 本地';
+    if (agentSrc.custom) {
+      var inp = document.getElementById('nx-custom-model');
+      return (inp && inp.value.trim() ? inp.value.trim() : 'Custom API') + ' · 自有';
+    }
+    return 'Claude Sonnet 4 · 本机';
+  }
+
+  function ensureOption(sel, label) {
+    if (!sel) return;
+    var found = false;
+    for (var i = 0; i < sel.options.length; i++) {
+      if (sel.options[i].text === label) { sel.selectedIndex = i; found = true; break; }
+    }
+    if (!found) {
+      var opt = document.createElement('option');
+      opt.text = label; opt.value = label;
+      sel.insertBefore(opt, sel.firstChild);
+      sel.selectedIndex = 0;
+    }
+  }
+
+  function syncAgentUi() {
+    var onb = document.getElementById('nx-agent-onboarding');
+    var bCode = document.getElementById('nx-notoken-code');
+    var bIde = document.getElementById('nx-notoken-ide');
+    var badge = document.getElementById('side-agent-badge');
+    var sCode = document.getElementById('btn-send');
+    var sIde = document.getElementById('btn-ide-ai-send');
+    if (onb) onb.hidden = (agentMode !== 'onboarding');
+    if (bCode) bCode.hidden = (agentMode !== 'notoken');
+    if (bIde) bIde.hidden = (agentMode !== 'notoken');
+    if (badge) {
+      if (agentMode === 'configured') {
+        badge.textContent = '已接入';
+        badge.className = 'nx-side-badge-ok';
+      } else {
+        badge.textContent = '待配置';
+        badge.className = 'nx-side-badge-warn';
+      }
+    }
+    [sCode, sIde].forEach(function(btn){
+      if (!btn) return;
+      btn.setAttribute('data-notoken', agentMode === 'notoken' ? 'true' : 'false');
+    });
+    if (agentMode === 'notoken') {
+      ensureOption(document.getElementById('sel-model'), '未配置模型');
+      ensureOption(document.getElementById('sel-ide-model'), '未配置模型');
+    }
+    var cnt = 0;
+    document.querySelectorAll('[data-nx-agent-src]').forEach(function(card){
+      var k = card.getAttribute('data-nx-agent-src');
+      var chk = !!agentSrc[k];
+      if (chk) cnt++;
+      card.setAttribute('data-checked', chk ? 'true' : 'false');
+      card.setAttribute('aria-checked', chk ? 'true' : 'false');
+    });
+    var cf = document.getElementById('nx-agent-custom-form');
+    if (cf) cf.hidden = !agentSrc.custom;
+    var hint = document.getElementById('nx-agent-onb-hint');
+    if (hint) hint.textContent = cnt ? ('已勾选 ' + cnt + ' 项本机配置 · 仅读取本地凭证路径，不上传私钥') : '请至少勾选 1 项配置源，或选择暂不配置';
+  }
+
+  function applyNxAgent() {
+    var any = Object.keys(agentSrc).some(function(k){ return !!agentSrc[k]; });
+    if (!any) { agentSrc.claude = true; agentSrc.codex = true; }
+    var lbl = configuredModelLabel();
+    agentMode = 'configured';
+    ensureOption(document.getElementById('sel-model'), lbl);
+    ensureOption(document.getElementById('sel-ide-model'), lbl);
+    syncAgentUi();
+    notify('已一键完成本机 AI Agent 配置，当前模型：' + lbl);
+  }
+
+  try {
+    var qs = new URLSearchParams(window.location.search);
+    if (qs.get('setup') === 'onboarding') { agentMode = 'onboarding'; }
+    else if (qs.get('setup') === 'notoken') { agentMode = 'notoken'; }
+    var qMode = qs.get('mode');
+    if (qMode === 'ide' && typeof window.setAppMode === 'function') window.setAppMode('ide');
+  } catch (e) {}
+  updateIdeProjectBtns();
+  syncAgentUi();
+})();
+</script>
+
 </body>
 </html>
