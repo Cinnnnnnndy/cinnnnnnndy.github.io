@@ -3593,6 +3593,41 @@ export function BrandLiquidMark() {
             </div>
           </div>
         </article>
+
+        <!-- VS Code Latest AI Kernel & Multi-Frame Control Card -->
+        <article class="point-card" id="comp-vscode-kernel">
+          <div class="point-visual">
+            <div class="img-pair">
+              <figure class="shot-frame">
+                <img src="./assets/competitor/vscode-v151-jump-1.png" alt="VS Code v1.151 Testing 树右键 Add to Chat 跨栏入聊">
+                <figcaption class="shot-cap"><span><strong>VS Code v1.151（跨栏入聊）</strong> 左栏 Testing 树 Add to Chat → 中央报错栈 → 右栏 Chat</span><span class="zoom-hint">点击放大</span></figcaption>
+              </figure>
+              <figure class="shot-frame">
+                <img src="./assets/competitor/vscode-v151-jump-2.png" alt="VS Code v1.151 中央 Suggested Edits Multi-Diff 与右栏 Keep 验收闭环">
+                <figcaption class="shot-cap"><span><strong>VS Code v1.151（跨框验收）</strong> 中央 Multi-Diff → 右栏 Keep → 回流左栏验证</span><span class="zoom-hint">点击放大</span></figcaption>
+              </figure>
+            </div>
+            <figure class="shot-frame" style="margin-top:10px;">
+              <img src="./assets/competitor/vscode-copilot-harness.png" alt="VS Code Agent Host 多 Harness 底座切换">
+              <figcaption class="shot-cap"><span><strong>AI 内核底座热切（v1.146–v1.151）</strong> 同会话切换 Copilot SDK（默认）/ Claude / Codex / Cloud</span><span class="zoom-hint">点击放大</span></figcaption>
+            </figure>
+          </div>
+          <div class="point-analysis">
+            <div class="point-head">
+              <span class="badge blue">V08 对照 · VS Code 最新 AI 内核</span>
+              <span class="badge purple">v1.146–v1.151（2026.12）</span>
+            </div>
+            <h3 class="point-title">VS Code 最新版 AI 内核：宿主三层解耦 + 对话跨多页面/多框架反复跳转</h3>
+            <div class="a-block">
+              <div class="a-label">AI 内核三层解耦（Agent Host + AHP 1.1 + Copilot Harness）</div>
+              <p>将会话状态与工具循环从单窗 Extension Host 迁至独立 <code>Agent Host</code> 进程，经由开放协议 <code>AHP 1.1</code> 同步至 Editor 窗、Agents 窗、网页与移动端；基于 Copilot SDK 的 <strong>Copilot Harness</strong> 取代旧 Local 成为默认底座（Local 正式弃用），同会话热切 Claude/Codex 并支持 <code>Custom Agent Handoffs</code> 与 <code>run_program</code> 本地 JS 沙箱串联批处理工具，兼顾不断连与省 Token。</p>
+            </div>
+            <div class="a-block blue">
+              <div class="a-label">跨框架对话呈现 × 8.0 Demo（戴帽）呈现借鉴</div>
+              <p>从 <code>code.visualstudio.com</code> 官网四阶段交互（<code>Code → Collaborate → Orchestrate → Continue</code>）与 <code>v1.151</code> 实拍可见，对话反复穿梭于<strong>测试树、中央源码/Diff/Modal 浮层（<code>Option+Click</code>/中键）、右栏 Chat 与环绕 <code>Details</code> 面板</strong>之间。<strong>架构上</strong>支撑 8.0 无头底座解耦；<strong>后续 Demo 呈现</strong>可复用其“蓝框高亮引导 + 多框架往返跳转”方式，直观演示对话在源码、真机、HiLog 与检查卡间闭环流转。</p>
+            </div>
+          </div>
+        </article>
       </div>
 
       <div class="table-wrap">
