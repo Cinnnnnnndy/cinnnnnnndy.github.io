@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>AI 内核与 Core AI Debugger · 学习笔记</title>
+<link rel="stylesheet" href="../ai-hci-research/notes.css?v=20261228"/>
+<style>
+.zone{background:var(--line2);border-radius:12px;padding:14px 20px;margin:56px 0 24px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.zone:first-child{margin-top:0}
+.zone b{font-size:18px}
+.zone span{font-size:13px;color:var(--ink2)}
+.zone+section h2{margin-top:0}
+.sd-group{font-size:12px;font-weight:600;color:var(--ink3);padding:14px 12px 4px}
+.sd-group:first-child{padding-top:0}
+.formula{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:10px 0;font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.8;color:var(--ink)}
+.nums{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+.nums div{flex:1;min-width:160px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;box-shadow:var(--shadow)}
+.nums b{font-size:21px;display:block;line-height:1.25;color:var(--accent)}
+.nums span{font-size:12px;color:var(--ink3)}
+.md-bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:12.5px}
+.md-bar a{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:4px 10px;color:var(--ink2)}
+.md-bar a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="report-header">
+  <div class="crumb"><a href="../../index.html">启动页</a> / 学习笔记 · AI 内核 × Core AI Debugger</div>
+  <div class="eyebrow">RESEARCH NOTES · AI KERNEL (01) + CORE AI DEBUGGER (04) · 2026-12-28</div>
+  <h1>AI 内核（Agent Runtime &amp; Host）与 Core AI Debugger 学习笔记</h1>
+  <p class="lede">系统梳理 IDE「AI 内核」的三层解耦架构（VS Code 源码 &amp; v1.146–v1.151 实证）、跨框架跳转机制，以及 Apple Core AI Debugger 核心概念体系与两者在 DevEco 8.0 中的协同边界。关键论断均附五档证据强度与双路径手算复核。</p>
+  <div class="status">
+    <span class="pill p-blue">AI 内核 · 笔记 01</span>
+    <span class="pill p-pur">Core AI Debugger · 笔记 04</span>
+    <span class="pill p-green">已核实 VS Code 源码与官方实证</span>
+    <span class="pill p-warn">含 3 处前置边界待确认</span>
+  </div>
+  <div class="md-bar">
+    <a href="ai-kernel-学习笔记01-宿主解耦与IDE协同架构.md" target="_blank" rel="noopener">Markdown 原稿：AI 内核 01 ↗</a>
+    <a href="../core-ai-debugger/core-ai-debugger-学习笔记04-概念总览与AI内核协同.md" target="_blank" rel="noopener">Markdown 原稿：Core AI Debugger 04 ↗</a>
+    <a href="../core-ai-debugger/index.html" target="_blank" rel="noopener">Core AI Debugger 主报告 ↗</a>
+    <a href="../ai-experience-system-report/index.html#comp-vscode-kernel" target="_blank" rel="noopener">VS Code 最新 AI 内核对照卡 ↗</a>
+  </div>
+</header>
+
+<div class="report-layout">
+<aside aria-label="阅读导航" class="sidebar">
+  <div class="sd-title">阅读导航</div>
+  <nav class="toc">
+    <div class="sd-group">第一部分 · AI 内核（01）</div>
+    <a href="#k-summary"><span class="toc-num">00</span><span>一句话结论与基准记号</span></a>
+    <a href="#k-terms"><span class="toc-num">01</span><span>用语约定与常见误解</span></a>
+    <a href="#k-arch"><span class="toc-num">02</span><span>四层解耦与生命周期</span></a>
+    <a href="#k-harness"><span class="toc-num">03</span><span>共享 Harness 与 v1.151</span></a>
+    <a href="#k-ui"><span class="toc-num">04</span><span>跨框跳转与四维正交</span></a>
+    <a href="#k-calc"><span class="toc-num">05</span><span>成本收益与手算复核</span></a>
+    <div class="sd-group">第二部分 · Core AI Debugger（04）</div>
+    <a href="#c-summary"><span class="toc-num">06</span><span>核心结论与变换链记号</span></a>
+    <a href="#c-terms"><span class="toc-num">07</span><span>易混术语与四条误解</span></a>
+    <a href="#c-tools"><span class="toc-num">08</span><span>五件套工具与粒度边界</span></a>
+    <a href="#c-synergy"><span class="toc-num">09</span><span>与 AI 内核的三层协同</span></a>
+    <a href="#c-calc"><span class="toc-num">10</span><span>手算示例与边界缺口</span></a>
+    <div class="sd-group">收尾与溯源</div>
+    <a href="#todo"><span class="toc-num">11</span><span>待深化清单</span></a>
+    <a href="#refs"><span class="toc-num">参</span><span>一手源码与官方文档</span></a>
+  </nav>
+  <p class="sidebar-note">证据标注：<span class="ev o">✅ 原文</span><span class="ev t">📄 标题级</span><span class="ev m">🔍 多源</span><span class="ev s">⚠️ 单一来源</span><span class="ev i">🔸 推断</span></p>
+</aside>
+
+<main class="report-body">
+
+<!-- ==================== PART 1: AI KERNEL ==================== -->
+<div class="zone"><b>第一部分　AI 内核（Agent Runtime &amp; Host）</b><span>学习笔记 01 · VS Code 宿主解耦、AHP 协议与 IDE 跨框协同</span></div>
+
+<section id="k-summary">
+  <h2>00　一句话结论与基准记号</h2>
+  <div class="conclusion">
+    <span class="k">一句话结论</span>
+    IDE 中的 <b>「AI 内核」不是大模型本身，而是包裹在模型外围的「宿主进程（Agent Host）+ 状态协议（AHP）+ 执行底座（Harness）」三层运行时</b>；它把 AI 会话生命周期从单个编辑器窗口中解耦出来，从而在工程上支撑「关窗不断连、多端续接、跨测试/源码/Diff/详情多个框架反复跳转仍共享同一份执行现场」。
+  </div>
+
+  <h3>基准记号：五元组变换式</h3>
+  <div class="formula">View_t = Client_i  &lt;──AHP──&gt;  Host( Harness_k( Model_m, Context_t, Tools ) )</div>
+  <ul>
+    <li><b>Client_i</b>：前端视图客户端（Editor 窗、Agents 窗、Modal 浮层、Web、GitHub Mobile、CLI）。</li>
+    <li><b>AHP</b>：Agent Host Protocol，定义动作派发（<code>dispatchAction</code>）与状态订阅（<code>subscribe</code> / <code>snapshot</code>）。</li>
+    <li><b>Host</b>：独立常驻的后台/远端宿主进程（Agent Host），独占会话与目录持久态（<code>agent-host.db</code>）。</li>
+    <li><b>Harness_k</b>：执行底座适配器（Copilot SDK、Claude Agent SDK、Codex），管上下文拼装、工具循环、权限与沙箱。</li>
+    <li><b>Model_m</b>：实际推理的大语言模型（Claude / GPT / DeepSeek 等，支持热切换或 Router 路由）。</li>
+  </ul>
+  <p class="note">该记号直接回答“变什么、不变什么”：<b>关窗/换手机查看</b>只换 <code>Client_i</code>，<code>Host</code> 与 <code>Harness_k</code> 不变；<b>Handoff 交棒</b>切换 <code>Harness_k</code>，<code>Client_i</code> 与会话目录不变；<b>换模型/Router</b> 只换 <code>Model_m</code>，工具与权限引擎不变。</p>
+</section>
+
+<section id="k-terms">
+  <h2>01　用语约定与常见误解</h2>
+  <div class="tw">
+    <table>
+      <thead><tr><th>本篇用语</th><th>源码 / 官方原词</th><th>指什么</th><th>易混点</th></tr></thead>
+      <tbody>
+        <tr><th>AI 内核</th><td>Agent Runtime (<code>Agent Host</code> + <code>AHP</code> + <code>Harness</code>)</td><td>模型之外负责会话持久化、工具循环、权限与多端同步的运行时底座</td><td>不是大模型本身，也不等于右侧聊天 UI 面板</td></tr>
+        <tr><th>宿主进程</th><td><code>Agent Host</code> (<code>AgentService</code> / <code>AgentHostStateManager</code>)</td><td>独立于单个编辑器窗口运行的后台/远端进程，拥有会话与持久化主权</td><td>区别于绑定单窗、关窗即停的传统 <code>Extension Host</code></td></tr>
+        <tr><th>编排会话</th><td><code>Orchestrator session</code> (<code>ahp-session:/&lt;id&gt;</code>)</td><td>协议可见的会话实体，打包了会话元数据、Chat 目录与持久化状态</td><td>不要与单个 <code>Chat</code> 混淆（<code>AGENTS.md:31, 355</code>）<span class="ev o">✅ 原文</span></td></tr>
+        <tr><th>对话线程</th><td><code>Chat</code> (<code>ahp-chat:/&lt;uuid&gt;</code>)</td><td>由 URI 寻址的一条对话轮次流，受编排器与 Harness 共同驱动</td><td>一个 Session 可含默认 Chat、Peer Chat、Fork 与 Side Chat（<code>/btw</code>）</td></tr>
+        <tr><th>SDK 底层会话</th><td><code>SDK conversation</code></td><td>各模型/Agent SDK 原生维护的线程及恢复标识</td><td>通过不透明 <code>providerData</code> 映射（<code>AGENTS.md:29, 342</code>）<span class="ev o">✅ 原文</span></td></tr>
+        <tr><th>执行底座</th><td><code>Harness</code>（如 <code>Copilot Harness</code>）</td><td>围绕模型运行的引擎层：上下文、工具派发、读写盘、权限审批与断点恢复</td><td>旧 <code>Local Harness</code> 跑在编辑器内，已在 v1.146 弃用（2027-02 移除）</td></tr>
+        <tr><th>程序化工具调用</th><td><code>Programmatic Tool Calling</code> (<code>run_program</code>)</td><td>模型在受限本地 JS 沙箱写短脚本，串联依赖工具并过滤大输出</td><td>每次工具调用仍受既有权限、Hook 与沙箱约束（v1.151 Notes）</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="myth">
+    <div class="x"><b>❌ 误解 1：AI 内核 = 大模型或聊天框改版</b><br/>以为“换模型”就是换内核，或把右侧问答栏美化叫内核。</div>
+    <div class="y"><b>✅ 正确机制：内核决定运行时主权与连续性</b><br/>模型选择仅是 <code>ModelSelection</code>；<code>AgentService</code> 与 <code>IAgent</code> 才决定关窗是否断连、多端能否共享现场（<code>agent.ts:33</code> <span class="ev o">✅ 原文</span>）。</div>
+  </div>
+  <div class="myth">
+    <div class="x"><b>❌ 误解 2：发布说明写 AHP 1.1.0 就是代码当前协议号</b><br/>只看 Release Notes 而不核对源码。</div>
+    <div class="y"><b>✅ 正确机制：源码已推进至 1.2.0</b><br/>v1.148 公告 AHP 1.1.0，但 <code>microsoft/vscode</code> <code>main</code> 分支 <code>registry.ts:19,36-39</code> 中 <code>PROTOCOL_VERSION = '1.2.0'</code>，兼容基线 <code>['1.0.0', '0.9.0']</code> <span class="ev o">✅ 原文</span>。</div>
+  </div>
+</section>
+
+<section id="k-arch">
+  <h2>02　四层解耦与作用生命周期</h2>
+  <p>依据 <code>microsoft/vscode</code> <code>src/vs/platform/agentHost/AGENTS.md:116-141</code> 源码拓扑还原四层结构 <span class="ev o">✅ 原文</span>：</p>
+  <pre>第 1 层：UI / 客户端视图层（轻量化、可多开、可关闭）
+  ├─ VS Code Editor Window（源码、Diff、Testing 树、内联框）
+  ├─ VS Code Agents Window（多任务 Inbox、Changes、Details 环绕面板）
+  └─ Web / GitHub Mobile / Copilot CLI（远端或终端视图）
+        │  AHP（JSON-RPC over IPC / WebSocket / Dev Tunnel）
+        ▼
+第 2 层：编排宿主层（Agent Host 独立进程，拥有 Session 主权）
+  ├─ AgentService（node/agentService.ts）：路由 (session, chat) ↔ provider
+  ├─ AgentHostStateManager：纯 Reducer 维护不可变状态与广播包络
+  └─ 持久化真相源：agent-host.db（sessions_v2 + Peer Chat 目录）
+        │  Chats Seam（IAgent.chats：createChat / fork / sendMessage）
+        ▼
+第 3 层：Harness 适配层（IAgent，各自驱动子进程）
+  └─ CopilotAgent（默认） / ClaudeAgent / CodexAgent
+        │  工具调用 / 沙箱执行 / MCP / 模型请求
+        ▼
+第 4 层：模型与工程环境层（本地工作区 / Worktree / Apple Container / SSH / Cloud）</pre>
+
+  <h3>发生在哪里 vs 效果持续到哪里</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>机制 / 实体</th><th>发生在哪里</th><th>效果持续到哪里</th><th>依据</th></tr></thead>
+      <tbody>
+        <tr><th>Orchestrator Session</th><td><code>Agent Host</code> 写入 <code>agent-host.db</code> (<code>sessions_v2</code>)</td><td><b>跨窗口、跨重启持久化</b>，直到显式删除</td><td><code>AGENTS.md:33, 355</code> <span class="ev o">✅ 原文</span></td></tr>
+        <tr><th>分页历史视图 (<code>subscribe.view.turns</code>)</th><td><code>ProtocolServerHandler</code> 按单次订阅生成（≤ 4 MiB）</td><td><b>仅对当前订阅有效</b>，私有分页不入共享重放</td><td><code>AGENTS.md:37-40</code> <span class="ev o">✅ 原文</span></td></tr>
+        <tr><th>连接通道 (<code>x-vscode-nap:</code> 等)</th><td>针对单一客户端连接的即时订阅</td><td><b>断线即销毁</b>，重连需重新订阅</td><td><code>AGENTS.md:273</code> <span class="ev o">✅ 原文</span></td></tr>
+        <tr><th>工作区快照 (<code>&lt;workspace_info&gt;</code>)</th><td>新建会话首轮发给模型前注入（上限 2,000 字符目录名）</td><td><b>仅首轮一次</b>，派发给 Provider 后即消耗不重发</td><td><code>AGENTS.md:253</code> <span class="ev o">✅ 原文</span></td></tr>
+        <tr><th><code>run_program</code> 脚本调用</th><td>单轮模型响应内在受限本地 JS 沙箱执行</td><td><b>单轮聚合</b>，仅最终输出进上下文，权限仍逐次校验</td><td>v1.151 Notes <span class="ev o">✅ 原文</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="k-harness">
+  <h2>03　共享 Copilot Harness 与 v1.151 最新能力</h2>
+  <p>自 v1.144–v1.146 起，VS Code 用基于 Copilot SDK 的共享 <b>Copilot Harness</b> 取代绑定编辑器的旧 <code>Local Harness</code>（计划 2027-02 移除）。由于新 Harness 运行在独立进程中<b>直接写盘</b>而非走编辑器 API，团队专门重建了文件变更追踪与 <code>Keep / Undo</code> 审阅机制 <span class="ev o">✅ 原文</span>。</p>
+  <div class="nums">
+    <div><b>-14.2%</b><span>每活跃设备 Token 消耗（2026-10 线上灰度）</span></div>
+    <div><b>-9.6%</b><span>每活跃设备估算处理成本（请求数 -7.7%）</span></div>
+    <div><b>3.1% → 0.2%</b><span>DeepSWE 离线长任务挂起/崩溃率</span></div>
+    <div><b>54.8% → 61.2%</b><span>112 题（7 模型、12,845 次对照）任务完成率</span></div>
+  </div>
+  <ul>
+    <li><b>v1.151（2026-12-15）关键进展</b>：<code>GitHub Environments</code> GA（Web/Mobile 远程续接）、无客户端后台定时任务（<code>chat.automations.runInBackground</code>）、<code>Custom Agent Handoffs</code>（同会话交棒）、<code>run_program</code>（Preview）、<code>Apple container</code>（macOS 26+ 免 Docker）<span class="ev o">✅ 原文</span>。</li>
+  </ul>
+</section>
+
+<section id="k-ui">
+  <h2>04　跨页面/多框架跳转与四维正交</h2>
+  <p>官网演示（<code>Code → Collaborate → Orchestrate → Continue</code>）与 v1.151 实录中，对话以蓝框高亮引导在多个框架间往返跳转：<code>左栏 Testing 树 Add to Chat</code> → <code>右栏 Chat</code> → <code>中央 Suggested Edits Multi-Diff</code> → <code>Keep 确认</code> → <code>左栏全绿验证</code>，并支持 <code>Option+Click</code> 分栏、中键 Modal 浮层（<code>Esc</code> 返回）及 <code>Details</code> 五向停靠。</p>
+  <p><b>本质因果</b>：正是因为底层 <code>Agent Host + AHP</code> 把状态从单一窗口抽离，上层 UI 才敢让对话跨页面/跨框架跳转而不断线。四个维度实现正交解耦：<b>UI 视图（Client）</b> ⊥ <b>宿主位置（Host）</b> ⊥ <b>执行底座（Harness）</b> ⊥ <b>推理模型（Model）</b>。</p>
+</section>
+
+<section id="k-calc">
+  <h2>05　成本-收益与手算复核</h2>
+  <div class="grid2">
+    <div class="card">
+      <div class="k">手算 1 · 线上总成本降幅交叉验算</div>
+      <h4>请求数 × 单次成本 vs 报告总降幅</h4>
+      <pre>已知：请求数 -7.7%（保留率 0.923）
+      单次成本 -2.3%（保留率 0.977）
+乘积保留率 = 0.923 × 0.977 = 0.9018 → -9.8%
+官方报告值 = -9.6%（四舍五入与权重差异 ~0.2% ✓）</pre>
+      <p class="note">Token 降 14.2% 高于成本降 9.6%，说明主要压低了输入/缓存侧较便宜的上下文 Token。</p>
+    </div>
+    <div class="card">
+      <div class="k">手算 2 · DeepSWE 离线基准对照规模</div>
+      <h4>112 题 × 7 模型 vs 12,845 次运行</h4>
+      <pre>单轮对数 = 112 × 7 = 784 对
+等效重复轮次 = 12,845 ÷ 784 ≈ 16.38 轮
+报错率相对降幅 = (5.3% - 1.9%) / 5.3% ≈ 64.2%
+挂起率相对降幅 = (3.1% - 0.2%) / 3.1% ≈ 93.5% ✓</pre>
+      <p class="note">与原文“across our evaluation suites, repeated runs over multiple days”口径自洽。</p>
+    </div>
+  </div>
+  <p class="note"><b>什么时候不用重型 Host 编排</b>：纯单行补全（NES/Inline）继续走低延迟直连；简单单次文件读写无需启 <code>run_program</code> JS 沙箱；非 <code>file:</code> 虚拟工作区受限且远程 Host 不暴露本地插件安装（<code>AGENTS.md:145, 177</code>）。</p>
+</section>
+
+<!-- ==================== PART 2: CORE AI DEBUGGER ==================== -->
+<div class="zone"><b>第二部分　Core AI Debugger 与 AI 内核协同</b><span>学习笔记 04 · 接续 01–03：模型变换链、五件套与鸿蒙三层协同</span></div>
+
+<section id="c-summary">
+  <h2>06　核心结论与变换链记号</h2>
+  <div class="conclusion">
+    <span class="k">一句话结论</span>
+    <b>Core AI Debugger 不是单一窗口，而是覆盖「转换 → 特化 → 比对 → 剖析 → 评测」的五件套工具体系</b>；与 AI 内核协同的最佳分工是——<b>算子比对、能力埋点与评测门禁下沉至无头 CLI / MCP（可被任意 Agent Host 调度），图形深挖留在 Studio / Debugger，DevEco Code 作为首方调用方承担修复闭环</b>。
+  </div>
+
+  <div class="formula">Model_exec(d, u) = Specialize( Convert(M_PyTorch), device=d, compute_unit=u )
+Accuracy(o) = sim( T_o(r), T_o^ref )   ⊥   Quality(C) = Eval( D_test )
+应用能力链 C = Event_UI → Pre_ArkTS → Infer(Model_exec) → Post_ArkTS → Render</div>
+  <p class="note">推论：若 <code>Accuracy(o)</code> 全绿而 <code>Quality(C)</code> 出错，病灶在 <code>Pre/Post_ArkTS</code> 前后处理或业务数据，不在模型转换。</p>
+</section>
+
+<section id="c-terms">
+  <h2>07　易混术语与四条核心误解</h2>
+  <div class="tw">
+    <table>
+      <thead><tr><th>极易混淆词对</th><th>核心区别</th><th>在 DevEco 中的避坑规则</th></tr></thead>
+      <tbody>
+        <tr><th>应用端侧模型 vs Agent 大模型</th><td>App 自带推理模型（<code>.aimodel/.ms</code>） vs 驱动编程 Agent 的 LLM</td><td>规划 23 号“本地模型”指后者；端侧调试 CLI 建议避开 <code>deveco model</code>，改名 <code>deveco aimodel</code> <span class="ev i">🔸 推断</span></td></tr>
+        <tr><th>导出调试元数据 vs 运行时调试开关</th><td>前者嵌入源码/模块映射；后者（<code>Include Model Debug Information</code>）允许 App 运行期现场送入 Debugger</td><td>两者正交；运行开关只增特化耗时，<b>不拖慢加载与推理</b>（测特化耗时前需关闭 <span class="ev o">✅ 原文</span>）</td></tr>
+        <tr><th>模型算子调试 vs 昇腾芯片算子调试</th><td>前者查“拼成模型的哪层算子输出偏了”；后者（Ascend C）查“单个核函数内存越界/指令慢”</td><td>对象与人群完全不同，切勿混讲（<code>03</code> §14 <span class="ev m">🔍 多源</span>）</td></tr>
+        <tr><th>小艺入口 vs 小艺被调试对象</th><td>现有工作流里小艺是唤醒 DevEco 的入口；能力追踪里“小艺调应用意图”是被调试对象</td><td>同一场汇报必须显式切分（<code>HANDOFF.md:57</code>）</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="myth">
+    <div class="x"><b>❌ 误解：对标 Core AI Debugger 只需一个桌面窗</b><br/>忽略 Python API、Xcode 与 Instruments。</div>
+    <div class="y"><b>✅ 事实：五件套协同 + 粒度边界清晰</b><br/>GUI（Instruments）性能只到事件级；算子级耗时 <code>benchmark_coreai_program</code> 与计算计划对比只在 <code>coreai-torch</code> API <span class="ev o">✅ 原文</span>。</div>
+  </div>
+  <div class="myth">
+    <div class="x"><b>❌ 误解：分数最低就是根因 &amp; 二分搜索一定更快</b><br/>直觉以为列表第一项即病灶、二分必省时。</div>
+    <div class="y"><b>✅ 事实：沿计算图看上游聚集；默认全量更便宜</b><br/>低分算子可能放大上游误差；二分每批需两端重跑完整模型，仅在单层张量过大时划算 <span class="ev o">✅ 原文</span>。</div>
+  </div>
+</section>
+
+<section id="c-tools">
+  <h2>08　五件套工具链与粒度边界</h2>
+  <pre>PyTorch (nn.Module)
+  ├── torch.export ──▶ ExportedProgram ──[save_intermediates]──▶ ① 参考中间值 (.aimodelintermediates)
+  └── to_coreai()  ──▶ Core AI Program ──[DEBUG 元数据]────────▶ 写入 Python 源码行 &amp; 模块路径
+        │
+        ▼
+  .aimodel (未特化资产) ──[Mac 构建期 coreai-build 提前编译]──▶ 设备 Specialize → AIModel → AIModelCache
+        ├─ Xcode Debug Gauge：运行时监控 Specialization / Load / Inference → 一键 Open in Core AI Debugger
+        ├─ Instruments Core AI 模板：4 轨道时间线（性能只到 Inference 事件及子事件）
+        └─ Core AI Debugger GUI + coreai-torch：正确性到元素（5 指标、Table/Image/Split）、耗时到算子</pre>
+</section>
+
+<section id="c-synergy">
+  <h2>09　Core AI Debugger × AI 内核三层协同</h2>
+  <p>结合 AI 内核（<code>Client ↔ AHP/MCP ↔ Agent Host</code>）与 <code>_findings-devecocode.md</code>，将鸿蒙端侧调试划分为三层正交职责，避免“能力锁死在单一插件”或“维护两套实现漂移”：</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th>协同层</th><th>能力本体（算 / 采）</th><th>谁来可视化查看</th><th>谁来执行修复</th></tr></thead>
+      <tbody>
+        <tr><th>① 模型比对（补齐 Apple）</th><td><b>CLI / MCP</b>：<code>deveco aimodel inspect / run / compare --gate</code>（供 CI / 夜间跑）</td><td><b>Studio</b>（结构图/同步点/热力图）+ 独立 HTML 兜底</td><td>任意 Agent（改混合精度/量化配置并复跑）</td></tr>
+        <tr><th>② 能力追踪（鸿蒙差异化）</th><td><b>CLI / MCP + 运行时埋点</b>：<code>capability.trace</code>、<code>intent.replay</code></td><td><b>Studio</b>（Profiler 五段泳道 / Device Box / Code Lens）</td><td><b>DevEco Code 主力</b>（改 ArkTS 前后处理与意图声明）</td></tr>
+        <tr><th>③ Agent 原生（接 AI 内核）</th><td><b>CLI + MCP + 官方 Skill</b>（可装入外部 Agent Host）</td><td>任意调用方终端/面板中的结构化结论卡</td><td>外部 Agent（Claude Code / Codex）+ DevEco Code 并行</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note"><b>DevEco Code 的非独占定位</b>：参照 VS Code <code>Add to Chat</code> 跨框跳转，DevEco Code 负责预装零配置、从泳道带现场入聊、改码后跳回 Studio 比对视图；同时外部 Agent 也能通过同一套 CLI/MCP 跑通夜间门禁。</p>
+</section>
+
+<section id="c-calc">
+  <h2>10　手算示例与边界缺口</h2>
+  <div class="grid2">
+    <div class="card">
+      <div class="k">算例 1 · 源码相邻两行 PSNR 差</div>
+      <h4>16.03 dB vs 29.43 dB（差 13.40 dB）</h4>
+      <pre>ΔPSNR = 29.43 − 16.03 = 13.40 dB
+MSE 之比 = 10^(13.40 / 10) = 10^1.34 ≈ 21.88
+交叉验证：10^1.603≈40.09, 10^2.943≈877.00
+         877.00 ÷ 40.09 ≈ 21.88 ✓</pre>
+      <p class="note">说明同一段源码内误差可差 ~22 倍，算子级切分有效。</p>
+    </div>
+    <div class="card">
+      <div class="k">算例 2 · 64 层图全量 vs 二分代价</div>
+      <h4>默认全量（2 次）vs 二分（12 次）</h4>
+      <pre>全量：1 批 × 2 边 = 2 次完整运行（存 64 层张量）
+二分：log2(64) = 6 批 × 2 边 = 12 次完整运行
+      （每批仅存少量张量）✓</pre>
+      <p class="note">因此“默认全量更便宜”，只在单层张量爆磁盘时选二分。</p>
+    </div>
+  </div>
+  <h3>前置边界与现实约束</h3>
+  <ul>
+    <li><b>Apple 系统门槛</b>：Core AI Debugger（Beta）查看需 <b>macOS 27+</b>，真机运行需 <b>iOS / iPadOS / macOS 27+</b> <span class="ev o">✅ 原文</span>；颜色阈值（绿/黄/红）仅标为 <code>metric-aware</code>，未公布固定数值。</li>
+    <li><b>鸿蒙工程前置缺口</b>：① DevEco CLI 当前依赖本机 Studio 且无 Linux 版（决定 Linux 门禁能否闭环）；② MindSpore Lite / CANN 逐算子中间值与源码映射待工具链团队确认；③ 小艺 / HMAF 意图匹配 trace 尚未公开接口。</li>
+  </ul>
+</section>
+
+<section id="todo">
+  <h2>11　待深化清单</h2>
+  <ul class="todo">
+    <li><input type="checkbox" disabled/> <span>精读 VS Code <code>channels-session/actions.ts</code>，梳理 <code>ChatTurnStarted</code> 到 <code>ChatTurnComplete</code> 的完整状态机。</span></li>
+    <li><input type="checkbox" disabled/> <span>核实 <code>run_program</code> 本地 JS 沙箱引擎选型及超时/内存配额上限。</span></li>
+    <li><input type="checkbox" disabled/> <span>向工具链与 CLI 团队确认 MindSpore Lite / CANN 算子中间值导出能力，以及 DevEco CLI 去 Studio 依赖与 Linux 版本节奏。</span></li>
+    <li><input type="checkbox" disabled/> <span>补齐从 VS Code <code>Agent Host</code> 通道协议映射到 DevEco <code>aimodel</code> / <code>capability</code> MCP 工具契约的接口示例。</span></li>
+  </ul>
+</section>
+
+<section class="refs" id="refs">
+  <h2>参考（一手源码与官方文档）</h2>
+  <ol>
+    <li><code>microsoft/vscode</code> 源码：<code>src/vs/platform/agentHost/AGENTS.md:25-33, 116-145, 177, 253-273, 342-355</code>；<code>common/state/protocol/version/registry.ts:19, 36-39</code>；<code>common/agent.ts:33</code>（<span class="ev o">✅ 原文</span>）</li>
+    <li><a href="https://code.visualstudio.com/blogs/2026/11/18/copilot-harness" target="_blank" rel="noopener">The Copilot harness: Building on a shared foundation</a>（2026-11-18 官方博客，<span class="ev o">✅ 原文</span>）</li>
+    <li><a href="https://code.visualstudio.com/updates/v1_151" target="_blank" rel="noopener">Visual Studio Code 1.151 Release Notes</a> &amp; <a href="https://code.visualstudio.com/updates/v1_146" target="_blank" rel="noopener">1.146 Notes</a>（<span class="ev o">✅ 原文</span>）</li>
+    <li><a href="https://developer.apple.com/core-ai-debugger/" target="_blank" rel="noopener">Core AI Debugger · Apple Developer</a>（<span class="ev o">✅ 原文</span>）及 <a href="../core-ai-debugger/index.html">Core AI Debugger 主报告</a></li>
+    <li>系列笔记原文：<a href="ai-kernel-学习笔记01-宿主解耦与IDE协同架构.md">AI 内核 01 (.md)</a> · <a href="../core-ai-debugger/core-ai-debugger-学习笔记01-调试器界面与分析逻辑.md">Core AI 01 (.md)</a> · <a href="../core-ai-debugger/core-ai-debugger-学习笔记02-场景价值与截图研究.md">02 (.md)</a> · <a href="../core-ai-debugger/core-ai-debugger-学习笔记04-概念总览与AI内核协同.md">04 (.md)</a></li>
+  </ol>
+</section>
+
+</main>
+</div>
+</div>
+<script src="../ai-hci-research/toc.js"></script>
+</body>
+</html>

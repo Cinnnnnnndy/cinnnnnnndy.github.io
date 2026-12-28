@@ -36,6 +36,8 @@
 | `analysis/core-ai-debugger/_findings-devecocode.md` | 子 Agent 分析：AI 能力这块规划和 DevEco Code 的关系 | 11-30 新增，待并入报告 |
 | `analysis/core-ai-debugger/_findings-xiaoyi.md` | 子 Agent 调研：小艺底层模型 | 11-30 新增，待并入报告 |
 | `analysis/core-ai-debugger/core-ai-debugger-学习笔记01/02-*.md` | Apple 调试器界面与分析逻辑、场景价值与截图研究 | 11-26/27 另一会话产出 |
+| `analysis/core-ai-debugger/core-ai-debugger-学习笔记04-概念总览与AI内核协同.md` | 收拢五件套/变换链/开关正交/手算示例，并建立与 AI 内核的三层协同架构 | 12-28 新增（接续 01–03） |
+| `analysis/ai-kernel/ai-kernel-学习笔记01-宿主解耦与IDE协同架构.md` | VS Code Agent Host / AHP / Copilot Harness / 跨框跳转学习笔记（含源码与算例核实） | 12-28 新增（新研究线索 01） |
 | `analysis/core-ai-debugger/parked-规划与接口草案.html` | 从主报告移出暂存的规划与接口草案 | 暂存 |
 | `demos/33-model-debugger/index.html` | Demo 主文件，三场景 `#trace` `#compare` `#agent`，鸿蒙 HDesign 2.0 | 11-30：① pto 泳道；② 对齐 Apple 比对能力（同步点 A↔B、阈值图例、五种指标着色、参考/配置会话、Table/Image/Split）；门禁 ✅ |
 | `demos/33-model-debugger/standalone.html` | 单文件版（内联样式和图标），给 Cowork 预览面板、发附件用 | 随 index 重建 |
