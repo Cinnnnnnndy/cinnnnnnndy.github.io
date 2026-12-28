@@ -21,6 +21,11 @@
 .md-bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:12.5px}
 .md-bar a{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:4px 10px;color:var(--ink2)}
 .md-bar a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.fig img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line2)}
+.shot-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.shot-grid{grid-template-columns:1fr}}
+.shot-cap{font-size:12px;color:var(--ink2);margin-top:6px;line-height:1.55}
+.fig+.fig,.tw+.fig{margin-top:16px}
 </style>
 </head>
 <body>
@@ -932,6 +937,19 @@ Accuracy(o) = sim( T_o(r), T_o^ref )   ⊥   Quality(C) = Eval( D_test )
     </svg>
     <figcaption>图 9：PyTorch 参考真值与 Core AI 特化编译链（上），以及五件套诊断工具的粒度分工（下）。</figcaption>
   </figure>
+  <figure class="fig">
+    <div class="shot-grid">
+      <div>
+        <img src="assets/wwdc26-324/07-core-ai-debugger.jpg" alt="WWDC26-324 Core AI Debugger 实机画面"/>
+        <div class="shot-cap"><b>Core AI Debugger（<a href="https://developer.apple.com/cn/videos/play/wwdc2026/324/?time=914" target="_blank" rel="noopener">WWDC26-324 @ 15:14</a>）</b>：左列同步点 PSNR、中上计算图、左下回溯至 <code>modeling_sam3.py:1755</code>（16.39 dB）、右侧张量切片热力图。<span class="ev o">✅ 原文</span></div>
+      </div>
+      <div>
+        <img src="assets/wwdc26-324/08-core-ai-debug-gauge.jpg" alt="WWDC26-324 Core AI Debug Gauge 实机画面"/>
+        <div class="shot-cap"><b>Core AI Debug Gauge（<a href="https://developer.apple.com/cn/videos/play/wwdc2026/324/?time=931" target="_blank" rel="noopener">WWDC26-324 @ 15:31</a>）</b>：运行期实时统计 <code>Inference 11.19 ms</code>、<code>Load 36.60 µs</code>、<code>Specialization 6.01 s</code>，右上角直达 <code>Profile in Instruments</code>。<span class="ev o">✅ 原文</span></div>
+      </div>
+    </div>
+    <figcaption>图 9b：WWDC26 Session 324 官方实机截图——Debugger 算子/源码/张量三联视图（左）与 Xcode Debug Gauge 运行期仪表板（右）。</figcaption>
+  </figure>
 </section>
 
 <section id="c-synergy">
@@ -1169,6 +1187,53 @@ MSE 之比 = 10^(13.40 / 10) = 10^1.34 ≈ 21.88
       </tbody>
     </table>
   </div>
+
+  <h3>官方实机图谱与前后对比证据（引用自 WWDC26 Session 324）</h3>
+  <figure class="fig">
+    <div class="shot-grid">
+      <div>
+        <img src="assets/wwdc26-324/01-xcode-aimodel-general.jpg" alt="Xcode SnakeTransformer.aimodel General 页面"/>
+        <div class="shot-cap"><b>1a. Xcode 模型总览（<a href="https://developer.apple.com/cn/videos/play/wwdc2026/324/?time=388" target="_blank" rel="noopener">6:28</a>）</b>：<code>SnakeTransformer.aimodel</code> 显示 22.2M 参数、88.9 MB、<code>iOS/macOS 27.0</code> 门槛与全量算子频次分布。<span class="ev o">✅ 原文</span></div>
+      </div>
+      <div>
+        <img src="assets/wwdc26-324/02-xcode-aimodel-functions.jpg" alt="Xcode SnakeTransformer.aimodel Functions 页面"/>
+        <div class="shot-cap"><b>1b. Functions 签名与动态维 <code>?</code>（<a href="https://developer.apple.com/cn/videos/play/wwdc2026/324/?time=402" target="_blank" rel="noopener">6:42</a>）</b>：输入输出张量 <code>NDArray (Float32, 1 × ? × 16)</code>，<code>?</code> 即转换时指定的动态序列长度。<span class="ev o">✅ 原文</span></div>
+      </div>
+    </div>
+    <figcaption>官方图组 A：PyTorch 导出 .aimodel 后在 Xcode 内的模型元数据与函数签名检查。</figcaption>
+  </figure>
+
+  <figure class="fig">
+    <div class="shot-grid">
+      <div>
+        <img src="assets/wwdc26-324/04-instruments-before-kv.jpg" alt="Instruments 优化前推理间隔随时间变宽"/>
+        <div class="shot-cap"><b>2a. 加 State 前（<a href="https://developer.apple.com/cn/videos/play/wwdc2026/324/?time=660" target="_blank" rel="noopener">11:00</a>）</b>：无状态每次重喂全历史，Instruments <code>Core AI</code> 轨道蓝条随游戏推进明显变稀疏、单次耗时拉长。<span class="ev o">✅ 原文</span></div>
+      </div>
+      <div>
+        <img src="assets/wwdc26-324/06-instruments-after-kv.jpg" alt="Instruments 引入 KV Cache State 后推理间隔稳定"/>
+        <div class="shot-cap"><b>2b. 加 KV Cache State 后（<a href="https://developer.apple.com/cn/videos/play/wwdc2026/324/?time=850" target="_blank" rel="noopener">14:10</a>）</b>：<code>AI Snake KV Caches</code> 轨道蓝条均匀等距，推理延迟不再随步数二次方膨胀。<span class="ev o">✅ 原文</span></div>
+      </div>
+    </div>
+    <div style="margin-top:14px">
+      <img src="assets/wwdc26-324/05-kv-cache-state-diagram.jpg" alt="Apple 官方 Key-value cache as state 原理图"/>
+      <div class="shot-cap"><b>2c. 官方原图：Key-value cache as state（<a href="https://developer.apple.com/cn/videos/play/wwdc2026/324/?time=718" target="_blank" rel="noopener">11:58</a>）</b>：历史 Key/Value 作为 <code>State</code> 双向原位读写，只喂最新特征即可输出 <code>O4</code>。<span class="ev o">✅ 原文</span></div>
+    </div>
+    <figcaption>官方图组 B：SnakeTransformer 引入 KV Cache State 前后的 Instruments 实测对比与原理原图。</figcaption>
+  </figure>
+
+  <figure class="fig">
+    <div class="shot-grid">
+      <div>
+        <img src="assets/wwdc26-324/09-specialization-flow.jpg" alt="Apple 官方 Specialization 缓存判断流程图"/>
+        <div class="shot-cap"><b>3a. 特化检查流（<a href="https://developer.apple.com/cn/videos/play/wwdc2026/324/?time=958" target="_blank" rel="noopener">15:58</a>）</b>：<code>AIModel.init</code> 先查缓存；若未特化则触发耗时特化并落盘缓存。<span class="ev o">✅ 原文</span></div>
+      </div>
+      <div>
+        <img src="assets/wwdc26-324/11-aot-compilation.jpg" alt="Apple 官方 AOT 提前编译与端侧特化分工图"/>
+        <div class="shot-cap"><b>3b. AOT 提前编译（<a href="https://developer.apple.com/cn/videos/play/wwdc2026/324/?time=1092" target="_blank" rel="noopener">18:12</a>）</b>：Mac 开发机先做重头戏 <code>AOT compilation</code> 产出已编译模型，真机只需轻量 <code>JIT + Executable generation → Cache</code>。<span class="ev o">✅ 原文</span></div>
+      </div>
+    </div>
+    <figcaption>官方图组 C：Core AI 模型特化与开发机 AOT 提前编译分工原图。</figcaption>
+  </figure>
 </section>
 
 <section id="c-ecosystem">
@@ -1225,6 +1290,10 @@ MSE 之比 = 10^(13.40 / 10) = 10^1.34 ≈ 21.88
     </svg>
     <figcaption>图 13：Apple Core AI 官方四件套生态（左）对鸿蒙 DevEco 8.0 规划的四项直接验证与增补建议（右）。</figcaption>
   </figure>
+  <figure class="fig">
+    <img src="assets/wwdc26-324/12-ecosystem-coreai-models.jpg" alt="WWDC26-324 Get started with Core AI Models 官方幻灯片"/>
+    <figcaption>官方图 D（<a href="https://developer.apple.com/cn/videos/play/wwdc2026/324/?time=1202" target="_blank" rel="noopener">WWDC26-324 @ 20:02</a>）：Apple 官方公开仓库 <a href="https://github.com/apple/coreai-models" target="_blank" rel="noopener"><code>https://github.com/apple/coreai-models</code></a>，并把 <b>Popular models、AI skills、Swift package、Foundation Models integration</b> 作为标准四件套交付。<span class="ev o">✅ 原文</span></figcaption>
+  </figure>
 </section>
 
 <section id="todo">
@@ -1245,7 +1314,7 @@ MSE 之比 = 10^(13.40 / 10) = 10^1.34 ≈ 21.88
     <li><a href="https://code.visualstudio.com/blogs/2026/11/18/copilot-harness" target="_blank" rel="noopener">The Copilot harness: Building on a shared foundation</a>（2026-11-18 官方博客，<span class="ev o">✅ 原文</span>）</li>
     <li><a href="https://code.visualstudio.com/updates/v1_151" target="_blank" rel="noopener">Visual Studio Code 1.151 Release Notes</a> &amp; <a href="https://code.visualstudio.com/updates/v1_146" target="_blank" rel="noopener">1.146 Notes</a>（<span class="ev o">✅ 原文</span>）</li>
     <li><a href="https://developer.apple.com/core-ai-debugger/" target="_blank" rel="noopener">Core AI Debugger · Apple Developer</a>（<span class="ev o">✅ 原文</span>）及 <a href="../core-ai-debugger/index.html">Core AI Debugger 主报告</a></li>
-    <li>Apple Core AI 团队官方技术讲座完整中文字幕原文（<code>SnakeTransformer</code>、Swift API、KV Cache State、两阶段特化/预编译、Metal 4、Core AI Model Repo &amp; AI Skills、<span class="ev o">✅ 原文</span>）</li>
+    <li><a href="https://developer.apple.com/cn/videos/play/wwdc2026/324/" target="_blank" rel="noopener">了解 Core AI · WWDC26 Session 324 官方视频与完整字幕/代码</a>（<code>SnakeTransformer</code>、Swift API、KV Cache State、AOT 提前编译、Metal 4、Core AI Model Repo <code>github.com/apple/coreai-models</code> &amp; <code>AI skills</code>，<span class="ev o">✅ 原文</span>）</li>
     <li>系列笔记原文：<a href="ai-kernel-学习笔记01-宿主解耦与IDE协同架构.md">AI 内核 01 (.md)</a> · <a href="../core-ai-debugger/core-ai-debugger-学习笔记01-调试器界面与分析逻辑.md">Core AI 01 (.md)</a> · <a href="../core-ai-debugger/core-ai-debugger-学习笔记02-场景价值与截图研究.md">02 (.md)</a> · <a href="../core-ai-debugger/core-ai-debugger-学习笔记04-概念总览与AI内核协同.md">04 (.md)</a> · <a href="../core-ai-debugger/core-ai-debugger-学习笔记05-CoreAI框架全貌与工程实战.md">05 (.md)</a></li>
   </ol>
 </section>

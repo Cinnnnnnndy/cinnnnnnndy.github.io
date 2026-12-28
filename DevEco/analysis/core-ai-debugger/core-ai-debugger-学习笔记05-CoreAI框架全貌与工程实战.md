@@ -136,6 +136,7 @@
 
 ## 参考
 
-- Apple Core AI 团队官方技术讲座完整中文字幕原文（2026，用户提供，✅ 已核实-原文）
+- [了解 Core AI · WWDC26 Session 324 官方视频与完整字幕](https://developer.apple.com/cn/videos/play/wwdc2026/324/)（官方视频关键帧已截取并保存于 `../ai-kernel/assets/wwdc26-324/`，包含 Xcode `.aimodel` / `Functions`、Instruments 优化前后对比、`Key-value cache as state`、`Core AI Debugger`、`Core AI Debug Gauge`、`Specialization` 与 `Ahead-of-time (AOT) compilation`，✅ 已核实-原文）
+- Apple 官方配套仓库（来自 WWDC26-324 @ 20:02 幻灯片）：`https://github.com/apple/coreai-models`（Popular models / AI skills / Swift package / Foundation Models integration，✅ 已核实-原文）
 - 相关系列笔记：[01 调试器界面与分析逻辑](core-ai-debugger-学习笔记01-调试器界面与分析逻辑.md) · [02 场景价值与截图研究](core-ai-debugger-学习笔记02-场景价值与截图研究.md) · [04 概念总览与 AI 内核协同](core-ai-debugger-学习笔记04-概念总览与AI内核协同.md)
 - 协同笔记：[AI 内核学习笔记 01](../ai-kernel/ai-kernel-学习笔记01-宿主解耦与IDE协同架构.md) · [可视化总览页](../ai-kernel/index.html)
