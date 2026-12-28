@@ -13,7 +13,7 @@
 .zone+section h2{margin-top:0}
 .sd-group{font-size:12px;font-weight:600;color:var(--ink3);padding:14px 12px 4px}
 .sd-group:first-child{padding-top:0}
-.formula{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:10px 0;font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.8;color:var(--ink)}
+.formula{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:10px 0;font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.8;color:var(--ink);white-space:pre-wrap}
 .nums{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
 .nums div{flex:1;min-width:160px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;box-shadow:var(--shadow)}
 .nums b{font-size:21px;display:block;line-height:1.25;color:var(--accent)}
@@ -48,6 +48,8 @@
 <aside aria-label="阅读导航" class="sidebar">
   <div class="sd-title">阅读导航</div>
   <nav class="toc">
+    <div class="sd-group">全局心智地图</div>
+    <a href="#map"><span class="toc-num">图</span><span>两套概念如何接上</span></a>
     <div class="sd-group">第一部分 · AI 内核（01）</div>
     <a href="#k-summary"><span class="toc-num">00</span><span>一句话结论与基准记号</span></a>
     <a href="#k-terms"><span class="toc-num">01</span><span>用语约定与常见误解</span></a>
@@ -69,6 +71,131 @@
 </aside>
 
 <main class="report-body">
+
+<!-- ==================== GLOBAL CONCEPT MAP ==================== -->
+<section id="map">
+  <h2>先看总图：两套概念为什么容易断开，又在哪里接上？</h2>
+  <p>单独看文字容易发散，因为前半部分讲的是<b>开发工具（谁驱动编程 Agent）</b>，后半部分讲的是<b>被开发的应用（怎么调试端侧模型与能力链）</b>——两者处于<b>正交两条轴</b>上，只在中间的 <b>CLI / MCP + 跨框跳转</b> 处握手。</p>
+  <figure class="fig">
+    <svg viewBox="0 0 920 505" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AI 内核与 Core AI Debugger 概念总览关系图">
+      <defs>
+        <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#3574f0"/></marker>
+        <marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#7a4fd6"/></marker>
+        <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#1f8a4c"/></marker>
+      </defs>
+
+      <!-- Top Swimlane: AI Kernel -->
+      <rect x="12" y="12" width="896" height="148" rx="12" fill="#f6f9ff" stroke="#c8dafc" stroke-width="1.2"/>
+      <text x="26" y="34" font-size="12" font-weight="700" fill="#2357c2">横向轴 · AI 内核（开发工具侧：谁在运行与托管编程 Agent？）</text>
+      <text x="894" y="34" text-anchor="end" font-size="11" fill="#4a4f57">读图顺序：① 上排从左到右看运行时 → ② 中间看握手 → ③ 下排看端侧对象</text>
+
+      <!-- Kernel Node 1 -->
+      <rect x="26" y="48" width="166" height="94" rx="9" fill="#ffffff" stroke="#3574f0" stroke-width="1.5"/>
+      <text x="109" y="70" text-anchor="middle" font-size="12.5" font-weight="700" fill="#15171a">1. UI / 客户端视图</text>
+      <text x="109" y="90" text-anchor="middle" font-size="11" fill="#4a4f57">Editor · Agents 窗口</text>
+      <text x="109" y="107" text-anchor="middle" font-size="11" fill="#4a4f57">Web / Mobile / CLI</text>
+      <text x="109" y="128" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3574f0">多端共享 · 关窗不断</text>
+
+      <line x1="194" y1="95" x2="226" y2="95" stroke="#3574f0" stroke-width="1.8" marker-start="url(#arr-b)" marker-end="url(#arr-b)"/>
+      <text x="210" y="84" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2357c2">AHP</text>
+
+      <!-- Kernel Node 2 -->
+      <rect x="230" y="48" width="196" height="94" rx="9" fill="#edf3ff" stroke="#3574f0" stroke-width="1.8"/>
+      <text x="328" y="70" text-anchor="middle" font-size="12.5" font-weight="700" fill="#15171a">2. Agent Host 进程</text>
+      <text x="328" y="90" text-anchor="middle" font-size="11" fill="#4a4f57">持有 Session 主权与落盘</text>
+      <text x="328" y="107" text-anchor="middle" font-size="11" fill="#4a4f57">1 Session ⊃ N Chats</text>
+      <text x="328" y="128" text-anchor="middle" font-size="10.5" font-weight="600" fill="#2357c2">独立进程 · 状态 Reducer</text>
+
+      <line x1="428" y1="95" x2="462" y2="95" stroke="#7a4fd6" stroke-width="1.8" marker-start="url(#arr-p)" marker-end="url(#arr-p)"/>
+      <text x="445" y="84" text-anchor="middle" font-size="10" font-weight="700" fill="#5e35b1">Seam</text>
+
+      <!-- Kernel Node 3 -->
+      <rect x="466" y="48" width="196" height="94" rx="9" fill="#f9f6ff" stroke="#7a4fd6" stroke-width="1.5"/>
+      <text x="564" y="70" text-anchor="middle" font-size="12.5" font-weight="700" fill="#15171a">3. Harness (IAgent)</text>
+      <text x="564" y="90" text-anchor="middle" font-size="11" fill="#4a4f57">Copilot / Claude / Codex</text>
+      <text x="564" y="107" text-anchor="middle" font-size="11" fill="#4a4f57">工具调度 · run_program</text>
+      <text x="564" y="128" text-anchor="middle" font-size="10.5" font-weight="600" fill="#7a4fd6">统一编排协议与 SDK 会话</text>
+
+      <line x1="664" y1="95" x2="698" y2="95" stroke="#7a4fd6" stroke-width="1.8" marker-end="url(#arr-p)"/>
+      <text x="681" y="84" text-anchor="middle" font-size="10" font-weight="700" fill="#5e35b1">推理</text>
+
+      <!-- Kernel Node 4 -->
+      <rect x="702" y="48" width="192" height="94" rx="9" fill="#ffffff" stroke="#7a808a" stroke-width="1.4"/>
+      <text x="798" y="70" text-anchor="middle" font-size="12.5" font-weight="700" fill="#15171a">4. 编码 LLM + 工程环境</text>
+      <text x="798" y="90" text-anchor="middle" font-size="11" fill="#4a4f57">Claude / GPT / 本地模型</text>
+      <text x="798" y="107" text-anchor="middle" font-size="11" fill="#4a4f57">工作区 · Worktree · 容器</text>
+      <text x="798" y="128" text-anchor="middle" font-size="10.5" font-weight="600" fill="#4a4f57">读代码 · 改 ArkTS · 跑 CLI</text>
+
+      <!-- Middle Bridge: Handshake -->
+      <!-- Upward Feedback Arrow (Left) -->
+      <path d="M 109 314 L 109 274" fill="none" stroke="#1f8a4c" stroke-width="2" stroke-dasharray="5,3"/>
+      <path d="M 109 200 L 109 148" fill="none" stroke="#1f8a4c" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arr-g)"/>
+      <rect x="26" y="200" width="166" height="72" rx="9" fill="#e6f5ec" stroke="#1f8a4c" stroke-width="1.4"/>
+      <text x="109" y="220" text-anchor="middle" font-size="11.5" font-weight="700" fill="#146334">② 跨框回流：Add to Chat</text>
+      <text x="109" y="238" text-anchor="middle" font-size="10.5" fill="#15171a">低分算子 / 断链泳道</text>
+      <text x="109" y="255" text-anchor="middle" font-size="10.5" fill="#15171a">一键带上源码现场入聊</text>
+
+      <!-- Downward Invocation Arrow (Right-center from Harness to CLI/MCP to Diagnostics) -->
+      <line x1="530" y1="144" x2="530" y2="194" stroke="#7a4fd6" stroke-width="2" marker-end="url(#arr-p)"/>
+      <line x1="564" y1="274" x2="564" y2="346" stroke="#7a4fd6" stroke-width="2" marker-end="url(#arr-p)"/>
+
+      <!-- Central CLI/MCP Box -->
+      <rect x="218" y="198" width="380" height="74" rx="10" fill="#f1ecfc" stroke="#7a4fd6" stroke-width="1.8"/>
+      <text x="408" y="218" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5e35b1">握手枢纽：无头 CLI / MCP / Skill 底座</text>
+      <text x="408" y="237" text-anchor="middle" font-size="11" fill="#15171a">① AI 内核调用 deveco aimodel compare --gate · capability.trace</text>
+      <text x="408" y="255" text-anchor="middle" font-size="10.5" fill="#4a4f57">DevEco Code 首方零配置接入 · Claude Code / Codex 同源可调</text>
+
+      <!-- Myth Boundary Box (Right of Middle) -->
+      <rect x="618" y="198" width="276" height="74" rx="10" fill="#fdecec" stroke="#c7000b" stroke-width="1.4"/>
+      <text x="756" y="218" text-anchor="middle" font-size="12" font-weight="700" fill="#9c0008">⚠️ 关键边界：切勿把上下两排混为一谈</text>
+      <text x="756" y="237" text-anchor="middle" font-size="10.5" fill="#15171a">上排模型 = 写代码用的编程 LLM</text>
+      <text x="756" y="255" text-anchor="middle" font-size="10.5" fill="#15171a">下排模型 = App 包里跑在端侧 NPU 的 .aimodel</text>
+
+      <!-- Bottom Swimlane: Core AI Debugger & Device Chain -->
+      <rect x="12" y="314" width="896" height="142" rx="12" fill="#f4fbf7" stroke="#b3dfc4" stroke-width="1.2"/>
+      <text x="26" y="336" font-size="12" font-weight="700" fill="#146334">纵向轴 · Core AI Debugger 与端侧能力（被调试对象：App 内部模型与推理链）</text>
+
+      <!-- CoreAI Node 1 -->
+      <rect x="26" y="350" width="188" height="90" rx="9" fill="#ffffff" stroke="#1f8a4c" stroke-width="1.5"/>
+      <text x="120" y="371" text-anchor="middle" font-size="12" font-weight="700" fill="#15171a">A. PyTorch 源模型</text>
+      <text x="120" y="390" text-anchor="middle" font-size="10.5" fill="#4a4f57">ExportedProgram 真值</text>
+      <text x="120" y="407" text-anchor="middle" font-size="10.5" fill="#4a4f57">to_coreai() + DEBUG 映射</text>
+      <text x="120" y="426" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1f8a4c">保留 Python 源码行号</text>
+
+      <line x1="216" y1="395" x2="244" y2="395" stroke="#1f8a4c" stroke-width="1.8" marker-end="url(#arr-g)"/>
+
+      <!-- CoreAI Node 2 -->
+      <rect x="248" y="350" width="194" height="90" rx="9" fill="#ffffff" stroke="#1f8a4c" stroke-width="1.5"/>
+      <text x="345" y="371" text-anchor="middle" font-size="12" font-weight="700" fill="#15171a">B. .aimodel → 特化 AIModel</text>
+      <text x="345" y="390" text-anchor="middle" font-size="10.5" fill="#4a4f57">Mac 预编译 / 真机 Specialize</text>
+      <text x="345" y="407" text-anchor="middle" font-size="10.5" fill="#4a4f57">生成 CPU / GPU / NPU 计划</text>
+      <text x="345" y="426" text-anchor="middle" font-size="10.5" font-weight="600" fill="#b76e00">⚠️ 测试特化前关运行开关</text>
+
+      <line x1="444" y1="395" x2="472" y2="395" stroke="#1f8a4c" stroke-width="1.8" marker-end="url(#arr-g)"/>
+
+      <!-- CoreAI Node 3 -->
+      <rect x="476" y="350" width="204" height="90" rx="9" fill="#e6f5ec" stroke="#1f8a4c" stroke-width="1.8"/>
+      <text x="578" y="371" text-anchor="middle" font-size="12" font-weight="700" fill="#15171a">C. 五件套诊断与 Sync Point</text>
+      <text x="578" y="390" text-anchor="middle" font-size="10.5" fill="#4a4f57">coreai-torch · Debugger GUI</text>
+      <text x="578" y="407" text-anchor="middle" font-size="10.5" fill="#4a4f57">Gauge · Instruments · Eval</text>
+      <text x="578" y="426" text-anchor="middle" font-size="10.5" font-weight="600" fill="#146334">算子相似度 sim ⊥ 任务质量</text>
+
+      <line x1="682" y1="395" x2="710" y2="395" stroke="#1f8a4c" stroke-width="1.8" marker-end="url(#arr-g)"/>
+
+      <!-- CoreAI Node 4 -->
+      <rect x="714" y="350" width="180" height="90" rx="9" fill="#ffffff" stroke="#1f8a4c" stroke-width="1.5"/>
+      <text x="804" y="371" text-anchor="middle" font-size="12" font-weight="700" fill="#15171a">D. 鸿蒙能力链 &amp; 修复</text>
+      <text x="804" y="390" text-anchor="middle" font-size="10.5" fill="#4a4f57">UI → Pre → Infer → Post</text>
+      <text x="804" y="407" text-anchor="middle" font-size="10.5" fill="#4a4f57">含小艺意图调度与 Render</text>
+      <text x="804" y="426" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3574f0">通过 CLI 输出反馈给 Agent</text>
+
+      <!-- Bottom synthesis bar -->
+      <rect x="12" y="466" width="896" height="30" rx="8" fill="#eef0f3"/>
+      <text x="460" y="485" text-anchor="middle" font-size="11.5" font-weight="600" fill="#15171a">一句话串联：AI 内核是“写代码与调工具的机械手”（Session / AHP / Harness），Core AI Debugger 是“查端侧模型的示波器”（变换链 / 同步点 / 五件套）。</text>
+    </svg>
+    <figcaption>图 0：AI 内核（开发工具运行时）与 Core AI Debugger（端侧模型与能力调试）的全局正交关系与闭环枢纽。</figcaption>
+  </figure>
+</section>
 
 <!-- ==================== PART 1: AI KERNEL ==================== -->
 <div class="zone"><b>第一部分　AI 内核（Agent Runtime &amp; Host）</b><span>学习笔记 01 · VS Code 宿主解耦、AHP 协议与 IDE 跨框协同</span></div>
@@ -121,24 +248,81 @@
 
 <section id="k-arch">
   <h2>02　四层解耦与作用生命周期</h2>
-  <p>依据 <code>microsoft/vscode</code> <code>src/vs/platform/agentHost/AGENTS.md:116-141</code> 源码拓扑还原四层结构 <span class="ev o">✅ 原文</span>：</p>
-  <pre>第 1 层：UI / 客户端视图层（轻量化、可多开、可关闭）
-  ├─ VS Code Editor Window（源码、Diff、Testing 树、内联框）
-  ├─ VS Code Agents Window（多任务 Inbox、Changes、Details 环绕面板）
-  └─ Web / GitHub Mobile / Copilot CLI（远端或终端视图）
-        │  AHP（JSON-RPC over IPC / WebSocket / Dev Tunnel）
-        ▼
-第 2 层：编排宿主层（Agent Host 独立进程，拥有 Session 主权）
-  ├─ AgentService（node/agentService.ts）：路由 (session, chat) ↔ provider
-  ├─ AgentHostStateManager：纯 Reducer 维护不可变状态与广播包络
-  └─ 持久化真相源：agent-host.db（sessions_v2 + Peer Chat 目录）
-        │  Chats Seam（IAgent.chats：createChat / fork / sendMessage）
-        ▼
-第 3 层：Harness 适配层（IAgent，各自驱动子进程）
-  └─ CopilotAgent（默认） / ClaudeAgent / CodexAgent
-        │  工具调用 / 沙箱执行 / MCP / 模型请求
-        ▼
-第 4 层：模型与工程环境层（本地工作区 / Worktree / Apple Container / SSH / Cloud）</pre>
+  <p>依据 <code>microsoft/vscode</code> <code>src/vs/platform/agentHost/AGENTS.md:116-141</code> 源码拓扑还原四层结构，并标出最容易混用的实体归属关系 <span class="ev o">✅ 原文</span>：</p>
+  <figure class="fig">
+    <svg viewBox="0 0 920 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AI 内核四层宿主解耦与 Session Chat SDK Conversation 嵌套关系图">
+      <defs>
+        <marker id="k-arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#3574f0"/></marker>
+        <marker id="k-arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#7a4fd6"/></marker>
+      </defs>
+
+      <!-- Left Panel: 4-Layer Architecture -->
+      <rect x="10" y="10" width="510" height="370" rx="12" fill="#fafbfc" stroke="#e3e5e9"/>
+      <text x="26" y="32" font-size="12.5" font-weight="700" fill="#15171a">左图：四层宿主解耦（控制权与主权边界）</text>
+
+      <!-- Layer 1 -->
+      <rect x="26" y="46" width="478" height="58" rx="8" fill="#ffffff" stroke="#3574f0" stroke-width="1.4"/>
+      <text x="40" y="67" font-size="12" font-weight="700" fill="#2357c2">第 1 层 · UI / 客户端视图层（轻量化、可多开、关窗不掉线）</text>
+      <text x="40" y="88" font-size="11" fill="#4a4f57">Editor Window（源码/Diff/内联） · Agents Window（多任务 Inbox） · Web / CLI</text>
+
+      <line x1="265" y1="106" x2="265" y2="128" stroke="#3574f0" stroke-width="1.6" marker-start="url(#k-arr-b)" marker-end="url(#k-arr-b)"/>
+      <rect x="130" y="108" width="270" height="18" rx="4" fill="#edf3ff"/>
+      <text x="265" y="121" text-anchor="middle" font-size="10.5" font-weight="600" fill="#2357c2">AHP 协议 (JSON-RPC 1.2.0 / IPC / WebSocket)</text>
+
+      <!-- Layer 2 -->
+      <rect x="26" y="130" width="478" height="72" rx="8" fill="#edf3ff" stroke="#3574f0" stroke-width="1.8"/>
+      <text x="40" y="151" font-size="12" font-weight="700" fill="#15171a">第 2 层 · Agent Host 独立进程（持有 Session 主权）</text>
+      <text x="40" y="170" font-size="11" fill="#4a4f57">AgentService 路由 (session, chat) ↔ Provider · AgentHostStateManager 状态机</text>
+      <text x="40" y="188" font-size="11" font-weight="600" fill="#2357c2">持久化真相源：agent-host.db（sessions_v2 + Peer Chat 目录）</text>
+
+      <line x1="265" y1="204" x2="265" y2="226" stroke="#7a4fd6" stroke-width="1.6" marker-start="url(#k-arr-p)" marker-end="url(#k-arr-p)"/>
+      <rect x="138" y="206" width="254" height="18" rx="4" fill="#f1ecfc"/>
+      <text x="265" y="219" text-anchor="middle" font-size="10.5" font-weight="600" fill="#5e35b1">Chats Seam (createChat / fork / sendMessage)</text>
+
+      <!-- Layer 3 -->
+      <rect x="26" y="228" width="478" height="60" rx="8" fill="#f9f6ff" stroke="#7a4fd6" stroke-width="1.5"/>
+      <text x="40" y="249" font-size="12" font-weight="700" fill="#5e35b1">第 3 层 · Harness 适配层（IAgent，各自驱动子进程）</text>
+      <text x="40" y="270" font-size="11" fill="#4a4f57">CopilotAgent（默认） / ClaudeAgent / CodexAgent · 内置 run_program 沙箱</text>
+
+      <line x1="265" y1="290" x2="265" y2="310" stroke="#7a808a" stroke-width="1.5"/>
+
+      <!-- Layer 4 -->
+      <rect x="26" y="312" width="478" height="54" rx="8" fill="#ffffff" stroke="#7a808a" stroke-width="1.3"/>
+      <text x="40" y="333" font-size="12" font-weight="700" fill="#15171a">第 4 层 · LLM 模型与工程执行环境</text>
+      <text x="40" y="352" font-size="11" fill="#4a4f57">本地工作区 / Git Worktree / Apple Container / SSH / Cloud 远端执行</text>
+
+      <!-- Right Panel: Session/Chat/SDK Containment -->
+      <rect x="536" y="10" width="374" height="370" rx="12" fill="#fafbfc" stroke="#e3e5e9"/>
+      <text x="552" y="32" font-size="12.5" font-weight="700" fill="#15171a">右图：核心实体包含关系（为什么不串线）</text>
+
+      <!-- Outer Orchestrator Session -->
+      <rect x="552" y="46" width="342" height="248" rx="10" fill="#ffffff" stroke="#3574f0" stroke-width="1.8"/>
+      <text x="568" y="68" font-size="12" font-weight="700" fill="#2357c2">Orchestrator Session（1 个任务/工作目标）</text>
+      <text x="568" y="85" font-size="10.5" fill="#4a4f57">存放在 agent-host.db · 可被 1..N 个客户端同时挂载</text>
+
+      <!-- Chat 1 -->
+      <rect x="568" y="98" width="310" height="54" rx="7" fill="#edf3ff" stroke="#3574f0" stroke-width="1.2"/>
+      <text x="580" y="118" font-size="11.5" font-weight="700" fill="#15171a">Default Chat（主对话流）</text>
+      <text x="580" y="137" font-size="10.5" fill="#2357c2">⇄ 1 对 1 绑定 SDK Conversation A (providerData)</text>
+
+      <!-- Chat 2 -->
+      <rect x="568" y="162" width="310" height="54" rx="7" fill="#f1ecfc" stroke="#7a4fd6" stroke-width="1.2"/>
+      <text x="580" y="182" font-size="11.5" font-weight="700" fill="#15171a">Peer Chat（旁挂 Claude / Codex 对话）</text>
+      <text x="580" y="201" font-size="10.5" fill="#5e35b1">⇄ 1 对 1 绑定 SDK Conversation B (独立厂商状态)</text>
+
+      <!-- Chat 3 -->
+      <rect x="568" y="226" width="310" height="54" rx="7" fill="#e6f5ec" stroke="#1f8a4c" stroke-width="1.2"/>
+      <text x="580" y="246" font-size="11.5" font-weight="700" fill="#15171a">Fork / Side Chat（分叉推演或支线问答）</text>
+      <text x="580" y="265" font-size="10.5" fill="#146334">⇄ 1 对 1 绑定 SDK Conversation C (不污染主上下文)</text>
+
+      <!-- Bottom sync rule -->
+      <rect x="552" y="306" width="342" height="60" rx="8" fill="#fdf1e3" stroke="#b76e00" stroke-width="1.2"/>
+      <text x="566" y="326" font-size="11.5" font-weight="700" fill="#8f5500">同步与容错原则</text>
+      <text x="566" y="344" font-size="10.5" fill="#15171a">• 多客户端通过单调递增序号 (seq) 增量追平同一 Session</text>
+      <text x="566" y="359" font-size="10.5" fill="#15171a">• Host 挂掉或切 UI 窗时，凭 agent-host.db 恢复现场</text>
+    </svg>
+    <figcaption>图 1：AI 内核的四层进程解耦（左）与 Orchestrator Session ⊃ Chats ⇄ SDK Conversation 包含关系（右）。</figcaption>
+  </figure>
 
   <h3>发生在哪里 vs 效果持续到哪里</h3>
   <div class="tw">
@@ -242,20 +426,158 @@ Accuracy(o) = sim( T_o(r), T_o^ref )   ⊥   Quality(C) = Eval( D_test )
 
 <section id="c-tools">
   <h2>08　五件套工具链与粒度边界</h2>
-  <pre>PyTorch (nn.Module)
-  ├── torch.export ──▶ ExportedProgram ──[save_intermediates]──▶ ① 参考中间值 (.aimodelintermediates)
-  └── to_coreai()  ──▶ Core AI Program ──[DEBUG 元数据]────────▶ 写入 Python 源码行 &amp; 模块路径
-        │
-        ▼
-  .aimodel (未特化资产) ──[Mac 构建期 coreai-build 提前编译]──▶ 设备 Specialize → AIModel → AIModelCache
-        ├─ Xcode Debug Gauge：运行时监控 Specialization / Load / Inference → 一键 Open in Core AI Debugger
-        ├─ Instruments Core AI 模板：4 轨道时间线（性能只到 Inference 事件及子事件）
-        └─ Core AI Debugger GUI + coreai-torch：正确性到元素（5 指标、Table/Image/Split）、耗时到算子</pre>
+  <p>从 PyTorch 导出到真机特化并非“单步转换+单窗查看”，而是两条参考/编译产物分支汇合后，由五件套按<b>不同粒度</b>协同诊断 <span class="ev o">✅ 原文</span>：</p>
+  <figure class="fig">
+    <svg viewBox="0 0 920 368" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Core AI Debugger 变换链与五件套工具粒度边界图">
+      <defs>
+        <marker id="c-arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#1f8a4c"/></marker>
+        <marker id="c-arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#3574f0"/></marker>
+      </defs>
+
+      <!-- Top zone: Transformation pipeline -->
+      <rect x="10" y="10" width="900" height="176" rx="12" fill="#fafbfc" stroke="#e3e5e9"/>
+      <text x="24" y="31" font-size="12" font-weight="700" fill="#15171a">上半部分：模型变换与真值产生链（读图路线：左 → 右）</text>
+
+      <!-- Source Node -->
+      <rect x="24" y="64" width="136" height="86" rx="9" fill="#ffffff" stroke="#4a4f57" stroke-width="1.5"/>
+      <text x="92" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#15171a">PyTorch 模型</text>
+      <text x="92" y="112" text-anchor="middle" font-size="11" fill="#4a4f57">nn.Module 源码</text>
+      <text x="92" y="132" text-anchor="middle" font-size="10.5" fill="#7a808a">两条并行导出路径</text>
+
+      <!-- Upper branch (Reference truth) -->
+      <path d="M 162 86 L 204 66" fill="none" stroke="#1f8a4c" stroke-width="1.6" marker-end="url(#c-arr-g)"/>
+      <rect x="208" y="44" width="212" height="52" rx="8" fill="#ffffff" stroke="#1f8a4c" stroke-width="1.4"/>
+      <text x="314" y="64" text-anchor="middle" font-size="11.5" font-weight="700" fill="#146334">torch.export → ExportedProgram</text>
+      <text x="314" y="83" text-anchor="middle" font-size="10.5" fill="#4a4f57">启用 save_intermediates</text>
+
+      <line x1="422" y1="70" x2="462" y2="70" stroke="#1f8a4c" stroke-width="1.6" marker-end="url(#c-arr-g)"/>
+      <rect x="466" y="44" width="210" height="52" rx="8" fill="#e6f5ec" stroke="#1f8a4c" stroke-width="1.5"/>
+      <text x="571" y="64" text-anchor="middle" font-size="11.5" font-weight="700" fill="#146334">参考中间值文件</text>
+      <text x="571" y="83" text-anchor="middle" font-size="10.5" fill="#15171a">.aimodelintermediates (T_o^ref)</text>
+
+      <!-- Lower branch (Core AI compilation) -->
+      <path d="M 162 126 L 204 146" fill="none" stroke="#3574f0" stroke-width="1.6" marker-end="url(#c-arr-b)"/>
+      <rect x="208" y="114" width="212" height="56" rx="8" fill="#ffffff" stroke="#3574f0" stroke-width="1.4"/>
+      <text x="314" y="135" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2357c2">to_coreai() → Core AI Program</text>
+      <text x="314" y="154" text-anchor="middle" font-size="10.5" fill="#4a4f57">DEBUG 写入 Python 源码行映射</text>
+
+      <line x1="422" y1="142" x2="462" y2="142" stroke="#3574f0" stroke-width="1.6" marker-end="url(#c-arr-b)"/>
+      <rect x="466" y="114" width="186" height="56" rx="8" fill="#edf3ff" stroke="#3574f0" stroke-width="1.5"/>
+      <text x="559" y="135" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2357c2">.aimodel (未特化资产)</text>
+      <text x="559" y="154" text-anchor="middle" font-size="10.5" fill="#4a4f57">Mac coreai-build 可预编译</text>
+
+      <line x1="654" y1="142" x2="692" y2="142" stroke="#3574f0" stroke-width="1.6" marker-end="url(#c-arr-b)"/>
+      <rect x="696" y="114" width="198" height="56" rx="8" fill="#f1ecfc" stroke="#7a4fd6" stroke-width="1.6"/>
+      <text x="795" y="135" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5e35b1">Specialize → AIModel</text>
+      <text x="795" y="154" text-anchor="middle" font-size="10.5" fill="#4a4f57">按设备/计算单元特化 (+Cache)</text>
+
+      <!-- Connect truth + AIModel cleanly at Sync Point -->
+      <path d="M 678 70 L 795 70 L 795 110" fill="none" stroke="#1f8a4c" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#c-arr-g)"/>
+      <rect x="716" y="48" width="158" height="18" rx="4" fill="#e6f5ec"/>
+      <text x="795" y="61" text-anchor="middle" font-size="10.5" font-weight="700" fill="#146334">Sync Point 逐算子对比</text>
+
+      <!-- Bottom zone: 5-Tool Suite & Granularity -->
+      <rect x="10" y="198" width="900" height="160" rx="12" fill="#fafbfc" stroke="#e3e5e9"/>
+      <text x="24" y="220" font-size="12" font-weight="700" fill="#15171a">下半部分：五件套诊断工具分工与观测粒度边界（切勿指望单窗包打天下）</text>
+
+      <!-- Tool 1 -->
+      <rect x="24" y="234" width="164" height="110" rx="8" fill="#edf3ff" stroke="#3574f0" stroke-width="1.4"/>
+      <text x="106" y="254" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2357c2">1. coreai-torch</text>
+      <text x="106" y="272" text-anchor="middle" font-size="10.5" font-weight="600" fill="#15171a">粒度：算子级 (最细)</text>
+      <text x="106" y="291" text-anchor="middle" font-size="10" fill="#4a4f57">Python API · CI 自动化</text>
+      <text x="106" y="307" text-anchor="middle" font-size="10" fill="#4a4f57">算子耗时 benchmark</text>
+      <text x="106" y="323" text-anchor="middle" font-size="10" fill="#4a4f57">计算计划对比 · 查 NaN</text>
+
+      <!-- Tool 2 -->
+      <rect x="200" y="234" width="170" height="110" rx="8" fill="#e6f5ec" stroke="#1f8a4c" stroke-width="1.6"/>
+      <text x="285" y="254" text-anchor="middle" font-size="11.5" font-weight="700" fill="#146334">2. Core AI Debugger</text>
+      <text x="285" y="272" text-anchor="middle" font-size="10.5" font-weight="600" fill="#15171a">粒度：算子 &amp; 元素级</text>
+      <text x="285" y="291" text-anchor="middle" font-size="10" fill="#4a4f57">Sync Point 五指标比对</text>
+      <text x="285" y="307" text-anchor="middle" font-size="10" fill="#4a4f57">Table / Image / Split 视图</text>
+      <text x="285" y="323" text-anchor="middle" font-size="10" fill="#4a4f57">点击直达源码行号</text>
+
+      <!-- Tool 3 -->
+      <rect x="382" y="234" width="164" height="110" rx="8" fill="#ffffff" stroke="#7a808a" stroke-width="1.3"/>
+      <text x="464" y="254" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15171a">3. Xcode Debug Gauge</text>
+      <text x="464" y="272" text-anchor="middle" font-size="10.5" font-weight="600" fill="#4a4f57">粒度：运行期事件级</text>
+      <text x="464" y="291" text-anchor="middle" font-size="10" fill="#4a4f57">真机监控 Load / 特化</text>
+      <text x="464" y="307" text-anchor="middle" font-size="10" fill="#4a4f57">查看 Inference 概览</text>
+      <text x="464" y="323" text-anchor="middle" font-size="10" fill="#3574f0">一键跳转 Debugger</text>
+
+      <!-- Tool 4 -->
+      <rect x="558" y="234" width="164" height="110" rx="8" fill="#fdf1e3" stroke="#b76e00" stroke-width="1.3"/>
+      <text x="640" y="254" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8f5500">4. Instruments Core AI</text>
+      <text x="640" y="272" text-anchor="middle" font-size="10.5" font-weight="600" fill="#15171a">粒度：仅到事件级</text>
+      <text x="640" y="291" text-anchor="middle" font-size="10" fill="#4a4f57">4 轨道时间线性能剖析</text>
+      <text x="640" y="307" text-anchor="middle" font-size="10" fill="#4a4f57">特化 / 加载 / 推理子事件</text>
+      <text x="640" y="323" text-anchor="middle" font-size="10" fill="#b76e00">⚠️ 性能不深入到算子</text>
+
+      <!-- Tool 5 -->
+      <rect x="734" y="234" width="162" height="110" rx="8" fill="#f1ecfc" stroke="#7a4fd6" stroke-width="1.4"/>
+      <text x="815" y="254" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5e35b1">5. Evaluations</text>
+      <text x="815" y="272" text-anchor="middle" font-size="10.5" font-weight="600" fill="#15171a">粒度：任务/业务质量</text>
+      <text x="815" y="291" text-anchor="middle" font-size="10" fill="#4a4f57">端到端准确率 / F1 基准</text>
+      <text x="815" y="307" text-anchor="middle" font-size="10" fill="#4a4f57">判断微调/量化后好不好用</text>
+      <text x="815" y="323" text-anchor="middle" font-size="10" fill="#5e35b1">与数值 Sync Point 正交</text>
+    </svg>
+    <figcaption>图 2：PyTorch 参考真值与 Core AI 特化编译链（上），以及五件套诊断工具的粒度分工（下）。</figcaption>
+  </figure>
 </section>
 
 <section id="c-synergy">
   <h2>09　Core AI Debugger × AI 内核三层协同</h2>
   <p>结合 AI 内核（<code>Client ↔ AHP/MCP ↔ Agent Host</code>）与 <code>_findings-devecocode.md</code>，将鸿蒙端侧调试划分为三层正交职责，避免“能力锁死在单一插件”或“维护两套实现漂移”：</p>
+  <figure class="fig">
+    <svg viewBox="0 0 920 338" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DevEco 8.0 三层协同闭环架构图">
+      <defs>
+        <marker id="s-arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#3574f0"/></marker>
+        <marker id="s-arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#7a4fd6"/></marker>
+        <marker id="s-arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#1f8a4c"/></marker>
+      </defs>
+
+      <!-- Top Left: Studio -->
+      <rect x="24" y="20" width="320" height="96" rx="10" fill="#edf3ff" stroke="#3574f0" stroke-width="1.6"/>
+      <text x="184" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#2357c2">DevEco Studio（人类图形深挖界面）</text>
+      <text x="184" y="66" text-anchor="middle" font-size="11" fill="#15171a">模型结构图 · Sync Point 热力图 · 五段能力泳道</text>
+      <text x="184" y="85" text-anchor="middle" font-size="11" fill="#4a4f57">Device Box 实时预览 · 源码行 Code Lens 锚点</text>
+      <text x="184" y="103" text-anchor="middle" font-size="10.5" font-weight="600" fill="#2357c2">负责“看得见”与真机现场捕获</text>
+
+      <!-- Cross-frame bidirectional arrows between Studio and DevEco Code -->
+      <line x1="348" y1="52" x2="572" y2="52" stroke="#1f8a4c" stroke-width="1.8" marker-end="url(#s-arr-g)"/>
+      <rect x="378" y="32" width="164" height="18" rx="4" fill="#e6f5ec"/>
+      <text x="460" y="45" text-anchor="middle" font-size="10.5" font-weight="700" fill="#146334">Add to Chat (带现场入聊)</text>
+
+      <line x1="572" y1="88" x2="348" y2="88" stroke="#3574f0" stroke-width="1.8" marker-end="url(#s-arr-b)"/>
+      <rect x="378" y="92" width="164" height="18" rx="4" fill="#edf3ff"/>
+      <text x="460" y="105" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2357c2">改完深链跳转回比对视图</text>
+
+      <!-- Top Right: DevEco Code & External Agent Host -->
+      <rect x="576" y="20" width="320" height="96" rx="10" fill="#f1ecfc" stroke="#7a4fd6" stroke-width="1.6"/>
+      <text x="736" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#5e35b1">DevEco Code &amp; 外部 Agent（AI 内核）</text>
+      <text x="736" y="66" text-anchor="middle" font-size="11" fill="#15171a">DevEco Code 首方零配置 · Claude / Codex 接入</text>
+      <text x="736" y="85" text-anchor="middle" font-size="11" fill="#4a4f57">改 ArkTS 前后处理 / 改量化精度 / 跑自动化门禁</text>
+      <text x="736" y="103" text-anchor="middle" font-size="10.5" font-weight="600" fill="#5e35b1">负责“自动化批处理”与“自动改代码”</text>
+
+      <!-- Downward arrows to Shared Headless Base -->
+      <line x1="184" y1="118" x2="290" y2="152" stroke="#3574f0" stroke-width="1.6" marker-end="url(#s-arr-b)"/>
+      <line x1="736" y1="118" x2="630" y2="152" stroke="#7a4fd6" stroke-width="1.6" marker-end="url(#s-arr-p)"/>
+
+      <!-- Middle Shared Base: CLI / MCP / Skill -->
+      <rect x="120" y="154" width="680" height="72" rx="10" fill="#ffffff" stroke="#15171a" stroke-width="1.6"/>
+      <text x="460" y="177" text-anchor="middle" font-size="12.5" font-weight="700" fill="#15171a">同源无头能力底座：deveco CLI + MCP Server + Official Skill</text>
+      <text x="460" y="198" text-anchor="middle" font-size="11" fill="#4a4f57">deveco aimodel inspect / run / compare --gate  |  capability.trace  |  intent.replay</text>
+      <text x="460" y="216" text-anchor="middle" font-size="10.5" font-weight="600" fill="#b76e00">避免能力锁死单一插件 · 保证人机与夜间 CI 跑同一套真值计算</text>
+
+      <!-- Downward arrow to Device Capability Chain -->
+      <line x1="460" y1="228" x2="460" y2="254" stroke="#1f8a4c" stroke-width="1.8" marker-start="url(#s-arr-g)" marker-end="url(#s-arr-g)"/>
+
+      <!-- Bottom: HarmonyOS Capability Chain -->
+      <rect x="24" y="256" width="872" height="66" rx="10" fill="#e6f5ec" stroke="#1f8a4c" stroke-width="1.5"/>
+      <text x="460" y="278" text-anchor="middle" font-size="12" font-weight="700" fill="#146334">被测真机链路：鸿蒙应用五段能力链 (C = Event_UI → Pre_ArkTS → Infer(Model_exec) → Post_ArkTS → Render)</text>
+      <text x="460" y="299" text-anchor="middle" font-size="11" fill="#15171a">① 小艺 / UI 触发 → ② ArkTS 前处理（常出隐性缩放/色彩空间坑） → ③ 端侧模型推理 → ④ 后处理 → ⑤ 渲染上屏</text>
+    </svg>
+    <figcaption>图 3：DevEco Studio（图形视图）、AI 内核 / DevEco Code（代理改码）与同源 CLI / MCP 底座的三层协同闭环。</figcaption>
+  </figure>
   <div class="tw">
     <table>
       <thead><tr><th>协同层</th><th>能力本体（算 / 采）</th><th>谁来可视化查看</th><th>谁来执行修复</th></tr></thead>
