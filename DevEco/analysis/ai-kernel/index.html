@@ -27,18 +27,19 @@
 <div class="wrap">
 <header class="report-header">
   <div class="crumb"><a href="../../index.html">启动页</a> / 学习笔记 · AI 内核 × Core AI Debugger</div>
-  <div class="eyebrow">RESEARCH NOTES · AI KERNEL (01) + CORE AI DEBUGGER (04) · 2026-12-28</div>
-  <h1>AI 内核（Agent Runtime &amp; Host）与 Core AI Debugger 学习笔记</h1>
-  <p class="lede">系统梳理 IDE「AI 内核」的三层解耦架构（VS Code 源码 &amp; v1.146–v1.151 实证）、跨框架跳转机制，以及 Apple Core AI Debugger 核心概念体系与两者在 DevEco 8.0 中的协同边界。关键论断均附五档证据强度与双路径手算复核。</p>
+  <div class="eyebrow">RESEARCH NOTES · AI KERNEL (01) + CORE AI DEBUGGER (04) + CORE AI TALK (05) · 2026-12-28</div>
+  <h1>AI 内核（Agent Runtime &amp; Host）与 Core AI 全貌学习笔记</h1>
+  <p class="lede">系统梳理 IDE「AI 内核」三层解耦架构（VS Code 源码 &amp; v1.146–v1.151 实证）、Apple Core AI 官方全貌与 Swift API 实战（PyTorch 导出 → 不可逃逸视图 → KV Cache State → 两阶段特化 → 官方 AI Skills），以及两者在 DevEco 8.0 中的协同边界。</p>
   <div class="status">
     <span class="pill p-blue">AI 内核 · 笔记 01</span>
     <span class="pill p-pur">Core AI Debugger · 笔记 04</span>
-    <span class="pill p-green">已核实 VS Code 源码与官方实证</span>
+    <span class="pill p-green">Core AI 全貌 · 笔记 05（官方逐字稿）</span>
     <span class="pill p-warn">含 3 处前置边界待确认</span>
   </div>
   <div class="md-bar">
     <a href="ai-kernel-学习笔记01-宿主解耦与IDE协同架构.md" target="_blank" rel="noopener">Markdown 原稿：AI 内核 01 ↗</a>
-    <a href="../core-ai-debugger/core-ai-debugger-学习笔记04-概念总览与AI内核协同.md" target="_blank" rel="noopener">Markdown 原稿：Core AI Debugger 04 ↗</a>
+    <a href="../core-ai-debugger/core-ai-debugger-学习笔记04-概念总览与AI内核协同.md" target="_blank" rel="noopener">Markdown 原稿：Core AI 04 ↗</a>
+    <a href="../core-ai-debugger/core-ai-debugger-学习笔记05-CoreAI框架全貌与工程实战.md" target="_blank" rel="noopener">Markdown 原稿：Core AI 05 ↗</a>
     <a href="../core-ai-debugger/index.html" target="_blank" rel="noopener">Core AI Debugger 主报告 ↗</a>
     <a href="../ai-experience-system-report/index.html#comp-vscode-kernel" target="_blank" rel="noopener">VS Code 最新 AI 内核对照卡 ↗</a>
   </div>
@@ -63,8 +64,11 @@
     <a href="#c-tools"><span class="toc-num">08</span><span>五件套工具与粒度边界</span></a>
     <a href="#c-synergy"><span class="toc-num">09</span><span>与 AI 内核的三层协同</span></a>
     <a href="#c-calc"><span class="toc-num">10</span><span>手算示例与边界缺口</span></a>
+    <div class="sd-group">第三部分 · Core AI 全貌（05）</div>
+    <a href="#c-lifecycle"><span class="toc-num">11</span><span>贪吃蛇实战、State 与预编译</span></a>
+    <a href="#c-ecosystem"><span class="toc-num">12</span><span>AI Skills 与 8.0 实证启发</span></a>
     <div class="sd-group">收尾与溯源</div>
-    <a href="#todo"><span class="toc-num">11</span><span>待深化清单</span></a>
+    <a href="#todo"><span class="toc-num">13</span><span>待深化清单</span></a>
     <a href="#refs"><span class="toc-num">参</span><span>一手源码与官方文档</span></a>
   </nav>
   <p class="sidebar-note">证据标注：<span class="ev o">✅ 原文</span><span class="ev t">📄 标题级</span><span class="ev m">🔍 多源</span><span class="ev s">⚠️ 单一来源</span><span class="ev i">🔸 推断</span></p>
@@ -1056,13 +1060,181 @@ MSE 之比 = 10^(13.40 / 10) = 10^1.34 ≈ 21.88
   </ul>
 </section>
 
+<!-- ==================== PART 3: CORE AI FULL FRAMEWORK (05) ==================== -->
+<div class="zone"><b>第三部分　Core AI 框架全貌与工程实战</b><span>学习笔记 05 · 官方讲座完整拆解：Swift 不可逃逸视图、KV Cache State、两阶段预编译与 AI Skills</span></div>
+
+<section id="c-lifecycle">
+  <h2>11　端到端实战：SnakeTransformer 五步流水线与优化三剑客</h2>
+  <div class="conclusion">
+    <span class="k">一句话结论</span>
+    <b>Core AI 是从头打造、驱动设备端 Apple 智能（Apple Intelligence）并全面向第三方开放的端侧推理体系</b>（覆盖会议声纹小模型、VLM 到 <b>700 亿参数本地智能体</b>）；核心工程规律是<b>在 Python 离开前先用绑定验真、在 Swift 用 <code>NDArray.MutableView</code> 不可逃逸类型保零拷贝内存安全、用 <code>State</code> 原位更新消掉 KV 重算、并在 Mac 构建期把特化的编译重头戏提前预编译</b> <span class="ev o">✅ 原文</span>。
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 920 392" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Core AI 端到端工程流水线与 KV Cache State 和两阶段特化示意图">
+      <defs>
+        <marker id="f12-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#3574f0"/></marker>
+        <marker id="f12-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#1f8a4c"/></marker>
+      </defs>
+
+      <!-- Row 1: Python Export + Pre-check -->
+      <rect x="10" y="10" width="900" height="106" rx="12" fill="#fafbfc" stroke="#e3e5e9"/>
+      <text x="24" y="31" font-size="11.5" font-weight="700" fill="#146334">阶段一 · Python 构建与离开前验真（coreai-torch + Core AI Python 绑定）</text>
+
+      <rect x="24" y="44" width="166" height="58" rx="8" fill="#ffffff" stroke="#1f8a4c" stroke-width="1.4"/>
+      <text x="107" y="66" text-anchor="middle" font-size="11" font-weight="700" fill="#15171a">PyTorch 模型</text>
+      <text x="107" y="84" text-anchor="middle" font-size="10" fill="#4a4f57">SnakeTransformer 检查点</text>
+
+      <line x1="192" y1="73" x2="216" y2="73" stroke="#1f8a4c" stroke-width="1.5" marker-end="url(#f12-g)"/>
+      <rect x="220" y="44" width="218" height="58" rx="8" fill="#ffffff" stroke="#1f8a4c" stroke-width="1.4"/>
+      <text x="329" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="#146334">torch.export + 分解表</text>
+      <text x="329" y="81" text-anchor="middle" font-size="10" fill="#4a4f57">加 dynamic_shapes（防锁死在 5）</text>
+      <text x="329" y="95" text-anchor="middle" font-size="9.5" fill="#7a808a">算子按 Core AI 分解表拆解</text>
+
+      <line x1="440" y1="73" x2="464" y2="73" stroke="#1f8a4c" stroke-width="1.5" marker-end="url(#f12-g)"/>
+      <rect x="468" y="44" width="194" height="58" rx="8" fill="#edf3ff" stroke="#3574f0" stroke-width="1.5"/>
+      <text x="565" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="#2357c2">TorchConverter 导出</text>
+      <text x="565" y="81" text-anchor="middle" font-size="10" fill="#15171a">inputs / outputs / state_names</text>
+      <text x="565" y="95" text-anchor="middle" font-size="9.5" fill="#2357c2">生成跨设备 .aimodel 文件</text>
+
+      <line x1="664" y1="73" x2="688" y2="73" stroke="#1f8a4c" stroke-width="1.5" marker-end="url(#f12-g)"/>
+      <rect x="692" y="44" width="204" height="58" rx="8" fill="#e6f5ec" stroke="#1f8a4c" stroke-width="1.6"/>
+      <text x="794" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="#146334">离开 Python 前先验真</text>
+      <text x="794" y="81" text-anchor="middle" font-size="10" fill="#15171a">Python 绑定同跑原模型与 .aimodel</text>
+      <text x="794" y="95" text-anchor="middle" font-size="9.5" fill="#146334">断言数值误差 &lt; 阈值才进 Xcode</text>
+
+      <!-- Row 2: Xcode & Swift Runtime -->
+      <rect x="10" y="128" width="900" height="106" rx="12" fill="#fafbfc" stroke="#e3e5e9"/>
+      <text x="24" y="149" font-size="11.5" font-weight="700" fill="#2357c2">阶段二 · Xcode 查验与现代 Swift 运行时集成（内存安全 + 不可逃逸零拷贝）</text>
+
+      <rect x="24" y="162" width="194" height="58" rx="8" fill="#ffffff" stroke="#3574f0" stroke-width="1.4"/>
+      <text x="121" y="182" text-anchor="middle" font-size="11" font-weight="700" fill="#15171a">Xcode Functions 标签</text>
+      <text x="121" y="199" text-anchor="middle" font-size="10" fill="#4a4f57">1 个 .aimodel 可含多函数</text>
+      <text x="121" y="213" text-anchor="middle" font-size="9.5" fill="#2357c2">动态维显示为 ?（如 [?, H]）</text>
+
+      <line x1="220" y1="191" x2="244" y2="191" stroke="#3574f0" stroke-width="1.5" marker-end="url(#f12-b)"/>
+      <rect x="248" y="162" width="194" height="58" rx="8" fill="#ffffff" stroke="#3574f0" stroke-width="1.4"/>
+      <text x="345" y="182" text-anchor="middle" font-size="11" font-weight="700" fill="#2357c2">AIModel &amp; InferenceFunction</text>
+      <text x="345" y="199" text-anchor="middle" font-size="10" fill="#4a4f57">App 初始化时由 URL 载入</text>
+      <text x="345" y="213" text-anchor="middle" font-size="9.5" fill="#7a808a">代表已加载的可执行计算图</text>
+
+      <line x1="444" y1="191" x2="468" y2="191" stroke="#3574f0" stroke-width="1.5" marker-end="url(#f12-b)"/>
+      <rect x="472" y="162" width="212" height="58" rx="8" fill="#edf3ff" stroke="#3574f0" stroke-width="1.6"/>
+      <text x="578" y="182" text-anchor="middle" font-size="11" font-weight="700" fill="#2357c2">NDArray.MutableView</text>
+      <text x="578" y="199" text-anchor="middle" font-size="10" fill="#15171a">Swift 不可逃逸类型（防悬垂）</text>
+      <text x="578" y="213" text-anchor="middle" font-size="9.5" fill="#2357c2">安全写入特征并直读底层存储</text>
+
+      <line x1="686" y1="191" x2="710" y2="191" stroke="#3574f0" stroke-width="1.5" marker-end="url(#f12-b)"/>
+      <rect x="714" y="162" width="182" height="58" rx="8" fill="#f1ecfc" stroke="#7a4fd6" stroke-width="1.5"/>
+      <text x="805" y="182" text-anchor="middle" font-size="11" font-weight="700" fill="#5e35b1">.run(states:) 执行</text>
+      <text x="805" y="199" text-anchor="middle" font-size="10" fill="#15171a">输出 logit → argmax 采样</text>
+      <text x="805" y="213" text-anchor="middle" font-size="9.5" fill="#5e35b1">同时原位读写 K/V State</text>
+
+      <!-- Row 3: Three Core Optimization Mechanisms -->
+      <rect x="10" y="246" width="292" height="134" rx="10" fill="#fdf1e3" stroke="#b76e00" stroke-width="1.4"/>
+      <text x="24" y="268" font-size="11.5" font-weight="700" fill="#8f5500">优化 1 · KV Cache 状态原位更新</text>
+      <text x="24" y="289" font-size="10.5" fill="#9c0008">❌ 旧：喂全历史 → O(L²) 越玩越慢</text>
+      <text x="24" y="308" font-size="10.5" fill="#146334">✅ 新：torch.register_buffer 存 K/V</text>
+      <text x="24" y="326" font-size="10" fill="#15171a">• 每步只传最新 1 帧 + states 视图</text>
+      <text x="24" y="343" font-size="10" fill="#15171a">• 第 100 步重算量比无缓存降 ~100 倍</text>
+      <text x="24" y="364" font-size="9.5" font-weight="600" fill="#8f5500">不适用：单帧分类等无历史状态任务</text>
+
+      <rect x="314" y="246" width="300" height="134" rx="10" fill="#f6f9ff" stroke="#3574f0" stroke-width="1.4"/>
+      <text x="328" y="268" font-size="11.5" font-weight="700" fill="#2357c2">优化 2 · 两阶段特化与缓存管控</text>
+      <text x="328" y="289" font-size="10.5" fill="#15171a">① 核心编译切分（占大头 → Mac 预编译）</text>
+      <text x="328" y="308" font-size="10.5" fill="#15171a">② 设备/OS/计算单元绑定（端侧轻量化）</text>
+      <text x="328" y="326" font-size="10" fill="#4a4f57">• 下载资产后显式后台预特化，避开交互期</text>
+      <text x="328" y="343" font-size="10" fill="#4a4f57">• AIModelCache 判 nil 控入口 / App Group 共享</text>
+      <text x="328" y="364" font-size="9.5" font-weight="600" fill="#2357c2">支持 SpecializationOptions 精细选优</text>
+
+      <rect x="626" y="246" width="284" height="134" rx="10" fill="#f4fbf7" stroke="#1f8a4c" stroke-width="1.4"/>
+      <text x="640" y="268" font-size="11.5" font-weight="700" fill="#146334">优化 3 · 高频推理去开销与自定算子</text>
+      <text x="640" y="289" font-size="10.5" fill="#15171a">• 按最优内存布局分配（免推理期重排）</text>
+      <text x="640" y="308" font-size="10.5" fill="#15171a">• 预分配输出缓冲区（免逐帧堆分配）</text>
+      <text x="640" y="326" font-size="10.5" fill="#15171a">• Async 值串联多函数管线</text>
+      <text x="640" y="345" font-size="10.5" font-weight="600" fill="#5e35b1">• Metal 4 自定义 GPU 算子内核</text>
+      <text x="640" y="364" font-size="9.5" fill="#4a4f57">常规场景直接用高层 API，不必过早下沉</text>
+    </svg>
+    <figcaption>图 12：Apple Core AI 官方实战全流程——Python 先验、Swift 不可逃逸视图、KV Cache 原位更新与两阶段预编译。</figcaption>
+  </figure>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th>新确认的关键机制</th><th>此前认知盲区</th><th>讲座一手原文事实（<span class="ev o">✅ 原文</span>）</th></tr></thead>
+      <tbody>
+        <tr><th>离开 Python 前自验真</th><td>以为要等进 Xcode Debugger 才能查数值偏差</td><td>用 Core AI Python 绑定直接在脚本里双跑 PyTorch 与 <code>.aimodel</code>，断言误差达标后再进工程</td></tr>
+        <tr><th>不可逃逸内存安全视图</th><td>只知 <code>NDArray</code> 存张量</td><td>读写均通过 Swift 不可逃逸类型 <code>NDArray.MutableView</code>，无额外拷贝且编译器防内存逃逸</td></tr>
+        <tr><th>特化内部的“大头”在哪</th><td>只知首次加载会慢，不知为何预编译有效</td><td>阶段 ① 核心编译（切分/规划/优化）占大头且可在 Mac 提前做；阶段 ② 设备/OS 绑定在端侧极快完成</td></tr>
+        <tr><th>缓存与高频去开销</th><td>未掌握工程管控方法</td><td><code>AIModelCache</code> 判 <code>nil</code> 控功能入口、可清理与 App Group 共享；高频支持最优布局/预分配输出/Async 串联</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="c-ecosystem">
+  <h2>12　Apple 生态四件套与对鸿蒙 8.0 的实锤印证</h2>
+  <p>讲座结尾披露了 Apple 给开发者配套的完整基础设施，尤其是 <b>Core AI AI Skills</b> 与 <b>Foundation Models 自定义模型接口</b>，直接从苹果官方角度验证了本笔记第二部分推导的「无头能力 + Agent Skill + Studio 可视化」路线 <span class="ev o">✅ 原文</span>：</p>
+  <figure class="fig">
+    <svg viewBox="0 0 920 278" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Apple Core AI 生态四件套与鸿蒙 DevEco 8.0 借鉴矩阵">
+      <defs>
+        <marker id="f13-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#7a4fd6"/></marker>
+      </defs>
+
+      <!-- Left: Apple Ecosystem 4-Piece -->
+      <rect x="10" y="10" width="430" height="258" rx="12" fill="#f9f6ff" stroke="#d4c4f7"/>
+      <text x="26" y="33" font-size="12" font-weight="700" fill="#5e35b1">Apple 官方 Core AI 配套四件套（✅ 讲座原文）</text>
+
+      <rect x="26" y="48" width="398" height="44" rx="8" fill="#ffffff" stroke="#7a4fd6"/>
+      <text x="40" y="67" font-size="11" font-weight="700" fill="#15171a">1. Core AI 模型存储库（Model Repository）</text>
+      <text x="40" y="84" font-size="10" fill="#4a4f57">热门开源模型一条命令即可完成转换并针对 Apple 芯片优化</text>
+
+      <rect x="26" y="100" width="398" height="48" rx="8" fill="#f1ecfc" stroke="#7a4fd6" stroke-width="1.8"/>
+      <text x="40" y="120" font-size="11" font-weight="700" fill="#5e35b1">2. Core AI AI Skills（官方直出 Agent 技能！）</text>
+      <text x="40" y="138" font-size="10" fill="#15171a">官方把构建、优化与转换打包成编程 Agent 可直接调用的 Skill</text>
+
+      <rect x="26" y="156" width="398" height="48" rx="8" fill="#ffffff" stroke="#3574f0"/>
+      <text x="40" y="176" font-size="11" font-weight="700" fill="#2357c2">3. Swift 工具包 + Foundation Models 接口</text>
+      <text x="40" y="194" font-size="10" fill="#4a4f57">内置布局/异步优化，允许开发者自带语言模型与 Token 采样策略接入系统框架</text>
+
+      <rect x="26" y="212" width="398" height="42" rx="8" fill="#ffffff" stroke="#7a808a"/>
+      <text x="40" y="230" font-size="11" font-weight="700" fill="#15171a">4. 底层算子与调试配套（Metal 4 + Gauge + Instruments + Debugger）</text>
+      <text x="40" y="245" font-size="10" fill="#4a4f57">从模型编写自定 GPU 内核到运行时全栈观测打通</text>
+
+      <!-- Bridge arrows -->
+      <line x1="442" y1="124" x2="476" y2="124" stroke="#7a4fd6" stroke-width="2" marker-end="url(#f13-p)"/>
+      <line x1="442" y1="180" x2="476" y2="180" stroke="#7a4fd6" stroke-width="2" marker-end="url(#f13-p)"/>
+
+      <!-- Right: DevEco 8.0 4 Takeaways -->
+      <rect x="480" y="10" width="430" height="258" rx="12" fill="#f4fbf7" stroke="#b3dfc4"/>
+      <text x="496" y="33" font-size="12" font-weight="700" fill="#146334">对鸿蒙 DevEco 8.0 的 4 条实证纠偏与加码（🔸 推断）</text>
+
+      <rect x="496" y="48" width="398" height="48" rx="8" fill="#ffffff" stroke="#1f8a4c"/>
+      <text x="510" y="68" font-size="11" font-weight="700" fill="#146334">① 实锤验证“Official Skill + 无头 CLI/MCP”</text>
+      <text x="510" y="86" font-size="10" fill="#15171a">Apple 都做 AI Skills 了，DevEco aimodel 更应把 Skill 与 CLI 作为一等交付</text>
+
+      <rect x="496" y="104" width="398" height="48" rx="8" fill="#e6f5ec" stroke="#1f8a4c" stroke-width="1.5"/>
+      <text x="510" y="124" font-size="11" font-weight="700" fill="#146334">② 增设“State / KV Cache 与冷启动预编译”观测</text>
+      <text x="510" y="142" font-size="10" fill="#15171a">Profiler 泳道应标出：是否未用 KV State 导致二次方降速、首次特化是否卡主线程</text>
+
+      <rect x="496" y="160" width="398" height="48" rx="8" fill="#ffffff" stroke="#3574f0"/>
+      <text x="510" y="180" font-size="11" font-weight="700" fill="#2357c2">③ 借鉴“自研模型接入系统语言/意图框架”</text>
+      <text x="510" y="198" font-size="10" fill="#15171a">类比 Foundation Models，思考三方端侧小模型如何标准化接入鸿蒙意图与小艺</text>
+
+      <rect x="496" y="216" width="398" height="38" rx="8" fill="#fdf1e3" stroke="#b76e00"/>
+      <text x="510" y="239" font-size="10.5" font-weight="700" fill="#8f5500">④ ArkTS 高频循环提示：识别每帧重排布局与重复 Tensor 分配</text>
+    </svg>
+    <figcaption>图 13：Apple Core AI 官方四件套生态（左）对鸿蒙 DevEco 8.0 规划的四项直接验证与增补建议（右）。</figcaption>
+  </figure>
+</section>
+
 <section id="todo">
-  <h2>11　待深化清单</h2>
+  <h2>13　待深化清单</h2>
   <ul class="todo">
     <li><input type="checkbox" disabled/> <span>精读 VS Code <code>channels-session/actions.ts</code>，梳理 <code>ChatTurnStarted</code> 到 <code>ChatTurnComplete</code> 的完整状态机。</span></li>
     <li><input type="checkbox" disabled/> <span>核实 <code>run_program</code> 本地 JS 沙箱引擎选型及超时/内存配额上限。</span></li>
     <li><input type="checkbox" disabled/> <span>向工具链与 CLI 团队确认 MindSpore Lite / CANN 算子中间值导出能力，以及 DevEco CLI 去 Studio 依赖与 Linux 版本节奏。</span></li>
     <li><input type="checkbox" disabled/> <span>补齐从 VS Code <code>Agent Host</code> 通道协议映射到 DevEco <code>aimodel</code> / <code>capability</code> MCP 工具契约的接口示例。</span></li>
+    <li><input type="checkbox" disabled/> <span>跟踪 Apple《深入探索 Core AI 模型编写与优化》《管理模型特化和缓存》《提前编译 Core AI 模型》与公开 Core AI <code>AI Skills</code> 仓库细节。</span></li>
   </ul>
 </section>
 
@@ -1073,7 +1245,8 @@ MSE 之比 = 10^(13.40 / 10) = 10^1.34 ≈ 21.88
     <li><a href="https://code.visualstudio.com/blogs/2026/11/18/copilot-harness" target="_blank" rel="noopener">The Copilot harness: Building on a shared foundation</a>（2026-11-18 官方博客，<span class="ev o">✅ 原文</span>）</li>
     <li><a href="https://code.visualstudio.com/updates/v1_151" target="_blank" rel="noopener">Visual Studio Code 1.151 Release Notes</a> &amp; <a href="https://code.visualstudio.com/updates/v1_146" target="_blank" rel="noopener">1.146 Notes</a>（<span class="ev o">✅ 原文</span>）</li>
     <li><a href="https://developer.apple.com/core-ai-debugger/" target="_blank" rel="noopener">Core AI Debugger · Apple Developer</a>（<span class="ev o">✅ 原文</span>）及 <a href="../core-ai-debugger/index.html">Core AI Debugger 主报告</a></li>
-    <li>系列笔记原文：<a href="ai-kernel-学习笔记01-宿主解耦与IDE协同架构.md">AI 内核 01 (.md)</a> · <a href="../core-ai-debugger/core-ai-debugger-学习笔记01-调试器界面与分析逻辑.md">Core AI 01 (.md)</a> · <a href="../core-ai-debugger/core-ai-debugger-学习笔记02-场景价值与截图研究.md">02 (.md)</a> · <a href="../core-ai-debugger/core-ai-debugger-学习笔记04-概念总览与AI内核协同.md">04 (.md)</a></li>
+    <li>Apple Core AI 团队官方技术讲座完整中文字幕原文（<code>SnakeTransformer</code>、Swift API、KV Cache State、两阶段特化/预编译、Metal 4、Core AI Model Repo &amp; AI Skills、<span class="ev o">✅ 原文</span>）</li>
+    <li>系列笔记原文：<a href="ai-kernel-学习笔记01-宿主解耦与IDE协同架构.md">AI 内核 01 (.md)</a> · <a href="../core-ai-debugger/core-ai-debugger-学习笔记01-调试器界面与分析逻辑.md">Core AI 01 (.md)</a> · <a href="../core-ai-debugger/core-ai-debugger-学习笔记02-场景价值与截图研究.md">02 (.md)</a> · <a href="../core-ai-debugger/core-ai-debugger-学习笔记04-概念总览与AI内核协同.md">04 (.md)</a> · <a href="../core-ai-debugger/core-ai-debugger-学习笔记05-CoreAI框架全貌与工程实战.md">05 (.md)</a></li>
   </ol>
 </section>
 
