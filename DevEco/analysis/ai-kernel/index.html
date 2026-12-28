@@ -217,10 +217,136 @@
     <li><b>Model_m</b>：实际推理的大语言模型（Claude / GPT / DeepSeek 等，支持热切换或 Router 路由）。</li>
   </ul>
   <p class="note">该记号直接回答“变什么、不变什么”：<b>关窗/换手机查看</b>只换 <code>Client_i</code>，<code>Host</code> 与 <code>Harness_k</code> 不变；<b>Handoff 交棒</b>切换 <code>Harness_k</code>，<code>Client_i</code> 与会话目录不变；<b>换模型/Router</b> 只换 <code>Model_m</code>，工具与权限引擎不变。</p>
+  <figure class="fig">
+    <svg viewBox="0 0 920 278" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="五元组变与不变场景对照图">
+      <rect x="10" y="10" width="900" height="258" rx="12" fill="#fafbfc" stroke="#e3e5e9"/>
+      <text x="26" y="32" font-size="12" font-weight="700" fill="#15171a">一眼看懂五元组：不同操作到底“换了哪一块，保住了哪几块”（橙虚线框 = 替换项，绿实线框 = 常驻不动）</text>
+
+      <!-- Header columns -->
+      <text x="315" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#4a4f57">Client_i (前端窗口)</text>
+      <text x="488" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#4a4f57">Agent Host (会话主权)</text>
+      <text x="660" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#4a4f57">Harness_k (执行底座)</text>
+      <text x="822" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#4a4f57">Model_m (LLM)</text>
+
+      <!-- Row 1: Close window / switch phone -->
+      <rect x="24" y="64" width="194" height="54" rx="8" fill="#ffffff" stroke="#e3e5e9"/>
+      <text x="36" y="86" font-size="11.5" font-weight="700" fill="#15171a">场景 1：关窗 / 换手机看</text>
+      <text x="36" y="105" font-size="10.5" fill="#3574f0">后台任务照跑，重连接着看</text>
+
+      <rect x="232" y="64" width="166" height="54" rx="8" fill="#fdf1e3" stroke="#b76e00" stroke-width="1.8" stroke-dasharray="5,3"/>
+      <text x="315" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="#8f5500">🔄 切换 Client_i</text>
+      <text x="315" y="104" text-anchor="middle" font-size="10.5" fill="#4a4f57">Editor → Mobile / Web</text>
+
+      <rect x="410" y="64" width="156" height="54" rx="8" fill="#e6f5ec" stroke="#1f8a4c" stroke-width="1.4"/>
+      <text x="488" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="#146334">🔒 Host 不变</text>
+      <text x="488" y="104" text-anchor="middle" font-size="10" fill="#4a4f57">agent-host.db 不断</text>
+
+      <rect x="578" y="64" width="164" height="54" rx="8" fill="#e6f5ec" stroke="#1f8a4c" stroke-width="1.4"/>
+      <text x="660" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="#146334">🔒 Harness 不变</text>
+      <text x="660" y="104" text-anchor="middle" font-size="10" fill="#4a4f57">沙箱与工具循环继续</text>
+
+      <rect x="754" y="64" width="138" height="54" rx="8" fill="#e6f5ec" stroke="#1f8a4c" stroke-width="1.4"/>
+      <text x="823" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="#146334">🔒 Model 不变</text>
+      <text x="823" y="104" text-anchor="middle" font-size="10" fill="#4a4f57">同一上下文推理</text>
+
+      <!-- Row 2: Handoff -->
+      <rect x="24" y="130" width="194" height="54" rx="8" fill="#ffffff" stroke="#e3e5e9"/>
+      <text x="36" y="152" font-size="11.5" font-weight="700" fill="#15171a">场景 2：Handoff 同聊交棒</text>
+      <text x="36" y="171" font-size="10.5" fill="#7a4fd6">规划师交棒给编码 Agent</text>
+
+      <rect x="232" y="130" width="166" height="54" rx="8" fill="#e6f5ec" stroke="#1f8a4c" stroke-width="1.4"/>
+      <text x="315" y="152" text-anchor="middle" font-size="11" font-weight="700" fill="#146334">🔒 Client 不变</text>
+      <text x="315" y="170" text-anchor="middle" font-size="10" fill="#4a4f57">还在同一窗口聊天框</text>
+
+      <rect x="410" y="130" width="156" height="54" rx="8" fill="#e6f5ec" stroke="#1f8a4c" stroke-width="1.4"/>
+      <text x="488" y="152" text-anchor="middle" font-size="11" font-weight="700" fill="#146334">🔒 Session 不变</text>
+      <text x="488" y="170" text-anchor="middle" font-size="10" fill="#4a4f57">共享会话目录与历史</text>
+
+      <rect x="578" y="130" width="164" height="54" rx="8" fill="#fdf1e3" stroke="#b76e00" stroke-width="1.8" stroke-dasharray="5,3"/>
+      <text x="660" y="152" text-anchor="middle" font-size="11" font-weight="700" fill="#8f5500">🔄 切换 Harness_k</text>
+      <text x="660" y="170" text-anchor="middle" font-size="10.5" fill="#4a4f57">Copilot → Claude / Codex</text>
+
+      <rect x="754" y="130" width="138" height="54" rx="8" fill="#f1ecfc" stroke="#7a4fd6" stroke-width="1.3"/>
+      <text x="823" y="152" text-anchor="middle" font-size="11" font-weight="700" fill="#5e35b1">按需随动</text>
+      <text x="823" y="170" text-anchor="middle" font-size="10" fill="#4a4f57">由新 Harness 指定</text>
+
+      <!-- Row 3: Switch LLM -->
+      <rect x="24" y="196" width="194" height="54" rx="8" fill="#ffffff" stroke="#e3e5e9"/>
+      <text x="36" y="218" font-size="11.5" font-weight="700" fill="#15171a">场景 3：切模型 / Router</text>
+      <text x="36" y="237" font-size="10.5" fill="#4a4f57">换模型不等于换 AI 内核</text>
+
+      <rect x="232" y="196" width="166" height="54" rx="8" fill="#e6f5ec" stroke="#1f8a4c" stroke-width="1.4"/>
+      <text x="315" y="218" text-anchor="middle" font-size="11" font-weight="700" fill="#146334">🔒 Client 不变</text>
+      <text x="315" y="236" text-anchor="middle" font-size="10" fill="#4a4f57">界面体验零割裂</text>
+
+      <rect x="410" y="196" width="156" height="54" rx="8" fill="#e6f5ec" stroke="#1f8a4c" stroke-width="1.4"/>
+      <text x="488" y="218" text-anchor="middle" font-size="11" font-weight="700" fill="#146334">🔒 Host 不变</text>
+      <text x="488" y="236" text-anchor="middle" font-size="10" fill="#4a4f57">同一 Session 继续写</text>
+
+      <rect x="578" y="196" width="164" height="54" rx="8" fill="#e6f5ec" stroke="#1f8a4c" stroke-width="1.4"/>
+      <text x="660" y="218" text-anchor="middle" font-size="11" font-weight="700" fill="#146334">🔒 Harness 不变</text>
+      <text x="660" y="236" text-anchor="middle" font-size="10" fill="#4a4f57">MCP 与权限规则照旧</text>
+
+      <rect x="754" y="196" width="138" height="54" rx="8" fill="#fdf1e3" stroke="#b76e00" stroke-width="1.8" stroke-dasharray="5,3"/>
+      <text x="823" y="218" text-anchor="middle" font-size="11" font-weight="700" fill="#8f5500">🔄 仅换 Model_m</text>
+      <text x="823" y="236" text-anchor="middle" font-size="10.5" fill="#4a4f57">Claude / GPT / 本地</text>
+    </svg>
+    <figcaption>图 1：五元组“变什么 vs 不变什么”场景对照——AI 内核之所以稳定，靠的是把变化严格隔离在单一列。</figcaption>
+  </figure>
 </section>
 
 <section id="k-terms">
   <h2>01　用语约定与常见误解</h2>
+  <figure class="fig">
+    <svg viewBox="0 0 920 264" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="传统耦合插件与解耦后AI内核术语定位对照图">
+      <rect x="10" y="10" width="332" height="244" rx="12" fill="#fdecec" stroke="#f0b6b9"/>
+      <text x="26" y="34" font-size="12.5" font-weight="700" fill="#9c0008">❌ 传统做法：全部死绑在单个编辑器进程里</text>
+
+      <rect x="26" y="48" width="300" height="146" rx="9" fill="#ffffff" stroke="#c7000b" stroke-width="1.4" stroke-dasharray="5,3"/>
+      <text x="176" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#15171a">IDE 编辑器主窗 / Extension Host</text>
+      <rect x="42" y="86" width="268" height="28" rx="6" fill="#eef0f3"/>
+      <text x="176" y="104" text-anchor="middle" font-size="11" fill="#4a4f57">右侧聊天框 UI（与进程同生共死）</text>
+      <rect x="42" y="121" width="268" height="28" rx="6" fill="#eef0f3"/>
+      <text x="176" y="139" text-anchor="middle" font-size="11" fill="#4a4f57">Local Harness + 会话内存状态</text>
+      <rect x="42" y="156" width="268" height="28" rx="6" fill="#eef0f3"/>
+      <text x="176" y="174" text-anchor="middle" font-size="11" fill="#4a4f57">直接写编辑器内存 Buffer 改文件</text>
+
+      <rect x="26" y="206" width="300" height="36" rx="7" fill="#ffffff" stroke="#c7000b"/>
+      <text x="176" y="228" text-anchor="middle" font-size="11" font-weight="700" fill="#9c0008">后果：关窗断连 · 手机续不了 · 换家 Agent 要重写</text>
+
+      <!-- Right: Decoupled AI Kernel mapping all 7 glossary words -->
+      <rect x="358" y="10" width="552" height="244" rx="12" fill="#f6f9ff" stroke="#c8dafc"/>
+      <text x="374" y="34" font-size="12.5" font-weight="700" fill="#2357c2">✅ AI 内核解耦后：7 个核心术语各自坐在哪一层？</text>
+
+      <rect x="374" y="48" width="122" height="146" rx="9" fill="#ffffff" stroke="#3574f0" stroke-width="1.5"/>
+      <text x="435" y="76" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2357c2">客户端 UI</text>
+      <text x="435" y="98" text-anchor="middle" font-size="10.5" fill="#4a4f57">只做渲染</text>
+      <text x="435" y="116" text-anchor="middle" font-size="10.5" fill="#4a4f57">可多开/关闭</text>
+      <text x="435" y="152" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3574f0">⇄ AHP</text>
+      <text x="435" y="170" text-anchor="middle" font-size="10" fill="#4a4f57">状态同步协议</text>
+
+      <rect x="510" y="48" width="196" height="146" rx="9" fill="#edf3ff" stroke="#3574f0" stroke-width="1.8"/>
+      <text x="608" y="72" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15171a">宿主进程 Agent Host</text>
+      <rect x="522" y="84" width="172" height="52" rx="6" fill="#ffffff" stroke="#3574f0"/>
+      <text x="608" y="103" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2357c2">编排会话 Session</text>
+      <text x="608" y="122" text-anchor="middle" font-size="10" fill="#4a4f57">包目录 + agent-host.db</text>
+      <rect x="522" y="144" width="172" height="38" rx="6" fill="#ffffff" stroke="#7a4fd6"/>
+      <text x="608" y="167" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5e35b1">对话线程 Chat (1..N)</text>
+
+      <rect x="720" y="48" width="174" height="146" rx="9" fill="#f1ecfc" stroke="#7a4fd6" stroke-width="1.5"/>
+      <text x="807" y="72" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5e35b1">执行底座 Harness</text>
+      <rect x="732" y="84" width="150" height="48" rx="6" fill="#ffffff" stroke="#7a4fd6"/>
+      <text x="807" y="103" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15171a">run_program 沙箱</text>
+      <text x="807" y="120" text-anchor="middle" font-size="10" fill="#4a4f57">工具循环 + 权限审批</text>
+      <rect x="732" y="140" width="150" height="42" rx="6" fill="#e6f5ec" stroke="#1f8a4c"/>
+      <text x="807" y="158" text-anchor="middle" font-size="10.5" font-weight="700" fill="#146334">SDK Conversation</text>
+      <text x="807" y="174" text-anchor="middle" font-size="9.5" fill="#4a4f57">providerData 绑定原生线程</text>
+
+      <rect x="374" y="206" width="520" height="36" rx="7" fill="#ffffff" stroke="#3574f0"/>
+      <text x="634" y="228" text-anchor="middle" font-size="11" font-weight="700" fill="#2357c2">记号口诀：UI 管展示 → Host 管 Session/Chat 主权 → Harness 管沙箱循环 → SDK 管底层线程</text>
+    </svg>
+    <figcaption>图 2：从传统“插件耦合写法”拆解出 7 个新术语的工程定位——先看各自守哪一道门，再读下方词表。</figcaption>
+  </figure>
   <div class="tw">
     <table>
       <thead><tr><th>本篇用语</th><th>源码 / 官方原词</th><th>指什么</th><th>易混点</th></tr></thead>
@@ -321,7 +447,7 @@
       <text x="566" y="344" font-size="10.5" fill="#15171a">• 多客户端通过单调递增序号 (seq) 增量追平同一 Session</text>
       <text x="566" y="359" font-size="10.5" fill="#15171a">• Host 挂掉或切 UI 窗时，凭 agent-host.db 恢复现场</text>
     </svg>
-    <figcaption>图 1：AI 内核的四层进程解耦（左）与 Orchestrator Session ⊃ Chats ⇄ SDK Conversation 包含关系（右）。</figcaption>
+    <figcaption>图 3：AI 内核的四层进程解耦（左）与 Orchestrator Session ⊃ Chats ⇄ SDK Conversation 包含关系（右）。</figcaption>
   </figure>
 
   <h3>发生在哪里 vs 效果持续到哪里</h3>
@@ -351,16 +477,193 @@
   <ul>
     <li><b>v1.151（2026-12-15）关键进展</b>：<code>GitHub Environments</code> GA（Web/Mobile 远程续接）、无客户端后台定时任务（<code>chat.automations.runInBackground</code>）、<code>Custom Agent Handoffs</code>（同会话交棒）、<code>run_program</code>（Preview）、<code>Apple container</code>（macOS 26+ 免 Docker）<span class="ev o">✅ 原文</span>。</li>
   </ul>
+  <figure class="fig">
+    <svg viewBox="0 0 920 272" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="传统逐次Tool Call与v1.151 run_program单轮沙箱对比图">
+      <defs>
+        <marker id="f4-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#c7000b"/></marker>
+        <marker id="f4-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#1f8a4c"/></marker>
+      </defs>
+
+      <!-- Left: Traditional sequential tool calling -->
+      <rect x="10" y="10" width="440" height="252" rx="12" fill="#fdecec" stroke="#f0b6b9"/>
+      <text x="26" y="34" font-size="12" font-weight="700" fill="#9c0008">旧模式：串行 Tool Call（为什么 Token 膨胀、容易卡死）</text>
+
+      <rect x="26" y="48" width="94" height="148" rx="8" fill="#ffffff" stroke="#4a4f57"/>
+      <text x="73" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#15171a">大模型</text>
+      <text x="73" y="134" text-anchor="middle" font-size="10.5" fill="#4a4f57">反复等结果</text>
+
+      <line x1="122" y1="68" x2="210" y2="68" stroke="#c7000b" stroke-width="1.5" marker-end="url(#f4-r)"/>
+      <text x="166" y="61" text-anchor="middle" font-size="10" fill="#9c0008">① 读文件 A</text>
+      <rect x="214" y="48" width="220" height="38" rx="7" fill="#ffffff" stroke="#c7000b"/>
+      <text x="324" y="71" text-anchor="middle" font-size="10.5" fill="#15171a">整文件塞回上下文 (浪费大量 Token)</text>
+
+      <line x1="122" y1="118" x2="210" y2="118" stroke="#c7000b" stroke-width="1.5" marker-end="url(#f4-r)"/>
+      <text x="166" y="111" text-anchor="middle" font-size="10" fill="#9c0008">② grep B</text>
+      <rect x="214" y="98" width="220" height="38" rx="7" fill="#ffffff" stroke="#c7000b"/>
+      <text x="324" y="121" text-anchor="middle" font-size="10.5" fill="#15171a">数百行匹配全进历史 (再次重推全上下文)</text>
+
+      <line x1="122" y1="168" x2="210" y2="168" stroke="#c7000b" stroke-width="1.5" marker-end="url(#f4-r)"/>
+      <text x="166" y="161" text-anchor="middle" font-size="10" fill="#9c0008">③ 读 C 并过滤</text>
+      <rect x="214" y="148" width="220" height="38" rx="7" fill="#ffffff" stroke="#c7000b"/>
+      <text x="324" y="171" text-anchor="middle" font-size="10.5" fill="#15171a">3+ 次推理往返，长任务极易挂起超时</text>
+
+      <rect x="26" y="208" width="408" height="40" rx="7" fill="#ffffff" stroke="#c7000b"/>
+      <text x="230" y="232" text-anchor="middle" font-size="11" font-weight="700" fill="#9c0008">代价：多轮网络往返 × 原始大输出重复计费</text>
+
+      <!-- Right: v1.151 run_program -->
+      <rect x="466" y="10" width="444" height="252" rx="12" fill="#f4fbf7" stroke="#b3dfc4"/>
+      <text x="482" y="34" font-size="12" font-weight="700" fill="#146334">v1.151 新模式：run_program 本地 JS 沙箱（一次往返完成）</text>
+
+      <rect x="482" y="48" width="96" height="148" rx="8" fill="#ffffff" stroke="#1f8a4c" stroke-width="1.5"/>
+      <text x="530" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#15171a">大模型</text>
+      <text x="530" y="134" text-anchor="middle" font-size="10.5" fill="#146334">只写 1 段脚本</text>
+
+      <line x1="580" y1="86" x2="626" y2="86" stroke="#1f8a4c" stroke-width="1.8" marker-end="url(#f4-g)"/>
+      <text x="603" y="77" text-anchor="middle" font-size="10" font-weight="700" fill="#146334">下发</text>
+
+      <rect x="630" y="48" width="264" height="148" rx="9" fill="#e6f5ec" stroke="#1f8a4c" stroke-width="1.6"/>
+      <text x="762" y="70" text-anchor="middle" font-size="11.5" font-weight="700" fill="#146334">本地受限 JS 沙箱（权限仍逐次校验）</text>
+      <rect x="646" y="82" width="232" height="28" rx="5" fill="#ffffff" stroke="#1f8a4c"/>
+      <text x="762" y="100" text-anchor="middle" font-size="10.5" fill="#15171a">1) 沙箱内连续读 A + grep B + 读 C</text>
+      <rect x="646" y="116" width="232" height="28" rx="5" fill="#ffffff" stroke="#1f8a4c"/>
+      <text x="762" y="134" text-anchor="middle" font-size="10.5" fill="#15171a">2) 本地脚本直接过滤、聚合、去噪</text>
+      <rect x="646" y="150" width="232" height="32" rx="5" fill="#edf3ff" stroke="#3574f0"/>
+      <text x="762" y="170" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2357c2">3) 仅回传 10 行结论给 LLM（不留中间垃圾）</text>
+
+      <line x1="628" y1="166" x2="580" y2="166" stroke="#3574f0" stroke-width="1.8" marker-end="url(#f4-g)"/>
+
+      <rect x="482" y="208" width="412" height="40" rx="7" fill="#ffffff" stroke="#1f8a4c"/>
+      <text x="688" y="232" text-anchor="middle" font-size="11" font-weight="700" fill="#146334">效果：Token -14.2% · 请求数 -7.7% · 长任务崩溃率 3.1% → 0.2%</text>
+    </svg>
+    <figcaption>图 4：传统串行 Tool Call（左）与 Copilot Harness + run_program 本地沙箱聚合（右）的 Token 与稳定性差异来源。</figcaption>
+  </figure>
 </section>
 
 <section id="k-ui">
   <h2>04　跨页面/多框架跳转与四维正交</h2>
   <p>官网演示（<code>Code → Collaborate → Orchestrate → Continue</code>）与 v1.151 实录中，对话以蓝框高亮引导在多个框架间往返跳转：<code>左栏 Testing 树 Add to Chat</code> → <code>右栏 Chat</code> → <code>中央 Suggested Edits Multi-Diff</code> → <code>Keep 确认</code> → <code>左栏全绿验证</code>，并支持 <code>Option+Click</code> 分栏、中键 Modal 浮层（<code>Esc</code> 返回）及 <code>Details</code> 五向停靠。</p>
   <p><b>本质因果</b>：正是因为底层 <code>Agent Host + AHP</code> 把状态从单一窗口抽离，上层 UI 才敢让对话跨页面/跨框架跳转而不断线。四个维度实现正交解耦：<b>UI 视图（Client）</b> ⊥ <b>宿主位置（Host）</b> ⊥ <b>执行底座（Harness）</b> ⊥ <b>推理模型（Model）</b>。</p>
+  <figure class="fig">
+    <svg viewBox="0 0 920 364" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="VS Code跨框架跳转动线图与四维正交解耦">
+      <defs>
+        <marker id="f5-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#3574f0"/></marker>
+        <marker id="f5-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#1f8a4c"/></marker>
+      </defs>
+
+      <!-- Top IDE 3-Pane Mockup -->
+      <rect x="10" y="10" width="900" height="258" rx="12" fill="#f5f6f8" stroke="#c8dafc" stroke-width="1.4"/>
+      <rect x="10" y="10" width="900" height="28" rx="12" fill="#edf3ff"/>
+      <text x="26" y="29" font-size="11.5" font-weight="700" fill="#2357c2">VS Code IDE 界面实操动线：为什么“对话蓝框”能在 3 个独立框架间来回跳？</text>
+
+      <!-- Dedicated top routing corridor (y=42..72) clear of all boxes -->
+      <path d="M 144 74 C 144 46, 764 46, 764 74" fill="none" stroke="#3574f0" stroke-width="1.8" marker-end="url(#f5-b)"/>
+      <rect x="348" y="42" width="212" height="18" rx="4" fill="#edf3ff"/>
+      <text x="454" y="55" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2357c2">①→② Add to Chat 送现场入右栏</text>
+
+      <!-- Left Pane: Testing Tree -->
+      <rect x="24" y="76" width="236" height="178" rx="8" fill="#ffffff" stroke="#e3e5e9" stroke-width="1.4"/>
+      <text x="38" y="96" font-size="11.5" font-weight="700" fill="#15171a">左栏 · Testing 测试树</text>
+      <rect x="36" y="108" width="212" height="44" rx="6" fill="#fdecec" stroke="#c7000b"/>
+      <text x="46" y="126" font-size="10.5" font-weight="700" fill="#9c0008">① 红叉失败用例：Add to Chat</text>
+      <text x="46" y="143" font-size="10" fill="#4a4f57">一键把报错堆栈与行号送入对话</text>
+
+      <rect x="36" y="166" width="212" height="44" rx="6" fill="#e6f5ec" stroke="#1f8a4c"/>
+      <text x="46" y="184" font-size="10.5" font-weight="700" fill="#146334">④ 自动复跑 → 全绿通过 ✓</text>
+      <text x="46" y="201" font-size="10" fill="#4a4f57">改完代码立刻回左栏闭环验证</text>
+
+      <!-- Center Pane: Multi-Diff -->
+      <rect x="296" y="76" width="312" height="178" rx="8" fill="#ffffff" stroke="#3574f0" stroke-width="1.8"/>
+      <text x="312" y="96" font-size="11.5" font-weight="700" fill="#2357c2">中央 · Suggested Edits Multi-Diff</text>
+      <rect x="310" y="108" width="284" height="58" rx="6" fill="#f6f9ff" stroke="#c8dafc"/>
+      <text x="322" y="127" font-size="10.5" fill="#15171a">③ Agent 改完多文件，弹多文件差异对比</text>
+      <text x="322" y="145" font-size="10.5" font-weight="700" fill="#3574f0">人类逐块点 [ Keep ] 或 [ Undo ]</text>
+
+      <rect x="310" y="178" width="284" height="62" rx="6" fill="#f1ecfc" stroke="#7a4fd6"/>
+      <text x="322" y="197" font-size="10.5" font-weight="700" fill="#5e35b1">多框架防迷路快捷键</text>
+      <text x="322" y="215" font-size="10" fill="#15171a">• Option+Click 分栏对照 · 中键 Modal 浮层</text>
+      <text x="322" y="230" font-size="10" fill="#15171a">• Esc 返回主任务 · Details 面板五向停靠</text>
+
+      <!-- Right Pane: Chat Flow -->
+      <rect x="644" y="76" width="252" height="178" rx="8" fill="#edf3ff" stroke="#3574f0" stroke-width="2"/>
+      <text x="658" y="96" font-size="11.5" font-weight="700" fill="#2357c2">右栏 · Chat 对话框（蓝框高亮）</text>
+      <rect x="658" y="110" width="224" height="54" rx="6" fill="#ffffff" stroke="#3574f0"/>
+      <text x="670" y="129" font-size="10.5" font-weight="700" fill="#15171a">② 接收 Testing 现场并改码</text>
+      <text x="670" y="147" font-size="10" fill="#4a4f57">通过 Host 写盘并通知中央出 Diff</text>
+
+      <rect x="658" y="176" width="224" height="62" rx="6" fill="#ffffff" stroke="#1f8a4c"/>
+      <text x="670" y="195" font-size="10.5" font-weight="700" fill="#146334">为什么反复跳却不丢对话？</text>
+      <text x="670" y="213" font-size="10" fill="#4a4f57">状态不在左/中/右任一 UI 框里，</text>
+      <text x="670" y="228" font-size="10" fill="#4a4f57">而在后台独立的 Agent Host 进程！</text>
+
+      <!-- Clean gutter arrows between panes -->
+      <line x1="642" y1="136" x2="612" y2="136" stroke="#3574f0" stroke-width="2" marker-end="url(#f5-b)"/>
+      <text x="626" y="126" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2357c2">②→③</text>
+
+      <line x1="294" y1="188" x2="264" y2="188" stroke="#1f8a4c" stroke-width="2" marker-end="url(#f5-g)"/>
+      <text x="278" y="178" text-anchor="middle" font-size="9.5" font-weight="700" fill="#146334">③→④</text>
+
+      <!-- Bottom 4D Orthogonality Strip -->
+      <rect x="10" y="282" width="900" height="72" rx="10" fill="#ffffff" stroke="#e3e5e9"/>
+      <text x="26" y="304" font-size="11.5" font-weight="700" fill="#15171a">底层四维正交解耦（互不绑定，任意组合）：</text>
+      <rect x="26" y="314" width="196" height="28" rx="6" fill="#edf3ff" stroke="#3574f0"/><text x="124" y="332" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2357c2">UI 视图 (Editor/Agents/手机)</text>
+      <text x="234" y="332" text-anchor="middle" font-size="13" font-weight="700" fill="#4a4f57">⊥</text>
+      <rect x="246" y="314" width="196" height="28" rx="6" fill="#e6f5ec" stroke="#1f8a4c"/><text x="344" y="332" text-anchor="middle" font-size="10.5" font-weight="700" fill="#146334">宿主位置 (本地/Worktree/云端)</text>
+      <text x="454" y="332" text-anchor="middle" font-size="13" font-weight="700" fill="#4a4f57">⊥</text>
+      <rect x="466" y="314" width="204" height="28" rx="6" fill="#f1ecfc" stroke="#7a4fd6"/><text x="568" y="332" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5e35b1">执行底座 (Copilot/Claude/Codex)</text>
+      <text x="682" y="332" text-anchor="middle" font-size="13" font-weight="700" fill="#4a4f57">⊥</text>
+      <rect x="694" y="314" width="200" height="28" rx="6" fill="#fdf1e3" stroke="#b76e00"/><text x="794" y="332" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8f5500">推理模型 (LLM 随时切换)</text>
+    </svg>
+    <figcaption>图 5：VS Code 跨三栏反复跳转的直观动线（上）与支撑这种自由跳转的四维正交架构（下）。</figcaption>
+  </figure>
 </section>
 
 <section id="k-calc">
   <h2>05　成本-收益与手算复核</h2>
+  <figure class="fig">
+    <svg viewBox="0 0 920 208" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Copilot Harness实测收益直观拆解图">
+      <rect x="10" y="10" width="446" height="188" rx="12" fill="#fafbfc" stroke="#e3e5e9"/>
+      <text x="26" y="33" font-size="12" font-weight="700" fill="#15171a">左：为什么总处理成本降 9.6%？（两项相乘交叉验证）</text>
+
+      <text x="26" y="64" font-size="11" fill="#4a4f57">请求数降 (-7.7%)</text>
+      <rect x="148" y="50" width="160" height="18" rx="4" fill="#eef0f3"/>
+      <rect x="148" y="50" width="148" height="18" rx="4" fill="#3574f0"/>
+      <text x="316" y="63" font-size="10.5" font-weight="700" fill="#2357c2">保留率 0.923</text>
+
+      <text x="26" y="96" font-size="11" fill="#4a4f57">单次成本 (-2.3%)</text>
+      <rect x="148" y="82" width="160" height="18" rx="4" fill="#eef0f3"/>
+      <rect x="148" y="82" width="156" height="18" rx="4" fill="#7a4fd6"/>
+      <text x="316" y="95" font-size="10.5" font-weight="700" fill="#5e35b1">保留率 0.977</text>
+
+      <text x="26" y="128" font-size="11" font-weight="700" fill="#15171a">0.923 × 0.977</text>
+      <rect x="148" y="114" width="160" height="18" rx="4" fill="#eef0f3"/>
+      <rect x="148" y="114" width="144" height="18" rx="4" fill="#1f8a4c"/>
+      <text x="316" y="127" font-size="10.5" font-weight="700" fill="#146334">-9.8% (官方 -9.6%)</text>
+
+      <rect x="26" y="148" width="414" height="36" rx="7" fill="#edf3ff" stroke="#c8dafc"/>
+      <text x="233" y="170" text-anchor="middle" font-size="10.5" fill="#2357c2">Token 降 14.2% &gt; 成本降 9.6% ⇒ 重点削减便宜的输入冗余</text>
+
+      <!-- Right: Reliability bars -->
+      <rect x="470" y="10" width="440" height="188" rx="12" fill="#fafbfc" stroke="#e3e5e9"/>
+      <text x="486" y="33" font-size="12" font-weight="700" fill="#15171a">右：DeepSWE 12,845 次长任务对照可靠性跃升</text>
+
+      <text x="486" y="64" font-size="11" fill="#4a4f57">运行报错率</text>
+      <rect x="578" y="50" width="220" height="14" rx="4" fill="#fdecec" stroke="#c7000b"/>
+      <rect x="578" y="50" width="220" height="14" rx="4" fill="#f09ca0"/>
+      <text x="806" y="61" font-size="10.5" fill="#9c0008">旧 5.3%</text>
+      <rect x="578" y="69" width="79" height="14" rx="4" fill="#1f8a4c"/>
+      <text x="665" y="80" font-size="10.5" font-weight="700" fill="#146334">新 1.9% (-64.2%)</text>
+
+      <text x="486" y="114" font-size="11" fill="#4a4f57">挂起崩溃率</text>
+      <rect x="578" y="100" width="220" height="14" rx="4" fill="#f09ca0"/>
+      <text x="806" y="111" font-size="10.5" fill="#9c0008">旧 3.1%</text>
+      <rect x="578" y="119" width="16" height="14" rx="4" fill="#1f8a4c"/>
+      <text x="602" y="130" font-size="10.5" font-weight="700" fill="#146334">新 0.2% (-93.5%)</text>
+
+      <rect x="486" y="148" width="408" height="36" rx="7" fill="#e6f5ec" stroke="#b3dfc4"/>
+      <text x="690" y="170" text-anchor="middle" font-size="10.5" font-weight="600" fill="#146334">任务总完成率由 54.8% 提升至 61.2%（112 题 × 7 模型 × ~16.38 轮）</text>
+    </svg>
+    <figcaption>图 6：Copilot Harness 在灰度线上（左）与离线 DeepSWE 长程任务（右）的收益拆解。</figcaption>
+  </figure>
   <div class="grid2">
     <div class="card">
       <div class="k">手算 1 · 线上总成本降幅交叉验算</div>
@@ -398,6 +701,52 @@
 Accuracy(o) = sim( T_o(r), T_o^ref )   ⊥   Quality(C) = Eval( D_test )
 应用能力链 C = Event_UI → Pre_ArkTS → Infer(Model_exec) → Post_ArkTS → Render</div>
   <p class="note">推论：若 <code>Accuracy(o)</code> 全绿而 <code>Quality(C)</code> 出错，病灶在 <code>Pre/Post_ArkTS</code> 前后处理或业务数据，不在模型转换。</p>
+  <figure class="fig">
+    <svg viewBox="0 0 920 318" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="鸿蒙端侧五段能力链与数值精度正交任务质量诊断矩阵">
+      <defs>
+        <marker id="f7-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#1f8a4c"/></marker>
+      </defs>
+
+      <!-- Top: 5-Segment Capability Chain -->
+      <rect x="10" y="10" width="900" height="104" rx="12" fill="#fafbfc" stroke="#e3e5e9"/>
+      <text x="26" y="32" font-size="12" font-weight="700" fill="#15171a">端侧应用五段能力链 C：模型推理只是第 ③ 段，前后还有 4 段 ArkTS / 渲染代码</text>
+
+      <rect x="26" y="48" width="150" height="52" rx="8" fill="#ffffff" stroke="#7a808a"/><text x="101" y="70" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15171a">① Event_UI</text><text x="101" y="88" text-anchor="middle" font-size="10" fill="#4a4f57">小艺 / 页面触发</text>
+      <line x1="178" y1="74" x2="202" y2="74" stroke="#1f8a4c" stroke-width="1.6" marker-end="url(#f7-g)"/>
+
+      <rect x="206" y="48" width="166" height="52" rx="8" fill="#fdf1e3" stroke="#b76e00" stroke-width="1.5"/><text x="289" y="70" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8f5500">② Pre_ArkTS</text><text x="289" y="88" text-anchor="middle" font-size="10" fill="#4a4f57">缩放/归一化/色彩空间</text>
+      <line x1="374" y1="74" x2="398" y2="74" stroke="#1f8a4c" stroke-width="1.6" marker-end="url(#f7-g)"/>
+
+      <rect x="402" y="48" width="174" height="52" rx="8" fill="#edf3ff" stroke="#3574f0" stroke-width="1.8"/><text x="489" y="70" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2357c2">③ Infer(Model_exec)</text><text x="489" y="88" text-anchor="middle" font-size="10" fill="#2357c2">端侧 .aimodel NPU 推理</text>
+      <line x1="578" y1="74" x2="602" y2="74" stroke="#1f8a4c" stroke-width="1.6" marker-end="url(#f7-g)"/>
+
+      <rect x="606" y="48" width="150" height="52" rx="8" fill="#fdf1e3" stroke="#b76e00" stroke-width="1.5"/><text x="681" y="70" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8f5500">④ Post_ArkTS</text><text x="681" y="88" text-anchor="middle" font-size="10" fill="#4a4f57">阈值解码 / NMS</text>
+      <line x1="758" y1="74" x2="782" y2="74" stroke="#1f8a4c" stroke-width="1.6" marker-end="url(#f7-g)"/>
+
+      <rect x="786" y="48" width="108" height="52" rx="8" fill="#e6f5ec" stroke="#1f8a4c"/><text x="840" y="70" text-anchor="middle" font-size="11.5" font-weight="700" fill="#146334">⑤ Render</text><text x="840" y="88" text-anchor="middle" font-size="10" fill="#4a4f57">结果上屏</text>
+
+      <!-- Bottom: 2x2 Diagnostic Matrix -->
+      <rect x="10" y="126" width="900" height="182" rx="12" fill="#fafbfc" stroke="#e3e5e9"/>
+      <text x="26" y="148" font-size="12" font-weight="700" fill="#15171a">诊断四象限：为什么 Accuracy(数值对齐) 与 Quality(业务评测) 必须分开测？</text>
+
+      <rect x="26" y="162" width="428" height="62" rx="8" fill="#e6f5ec" stroke="#1f8a4c" stroke-width="1.4"/>
+      <text x="42" y="184" font-size="11.5" font-weight="700" fill="#146334">Accuracy ✅ 数值全绿  ×  Quality ✅ 业务全绿</text>
+      <text x="42" y="206" font-size="10.5" fill="#15171a">模型算子对齐真值 + 业务端到端达标 → CI 门禁放行</text>
+
+      <rect x="466" y="162" width="428" height="62" rx="8" fill="#fdf1e3" stroke="#b76e00" stroke-width="1.6"/>
+      <text x="482" y="184" font-size="11.5" font-weight="700" fill="#8f5500">Accuracy ✅ 数值全绿  ×  Quality ❌ 业务翻车</text>
+      <text x="482" y="206" font-size="10.5" fill="#15171a">⚠️ 模型转换没错！病灶在第 ②④ 段 Pre/Post_ArkTS 或数据集</text>
+
+      <rect x="26" y="234" width="428" height="62" rx="8" fill="#fdecec" stroke="#c7000b" stroke-width="1.5"/>
+      <text x="42" y="256" font-size="11.5" font-weight="700" fill="#9c0008">Accuracy ❌ 算子偏离  ×  Quality ❌ 业务翻车</text>
+      <text x="42" y="278" font-size="10.5" fill="#15171a">第 ③ 段特化/量化掉点 → 用 Core AI Debugger Sync Point 找首个坏算子</text>
+
+      <rect x="466" y="234" width="428" height="62" rx="8" fill="#edf3ff" stroke="#3574f0" stroke-width="1.3"/>
+      <text x="482" y="256" font-size="11.5" font-weight="700" fill="#2357c2">Accuracy ❌ 算子略偏  ×  Quality ✅ 业务仍过</text>
+      <text x="482" y="278" font-size="10.5" fill="#15171a">局部浮点误差被后续层或业务阈值吸收，可纳入基线观察</text>
+    </svg>
+    <figcaption>图 7：鸿蒙五段能力链（上）与「模型数值对齐 ⊥ 端到端业务质量」四象限分诊矩阵（下）。</figcaption>
+  </figure>
 </section>
 
 <section id="c-terms">
@@ -422,6 +771,63 @@ Accuracy(o) = sim( T_o(r), T_o^ref )   ⊥   Quality(C) = Eval( D_test )
     <div class="x"><b>❌ 误解：分数最低就是根因 &amp; 二分搜索一定更快</b><br/>直觉以为列表第一项即病灶、二分必省时。</div>
     <div class="y"><b>✅ 事实：沿计算图看上游聚集；默认全量更便宜</b><br/>低分算子可能放大上游误差；二分每批需两端重跑完整模型，仅在单层张量过大时划算 <span class="ev o">✅ 原文</span>。</div>
   </div>
+  <figure class="fig">
+    <svg viewBox="0 0 920 264" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="计算图上游误差放大原理与全量对比二分搜索代价图">
+      <defs>
+        <marker id="f8-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#4a4f57"/></marker>
+      </defs>
+
+      <!-- Left: Upstream root cause vs downstream lowest score -->
+      <rect x="10" y="10" width="444" height="244" rx="12" fill="#fafbfc" stroke="#e3e5e9"/>
+      <text x="26" y="33" font-size="12" font-weight="700" fill="#15171a">左：为什么“相似度最低的算子”往往不是第一病灶？</text>
+
+      <rect x="26" y="64" width="114" height="58" rx="8" fill="#fdf1e3" stroke="#b76e00" stroke-width="1.8"/>
+      <text x="83" y="88" text-anchor="middle" font-size="11" font-weight="700" fill="#8f5500">Conv1 (上游)</text>
+      <text x="83" y="107" text-anchor="middle" font-size="10.5" fill="#15171a">🟡 sim = 0.85</text>
+
+      <line x1="142" y1="93" x2="170" y2="93" stroke="#4a4f57" stroke-width="1.6" marker-end="url(#f8-a)"/>
+
+      <rect x="174" y="64" width="118" height="58" rx="8" fill="#fdf1e3" stroke="#b76e00" stroke-width="1.4"/>
+      <text x="233" y="88" text-anchor="middle" font-size="11" font-weight="700" fill="#8f5500">LayerNorm</text>
+      <text x="233" y="107" text-anchor="middle" font-size="10.5" fill="#15171a">🟠 sim = 0.58</text>
+
+      <line x1="294" y1="93" x2="322" y2="93" stroke="#4a4f57" stroke-width="1.6" marker-end="url(#f8-a)"/>
+
+      <rect x="326" y="64" width="114" height="58" rx="8" fill="#fdecec" stroke="#c7000b" stroke-width="1.8"/>
+      <text x="383" y="88" text-anchor="middle" font-size="11" font-weight="700" fill="#9c0008">Softmax (下游)</text>
+      <text x="383" y="107" text-anchor="middle" font-size="10.5" fill="#9c0008">🔴 sim = 0.12</text>
+
+      <rect x="26" y="142" width="194" height="50" rx="7" fill="#e6f5ec" stroke="#1f8a4c"/>
+      <text x="123" y="163" text-anchor="middle" font-size="10.5" font-weight="700" fill="#146334">✅ 真根因在这里</text>
+      <text x="123" y="180" text-anchor="middle" font-size="10" fill="#4a4f57">首个开始变黄的上游节点</text>
+
+      <rect x="236" y="142" width="204" height="50" rx="7" fill="#fdecec" stroke="#c7000b"/>
+      <text x="338" y="163" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9c0008">❌ 只是被放大后的症状</text>
+      <text x="338" y="180" text-anchor="middle" font-size="10" fill="#4a4f57">指数运算把前面微偏放大到最低</text>
+
+      <rect x="26" y="204" width="414" height="36" rx="7" fill="#ffffff" stroke="#e3e5e9"/>
+      <text x="233" y="226" text-anchor="middle" font-size="10.5" font-weight="600" fill="#15171a">排查铁律：先沿图往左/往上找“第一颗黄点”，别只盯着排名表第 1 行</text>
+
+      <!-- Right: Full vs Binary search cost -->
+      <rect x="468" y="10" width="442" height="244" rx="12" fill="#fafbfc" stroke="#e3e5e9"/>
+      <text x="484" y="33" font-size="12" font-weight="700" fill="#15171a">右：64 层模型比对，为什么“全量采集”比“二分”快 6 倍？</text>
+
+      <text x="484" y="68" font-size="11" font-weight="700" fill="#146334">方式 A · 默认全量 (1 批 × 2 边 = 2 次模型运行)</text>
+      <rect x="484" y="78" width="66" height="24" rx="5" fill="#e6f5ec" stroke="#1f8a4c" stroke-width="1.5"/>
+      <text x="517" y="94" text-anchor="middle" font-size="10.5" font-weight="700" fill="#146334">2 次 ✓</text>
+      <text x="562" y="94" font-size="10.5" fill="#4a4f57">PyTorch 跑 1 次 + 真机跑 1 次，直接吐出全部 64 层</text>
+
+      <text x="484" y="132" font-size="11" font-weight="700" fill="#9c0008">方式 B · 二分查找 (6 批 × 2 边 = 12 次模型运行)</text>
+      <rect x="484" y="142" width="396" height="24" rx="5" fill="#fdecec" stroke="#c7000b" stroke-width="1.5"/>
+      <text x="682" y="158" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9c0008">12 次完整重跑（log2(64) = 6 轮，比全量多耗 6 倍整网计算时间！）</text>
+
+      <rect x="484" y="182" width="410" height="58" rx="7" fill="#edf3ff" stroke="#c8dafc"/>
+      <text x="498" y="203" font-size="10.5" font-weight="700" fill="#2357c2">选型一句话：</text>
+      <text x="498" y="220" font-size="10.5" fill="#15171a">• 硬盘够存中间张量 → 无脑选全量（最省时）</text>
+      <text x="498" y="234" font-size="10.5" fill="#15171a">• 只有大模型单层张量几十 GB 撑爆内存/磁盘 → 才开二分省空间</text>
+    </svg>
+    <figcaption>图 8：计算图上游误差放大机制（左）与 64 层模型全量 vs 二分采样的时间-空间权衡（右）。</figcaption>
+  </figure>
 </section>
 
 <section id="c-tools">
@@ -520,7 +926,7 @@ Accuracy(o) = sim( T_o(r), T_o^ref )   ⊥   Quality(C) = Eval( D_test )
       <text x="815" y="307" text-anchor="middle" font-size="10" fill="#4a4f57">判断微调/量化后好不好用</text>
       <text x="815" y="323" text-anchor="middle" font-size="10" fill="#5e35b1">与数值 Sync Point 正交</text>
     </svg>
-    <figcaption>图 2：PyTorch 参考真值与 Core AI 特化编译链（上），以及五件套诊断工具的粒度分工（下）。</figcaption>
+    <figcaption>图 9：PyTorch 参考真值与 Core AI 特化编译链（上），以及五件套诊断工具的粒度分工（下）。</figcaption>
   </figure>
 </section>
 
@@ -576,7 +982,7 @@ Accuracy(o) = sim( T_o(r), T_o^ref )   ⊥   Quality(C) = Eval( D_test )
       <text x="460" y="278" text-anchor="middle" font-size="12" font-weight="700" fill="#146334">被测真机链路：鸿蒙应用五段能力链 (C = Event_UI → Pre_ArkTS → Infer(Model_exec) → Post_ArkTS → Render)</text>
       <text x="460" y="299" text-anchor="middle" font-size="11" fill="#15171a">① 小艺 / UI 触发 → ② ArkTS 前处理（常出隐性缩放/色彩空间坑） → ③ 端侧模型推理 → ④ 后处理 → ⑤ 渲染上屏</text>
     </svg>
-    <figcaption>图 3：DevEco Studio（图形视图）、AI 内核 / DevEco Code（代理改码）与同源 CLI / MCP 底座的三层协同闭环。</figcaption>
+    <figcaption>图 10：DevEco Studio（图形视图）、AI 内核 / DevEco Code（代理改码）与同源 CLI / MCP 底座的三层协同闭环。</figcaption>
   </figure>
   <div class="tw">
     <table>
@@ -612,6 +1018,37 @@ MSE 之比 = 10^(13.40 / 10) = 10^1.34 ≈ 21.88
       <p class="note">因此“默认全量更便宜”，只在单层张量爆磁盘时选二分。</p>
     </div>
   </div>
+  <figure class="fig">
+    <svg viewBox="0 0 920 198" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="相邻源码行PSNR差值对应的实际MSE倍数与鸿蒙工程三项前置缺口">
+      <rect x="10" y="10" width="440" height="178" rx="12" fill="#fafbfc" stroke="#e3e5e9"/>
+      <text x="26" y="33" font-size="12" font-weight="700" fill="#15171a">左：PSNR 差 13.40 dB 在物理误差上是多大？(~22 倍！)</text>
+
+      <text x="26" y="68" font-size="11" fill="#146334">源码行 A (29.43 dB)</text>
+      <rect x="172" y="54" width="14" height="20" rx="3" fill="#1f8a4c"/>
+      <text x="194" y="68" font-size="10.5" font-weight="700" fill="#146334">1.0× 基准均方误差 (MSE)</text>
+
+      <text x="26" y="108" font-size="11" fill="#9c0008">相邻行 B (16.03 dB)</text>
+      <rect x="172" y="94" width="256" height="20" rx="4" fill="#c7000b"/>
+      <text x="300" y="108" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">21.88× 均方误差（暴涨 ~22 倍）</text>
+
+      <rect x="26" y="132" width="408" height="40" rx="7" fill="#edf3ff" stroke="#c8dafc"/>
+      <text x="230" y="156" text-anchor="middle" font-size="10.5" fill="#2357c2">说明把模型精度映射回“源码行级”切分，一眼就能抓住异常突变点</text>
+
+      <!-- Right: HarmonyOS 3 Prerequisites -->
+      <rect x="466" y="10" width="444" height="178" rx="12" fill="#fafbfc" stroke="#e3e5e9"/>
+      <text x="482" y="33" font-size="12" font-weight="700" fill="#15171a">右：把这套架构落到鸿蒙 DevEco，当前卡在 3 个前置条件</text>
+
+      <rect x="482" y="48" width="412" height="36" rx="7" fill="#fdf1e3" stroke="#b76e00"/>
+      <text x="494" y="70" font-size="10.5" fill="#15171a"><tspan font-weight="700" fill="#8f5500">① CLI 依赖脱耦：</tspan>DevEco CLI 仍依赖 Studio 且缺 Linux 版（卡 CI 门禁）</text>
+
+      <rect x="482" y="94" width="412" height="36" rx="7" fill="#fdf1e3" stroke="#b76e00"/>
+      <text x="494" y="116" font-size="10.5" fill="#15171a"><tspan font-weight="700" fill="#8f5500">② 中间张量导出：</tspan>MindSpore Lite / CANN 算子 dump 与源码映射待确认</text>
+
+      <rect x="482" y="140" width="412" height="36" rx="7" fill="#fdf1e3" stroke="#b76e00"/>
+      <text x="494" y="162" font-size="10.5" fill="#15171a"><tspan font-weight="700" fill="#8f5500">③ 意图调用埋点：</tspan>小艺 / HMAF 意图匹配 Trace 尚无对外调试开放接口</text>
+    </svg>
+    <figcaption>图 11：PSNR 相邻源码行 ~22 倍 MSE 直观差距（左）与鸿蒙工程落地的三项前置卡点（右）。</figcaption>
+  </figure>
   <h3>前置边界与现实约束</h3>
   <ul>
     <li><b>Apple 系统门槛</b>：Core AI Debugger（Beta）查看需 <b>macOS 27+</b>，真机运行需 <b>iOS / iPadOS / macOS 27+</b> <span class="ev o">✅ 原文</span>；颜色阈值（绿/黄/红）仅标为 <code>metric-aware</code>，未公布固定数值。</li>
