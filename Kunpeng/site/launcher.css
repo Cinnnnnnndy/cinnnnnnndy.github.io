@@ -1,0 +1,154 @@
+/* 鲲鹏领域启动页排版 —— 视觉与语义 token 100% 对齐 DevEco 启动页（site/tokens.css）。
+   布局：左侧分类导航栏（图标 + 计数 + 状态图例）+ 右侧 24px 大圆角渐变颗粒卡片网格。 */
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{height:100%;scrollbar-gutter:stable}
+body{margin:0;background:var(--ui-bg);color:var(--ui-fg);
+  font-family:var(--font-ui);font-size:var(--fs-para);line-height:20px;font-weight:400;
+  -webkit-font-smoothing:antialiased}
+a{color:var(--ui-link);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--ui-accent);outline-offset:2px}
+.page{max-width:1680px;margin:0 auto;padding:0 24px 80px;overflow-x:clip}
+
+/* ---- 顶部 ---- */
+.mast{display:flex;align-items:center;gap:8px;padding-block:24px 8px}
+.mast .grow{flex:1}
+.mast h1{margin:0;font-size:28px;line-height:36px;font-weight:700;letter-spacing:.02em}
+.tbtn{height:28px;padding:0 10px;border-radius:8px;border:1px solid var(--ui-component-border);
+  background:transparent;color:var(--ui-fg);font:inherit;font-size:var(--fs);display:inline-flex;
+  align-items:center;gap:6px;cursor:pointer;white-space:nowrap;text-decoration:none}
+.tbtn:hover{background:var(--ui-hover);text-decoration:none}
+.tbtn svg{width:14px;height:14px;color:var(--ui-icon);flex:none}
+
+/* ---- 两栏布局 ---- */
+.layout{display:flex;gap:32px;align-items:flex-start;margin-top:24px}
+.sidebar{position:sticky;top:20px;flex:0 0 220px;width:220px;display:flex;flex-direction:column;gap:16px}
+.sd-title{font-size:var(--fs-sm);line-height:var(--lh-sm);font-weight:600;color:var(--ui-fg-info);
+  text-transform:uppercase;letter-spacing:.07em;padding-left:10px}
+.sidebar nav{display:flex;flex-direction:column;gap:2px}
+.cat{display:flex;align-items:center;gap:9px;width:100%;height:34px;padding:0 10px;border-radius:99px;
+  border:0;background:transparent;color:var(--ui-fg);font:inherit;font-size:var(--fs);line-height:var(--lh);
+  cursor:pointer;text-align:left}
+.cat:hover{background:var(--ui-hover)}
+.cat.on{background:var(--ui-fg);color:var(--ui-editor-bg);font-weight:600}
+.cat.on svg,.cat.on .cnt{color:var(--ui-editor-bg)}
+.cat svg{width:16px;height:16px;flex:none;color:var(--ui-icon)}
+.cat .lbl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cat .cnt{font-family:var(--font-code);font-size:11px;color:var(--ui-fg-info);flex:none}
+.cat.sec{height:26px;margin-top:12px;padding:0 10px;font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--ui-fg-info)}
+.cat.sec .cnt{font-size:10px}
+.cat.sec.on{font-weight:700;color:var(--ui-editor-bg)}
+
+.sd-legend{padding:14px 10px 0;border-top:1px solid var(--ui-border);display:flex;flex-direction:column;gap:8px}
+.lg{display:flex;align-items:center;gap:8px;width:100%;background:transparent;border:0;padding:2px 0;
+  cursor:pointer;font:inherit;color:var(--ui-fg-info);font-size:var(--fs-sm);line-height:var(--lh-sm);text-align:left}
+.lg:hover{color:var(--ui-fg)}
+.lg.on{color:var(--ui-fg);font-weight:600}
+.lg .dot{width:7px;height:7px;border-radius:50%;flex:none;background:currentColor}
+.lg.v-ready .dot{color:var(--ui-success)}
+.lg.v-sketch .dot{color:var(--ui-warning)}
+.lg.v-doc .dot{color:var(--ui-info)}
+.lg b{font-weight:inherit;color:var(--ui-fg)}
+.lg small{color:var(--ui-fg-info)}
+
+main{min-width:0;flex:1}
+.mainbar{display:flex;align-items:baseline;gap:10px;margin-bottom:2px}
+.mainbar h2{margin:0;font-size:var(--fs-h1);line-height:var(--lh-h1);font-weight:600}
+.mainbar .grow{flex:1}
+.mainbar .count{font-family:var(--font-code);font-size:12px;color:var(--ui-fg-info)}
+.search-row{margin:14px 0 20px}
+.search{display:flex;align-items:center;gap:7px;height:32px;padding:0 10px;border-radius:99px;max-width:340px;
+  border:1px solid transparent;background:var(--ui-editor-bg)}
+.search:focus-within{border-color:var(--ui-accent)}
+.search svg{width:14px;height:14px;color:var(--ui-icon);flex:none}
+.search input{border:0;background:transparent;color:var(--ui-fg);font:inherit;font-size:var(--fs);flex:1;min-width:0;outline:none}
+.search input::placeholder{color:var(--ui-fg-info)}
+
+/* ---- 分组标题与网格 ---- */
+section.grp{scroll-margin-top:20px;--g1:#3A8DFF;--g2:#7B6CF6}
+section.grp + section.grp{margin-top:56px}
+section.grp>.ghead{display:flex;align-items:baseline;justify-content:center;gap:10px;margin-bottom:22px}
+section.grp>.ghead h3{margin:0;font-size:30px;line-height:40px;font-weight:700;letter-spacing:.02em}
+section.grp>.ghead .cnt{font-family:var(--font-code);font-size:11px;color:var(--ui-fg-info)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(480px,100%),1fr));gap:16px}
+
+/* 鲲鹏领域分组渐变色（对齐 DevEco 色彩节奏） */
+section.grp[data-g="business"]{--g1:#2E6CF6;--g2:#6E56F9}
+section.grp[data-g="tooling"]{--g1:#2F9BFF;--g2:#1FC3E0}
+section.grp[data-g="supernode"]{--g1:#4F7CFF;--g2:#A06BF5}
+section.grp[data-g="materials"]{--g1:#8A94A6;--g2:#A9B4C8}
+
+/* ---- 卡片：24px 大圆角、渐变颗粒噪点背景 + 内嵌窗口预览 ---- */
+.card{display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:var(--ui-editor-bg);
+  border:0;cursor:pointer;transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,.12)}
+.card.sketch{cursor:default}
+.card.sketch:hover{transform:none;box-shadow:none}
+
+.hero{display:block;color:inherit;text-decoration:none;position:relative;flex:none;aspect-ratio:2/1;overflow:hidden;padding:5% 5.5% 0;isolation:isolate;
+  background:
+    linear-gradient(180deg,color-mix(in srgb,var(--g1) 55%,#000) 0%,color-mix(in srgb,var(--g1) 88%,#000) 30%,var(--g1) 55%,color-mix(in srgb,var(--g2) 50%,#fff) 100%),
+    var(--g1);
+  box-shadow:inset 0 -1px 0 rgba(255,255,255,.4)}
+a.hero:hover{text-decoration:none}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.22;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    linear-gradient(90deg,transparent 0%,color-mix(in srgb,var(--g2) 55%,transparent) 100%),
+    radial-gradient(90% 60% at 50% 100%,rgba(255,255,255,.35) 0%,rgba(255,255,255,0) 70%);
+  mix-blend-mode:soft-light}
+.hero .thumb{position:relative;height:100%;border-radius:10px 10px 0 0;overflow:hidden;
+  background:var(--ui-editor-bg);box-shadow:0 0 0 1px rgba(255,255,255,.22),0 -4px 28px rgba(0,0,0,.28)}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.thumb.doc{background:var(--ui-editor-bg);display:flex;flex-direction:column;padding:18px 22px;gap:10px}
+.thumb.doc .filechip{align-self:flex-start;font-family:var(--font-code);font-size:10.5px;line-height:16px;
+  padding:0 7px;border-radius:5px;letter-spacing:.03em;
+  background:color-mix(in srgb,var(--ac,var(--ui-fg-info)) 18%,transparent);color:var(--ac,var(--ui-fg-info))}
+.thumb.doc .skel{display:flex;flex-direction:column;gap:8px;margin-top:2px}
+.thumb.doc .skel-h{display:block;height:11px;width:62%;border-radius:4px;background:var(--ui-fg-disabled);opacity:.55}
+.thumb.doc .skel-l{display:block;height:8px;border-radius:4px;background:var(--ui-fg-disabled);opacity:.28}
+.thumb.sketch{color:var(--ui-fg-disabled);display:flex;align-items:center;justify-content:center}
+.thumb.sketch svg{width:100%;height:100%}
+.thumb.sketch .sketch-label{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:11px;letter-spacing:.04em;color:var(--ui-fg-disabled)}
+
+.body{display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px 28px 26px;text-align:center}
+.chips{display:flex;align-items:center;justify-content:center;gap:6px;font-size:11px;line-height:18px;flex-wrap:wrap}
+.chips .no{font-family:var(--font-code);color:var(--ui-fg-info)}
+.chips .keyb{padding:0 7px;border-radius:9px;font-weight:600;background:color-mix(in srgb,var(--ui-accent) 14%,transparent);color:var(--ui-accent)}
+.status{padding:0 7px;border-radius:9px;font-weight:600}
+.status.ready{background:color-mix(in srgb,var(--ui-success) 16%,transparent);color:var(--ui-success)}
+.status.sketch{background:color-mix(in srgb,var(--ui-warning) 20%,transparent);color:color-mix(in srgb,var(--ui-warning) 78%,var(--ui-fg))}
+.status.doc{background:color-mix(in srgb,var(--ui-info) 16%,transparent);color:var(--ui-info)}
+h4.title{margin:0;font-size:22px;line-height:30px;font-weight:600;text-wrap:balance;letter-spacing:.01em}
+h4.title a{color:inherit}
+h4.title a:hover{text-decoration:none}
+.card.sketch h4.title{color:var(--ui-fg-info)}
+p.desc{margin:2px 0 0;font-size:13px;line-height:20px;color:var(--ui-fg-info);max-width:52ch}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margin-top:4px;font-size:var(--fs-sm);line-height:var(--lh-sm)}
+
+.empty{padding:40px 0;text-align:center;color:var(--ui-fg-info)}
+
+/* ---- 页脚 ---- */
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--ui-border);color:var(--ui-fg-info);
+  font-size:var(--fs-sm);line-height:18px;display:flex;flex-wrap:wrap;gap:6px 24px}
+footer code{font-family:var(--font-code);font-size:11px;padding:0 5px;border-radius:4px;background:var(--ui-code-bg);border:1px solid var(--ui-code-border)}
+
+@media (max-width:900px){
+  .layout{flex-direction:column;gap:20px}
+  .sidebar{position:static;width:100%;flex:none;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px 6px}
+  .sd-title{display:none}
+  .sidebar nav{flex-direction:row;flex-wrap:wrap;gap:6px}
+  .cat{width:auto;height:28px;padding:0 10px 0 8px;border:1px solid var(--ui-code-border)}
+  .cat .cnt{font-size:10px}
+  .cat.sec{margin-top:0;border-color:transparent;padding:0 4px 0 10px}
+  .sd-legend{flex-direction:row;flex-wrap:wrap;border-top:0;padding:0;gap:12px;margin-left:auto}
+}
+@media (max-width:600px){
+  .page{padding:0 16px 60px}
+  .mast h1{font-size:21px;line-height:27px}
+  .search{max-width:none}
+  .grid{grid-template-columns:1fr}
+  h4.title{font-size:18px;line-height:26px}
+}

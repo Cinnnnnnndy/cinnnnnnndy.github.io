@@ -1,0 +1,247 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 820" width="1440" height="820" font-family="Inter, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1440" height="820" rx="16" fill="#f8fafc"/>
+  <rect x="16" y="16" width="1408" height="788" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="48" y="60" font-size="24" font-weight="800" fill="#0f172a">鲲鹏商业逻辑全景飞轮：卖硬件底座、免软件杠杆、靠伙伴铺量、联昇腾扩盘</text>
+  <text x="48" y="86" font-size="14" fill="#64748b">实线 = 直接硬件/商业交付与资金回流链路   |   虚线 = 免费/开源工具与软件如何消除成交阻塞、拉动硬件放量</text>
+
+  <!-- Legend -->
+  <g transform="translate(970, 44)">
+    <rect x="0" y="0" width="420" height="40" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+    <line x1="16" y1="20" x2="48" y2="20" stroke="#059669" stroke-width="2.5" marker-end="url(#arrow-green)"/>
+    <text x="56" y="25" font-size="13" font-weight="600" fill="#065f46">创收/硬件交付流</text>
+    <line x1="176" y1="20" x2="208" y2="20" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="5,4" marker-end="url(#arrow-blue)"/>
+    <text x="216" y="25" font-size="13" font-weight="600" fill="#1d4ed8">免费软件使能杠杆</text>
+    <line x1="336" y1="20" x2="364" y2="20" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#arrow-purple)"/>
+    <text x="372" y="25" font-size="13" font-weight="600" fill="#6d28d9">通智协同</text>
+  </g>
+
+  <!-- COLUMN 1: Huawei Direct Revenue Shelf -->
+  <g transform="translate(48, 120)" filter="url(#shadow)">
+    <rect x="0" y="0" width="320" height="430" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.8"/>
+    <rect x="0" y="0" width="320" height="48" rx="12" fill="#059669"/>
+    <rect x="0" y="34" width="320" height="14" fill="#059669"/>
+    <text x="20" y="31" font-size="16" font-weight="800" fill="#ffffff">① 华为直接收钱的核心货架</text>
+
+    <g transform="translate(16, 64)">
+      <rect x="0" y="0" width="288" height="62" rx="8" fill="#ffffff" stroke="#a7f3d0"/>
+      <text x="14" y="24" font-size="14.5" font-weight="750" fill="#064e3b">鲲鹏处理器（920 / 950）</text>
+      <text x="14" y="45" font-size="12.5" fill="#475569">多合一 SoC · 950 支持 192核 &amp; 灵衢 UB</text>
+    </g>
+
+    <g transform="translate(16, 138)">
+      <rect x="0" y="0" width="288" height="68" rx="8" fill="#ffffff" stroke="#a7f3d0"/>
+      <text x="14" y="24" font-size="14.5" font-weight="750" fill="#064e3b">天池架构主板 / 鲲鹏模组 ★最大走量</text>
+      <text x="14" y="44" font-size="12.5" fill="#475569">基础板 + 扩展板 + 计算模组 + BMC 芯片</text>
+      <text x="14" y="60" font-size="12" font-weight="600" fill="#059669">卖给 12+ 整机伙伴做自有品牌服务器</text>
+    </g>
+
+    <g transform="translate(16, 218)">
+      <rect x="0" y="0" width="288" height="68" rx="8" fill="#ffffff" stroke="#a7f3d0"/>
+      <text x="14" y="24" font-size="14.5" font-weight="750" fill="#064e3b">TaiShan 950 SuperPoD 超节点 ★高溢价</text>
+      <text x="14" y="44" font-size="12.5" fill="#475569">业界首个通算超节点 · 内存全局统一编址</text>
+      <text x="14" y="60" font-size="12" font-weight="600" fill="#059669">替代大/小型机与高端数据库一体机</text>
+    </g>
+
+    <g transform="translate(16, 298)">
+      <rect x="0" y="0" width="288" height="54" rx="8" fill="#ffffff" stroke="#a7f3d0"/>
+      <text x="14" y="23" font-size="14.5" font-weight="750" fill="#064e3b">多瑙套件（DonauKit）商业调度许可</text>
+      <text x="14" y="42" font-size="12.5" fill="#475569">HPC/超算集群调度器 · 收费+绑定大集群</text>
+    </g>
+
+    <g transform="translate(16, 364)">
+      <rect x="0" y="0" width="288" height="50" rx="8" fill="#d1fae5" stroke="#34d399"/>
+      <text x="14" y="21" font-size="13" font-weight="750" fill="#065f46">财务本质：不做纯低毛利通用机红海</text>
+      <text x="14" y="39" font-size="12.5" fill="#065f46">稳收上游芯片/板卡规模利润 + 超节点架构溢价</text>
+    </g>
+  </g>
+
+  <!-- COLUMN 2 (Top): OEM Partner Channel -->
+  <g transform="translate(432, 120)" filter="url(#shadow)">
+    <rect x="0" y="0" width="440" height="232" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.8"/>
+    <rect x="0" y="0" width="440" height="44" rx="12" fill="#2563eb"/>
+    <rect x="0" y="30" width="440" height="14" fill="#2563eb"/>
+    <text x="20" y="28" font-size="15.5" font-weight="800" fill="#ffffff">② 整机生态放大器（伙伴整机发货占比 &gt; 95%）</text>
+
+    <text x="18" y="68" font-size="13.5" font-weight="700" fill="#1e3a8a">头部整机伙伴（基于天池主板/模组造自主品牌整机）：</text>
+    <g transform="translate(18, 80)">
+      <rect x="0" y="0" width="128" height="34" rx="6" fill="#ffffff" stroke="#bfdbfe"/>
+      <text x="64" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">华鲲振宇</text>
+      <rect x="138" y="0" width="128" height="34" rx="6" fill="#ffffff" stroke="#bfdbfe"/>
+      <text x="202" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">神州鲲泰</text>
+      <rect x="276" y="0" width="128" height="34" rx="6" fill="#ffffff" stroke="#bfdbfe"/>
+      <text x="340" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">河南昆仑 / 超聚变</text>
+    </g>
+    <g transform="translate(18, 122)">
+      <rect x="0" y="0" width="128" height="34" rx="6" fill="#ffffff" stroke="#bfdbfe"/>
+      <text x="64" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">长江计算</text>
+      <rect x="138" y="0" width="128" height="34" rx="6" fill="#ffffff" stroke="#bfdbfe"/>
+      <text x="202" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">宝德 / 软通</text>
+      <rect x="276" y="0" width="128" height="34" rx="6" fill="#ffffff" stroke="#bfdbfe"/>
+      <text x="340" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">拓维兆瀚 / 百信等</text>
+    </g>
+
+    <rect x="18" y="168" width="404" height="50" rx="8" fill="#dbeafe"/>
+    <text x="30" y="189" font-size="13" font-weight="750" fill="#1e3a8a">2025-2026 头部爆款形态：</text>
+    <text x="30" y="208" font-size="12.5" fill="#1e40af">走量王：2U/4U 通用与存储服务器   |   增速王：液冷整机柜 &amp; 超节点</text>
+  </g>
+
+  <!-- COLUMN 2 (Middle): End Customers -->
+  <g transform="translate(432, 376)" filter="url(#shadow)">
+    <rect x="0" y="0" width="440" height="174" rx="12" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.8"/>
+    <rect x="0" y="0" width="440" height="42" rx="12" fill="#d97706"/>
+    <rect x="0" y="28" width="440" height="14" fill="#d97706"/>
+    <text x="20" y="27" font-size="15.5" font-weight="800" fill="#ffffff">③ 终端买单市场（2025-2026 公开集采实盘）</text>
+
+    <g transform="translate(18, 56)">
+      <rect x="0" y="0" width="196" height="50" rx="6" fill="#ffffff" stroke="#fde68a"/>
+      <text x="12" y="20" font-size="13.5" font-weight="750" fill="#92400e">运营商集采（第一大基本盘）</text>
+      <text x="12" y="39" font-size="12" fill="#78350f">电信占 70.7% · 移动 ARM 占 65%</text>
+
+      <rect x="208" y="0" width="196" height="50" rx="6" fill="#ffffff" stroke="#fde68a"/>
+      <text x="220" y="20" font-size="13.5" font-weight="750" fill="#92400e">金融核心与数据库改造</text>
+      <text x="220" y="39" font-size="12" fill="#78350f">去 Oracle · 多路高配 / 超节点</text>
+    </g>
+    <g transform="translate(18, 114)">
+      <rect x="0" y="0" width="196" height="46" rx="6" fill="#ffffff" stroke="#fde68a"/>
+      <text x="12" y="19" font-size="13.5" font-weight="750" fill="#92400e">政务 / 电力 / 能源 / 制造</text>
+      <text x="12" y="37" font-size="12" fill="#78350f">39+ 伙伴轻量级场景化方案</text>
+
+      <rect x="208" y="0" width="196" height="46" rx="6" fill="#ffffff" stroke="#fde68a"/>
+      <text x="220" y="19" font-size="13.5" font-weight="750" fill="#92400e">科研 HPC &amp; 智算中心</text>
+      <text x="220" y="37" font-size="12" fill="#78350f">气象/生命科学 + AI 融合集群</text>
+    </g>
+  </g>
+
+  <!-- COLUMN 3: Ascend + AI Synergy Multiplier -->
+  <g transform="translate(936, 120)" filter="url(#shadow)">
+    <rect x="0" y="0" width="456" height="430" rx="12" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.8"/>
+    <rect x="0" y="0" width="456" height="48" rx="12" fill="#7c3aed"/>
+    <rect x="0" y="34" width="456" height="14" fill="#7c3aed"/>
+    <text x="20" y="31" font-size="16" font-weight="800" fill="#ffffff">④ 智算与昇腾协同乘数（第二增长曲线）</text>
+
+    <g transform="translate(18, 64)">
+      <rect x="0" y="0" width="420" height="74" rx="8" fill="#ffffff" stroke="#ddd6fe"/>
+      <text x="14" y="24" font-size="14.5" font-weight="750" fill="#4c1d95">1. 机内伴生刚需：昇腾服务器的标配 Host CPU</text>
+      <text x="14" y="45" font-size="12.5" fill="#475569">每台 Atlas 800/900 需配 2~4 颗鲲鹏负责调度与数据预处理</text>
+      <text x="14" y="63" font-size="12" font-weight="650" fill="#7c3aed">2026 昇腾发货破百万卡 → 天然拉动数十万颗级鲲鹏配套出货</text>
+    </g>
+
+    <g transform="translate(18, 150)">
+      <rect x="0" y="0" width="420" height="76" rx="8" fill="#ffffff" stroke="#ddd6fe"/>
+      <text x="14" y="24" font-size="14.5" font-weight="750" fill="#4c1d95">2. 架构归一：灵衢 UnifiedBus 2.0 双超节点</text>
+      <text x="14" y="45" font-size="12.5" fill="#475569">TaiShan 950（通算）与 Atlas 950/960（智算）共享 UB 总线</text>
+      <text x="14" y="64" font-size="12" font-weight="650" fill="#7c3aed">TB 级带宽 · 百 ns 时延 · CPU/NPU 全局内存池化</text>
+    </g>
+
+    <g transform="translate(18, 238)">
+      <rect x="0" y="0" width="420" height="84" rx="8" fill="#ffffff" stroke="#ddd6fe"/>
+      <text x="14" y="24" font-size="14.5" font-weight="750" fill="#4c1d95">3. Agentic AI 时代 CPU 价值回潮</text>
+      <text x="14" y="45" font-size="12.5" fill="#475569">• KV Cache 卸载：鲲鹏大 DDR 内存池做 NPU 第二内存</text>
+      <text x="14" y="63" font-size="12.5" fill="#475569">• AI Agent 沙箱/工具/DB + RAG 亿级向量检索（BoostKit 加速）</text>
+    </g>
+
+    <g transform="translate(18, 334)">
+      <rect x="0" y="0" width="420" height="80" rx="8" fill="#ede9fe" stroke="#a78bfa"/>
+      <text x="14" y="23" font-size="13.5" font-weight="750" fill="#4c1d95">4. 统一底座打通“通算+智算”打包采购</text>
+      <text x="14" y="44" font-size="12.5" fill="#5b21b6">openEuler 统一 OS · openUBMC 统一运维 · 多瑙统一调度</text>
+      <text x="14" y="64" font-size="12.5" fill="#5b21b6">→ 客户买智算超节点时，整体切换鲲鹏通算底座阻力最低</text>
+    </g>
+  </g>
+
+  <!-- BOTTOM ROW: Software & Tools Monetization Engine -->
+  <g transform="translate(48, 588)" filter="url(#shadow)">
+    <rect x="0" y="0" width="1344" height="192" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.8"/>
+    <rect x="0" y="0" width="1344" height="40" rx="12" fill="#1e293b"/>
+    <rect x="0" y="26" width="1344" height="14" fill="#1e293b"/>
+    <text x="20" y="26" font-size="15.5" font-weight="800" fill="#ffffff">⑤ 免费/开源工具与软件引擎：不直接收钱，但打通“造得出 → 迁得动 → 跑得赢 → 买得放心”四道成交关卡</text>
+
+    <!-- 5 Software Lever Cards -->
+    <g transform="translate(16, 54)">
+      <rect x="0" y="0" width="252" height="122" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+      <text x="14" y="24" font-size="14" font-weight="800" fill="#1d4ed8">openUBMC + 主板开放</text>
+      <text x="14" y="44" font-size="12" font-weight="700" fill="#dc2626">消除痛点：伙伴造机贵/慢</text>
+      <text x="14" y="65" font-size="12" fill="#475569">开源 BMC 管理栈 + 天池接口规范，</text>
+      <text x="14" y="83" font-size="12" fill="#475569">缩短伙伴新品 TTM，支持差异化液冷</text>
+      <text x="14" y="106" font-size="12" font-weight="700" fill="#059669">→ 撬动：主板/模组出货放大</text>
+    </g>
+
+    <g transform="translate(281, 54)">
+      <rect x="0" y="0" width="252" height="122" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+      <text x="14" y="24" font-size="14" font-weight="800" fill="#1d4ed8">openEuler + openGauss</text>
+      <text x="14" y="44" font-size="12" font-weight="700" fill="#dc2626">消除痛点：怕 OS 断供/换库难</text>
+      <text x="14" y="65" font-size="12" fill="#475569">新增 OS 占 50%，DB 占 30.2%，</text>
+      <text x="14" y="83" font-size="12" fill="#475569">承接金融/运营商去 IOE 核心替换</text>
+      <text x="14" y="106" font-size="12" font-weight="700" fill="#059669">→ 撬动：多路高配与超节点刚需</text>
+    </g>
+
+    <g transform="translate(546, 54)">
+      <rect x="0" y="0" width="252" height="122" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+      <text x="14" y="24" font-size="14" font-weight="800" fill="#1d4ed8">鲲鹏开发套件 DevKit</text>
+      <text x="14" y="44" font-size="12" font-weight="700" fill="#dc2626">消除痛点：从 x86 迁不动/太贵</text>
+      <text x="14" y="65" font-size="12" fill="#475569">源码扫描、编译调优与「同辕开发」</text>
+      <text x="14" y="83" font-size="12" fill="#475569">一套代码多芯运行，迁移周期缩数倍</text>
+      <text x="14" y="106" font-size="12" font-weight="700" fill="#059669">→ 撬动：客户敢立项进采购名单</text>
+    </g>
+
+    <g transform="translate(811, 54)">
+      <rect x="0" y="0" width="252" height="122" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+      <text x="14" y="24" font-size="14" font-weight="800" fill="#1d4ed8">应用使能套件 BoostKit</text>
+      <text x="14" y="44" font-size="12" font-weight="700" fill="#dc2626">消除痛点：跑分/TCO 赢不了 x86</text>
+      <text x="14" y="65" font-size="12" fill="#475569">十大场景全栈加速 + KAE/SVE2 +</text>
+      <text x="14" y="83" font-size="12" fill="#475569">AI RAG/KV Cache 优化，拉高招投标分</text>
+      <text x="14" y="106" font-size="12" font-weight="700" fill="#059669">→ 撬动：打赢 PoC 与标书定标</text>
+    </g>
+
+    <g transform="translate(1076, 54)">
+      <rect x="0" y="0" width="252" height="122" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+      <text x="14" y="24" font-size="14" font-weight="800" fill="#1d4ed8">社区 + 解决方案市场 + MCP</text>
+      <text x="14" y="44" font-size="12" font-weight="700" fill="#dc2626">消除痛点：缺人才/不想买裸机</text>
+      <text x="14" y="65" font-size="12" fill="#475569">416万+开发者 · 23,900+ 认证方案</text>
+      <text x="14" y="83" font-size="12" fill="#475569">HiDevLab + 文档 MCP 锁定选型入口</text>
+      <text x="14" y="106" font-size="12" font-weight="700" fill="#059669">→ 撬动：ISV 带着甲方一起买机</text>
+    </g>
+  </g>
+
+  <!-- Connectors -->
+  <!-- Col1 -> Col2 Top (Hardware Supply) -->
+  <path d="M 368 230 L 424 230" fill="none" stroke="#059669" stroke-width="3" marker-end="url(#arrow-green)"/>
+  <text x="396" y="218" text-anchor="middle" font-size="11.5" font-weight="700" fill="#059669">供主板</text>
+
+  <!-- Col2 Top -> Col2 Mid (OEM sells to Customers) -->
+  <path d="M 652 352 L 652 370" fill="none" stroke="#059669" stroke-width="3" marker-end="url(#arrow-green)"/>
+
+  <!-- Col1 -> Col3 (CPU/UB synergy) -->
+  <path d="M 872 230 L 928 230" fill="none" stroke="#7c3aed" stroke-width="3" marker-end="url(#arrow-purple)"/>
+  <text x="900" y="218" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c3aed">智算整机</text>
+
+  <!-- Col3 -> Col2 Mid (AI demand pulls general servers) -->
+  <path d="M 936 456 L 879 456" fill="none" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#arrow-purple)"/>
+  <text x="907" y="445" text-anchor="middle" font-size="11" font-weight="700" fill="#7c3aed">打包采购</text>
+
+  <!-- Bottom levers pointing up -->
+  <path d="M 190 588 L 190 556" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="5,4" marker-end="url(#arrow-blue)"/>
+  <path d="M 550 588 L 550 556" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="5,4" marker-end="url(#arrow-blue)"/>
+  <path d="M 750 588 L 750 556" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="5,4" marker-end="url(#arrow-blue)"/>
+  <path d="M 1160 588 L 1160 556" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="5,4" marker-end="url(#arrow-blue)"/>
+</svg>
