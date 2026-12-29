@@ -805,6 +805,58 @@ tr:last-child td { border-bottom: 0; }
   color: var(--ink-strong);
 }
 
+sup.ref-sup {
+  line-height: 0;
+  font-size: 72%;
+  vertical-align: super;
+  margin-left: 2px;
+}
+
+a.cite {
+  display: inline-block;
+  padding: 0 4px;
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--acc);
+  background: var(--acc-soft);
+  border: 1px solid var(--acc-border);
+  text-decoration: none;
+  line-height: 1.45;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+a.cite:hover {
+  background: var(--acc);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+tr.ref-row:target {
+  background: var(--acc-soft);
+}
+
+tr.ref-row:target td:first-child {
+  font-weight: 800;
+  color: var(--acc);
+}
+
+.ref-id {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 750;
+  color: var(--acc);
+  white-space: nowrap;
+}
+
+.ref-url {
+  display: block;
+  margin-top: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  word-break: break-all;
+}
+
 @media (max-width: 1024px) {
   .cols-4, .matrix { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cols-3, .dense-grid, .tension { grid-template-columns: 1fr; }
