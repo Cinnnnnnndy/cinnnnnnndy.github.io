@@ -1,0 +1,244 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1380 780" width="1380" height="780" font-family="Inter, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="ar-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f8a4c"/>
+    </marker>
+    <marker id="ar-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3574f0"/>
+    </marker>
+    <marker id="ar-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7a4fd6"/>
+    </marker>
+    <marker id="ar-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b76e00"/>
+    </marker>
+    <filter id="ds" x="-4%" y="-5%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#101828" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1380" height="780" rx="16" fill="#f5f6f8"/>
+  <rect x="14" y="14" width="1352" height="752" rx="12" fill="#ffffff" stroke="#e3e5e9" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="42" y="52" font-size="22" font-weight="800" fill="#15171a">鲲鹏生态利益相关者地图（Stakeholder Map）：角色边界与交互关系网</text>
+  <text x="42" y="76" font-size="13" fill="#4a4f57">核心中枢（华为鲲鹏） · 内圈四大伙伴（OEM / 部件 / OSV&amp;DBV / ISV） · 外圈四大外部利益方</text>
+
+  <!-- Legend -->
+  <g transform="translate(866, 38)">
+    <rect x="0" y="0" width="472" height="36" rx="8" fill="#f8fafc" stroke="#e3e5e9"/>
+    <line x1="14" y1="18" x2="40" y2="18" stroke="#1f8a4c" stroke-width="2.2" marker-end="url(#ar-g)"/>
+    <text x="46" y="22" font-size="12" font-weight="600" fill="#146334">采购/营收流</text>
+
+    <line x1="126" y1="18" x2="152" y2="18" stroke="#3574f0" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#ar-b)"/>
+    <text x="158" y="22" font-size="12" font-weight="600" fill="#2357c2">开源/工具赋能</text>
+
+    <line x1="252" y1="18" x2="278" y2="18" stroke="#7a4fd6" stroke-width="2.2" marker-start="url(#ar-p)" marker-end="url(#ar-p)"/>
+    <text x="284" y="22" font-size="12" font-weight="600" fill="#5e35b1">伙伴间协同</text>
+
+    <line x1="362" y1="18" x2="388" y2="18" stroke="#b76e00" stroke-width="2" stroke-dasharray="3,3" marker-end="url(#ar-o)"/>
+    <text x="394" y="22" font-size="12" font-weight="600" fill="#8f5500">商机/需求拉动</text>
+  </g>
+
+  <!-- Ring Zone Backgrounds (Visual Hierarchy: Outer -> Inner -> Core) -->
+  <!-- Outer Ring Backdrop -->
+  <rect x="38" y="96" width="1304" height="580" rx="18" fill="#fafbfc" stroke="#e3e5e9" stroke-dasharray="6,4"/>
+  <text x="56" y="120" font-size="12" font-weight="700" fill="#7a808a">外圈 · 外部需求、人才、地方撮合与智算协同利益方</text>
+
+  <!-- Inner Ring Backdrop (4 Partner Types) -->
+  <rect x="266" y="136" width="848" height="498" rx="16" fill="#f3f7ff" stroke="#c8dafc" stroke-width="1.4"/>
+  <text x="284" y="160" font-size="12.5" font-weight="750" fill="#2357c2">内圈 · 鲲鹏生态伙伴网络（KPN）四大伙伴类型与互锁关系</text>
+
+  <!-- CENTER CORE: HUAWEI KUNPENG (x=548..832, y=318..472) -->
+  <g transform="translate(548, 316)" filter="url(#ds)">
+    <rect x="0" y="0" width="284" height="154" rx="14" fill="#15171a" stroke="#3574f0" stroke-width="2"/>
+    <text x="142" y="28" text-anchor="middle" font-size="15.5" font-weight="800" fill="#ffffff">核心中枢：华为鲲鹏</text>
+    <line x1="20" y1="40" x2="264" y2="40" stroke="#334155"/>
+    <text x="20" y="62" font-size="12" font-weight="700" fill="#34d399">收钱层：CPU / 天池主板 / 模组 / 950 超节点</text>
+    <text x="20" y="84" font-size="12" fill="#cbd5e1">赋能层：openUBMC / Euler / Gauss / DevKit</text>
+    <text x="20" y="104" font-size="12" fill="#cbd5e1">加速层：BoostKit / 特战队 / 鲲鹏认证体系</text>
+    <rect x="18" y="116" width="248" height="24" rx="5" fill="#1e293b"/>
+    <text x="142" y="132" text-anchor="middle" font-size="11.5" font-weight="700" fill="#93c5fd">铁律：常规整机 &gt;95% 让利伙伴 · 不卖商业 OS/DB</text>
+  </g>
+
+  <!-- INNER RING: 4 PARTNER CARDS -->
+  <!-- Partner 1 (Top-Left): OEM -->
+  <g transform="translate(286, 174)" filter="url(#ds)">
+    <rect x="0" y="0" width="326" height="114" rx="10" fill="#ffffff" stroke="#3574f0" stroke-width="1.8"/>
+    <rect x="0" y="0" width="326" height="32" rx="10" fill="#3574f0"/>
+    <rect x="0" y="20" width="326" height="12" fill="#3574f0"/>
+    <text x="14" y="21" font-size="13.5" font-weight="800" fill="#ffffff">1. 鲲鹏整机伙伴（OEM）</text>
+    <text x="312" y="21" text-anchor="end" font-size="11.2" fill="#dbeafe">华鲲 / 神州鲲泰 / 昆仑等</text>
+    <text x="14" y="52" font-size="12" fill="#15171a"><tspan font-weight="700">核心诉求：</tspan>拿主板/950 造自有品牌整机与液冷超节点</text>
+    <text x="14" y="72" font-size="12" fill="#4a4f57"><tspan font-weight="700">同业关系：</tspan>对外合力扩 ARM 份额，对内 5–8 标段激烈竞标</text>
+    <text x="14" y="94" font-size="12" font-weight="700" fill="#1f8a4c">利益产出：吃集采整机利润，消化华为 95%+ 主板出货</text>
+  </g>
+
+  <!-- Partner 2 (Top-Right): Component Partners -->
+  <g transform="translate(768, 174)" filter="url(#ds)">
+    <rect x="0" y="0" width="326" height="114" rx="10" fill="#ffffff" stroke="#0891b2" stroke-width="1.8"/>
+    <rect x="0" y="0" width="326" height="32" rx="10" fill="#0891b2"/>
+    <rect x="0" y="20" width="326" height="12" fill="#0891b2"/>
+    <text x="14" y="21" font-size="13.5" font-weight="800" fill="#ffffff">2. 鲲鹏部件伙伴</text>
+    <text x="312" y="21" text-anchor="end" font-size="11.2" fill="#cffafe">模组 / 边缘 / 工控 / 专机厂</text>
+    <text x="14" y="52" font-size="12" fill="#15171a"><tspan font-weight="700">核心诉求：</tspan>采购高/中算力模组，快速推出差异化专机</text>
+    <text x="14" y="72" font-size="12" fill="#4a4f57"><tspan font-weight="700">与 OEM 关系：</tspan>边缘工控 vs 数据中心主机，形态互补</text>
+    <text x="14" y="94" font-size="12" font-weight="700" fill="#1f8a4c">利益产出：把鲲鹏算力渗透进制造/电力/边缘长尾市场</text>
+  </g>
+
+  <!-- Partner 3 (Bottom-Left): OSV / DBV -->
+  <g transform="translate(286, 498)" filter="url(#ds)">
+    <rect x="0" y="0" width="326" height="114" rx="10" fill="#ffffff" stroke="#1f8a4c" stroke-width="1.8"/>
+    <rect x="0" y="0" width="326" height="32" rx="10" fill="#1f8a4c"/>
+    <rect x="0" y="20" width="326" height="12" fill="#1f8a4c"/>
+    <text x="14" y="21" font-size="13" font-weight="800" fill="#ffffff">3. 基础软件伙伴（OSV/DBV）</text>
+    <text x="312" y="21" text-anchor="end" font-size="11.2" fill="#dcfce7">麒麟 / 统信 / 海量等</text>
+    <text x="14" y="52" font-size="12" fill="#15171a"><tspan font-weight="700">核心诉求：</tspan>基于 openEuler / openGauss 卖商业版与维保</text>
+    <text x="14" y="72" font-size="12" fill="#4a4f57"><tspan font-weight="700">与 OEM 关系：</tspan>出厂预装 + 全栈国产化标书互认证</text>
+    <text x="14" y="94" font-size="12" font-weight="700" fill="#1f8a4c">利益产出：借去 IOE/停服刚需，锁死高配四路与超节点</text>
+  </g>
+
+  <!-- Partner 4 (Bottom-Right): ISV -->
+  <g transform="translate(768, 498)" filter="url(#ds)">
+    <rect x="0" y="0" width="326" height="114" rx="10" fill="#ffffff" stroke="#7a4fd6" stroke-width="1.8"/>
+    <rect x="0" y="0" width="326" height="32" rx="10" fill="#7a4fd6"/>
+    <rect x="0" y="20" width="326" height="12" fill="#7a4fd6"/>
+    <text x="14" y="21" font-size="13.5" font-weight="800" fill="#ffffff">4. 应用软件伙伴（ISV）</text>
+    <text x="312" y="21" text-anchor="end" font-size="11.2" fill="#ede9fe">7,000+ 行业软件商</text>
+    <text x="14" y="52" font-size="12" fill="#15171a"><tspan font-weight="700">核心诉求：</tspan>用 DevKit/BoostKit 降迁移成本、借认证赢大单</text>
+    <text x="14" y="72" font-size="12" fill="#4a4f57"><tspan font-weight="700">与 OSV/OEM 关系：</tspan>上承底座适配，下与 OEM 联合打包交付</text>
+    <text x="14" y="94" font-size="12" font-weight="700" fill="#1f8a4c">利益产出：23,900+ 行业方案带单卖整机，成义务推销员</text>
+  </g>
+
+  <!-- OUTER RING: 4 EXTERNAL STAKEHOLDERS -->
+  <!-- External 1 (Left-Top): End Customers -->
+  <g transform="translate(54, 152)" filter="url(#ds)">
+    <rect x="0" y="0" width="186" height="202" rx="10" fill="#fdf1e3" stroke="#e2b478" stroke-width="1.5"/>
+    <text x="14" y="26" font-size="13.5" font-weight="800" fill="#8f5500">终端买单甲方</text>
+    <text x="14" y="46" font-size="11.5" font-weight="600" fill="#b76e00">运营商 / 金融 / 政务 / 能源</text>
+    <line x1="14" y1="56" x2="172" y2="56" stroke="#f0d2a8"/>
+    <text x="14" y="76" font-size="11.8" fill="#4a4f57">• 强约束：多厂分标防锁定</text>
+    <text x="14" y="96" font-size="11.8" fill="#4a4f57">• 强约束：地方国资属地化</text>
+    <text x="14" y="116" font-size="11.8" fill="#4a4f57">• 买“可用方案”而非裸机</text>
+    <text x="14" y="136" font-size="11.8" fill="#4a4f57">• 考核 PoC 跑分与 TCO</text>
+    <rect x="12" y="152" width="162" height="38" rx="6" fill="#ffffff" stroke="#f0d2a8"/>
+    <text x="93" y="168" text-anchor="middle" font-size="11.2" font-weight="700" fill="#8f5500">最终预算来源</text>
+    <text x="93" y="183" text-anchor="middle" font-size="11" fill="#4a4f57">决定整条生态现金流规模</text>
+  </g>
+
+  <!-- External 2 (Left-Bottom): Innovation Centers & Local Gov -->
+  <g transform="translate(54, 396)" filter="url(#ds)">
+    <rect x="0" y="0" width="186" height="214" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="14" y="26" font-size="13.5" font-weight="800" fill="#15171a">地方鲲鹏生态创新中心</text>
+    <text x="14" y="46" font-size="11.5" font-weight="600" fill="#3574f0">政企撮合枢纽 &amp; 测试平台</text>
+    <line x1="14" y1="56" x2="172" y2="56" stroke="#e3e5e9"/>
+    <text x="14" y="76" font-size="11.8" fill="#4a4f57">• 华为与地方政府共建</text>
+    <text x="14" y="96" font-size="11.8" fill="#4a4f57">• 免费帮本地 ISV 迁移认证</text>
+    <text x="14" y="116" font-size="11.8" fill="#4a4f57">• 对接本地政务/国企采购池</text>
+    <text x="14" y="136" font-size="11.8" fill="#4a4f57">• 拉动属地 OEM 整机出货</text>
+    <rect x="12" y="156" width="162" height="44" rx="6" fill="#edf3ff" stroke="#c8dafc"/>
+    <text x="93" y="174" text-anchor="middle" font-size="11.2" font-weight="700" fill="#2357c2">关键角色：区域放大器</text>
+    <text x="93" y="191" text-anchor="middle" font-size="11" fill="#4a4f57">把技术认证转为属地订单</text>
+  </g>
+
+  <!-- External 3 (Right-Top): Ascend AI Ecosystem -->
+  <g transform="translate(1140, 152)" filter="url(#ds)">
+    <rect x="0" y="0" width="186" height="202" rx="10" fill="#f1ecfc" stroke="#c4b5fd" stroke-width="1.5"/>
+    <text x="14" y="26" font-size="13.5" font-weight="800" fill="#5e35b1">昇腾智算生态伙伴</text>
+    <text x="14" y="46" font-size="11.5" font-weight="600" fill="#7a4fd6">通智融合 · 共享超节点</text>
+    <line x1="14" y1="56" x2="172" y2="56" stroke="#ddd6fe"/>
+    <text x="14" y="76" font-size="11.8" fill="#4a4f57">• 每台昇腾机标配鲲鹏 CPU</text>
+    <text x="14" y="96" font-size="11.8" fill="#4a4f57">• 共用灵衢 2.0 互联总线</text>
+    <text x="14" y="116" font-size="11.8" fill="#4a4f57">• 鲲鹏 DDR 承接 KV Cache</text>
+    <text x="14" y="136" font-size="11.8" fill="#4a4f57">• 头部 OEM 高度重叠</text>
+    <rect x="12" y="152" width="162" height="38" rx="6" fill="#ffffff" stroke="#ddd6fe"/>
+    <text x="93" y="168" text-anchor="middle" font-size="11.2" font-weight="700" fill="#5e35b1">关键角色：第二增长极</text>
+    <text x="93" y="183" text-anchor="middle" font-size="11" fill="#4a4f57">百万昇腾卡伴生拉动鲲鹏</text>
+  </g>
+
+  <!-- External 4 (Right-Bottom): Developers & Academia -->
+  <g transform="translate(1140, 396)" filter="url(#ds)">
+    <rect x="0" y="0" width="186" height="214" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="14" y="26" font-size="13.5" font-weight="800" fill="#15171a">开发者与高校科研</text>
+    <text x="14" y="46" font-size="11.5" font-weight="600" fill="#1f8a4c">416 万+ 鲲鹏开发者</text>
+    <line x1="14" y1="56" x2="172" y2="56" stroke="#e3e5e9"/>
+    <text x="14" y="76" font-size="11.8" fill="#4a4f57">• HiDevLab 零门槛云端试驾</text>
+    <text x="14" y="96" font-size="11.8" fill="#4a4f57">• 文档 MCP 接入 AI Agent</text>
+    <text x="14" y="116" font-size="11.8" fill="#4a4f57">• 高校产学锁定未来工程师</text>
+    <text x="14" y="136" font-size="11.8" fill="#4a4f57">• 供给 ISV 与甲方专职人力</text>
+    <rect x="12" y="156" width="162" height="44" rx="6" fill="#e6f5ec" stroke="#b3dfc4"/>
+    <text x="93" y="174" text-anchor="middle" font-size="11.2" font-weight="700" fill="#146334">关键角色：选型心智池</text>
+    <text x="93" y="191" text-anchor="middle" font-size="11" fill="#4a4f57">决定 B2D2B 长期渗透率</text>
+  </g>
+
+  <!-- CONNECTIONS: CORE <-> 4 PARTNERS -->
+  <!-- Core -> OEM (Top-Left) -->
+  <path d="M 594 316 L 548 292" fill="none" stroke="#1f8a4c" stroke-width="2.2" marker-end="url(#ar-g)"/>
+  <rect x="466" y="294" width="74" height="20" rx="4" fill="#e6f5ec"/>
+  <text x="503" y="308" text-anchor="middle" font-size="11" font-weight="700" fill="#146334">供主板/950</text>
+  <!-- Core -> Component (Top-Right) -->
+  <path d="M 786 316 L 832 292" fill="none" stroke="#1f8a4c" stroke-width="2.2" marker-end="url(#ar-g)"/>
+  <rect x="836" y="294" width="52" height="20" rx="4" fill="#e6f5ec"/>
+  <text x="862" y="308" text-anchor="middle" font-size="11" font-weight="700" fill="#146334">供模组</text>
+  <!-- Core -> OSV/DBV (Bottom-Left) -->
+  <path d="M 594 470 L 548 494" fill="none" stroke="#3574f0" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#ar-b)"/>
+  <rect x="466" y="472" width="74" height="20" rx="4" fill="#edf3ff"/>
+  <text x="503" y="486" text-anchor="middle" font-size="11" font-weight="700" fill="#2357c2">开源根代码</text>
+  <!-- Core -> ISV (Bottom-Right) -->
+  <path d="M 786 470 L 832 494" fill="none" stroke="#3574f0" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#ar-b)"/>
+  <rect x="836" y="472" width="90" height="20" rx="4" fill="#edf3ff"/>
+  <text x="881" y="486" text-anchor="middle" font-size="11" font-weight="700" fill="#2357c2">免费工具与认证</text>
+
+  <!-- CONNECTIONS: PARTNER <-> PARTNER (THE KEY RELATIONSHIPS!) -->
+  <!-- OEM <-> Component (Top horizontal) -->
+  <line x1="616" y1="230" x2="762" y2="230" stroke="#7a4fd6" stroke-width="2" marker-start="url(#ar-p)" marker-end="url(#ar-p)"/>
+  <rect x="646" y="218" width="88" height="22" rx="4" fill="#f1ecfc"/>
+  <text x="690" y="233" text-anchor="middle" font-size="11" font-weight="700" fill="#5e35b1">主机/边缘互补</text>
+
+  <!-- OEM <-> OSV/DBV (Left vertical) -->
+  <line x1="418" y1="292" x2="418" y2="492" stroke="#7a4fd6" stroke-width="2" marker-start="url(#ar-p)" marker-end="url(#ar-p)"/>
+  <rect x="362" y="378" width="112" height="32" rx="5" fill="#f1ecfc"/>
+  <text x="418" y="393" text-anchor="middle" font-size="11" font-weight="700" fill="#5e35b1">出厂预装 &amp; 互认证</text>
+  <text x="418" y="406" text-anchor="middle" font-size="10" fill="#4a4f57">满足全栈国产标书</text>
+
+  <!-- OSV/DBV <-> ISV (Bottom horizontal) -->
+  <line x1="616" y1="556" x2="762" y2="556" stroke="#7a4fd6" stroke-width="2" marker-start="url(#ar-p)" marker-end="url(#ar-p)"/>
+  <rect x="640" y="544" width="100" height="22" rx="4" fill="#f1ecfc"/>
+  <text x="690" y="559" text-anchor="middle" font-size="11" font-weight="700" fill="#5e35b1">底座适配依赖</text>
+
+  <!-- Hardware <-> ISV joint delivery -->
+  <line x1="962" y1="292" x2="962" y2="492" stroke="#7a4fd6" stroke-width="2" marker-start="url(#ar-p)" marker-end="url(#ar-p)"/>
+  <rect x="890" y="378" width="144" height="32" rx="5" fill="#f1ecfc"/>
+  <text x="962" y="393" text-anchor="middle" font-size="11" font-weight="700" fill="#5e35b1">软硬联合打包交付</text>
+  <text x="962" y="406" text-anchor="middle" font-size="10" fill="#4a4f57">ISV 方案带单拉动硬件</text>
+
+  <!-- CONNECTIONS: OUTER RING <-> INNER RING -->
+  <!-- End Customers <-> OEM (Left-Top) -->
+  <line x1="242" y1="230" x2="282" y2="230" stroke="#b76e00" stroke-width="2.2" stroke-dasharray="4,3" marker-start="url(#ar-o)" marker-end="url(#ar-o)"/>
+  <!-- Innovation Center -> OSV/ISV/OEM (Left-Bottom) -->
+  <line x1="242" y1="524" x2="282" y2="524" stroke="#3574f0" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#ar-b)"/>
+  <!-- Ascend <-> Component/OEM (Right-Top) -->
+  <line x1="1098" y1="230" x2="1136" y2="230" stroke="#7a4fd6" stroke-width="2.2" marker-start="url(#ar-p)" marker-end="url(#ar-p)"/>
+  <!-- Developers -> ISV (Right-Bottom) -->
+  <line x1="1136" y1="548" x2="1098" y2="548" stroke="#1f8a4c" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#ar-g)"/>
+
+  <!-- BOTTOM LADDER -->
+  <g transform="translate(38, 690)">
+    <rect x="0" y="0" width="1304" height="62" rx="10" fill="#f8fafc" stroke="#e3e5e9"/>
+    <text x="16" y="23" font-size="12.5" font-weight="800" fill="#15171a">鲲鹏展翅伙伴分级晋升阶梯（认证数量 × 专职研发 × 硬件拉动业绩 → 换取商机共享与 950 优先支持）：</text>
+    <g transform="translate(16, 31)">
+      <rect x="0" y="0" width="294" height="22" rx="5" fill="#eef0f3"/>
+      <text x="147" y="15" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4a4f57">1. 注册级：社区文档与基础工具</text>
+      <path d="M 302 11 L 320 11" stroke="#7a808a" stroke-width="1.6" marker-end="url(#ar-b)"/>
+      <rect x="328" y="0" width="298" height="22" rx="5" fill="#edf3ff"/>
+      <text x="477" y="15" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2357c2">2. 认证级：通过 Compatible 兼容性认证</text>
+      <path d="M 634 11 L 652 11" stroke="#3574f0" stroke-width="1.6" marker-end="url(#ar-b)"/>
+      <rect x="660" y="0" width="302" height="22" rx="5" fill="#f1ecfc"/>
+      <text x="811" y="15" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5e35b1">3. 优选级：专职团队 + 千万业绩 + 联合营销</text>
+      <path d="M 970 11 L 988 11" stroke="#7a4fd6" stroke-width="1.6" marker-end="url(#ar-p)"/>
+      <rect x="996" y="0" width="276" height="22" rx="5" fill="#e6f5ec"/>
+      <text x="1134" y="15" text-anchor="middle" font-size="11.5" font-weight="800" fill="#146334">4. 领先级：950 样机先发 + 特战队 + 商机共享</text>
+    </g>
+  </g>
+</svg>

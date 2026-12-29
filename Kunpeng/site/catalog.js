@@ -42,6 +42,7 @@ window.KUNPENG_CATALOG = {
             { label: '阅读完整报告 →', href: 'kunpeng-business-logic/index.html' },
             { label: '商业全景飞轮', href: 'kunpeng-business-logic/index.html#scope-map' },
             { label: '卖什么与实盘', href: 'kunpeng-business-logic/index.html#sales-revenue' },
+            { label: '伙伴利益地图', href: 'kunpeng-business-logic/index.html#partner-logic' },
             { label: '工具怎么帮卖钱', href: 'kunpeng-business-logic/index.html#software-leverage' },
             { label: '鲲鹏×昇腾智算', href: 'kunpeng-business-logic/index.html#kunpeng-ascend-synergy' }
           ],
