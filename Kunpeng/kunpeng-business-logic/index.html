@@ -1,864 +1,641 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>鲲鹏商业逻辑全景拆解：卖什么、工具如何变现、与昇腾智算如何融合</title>
-  <link rel="stylesheet" href="./shared.css">
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="robots" content="noindex, nofollow"/>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%232E6CF6'/%3E%3Cstop offset='1' stop-color='%236E56F9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='7' fill='url(%23g)'/%3E%3Ctext x='16' y='21.5' font-family='Arial,Helvetica,sans-serif' font-size='13' font-weight='700' fill='white' text-anchor='middle'%3EKP%3C/text%3E%3C/svg%3E"/>
+<title>鲲鹏商业逻辑全景拆解 · 商业与生态研究</title>
+<link rel="stylesheet" href="../site/notes.css?v=20261229"/>
 </head>
 <body>
-  <header class="topnav">
-    <div class="brand">
-      <a href="../" style="color:var(--muted);font-weight:600;font-size:13px;margin-right:4px;" title="返回鲲鹏启动页">← 鲲鹏</a>
-      <span class="brand-dot" aria-hidden="true"></span>
-      <span>鲲鹏商业逻辑 · 2026</span>
+<div class="wrap">
+<header class="report-header">
+  <div class="crumb"><a href="../index.html">鲲鹏启动页</a> / 商业与生态研究 · 鲲鹏商业逻辑全景拆解</div>
+  <div class="eyebrow">COMMERCIAL &amp; ECOSYSTEM RESEARCH · KUNPENG 2025–2026 · 2026-12-29</div>
+  <h1>鲲鹏商业逻辑全景拆解：卖什么、工具如何变现、与昇腾智算如何融合</h1>
+  <p class="lede">系统梳理鲲鹏计算产业的商业闭环：华为真实收费货架与 2025–2026 三大运营商集采及伙伴财报实盘、openUBMC / openEuler / openGauss / DevKit / BoostKit / DonauKit 五层软件与社区如何转化为硬件现金流，以及大模型与 Agentic AI 时代鲲鹏与昇腾智算的四层刚性结合点。</p>
+  <div class="status">
+    <span class="pill p-blue">商业模式拆解</span>
+    <span class="pill p-green">五层工具变现屋</span>
+    <span class="pill p-pur">鲲鹏 × 昇腾通智融合</span>
+    <span class="pill p-warn">含 15 条可核查一手引用</span>
+  </div>
+  <div class="md-bar">
+    <a href="https://www.hikunpeng.com/" target="_blank" rel="noopener">鲲鹏社区官网 ↗</a>
+    <a href="https://e.huawei.com/cn/products/computing/kunpeng" target="_blank" rel="noopener">华为企业业务 · 鲲鹏计算 ↗</a>
+    <a href="https://www.hikunpeng.com/compute/kunpeng920" target="_blank" rel="noopener">鲲鹏 920 官方规格 ↗</a>
+    <a href="#refs">数据来源与引用台账（[1]–[15]） ↓</a>
+  </div>
+</header>
+
+<div class="report-layout">
+<aside aria-label="阅读导航" class="sidebar">
+  <div class="sd-title">阅读导航</div>
+  <nav class="toc">
+    <div class="sd-group">全局心智地图</div>
+    <a href="#scope-map"><span class="toc-num">图</span><span>商业逻辑全景飞轮</span></a>
+
+    <div class="sd-group">第一部分 · 卖什么与卖多少钱</div>
+    <a href="#summary"><span class="toc-num">00</span><span>一句话结论与口径</span></a>
+    <a href="#what-it-sells"><span class="toc-num">01</span><span>收费货架与 920/950</span></a>
+    <a href="#sales-revenue"><span class="toc-num">02</span><span>集采与伙伴实盘</span></a>
+    <a href="#best-sellers"><span class="toc-num">03</span><span>TOP 3 爆款形态</span></a>
+
+    <div class="sd-group">第二部分 · 工具软件怎么帮卖钱</div>
+    <a href="#software-leverage"><span class="toc-num">04</span><span>价值屋与五层映射表</span></a>
+    <a href="#developer-funnel"><span class="toc-num">05</span><span>社区与开发者漏斗</span></a>
+
+    <div class="sd-group">第三部分 · 智算与昇腾结合点</div>
+    <a href="#kunpeng-ascend-synergy"><span class="toc-num">06</span><span>通智融合四大结合点</span></a>
+
+    <div class="sd-group">第四部分 · 张力、启示与溯源</div>
+    <a href="#framework"><span class="toc-num">07</span><span>张力与工具团队抓手</span></a>
+    <a href="#terms"><span class="toc-num">08</span><span>核心术语表</span></a>
+    <a href="#refs"><span class="toc-num">参</span><span>数据来源与引用台账</span></a>
+  </nav>
+  <p class="sidebar-note">
+    证据五档标注<br>
+    <span class="ev o">✅ 官网</span> 一手官方页面<br>
+    <span class="ev t">📄 大会</span> 官方刊文 / 峰会<br>
+    <span class="ev s">⚠️ 集采</span> 运营商公开招投标<br>
+    <span class="ev m">🔍 财报</span> 上市公司公开披露<br>
+    <span class="ev i">🔸 推断</span> 交叉推算与洞察
+  </p>
+</aside>
+
+<main class="report-body">
+
+<!-- ==================== GLOBAL COMMERCIAL MAP ==================== -->
+<section id="scope-map">
+  <h2>先看总图：鲲鹏商业逻辑全景飞轮</h2>
+  <p>华为在鲲鹏计算产业里既不靠“自己下场卖通用服务器整机”赚钱，也不靠“卖开源基础软件”赚钱。下图把<b>资金与硬件交付主链（实线）</b>、<b>免费/开源软件使能杠杆（虚线）</b>与<b>昇腾智算乘数（右侧）</b>放在同一张画布上，先建立全局直觉。</p>
+  <figure class="fig">
+    <img src="./kunpeng-commercial-map.svg" alt="鲲鹏商业逻辑全景飞轮：卖硬件底座、免软件杠杆、靠伙伴铺量、联昇腾扩盘"/>
+    <figcaption>图 1：鲲鹏商业全景飞轮。上排绿/蓝实线是直接收钱主链（芯片/天池主板 → 12+ 整机伙伴 → 运营商/金融/政企）；底部虚线是免费开源工具杠杆；右侧紫色是 2026 年爆发的昇腾智算协同乘数。</figcaption>
+  </figure>
+</section>
+
+<!-- ==================== PART 1: WHAT IT SELLS & REVENUE ==================== -->
+<div class="zone"><b>第一部分　卖什么、卖了多少钱、什么卖得最好</b><span>先厘清华为的真实收费货架，再用 2025–2026 公开集采与伙伴财报交叉还原实盘</span></div>
+
+<section id="summary">
+  <h2>00　一句话结论与数据口径边界</h2>
+  <div class="conclusion">
+    <span class="k">核心商业本质</span>
+    华为用<b>免费/开源全栈软件与工具链（openUBMC / openEuler / openGauss / DevKit / BoostKit）</b>扫平伙伴造机与客户迁移门槛，把 <b>95% 以上</b>的整机放量交给生态伙伴去打百亿级集采<sup class="ref-sup"><a class="cite" href="#ref-4">[4]</a></sup>，自己则稳收上游<b>芯片、天池主板/模组、TaiShan 950 超节点</b>与<b>昇腾智算伴生 CPU</b>的规模利润与架构溢价<sup class="ref-sup"><a class="cite" href="#ref-2">[2]</a><a class="cite" href="#ref-14">[14]</a></sup>。
+  </div>
+
+  <div class="nums">
+    <div>
+      <div class="k">商业分工 · 伙伴主导</div>
+      <b>&gt; 95%</b>
+      <span>鲲鹏整机由生态伙伴发货<sup class="ref-sup"><a class="cite" href="#ref-4">[4]</a></sup>，华为专注上游器件与超节点底座<span class="ev t">📄 大会</span></span>
     </div>
-    <div class="nav-right">
-      <nav class="navlinks" aria-label="章节导航">
-        <a href="#cover">总论</a>
-        <a href="#overview">导览</a>
-        <a href="#scope-map">商业总图</a>
-        <a href="#what-it-sells">卖什么</a>
-        <a href="#sales-revenue">卖多少钱</a>
-        <a href="#software-leverage">软件怎么帮卖钱</a>
-        <a href="#developer-funnel">社区漏斗</a>
-        <a href="#kunpeng-ascend-synergy">鲲鹏×昇腾智算</a>
-        <a href="#framework">张力与启示</a>
-        <a href="#terms">术语与信源</a>
-      </nav>
-      <button type="button" class="theme-toggle" id="themeToggle" aria-label="切换浅色或深色主题">🌙 深色</button>
+    <div>
+      <div class="k">2026 运营商大单份额</div>
+      <b>70.7%</b>
+      <span>电信 115 亿高性能集采鲲鹏占比<sup class="ref-sup"><a class="cite" href="#ref-9">[9]</a></sup>；移动 177 亿集采 ARM 占 65.01%<sup class="ref-sup"><a class="cite" href="#ref-8">[8]</a></sup><span class="ev s">⚠️ 集采</span></span>
     </div>
-  </header>
+    <div>
+      <div class="k">开源与开发者杠杆</div>
+      <b>2,000万+</b>
+      <span>openEuler 累计装机<sup class="ref-sup"><a class="cite" href="#ref-6">[6]</a></sup>（新增占 50%<sup class="ref-sup"><a class="cite" href="#ref-4">[4]</a></sup>）；开发者超 416 万、伙伴 7,200+<sup class="ref-sup"><a class="cite" href="#ref-6">[6]</a></sup></span>
+    </div>
+    <div>
+      <div class="k">2026 通智融合拐点</div>
+      <b>950 超节点</b>
+      <span>TaiShan 950 与 Atlas 950 共用灵衢（UB）总线，打通通算与智算<sup class="ref-sup"><a class="cite" href="#ref-14">[14]</a></sup><span class="ev o">✅ 官网</span></span>
+    </div>
+  </div>
 
-  <main>
-    <!-- FLOOR 1: COVER -->
-    <section class="floor" id="cover">
-      <div class="kicker">KUNPENG COMMERCIAL ANALYSIS · 2025–2026</div>
-      <h1>鲲鹏商业逻辑全景拆解</h1>
-      <p class="lead">
-        华为既不靠“自己下场卖通用服务器整机”赚钱，也不靠“卖开源基础软件”赚钱。鲲鹏的商业本质是：
-        <strong>用免费/开源的全栈软件与工具链（openUBMC / openEuler / openGauss / DevKit / BoostKit）扫平伙伴造机与客户迁移门槛，把 95% 以上的整机放量交给生态伙伴去打百亿级集采，华为则牢牢守住上游芯片、天池主板/模组、TaiShan 950 超节点与昇腾智算协同的规模利润与架构溢价。</strong>
-      </p>
+  <div class="callout-warn">
+    <b>数据口径声明：</b>华为为非上市公司，年度财报（2025 年全球营收 <b>8,809.41 亿元</b>；徐直军在 2026 年底全球核心供应伙伴大会透露 2026 年经营规模有望首次突破 <b>1 万亿元</b><sup class="ref-sup"><a class="cite" href="#ref-7">[7]</a></sup>）按“ICT 基础设施”汇总，<b>从未公开单列“鲲鹏单芯片/单业务精确营收”</b>。本文关于销售体量的判断严格基于三层公开可核验实证：① 华为官方刊文与 KADC/HC 大会披露<sup class="ref-sup"><a class="cite" href="#ref-4">[4]</a><a class="cite" href="#ref-5">[5]</a><a class="cite" href="#ref-6">[6]</a></sup>；② 2025–2026 三大运营商公开招投标结果<sup class="ref-sup"><a class="cite" href="#ref-8">[8]</a><a class="cite" href="#ref-9">[9]</a><a class="cite" href="#ref-10">[10]</a><a class="cite" href="#ref-11">[11]</a></sup>；③ 神州数码（神州鲲泰）、拓维信息、超聚变等伙伴公开财报<sup class="ref-sup"><a class="cite" href="#ref-12">[12]</a><a class="cite" href="#ref-13">[13]</a></sup>。
+  </div>
+</section>
 
-      <div class="callout">
-        <b>一句话抓重点：</b>在 2025–2026 年的商业周期里，鲲鹏已从早期的“国产替代备胎”演变为两大现金牛驱动——<b>① 运营商与金融通用算力基本盘</b>（集采份额达 65%–70%+），以及 <b>② 昇腾智算伴生与灵衢超节点新引擎</b>（Host CPU 刚需 + Agentic AI / KV Cache 内存池化）。
-      </div>
+<section id="what-it-sells">
+  <h2>01　真实货架与收费边界：哪些直接收钱，哪些做免费杠杆？</h2>
+  <p>结合华为企业业务官网（<code>e.huawei.com</code><sup class="ref-sup"><a class="cite" href="#ref-2">[2]</a></sup>）与鲲鹏社区（<code>hikunpeng.com</code><sup class="ref-sup"><a class="cite" href="#ref-1">[1]</a></sup>）产品目录，鲲鹏执行清晰的“上游核心器件卖钱 + 中游整机让利伙伴 + 基础软件开源免费”三层分工。</p>
 
-      <div class="grid cols-4" style="margin-top: 16px;">
-        <div class="card metric">
-          <div class="metric-tag">商业分工 · 华为公式</div>
-          <strong>&gt; 95%</strong>
-          <span>鲲鹏整机由生态伙伴发货<sup class="ref-sup"><a class="cite" href="#ref-4">[4]</a></sup>，华为聚焦芯片、天池主板、模组与 950 超节点底座<sup class="ref-sup"><a class="cite" href="#ref-2">[2]</a></sup>。</span>
-        </div>
-        <div class="card metric">
-          <div class="metric-tag">2026 运营商大单份额</div>
-          <strong>70.7%</strong>
-          <span>中国电信 115 亿高性能服务器集采中鲲鹏生态占比<sup class="ref-sup"><a class="cite" href="#ref-9">[9]</a></sup>；中国移动 177 亿集采 ARM 占 65.01%<sup class="ref-sup"><a class="cite" href="#ref-8">[8]</a></sup>。</span>
-        </div>
-        <div class="card metric">
-          <div class="metric-tag">软件与开发者杠杆</div>
-          <strong>2,000万+</strong>
-          <span>openEuler 累计装机量<sup class="ref-sup"><a class="cite" href="#ref-6">[6]</a></sup>（新增 OS 份额 50%<sup class="ref-sup"><a class="cite" href="#ref-4">[4]</a></sup>）；鲲鹏全球开发者超 416 万、伙伴超 7,200 家<sup class="ref-sup"><a class="cite" href="#ref-6">[6]</a></sup>。</span>
-        </div>
-        <div class="card metric">
-          <div class="metric-tag">2026 通智融合拐点</div>
-          <strong>950 超节点</strong>
-          <span>鲲鹏 950 + TaiShan 950 SuperPoD 与昇腾 Atlas 950 共享灵衢（UB）总线，打通通算与智算<sup class="ref-sup"><a class="cite" href="#ref-14">[14]</a></sup>。</span>
-        </div>
-      </div>
+  <div class="layer">
+    <div class="tag">直接创收层 A<b>上游核心器件</b><span class="pill p-green" style="margin-top:6px;">最大走量</span></div>
+    <div>
+      <h4>卖给 12+ 整机伙伴做自有品牌服务器，稳收 BOM 核心价值</h4>
+      <dl>
+        <dt>鲲鹏处理器</dt><dd>鲲鹏 920 夯实存量基本盘，鲲鹏 950（96/192 核）开启 2026 新一代换代周期<sup class="ref-sup"><a class="cite" href="#ref-3">[3]</a><a class="cite" href="#ref-6">[6]</a></sup>。</dd>
+        <dt>天池架构主板</dt><dd>基础板 + 扩展板解耦设计（S920 / S950），是华为鲲鹏最大的标准件出货形态<sup class="ref-sup"><a class="cite" href="#ref-2">[2]</a></sup>。</dd>
+        <dt>计算与 BMC 模组</dt><dd>提供鲲鹏模组、计算模组与 BMC 管理芯片/模组，降低伙伴硬件集成难度<sup class="ref-sup"><a class="cite" href="#ref-1">[1]</a><a class="cite" href="#ref-2">[2]</a></sup>。</dd>
+      </dl>
+    </div>
+  </div>
 
-      <div class="pill-row" style="margin-top: 20px;">
-        <span class="pill blue">信源1：hikunpeng.com 社区官网</span>
-        <span class="pill blue">信源2：e.huawei.com 华为企业业务</span>
-        <span class="pill blue">信源3：hikunpeng.com/compute/kunpeng920</span>
-        <span class="pill good">交叉核验：2025–2026 三大运营商集采 &amp; 头部伙伴财报</span>
-        <span class="pill warn">口径声明：华为非上市不单拆鲲鹏营收，文中严格区分官方披露与穿透数据</span>
-      </div>
-    </section>
+  <div class="layer">
+    <div class="tag">直接创收层 B<b>旗舰超节点 &amp; 商业调度</b><span class="pill p-pur" style="margin-top:6px;">高客单溢价</span></div>
+    <div>
+      <h4>突破高端替代与大集群天花板，拉升整体毛利</h4>
+      <dl>
+        <dt>TaiShan 950 SuperPoD</dt><dd>2026 商用：业界首个通算超节点，依托灵衢总线实现内存全局统一编址，替代大型机/小型机与高端数据库一体机<sup class="ref-sup"><a class="cite" href="#ref-14">[14]</a></sup>。</dd>
+        <dt>TaiShan 标杆整机</dt><dd>仅保留少量战略示范整机，绝大部分常规整机市场（&gt;95%）让渡给生态伙伴<sup class="ref-sup"><a class="cite" href="#ref-2">[2]</a><a class="cite" href="#ref-4">[4]</a></sup>。</dd>
+        <dt>多瑙套件 DonauKit</dt><dd>面向 HPC 与科研超算的商业调度软件（Portal + Scheduler + Hyper MPI），兼具 License 收费与绑定大型集群硬件双重作用<sup class="ref-sup"><a class="cite" href="#ref-1">[1]</a></sup>。</dd>
+      </dl>
+    </div>
+  </div>
 
-    <!-- FLOOR 2: OVERVIEW / READING MAP -->
-    <section class="floor" id="overview">
-      <div class="kicker">READING GUIDE · 核心问题地图</div>
-      <h2>这份报告要回答的三个核心商业问题</h2>
-      <p class="lead">
-        所有内容围绕“钱从哪来、工具怎么促单、AI 时代怎么跟昇腾绑在一起卖”展开，可直接按下方问题地图跳转对应楼层。
-      </p>
+  <div class="layer">
+    <div class="tag">免费/开源使能层<b>生态杠杆栈</b><span class="pill p-blue" style="margin-top:6px;">放大成交率</span></div>
+    <div>
+      <h4>不靠自身收钱，专门解决“造不出、迁不动、跑不赢、怕断供”</h4>
+      <dl>
+        <dt>硬件与基础软件</dt><dd><code>openUBMC</code>（开源 BMC 管理软件<sup class="ref-sup"><a class="cite" href="#ref-15">[15]</a></sup>）、<code>openEuler</code>（OS 根社区）、<code>openGauss</code>（数据库根社区，商业发行版由 OSV/DBV 伙伴赚钱<sup class="ref-sup"><a class="cite" href="#ref-4">[4]</a></sup>）。</dd>
+        <dt>研发与加速套件</dt><dd><code>DevKit</code>（免费迁移/同辕开发）与 <code>BoostKit</code>（十大场景免费全栈加速）<sup class="ref-sup"><a class="cite" href="#ref-1">[1]</a></sup>。</dd>
+      </dl>
+    </div>
+  </div>
 
-      <div class="journey-map">
-        <div class="jm-head">维度</div>
-        <div class="jm-head">① 卖什么货？</div>
-        <div class="jm-head">② 卖了多少钱？</div>
-        <div class="jm-head">③ 工具怎么帮卖钱？</div>
-        <div class="jm-head">④ 社区怎么变订单？</div>
-        <div class="jm-head">⑤ 智算/昇腾结合点</div>
+  <h3>底层硬件为什么能卖得动？鲲鹏 920 vs 鲲鹏 950 代际演进</h3>
+  <div class="grid2">
+    <div class="card">
+      <div class="k">基本盘主力 · 官网一手参数<span class="ev o">✅ 官网</span></div>
+      <h4>鲲鹏 920（多合一 SoC · 性价比替代王）<sup class="ref-sup"><a class="cite" href="#ref-3">[3]</a></sup></h4>
+      <ul>
+        <li><b>多核多合一 SoC：</b>2 个 CPU Die（每 Die 最多 32 核 + 4 DDR4 控制器）+ 1 个 IO Die，将 CPU、南桥、网卡、硬盘控制器与硬件加解密/压缩引擎合一，直降整机 BOM 成本。</li>
+        <li><b>高吞吐指标：</b>单处理器整型性能较上代提升 <b>2.9 倍</b>；8 通道 DDR4（带宽 +60%）、PCIe 4.0（I/O +66%）、原生 100GE 以太网（带宽 ×4）。</li>
+        <li><b>片间互联与安全：</b>HCCS 缓存一致性总线最高 <b>480Gbps</b>（支持 4 路 256 核 NUMA）；内置安全启动、TrustZone 及国密 SM3/SM4/AES/SHA-2/RSA 硬件加速。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="k">2026 换代与溢价引擎<span class="ev t">📄 大会</span><span class="ev o">✅ 官网</span></div>
+      <h4>鲲鹏 950 &amp; TaiShan 950 SuperPoD<sup class="ref-sup"><a class="cite" href="#ref-6">[6]</a><a class="cite" href="#ref-14">[14]</a></sup></h4>
+      <ul>
+        <li><b>微架构重构：</b>推出 <b>96 核/192 线程</b> 与 <b>192 核/384 线程</b> 高密版本，支持 SVE2 向量指令与 CCA（机密计算架构）<sup class="ref-sup"><a class="cite" href="#ref-6">[6]</a><a class="cite" href="#ref-12">[12]</a></sup>。</li>
+        <li><b>首发灵衢（UnifiedBus）接口：</b>与 920 最本质的代差在于打破单机物理边界，直接接入灵衢 2.0 高速总线<sup class="ref-sup"><a class="cite" href="#ref-14">[14]</a></sup>。</li>
+        <li><b>商业升维：</b>通过 TaiShan 950 SuperPoD 将数十节点融成逻辑“一台超算”（百 ns 时延、全局内存统一编址），从低价 2U 通用机跃升至<b>大/小型机替代与 AI 内存池化底座</b><sup class="ref-sup"><a class="cite" href="#ref-14">[14]</a></sup>。</li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-        <div class="jm-label">核心疑问</div>
-        <div class="jm-cell">华为到底收哪几层的钱？为什么整机不自己全卖？</div>
-        <div class="jm-cell hot">2025–2026 卖了多少？哪些产品、行业、伙伴卖得最好？</div>
-        <div class="jm-cell hot">openUBMC / DevKit / BoostKit 免费开源，商业 ROI 在哪？</div>
-        <div class="jm-cell">开发者平台、高校、解决方案市场和文档 MCP 如何导流？</div>
-        <div class="jm-cell good">大模型时代全是 NPU 吗？鲲鹏和昇腾在哪四层深度绑定？</div>
+<section id="sales-revenue">
+  <h2>02　2025–2026 公开实盘：三大运营商集采 &amp; 伙伴财报冷热分化</h2>
+  <p>虽然华为不单列鲲鹏芯片营收，但下游 95%+ 由整机伙伴承载、三大运营商集采与上市公司财报高度透明。仅看下列公开通算核心标包，鲲鹏整机直接中标额即超 <b>200 亿元+</b>，叠加电信 253 亿智算超节点与金融/政务/电力，下游产业年产值处于<b>数百亿至千亿级</b><span class="ev i">🔸 推断</span>。</p>
 
-        <div class="jm-label">核心结论</div>
-        <div class="jm-cell">卖芯片、天池主板/模组、BMC 模组、950 超节点与多瑙商业调度许可。</div>
-        <div class="jm-cell">三大运营商公开大单超 200 亿+；<b>走量王</b>是 2U/4U 伙伴整机，<b>增速王</b>是液冷与超节点。</div>
-        <div class="jm-cell">逐一打掉“伙伴造机贵、客户迁不动、PoC 跑不赢 x86、去 IOE 缺底座”四道阻力。</div>
-        <div class="jm-cell">B2D2B 漏斗：把个人开发者变成 ISV 同辕认证，再由 ISV 带着甲方采购整机。</div>
-        <div class="jm-cell">机内 Host CPU 伴生 + 灵衢 UB 内存池化 + Agent/RAG/KV Cache 分工 + 统一运维。</div>
+  <h3>三大运营商公开集采实盘台账<span class="ev s">⚠️ 集采</span></h3>
+  <div class="tw">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:24%;">公开集采项目（时间）</th>
+          <th style="width:18%;">总规模 / 总金额</th>
+          <th style="width:26%;">鲲鹏 / ARM 生态实绩</th>
+          <th style="width:32%;">主力中标伙伴与商业信号</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>中国移动 2026–2027 年 PC 服务器集采</b><sup class="ref-sup"><a class="cite" href="#ref-8">[8]</a></sup><br><span class="note">2026 年中落地</span></td>
+          <td>约 <b>6.29 万台</b><br>总金额约 <b>177 亿元</b></td>
+          <td>ARM 架构 <b>40,896 台</b>，占比 <b>65.01%</b>（单批 ARM 占比历史新高）</td>
+          <td>华鲲振宇约 <b>22.76 亿元</b>居首，长江计算、河南昆仑、软通、宝德、神州鲲泰、中兴、浪潮入围。</td>
+        </tr>
+        <tr>
+          <td><b>中国电信 2026–2027 年高性能服务器集采</b><sup class="ref-sup"><a class="cite" href="#ref-9">[9]</a></sup><br><span class="note">2026 年中落地</span></td>
+          <td><b>40,000 台</b>（100%国产）<br>总金额近 <b>115 亿元</b></td>
+          <td>ARM-A（鲲鹏）独占 <b>28,000 台</b>，中标约 <b>81.61 亿元（占 70.7%）</b></td>
+          <td>华鲲振宇、宝德、长江计算、河南昆仑、百信分食；C86 仅占 1.2 万台（约 33 亿）。</td>
+        </tr>
+        <tr>
+          <td><b>中国联通 2025 年通用服务器集采</b><sup class="ref-sup"><a class="cite" href="#ref-10">[10]</a></sup><br><span class="note">2025-09 公示</span></td>
+          <td><b>87,020 台</b><br>预算 <b>79.6 亿元</b>（不含税）</td>
+          <td>鲲鹏服务器 <b>48,150 台</b>（预算约 <b>42.85 亿元</b>）；国产总金额占 88.8%</td>
+          <td>新华三、长江计算、联想开天、宝德、软通、河南昆仑等 8 家瓜分；Intel 仅剩 8,625 台。</td>
+        </tr>
+        <tr>
+          <td><b>中国移动网络云资源池八期（计算型）</b><sup class="ref-sup"><a class="cite" href="#ref-11">[11]</a></sup><br><span class="note">2026-12 公示</span></td>
+          <td><b>3,033 台</b><br>报价超 <b>9 亿元</b></td>
+          <td>100% 自主可控核心网通用计算服务器</td>
+          <td>华鲲振宇（约 3.9 亿）、中兴（约 3.6 亿）、长江计算（约 1.7 亿）——电信核心网深绑。</td>
+        </tr>
+        <tr>
+          <td><b>中国电信 2026 智算超节点（N系列）集采</b><sup class="ref-sup"><a class="cite" href="#ref-11">[11]</a></sup><br><span class="note">2026-12 公示</span></td>
+          <td><b>5,248 台</b>智算机+存储交换<br>均价约 <b>253 亿元</b></td>
+          <td>华为昇腾+鲲鹏超节点核心伙伴全面入围（份额 30/25/20/15/10%）</td>
+          <td>宝德、河南昆仑、华鲲振宇、百信、长江计算、软通入围——<b>大单迈向百亿级超节点</b>。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 
-        <div class="jm-label">直达楼层</div>
-        <div class="jm-cell"><a href="#what-it-sells">→ 第 4 层：收费货架</a></div>
-        <div class="jm-cell"><a href="#sales-revenue">→ 第 5 层：实盘与爆款</a></div>
-        <div class="jm-cell"><a href="#software-leverage">→ 第 6 层：软件变现链</a></div>
-        <div class="jm-cell"><a href="#developer-funnel">→ 第 7 层：开发者漏斗</a></div>
-        <div class="jm-cell"><a href="#kunpeng-ascend-synergy">→ 第 8 层：通智融合</a></div>
-      </div>
+  <h3>核心整机伙伴财报侧面印证：冰火两重天<span class="ev m">🔍 财报</span></h3>
+  <div class="grid2">
+    <div class="card">
+      <h4>头部伙伴 2025–2026 算力/整体营收对比</h4>
+      <div class="bar-row"><span><b>超聚变</b>（2025 总盘）<sup class="ref-sup"><a class="cite" href="#ref-13">[13]</a></sup></span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><b>582.46 亿</b></div>
+      <div class="bar-row"><span><b>神州鲲泰</b>（2025 全年）<sup class="ref-sup"><a class="cite" href="#ref-12">[12]</a></sup></span><div class="bar-track"><div class="bar-fill ok" style="width:55%"></div></div><b>74.40 亿</b></div>
+      <div class="bar-row"><span><b>神州鲲泰</b>（2026 H1半年）<sup class="ref-sup"><a class="cite" href="#ref-12">[12]</a></sup></span><div class="bar-track"><div class="bar-fill pur" style="width:96%"></div></div><b>65.67 亿</b></div>
+      <div class="bar-row"><span><b>拓维信息</b>（2025 总营收）<sup class="ref-sup"><a class="cite" href="#ref-13">[13]</a></sup></span><div class="bar-track"><div class="bar-fill warn" style="width:28%"></div></div><b>31.71 亿</b></div>
+      <p class="note">注：超聚变 582.46 亿为公司整体营收（含 x86 与国产算力线）；神州鲲泰为神州数码自主品牌算力业务口径（含鲲鹏与昇腾）。</p>
+    </div>
+    <div class="card">
+      <h4>冷热分化背后的商业信号<span class="ev i">🔸 推断</span></h4>
+      <ul>
+        <li><b>头部加速狂飙：</b>神州鲲泰 2025 年 74.40 亿（+62.4%），<b>2026 H1 单半年达 65.67 亿（+111.74%）</b><sup class="ref-sup"><a class="cite" href="#ref-12">[12]</a></sup>，爆发动力正是超节点与液冷整机柜；华鲲振宇则在中移动 177 亿集采中拿下第一<sup class="ref-sup"><a class="cite" href="#ref-8">[8]</a></sup>。</li>
+        <li><b>常规交付承压：</b>拓维信息 2025 年营收下滑 22.79%、2026 H1 智能计算收入 1.90 亿（-33.08%）<sup class="ref-sup"><a class="cite" href="#ref-13">[13]</a></sup>。</li>
+        <li><b>结论：</b>红利已从“拿到主板就能卖”进入<b>“向超节点、液冷、大标交付能力集中”</b>的头部洗牌期。</li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-      <div class="callout warn" style="margin-top: 20px;">
-        <b>数据透明度与口径边界：</b>华为为非上市公司，年度财报（2025 年总营收 8,809.41 亿元；徐直军 2026 年底全球核心供应伙伴大会透露 2026 年经营规模有望首次突破 1 万亿元<sup class="ref-sup"><a class="cite" href="#ref-7">[7]</a></sup>）按“ICT 基础设施”汇总，<b>从未公开单列“鲲鹏单芯片/单业务精确营收”</b>。因此本文关于“卖了多少钱”的章节，严格采用<b>三层公开可核验实证</b>：① 华为 KADC/全联接大会官方生态数字<sup class="ref-sup"><a class="cite" href="#ref-4">[4]</a><a class="cite" href="#ref-5">[5]</a><a class="cite" href="#ref-6">[6]</a></sup>；② 2025–2026 三大运营商百亿级招投标公示结果<sup class="ref-sup"><a class="cite" href="#ref-8">[8]</a><a class="cite" href="#ref-9">[9]</a><a class="cite" href="#ref-10">[10]</a><a class="cite" href="#ref-11">[11]</a></sup>；③ 神州数码（神州鲲泰）、拓维信息（兆瀚）、华鲲振宇、超聚变等核心伙伴公开财报与中标数据<sup class="ref-sup"><a class="cite" href="#ref-12">[12]</a><a class="cite" href="#ref-13">[13]</a></sup>，不做无根据臆造。正文所有关键数字均标有可点击上标编号，指向文末<a href="#refs">《数据来源与引用台账》</a>。
-      </div>
-    </section>
+<section id="best-sellers">
+  <h2>03　什么卖得最好？2026 鲲鹏 TOP 3 爆款形态矩阵</h2>
+  <div class="grid3">
+    <div class="card">
+      <span class="pill p-green">NO.1 走量之王 · Cash Cow</span>
+      <h4 style="margin-top:8px;">伙伴 2U/4U 通用与存储服务器</h4>
+      <p>基于天池主板的自主品牌标机（华鲲、神州鲲泰、长江、昆仑、宝德），台数最多、现金流最稳。</p>
+      <ul>
+        <li><b>主战场：</b>三大运营商核心网/资源池/分布式存储、政务云、电力调度。</li>
+        <li><b>动因：</b>920 多核+多合一 SoC 性价比突出，伙伴渠道把 ARM 份额打到 65%–70%+<sup class="ref-sup"><a class="cite" href="#ref-8">[8]</a><a class="cite" href="#ref-9">[9]</a></sup>。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="pill p-pur">NO.2 增速与客单价之王 · Growth</span>
+      <h4 style="margin-top:8px;">液冷整机柜 &amp; 950 超节点</h4>
+      <p>2026 爆发最猛的新形态（TaiShan 950 SuperPoD、KunTai PoD 2000 A5、电信 253 亿 N 系列<sup class="ref-sup"><a class="cite" href="#ref-11">[11]</a><a class="cite" href="#ref-12">[12]</a></sup>）。</p>
+      <ul>
+        <li><b>主战场：</b>智算中心、云服务商、国有大行核心交易与大模型训推集群。</li>
+        <li><b>动因：</b>直接拉动神州鲲泰 H1 翻倍，单单体量从百万跃升至数千万至百亿级。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="pill p-blue">NO.3 高粘性大单 · Stickiness</span>
+      <h4 style="margin-top:8px;">金融核心库一体机 &amp; HPC 集群</h4>
+      <p>以软硬一体行业方案交付，不拼单机地板价，毛利与客户锁定周期最长。</p>
+      <ul>
+        <li><b>主战场：</b>大行/股份行核心去 Oracle、气象/生命科学/半导体仿真。</li>
+        <li><b>动因：</b>openGauss + BoostKit + 多瑙套件捆绑撬动，上线后持续产生扩容复购。</li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-    <!-- FLOOR 3: COMMERCIAL SCOPE MAP (SVG) -->
-    <section class="floor map-floor" id="scope-map">
-      <div class="kicker">COMMERCIAL FLYWHEEL · 商业总图</div>
-      <h2>鲲鹏商业逻辑全景飞轮</h2>
-      <p class="lead">
-        一张图看清资金流、硬件流、免费软件杠杆流与昇腾智算协同流如何咬合成一个自增强飞轮。
-      </p>
-      <div class="svg-frame">
-        <img class="full-svg-map" src="./kunpeng-commercial-map.svg" alt="鲲鹏商业逻辑全景飞轮：卖硬件底座、免软件杠杆、靠伙伴铺量、联昇腾扩盘">
-      </div>
-      <div class="arch-note">
-        <b>读图要点：</b>上排绿色与蓝色实线是<b>“收钱主链”</b>（华为供芯片/天池主板/模组 → 整机伙伴做自有品牌整机与超节点 → 运营商/金融/政企买单）；底部蓝色虚线是<b>“软件与工具杠杆”</b>（不靠自身收钱，而是把转化率、客单价和伙伴数量放大 5–10 倍）；右侧紫色模块则是 2026 年最关键的<b>“昇腾智算乘数”</b>。
-      </div>
-    </section>
+<!-- ==================== PART 2: SOFTWARE & TOOLS MONETIZATION ==================== -->
+<div class="zone"><b>第二部分　我们的工具和软件，怎么帮鲲鹏卖钱？</b><span>开源免费不是做慈善：每一层工具都在打掉一道 B2B 硬件成交死结</span></div>
 
-    <!-- FLOOR 4: WHAT IT SELLS -->
-    <section class="floor" id="what-it-sells">
-      <div class="kicker">PART 1 · 鲲鹏卖什么</div>
-      <h2>鲲鹏的真实产品货架：哪些直接收钱，哪些做免费杠杆？</h2>
-      <p class="lead">
-        结合华为企业业务官网（<code>e.huawei.com</code>）与鲲鹏社区（<code>hikunpeng.com</code>）的产品目录，鲲鹏采取极度克制的<strong>“上游核心器件卖钱 + 中游整机让利伙伴 + 软件基础层开源免费”</strong>分层策略。
-      </p>
+<section id="software-leverage">
+  <h2>04　商业价值屋与五层工具链变现映射</h2>
+  <p>很多研发与体验团队常问：“openUBMC、DevKit、BoostKit、openEuler 全免费开源，商业 ROI 在哪？”答案极其直白：<b>服务器是重生态硬件，没有这五层软件，主板要么伙伴造不出来、要么客户不敢迁、要么招投标跑分输给 x86。</b>下面先用一座“商业价值屋”把技术层级与卖货关口对齐，再用详表拆解每一层的变现路径。</p>
 
-      <div class="arch">
-        <div class="arch-layer">
-          <div class="arch-label paid">直接创收层 A<small>高规模走量 · 卖给伙伴</small></div>
-          <div class="arch-boxes">
-            <div class="arch-box">
-              <b>鲲鹏处理器（920 / 950）</b>
-              <span>核心算力芯片：920 夯实存量，950（96/192 核）开启新一代换机潮</span>
-            </div>
-            <div class="arch-box">
-              <b>天池架构主板（S920 / S950）</b>
-              <span>基础板 + 扩展板解耦设计，是华为鲲鹏最大的标准件出货形态</span>
-            </div>
-            <div class="arch-box">
-              <b>鲲鹏模组 / 计算模组 / BMC</b>
-              <span>含服务器计算模组与 BMC 管理芯片/模组，降低伙伴硬件集成难度</span>
-            </div>
-          </div>
-        </div>
+  <figure class="fig">
+    <img src="./kunpeng-value-house.svg" alt="鲲鹏商业价值屋简图：基岩、地基、三根承重柱、屋梁与屋顶的商业变现映射"/>
+    <figcaption>图 2：鲲鹏“商业价值屋”。底部<b>硬件基岩</b>是真正收钱的铲子；<b>地基（openEuler/openGauss）</b>锁住底座标准；<b>三根承重柱（openUBMC / DevKit / 社区方案）</b>解决造机、迁移、获客阻力；<b>屋梁（BoostKit / DonauKit）</b>赢下 PoC 跑分与大集群，共同撑起<b>屋顶（规模营收与超节点溢价）</b>。</figcaption>
+  </figure>
 
-        <div class="arch-layer">
-          <div class="arch-label paid">直接创收层 B<small>高客单高溢价 · 标杆突破</small></div>
-          <div class="arch-boxes">
-            <div class="arch-box">
-              <b>TaiShan 950 SuperPoD 超节点</b>
-              <span>2026 商用：全球首个通算超节点，灵衢互联替代大型机/小型机与高端一体机</span>
-            </div>
-            <div class="arch-box">
-              <b>TaiShan 标杆整机（200/500等）</b>
-              <span>保留少量高端/战略示范整机，绝大部分常规整机市场让渡给伙伴（&gt;95%）</span>
-            </div>
-            <div class="arch-box">
-              <b>多瑙套件（DonauKit）商业许可</b>
-              <span>HPC 集群调度器与 Portal，极少数以商业 License 收费且绑定大型集群的软件</span>
-            </div>
-          </div>
-        </div>
+  <h3>五层软件与工具链的商业变现映射表</h3>
+  <div class="tw">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%;">软件 / 工具层（房子结构）</th>
+          <th style="width:11%;">收费属性</th>
+          <th style="width:22%;">消除的致命卖货阻塞点</th>
+          <th style="width:24%;">关键能力与招投标/交付抓手</th>
+          <th style="width:25%;">直接拉动的硬件变现结果</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>openUBMC + 主板开放</b><sup class="ref-sup"><a class="cite" href="#ref-1">[1]</a><a class="cite" href="#ref-15">[15]</a></sup><br><span class="note">左柱 · 硬件使能</span></td>
+          <td><span class="pill p-green">开源免费</span></td>
+          <td><b>“伙伴造机贵、慢、缺 BMC 团队”</b><br>传统整机厂自研 BMC 固件门槛极高，导致主板出不去。</td>
+          <td>开放基础板+扩展板+BMC/BIOS 规范；openUBMC 提供可定制带外管理、传感器/液冷与安全运维<sup class="ref-sup"><a class="cite" href="#ref-15">[15]</a></sup>。</td>
+          <td>让 12+ 头部整机厂低成本快出鲲鹏 920/950 差异化整机与液冷柜<sup class="ref-sup"><a class="cite" href="#ref-6">[6]</a></sup>，<b>把上游主板销量放大数十倍</b>。</td>
+        </tr>
+        <tr>
+          <td><b>openEuler + openGauss</b><sup class="ref-sup"><a class="cite" href="#ref-4">[4]</a><a class="cite" href="#ref-6">[6]</a></sup><br><span class="note">地基 · 基础软件</span></td>
+          <td><span class="pill p-green">开源根社区</span><br><span class="note">伙伴卖商业版</span></td>
+          <td><b>“客户怕 OS 断供、怕换库出生产事故”</b><br>CentOS 停服与金融去 Oracle 刚需但风险高。</td>
+          <td>openEuler 占中国新增服务器 OS <b>50%</b><sup class="ref-sup"><a class="cite" href="#ref-4">[4]</a></sup>（累计 2,000 万+<sup class="ref-sup"><a class="cite" href="#ref-6">[6]</a></sup>）；openGauss 占非云集中式库新增 <b>30.2%</b><sup class="ref-sup"><a class="cite" href="#ref-4">[4]</a></sup>。</td>
+          <td>每落地一套银行/运营商核心库改造，刚性绑定<b>一排高配四路鲲鹏或 TaiShan 950 超节点</b>采购。</td>
+        </tr>
+        <tr>
+          <td><b>鲲鹏开发套件 DevKit</b><sup class="ref-sup"><a class="cite" href="#ref-1">[1]</a></sup><br><span class="note">中柱 · 全研发流程</span></td>
+          <td><span class="pill p-blue">免费使能</span></td>
+          <td><b>“ISV 与甲方不敢迁、迁不动、维护两套代码太贵”</b><br>指令集差异曾让大量软件商拒绝适配。</td>
+          <td>源码迁移扫描、亲和检查、毕昇编译调优，打造<b>“一码多芯、同辕开发”流水线</b>（1 套代码多平台发布）<sup class="ref-sup"><a class="cite" href="#ref-1">[1]</a></sup>。</td>
+          <td>把 3–6 个月移植周期缩至数周，消除 ISV 抗拒，让鲲鹏顺利进入行业标书的<b>可投标短名单</b>。</td>
+        </tr>
+        <tr>
+          <td><b>应用使能套件 BoostKit</b><sup class="ref-sup"><a class="cite" href="#ref-1">[1]</a><a class="cite" href="#ref-6">[6]</a></sup><br><span class="note">屋梁 · 应用加速</span></td>
+          <td><span class="pill p-blue">免费使能</span></td>
+          <td><b>“迁过来性能不如 x86，PoC 跑分输掉”</b><br>纯靠裸硬件，ARM 单核在部分传统负载不占优。</td>
+          <td>大数据/数据库/存储/HPC/机密计算/<b>AI RAG &amp; Agent</b> 十大场景加速；KAE 硬加速与 SVE2 向量优化<sup class="ref-sup"><a class="cite" href="#ref-1">[1]</a></sup>。</td>
+          <td>在客户 PoC 压测和集采技术评分中把同价位性能拉到<b>反超 x86</b>，直接决定中标与份额权重。</td>
+        </tr>
+        <tr>
+          <td><b>多瑙套件 DonauKit</b><sup class="ref-sup"><a class="cite" href="#ref-1">[1]</a></sup><br><span class="note">屋梁 · 商业调度</span></td>
+          <td><span class="pill p-pur">商业许可</span></td>
+          <td><b>“高端科研/制造集群缺高并发调度大脑”</b><br>纯硬件堆叠无法发挥百/千节点并行效率。</td>
+          <td>Donau Portal + Scheduler + Hyper MPI，统一编排气象、生命科学、半导体与 HPC+AI 作业<sup class="ref-sup"><a class="cite" href="#ref-1">[1]</a></sup>。</td>
+          <td><b>双重变现：</b>直接收软件 License 费，更关键的是撬动高毛利的<b>多节点 HPC 与 AI 融合大集群整单</b>。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 
-        <div class="arch-layer">
-          <div class="arch-label">开源/免费使能层<small>不直接收钱 · 拉动硬件成交</small></div>
-          <div class="arch-boxes">
-            <div class="arch-box">
-              <b>openUBMC</b>
-              <span>开源 BMC 管理软件，帮整机厂低成本定制带外管理与液冷控制</span>
-            </div>
-            <div class="arch-box">
-              <b>openEuler / openGauss</b>
-              <span>开源 OS 与数据库根社区，商业发行版交由 OSV/DBV 伙伴赚钱</span>
-            </div>
-            <div class="arch-box">
-              <b>DevKit + BoostKit</b>
-              <span>免费开发迁移套件 + 十大场景加速库，帮客户迁得动、跑得赢 x86</span>
-            </div>
-          </div>
-        </div>
-      </div>
+  <div class="formula">鲲鹏硬件年营收 = [整机伙伴供货速度]  ×  [客户愿立项/敢迁移率]  ×  [招投标 PoC 胜率]  ×  [高配/超节点客单价]
+                       ▲                        ▲                       ▲                        ▲
+               openUBMC + 主板开放        DevKit 同辕开发         BoostKit 十大加速       openGauss + 多瑙 + 950 UB
+               (12+大厂快出差异机)       (3-6个月迁徙缩至数周)     (压测跑分反超x86赢标)    (从低价2U机跃升至超节点)</div>
 
-      <h3 style="margin-top: 26px;">底层硬件为什么能卖得动？从鲲鹏 920 到鲲鹏 950 的产品力演进</h3>
-      <div class="grid cols-2" style="margin-top: 10px;">
-        <div class="card">
-          <h3>鲲鹏 920（基本盘主力 · 官网核心参数<sup class="ref-sup"><a class="cite" href="#ref-3">[3]</a></sup>）</h3>
-          <p class="small">来源：<code>hikunpeng.com/compute/kunpeng920</code>，主攻高并发数据中心通用算力与性价比替代。</p>
-          <ul class="source-list">
-            <li><b>多核多合一 SoC：</b>2 个 CPU Die（每 Die 最多 32 核 + 4 DDR4 控制器）+ 1 个 IO Die；将 <b>CPU + 南桥 + 网卡 + 硬盘控制器 + 硬件加解密/压缩引擎</b> 合一，直接帮整机省 BOM 成本与主板面积<sup class="ref-sup"><a class="cite" href="#ref-3">[3]</a></sup>。</li>
-            <li><b>极致吞吐：</b>单处理器整型性能较上代提升 <b>2.9 倍</b>；8 通道 DDR4（带宽 +60%）、PCIe 4.0（I/O +66%）、原生 100GE 以太网（带宽 ×4）<sup class="ref-sup"><a class="cite" href="#ref-3">[3]</a></sup>。</li>
-            <li><b>片间互联（HCCS）：</b>缓存一致性总线最高 <b>480Gbps</b>，支持最多 4 路互联、256 物理核 NUMA 架构<sup class="ref-sup"><a class="cite" href="#ref-3">[3]</a></sup>。</li>
-            <li><b>天然优势与安全：</b>Armv8.2 支撑移动 App 云化零转译损耗；硬件内置安全启动、TrustZone 可信执行环境及国密 SM3/SM4/AES/SHA-2/RSA 硬件加速<sup class="ref-sup"><a class="cite" href="#ref-3">[3]</a></sup>。</li>
-          </ul>
-        </div>
+  <figure class="fig">
+    <img src="./assets/kunpeng-fullstack-open.jpg" alt="鲲鹏社区官网全栈开放架构一手截图"/>
+    <figcaption>官方图 A（<code>hikunpeng.com</code> 首页实拍<sup class="ref-sup"><a class="cite" href="#ref-1">[1]</a></sup><span class="ev o">✅ 官网</span>）：底层“硬件使能”服务整机伙伴，中层“基础软件”服务甲方架构师，顶层 BoostKit 打赢性能标，右侧 DevKit 纵贯全研发流程。</figcaption>
+  </figure>
+</section>
 
-        <div class="card">
-          <h3>鲲鹏 950 &amp; TaiShan 950 SuperPoD（2026 换代与溢价引擎<sup class="ref-sup"><a class="cite" href="#ref-6">[6]</a><a class="cite" href="#ref-14">[14]</a></sup>）</h3>
-          <p class="small">来源：2026 华为全联接大会、鲲鹏超节点官网与伙伴新品发布，主攻高端核心库替代、高密计算与通智超节点。</p>
-          <ul class="source-list">
-            <li><b>架构大换代：</b>微架构全面重构，推出 <b>96 核/192 线程</b> 与 <b>192 核/384 线程</b> 高密版本，支持 SVE2 向量指令与 CCA（机密计算架构）<sup class="ref-sup"><a class="cite" href="#ref-6">[6]</a><a class="cite" href="#ref-12">[12]</a></sup>。</li>
-            <li><b>首发灵衢（UnifiedBus）接口：</b>这是 950 与 920 最本质的代差——不再困于单机边界，直接接入灵衢超节点总线<sup class="ref-sup"><a class="cite" href="#ref-14">[14]</a></sup>。</li>
-            <li><b>通算超节点（TaiShan 950 SuperPoD）：</b>通过灵衢把数十个计算节点融合成逻辑上的“一台超级计算机”，实现百 GB 级带宽、百 ns 级时延与<b>内存全局统一编址</b><sup class="ref-sup"><a class="cite" href="#ref-14">[14]</a></sup>。</li>
-            <li><b>商业升维：</b>让鲲鹏从“卖单台 2U 服务器拼集采价格”，一举切入<b>高毛利的大/小型机替代、分布式数据库核心机与 AI 内存池化底座</b><sup class="ref-sup"><a class="cite" href="#ref-14">[14]</a></sup>。</li>
-          </ul>
-        </div>
-      </div>
-    </section>
+<section id="developer-funnel">
+  <h2>05　社区与开发者平台怎么把“人”变成“订单”？</h2>
+  <p>政企客户并不想买一堆裸服务器，他们想买“装好就能跑的银行核心系统、政务云或大模型知识库”。鲲鹏社区（<code>hikunpeng.com</code><sup class="ref-sup"><a class="cite" href="#ref-1">[1]</a></sup>）本质是一台 <b>B2D2B（开发者驱动企业采购）增长漏斗</b>，把 416 万+ 开发者和 7,200+ 伙伴批量变成鲲鹏整机的渠道杠杆<sup class="ref-sup"><a class="cite" href="#ref-6">[6]</a></sup>。</p>
 
-    <!-- FLOOR 5: HOW MUCH IT SOLD & BEST SELLERS -->
-    <section class="floor" id="sales-revenue">
-      <div class="kicker">PART 1 DEEP DIVE · 卖了多少钱 &amp; 什么卖得最好</div>
-      <h2>2025–2026 商业实盘：三大运营商集采、伙伴财报与 TOP 3 爆款</h2>
-      <p class="lead">
-        华为不单列鲲鹏芯片营收，但下游 95%+ 由伙伴整机承载、运营商与金融招投标高度透明——把公开大单与伙伴财报拼在一起，鲲鹏的真实体量与冷热分化一目了然。
-      </p>
+  <figure class="fig">
+    <img src="./assets/kunpeng-developer-platform.jpg" alt="鲲鹏一站式开发者支持平台官网一手截图"/>
+    <figcaption>官方图 B（<code>hikunpeng.com</code> 一站式开发者支持平台<sup class="ref-sup"><a class="cite" href="#ref-1">[1]</a></sup><span class="ev o">✅ 官网</span>）：由开发（同辕开发 / 系统迁移 / HiDevLab）、学习（DLC）、活动、互动与开发者计划五块组成。</figcaption>
+  </figure>
 
-      <h3>一、2025–2026 三大运营商公开集采实盘（仅核心公开标包即超 200 亿+ 鲲鹏整机）</h3>
-      <table style="margin-top: 10px;">
-        <thead>
-          <tr>
-            <th style="width: 24%;">公开集采项目（时间）</th>
-            <th style="width: 17%;">总规模 / 总金额</th>
-            <th style="width: 26%;">鲲鹏 / ARM 生态斩获实绩</th>
-            <th style="width: 33%;">主力中标伙伴与商业信号</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><b>中国移动 2026–2027 年 PC 服务器集采</b><sup class="ref-sup"><a class="cite" href="#ref-8">[8]</a></sup><br><span class="small">2026 年中落地</span></td>
-            <td>约 <b>6.29 万台</b><br>总金额约 <b>177 亿元</b></td>
-            <td>ARM 架构达 <b>40,896 台</b>，占比 <b>65.01%</b>（创运营商单批 ARM 历史新高）</td>
-            <td>华鲲振宇约 <b>22.76 亿元</b>居首，长江计算、河南昆仑、软通、宝德、神州鲲泰、中兴、浪潮等入围。</td>
-          </tr>
-          <tr>
-            <td><b>中国电信 2026–2027 年高性能服务器集采</b><sup class="ref-sup"><a class="cite" href="#ref-9">[9]</a></sup><br><span class="small">2026 年中落地</span></td>
-            <td><b>40,000 台</b>（100%国产）<br>总金额近 <b>115 亿元</b></td>
-            <td>ARM-A（鲲鹏）独占 <b>28,000 台</b>，合计中标 <b>81.61 亿元</b>，占比 <b>70.7%</b></td>
-            <td>华鲲振宇、宝德、长江计算、河南昆仑、百信分食；C86 仅占 1.2 万台（约 33 亿），鲲鹏全面压制。</td>
-          </tr>
-          <tr>
-            <td><b>中国联通 2025 年通用服务器集采</b><sup class="ref-sup"><a class="cite" href="#ref-10">[10]</a></sup><br><span class="small">2025 年 9 月公示</span></td>
-            <td><b>87,020 台</b><br>预算 <b>79.6 亿元</b>（不含税）</td>
-            <td>鲲鹏服务器 <b>48,150 台</b>（预算约 <b>42.85 亿元</b>）；国产化总金额占比 88.8%</td>
-            <td>新华三、长江计算、联想开天、宝德、软通、河南昆仑等 8 家瓜分；Intel 仅剩 8,625 台（8.95 亿）。</td>
-          </tr>
-          <tr>
-            <td><b>中国移动网络云资源池八期（计算型）</b><sup class="ref-sup"><a class="cite" href="#ref-11">[11]</a></sup><br><span class="small">2026 年 12 月公示</span></td>
-            <td><b>3,033 台</b><br>报价超 <b>9 亿元</b></td>
-            <td>100% 自主可控核心网通用计算服务器</td>
-            <td>华鲲振宇（约 3.9 亿）、中兴（约 3.6 亿）、长江计算（约 1.7 亿）——核心电信网深度绑定。</td>
-          </tr>
-          <tr>
-            <td><b>中国电信 2026 智算超节点（N系列）集采</b><sup class="ref-sup"><a class="cite" href="#ref-11">[11]</a></sup><br><span class="small">2026 年 12 月公示</span></td>
-            <td><b>5,248 台</b>智算机+存储交换<br>均价约 <b>253 亿元</b>（限价 257.88 亿）</td>
-            <td>华为昇腾+鲲鹏超节点体系核心伙伴全面入围（份额 30/25/20/15/10%）</td>
-            <td>宝德、河南昆仑、华鲲振宇、百信、长江计算、软通入围——<b>单标从通用机迈向百亿级超节点</b>。</td>
-          </tr>
-        </tbody>
-      </table>
+  <div class="grid2">
+    <div class="card">
+      <div class="k">抓手 1 · 零硬件门槛试驾</div>
+      <h4>HiDevLab 在线开发 + DLC 学习中心</h4>
+      <p>开发者与 ISV 不用先花几万元买真机，直接在网页端拉起鲲鹏云环境跑 DevKit 迁移扫描和性能验证，大幅压缩首次尝试阻力<sup class="ref-sup"><a class="cite" href="#ref-1">[1]</a></sup>。</p>
+    </div>
+    <div class="card">
+      <div class="k">抓手 2 · 2026 新信号（AI 选型入口）</div>
+      <h4>鲲鹏文档 MCP 上线首页</h4>
+      <p>社区首页已重点推出<code>鲲鹏文档 MCP</code><sup class="ref-sup"><a class="cite" href="#ref-1">[1]</a></sup>，接入 AI Coding Agent 上下文——当开发者越来越依赖 AI 写代码与做技术选型时，率先抢占可信官方知识源。</p>
+    </div>
+    <div class="card">
+      <div class="k">抓手 3 · ISV 带单卖硬件</div>
+      <h4>解决方案市场（23,900+ 认证方案）</h4>
+      <p>覆盖大云存储、华锐核心交易、LTTS 银行核心、TDH 大数据、ZStack 政务云等 23,900+ 方案<sup class="ref-sup"><a class="cite" href="#ref-1">[1]</a><a class="cite" href="#ref-5">[5]</a></sup>，加上 2026 联合 39+ 伙伴推出的轻量级场景化方案<sup class="ref-sup"><a class="cite" href="#ref-6">[6]</a></sup>——ISV 拿到商机后直接带单采购认证鲲鹏整机。</p>
+    </div>
+    <div class="card">
+      <div class="k">抓手 4 · 长期锁人</div>
+      <h4>教育科研与高校产学合作</h4>
+      <p>向高校科研、教师与学生提供算力与教材，提前 3–5 年锁定未来进入银行、运营商与央国企的新一代工程师技术栈习惯<sup class="ref-sup"><a class="cite" href="#ref-1">[1]</a></sup>。</p>
+    </div>
+  </div>
+</section>
 
-      <div class="grid cols-2" style="margin-top: 20px;">
-        <div class="card">
-          <h3>二、核心整机伙伴财报侧面印证（冰火两重天）</h3>
-          <div class="metric-bar">
-            <span><b>超聚变</b>（2025 总盘）<sup class="ref-sup"><a class="cite" href="#ref-13">[13]</a></sup></span>
-            <div class="bar-track"><div class="bar-fill" style="width: 100%;"></div></div>
-            <span class="kpi-inline">582.46 亿</span>
-          </div>
-          <div class="metric-bar">
-            <span><b>神州鲲泰</b>（2025 全年）<sup class="ref-sup"><a class="cite" href="#ref-12">[12]</a></sup></span>
-            <div class="bar-track"><div class="bar-fill green" style="width: 55%;"></div></div>
-            <span class="kpi-inline">74.40 亿</span>
-          </div>
-          <div class="metric-bar">
-            <span><b>神州鲲泰</b>（2026 H1单半年）<sup class="ref-sup"><a class="cite" href="#ref-12">[12]</a></sup></span>
-            <div class="bar-track"><div class="bar-fill purple" style="width: 96%;"></div></div>
-            <span class="kpi-inline">65.67 亿</span>
-          </div>
-          <div class="metric-bar">
-            <span><b>拓维信息</b>（2025 全年总营收）<sup class="ref-sup"><a class="cite" href="#ref-13">[13]</a></sup></span>
-            <div class="bar-track"><div class="bar-fill amber" style="width: 28%;"></div></div>
-            <span class="kpi-inline">31.71 亿</span>
-          </div>
-          <p class="small" style="margin-top: 12px;">
-            <b>关键洞察：</b>神州数码自有品牌“神州鲲泰” 2025 年营收 74.40 亿（+62.4%），<b>2026 年上半年单半年就冲到 65.67 亿（同比暴涨 111.74%）</b><sup class="ref-sup"><a class="cite" href="#ref-12">[12]</a></sup>，核心引擎正是超节点与液冷整机柜；华鲲振宇稳居运营商百亿标单前列<sup class="ref-sup"><a class="cite" href="#ref-8">[8]</a></sup>。反观拓维信息 2025 年营收下滑 22.79%、2026 H1 智能计算收入 1.90 亿（-33.08%）<sup class="ref-sup"><a class="cite" href="#ref-13">[13]</a></sup>——<b>市场红利已从“只要拿到主板就能卖”进入“向超节点、液冷、大标交付能力集中”的头部洗牌期。</b>
-          </p>
-        </div>
+<!-- ==================== PART 3: KUNPENG x ASCEND SYNERGY ==================== -->
+<div class="zone"><b>第三部分　智算、昇腾与鲲鹏结合在哪里？</b><span>大模型推理与 Agentic AI 时代，鲲鹏正从“机内配角”升维为“灵衢超节点双中枢”</span></div>
 
-        <div class="card">
-          <h3>三、综合推算：整个鲲鹏产业卖了多大盘子？</h3>
-          <p>虽然华为不单列鲲鹏营收，但可以清晰框定产业量级与华为抽成逻辑：</p>
-          <ul class="source-list">
-            <li><b>终端整机生态盘子：</b>仅三大运营商 2025–2026 公开通算大单即超 <b>200 亿元</b>，叠加金融（大行/股份行数据库改造）、政务、电力能源及与昇腾捆绑的智算超节点（如电信单笔 253 亿），下游鲲鹏关联整机与方案年产值处于<b>数百亿至千亿级规模</b>。</li>
-            <li><b>华为上游真实收成：</b>华为赚的是“卖铲子”的钱——整机 BOM 中，CPU 处理器、天池主板、计算模组、网卡/SSD/RAID 与 BMC 占核心价值大头；外加 2026 年高客单的 TaiShan 950 超节点与昇腾智算伴生 CPU，构成了华为迈向万亿营收中极其稳健的高毛利算力基本盘。</li>
-          </ul>
-        </div>
-      </div>
+<section id="kunpeng-ascend-synergy">
+  <h2>06　通智融合架构全景与四大刚性结合点</h2>
 
-      <h3 style="margin-top: 24px;">四、什么卖得最好？—— 2026 鲲鹏 TOP 3 爆款形态矩阵</h3>
-      <div class="dense-grid" style="margin-top: 10px;">
-        <div class="dense-card">
-          <span class="pill good">NO.1 走量之王（Cash Cow）</span>
-          <h3 style="margin-top: 10px;">基于天池主板的 2U/4U 通用 &amp; 存储型服务器</h3>
-          <p class="small">以华鲲振宇、神州鲲泰、长江计算、河南昆仑、宝德等自有品牌出货，是出货台数最多、现金流最稳的绝对主力。</p>
-          <ul>
-            <li><b>主战场：</b>三大运营商核心网/资源池/分布式存储、政务云、电力调度。</li>
-            <li><b>为什么卖得好：</b>鲲鹏 920 多核高并发+多合一 SoC 性价比极高，加上 95%+ 伙伴渠道贴身覆盖省市集采，ARM 份额已反超 x86/C86。</li>
-          </ul>
-        </div>
+  <div class="myth">
+    <div class="x"><b>常见误解：</b>AI 智算时代预算全部流向 GPU / 昇腾 NPU，通用算力 CPU 会被边缘化、只剩传统信创存量替换。</div>
+    <div class="y"><b>2026 产业现实：</b>大模型进入<b>长上下文推理、企业 RAG 与 Agentic AI</b> 阶段后，HBM 显存墙、Agent 沙箱/工具编排、亿级向量检索全部反过来放大了鲲鹏 CPU 与大内存池的价值，两者耦合比以往任何时候都更紧。</div>
+  </div>
 
-        <div class="dense-card">
-          <span class="pill purple">NO.2 增速与客单价之王（Growth Engine）</span>
-          <h3 style="margin-top: 10px;">液冷整机柜 &amp; 950 超节点（通算+智算）</h3>
-          <p class="small">2026 年爆发最猛的新形态（如 TaiShan 950 SuperPoD、神州鲲泰 KunTai PoD 2000 A5、电信 253 亿 N 系列超节点）。</p>
-          <ul>
-            <li><b>主战场：</b>大型智算中心、云服务商、国有大行核心交易与大模型训推集群。</li>
-            <li><b>为什么卖得好：</b>直接拉动神州鲲泰 2026 H1 算力营收翻倍（+111.74%）；客单价从单机几万跃升至单柜/单集群数千万至上亿元。</li>
-          </ul>
-        </div>
+  <figure class="fig">
+    <img src="./kunpeng-ascend-synergy.svg" alt="鲲鹏与昇腾通智融合的四大技术与商业交汇层架构图"/>
+    <figcaption>图 3：鲲鹏 × 昇腾“通智融合”四层交汇全景。物理底座通过“机内 Host CPU 伴生”和“柜间灵衢 UB 2.0 互联”紧密咬合，向上承接统一软件栈与四大 AI 负载分工。</figcaption>
+  </figure>
 
-        <div class="dense-card">
-          <span class="pill blue">NO.3 高粘性行业大单（Stickiness）</span>
-          <h3 style="margin-top: 10px;">金融核心数据库一体机 &amp; HPC 科研集群</h3>
-          <p class="small">不是按单台比最低价，而是以“软硬一体行业方案”交付，毛利与客户锁定周期最长。</p>
-          <ul>
-            <li><b>主战场：</b>国有/股份制银行核心下移（去 Oracle）、气象/生命科学/半导体仿真。</li>
-            <li><b>为什么卖得好：</b>由 openGauss + BoostKit 数据库/HPC 加速 + 多瑙套件捆绑撬动，客户一旦上线极难回迁，持续产生扩容复购。</li>
-          </ul>
-        </div>
-      </div>
-    </section>
+  <div class="grid2">
+    <div class="card">
+      <span class="pill p-pur">结合点 1 · 机内物理刚性伴生</span>
+      <h4 style="margin-top:8px;">每台昇腾智算服务器，都标配鲲鹏做 Host CPU</h4>
+      <p>NPU 专注矩阵/张量密集计算，无法独立运行 OS、文件系统、网络栈与数据流水线。在 Atlas 800/900 及伙伴训推一体机中，每台 8 卡/16 卡昇腾机均标配 <b>2–4 颗鲲鹏 920/950</b> 负责控制流、ETL 预处理、I/O 喂数与可信启动。</p>
+      <p><b>商业拉动：</b>2026 年昇腾芯片发货量突破 <b>100 万颗</b><sup class="ref-sup"><a class="cite" href="#ref-7">[7]</a></sup>，单靠整机配套就天然带出数十万颗级鲲鹏 CPU 与主板刚需<span class="ev i">🔸 推断</span>。</p>
+    </div>
 
-    <!-- FLOOR 6: HOW TOOLS & SOFTWARE HELP KUNPENG MAKE MONEY -->
-    <section class="floor" id="software-leverage">
-      <div class="kicker">PART 2 · 工具与软件怎么帮鲲鹏卖钱</div>
-      <h2>“软件免费开源”背后的商业账本：每一层工具都在打掉一道卖货死结</h2>
-      <p class="lead">
-        很多研发或产品团队会困惑：“openUBMC、DevKit、BoostKit、openEuler 全都开源或免费，我们到底怎么帮公司赚钱？”答案很直接：<b>服务器是重生态硬件，没有这五层工具软件，鲲鹏主板要么伙伴造不出来，要么客户不敢迁，要么招投标跑分输给 x86。软件不靠 License 赚钱，而是把硬件成交率与客单价乘以十倍。</b>
-      </p>
+    <div class="card">
+      <span class="pill p-pur">结合点 2 · 2026 最大架构跃迁</span>
+      <h4 style="margin-top:8px;">灵衢（UnifiedBus 2.0）统一通算与智算超节点</h4>
+      <p>华为以系统级架构创新突破单芯片制程约束：<b>TaiShan 950 SuperPoD（通算）</b>与 <b>Atlas 950/960 SuperPoD（智算）</b>共享灵衢 2.0 高速总线，实现协议归一、TB 级带宽、百 ns 时延与跨机 CPU/NPU/存储<b>全局内存统一编址</b><sup class="ref-sup"><a class="cite" href="#ref-14">[14]</a></sup>。</p>
+      <p><b>商业拉动：</b>在电信 253 亿超节点集采<sup class="ref-sup"><a class="cite" href="#ref-11">[11]</a></sup>及华为云灵衢 950 集群中，通算与智算在同一互联域内打包交付，显著抬高客单价。</p>
+    </div>
 
-      <div class="screenshot" style="margin-bottom: 22px;">
-        <div class="shotbar">
-          <span class="dots" aria-hidden="true"></span>
-          <span>一手官网证据 · hikunpeng.com —— 鲲鹏全栈开放架构（硬件使能 · 基础软件 · 应用使能 · 开发套件）</span>
-        </div>
-        <div class="shotbody">
-          <img src="./assets/kunpeng-fullstack-open.jpg" alt="鲲鹏全栈开放架构官网截图：包含BoostKit、openGauss、openEuler、DevKit、鲲鹏主板开放、openUBMC">
-        </div>
-        <div class="evidence-caption">
-          <b>官网布局暗藏商业分工：</b>最底层“硬件使能”服务<b>整机伙伴</b>（把主板快速变成整机），中间“基础软件”服务<b>甲方架构师</b>（消除替换风险），顶层“BoostKit”打赢<b>招投标性能测试</b>，右侧纵贯全程的“DevKit”服务<b>ISV 与研发团队</b>（打通从 x86 到鲲鹏的同辕流水线）。
-        </div>
-      </div>
+    <div class="card">
+      <span class="pill p-blue">结合点 3 · Agentic AI 新增刚需</span>
+      <h4 style="margin-top:8px;">KV Cache 池化 + AI Agent 编排 + 企业 RAG</h4>
+      <ul>
+        <li><b>KV Cache 爆显存：</b>通过灵衢将<b>鲲鹏超大 DDR 内存池</b>作为 NPU 第二内存层，卸载与共享长上下文 KV Cache<sup class="ref-sup"><a class="cite" href="#ref-14">[14]</a></sup>。</li>
+        <li><b>AI Agent 标量负载：</b>代码沙箱、API 调用、规则引擎与数据库事务全是 CPU 擅长的控制流。</li>
+        <li><b>企业 RAG 检索：</b>鲲鹏社区已将 AI Agent/RAG 单列一级方案<sup class="ref-sup"><a class="cite" href="#ref-1">[1]</a></sup>，亿级向量检索与重排靠 <b>BoostKit SVE2</b> 在鲲鹏侧加速，昇腾专注 Embedding 与 LLM 生成。</li>
+      </ul>
+    </div>
 
-      <h3 style="margin-top: 8px;">一图看懂：鲲鹏“商业价值屋” × 五层工具链变现映射</h3>
-      <p class="small" style="margin-bottom: 12px;">
-        用一座房子把“技术栈”与“卖钱逻辑”直接对齐：<b>硬件基岩</b>是真正收钱的底座，<b>软件地基（openEuler/openGauss）</b>锁住选型标准，<b>三根承重柱（openUBMC / DevKit / 社区方案）</b>解决造机、迁移、获客三大阻力，<b>屋梁（BoostKit / DonauKit）</b>赢下 PoC 跑分与大集群，最终共同撑起<b>屋顶（规模出货与超节点溢价）</b>。
-      </p>
-      <div class="svg-frame" style="margin-bottom: 24px;">
-        <img class="full-svg-map" src="./kunpeng-value-house.svg" alt="鲲鹏商业价值屋简图：基岩、地基、三根承重柱、屋梁与屋顶的商业变现映射">
-      </div>
+    <div class="card">
+      <span class="pill p-green">结合点 4 · 统一软件与运维栈</span>
+      <h4 style="margin-top:8px;">openEuler + DonauKit + openUBMC + HPC+AI</h4>
+      <ul>
+        <li><b>openEuler：</b>一套 OS 同时纳管 CPU + NPU 多样性算力，支撑超节点内存池化<sup class="ref-sup"><a class="cite" href="#ref-4">[4]</a></sup>。</li>
+        <li><b>多瑙套件 DonauKit：</b>统一调度传统科学计算仿真（鲲鹏）与 AI4Science 模型（昇腾），打通 <b>HPC+AI</b> 混合算力池<sup class="ref-sup"><a class="cite" href="#ref-1">[1]</a></sup>。</li>
+        <li><b>openUBMC：</b>一套开源带外管理软件同时纳管鲲鹏通算机与昇腾高密液冷超节点<sup class="ref-sup"><a class="cite" href="#ref-15">[15]</a></sup>。</li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-      <h3>五层软件与工具链的商业变现映射表</h3>
-      <table style="margin-top: 10px;">
-        <thead>
-          <tr>
-            <th style="width: 17%;">软件 / 工具层（房子结构）</th>
-            <th style="width: 12%;">收费属性</th>
-            <th style="width: 22%;">消除的致命卖货阻塞点</th>
-            <th style="width: 24%;">关键能力与招投标/交付抓手</th>
-            <th style="width: 25%;">直接拉动的硬件变现结果</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><b>openUBMC + 鲲鹏主板开放</b><sup class="ref-sup"><a class="cite" href="#ref-1">[1]</a><a class="cite" href="#ref-15">[15]</a></sup><br><span class="small">左柱 · 硬件使能层</span></td>
-            <td><span class="pill good">开源免费</span></td>
-            <td><b>“伙伴造机贵、慢、缺 BMC 团队”</b><br>传统服务器厂自研 BMC 固件门槛极高，导致主板出不去。</td>
-            <td>开放基础板+扩展板+BMC/BIOS 规范；openUBMC 开源社区提供可定制带外管理、传感器/液冷与安全运维能力<sup class="ref-sup"><a class="cite" href="#ref-15">[15]</a></sup>。</td>
-            <td>让 12+ 头部整机厂能低成本、快节奏推出鲲鹏 920/950 差异化整机与液冷柜<sup class="ref-sup"><a class="cite" href="#ref-6">[6]</a></sup>，<b>把华为上游主板/模组销量放大数十倍</b>。</td>
-          </tr>
-          <tr>
-            <td><b>openEuler + openGauss</b><sup class="ref-sup"><a class="cite" href="#ref-4">[4]</a><a class="cite" href="#ref-6">[6]</a></sup><br><span class="small">地基 · 基础软件层</span></td>
-            <td><span class="pill good">开源根社区</span><br><span class="small">伙伴卖商业版</span></td>
-            <td><b>“客户怕 OS 断供、怕换数据库出生产事故”</b><br>CentOS 停服与金融去 Oracle 是刚需但风险极高。</td>
-            <td>openEuler 拿下中国新增服务器 OS <b>50% 份额</b><sup class="ref-sup"><a class="cite" href="#ref-4">[4]</a></sup>（累计 2,000 万套+<sup class="ref-sup"><a class="cite" href="#ref-6">[6]</a></sup>）；openGauss 拿下非云集中式库新增 <b>30.2% 份额</b><sup class="ref-sup"><a class="cite" href="#ref-4">[4]</a></sup>。</td>
-            <td>每落地一套银行/运营商核心数据库改造，背后都刚性绑定<b>一排高配四路鲲鹏服务器或 TaiShan 950 超节点</b>采购。</td>
-          </tr>
-          <tr>
-            <td><b>鲲鹏开发套件 DevKit</b><sup class="ref-sup"><a class="cite" href="#ref-1">[1]</a></sup><br><span class="small">中柱 · 全研发流程</span></td>
-            <td><span class="pill blue">免费使能</span></td>
-            <td><b>“ISV 与甲方不敢迁、迁不动、维护两套代码太贵”</b><br>ARM 与 x86 指令集差异曾让大量软件商拒绝适配。</td>
-            <td>源码迁移扫描、亲和检查、毕昇编译调优，打造<b>“一码多芯、同辕开发”流水线</b>（1 套代码同时编译发布 x86 与鲲鹏版本）<sup class="ref-sup"><a class="cite" href="#ref-1">[1]</a></sup>。</td>
-            <td>把原本 3–6 个月的移植周期压缩到数周，消除 ISV 抗拒心理，让鲲鹏进入更多行业标书的<b>可投标短名单</b>。</td>
-          </tr>
-          <tr>
-            <td><b>应用使能套件 BoostKit</b><sup class="ref-sup"><a class="cite" href="#ref-1">[1]</a><a class="cite" href="#ref-6">[6]</a></sup><br><span class="small">屋梁 · 应用加速层</span></td>
-            <td><span class="pill blue">免费使能</span></td>
-            <td><b>“迁过来性能不如 x86，招投标 PoC 跑分输掉”</b><br>只靠裸硬件，ARM 单核在部分传统负载上不占优。</td>
-            <td>覆盖大数据、数据库、分布式存储、虚拟化、HPC、机密计算、<b>AI RAG/Agent</b> 等十大场景；用 KAE 硬加速、SVE2 向量指令与算法优化榨干芯片<sup class="ref-sup"><a class="cite" href="#ref-1">[1]</a></sup>。</td>
-            <td>在客户 PoC 压测和公开集采技术评分中，把同价位系统性能拉到<b>反超 x86</b>，直接决定中标与否及份额权重。</td>
-          </tr>
-          <tr>
-            <td><b>多瑙套件（DonauKit）</b><sup class="ref-sup"><a class="cite" href="#ref-1">[1]</a></sup><br><span class="small">屋梁 · HPC 商业软件</span></td>
-            <td><span class="pill purple">商业许可收费</span></td>
-            <td><b>“高端科研/制造集群缺高并发调度大脑”</b><br>纯硬件堆叠无法发挥百/千节点并行效率。</td>
-            <td>Donau Portal + Donau Scheduler + Hyper MPI，统一编排气象、生命科学、半导体、HPC+AI 作业<sup class="ref-sup"><a class="cite" href="#ref-1">[1]</a></sup>。</td>
-            <td><b>双重变现：</b>本身收软件 License 费用，更关键的是撬动高毛利的<b>多节点 HPC 与 AI 融合大集群整单</b>。</td>
-          </tr>
-        </tbody>
-      </table>
+<!-- ==================== PART 4: TENSIONS, INSIGHTS & REFERENCES ==================== -->
+<div class="zone"><b>第四部分　商业张力、团队启示与完整数据溯源</b><span>看清压力点，对齐工具团队的业务北极星指标，并给出全部 15 条一手核查台账</span></div>
 
-      <div class="mt">
-        <div class="mtbar"><span class="mdt"></span>鲲鹏“免费软件 → 硬件现金流”核心转化公式</div>
-        <div class="mb"><span class="hint">// 为什么华为愿意在免费工具链上持续重兵投入？看 B2B 硬件成交漏斗的乘法效应：</span>
+<section id="framework">
+  <h2>07　三大内在张力与软件/工具团队的 6 条抓手<span class="ev i">🔸 推断</span></h2>
+  <div class="grid3">
+    <div class="card">
+      <div class="k">张力 1 · 伙伴生态</div>
+      <h4>规模放量 vs 利润两极分化</h4>
+      <p>主板开放让运营商 ARM 份额冲到 65%–70%+，但低端 2U 通用机陷入价格战。伙伴必须借助 openUBMC、液冷、超节点和行业一体机做出差异化，才能复刻神州鲲泰翻倍曲线。</p>
+    </div>
+    <div class="card">
+      <div class="k">张力 2 · 工具 ROI 归因</div>
+      <h4>软件重投入免费 vs 硬件变现归因难</h4>
+      <p>openUBMC / DevKit / BoostKit 研发投入高却不直接收钱，切忌用软件自身流水考核，而应锚定<b>伙伴新品 TTM、客户迁移周期、PoC 跑分胜率、超节点配比</b>四项北极星指标。</p>
+    </div>
+    <div class="card">
+      <div class="k">张力 3 · 系统复杂度</div>
+      <h4>单芯制程约束 vs 超节点运维门槛</h4>
+      <p>2026 全面押注“灵衢 UB + 950 超节点”以架构换领先，但多机合一、全局内存池与光电液冷让调优和运维复杂度飙升——<b>把超节点工具体验做顺，就是握住下一代卖货咽喉</b>。</p>
+    </div>
+  </div>
 
-<span class="green">鲲鹏硬件年营收</span> = <span class="yellow">[整机伙伴供货能力]</span>  ×  <span class="yellow">[客户愿立项/敢迁移率]</span>  ×  <span class="yellow">[招投标 PoC 胜率]</span>  ×  <span class="purple">[单项目高配/超节点客单价]</span>
-                      ▲                        ▲                        ▲                        ▲
-               <span class="hint">openUBMC + 主板开放</span>       <span class="hint">DevKit 同辕开发</span>         <span class="hint">BoostKit 十大加速</span>      <span class="hint">openGauss + 多瑙 + 灵衢950</span>
-               (让12+大厂快出差异机)     (3个月迁移缩至数周)     (压测跑分反超x86赢标)   (从低价2U机升级到超节点/一体机)</div>
-      </div>
-    </section>
+  <div class="grid2" style="margin-top:14px;">
+    <div class="card">
+      <div class="k">近期抓手 · 帮今年把货卖出去</div>
+      <h4>围绕“赢单、出机、选型”做直达业务的功能</h4>
+      <ul>
+        <li><b>1. DevKit / BoostKit 绑定招投标 PoC：</b>沉淀运营商、金融、RAG/Agent 高频压测的“一键调优基线包”，让伙伴售前拿着工具直接赢下技术标分。</li>
+        <li><b>2. openUBMC 压缩 950 新品上市周期：</b>降低 CSR 配置、液冷监控与固件验证门槛，谁先量产稳健的 950 整机，谁就抢下 2026–2027 大标头啖汤。</li>
+        <li><b>3. 强化文档 MCP + AI 迁移助手：</b>将迁移诊断与加速建议封装成 Agent 可调用工具，抢占 AI Coding 时代的技术栈默认选型入口。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="k">中长期卡位 · 2026–2027 第二增长曲线</div>
+      <h4>全面升级至“超节点 + 通智融合”体验</h4>
+      <ul>
+        <li><b>4. 升级灵衢超节点可观测与调优工作台：</b>补齐跨节点拓扑可视、UB 带宽与百 ns 时延定位、KV Cache 内存池画像能力。</li>
+        <li><b>5. 打通鲲鹏与昇腾联合调优体验：</b>消除 AI Agent / RAG / HPC+AI 客户“调 CPU 用一套、调 NPU 换另一套”的割裂感，支撑通智打包售卖。</li>
+        <li><b>6. 沉淀“开箱即优”轻量方案模板：</b>把大客户调优参数固化进 39+ 伙伴场景镜像，让中腰部政企 1 天上线，拓宽下沉市场。</li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-    <!-- FLOOR 7: DEVELOPER COMMUNITY & ECOSYSTEM FUNNEL -->
-    <section class="floor" id="developer-funnel">
-      <div class="kicker">PART 2 EXTENSION · 社区与开发者如何转化为订单</div>
-      <h2>B2D2B 增长漏斗：从 416 万开发者到 23,900+ 可售行业方案</h2>
-      <p class="lead">
-        终端政企客户并不想买一堆“裸服务器”，他们想买的是“装好就能跑的银行核心系统、政务云或大模型知识库”。鲲鹏社区（<code>hikunpeng.com</code>）的核心使命，就是把个人开发者和软件商（ISV）批量变成鲲鹏硬件的“义务推销员”。
-      </p>
+<section id="terms">
+  <h2>08　核心术语表</h2>
+  <div class="tw">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:22%;">术语 / 产品名</th>
+          <th style="width:16%;">商业定位</th>
+          <th style="width:62%;">核心含义与在鲲鹏商业闭环中的作用</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><b>天池架构（Tianchi）</b></td><td>硬件开放底座</td><td>面向服务器主板的模块化硬件解耦架构（基础板+扩展板+标准接口），向整机伙伴开放，是华为主板/模组规模出货载体。</td></tr>
+        <tr><td><b>鲲鹏 920 / 鲲鹏 950</b></td><td>核心 CPU 芯片</td><td>自研 ARM 服务器处理器。920 主打多合一 SoC 与性价比；950（96/192 核）采用重构微架构并首发灵衢接口，驱动 2026 换代与超节点。</td></tr>
+        <tr><td><b>灵衢（UnifiedBus / UB）</b></td><td>超节点高速总线</td><td>华为开创的超节点互联协议（2.0 逐步开放），实现协议归一、TB 级带宽、百 ns 时延与全局内存统一编址，打通鲲鹏通算与昇腾智算。</td></tr>
+        <tr><td><b>TaiShan / Atlas 950 SuperPoD</b></td><td>通算 / 智算超节点</td><td>基于灵衢将多机融为逻辑“一台超算”的新一代算力形态，分别切入大/小型机替代与千卡大模型训推，共同拉升客单价。</td></tr>
+        <tr><td><b>openUBMC</b></td><td>开源硬件管理</td><td>开源服务器底板管理控制器（BMC）软件栈与社区，大幅降低整机厂研发差异化服务器、液冷监控与带外运维的成本。</td></tr>
+        <tr><td><b>DevKit / BoostKit</b></td><td>免费研发与加速套件</td><td>DevKit 解决 x86 到鲲鹏的源码迁移与同辕开发；BoostKit 提供十大场景全栈优化，在 PoC 压测中实现性能领先。</td></tr>
+        <tr><td><b>多瑙套件（DonauKit）</b></td><td>商业 HPC 调度软件</td><td>面向气象、生命科学、制造仿真及 HPC+AI 的集群调度器，是鲲鹏软件矩阵中少数直接商业收费且强拉动大集群硬件的产品。</td></tr>
+        <tr><td><b>HCCS / KAE / KV Cache 池化</b></td><td>关键硬件与智算特性</td><td>HCCS 为片间缓存一致性总线；KAE 为国密与压缩硬件卸载引擎；KV Cache 池化利用灵衢将鲲鹏大 DDR 内存池变为 NPU 第二内存层。</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
 
-      <div class="split-2-1">
-        <div class="screenshot">
-          <div class="shotbar">
-            <span class="dots" aria-hidden="true"></span>
-            <span>一手官网证据 · hikunpeng.com —— 一站式开发者支持平台</span>
-          </div>
-          <div class="shotbody">
-            <img src="./assets/kunpeng-developer-platform.jpg" alt="鲲鹏一站式开发者支持平台官网截图：开发、学习、活动、互动、开发者计划">
-          </div>
-          <div class="evidence-caption">
-            从 <b>HiDevLab 在线开发</b>（不用买机器就能上手写代码）到 <b>DLC 学习中心 / 高校教育科研</b>，再到 <b>鲲鹏解决方案市场</b>，每一步都在降低生态准入门槛并沉淀商业闭环。
-          </div>
-        </div>
+<section id="refs">
+  <h2>参考　数据来源与引用台账（[1]–[15] · 核查截至 2026-12）</h2>
+  <p>点击正文中任意蓝色上标 <code>[n]</code> 均可直接定位至下方对应信源并高亮。全部链接均为一手官网、官方发布、运营商集采权威报道或上市公司公开财报直链。</p>
 
-        <div class="card">
-          <h3>社区变现的四个隐藏抓手</h3>
-          <ul class="source-list">
-            <li><b>1. HiDevLab 在线开发（零成本试驾）：</b>开发者和 ISV 不用先花几万块买鲲鹏真机，直接在网页端拉起鲲鹏云环境跑 DevKit 迁移和性能验证，极大降低首次尝试门槛。</li>
-            <li><b>2. 2026 新信号 —— 鲲鹏文档 MCP：</b>社区首页已重推<code>鲲鹏文档 MCP</code><sup class="ref-sup"><a class="cite" href="#ref-1">[1]</a></sup>，直接接入 AI Coding Agent 的知识上下文。<b>意义极深：</b>当 2026 年的开发者越来越依赖 AI 写代码、做架构选型时，谁先喂给 Agent 可信官方 MCP，谁就能抢占下一代技术选型入口。</li>
-            <li><b>3. 鲲鹏解决方案市场（ISV 带单卖硬件）：</b>官网直接挂出大云存储、华锐核心交易、LTTS 银行核心、TDH 大数据、ZStack 政务云等 <b>23,900+ 认证方案</b><sup class="ref-sup"><a class="cite" href="#ref-1">[1]</a><a class="cite" href="#ref-5">[5]</a></sup>，加上 2026 年联合 39+ 伙伴推出的<b>轻量级场景化方案</b><sup class="ref-sup"><a class="cite" href="#ref-6">[6]</a></sup>——ISV 拿到商机后，顺理成章推荐客户采购经过认证的鲲鹏整机。</li>
-            <li><b>4. 教育科研提前锁人：</b>面向高校教师、学生与科研创业者提供算力与教材，让未来 3–5 年进入银行、运营商和央国企的年轻工程师天然熟悉 openEuler、DevKit 与鲲鹏架构。</li>
-          </ul>
-        </div>
-      </div>
-    </section>
+  <div class="tw">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:6%;">编号</th>
+          <th style="width:13%;">证据级别</th>
+          <th style="width:42%;">出处机构、标题与直链</th>
+          <th style="width:39%;">支撑正文核心数据与统计口径</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="ref-row" id="ref-1">
+          <td class="ref-id">[1]</td>
+          <td><span class="ev o">✅ 官网</span></td>
+          <td><b>鲲鹏社区官网（华为计算）</b><br>全栈开放架构、产品目录、同辕开发、开发者平台与文档 MCP<a class="ref-url" href="https://www.hikunpeng.com/" target="_blank" rel="noopener">https://www.hikunpeng.com/</a></td>
+          <td>BoostKit / DevKit / openUBMC / 多瑙套件定位，AI Agent / RAG / HPC+AI 一级方案分类，解决方案市场与鲲鹏文档 MCP。</td>
+        </tr>
+        <tr class="ref-row" id="ref-2">
+          <td class="ref-id">[2]</td>
+          <td><span class="ev o">✅ 官网</span></td>
+          <td><b>华为企业业务 · 鲲鹏通用计算平台</b><br>鲲鹏计算产品矩阵与硬件/软件伙伴定位<a class="ref-url" href="https://e.huawei.com/cn/products/computing/kunpeng" target="_blank" rel="noopener">https://e.huawei.com/cn/products/computing/kunpeng</a></td>
+          <td>TaiShan 服务器、鲲鹏服务器主板、鲲鹏模组货架结构；硬件伙伴做自有品牌、软件伙伴基于 openEuler 开发的分工边界。</td>
+        </tr>
+        <tr class="ref-row" id="ref-3">
+          <td class="ref-id">[3]</td>
+          <td><span class="ev o">✅ 官网</span></td>
+          <td><b>鲲鹏社区 · 鲲鹏 920 处理器官方规格页</b><br>架构、吞吐、HCCS 互联与安全可信指标<a class="ref-url" href="https://www.hikunpeng.com/compute/kunpeng920" target="_blank" rel="noopener">https://www.hikunpeng.com/compute/kunpeng920</a></td>
+          <td>2×32 核 CPU Die + 1 IO Die、多合一 SoC、整型性能提升 2.9 倍、DDR4 +60%、PCIe 4.0 +66%、100GE ×4、HCCS 480Gbps、TrustZone 与 SM3/SM4。</td>
+        </tr>
+        <tr class="ref-row" id="ref-4">
+          <td class="ref-id">[4]</td>
+          <td><span class="ev t">📄 大会</span></td>
+          <td><b>《华为技术》官方专题（2025）</b><br>鲲鹏与 openEuler 全栈创新与生态份额披露<a class="ref-url" href="https://www.huawei.com/cn/huaweitech/publication/202503/kunpeng-openeuler-full-stack-innovation" target="_blank" rel="noopener">https://www.huawei.com/cn/huaweitech/publication/202503/kunpeng-openeuler-full-stack-innovation</a></td>
+          <td>鲲鹏整机伙伴发货占比 <b>&gt;95%</b>；openEuler 系中国新增服务器 OS 市场份额 <b>50%</b>；openGauss 非云集中式库新增份额 <b>30.2%</b>。</td>
+        </tr>
+        <tr class="ref-row" id="ref-5">
+          <td class="ref-id">[5]</td>
+          <td><span class="ev t">📄 大会</span></td>
+          <td><b>科技日报 · 2025 鲲鹏昇腾开发者大会（KADC 2025）</b><br>2025-05-26 生态规模进展报道<a class="ref-url" href="https://www.stdaily.com/web/gdxw/2025-05/26/content_345337.html" target="_blank" rel="noopener">https://www.stdaily.com/web/gdxw/2025-05/26/content_345337.html</a></td>
+          <td>鲲鹏与昇腾合计凝聚开发者 <b>665 万+</b>、合作伙伴 <b>8,800+ 家</b>、累计行业解决方案认证 <b>23,900+ 个</b>。</td>
+        </tr>
+        <tr class="ref-row" id="ref-6">
+          <td class="ref-id">[6]</td>
+          <td><span class="ev t">📄 大会</span></td>
+          <td><b>C114 通信网 · 2026 华为全联接大会（HC 2026）鲲鹏专题</b><br>鲲鹏 950 新品矩阵、伙伴生态与 openEuler 装机量<a class="ref-url" href="https://m.c114.com.cn/w126-1317999.html" target="_blank" rel="noopener">https://m.c114.com.cn/w126-1317999.html</a></td>
+          <td>12+ 整机伙伴发布鲲鹏 950 服务器、39+ 伙伴发布轻量级场景方案；鲲鹏全球开发者 <b>416 万+</b>、伙伴 <b>7,200+ 家</b>、openEuler 累计装机 <b>2,000 万套+</b>。</td>
+        </tr>
+        <tr class="ref-row" id="ref-7">
+          <td class="ref-id">[7]</td>
+          <td><span class="ev t">📄 大会</span></td>
+          <td><b>华为心声社区 / 凤凰网科技（2026-12）</b><br>徐直军在华为 2026 全球核心供应伙伴大会致辞<a class="ref-url" href="https://tech.ifeng.com/c/8yn7ORJ2vLR" target="_blank" rel="noopener">https://tech.ifeng.com/c/8yn7ORJ2vLR</a></td>
+          <td>2025 华为全球营收 <b>8,809.41 亿元</b>；2026 经营规模有望首次突破 <b>1 万亿元</b>；2026 昇腾 AI 芯片发货突破 <b>100 万颗</b>。</td>
+        </tr>
+        <tr class="ref-row" id="ref-8">
+          <td class="ref-id">[8]</td>
+          <td><span class="ev s">⚠️ 集采</span></td>
+          <td><b>C114 通信网 · 中国移动 2026–2027 年 PC 服务器集采结果</b><br>总规模 177 亿元、ARM 占比 65.01% 报道<a class="ref-url" href="https://m.c114.com.cn/w118-1314782.html" target="_blank" rel="noopener">https://m.c114.com.cn/w118-1314782.html</a></td>
+          <td>总采购约 <b>6.29 万台 / 177 亿元</b>；ARM 架构 <b>40,896 台（65.01%）</b>；华鲲振宇约 <b>22.76 亿元</b>居首。</td>
+        </tr>
+        <tr class="ref-row" id="ref-9">
+          <td class="ref-id">[9]</td>
+          <td><span class="ev s">⚠️ 集采</span></td>
+          <td><b>新浪财经 · 中国电信 2026–2027 年高性能服务器集采结果</b><br>2026-06-25 100% 国产化 4 万台集采拆解<a class="ref-url" href="https://finance.sina.com.cn/tech/discovery/2026-06-25/doc-iniepeir8251680.shtml" target="_blank" rel="noopener">https://finance.sina.com.cn/tech/discovery/2026-06-25/doc-iniepeir8251680.shtml</a></td>
+          <td>总规模 <b>40,000 台 / 近 115 亿元</b>；ARM-A（鲲鹏）<b>28,000 台</b>、合计中标约 <b>81.61 亿元（70.7%）</b>；C86 占 12,000 台。</td>
+        </tr>
+        <tr class="ref-row" id="ref-10">
+          <td class="ref-id">[10]</td>
+          <td><span class="ev s">⚠️ 集采</span></td>
+          <td><b>C114 通信网 · 中国联通 2025 年通用服务器集采公示</b><br>2025-09 标包划分与候选人结果<a class="ref-url" href="https://m.c114.com.cn/w119-1297979.html" target="_blank" rel="noopener">https://m.c114.com.cn/w119-1297979.html</a></td>
+          <td>总规模 <b>87,020 台 / 预算 79.6 亿元（不含税）</b>；鲲鹏 <b>48,150 台（预算 42.85 亿元）</b>、海光 30,245 台、Intel 8,625 台，国产金额占 <b>88.8%</b>。</td>
+        </tr>
+        <tr class="ref-row" id="ref-11">
+          <td class="ref-id">[11]</td>
+          <td><span class="ev s">⚠️ 集采</span></td>
+          <td><b>C114 通信网（2026-12）· 移动网络云八期 &amp; 电信智算超节点集采</b><br>
+            移动网络云八期：<a class="ref-url" href="https://m.c114.com.cn/w3542-1323156.html" target="_blank" rel="noopener">https://m.c114.com.cn/w3542-1323156.html</a>
+            电信 N 系列超节点：<a class="ref-url" href="https://m.c114.com.cn/w3542-1322406.html" target="_blank" rel="noopener">https://m.c114.com.cn/w3542-1322406.html</a>
+          </td>
+          <td>移动网络云八期 <b>3,033 台 / 超 9 亿元</b>；电信 2026 智算超节点（N系列）<b>5,248 台 / 平均报价约 253 亿元</b>（限价 257.88 亿元）。</td>
+        </tr>
+        <tr class="ref-row" id="ref-12">
+          <td class="ref-id">[12]</td>
+          <td><span class="ev m">🔍 财报</span></td>
+          <td><b>神州数码（000034.SZ）官方新闻稿 · 2025 年报 / 2026 中报 &amp; 950 发布</b><br>
+            2026 中报：<a class="ref-url" href="https://www.digitalchina.com/aboutus/news/details1162.html" target="_blank" rel="noopener">https://www.digitalchina.com/aboutus/news/details1162.html</a>
+            950 新品：<a class="ref-url" href="https://en.digitalchina.com/aboutus/news/details1177.html" target="_blank" rel="noopener">https://en.digitalchina.com/aboutus/news/details1177.html</a>
+          </td>
+          <td>神州鲲泰自主品牌算力 2025 全年 <b>74.40 亿元（+62.4%）</b>；2026 H1 单半年 <b>65.67 亿元（+111.74%）</b>，由超节点与液冷驱动。</td>
+        </tr>
+        <tr class="ref-row" id="ref-13">
+          <td class="ref-id">[13]</td>
+          <td><span class="ev m">🔍 财报</span></td>
+          <td><b>界面新闻 · 拓维信息（002261.SZ）2026 中报 &amp; 搜狐科技 · 超聚变 2025 业绩</b><br>
+            拓维信息：<a class="ref-url" href="https://www.jiemian.com/article/14898820.html" target="_blank" rel="noopener">https://www.jiemian.com/article/14898820.html</a>
+            超聚变：<a class="ref-url" href="https://m.sohu.com/a/1118051404_120109837" target="_blank" rel="noopener">https://m.sohu.com/a/1118051404_120109837</a>
+          </td>
+          <td>拓维信息 2025 营收 <b>31.71 亿元（-22.79%）</b>、2026 H1 营收 13.12 亿（智能计算 <b>1.90 亿，-33.08%</b>）；超聚变 2025 整体营收 <b>582.46 亿元</b>。</td>
+        </tr>
+        <tr class="ref-row" id="ref-14">
+          <td class="ref-id">[14]</td>
+          <td><span class="ev o">✅ 官网</span></td>
+          <td><b>鲲鹏超节点官网 &amp; 灵衢（UnifiedBus）官方发布</b><br>
+            鲲鹏超节点：<a class="ref-url" href="https://www.hikunpeng.com/cn/compute/superpod" target="_blank" rel="noopener">https://www.hikunpeng.com/cn/compute/superpod</a>
+            灵衢超节点：<a class="ref-url" href="https://www.unifiedbus.com/zh/news/hc-ub-ai-superpod" target="_blank" rel="noopener">https://www.unifiedbus.com/zh/news/hc-ub-ai-superpod</a>
+          </td>
+          <td>TaiShan 950 SuperPoD 与 Atlas 950/960 SuperPoD 共用灵衢 2.0 协议归一、TB 级带宽、百 ns 时延与全局内存统一编址。</td>
+        </tr>
+        <tr class="ref-row" id="ref-15">
+          <td class="ref-id">[15]</td>
+          <td><span class="ev o">✅ 官网</span></td>
+          <td><b>openUBMC 开源社区官网</b><br>服务器底板管理控制器（BMC）开源软件栈<a class="ref-url" href="https://www.openubmc.cn/" target="_blank" rel="noopener">https://www.openubmc.cn/</a></td>
+          <td>开源带外管理软件栈、传感器/液冷管控与安全运维能力，支撑整机伙伴基于鲲鹏天池主板打造差异化服务器。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
 
-    <!-- FLOOR 8: KUNPENG x ASCEND AI SYNERGY -->
-    <section class="floor map-floor" id="kunpeng-ascend-synergy">
-      <div class="kicker">PART 3 · 智算、昇腾与鲲鹏结合在哪里</div>
-      <h2>通智融合全景：为什么大模型与 Agentic AI 反而让鲲鹏更值钱？</h2>
-      <p class="lead">
-        市场曾有一个误区：“AI 时代预算全给了 GPU/NPU，通用 CPU 要被边缘化。”但 2025–2026 年从大模型训练走向 <b>长上下文推理、RAG 与 Agentic AI</b> 的产业实践恰恰证明：<b>算力越智能化，昇腾 NPU 与鲲鹏 CPU 的耦合就越紧，且已经从“机内配角”升级为“灵衢超节点双中枢”。</b>
-      </p>
-
-      <div class="svg-frame">
-        <img class="full-svg-map" src="./kunpeng-ascend-synergy.svg" alt="鲲鹏与昇腾通智融合的四大技术与商业交汇层架构图">
-      </div>
-
-      <h3 style="margin-top: 10px;">深度拆解：智算场景下，鲲鹏与昇腾的 4 个刚性结合点</h3>
-      <div class="grid cols-2" style="margin-top: 8px;">
-        <div class="card">
-          <span class="pill purple">结合点 1 · 物理机内刚性伴生</span>
-          <h3 style="margin-top: 10px;">每台昇腾智算服务器，都标配鲲鹏做 Host CPU</h3>
-          <p>NPU 只能做矩阵/张量密集计算，无法独立运行操作系统、文件系统、网络协议栈与数据流水线。在华为 Atlas 800/900 及伙伴的训推一体机（如神州鲲泰 KunTai R624/R722）中，<b>每台 8 卡/16 卡昇腾服务器均标配 2–4 颗鲲鹏 920/950 处理器</b>作为 Host CPU，负责数据预处理（ETL）、I/O 喂数、通信编排与安全可信启动。</p>
-          <p class="small"><b>商业效应：</b>2026 年昇腾芯片发货量突破<b>100 万颗</b><sup class="ref-sup"><a class="cite" href="#ref-7">[7]</a></sup>，意味着不需要额外做客户说服，仅靠昇腾整机配套就天然带出数十万颗级鲲鹏 CPU 与主板出货。</p>
-        </div>
-
-        <div class="card">
-          <span class="pill purple">结合点 2 · 2026 最大架构跃迁</span>
-          <h3 style="margin-top: 10px;">灵衢（UnifiedBus 2.0）统一通算与智算超节点</h3>
-          <p>受限于单芯片制程，华为 2026 年的杀手锏是“以系统架构换领先”：推出共用<b>灵衢 2.0 高速总线</b>的 <b>TaiShan 950 SuperPoD（通算超节点）</b> 与 <b>Atlas 950/960 SuperPoD（智算超节点）</b><sup class="ref-sup"><a class="cite" href="#ref-14">[14]</a></sup>。灵衢将十余种传统协议归一，提供 TB 级带宽与百 ns 级时延，实现跨机 CPU、NPU、内存、存储的<b>全局统一编址与内存语义直访</b><sup class="ref-sup"><a class="cite" href="#ref-14">[14]</a></sup>。</p>
-          <p class="small"><b>商业效应：</b>客户买中国电信 253 亿级超节点<sup class="ref-sup"><a class="cite" href="#ref-11">[11]</a></sup>或华为云灵衢 950 集群时，通算与智算在同一互联域内协同交付，极大拉高鲲鹏 950 的客单价与绑定深度。</p>
-        </div>
-
-        <div class="card">
-          <span class="pill blue">结合点 3 · Agentic AI 时代的新增刚需</span>
-          <h3 style="margin-top: 10px;">KV Cache 内存池化 + AI Agent 编排 + RAG 检索</h3>
-          <p>2026 年大模型进入长文本与多智能体阶段，暴露出三大纯 NPU 解决不了的瓶颈，全部需要鲲鹏接盘：</p>
-          <ul class="source-list">
-            <li><b>KV Cache 爆显存：</b>NPU 的 HBM 容量贵且小，通过灵衢将<b>鲲鹏超大 DDR 内存池</b>变成 NPU 的“第二内存层”，卸载与共享长上下文 KV Cache。</li>
-            <li><b>AI Agent 标量负载暴增：</b>Agent 频繁执行代码沙箱、API/工具调用、规则引擎、数据库事务——全是 CPU 擅长的控制流与高并发。</li>
-            <li><b>企业 RAG 检索：</b>鲲鹏社区首页已把 <b>AI Agent / RAG</b> 单列为一级方案；文档切分、亿级向量检索与重排跑在鲲鹏，靠 <b>BoostKit SVE2 向量加速</b>大幅压低检索时延，昇腾专注 Embedding 与生成。</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <span class="pill good">结合点 4 · 统一软件与运维底座</span>
-          <h3 style="margin-top: 10px;">openEuler + DonauKit + openUBMC + HPC+AI</h3>
-          <p>在大型数据中心与科研超算中，运维两套完全割裂的通算与智算体系成本极高。鲲鹏与昇腾在软件底座上实现了高度归一：</p>
-          <ul class="source-list">
-            <li><b>统一 OS（openEuler）：</b>内核原生调度多样性算力（CPU+NPU），支撑超节点内存池化。</li>
-            <li><b>统一集群调度（多瑙套件 DonauKit）：</b>一套调度器同时管传统气象/制药/半导体仿真（鲲鹏）与 AI4Science 模型（昇腾），实现官网主推的 <b>HPC+AI</b> 混合算力池。</li>
-            <li><b>统一带外运维（openUBMC）：</b>一套开源 BMC 管理软件同时管鲲鹏通算机与昇腾高密液冷超节点，大幅降低整机厂与数据中心运维成本。</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- FLOOR 9: SYNTHESIS, TENSIONS & RECOMMENDATIONS -->
-    <section class="floor" id="framework">
-      <div class="kicker">STRATEGIC SYNTHESIS · 商业张力与团队启示</div>
-      <h2>鲲鹏商业模式的三大内在张力，以及软件/工具团队该怎么做？</h2>
-      <p class="lead">
-        看懂一个商业模式，不仅要看它怎么赚钱，更要看它的压力点在哪。以下是 2026 年鲲鹏商业运转中最真实的三组张力与风险矩阵。
-      </p>
-
-      <div class="tension">
-        <div>
-          <b>张力 1：生态放量 vs 整机伙伴利润分化</b>
-          主板开放让 12+ 整机厂迅速把运营商 ARM 份额打到 65%–70%+，但常规 2U 通用机同质化与价格战加剧（部分仅靠低价铺量的伙伴营收承压）。<br><br>
-          <b>破局方向：</b>伙伴必须依托 openUBMC、液冷、超节点和行业一体机做出差异化，才能像神州鲲泰、华鲲振宇一样吃到翻倍红利。
-        </div>
-        <div>
-          <b>张力 2：软件重投入免费 vs 商业价值归因难</b>
-          openUBMC、DevKit、BoostKit、openEuler 研发投入巨大却几乎不直接收钱，内部复盘时工具团队极易被追问“商业 ROI 在哪”。<br><br>
-          <b>破局方向：</b>绝不能用软件自身流水衡量工具团队，必须锚定<b>“缩短伙伴新品 TTM、缩短客户迁移周期、提升标书 PoC 胜率、拉动超节点配比”</b>四项业务北极星指标。
-        </div>
-        <div>
-          <b>张力 3：单芯制程约束 vs 系统超节点复杂性</b>
-          2026 年全面押注“灵衢 UB + 鲲鹏/昇腾 950 超节点”以系统架构换领先，但几十节点合一、内存全局编址、光电液冷互联让调试、调优和运维复杂度呈指数级上升。<br><br>
-          <b>破局方向：</b>硬件把算力池做大之后，<b>谁能把超节点的开发、观测、故障定位和运维体验做顺，谁就握住了下一代卖货的咽喉</b>。
-        </div>
-      </div>
-
-      <h3 style="margin-top: 22px;">商业健康度与增长机会维度矩阵</h3>
-      <div class="matrix">
-        <div class="ok">
-          <b>运营商 &amp; 金融基本盘（稳健强）</b>
-          移动/电信 ARM 份额 65%–70%+，openEuler/openGauss 占领心智，存量替换与扩容可预期性极高。
-        </div>
-        <div class="blue">
-          <b>950 超节点 &amp; 灵衢（高增长引擎）</b>
-          2026 商用元年，切入大型机替代与智算融合，单笔订单从百万级跃升至百亿级，毛利空间显著打开。
-        </div>
-        <div class="warn">
-          <b>常规通用机价格战（竞争预警）</b>
-          中小整机伙伴在低端通用机上利润变薄，若缺乏超节点、液冷或垂直行业方案能力易被边缘化。
-        </div>
-        <div class="bad">
-          <b>跨节点工具链与体验短板（待补强）</b>
-          超节点内存池化、通智异构调优（DevKit+CANN）、高密液冷运维（openUBMC）门槛仍高，易拖慢交付周期。
-        </div>
-      </div>
-
-      <div class="rec-grid">
-        <div class="rec-panel">
-          <h3>对软件与工具团队的近期抓手（帮今年把货卖出去）</h3>
-          <div class="rec-item">
-            <div class="rec-num">01</div>
-            <div>
-              <b>把 DevKit / BoostKit 深度绑定到“招投标 PoC 赢单”</b>
-              <span>不只是给开发者做通用 IDE 插件，要沉淀运营商、金融、RAG/Agent 高频压测场景的“一键调优基线包”，让伙伴售前拿着工具直接赢下技术标分。</span>
-            </div>
-          </div>
-          <div class="rec-item">
-            <div class="rec-num">02</div>
-            <div>
-              <b>用 openUBMC + 天池工具链压缩伙伴 950 新品上市周期</b>
-              <span>伙伴谁最先量产稳定可靠的鲲鹏 950 服务器与液冷机柜，谁就抢下 2026–2027 大标头啖汤；降低 BMC 适配、CSR 配置与固件验证门槛就是直接帮华为卖主板。</span>
-            </div>
-          </div>
-          <div class="rec-item">
-            <div class="rec-num">03</div>
-            <div>
-              <b>强化“鲲鹏文档 MCP + AI 迁移助手”抢占新入口</b>
-              <span>沿用社区上线文档 MCP 的思路，把 DevKit 迁移诊断、BoostKit 加速建议封装成 Agent 可调用能力，让企业研发用 AI 写代码时默认生成鲲鹏最优实践。</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="rec-panel">
-          <h3>卡位 2026–2027 第二增长曲线（通智融合与超节点）</h3>
-          <div class="rec-item">
-            <div class="rec-num">04</div>
-            <div>
-              <b>从“单机工具”全面升级为“灵衢超节点可观测与调优工作台”</b>
-              <span>围绕 TaiShan 950 / Atlas 950 超节点，补齐跨节点拓扑可视、UB 带宽与百 ns 时延瓶颈分析、全局内存池（KV Cache 卸载）性能画像能力。</span>
-            </div>
-          </div>
-          <div class="rec-item">
-            <div class="rec-num">05</div>
-            <div>
-              <b>打通鲲鹏（DevKit/BoostKit）与昇腾（CANN/MindIE）联合体验</b>
-              <span>面向 AI Agent、企业 RAG 与 HPC+AI 客户，消除“调 CPU 用一套工具、调 NPU 换另一套工具”的割裂感，支撑“通算+智算”打包售卖。</span>
-            </div>
-          </div>
-          <div class="rec-item">
-            <div class="rec-num">06</div>
-            <div>
-              <b>把“开箱即优”沉淀进 39+ 伙伴轻量级场景方案</b>
-              <span>把大客户验证过的数据库、RAG、Agent 调优参数固化为模板与镜像，让中腰部政企客户 1 天上线，进一步拓宽华为鲲鹏的商业下沉市场。</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FLOOR 10: GLOSSARY & SOURCES -->
-    <section class="floor" id="terms">
-      <div class="kicker">GLOSSARY &amp; PROVENANCE · 术语表与信源台账</div>
-      <h2>核心术语表与一手信源核查</h2>
-      <p class="lead">
-        汇总报告中涉及的鲲鹏商业与技术专有名词，并列出全部官网与公开资料来源，便于交叉核验。
-      </p>
-
-      <table>
-        <thead>
-          <tr>
-            <th style="width: 22%;">术语 / 产品名</th>
-            <th style="width: 16%;">商业定位</th>
-            <th style="width: 62%;">核心含义与在鲲鹏商业闭环中的作用</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><b>天池架构（Tianchi）</b></td>
-            <td>硬件开放底座</td>
-            <td>华为面向服务器主板的模块化硬件解耦架构（基础板 + 扩展板 + 标准接口），向整机伙伴开放，是华为主板/模组规模出货的核心载体。</td>
-          </tr>
-          <tr>
-            <td><b>鲲鹏 920 / 鲲鹏 950</b></td>
-            <td>核心 CPU 芯片</td>
-            <td>基于 ARM 架构的自研服务器处理器。920 主打多合一 SoC 与高并发性价比；950（96/192 核）采用重构微架构并首发支持灵衢接口，驱动 2026 新一代换机与超节点。</td>
-          </tr>
-          <tr>
-            <td><b>灵衢（UnifiedBus / UB）</b></td>
-            <td>超节点高速总线</td>
-            <td>华为开创的新型超节点互联协议（2.0 已逐步开放规范），实现协议归一、TB 级带宽、百 ns 时延与全局内存统一编址，是打通鲲鹏通算与昇腾智算的关键枢纽。</td>
-          </tr>
-          <tr>
-            <td><b>TaiShan 950 / Atlas 950 SuperPoD</b></td>
-            <td>通算 / 智算超节点</td>
-            <td>基于灵衢总线将多机融合成逻辑“一台超算”的新一代算力形态。前者替代大/小型机与高端数据库一体机，后者支撑千卡级大模型训推，两者共同拉升客单价。</td>
-          </tr>
-          <tr>
-            <td><b>openUBMC</b></td>
-            <td>开源硬件管理</td>
-            <td>开源的服务器底板管理控制器（BMC）软件栈与社区，大幅降低整机厂研发差异化服务器、液冷监控和带外运维的成本。</td>
-          </tr>
-          <tr>
-            <td><b>DevKit（鲲鹏开发套件）</b></td>
-            <td>免费研发工具</td>
-            <td>覆盖代码迁移、编译调试、系统调优与“一码多芯、同辕开发”流水线，专门消除 ISV 和甲方从 x86 向鲲鹏迁移的阻力。</td>
-          </tr>
-          <tr>
-            <td><b>BoostKit（应用使能套件）</b></td>
-            <td>免费性能加速包</td>
-            <td>面向数据库、大数据、存储、HPC、RAG、AI Agent 等十大场景的软硬协同加速套件，核心作用是在 PoC 和招投标压测中把性能拉到领先 x86。</td>
-          </tr>
-          <tr>
-            <td><b>多瑙套件（DonauKit）</b></td>
-            <td>商业 HPC 调度软件</td>
-            <td>面向气象、生命科学、制造仿真及 HPC+AI 的集群管理与调度软件，是鲲鹏软件矩阵中少数直接商业 License 收费且强力拉动大型集群硬件的产品。</td>
-          </tr>
-          <tr>
-            <td><b>HCCS / KAE</b></td>
-            <td>片内硬件特性</td>
-            <td>HCCS 为华为片间缓存一致性总线（920 最高 480Gbps）；KAE 为鲲鹏硬件加速引擎（国密 SM3/SM4、压缩/解压缩卸载），是 BoostKit 性能反超的硬件根基。</td>
-          </tr>
-          <tr>
-            <td><b>KV Cache 多级池化</b></td>
-            <td>通智融合关键技术</td>
-            <td>针对大模型长上下文与 AI Agent 显存瓶颈，通过灵衢内存语义把鲲鹏超大 DDR 内存池作为昇腾 NPU 的第二内存层，显著提升并发吞吐与硬件经济性。</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <h3 id="refs" style="margin-top: 28px;">数据来源与引用台账（[1]–[15] · 核查截至 2026 年 12 月）</h3>
-      <p class="small" style="margin-bottom: 12px;">
-        点击正文中任意蓝色上标 <code>[n]</code> 均可直接定位至下方对应信源条目。所有数值均区分“一手官网 / 官方大会披露 / 招投标公示 / 上市公司财报 / 产业推算”口径。
-      </p>
-
-      <table>
-        <thead>
-          <tr>
-            <th style="width: 7%;">编号</th>
-            <th style="width: 14%;">信源级别</th>
-            <th style="width: 41%;">出处机构、文件/报道标题与直链</th>
-            <th style="width: 38%;">支撑正文核心数据与统计口径</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr class="ref-row" id="ref-1">
-            <td class="ref-id">[1]</td>
-            <td><span class="pill blue">一手官网</span></td>
-            <td><b>鲲鹏社区官网（华为计算）</b><br>全栈开放架构、产品目录、一码多芯同辕开发、开发者平台与文档 MCP<a class="ref-url" href="https://www.hikunpeng.com/" target="_blank" rel="noopener">https://www.hikunpeng.com/</a></td>
-            <td>BoostKit / DevKit / openUBMC / 多瑙套件定位，AI Agent / RAG / HPC+AI 方案分类，解决方案市场案例与鲲鹏文档 MCP 入口。</td>
-          </tr>
-          <tr class="ref-row" id="ref-2">
-            <td class="ref-id">[2]</td>
-            <td><span class="pill blue">一手官网</span></td>
-            <td><b>华为企业业务 · 鲲鹏通用计算平台</b><br>鲲鹏计算产品与硬件/软件伙伴分工定位<a class="ref-url" href="https://e.huawei.com/cn/products/computing/kunpeng" target="_blank" rel="noopener">https://e.huawei.com/cn/products/computing/kunpeng</a></td>
-            <td>TaiShan 服务器、鲲鹏服务器主板、鲲鹏模组货架结构；硬件伙伴基于主板做自有品牌、软件伙伴基于 openEuler 开发的商业边界。</td>
-          </tr>
-          <tr class="ref-row" id="ref-3">
-            <td class="ref-id">[3]</td>
-            <td><span class="pill blue">一手官网</span></td>
-            <td><b>鲲鹏社区 · 鲲鹏 920 处理器官方规格页</b><br>架构、吞吐、片间互联与安全可信指标<a class="ref-url" href="https://www.hikunpeng.com/compute/kunpeng920" target="_blank" rel="noopener">https://www.hikunpeng.com/compute/kunpeng920</a></td>
-            <td>2×32 核 CPU Die + 1 IO Die、多合一 SoC、整型性能提升 2.9 倍、DDR4 8 通道带宽 +60%、PCIe 4.0 +66%、100GE ×4、HCCS 480Gbps、TrustZone 与 SM3/SM4。</td>
-          </tr>
-          <tr class="ref-row" id="ref-4">
-            <td class="ref-id">[4]</td>
-            <td><span class="pill good">华为官方刊文</span></td>
-            <td><b>《华为技术》官方专题（2025）</b><br>鲲鹏与 openEuler 全栈创新与生态份额披露<a class="ref-url" href="https://www.huawei.com/cn/huaweitech/publication/202503/kunpeng-openeuler-full-stack-innovation" target="_blank" rel="noopener">https://www.huawei.com/cn/huaweitech/publication/202503/kunpeng-openeuler-full-stack-innovation</a></td>
-            <td>鲲鹏整机伙伴发货占比 <b>&gt;95%</b>；openEuler 系商业版中国服务器 OS 新增市场份额 <b>50%</b>；openGauss 非云集中式数据库新增市场份额 <b>30.2%</b>。</td>
-          </tr>
-          <tr class="ref-row" id="ref-5">
-            <td class="ref-id">[5]</td>
-            <td><span class="pill good">官方大会披露</span></td>
-            <td><b>科技日报 · 2025 鲲鹏昇腾开发者大会（KADC 2025）</b><br>2025-05-26 生态规模进展报道<a class="ref-url" href="https://www.stdaily.com/web/gdxw/2025-05/26/content_345337.html" target="_blank" rel="noopener">https://www.stdaily.com/web/gdxw/2025-05/26/content_345337.html</a></td>
-            <td>鲲鹏与昇腾合计凝聚开发者 <b>665 万+</b>、合作伙伴 <b>8,800+ 家</b>、累计完成行业解决方案认证 <b>23,900+ 个</b>。</td>
-          </tr>
-          <tr class="ref-row" id="ref-6">
-            <td class="ref-id">[6]</td>
-            <td><span class="pill good">官方大会披露</span></td>
-            <td><b>C114 通信网 · 2026 华为全联接大会（HC 2026）鲲鹏专题</b><br>鲲鹏 950 新品矩阵、伙伴生态与 openEuler 装机量<a class="ref-url" href="https://m.c114.com.cn/w126-1317999.html" target="_blank" rel="noopener">https://m.c114.com.cn/w126-1317999.html</a></td>
-            <td>12+ 鲲鹏整机伙伴联合发布鲲鹏 950 新一代服务器、39+ 伙伴发布轻量级场景化方案；鲲鹏全球开发者 <b>416 万+</b>、伙伴 <b>7,200+ 家</b>、openEuler 累计装机 <b>2,000 万套+</b>。</td>
-          </tr>
-          <tr class="ref-row" id="ref-7">
-            <td class="ref-id">[7]</td>
-            <td><span class="pill good">高管公开讲话</span></td>
-            <td><b>华为心声社区 / 凤凰网科技（2026-12）</b><br>徐直军在华为 2026 全球核心供应伙伴大会致辞与年报回顾<a class="ref-url" href="https://tech.ifeng.com/c/8yn7ORJ2vLR" target="_blank" rel="noopener">https://tech.ifeng.com/c/8yn7ORJ2vLR</a></td>
-            <td>2025 华为全球销售收入 <b>8,809.41 亿元</b>；2026 全年营收规模有望首次突破 <b>1 万亿元</b>；2026 年昇腾 AI 芯片发货量突破 <b>100 万颗</b>。</td>
-          </tr>
-          <tr class="ref-row" id="ref-8">
-            <td class="ref-id">[8]</td>
-            <td><span class="pill warn">运营商集采</span></td>
-            <td><b>C114 通信网 · 中国移动 2026–2027 年 PC 服务器集采结果</b><br>总规模 177 亿元、ARM 架构占比创新高报道<a class="ref-url" href="https://m.c114.com.cn/w118-1314782.html" target="_blank" rel="noopener">https://m.c114.com.cn/w118-1314782.html</a></td>
-            <td>总采购约 <b>6.29 万台 / 177 亿元</b>；其中 ARM 架构 <b>40,896 台（占 65.01%）</b>；华鲲振宇约 <b>22.76 亿元</b>位居第一。</td>
-          </tr>
-          <tr class="ref-row" id="ref-9">
-            <td class="ref-id">[9]</td>
-            <td><span class="pill warn">运营商集采</span></td>
-            <td><b>新浪财经 · 中国电信 2026–2027 年高性能服务器集采结果</b><br>2026-06-25 100% 国产化 4 万台集采拆解<a class="ref-url" href="https://finance.sina.com.cn/tech/discovery/2026-06-25/doc-iniepeir8251680.shtml" target="_blank" rel="noopener">https://finance.sina.com.cn/tech/discovery/2026-06-25/doc-iniepeir8251680.shtml</a></td>
-            <td>总规模 <b>40,000 台 / 近 115 亿元</b>；其中 ARM-A（鲲鹏）<b>28,000 台</b>、合计中标约 <b>81.61 亿元（占 70.7%）</b>；C86 占 12,000 台。</td>
-          </tr>
-          <tr class="ref-row" id="ref-10">
-            <td class="ref-id">[10]</td>
-            <td><span class="pill warn">运营商集采</span></td>
-            <td><b>C114 通信网 · 中国联通 2025 年通用服务器集采公示</b><br>2025-09 标包划分与中标候选人结果<a class="ref-url" href="https://m.c114.com.cn/w119-1297979.html" target="_blank" rel="noopener">https://m.c114.com.cn/w119-1297979.html</a></td>
-            <td>总规模 <b>87,020 台 / 预算 79.6 亿元（不含税）</b>；鲲鹏服务器 <b>48,150 台（预算 42.85 亿元）</b>、海光 30,245 台、Intel 8,625 台，国产金额占比 <b>88.8%</b>。</td>
-          </tr>
-          <tr class="ref-row" id="ref-11">
-            <td class="ref-id">[11]</td>
-            <td><span class="pill warn">运营商集采</span></td>
-            <td><b>C114 通信网（2026-12）· 移动网络云八期 &amp; 电信智算超节点集采</b><br>
-              移动网络云八期：<a class="ref-url" href="https://m.c114.com.cn/w3542-1323156.html" target="_blank" rel="noopener">https://m.c114.com.cn/w3542-1323156.html</a>
-              电信 N 系列超节点：<a class="ref-url" href="https://m.c114.com.cn/w3542-1322406.html" target="_blank" rel="noopener">https://m.c114.com.cn/w3542-1322406.html</a>
-            </td>
-            <td>移动网络云资源池八期 <b>3,033 台 / 超 9 亿元</b>；电信 2026 智算超节点（N系列）<b>5,248 台 / 平均报价约 253 亿元</b>（限价 257.88 亿元），华为生态伙伴全面入围。</td>
-          </tr>
-          <tr class="ref-row" id="ref-12">
-            <td class="ref-id">[12]</td>
-            <td><span class="pill purple">上市公司财报</span></td>
-            <td><b>神州数码（000034.SZ）官方新闻稿 · 2025 年报 / 2026 中报 &amp; 鲲鹏 950 发布</b><br>
-              2026 中报：<a class="ref-url" href="https://www.digitalchina.com/aboutus/news/details1162.html" target="_blank" rel="noopener">https://www.digitalchina.com/aboutus/news/details1162.html</a>
-              950 新品：<a class="ref-url" href="https://en.digitalchina.com/aboutus/news/details1177.html" target="_blank" rel="noopener">https://en.digitalchina.com/aboutus/news/details1177.html</a>
-            </td>
-            <td>神州鲲泰自主品牌算力 2025 全年 <b>74.40 亿元（+62.4%）</b>；2026 H1 单半年达 <b>65.67 亿元（+111.74%）</b>，由液冷与超节点驱动；同步发布基于鲲鹏 950 与昇腾 950 新品。</td>
-          </tr>
-          <tr class="ref-row" id="ref-13">
-            <td class="ref-id">[13]</td>
-            <td><span class="pill purple">财报与行业披露</span></td>
-            <td><b>界面新闻 · 拓维信息（002261.SZ）2026 中报 &amp; 搜狐科技 · 超聚变 2025 业绩</b><br>
-              拓维信息：<a class="ref-url" href="https://www.jiemian.com/article/14898820.html" target="_blank" rel="noopener">https://www.jiemian.com/article/14898820.html</a>
-              超聚变：<a class="ref-url" href="https://m.sohu.com/a/1118051404_120109837" target="_blank" rel="noopener">https://m.sohu.com/a/1118051404_120109837</a>
-            </td>
-            <td>拓维信息 2025 年营收 <b>31.71 亿元（-22.79%）</b>、2026 H1 营收 13.12 亿（智能计算 <b>1.90 亿，-33.08%</b>）；超聚变 2025 整体营收 <b>582.46 亿元</b>。</td>
-          </tr>
-          <tr class="ref-row" id="ref-14">
-            <td class="ref-id">[14]</td>
-            <td><span class="pill blue">一手官网</span></td>
-            <td><b>鲲鹏超节点官网 &amp; 灵衢（UnifiedBus）官方发布</b><br>
-              鲲鹏超节点：<a class="ref-url" href="https://www.hikunpeng.com/cn/compute/superpod" target="_blank" rel="noopener">https://www.hikunpeng.com/cn/compute/superpod</a>
-              灵衢超节点：<a class="ref-url" href="https://www.unifiedbus.com/zh/news/hc-ub-ai-superpod" target="_blank" rel="noopener">https://www.unifiedbus.com/zh/news/hc-ub-ai-superpod</a>
-            </td>
-            <td>TaiShan 950 SuperPoD（全球首个通算超节点）与 Atlas 950/960 SuperPoD 共用灵衢 2.0 协议归一、TB 级带宽、百 ns 时延与全局内存统一编址。</td>
-          </tr>
-          <tr class="ref-row" id="ref-15">
-            <td class="ref-id">[15]</td>
-            <td><span class="pill blue">一手官网</span></td>
-            <td><b>openUBMC 开源社区官网</b><br>服务器底板管理控制器（BMC）开源软件栈<a class="ref-url" href="https://www.openubmc.cn/" target="_blank" rel="noopener">https://www.openubmc.cn/</a></td>
-            <td>开源带外管理软件栈、传感器/液冷管控与安全运维能力，支撑整机伙伴基于鲲鹏天池主板快速打造差异化服务器。</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-  </main>
-
-  <script>
-    (function () {
-      // Theme toggle (light PTO default + dark mode support)
-      var root = document.documentElement;
-      var btn = document.getElementById('themeToggle');
-      var saved = null;
-      try { saved = localStorage.getItem('kunpeng-report-theme'); } catch (e) {}
-      if (saved === 'dark') {
-        root.setAttribute('data-theme', 'dark');
-        btn.textContent = '☀️ 浅色';
-      }
-      btn.addEventListener('click', function () {
-        var isDark = root.getAttribute('data-theme') === 'dark';
-        if (isDark) {
-          root.removeAttribute('data-theme');
-          btn.textContent = '🌙 深色';
-          try { localStorage.setItem('kunpeng-report-theme', 'light'); } catch (e) {}
-        } else {
-          root.setAttribute('data-theme', 'dark');
-          btn.textContent = '☀️ 浅色';
-          try { localStorage.setItem('kunpeng-report-theme', 'dark'); } catch (e) {}
-        }
-      });
-
-      // Active nav link on scroll
-      var links = Array.prototype.slice.call(document.querySelectorAll('.navlinks a'));
-      var sections = links.map(function (a) {
-        return document.querySelector(a.getAttribute('href'));
-      }).filter(Boolean);
-
-      if ('IntersectionObserver' in window && sections.length) {
-        var io = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              var id = '#' + entry.target.id;
-              links.forEach(function (a) {
-                a.classList.toggle('active', a.getAttribute('href') === id);
-              });
-            }
-          });
-        }, { rootMargin: '-25% 0px -65% 0px', threshold: 0 });
-        sections.forEach(function (s) { io.observe(s); });
-      }
-    })();
-  </script>
+</main>
+</div>
+</div>
+<script src="../site/toc.js"></script>
 </body>
 </html>
