@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 680" width="1360" height="680" font-family="Inter, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <filter id="sh2" x="-4%" y="-5%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#101828" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="1360" height="680" rx="16" fill="#f5f6f8"/>
+  <rect x="14" y="14" width="1332" height="652" rx="12" fill="#ffffff" stroke="#e3e5e9" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="42" y="50" font-size="21" font-weight="800" fill="#15171a">2025–2026 鲲鹏商业实盘仪表盘：集采占比、伙伴分化与 TOP 3 爆款</text>
+  <text x="42" y="73" font-size="13" fill="#4a4f57">华为财报不单拆鲲鹏营收，但通过三大运营商公开标单与整机伙伴财报交叉验证，真实体量与冷热分化清晰可见</text>
+
+  <!-- TOP LEFT: 3 CARRIERS SHARE CHART (x=42..680, y=96..412) -->
+  <g transform="translate(42, 96)" filter="url(#sh2)">
+    <rect x="0" y="0" width="638" height="316" rx="12" fill="#fafbfc" stroke="#e3e5e9" stroke-width="1.4"/>
+    <text x="20" y="30" font-size="14.5" font-weight="800" fill="#15171a">A. 三大运营商公开集采：鲲鹏/ARM 统治级份额</text>
+    <text x="618" y="30" text-anchor="end" font-size="11.5" fill="#7a808a">仅核心通算公开大单即超 200 亿元+</text>
+
+    <!-- Bar 1: China Telecom 115B -->
+    <g transform="translate(20, 52)">
+      <text x="0" y="16" font-size="12.5" font-weight="700" fill="#15171a">中国电信 2026–2027 高性能服务器（总 115 亿 / 4 万台）</text>
+      <rect x="0" y="25" width="460" height="24" rx="6" fill="#eef0f3"/>
+      <rect x="0" y="25" width="325" height="24" rx="6" fill="#3574f0"/>
+      <text x="12" y="41" font-size="11.5" font-weight="700" fill="#ffffff">ARM-A 鲲鹏：28,000 台 · 约 81.61 亿元</text>
+      <text x="472" y="42" font-size="14" font-weight="800" fill="#3574f0">占 70.7%</text>
+    </g>
+
+    <!-- Bar 2: China Mobile 177B -->
+    <g transform="translate(20, 118)">
+      <text x="0" y="16" font-size="12.5" font-weight="700" fill="#15171a">中国移动 2026–2027 PC 服务器（总 177 亿 / 6.29 万台）</text>
+      <rect x="0" y="25" width="460" height="24" rx="6" fill="#eef0f3"/>
+      <rect x="0" y="25" width="299" height="24" rx="6" fill="#1f8a4c"/>
+      <text x="12" y="41" font-size="11.5" font-weight="700" fill="#ffffff">ARM 架构：40,896 台（华鲲振宇 22.76 亿居首）</text>
+      <text x="472" y="42" font-size="14" font-weight="800" fill="#1f8a4c">占 65.01%</text>
+    </g>
+
+    <!-- Bar 3: China Unicom 79.6B -->
+    <g transform="translate(20, 184)">
+      <text x="0" y="16" font-size="12.5" font-weight="700" fill="#15171a">中国联通 2025 通用服务器（预算 79.6 亿 / 8.7 万台）</text>
+      <rect x="0" y="25" width="460" height="24" rx="6" fill="#eef0f3"/>
+      <rect x="0" y="25" width="254" height="24" rx="6" fill="#2357c2"/>
+      <text x="12" y="41" font-size="11.5" font-weight="700" fill="#ffffff">鲲鹏：48,150 台 · 预算 42.85 亿元</text>
+      <text x="472" y="42" font-size="13.5" font-weight="800" fill="#2357c2">台数 55.3%</text>
+    </g>
+
+    <!-- Highlight Strip: SuperPoD 253B -->
+    <g transform="translate(20, 250)">
+      <rect x="0" y="0" width="598" height="48" rx="8" fill="#f1ecfc" stroke="#c4b5fd"/>
+      <text x="14" y="20" font-size="12.5" font-weight="800" fill="#5e35b1">2026-12 新增量跃升：中国电信智算超节点（N系列）集采均价约 253 亿元</text>
+      <text x="14" y="38" font-size="11.5" fill="#4a4f57">5,248 台智算机+存储交换，宝德/昆仑/华鲲/百信/长江/软通全部为华为生态核心伙伴</text>
+    </g>
+  </g>
+
+  <!-- TOP RIGHT: PARTNER DIVERGENCE (x=700..1318, y=96..412) -->
+  <g transform="translate(700, 96)" filter="url(#sh2)">
+    <rect x="0" y="0" width="618" height="316" rx="12" fill="#fafbfc" stroke="#e3e5e9" stroke-width="1.4"/>
+    <text x="20" y="30" font-size="14.5" font-weight="800" fill="#15171a">B. 核心整机伙伴财报：头部翻倍 vs 传统交付承压</text>
+
+    <!-- Partner 1: Digital China KunTai (Explosive) -->
+    <g transform="translate(20, 52)">
+      <rect x="0" y="0" width="578" height="72" rx="8" fill="#ffffff" stroke="#8fd4ab" stroke-width="1.5"/>
+      <text x="14" y="23" font-size="13.5" font-weight="800" fill="#146334">神州数码 · 神州鲲泰（高增长标杆）</text>
+      <rect x="444" y="10" width="120" height="22" rx="11" fill="#e6f5ec"/>
+      <text x="504" y="25" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1f8a4c">2026 H1 +111.7%</text>
+      <text x="14" y="45" font-size="12" fill="#4a4f57">2025 全年自主算力 74.40 亿（+62.4%） → 2026 H1 单半年即达 65.67 亿</text>
+      <text x="14" y="62" font-size="11.5" font-weight="600" fill="#1f8a4c">核心引擎：超节点服务器 + 液冷整机柜在金融与运营商规模化落地</text>
+    </g>
+
+    <!-- Partner 2: xFusion & Huakun -->
+    <g transform="translate(20, 134)">
+      <rect x="0" y="0" width="282" height="78" rx="8" fill="#ffffff" stroke="#c8dafc"/>
+      <text x="14" y="23" font-size="13" font-weight="800" fill="#2357c2">华鲲振宇（运营商主力）</text>
+      <text x="14" y="44" font-size="11.8" fill="#4a4f57">移动 177 亿集采拿第一（22.76 亿）</text>
+      <text x="14" y="64" font-size="11.5" fill="#3574f0" font-weight="600">深绑电信 253 亿超节点与液冷大标</text>
+
+      <rect x="296" y="0" width="282" height="78" rx="8" fill="#ffffff" stroke="#c8dafc"/>
+      <text x="310" y="23" font-size="13" font-weight="800" fill="#2357c2">超聚变（国产算力第一总盘）</text>
+      <text x="310" y="44" font-size="11.8" fill="#4a4f57">2025 整体营收 582.46 亿元</text>
+      <text x="310" y="64" font-size="11.5" fill="#4a4f57">覆盖 x86 + 国产算力整机主力梯队</text>
+    </g>
+
+    <!-- Partner 3: Talkweb (Under pressure) -->
+    <g transform="translate(20, 222)">
+      <rect x="0" y="0" width="578" height="76" rx="8" fill="#fdf1e3" stroke="#f2c991"/>
+      <text x="14" y="23" font-size="13.5" font-weight="800" fill="#8f5500">拓维信息 · 兆瀚（结构调整承压）</text>
+      <rect x="444" y="10" width="120" height="22" rx="11" fill="#fdecec"/>
+      <text x="504" y="25" text-anchor="middle" font-size="11.5" font-weight="800" fill="#c7000b">2026 H1 智算 -33%</text>
+      <text x="14" y="45" font-size="12" fill="#4a4f57">2025 总营收 31.71 亿（-22.79%）；2026 H1 营收 13.12 亿，智能计算 1.90 亿</text>
+      <text x="14" y="63" font-size="11.5" font-weight="700" fill="#8f5500">洗牌信号：红利不再普惠，加速向具备液冷/超节点/大标交付能力的头部集中</text>
+    </g>
+  </g>
+
+  <!-- BOTTOM PANEL: TOP 3 BEST SELLERS MATRIX (x=42..1318, y=434..646) -->
+  <g transform="translate(42, 434)">
+    <rect x="0" y="0" width="1276" height="212" rx="12" fill="#fafbfc" stroke="#e3e5e9" stroke-width="1.4"/>
+    <text x="20" y="29" font-size="14.5" font-weight="800" fill="#15171a">C. 什么卖得最好？2026 鲲鹏 TOP 3 爆款形态与客单价阶梯</text>
+
+    <!-- Card 1: Cash Cow -->
+    <g transform="translate(20, 44)" filter="url(#sh2)">
+      <rect x="0" y="0" width="398" height="150" rx="10" fill="#ffffff" stroke="#8fd4ab" stroke-width="1.6"/>
+      <rect x="14" y="12" width="136" height="22" rx="11" fill="#e6f5ec"/>
+      <text x="82" y="27" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1f8a4c">NO.1 走量之王 · 现金牛</text>
+      <text x="14" y="56" font-size="15" font-weight="800" fill="#15171a">伙伴 2U / 4U 通用与存储服务器</text>
+      <text x="14" y="80" font-size="12" fill="#4a4f57">• 形态：基于天池主板的自主品牌标机</text>
+      <text x="14" y="100" font-size="12" fill="#4a4f57">• 场景：运营商核心网/资源池、政务云、电力</text>
+      <text x="14" y="124" font-size="12" font-weight="700" fill="#146334">为什么卖得好：920 高性价比 + 伙伴多标段铺量</text>
+    </g>
+
+    <!-- Card 2: Growth King -->
+    <g transform="translate(439, 44)" filter="url(#sh2)">
+      <rect x="0" y="0" width="398" height="150" rx="10" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.6"/>
+      <rect x="14" y="12" width="154" height="22" rx="11" fill="#f1ecfc"/>
+      <text x="91" y="27" text-anchor="middle" font-size="11.5" font-weight="800" fill="#7a4fd6">NO.2 增速与客单价之王</text>
+      <text x="14" y="56" font-size="15" font-weight="800" fill="#15171a">液冷整机柜 &amp; 950 超节点</text>
+      <text x="14" y="80" font-size="12" fill="#4a4f57">• 形态：TaiShan 950 / Atlas 950 / 液冷机柜</text>
+      <text x="14" y="100" font-size="12" fill="#4a4f57">• 场景：智算中心、大行核心交易、大模型集群</text>
+      <text x="14" y="124" font-size="12" font-weight="700" fill="#5e35b1">为什么卖得好：单单从数万跃升至千万至百亿级</text>
+    </g>
+
+    <!-- Card 3: High Stickiness -->
+    <g transform="translate(858, 44)" filter="url(#sh2)">
+      <rect x="0" y="0" width="398" height="150" rx="10" fill="#ffffff" stroke="#99bbf7" stroke-width="1.6"/>
+      <rect x="14" y="12" width="136" height="22" rx="11" fill="#edf3ff"/>
+      <text x="82" y="27" text-anchor="middle" font-size="11.5" font-weight="800" fill="#3574f0">NO.3 高粘性大单</text>
+      <text x="14" y="56" font-size="15" font-weight="800" fill="#15171a">金融核心库一体机 &amp; HPC 集群</text>
+      <text x="14" y="80" font-size="12" fill="#4a4f57">• 形态：openGauss + BoostKit + 多瑙软硬一体</text>
+      <text x="14" y="100" font-size="12" fill="#4a4f57">• 场景：银行核心去 Oracle、气象/制药/仿真</text>
+      <text x="14" y="124" font-size="12" font-weight="700" fill="#2357c2">为什么卖得好：不拼单机底价，上线极难回迁复购强</text>
+    </g>
+  </g>
+</svg>

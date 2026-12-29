@@ -35,7 +35,7 @@ window.KUNPENG_CATALOG = {
           view: 'doc',
           date: '2026-12-28',
           title: '鲲鹏商业逻辑全景拆解',
-          desc: '基于鲲鹏社区、华为企业官网、2025–2026 三大运营商集采与伙伴财报，拆解鲲鹏的收费货架与销量爆款、openUBMC / DevKit / BoostKit 等工具链如何帮硬件变现，以及与昇腾智算在 Host CPU、灵衢（UB）超节点、Agent / RAG / KV Cache 的四层深度融合。',
+          desc: '以 8 张高清矢量图解 + 2 张官网实拍为核心，拆解鲲鹏收费货架与 920→950 跃迁、三大运营商集采与伙伴实盘、四类伙伴利益相关者地图、五层工具链商业价值屋、B2D2B 开发者漏斗，以及与昇腾智算的通智融合架构。',
           href: 'kunpeng-business-logic/index.html',
           thumb: { type: 'image', src: 'site/thumbs/kunpeng-business-logic.jpg' },
           links: [
