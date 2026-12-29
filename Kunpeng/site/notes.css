@@ -1,130 +1,225 @@
-/* 鲲鹏领域分析报告内页样式 —— 100% 对齐 DevEco/analysis/ai-hci-research/notes.css 与 ai-kernel 内页视觉规范 */
+/* 鲲鹏商业分析内页样式 —— Apple 极简克制美学（单色灰阶 + Apple System Blue 唯一强调色）
+   结构延续 DevEco 分析内页（1360px 版心 + 左侧 sticky 阅读导航 + 右侧连续阅读流），视觉大幅收敛色相。 */
 :root{
   color-scheme:light;
-  --bg:#f5f6f8; --paper:#ffffff; --ink:#15171a; --ink2:#4a4f57; --ink3:#7a808a; --line:#e3e5e9; --line2:#eef0f3;
-  --accent:#3574f0; --accent-bg:#edf3ff;
-  --ok:#1f8a4c; --ok-bg:#e6f5ec; --warn:#b76e00; --warn-bg:#fdf1e3; --bad:#c7000b; --bad-bg:#fdecec; --mute-bg:#eef0f3;
-  --pur:#7a4fd6; --pur-bg:#f1ecfc;
-  --shadow:0 1px 2px rgba(16,24,40,.06),0 4px 16px rgba(16,24,40,.06);
+  --bg:#f5f5f7;
+  --paper:#ffffff;
+  --ink:#1d1d1f;
+  --ink2:#424245;
+  --ink3:#6e6e73;
+  --ink4:#86868b;
+  --line:#e5e5ea;
+  --line2:#f2f2f7;
+  --accent:#0071e3;
+  --accent-bg:#f0f7ff;
+  --accent-line:#cce2fa;
+  --subtle-bg:#f5f5f7;
+  --dark-surface:#1d1d1f;
+  /* 语义色全部极度克制，仅用于极少数微弱提示 */
+  --ok:#1d1d1f; --ok-bg:#f2f2f7;
+  --warn:#424245; --warn-bg:#f5f5f7;
+  --bad:#86868b; --bad-bg:#f5f5f7;
+  --pur:#0071e3; --pur-bg:#f0f7ff;
+  --mute-bg:#f2f2f7;
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.035);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
-a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:14px/1.75 -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.wrap{max-width:1360px;margin:0 auto;padding:40px 32px 80px}
-.report-header{padding-bottom:24px;border-bottom:1px solid var(--line)}
-.crumb{font-size:12.5px;color:var(--ink3);margin-bottom:6px}
-.eyebrow{font-size:12px;letter-spacing:.08em;color:var(--ink3)}
-h1{font-size:30px;line-height:1.3;margin:6px 0 12px;font-weight:700}
-.lede{color:var(--ink2);max-width:86ch;margin:0}
-.status{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
+
+.wrap{max-width:1360px;margin:0 auto;padding:44px 36px 88px}
+.report-header{padding-bottom:28px;border-bottom:1px solid var(--line)}
+.crumb{font-size:12.5px;color:var(--ink3);margin-bottom:8px}
+.crumb a{color:var(--ink3)}
+.crumb a:hover{color:var(--accent)}
+.eyebrow{font-size:11.5px;font-weight:600;letter-spacing:.09em;color:var(--ink4);text-transform:uppercase}
+h1{font-size:32px;line-height:1.25;margin:8px 0 14px;font-weight:700;letter-spacing:-.022em;color:var(--ink)}
+.lede{color:var(--ink2);max-width:82ch;margin:0;font-size:15px;line-height:1.72}
+.status{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0}
 .md-bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:12.5px}
-.md-bar a{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:4px 10px;color:var(--ink2)}
+.md-bar a{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:4px 12px;
+  color:var(--ink2);
+  transition:border-color .15s,color .15s;
+}
 .md-bar a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
 
-.report-layout{display:grid;grid-template-columns:208px minmax(0,1fr);gap:32px;align-items:start;margin-top:32px}
+.report-layout{display:grid;grid-template-columns:208px minmax(0,1fr);gap:40px;align-items:start;margin-top:36px}
 .report-body{min-width:0;max-width:1000px}
-.report-body>section{margin-bottom:40px}
+.report-body>section{margin-bottom:44px}
 .report-body>section:first-child h2{margin-top:0}
 
 .sidebar{position:sticky;top:24px;max-height:calc(100dvh - 48px);overflow-y:auto;scrollbar-width:thin}
-.sd-title{font-size:12px;font-weight:600;letter-spacing:.07em;color:var(--ink3);padding:0 12px;margin-bottom:10px}
-.sd-group{font-size:12px;font-weight:600;color:var(--ink3);padding:12px 12px 4px}
+.sd-title{font-size:11.5px;font-weight:600;letter-spacing:.08em;color:var(--ink4);padding:0 12px;margin-bottom:10px}
+.sd-group{font-size:11.5px;font-weight:600;color:var(--ink4);padding:14px 12px 4px}
 .sd-group:first-child{padding-top:0}
-.sidebar-note{font-size:12px;color:var(--ink3);padding:0 12px;margin-top:18px;line-height:1.95}
+.sidebar-note{font-size:12px;color:var(--ink3);padding:14px 12px 0;margin-top:18px;border-top:1px solid var(--line);line-height:2}
 nav.toc{display:flex;flex-direction:column;gap:2px}
-nav.toc a{display:flex;align-items:center;gap:10px;min-height:34px;font-size:13px;line-height:1.45;border-radius:999px;padding:6px 12px;color:var(--ink2)}
-nav.toc a:hover{background:var(--line2);color:var(--ink);text-decoration:none}
-nav.toc a[aria-current="location"]{background:var(--ink);color:var(--paper);font-weight:600}
-.toc-num{font-size:11px;font-variant-numeric:tabular-nums;opacity:.65;min-width:18px}
+nav.toc a{
+  display:flex;align-items:center;gap:10px;min-height:34px;font-size:13px;line-height:1.45;
+  border-radius:999px;padding:6px 12px;color:var(--ink2);transition:background .15s,color .15s;
+}
+nav.toc a:hover{background:rgba(0,0,0,.045);color:var(--ink);text-decoration:none}
+nav.toc a[aria-current="location"]{background:var(--dark-surface);color:var(--paper);font-weight:600}
+.toc-num{font-size:11px;font-variant-numeric:tabular-nums;opacity:.6;min-width:18px}
 
-/* 大篇章分区横条（与 DevEco ai-kernel 相同） */
-.zone{background:var(--line2);border-radius:12px;padding:14px 20px;margin:48px 0 22px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+/* 篇章分隔条 —— 极简苹果风：细线 + 轻灰标题区 */
+.zone{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:14px 20px;
+  margin:52px 0 24px;
+  display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;
+}
 .zone:first-child{margin-top:0}
-.zone b{font-size:17px;color:var(--ink)}
-.zone span{font-size:13px;color:var(--ink2)}
+.zone b{font-size:16.5px;font-weight:650;letter-spacing:-.01em;color:var(--ink)}
+.zone span{font-size:13px;color:var(--ink3)}
 .zone+section h2{margin-top:0}
 
-h2{font-size:21px;margin:44px 0 12px;scroll-margin-top:18px;line-height:1.35}
+h2{font-size:22px;font-weight:650;letter-spacing:-.015em;margin:44px 0 12px;scroll-margin-top:18px;line-height:1.35;color:var(--ink)}
 h2 small{font-size:13px;font-weight:400;color:var(--ink3);margin-left:8px}
-h3{font-size:15.5px;margin:24px 0 10px;line-height:1.4}
-p{margin:8px 0}
-ul,ol{margin:6px 0 10px;padding-left:20px} li{margin:5px 0}
+h3{font-size:15.5px;font-weight:650;margin:26px 0 10px;line-height:1.4;color:var(--ink)}
+p{margin:8px 0;color:var(--ink2)}
+ul,ol{margin:6px 0 10px;padding-left:20px;color:var(--ink2)} li{margin:5px 0}
 b{font-weight:600;color:var(--ink)}
-code{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;background:var(--line2);padding:1px 5px;border-radius:4px}
-.note{font-size:12.5px;color:var(--ink3);margin-top:8px}
+code{font-family:"SF Mono","JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:12px;background:var(--line2);color:var(--ink);padding:2px 6px;border-radius:5px}
+.note{font-size:12.5px;color:var(--ink3);margin-top:6px}
 
-/* 卡片、指标卡、公式、表格、分层卡、误解卡 */
-.conclusion{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 20px;box-shadow:var(--shadow);font-size:15px;line-height:1.8}
-.conclusion .k{font-size:12px;color:var(--ink3);display:block;margin-bottom:4px;font-weight:600}
+/* 结论卡、指标卡、内容卡 */
+.conclusion{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:18px 22px;
+  box-shadow:var(--shadow);
+  font-size:15px;
+  line-height:1.8;
+  color:var(--ink2);
+}
+.conclusion .k{font-size:11.5px;color:var(--ink4);letter-spacing:.05em;display:block;margin-bottom:4px;font-weight:600;text-transform:uppercase}
 
 .nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}
-.nums>div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}
-.nums b{font-size:22px;display:block;line-height:1.25;color:var(--accent);margin-bottom:4px}
-.nums span{font-size:12px;color:var(--ink2);line-height:1.55;display:block}
-.nums .k{font-size:11.5px;color:var(--ink3);margin-bottom:4px}
+.nums>div{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:16px 18px;
+  box-shadow:var(--shadow);
+}
+.nums b{font-size:24px;font-weight:700;letter-spacing:-.02em;display:block;line-height:1.2;color:var(--ink);margin-bottom:6px}
+.nums span{font-size:12px;color:var(--ink3);line-height:1.55;display:block}
+.nums .k{font-size:11.5px;color:var(--ink4);margin-bottom:6px;font-weight:500}
 
-.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow)}
-.card h4{margin:0 0 6px;font-size:15px;line-height:1.4}
-.card .k{font-size:12px;color:var(--ink3);margin-bottom:4px}
+.card{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:18px 20px;
+  box-shadow:var(--shadow);
+}
+.card h4{margin:0 0 6px;font-size:15px;font-weight:650;line-height:1.4;color:var(--ink)}
+.card .k{font-size:11.5px;color:var(--ink4);margin-bottom:4px;font-weight:600}
 .card p{margin:4px 0;font-size:13.5px;color:var(--ink2)}
 .card ul{margin:6px 0 2px;font-size:13.5px;color:var(--ink2)}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 
-.layer{display:grid;grid-template-columns:138px 1fr;gap:16px;padding:16px 18px;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);margin:12px 0}
-.layer .tag{font-size:12px;color:var(--ink3)}
-.layer .tag b{display:block;font-size:16px;line-height:1.35;color:var(--ink);margin-top:2px}
-.layer h4{margin:0 0 4px;font-size:15px}
-.layer dl{display:grid;grid-template-columns:126px 1fr;gap:6px 12px;margin:8px 0 0;font-size:13.5px}
-.layer dt{color:var(--ink);font-weight:600} .layer dd{margin:0;color:var(--ink2)}
-
-.tw{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:auto;box-shadow:var(--shadow);margin:12px 0}
+/* 表格：极简苹果灰白表头 */
+.tw{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:16px;
+  overflow:auto;
+  box-shadow:var(--shadow);
+  margin:14px 0;
+}
 table{border-collapse:collapse;width:100%;font-size:13px;min-width:680px}
-th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line2);line-height:1.6}
-thead th{font-size:12px;color:var(--ink3);background:var(--line2);font-weight:600}
+th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--line2);line-height:1.62;color:var(--ink2)}
+thead th{font-size:12px;color:var(--ink3);background:#fafafa;font-weight:600;border-bottom:1px solid var(--line)}
 tr:last-child td,tr:last-child th{border-bottom:none}
 
-.pill{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:0 9px;line-height:20px;white-space:nowrap;margin:1px 2px 1px 0}
-.p-blue{background:var(--accent-bg);color:var(--accent)} .p-green{background:var(--ok-bg);color:var(--ok)} .p-pur{background:var(--pur-bg);color:var(--pur)} .p-mute{background:var(--mute-bg);color:var(--ink3)} .p-warn{background:var(--warn-bg);color:var(--warn)} .p-bad{background:var(--bad-bg);color:var(--bad)}
+/* 胶囊与证据标签 —— 收敛为中性灰 + 单一 Apple 蓝，拒绝五颜六色 */
+.pill{
+  display:inline-block;font-size:11.5px;font-weight:600;border-radius:999px;
+  padding:1px 10px;line-height:20px;white-space:nowrap;margin:1px 2px 1px 0;
+  background:var(--subtle-bg);color:var(--ink2);border:1px solid var(--line);
+}
+.p-blue,.p-pur{background:var(--accent-bg);color:var(--accent);border-color:var(--accent-line)}
+.p-green,.p-warn,.p-mute,.p-bad{background:var(--subtle-bg);color:var(--ink2);border-color:var(--line)}
 
-.ev{display:inline-block;font-size:11px;font-weight:600;border-radius:4px;padding:0 5px;line-height:17px;margin-left:4px;vertical-align:1px;white-space:nowrap}
-.ev.o{background:var(--ok-bg);color:var(--ok)}
-.ev.t{background:var(--accent-bg);color:var(--accent)}
-.ev.m{background:var(--pur-bg);color:var(--pur)}
-.ev.s{background:var(--warn-bg);color:var(--warn)}
-.ev.i{background:var(--mute-bg);color:var(--ink3)}
+.ev{
+  display:inline-block;font-size:11px;font-weight:600;border-radius:5px;
+  padding:0 6px;line-height:18px;margin-left:5px;vertical-align:1px;white-space:nowrap;
+  background:var(--subtle-bg);color:var(--ink3);border:1px solid var(--line);
+}
+.ev.o{background:var(--accent-bg);color:var(--accent);border-color:var(--accent-line)}
+.ev.t,.ev.m,.ev.s,.ev.i{background:var(--subtle-bg);color:var(--ink3);border-color:var(--line)}
 
-.myth{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper);margin:14px 0;box-shadow:var(--shadow)}
-.myth div{padding:14px 16px;font-size:13.5px}
+/* 误解对照卡 —— 灰阶 vs 浅蓝强调 */
+.myth{
+  display:grid;grid-template-columns:1fr 1fr;gap:0;
+  border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  background:var(--paper);margin:14px 0;box-shadow:var(--shadow);
+}
+.myth div{padding:16px 18px;font-size:13.5px;color:var(--ink2);line-height:1.68}
 .myth div+div{border-left:1px solid var(--line)}
-.myth .x{background:var(--bad-bg)} .myth .x b{color:var(--bad)}
-.myth .y b{color:var(--ok)}
+.myth .x{background:#fafafa}
+.myth .x b{color:var(--ink3)}
+.myth .y{background:var(--paper)}
+.myth .y b{color:var(--accent)}
 
-.formula{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:12px 0;font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.8;color:var(--ink);white-space:pre;overflow:auto;box-shadow:var(--shadow)}
+/* 图表容器 —— Apple 纯白大圆角画框 */
+.fig{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:18px;
+  box-shadow:var(--shadow);
+  margin:16px 0;
+}
+.fig img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line2);object-fit:contain}
+.fig figcaption{font-size:12.5px;color:var(--ink3);margin-top:12px;line-height:1.6}
 
-.fig{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow);margin:14px 0}
-.fig img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line2);object-fit:contain}
-.fig figcaption{font-size:12.5px;color:var(--ink3);margin-top:10px;line-height:1.6}
-
-.callout-warn{background:var(--warn-bg);border:1px solid #f2d3a8;border-radius:12px;padding:13px 16px;margin:14px 0;font-size:13.5px;color:var(--ink2);line-height:1.7}
-.callout-warn b{color:var(--warn)}
-
-.bar-row{display:grid;grid-template-columns:170px 1fr 78px;gap:10px;align-items:center;margin:10px 0;font-size:13px}
-.bar-track{height:8px;border-radius:99px;background:var(--line2);overflow:hidden}
-.bar-fill{height:100%;border-radius:99px;background:var(--accent)}
-.bar-fill.ok{background:var(--ok)}
-.bar-fill.pur{background:var(--pur)}
-.bar-fill.warn{background:var(--warn)}
+.callout-warn{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-left:3px solid var(--ink);
+  border-radius:12px;
+  padding:13px 16px;
+  margin:14px 0;
+  font-size:13.5px;
+  color:var(--ink2);
+  line-height:1.7;
+}
+.callout-warn b{color:var(--ink)}
 
 /* 行内引用上标与台账跳转高亮 */
 sup.ref-sup{line-height:0;font-size:72%;vertical-align:super;margin-left:2px}
-a.cite{display:inline-block;padding:0 4px;border-radius:4px;font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;font-weight:700;color:var(--accent);background:var(--accent-bg);line-height:1.45;text-decoration:none}
+a.cite{
+  display:inline-block;padding:0 4px;border-radius:4px;
+  font-family:"SF Mono","JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  font-size:10.5px;font-weight:600;color:var(--accent);background:var(--accent-bg);
+  line-height:1.45;text-decoration:none;
+}
 a.cite:hover{background:var(--accent);color:#fff;text-decoration:none}
 tr.ref-row:target{background:var(--accent-bg)}
-.ref-id{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-weight:700;color:var(--accent);white-space:nowrap}
-.ref-url{display:block;margin-top:3px;font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;word-break:break-all}
+.ref-id{font-family:"SF Mono","JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-weight:700;color:var(--accent);white-space:nowrap}
+.ref-url{display:block;margin-top:3px;font-family:"SF Mono","JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;color:var(--ink3);word-break:break-all}
+.ref-url:hover{color:var(--accent)}
 
 @media (max-width:1000px){
   .report-layout{grid-template-columns:minmax(0,1fr);gap:20px}
@@ -135,12 +230,10 @@ tr.ref-row:target{background:var(--accent-bg)}
 }
 @media (max-width:760px){
   .wrap{padding:24px 16px 60px}
-  .grid3,.grid2,.myth,.layer{grid-template-columns:1fr}
-  .layer dl{grid-template-columns:1fr}
+  .grid3,.grid2,.myth{grid-template-columns:1fr}
   .myth div+div{border-left:0;border-top:1px solid var(--line)}
   .nums{grid-template-columns:1fr}
-  .bar-row{grid-template-columns:1fr;gap:4px}
-  h1{font-size:24px}
+  h1{font-size:25px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{body{background:#fff}.sidebar{display:none}.report-layout{display:block}.card,.tw,.fig{box-shadow:none;break-inside:avoid}}

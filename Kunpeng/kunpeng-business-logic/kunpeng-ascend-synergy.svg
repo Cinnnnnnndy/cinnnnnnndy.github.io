@@ -1,173 +1,165 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 760" width="1440" height="760" font-family="Inter, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 760" width="1440" height="760" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
   <defs>
-    <marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0071e3"/>
     </marker>
-    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#86868b"/>
     </marker>
     <filter id="sh" x="-4%" y="-4%" width="108%" height="108%">
-      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.06"/>
+      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#000000" flood-opacity="0.045"/>
     </filter>
   </defs>
 
-  <rect x="0" y="0" width="1440" height="760" rx="16" fill="#f8fafc"/>
-  <rect x="16" y="16" width="1408" height="728" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="0" y="0" width="1440" height="760" rx="20" fill="#f5f5f7"/>
+  <rect x="16" y="16" width="1408" height="728" rx="16" fill="#ffffff" stroke="#e5e5ea" stroke-width="1"/>
 
-  <!-- Title -->
-  <text x="48" y="58" font-size="23" font-weight="800" fill="#0f172a">鲲鹏 × 昇腾：通智融合的 4 大技术与商业交汇层（2026 超节点范式）</text>
-  <text x="48" y="84" font-size="14" fill="#64748b">智算不是“只有 NPU”：大模型推理、Agentic AI 与科学计算正在把鲲鹏 CPU 从“配角”重新拉回系统架构中枢</text>
+  <!-- Header -->
+  <text x="48" y="58" font-size="23" font-weight="700" letter-spacing="-0.3" fill="#1d1d1f">鲲鹏 × 昇腾：通智融合的 4 大技术与商业交汇层（2026 超节点范式）</text>
+  <text x="48" y="84" font-size="13.5" fill="#6e6e73">智算不是“只有 NPU”：大模型推理、Agentic AI 与科学计算正在把鲲鹏 CPU 从“配角”重新拉回系统架构中枢</text>
 
-  <!-- LAYER 1: AI Workloads Split -->
+  <!-- LAYER 1: Workloads -->
   <g transform="translate(48, 108)" filter="url(#sh)">
-    <rect x="0" y="0" width="1344" height="148" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-    <rect x="0" y="0" width="168" height="148" rx="10" fill="#1e293b"/>
-    <rect x="154" y="0" width="14" height="148" fill="#1e293b"/>
-    <text x="20" y="62" font-size="15" font-weight="800" fill="#ffffff">交汇层 1</text>
-    <text x="20" y="86" font-size="14" font-weight="700" fill="#93c5fd">智算业务负载分工</text>
-    <text x="20" y="108" font-size="12" fill="#cbd5e1">谁算什么 · 互补不互斥</text>
+    <rect x="0" y="0" width="1344" height="148" rx="14" fill="#f5f5f7" stroke="#e5e5ea"/>
+    <text x="20" y="56" font-size="11.5" font-weight="650" letter-spacing="0.8" fill="#86868b">LAYER 01</text>
+    <text x="20" y="80" font-size="15" font-weight="700" fill="#1d1d1f">智算负载分工</text>
+    <text x="20" y="102" font-size="12" fill="#6e6e73">谁算什么 · 互补协作</text>
 
-    <g transform="translate(184, 16)">
-      <rect x="0" y="0" width="274" height="116" rx="8" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.5"/>
-      <text x="14" y="24" font-size="14" font-weight="800" fill="#5b21b6">AI Agent（智能体编排）</text>
-      <text x="14" y="46" font-size="12.5" fill="#1d4ed8" font-weight="650">鲲鹏：代码沙箱/API调用/任务编排/DB</text>
-      <text x="14" y="67" font-size="12.5" fill="#7c3aed" font-weight="650">昇腾：多轮规划推理与大模型生成</text>
-      <text x="14" y="96" font-size="12" fill="#64748b">→ Agent 越复杂，CPU 标量并发占比越高</text>
+    <g transform="translate(176, 16)">
+      <rect x="0" y="0" width="276" height="116" rx="10" fill="#ffffff" stroke="#e5e5ea"/>
+      <text x="14" y="25" font-size="14" font-weight="700" fill="#1d1d1f">AI Agent（智能体编排）</text>
+      <text x="14" y="47" font-size="12" fill="#1d1d1f"><tspan font-weight="650">鲲鹏：</tspan>代码沙箱 / API / 任务编排 / DB</text>
+      <text x="14" y="68" font-size="12" fill="#0071e3"><tspan font-weight="650">昇腾：</tspan>多轮规划推理与大模型生成</text>
+      <text x="14" y="97" font-size="11.5" fill="#6e6e73">→ Agent 越复杂，CPU 标量并发占比越高</text>
     </g>
 
-    <g transform="translate(472, 16)">
-      <rect x="0" y="0" width="274" height="116" rx="8" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.5"/>
-      <text x="14" y="24" font-size="14" font-weight="800" fill="#5b21b6">长上下文 KV Cache 池化</text>
-      <text x="14" y="46" font-size="12.5" fill="#1d4ed8" font-weight="650">鲲鹏：超大 DDR 内存池承接历史 KV</text>
-      <text x="14" y="67" font-size="12.5" fill="#7c3aed" font-weight="650">昇腾：有限高带宽 HBM 聚焦热计算</text>
-      <text x="14" y="96" font-size="12" fill="#64748b">→ 灵衢内存语义把鲲鹏 DDR 变 NPU 第二内存</text>
+    <g transform="translate(466, 16)">
+      <rect x="0" y="0" width="276" height="116" rx="10" fill="#ffffff" stroke="#e5e5ea"/>
+      <text x="14" y="25" font-size="14" font-weight="700" fill="#1d1d1f">长上下文 KV Cache 池化</text>
+      <text x="14" y="47" font-size="12" fill="#1d1d1f"><tspan font-weight="650">鲲鹏：</tspan>超大 DDR 内存池承接历史 KV</text>
+      <text x="14" y="68" font-size="12" fill="#0071e3"><tspan font-weight="650">昇腾：</tspan>有限高带宽 HBM 聚焦热计算</text>
+      <text x="14" y="97" font-size="11.5" fill="#6e6e73">→ 灵衢把鲲鹏 DDR 变 NPU 第二内存</text>
     </g>
 
-    <g transform="translate(760, 16)">
-      <rect x="0" y="0" width="274" height="116" rx="8" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.5"/>
-      <text x="14" y="24" font-size="14" font-weight="800" fill="#5b21b6">企业级 RAG 知识检索</text>
-      <text x="14" y="46" font-size="12.5" fill="#1d4ed8" font-weight="650">鲲鹏：文档解析/亿级向量检索/重排</text>
-      <text x="14" y="67" font-size="12.5" fill="#7c3aed" font-weight="650">昇腾：Embedding 向量化与 LLM 回答</text>
-      <text x="14" y="96" font-size="12" fill="#64748b">→ BoostKit SVE2 向量压缩加速显著降时延</text>
+    <g transform="translate(756, 16)">
+      <rect x="0" y="0" width="276" height="116" rx="10" fill="#ffffff" stroke="#e5e5ea"/>
+      <text x="14" y="25" font-size="14" font-weight="700" fill="#1d1d1f">企业级 RAG 知识检索</text>
+      <text x="14" y="47" font-size="12" fill="#1d1d1f"><tspan font-weight="650">鲲鹏：</tspan>文档解析 / 亿级向量检索 / 重排</text>
+      <text x="14" y="68" font-size="12" fill="#0071e3"><tspan font-weight="650">昇腾：</tspan>Embedding 向量化与 LLM 回答</text>
+      <text x="14" y="97" font-size="11.5" fill="#6e6e73">→ BoostKit SVE2 加速显著压低时延</text>
     </g>
 
-    <g transform="translate(1048, 16)">
-      <rect x="0" y="0" width="280" height="116" rx="8" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.5"/>
-      <text x="14" y="24" font-size="14" font-weight="800" fill="#5b21b6">HPC + AI（AI4Science）</text>
-      <text x="14" y="46" font-size="12.5" fill="#1d4ed8" font-weight="650">鲲鹏：传统气象/流体/分子动力学求解</text>
-      <text x="14" y="67" font-size="12.5" fill="#7c3aed" font-weight="650">昇腾：AI 代理模型推理与加速收敛</text>
-      <text x="14" y="96" font-size="12" fill="#64748b">→ 科研与制造业高价值混合集群大单</text>
+    <g transform="translate(1046, 16)">
+      <rect x="0" y="0" width="282" height="116" rx="10" fill="#ffffff" stroke="#e5e5ea"/>
+      <text x="14" y="25" font-size="14" font-weight="700" fill="#1d1d1f">HPC + AI（AI4Science）</text>
+      <text x="14" y="47" font-size="12" fill="#1d1d1f"><tspan font-weight="650">鲲鹏：</tspan>气象 / 流体 / 分子动力学求解</text>
+      <text x="14" y="68" font-size="12" fill="#0071e3"><tspan font-weight="650">昇腾：</tspan>AI 代理模型推理与加速收敛</text>
+      <text x="14" y="97" font-size="11.5" fill="#6e6e73">→ 科研与制造业高价值混合集群大单</text>
     </g>
   </g>
 
-  <!-- LAYER 2: Unified Software & Ops -->
+  <!-- LAYER 2: Unified Software -->
   <g transform="translate(48, 276)" filter="url(#sh)">
-    <rect x="0" y="0" width="1344" height="118" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
-    <rect x="0" y="0" width="168" height="118" rx="10" fill="#2563eb"/>
-    <rect x="154" y="0" width="14" height="118" fill="#2563eb"/>
-    <text x="20" y="46" font-size="15" font-weight="800" fill="#ffffff">交汇层 2</text>
-    <text x="20" y="70" font-size="14" font-weight="700" fill="#dbeafe">共享软件与运维栈</text>
-    <text x="20" y="92" font-size="12" fill="#bfdbfe">一次适配 · 双栈通吃</text>
+    <rect x="0" y="0" width="1344" height="118" rx="14" fill="#f5f5f7" stroke="#e5e5ea"/>
+    <text x="20" y="44" font-size="11.5" font-weight="650" letter-spacing="0.8" fill="#86868b">LAYER 02</text>
+    <text x="20" y="68" font-size="15" font-weight="700" fill="#1d1d1f">共享软件与运维</text>
+    <text x="20" y="90" font-size="12" fill="#6e6e73">一次适配 · 双栈通吃</text>
 
-    <g transform="translate(184, 16)">
-      <rect x="0" y="0" width="274" height="86" rx="8" fill="#ffffff" stroke="#bfdbfe"/>
-      <text x="14" y="25" font-size="14" font-weight="800" fill="#1e3a8a">openEuler 统一操作系统</text>
-      <text x="14" y="48" font-size="12.5" fill="#475569">内核原生纳管多样性算力（CPU+NPU）</text>
-      <text x="14" y="68" font-size="12" font-weight="600" fill="#2563eb">支持超节点内存池化与异构资源调度</text>
+    <g transform="translate(176, 16)">
+      <rect x="0" y="0" width="276" height="86" rx="10" fill="#ffffff" stroke="#e5e5ea"/>
+      <text x="14" y="25" font-size="13.5" font-weight="700" fill="#1d1d1f">openEuler 统一操作系统</text>
+      <text x="14" y="47" font-size="12" fill="#6e6e73">内核原生纳管多样性算力（CPU+NPU）</text>
+      <text x="14" y="68" font-size="11.8" font-weight="600" fill="#0071e3">支持超节点内存池化与异构调度</text>
     </g>
 
-    <g transform="translate(472, 16)">
-      <rect x="0" y="0" width="274" height="86" rx="8" fill="#ffffff" stroke="#bfdbfe"/>
-      <text x="14" y="25" font-size="14" font-weight="800" fill="#1e3a8a">BoostKit AI × CANN / MindIE</text>
-      <text x="14" y="48" font-size="12.5" fill="#475569">前后处理/检索/KV Cache 在 BoostKit，</text>
-      <text x="14" y="68" font-size="12" font-weight="600" fill="#2563eb">张量算子与推理引擎在 CANN，端到端调优</text>
+    <g transform="translate(466, 16)">
+      <rect x="0" y="0" width="276" height="86" rx="10" fill="#ffffff" stroke="#e5e5ea"/>
+      <text x="14" y="25" font-size="13.5" font-weight="700" fill="#1d1d1f">BoostKit AI × CANN / MindIE</text>
+      <text x="14" y="47" font-size="12" fill="#6e6e73">前后处理/检索/KV 在 BoostKit，</text>
+      <text x="14" y="68" font-size="11.8" font-weight="600" fill="#0071e3">张量算子与推理引擎在 CANN 协同</text>
     </g>
 
-    <g transform="translate(760, 16)">
-      <rect x="0" y="0" width="274" height="86" rx="8" fill="#ffffff" stroke="#bfdbfe"/>
-      <text x="14" y="25" font-size="14" font-weight="800" fill="#1e3a8a">多瑙套件 DonauKit 混合调度</text>
-      <text x="14" y="48" font-size="12.5" fill="#475569">统一编排传统 HPC 作业与 AI 训练/推理任务</text>
-      <text x="14" y="68" font-size="12" font-weight="600" fill="#2563eb">避免通算与智算集群割裂导致的算力空转</text>
+    <g transform="translate(756, 16)">
+      <rect x="0" y="0" width="276" height="86" rx="10" fill="#ffffff" stroke="#e5e5ea"/>
+      <text x="14" y="25" font-size="13.5" font-weight="700" fill="#1d1d1f">多瑙套件 DonauKit 混合调度</text>
+      <text x="14" y="47" font-size="12" fill="#6e6e73">统一编排 HPC 作业与 AI 训推任务</text>
+      <text x="14" y="68" font-size="11.8" font-weight="600" fill="#0071e3">消除通算与智算割裂导致的算力空转</text>
     </g>
 
-    <g transform="translate(1048, 16)">
-      <rect x="0" y="0" width="280" height="86" rx="8" fill="#ffffff" stroke="#bfdbfe"/>
-      <text x="14" y="25" font-size="14" font-weight="800" fill="#1e3a8a">openUBMC 统一带外管理</text>
-      <text x="14" y="48" font-size="12.5" fill="#475569">一套开源 BMC 同时纳管鲲鹏通算与昇腾智算</text>
-      <text x="14" y="68" font-size="12" font-weight="600" fill="#2563eb">涵盖高密液冷监控、故障预测与固件升级</text>
+    <g transform="translate(1046, 16)">
+      <rect x="0" y="0" width="282" height="86" rx="10" fill="#ffffff" stroke="#e5e5ea"/>
+      <text x="14" y="25" font-size="13.5" font-weight="700" fill="#1d1d1f">openUBMC 统一带外管理</text>
+      <text x="14" y="47" font-size="12" fill="#6e6e73">一套开源 BMC 纳管鲲鹏通算与昇腾智算</text>
+      <text x="14" y="68" font-size="11.8" font-weight="600" fill="#0071e3">涵盖高密液冷监控、故障预测与固件</text>
     </g>
   </g>
 
-  <!-- LAYER 3: UnifiedBus Highway -->
+  <!-- LAYER 3: UnifiedBus Highway (Single Apple Blue Hero Bar) -->
   <g transform="translate(48, 414)" filter="url(#sh)">
-    <rect x="0" y="0" width="1344" height="92" rx="10" fill="#ede9fe" stroke="#8b5cf6" stroke-width="2.2"/>
-    <rect x="0" y="0" width="168" height="92" rx="10" fill="#7c3aed"/>
-    <rect x="154" y="0" width="14" height="92" fill="#7c3aed"/>
-    <text x="20" y="38" font-size="15" font-weight="800" fill="#ffffff">交汇层 3 核心</text>
-    <text x="20" y="62" font-size="14" font-weight="700" fill="#ede9fe">灵衢 UnifiedBus</text>
+    <rect x="0" y="0" width="1344" height="92" rx="14" fill="#0071e3"/>
+    <text x="22" y="38" font-size="11.5" font-weight="650" letter-spacing="0.8" fill="#dceafb">LAYER 03 · 核心枢纽</text>
+    <text x="22" y="62" font-size="15.5" font-weight="700" fill="#ffffff">灵衢 UnifiedBus</text>
 
-    <text x="190" y="34" font-size="16" font-weight="800" fill="#4c1d95">灵衢 2.0 高速互联总线 —— 打通鲲鹏通算与昇腾智算的“任督二脉”</text>
-    <g transform="translate(190, 48)">
-      <rect x="0" y="0" width="266" height="30" rx="6" fill="#ffffff" stroke="#c4b5fd"/>
-      <text x="133" y="20" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5b21b6">协议归一：取代 10+ 传统互联协议</text>
+    <text x="184" y="34" font-size="15.5" font-weight="700" fill="#ffffff">灵衢 2.0 高速互联总线 —— 打通鲲鹏通算与昇腾智算的“任督二脉”</text>
+    <g transform="translate(184, 48)">
+      <rect x="0" y="0" width="268" height="30" rx="8" fill="rgba(255,255,255,0.16)"/>
+      <text x="134" y="20" text-anchor="middle" font-size="12" font-weight="650" fill="#ffffff">协议归一：取代 10+ 传统互联协议</text>
 
-      <rect x="280" y="0" width="266" height="30" rx="6" fill="#ffffff" stroke="#c4b5fd"/>
-      <text x="413" y="20" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5b21b6">内存语义：全局统一编址 &amp; 直接读写</text>
+      <rect x="282" y="0" width="268" height="30" rx="8" fill="rgba(255,255,255,0.16)"/>
+      <text x="416" y="20" text-anchor="middle" font-size="12" font-weight="650" fill="#ffffff">内存语义：全局统一编址 &amp; 直接读写</text>
 
-      <rect x="560" y="0" width="276" height="30" rx="6" fill="#ffffff" stroke="#c4b5fd"/>
-      <text x="698" y="20" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5b21b6">极致指标：TB 级带宽 · 百 ns 级低时延</text>
+      <rect x="564" y="0" width="276" height="30" rx="8" fill="rgba(255,255,255,0.16)"/>
+      <text x="702" y="20" text-anchor="middle" font-size="12" font-weight="650" fill="#ffffff">极致指标：TB 级带宽 · 百 ns 级低时延</text>
 
-      <rect x="850" y="0" width="280" height="30" rx="6" fill="#ffffff" stroke="#c4b5fd"/>
-      <text x="990" y="20" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5b21b6">形态扩展：柜内零电缆 → 跨柜光电集群</text>
+      <rect x="854" y="0" width="286" height="30" rx="8" fill="rgba(255,255,255,0.16)"/>
+      <text x="997" y="20" text-anchor="middle" font-size="12" font-weight="650" fill="#ffffff">形态扩展：柜内零电缆 → 跨柜光电集群</text>
     </g>
   </g>
 
   <!-- LAYER 4: Physical Hardware Dual Engines -->
   <g transform="translate(48, 528)" filter="url(#sh)">
-    <rect x="0" y="0" width="1344" height="196" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-    <rect x="0" y="0" width="168" height="196" rx="10" fill="#0f766e"/>
-    <rect x="154" y="0" width="14" height="196" fill="#0f766e"/>
-    <text x="20" y="80" font-size="15" font-weight="800" fill="#ffffff">交汇层 4</text>
-    <text x="20" y="104" font-size="14" font-weight="700" fill="#ccfbf1">物理硬件双底座</text>
-    <text x="20" y="126" font-size="12" fill="#99f6e4">机内伴生 + 柜间池化</text>
+    <rect x="0" y="0" width="1344" height="196" rx="14" fill="#f5f5f7" stroke="#e5e5ea"/>
+    <text x="20" y="78" font-size="11.5" font-weight="650" letter-spacing="0.8" fill="#86868b">LAYER 04</text>
+    <text x="20" y="102" font-size="15" font-weight="700" fill="#1d1d1f">物理硬件双底座</text>
+    <text x="20" y="124" font-size="12" fill="#6e6e73">机内伴生 + 柜间池化</text>
 
-    <!-- Left: Kunpeng Hardware -->
-    <g transform="translate(184, 16)">
-      <rect x="0" y="0" width="546" height="164" rx="10" fill="#ecfdf5" stroke="#34d399" stroke-width="1.8"/>
-      <text x="18" y="30" font-size="16" font-weight="800" fill="#065f46">鲲鹏通算底座（Host CPU + 通算超节点）</text>
-      <text x="18" y="54" font-size="13" fill="#064e3b">• 芯片演进：鲲鹏 920（多合一 SoC）→ 鲲鹏 950（96/192核 · 首发灵衢 UB）</text>
-      <text x="18" y="76" font-size="13" fill="#064e3b">• 整机形态：TaiShan 950 SuperPoD 通算超节点 + 伙伴 2U/4U 服务器</text>
-      <text x="18" y="98" font-size="13" fill="#064e3b">• 智算角色①（机内）：标配进每台昇腾服务器，做控制面/数据预处理/I/O</text>
-      <text x="18" y="120" font-size="13" fill="#064e3b">• 智算角色②（柜间）：提供超大 DDR 内存池与 CCA 机密计算安全域</text>
-      <rect x="18" y="132" width="510" height="22" rx="4" fill="#d1fae5"/>
-      <text x="28" y="147" font-size="12" font-weight="700" fill="#047857">商业拉动：昇腾每卖出一台智算机/超节点，均按比例带出鲲鹏 CPU 与主板</text>
+    <!-- Left: Kunpeng Hardware (Charcoal) -->
+    <g transform="translate(176, 16)">
+      <rect x="0" y="0" width="548" height="164" rx="12" fill="#1d1d1f"/>
+      <text x="18" y="30" font-size="15.5" font-weight="700" fill="#ffffff">鲲鹏通算底座（Host CPU + 通算超节点）</text>
+      <text x="18" y="54" font-size="12.5" fill="#d2d2d7">• 芯片演进：鲲鹏 920（多合一 SoC）→ 鲲鹏 950（96/192核 · 首发灵衢 UB）</text>
+      <text x="18" y="76" font-size="12.5" fill="#d2d2d7">• 整机形态：TaiShan 950 SuperPoD 通算超节点 + 伙伴 2U/4U 服务器</text>
+      <text x="18" y="98" font-size="12.5" fill="#d2d2d7">• 智算角色①（机内）：标配进每台昇腾服务器，做控制面/数据预处理/I/O</text>
+      <text x="18" y="120" font-size="12.5" fill="#d2d2d7">• 智算角色②（柜间）：提供超大 DDR 内存池与 CCA 机密计算安全域</text>
+      <rect x="18" y="132" width="512" height="22" rx="6" fill="#2c2c2e"/>
+      <text x="28" y="147" font-size="11.8" font-weight="600" fill="#64b5ff">商业拉动：昇腾每卖出一台智算机/超节点，均按比例带出鲲鹏 CPU 与主板</text>
     </g>
 
     <!-- Middle Bridge Badge -->
-    <g transform="translate(742, 62)">
-      <rect x="0" y="0" width="44" height="72" rx="8" fill="#7c3aed"/>
-      <text x="22" y="30" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">UB</text>
-      <text x="22" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="#ede9fe">互连</text>
+    <g transform="translate(736, 62)">
+      <rect x="0" y="0" width="46" height="72" rx="10" fill="#0071e3"/>
+      <text x="23" y="31" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">UB</text>
+      <text x="23" y="50" text-anchor="middle" font-size="11" font-weight="600" fill="#dceafb">互连</text>
     </g>
 
-    <!-- Right: Ascend Hardware -->
-    <g transform="translate(798, 16)">
-      <rect x="0" y="0" width="530" height="164" rx="10" fill="#f5f3ff" stroke="#a78bfa" stroke-width="1.8"/>
-      <text x="18" y="30" font-size="16" font-weight="800" fill="#4c1d95">昇腾智算底座（NPU + 智算超节点集群）</text>
-      <text x="18" y="54" font-size="13" fill="#3b0764">• 芯片演进：昇腾 910B/C → 950PR（Prefill）/ 950DT（Decode/训练）→ 960</text>
-      <text x="18" y="76" font-size="13" fill="#3b0764">• 整机形态：Atlas 800/900、Atlas 950/960 SuperPoD（千卡级超节点）</text>
-      <text x="18" y="98" font-size="13" fill="#3b0764">• 核心能力：FP8/MXFP4 低精度张量算力 + 自研 HBM + NPO 近封装光学</text>
-      <text x="18" y="120" font-size="13" fill="#3b0764">• 典型落地：2026 昇腾发货破百万卡；华为云灵衢昇腾 950 集群商用</text>
-      <rect x="18" y="132" width="494" height="22" rx="4" fill="#ede9fe"/>
-      <text x="28" y="147" font-size="12" font-weight="700" fill="#6d28d9">商业拉动：电信 253 亿超节点大单、神州鲲泰液冷超节点 H1 营收翻倍</text>
+    <!-- Right: Ascend Hardware (White + Blue Border) -->
+    <g transform="translate(794, 16)">
+      <rect x="0" y="0" width="534" height="164" rx="12" fill="#ffffff" stroke="#cce2fa" stroke-width="1.5"/>
+      <text x="18" y="30" font-size="15.5" font-weight="700" fill="#1d1d1f">昇腾智算底座（NPU + 智算超节点集群）</text>
+      <text x="18" y="54" font-size="12.5" fill="#424245">• 芯片演进：昇腾 910B/C → 950PR（Prefill）/ 950DT（Decode/训练）→ 960</text>
+      <text x="18" y="76" font-size="12.5" fill="#424245">• 整机形态：Atlas 800/900、Atlas 950/960 SuperPoD（千卡级超节点）</text>
+      <text x="18" y="98" font-size="12.5" fill="#424245">• 核心能力：FP8/MXFP4 低精度张量算力 + 自研 HBM + NPO 近封装光学</text>
+      <text x="18" y="120" font-size="12.5" fill="#424245">• 典型落地：2026 昇腾发货破 100 万颗；华为云灵衢昇腾 950 集群商用</text>
+      <rect x="18" y="132" width="498" height="22" rx="6" fill="#f0f7ff"/>
+      <text x="28" y="147" font-size="11.8" font-weight="650" fill="#0071e3">商业拉动：电信 253 亿超节点大单、神州鲲泰液冷超节点 H1 营收翻倍</text>
     </g>
   </g>
 
-  <!-- Vertical Connectors between layers -->
-  <path d="M 450 256 L 450 274" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-b)"/>
-  <path d="M 960 256 L 960 274" fill="none" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#arr-p)"/>
-  <path d="M 450 394 L 450 412" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-b)"/>
-  <path d="M 960 394 L 960 412" fill="none" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#arr-p)"/>
-  <path d="M 450 506 L 450 526" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-b)"/>
-  <path d="M 960 506 L 960 526" fill="none" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#arr-p)"/>
+  <!-- Vertical Connectors -->
+  <path d="M 450 256 L 450 274" fill="none" stroke="#86868b" stroke-width="1.8" marker-end="url(#arr-g)"/>
+  <path d="M 960 256 L 960 274" fill="none" stroke="#0071e3" stroke-width="1.8" marker-end="url(#arr-b)"/>
+  <path d="M 450 394 L 450 412" fill="none" stroke="#86868b" stroke-width="1.8" marker-end="url(#arr-g)"/>
+  <path d="M 960 394 L 960 412" fill="none" stroke="#0071e3" stroke-width="1.8" marker-end="url(#arr-b)"/>
+  <path d="M 450 506 L 450 526" fill="none" stroke="#86868b" stroke-width="1.8" marker-end="url(#arr-g)"/>
+  <path d="M 960 506 L 960 526" fill="none" stroke="#0071e3" stroke-width="1.8" marker-end="url(#arr-b)"/>
 </svg>

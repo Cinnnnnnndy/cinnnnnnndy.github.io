@@ -1,194 +1,169 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 700" width="1360" height="700" font-family="Inter, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 700" width="1360" height="700" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
   <defs>
-    <linearGradient id="roofGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#059669"/>
-      <stop offset="100%" stop-color="#047857"/>
-    </linearGradient>
-    <linearGradient id="beamGrad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#2563eb"/>
-      <stop offset="100%" stop-color="#7c3aed"/>
-    </linearGradient>
     <filter id="cardSh" x="-4%" y="-6%" width="108%" height="114%">
-      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.07"/>
+      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#000000" flood-opacity="0.045"/>
     </filter>
-    <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    <marker id="arrD" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d1d1f"/>
     </marker>
-    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0071e3"/>
     </marker>
   </defs>
 
-  <!-- Outer Canvas -->
-  <rect x="0" y="0" width="1360" height="700" rx="16" fill="#f8fafc"/>
-  <rect x="14" y="14" width="1332" height="672" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="0" y="0" width="1360" height="700" rx="20" fill="#f5f5f7"/>
+  <rect x="14" y="14" width="1332" height="672" rx="16" fill="#ffffff" stroke="#e5e5ea" stroke-width="1"/>
 
-  <!-- Title -->
-  <text x="44" y="52" font-size="22" font-weight="800" fill="#0f172a">鲲鹏“商业价值屋”：五层免费/开源工具如何一步步撑起硬件营收</text>
-  <text x="44" y="76" font-size="13.5" fill="#64748b">左看「房子结构（技术与工具层）」 · 右看「商业映射（解决什么卖货死结 → 转化为什么硬件订单）」</text>
+  <!-- Header -->
+  <text x="44" y="52" font-size="22" font-weight="700" letter-spacing="-0.3" fill="#1d1d1f">鲲鹏“商业价值屋”：五层免费/开源工具如何一步步撑起硬件营收</text>
+  <text x="44" y="76" font-size="13" fill="#6e6e73">左看「房子结构（技术与工具层）」 · 右看「商业映射（解决什么卖货死结 → 转化为什么硬件订单）」</text>
 
-  <!-- Left Rail Label -->
+  <!-- Left Rail -->
   <g transform="translate(36, 108)">
-    <rect x="0" y="0" width="130" height="548" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-dasharray="4,4"/>
-    <text x="65" y="42" text-anchor="middle" font-size="13" font-weight="800" fill="#059669">屋顶 · 变现结果</text>
-    <text x="65" y="62" text-anchor="middle" font-size="11.5" fill="#64748b">最终收钱目标</text>
+    <rect x="0" y="0" width="130" height="548" rx="12" fill="#f5f5f7" stroke="#e5e5ea"/>
+    <text x="65" y="44" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d1d1f">屋顶 · 变现结果</text>
+    <text x="65" y="63" text-anchor="middle" font-size="11" fill="#86868b">最终收钱目标</text>
 
-    <line x1="18" y1="108" x2="112" y2="108" stroke="#cbd5e1"/>
-    <text x="65" y="142" text-anchor="middle" font-size="13" font-weight="800" fill="#4f46e5">屋梁 · 赢单加速</text>
-    <text x="65" y="162" text-anchor="middle" font-size="11.5" fill="#64748b">PoC 跑分与大单</text>
+    <line x1="20" y1="108" x2="110" y2="108" stroke="#e5e5ea"/>
+    <text x="65" y="142" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0071e3">屋梁 · 赢单加速</text>
+    <text x="65" y="161" text-anchor="middle" font-size="11" fill="#86868b">PoC 跑分与大单</text>
 
-    <line x1="18" y1="194" x2="112" y2="194" stroke="#cbd5e1"/>
-    <text x="65" y="294" text-anchor="middle" font-size="13" font-weight="800" fill="#2563eb">三根承重柱</text>
-    <text x="65" y="314" text-anchor="middle" font-size="11.5" fill="#64748b">造机 · 迁移 · 获客</text>
+    <line x1="20" y1="194" x2="110" y2="194" stroke="#e5e5ea"/>
+    <text x="65" y="294" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d1d1f">三根承重柱</text>
+    <text x="65" y="313" text-anchor="middle" font-size="11" fill="#86868b">造机 · 迁移 · 获客</text>
 
-    <line x1="18" y1="406" x2="112" y2="406" stroke="#cbd5e1"/>
-    <text x="65" y="446" text-anchor="middle" font-size="13" font-weight="800" fill="#0369a1">地基 · 底座锁定</text>
-    <text x="65" y="466" text-anchor="middle" font-size="11.5" fill="#64748b">OS 与数据库根</text>
+    <line x1="20" y1="406" x2="110" y2="406" stroke="#e5e5ea"/>
+    <text x="65" y="446" text-anchor="middle" font-size="12.5" font-weight="700" fill="#424245">地基 · 底座锁定</text>
+    <text x="65" y="465" text-anchor="middle" font-size="11" fill="#86868b">OS 与数据库根</text>
 
-    <line x1="18" y1="490" x2="112" y2="490" stroke="#cbd5e1"/>
-    <text x="65" y="518" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">基岩 · 收费硬件</text>
-    <text x="65" y="536" text-anchor="middle" font-size="11.5" fill="#64748b">真正卖钱的铲子</text>
+    <line x1="20" y1="490" x2="110" y2="490" stroke="#e5e5ea"/>
+    <text x="65" y="518" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d1d1f">基岩 · 收费硬件</text>
+    <text x="65" y="536" text-anchor="middle" font-size="11" fill="#86868b">真正卖钱的铲子</text>
   </g>
 
-  <!-- HOUSE STRUCTURE (CENTER: x=186 to x=946, width=760) -->
-  <!-- 1. ROOF (Architectural Gable Roof with full-width fascia for crisp text) -->
+  <!-- 1. ROOF (Dark Charcoal Architectural Gable) -->
   <g filter="url(#cardSh)">
-    <polygon points="566,96 186,144 186,204 946,204 946,144" fill="url(#roofGrad)"/>
-    <line x1="186" y1="144" x2="946" y2="144" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
-    <text x="566" y="131" text-anchor="middle" font-size="12" font-weight="750" letter-spacing="2" fill="#a7f3d0">COMMERCIAL MONETIZATION ROOF</text>
-    <text x="566" y="168" text-anchor="middle" font-size="19" font-weight="800" fill="#ffffff">商业屋顶：鲲鹏硬件规模放量 &amp; 超节点溢价</text>
-    <text x="566" y="191" text-anchor="middle" font-size="13" font-weight="600" fill="#d1fae5">运营商 ARM 份额 65%–70%+  ·  伙伴整机发货 &gt;95%  ·  950 超节点与昇腾智算伴生</text>
+    <polygon points="566,96 186,144 186,204 946,204 946,144" fill="#1d1d1f"/>
+    <line x1="186" y1="144" x2="946" y2="144" stroke="#3a3a3c" stroke-width="1"/>
+    <text x="566" y="131" text-anchor="middle" font-size="11" font-weight="650" letter-spacing="2" fill="#86868b">COMMERCIAL MONETIZATION ROOF</text>
+    <text x="566" y="168" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">商业屋顶：鲲鹏硬件规模放量 &amp; 超节点溢价</text>
+    <text x="566" y="191" text-anchor="middle" font-size="12.5" fill="#a1a1a6">运营商 ARM 份额 65%–70%+  ·  伙伴整机发货 &gt;95%  ·  950 超节点与昇腾智算伴生</text>
   </g>
 
-  <!-- 2. BEAM (BoostKit + DonauKit) -->
+  <!-- 2. BEAM (Apple Blue Accent) -->
   <g transform="translate(206, 214)" filter="url(#cardSh)">
-    <rect x="0" y="0" width="720" height="76" rx="10" fill="url(#beamGrad)"/>
-    <!-- Left half: BoostKit -->
-    <rect x="10" y="10" width="430" height="56" rx="7" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.28)"/>
-    <text x="26" y="33" font-size="15" font-weight="800" fill="#ffffff">应用使能套件 BoostKit（免费加速）</text>
-    <text x="26" y="54" font-size="12.5" fill="#e0e7ff">十大场景全栈优化 · KAE 硬加速 · SVE2 向量 · AI RAG / KV Cache</text>
+    <rect x="0" y="0" width="720" height="76" rx="12" fill="#0071e3"/>
+    <rect x="10" y="10" width="430" height="56" rx="8" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.24)"/>
+    <text x="26" y="33" font-size="14.5" font-weight="700" fill="#ffffff">应用使能套件 BoostKit（免费加速）</text>
+    <text x="26" y="53" font-size="12" fill="#dceafb">十大场景全栈优化 · KAE 硬加速 · SVE2 向量 · AI RAG / KV Cache</text>
 
-    <!-- Right half: DonauKit -->
-    <rect x="452" y="10" width="258" height="56" rx="7" fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.34)"/>
-    <text x="466" y="33" font-size="14.5" font-weight="800" fill="#ffffff">多瑙套件 DonauKit（商业许可）</text>
-    <text x="466" y="54" font-size="12" fill="#f3e8ff">HPC + AI 调度器 · 直接收费+带集群</text>
+    <rect x="452" y="10" width="258" height="56" rx="8" fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.28)"/>
+    <text x="466" y="33" font-size="14" font-weight="700" fill="#ffffff">多瑙套件 DonauKit（商业许可）</text>
+    <text x="466" y="53" font-size="11.8" fill="#dceafb">HPC + AI 调度器 · 收费并带集群</text>
   </g>
 
-  <!-- 3. THREE PILLARS (y=304 to y=496, height=192) -->
-  <!-- Pillar 1: openUBMC + 主板开放 -->
+  <!-- 3. THREE PILLARS (Crisp White Apple Cards) -->
+  <!-- Pillar 1 -->
   <g transform="translate(206, 304)" filter="url(#cardSh)">
-    <rect x="0" y="0" width="228" height="192" rx="10" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.8"/>
-    <rect x="0" y="0" width="228" height="42" rx="10" fill="#2563eb"/>
-    <rect x="0" y="28" width="228" height="14" fill="#2563eb"/>
-    <text x="114" y="27" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">左柱 · 硬件使能</text>
-
-    <text x="16" y="68" font-size="14.5" font-weight="800" fill="#1e3a8a">openUBMC + 主板开放</text>
-    <text x="16" y="92" font-size="12.5" fill="#475569">• 开源 BMC 带外管理软件</text>
-    <text x="16" y="113" font-size="12.5" fill="#475569">• 基础板 + 扩展板解耦规范</text>
-    <text x="16" y="134" font-size="12.5" fill="#475569">• 液冷/传感器差异化定制</text>
-    <rect x="14" y="150" width="200" height="28" rx="6" fill="#dbeafe"/>
-    <text x="114" y="169" text-anchor="middle" font-size="12" font-weight="750" fill="#1d4ed8">作用：帮 12+ 伙伴快速造机</text>
+    <rect x="0" y="0" width="228" height="192" rx="12" fill="#ffffff" stroke="#d2d2d7" stroke-width="1.2"/>
+    <text x="16" y="26" font-size="11" font-weight="650" letter-spacing="0.6" fill="#0071e3">左柱 · 硬件使能</text>
+    <text x="16" y="48" font-size="15" font-weight="700" fill="#1d1d1f">openUBMC + 主板开放</text>
+    <line x1="16" y1="60" x2="212" y2="60" stroke="#f2f2f7"/>
+    <text x="16" y="82" font-size="12" fill="#424245">• 开源 BMC 带外管理软件</text>
+    <text x="16" y="103" font-size="12" fill="#424245">• 基础板 + 扩展板解耦规范</text>
+    <text x="16" y="124" font-size="12" fill="#424245">• 液冷/传感器差异化定制</text>
+    <rect x="14" y="148" width="200" height="30" rx="8" fill="#f5f5f7"/>
+    <text x="114" y="167" text-anchor="middle" font-size="11.8" font-weight="650" fill="#1d1d1f">帮 12+ 伙伴快速造机</text>
   </g>
 
-  <!-- Pillar 2: DevKit -->
+  <!-- Pillar 2 -->
   <g transform="translate(452, 304)" filter="url(#cardSh)">
-    <rect x="0" y="0" width="228" height="192" rx="10" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.8"/>
-    <rect x="0" y="0" width="228" height="42" rx="10" fill="#2563eb"/>
-    <rect x="0" y="28" width="228" height="14" fill="#2563eb"/>
-    <text x="114" y="27" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">中柱 · 研发迁移</text>
-
-    <text x="16" y="68" font-size="14.5" font-weight="800" fill="#1e3a8a">鲲鹏开发套件 DevKit</text>
-    <text x="16" y="92" font-size="12.5" fill="#475569">• 源码扫描与亲和检查</text>
-    <text x="16" y="113" font-size="12.5" fill="#475569">• 毕昇编译与性能调优</text>
-    <text x="16" y="134" font-size="12.5" fill="#475569">• 一码多芯 / 同辕开发流水线</text>
-    <rect x="14" y="150" width="200" height="28" rx="6" fill="#dbeafe"/>
-    <text x="114" y="169" text-anchor="middle" font-size="12" font-weight="750" fill="#1d4ed8">作用：3–6 个月迁移缩至数周</text>
+    <rect x="0" y="0" width="228" height="192" rx="12" fill="#ffffff" stroke="#d2d2d7" stroke-width="1.2"/>
+    <text x="16" y="26" font-size="11" font-weight="650" letter-spacing="0.6" fill="#0071e3">中柱 · 研发迁移</text>
+    <text x="16" y="48" font-size="15" font-weight="700" fill="#1d1d1f">鲲鹏开发套件 DevKit</text>
+    <line x1="16" y1="60" x2="212" y2="60" stroke="#f2f2f7"/>
+    <text x="16" y="82" font-size="12" fill="#424245">• 源码扫描与亲和检查</text>
+    <text x="16" y="103" font-size="12" fill="#424245">• 毕昇编译与性能调优</text>
+    <text x="16" y="124" font-size="12" fill="#424245">• 一码多芯 / 同辕开发流水线</text>
+    <rect x="14" y="148" width="200" height="30" rx="8" fill="#f5f5f7"/>
+    <text x="114" y="167" text-anchor="middle" font-size="11.8" font-weight="650" fill="#1d1d1f">3–6 个月迁移缩至数周</text>
   </g>
 
-  <!-- Pillar 3: 社区 & 解决方案市场 & MCP -->
+  <!-- Pillar 3 -->
   <g transform="translate(698, 304)" filter="url(#cardSh)">
-    <rect x="0" y="0" width="228" height="192" rx="10" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.8"/>
-    <rect x="0" y="0" width="228" height="42" rx="10" fill="#2563eb"/>
-    <rect x="0" y="28" width="228" height="14" fill="#2563eb"/>
-    <text x="114" y="27" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">右柱 · 社区与商机</text>
-
-    <text x="16" y="68" font-size="14.5" font-weight="800" fill="#1e3a8a">开发者平台 + 方案市场</text>
-    <text x="16" y="92" font-size="12.5" fill="#475569">• 416 万+ 开发者 / HiDevLab</text>
-    <text x="16" y="113" font-size="12.5" fill="#475569">• 23,900+ 行业认证方案</text>
-    <text x="16" y="134" font-size="12.5" fill="#475569">• 鲲鹏文档 MCP（抢 AI 入口）</text>
-    <rect x="14" y="150" width="200" height="28" rx="6" fill="#dbeafe"/>
-    <text x="114" y="169" text-anchor="middle" font-size="12" font-weight="750" fill="#1d4ed8">作用：让 ISV 带着甲方买整机</text>
+    <rect x="0" y="0" width="228" height="192" rx="12" fill="#ffffff" stroke="#d2d2d7" stroke-width="1.2"/>
+    <text x="16" y="26" font-size="11" font-weight="650" letter-spacing="0.6" fill="#0071e3">右柱 · 社区与商机</text>
+    <text x="16" y="48" font-size="15" font-weight="700" fill="#1d1d1f">开发者平台 + 方案市场</text>
+    <line x1="16" y1="60" x2="212" y2="60" stroke="#f2f2f7"/>
+    <text x="16" y="82" font-size="12" fill="#424245">• 416 万+ 开发者 / HiDevLab</text>
+    <text x="16" y="103" font-size="12" fill="#424245">• 23,900+ 行业认证方案</text>
+    <text x="16" y="124" font-size="12" fill="#424245">• 鲲鹏文档 MCP（抢 AI 入口）</text>
+    <rect x="14" y="148" width="200" height="30" rx="8" fill="#f5f5f7"/>
+    <text x="114" y="167" text-anchor="middle" font-size="11.8" font-weight="650" fill="#1d1d1f">让 ISV 带着甲方买整机</text>
   </g>
 
-  <!-- 4. FOUNDATION (openEuler + openGauss) -->
+  <!-- 4. FOUNDATION -->
   <g transform="translate(192, 508)" filter="url(#cardSh)">
-    <rect x="0" y="0" width="748" height="72" rx="10" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.8"/>
-    <text x="20" y="28" font-size="15" font-weight="800" fill="#0c4a6e">软件地基（开源根社区 · 锁定行业标准）：openEuler + openGauss</text>
-    <text x="20" y="53" font-size="13" fill="#0369a1">openEuler 累计装机 2,000 万+（新增 OS 占 50%）  |  openGauss 非云集中式库新增占 30.2%  |  OSV / DBV 伙伴卖商业版</text>
+    <rect x="0" y="0" width="748" height="72" rx="12" fill="#f5f5f7" stroke="#d2d2d7" stroke-width="1.2"/>
+    <text x="20" y="28" font-size="14.5" font-weight="700" fill="#1d1d1f">软件地基（开源根社区 · 锁定行业标准）：openEuler + openGauss</text>
+    <text x="20" y="52" font-size="12.5" fill="#6e6e73">openEuler 累计装机 2,000 万+（新增 OS 占 50%）  ·  openGauss 非云集中式库新增占 30.2%  ·  OSV / DBV 卖商业版</text>
   </g>
 
-  <!-- 5. BEDROCK (Hardware that actually collects money) -->
+  <!-- 5. BEDROCK -->
   <g transform="translate(182, 592)" filter="url(#cardSh)">
-    <rect x="0" y="0" width="768" height="64" rx="10" fill="#0f172a"/>
-    <text x="24" y="27" font-size="15" font-weight="800" fill="#34d399">硬件基岩（华为真正收钱的底座）：鲲鹏 920 / 950 CPU  ·  天池主板/模组  ·  BMC 模组  ·  灵衢 UB 超节点</text>
-    <text x="24" y="50" font-size="12.5" fill="#cbd5e1">上面所有免费开源投入，最终全部沉淀并回流到底层芯片、板卡、超节点及昇腾伴生 CPU 的规模出货与毛利</text>
+    <rect x="0" y="0" width="768" height="64" rx="12" fill="#1d1d1f"/>
+    <text x="24" y="27" font-size="14.5" font-weight="700" fill="#ffffff">硬件基岩（华为真正收钱的底座）：鲲鹏 920 / 950 CPU  ·  天池主板/模组  ·  BMC 模组  ·  灵衢 UB 超节点</text>
+    <text x="24" y="49" font-size="12" fill="#a1a1a6">上面所有免费开源投入，最终全部沉淀并回流到底层芯片、板卡、超节点及昇腾伴生 CPU 的规模出货与毛利</text>
   </g>
 
-  <!-- RIGHT PANEL: Commercial Logic Mapping (x=984 to x=1326, width=342) -->
+  <!-- RIGHT PANEL: COMMERCIAL MAPPING -->
   <g transform="translate(984, 108)">
-    <rect x="0" y="0" width="342" height="548" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-    <rect x="0" y="0" width="342" height="38" rx="12" fill="#1e293b"/>
-    <rect x="0" y="26" width="342" height="12" fill="#1e293b"/>
-    <text x="171" y="25" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">商业变现映射（逐层打通成交关）</text>
+    <rect x="0" y="0" width="342" height="548" rx="14" fill="#f5f5f7" stroke="#e5e5ea"/>
+    <text x="171" y="29" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1d1d1f">商业变现映射（逐层打通成交关）</text>
 
-    <!-- Map 1 -> Roof -->
-    <g transform="translate(14, 50)">
-      <rect x="0" y="0" width="314" height="50" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
-      <text x="12" y="21" font-size="13" font-weight="800" fill="#065f46">财务收口：卖硬件而不是卖软件</text>
-      <text x="12" y="40" font-size="12" fill="#047857">软件杠杆把成交率 × 客单价放大 5–10 倍</text>
+    <g transform="translate(14, 46)">
+      <rect x="0" y="0" width="314" height="54" rx="10" fill="#ffffff" stroke="#d2d2d7"/>
+      <text x="14" y="23" font-size="12.8" font-weight="700" fill="#1d1d1f">财务收口：卖硬件而不是卖软件</text>
+      <text x="14" y="42" font-size="11.8" fill="#6e6e73">软件杠杆把成交率 × 客单价放大 5–10 倍</text>
     </g>
 
-    <!-- Map 2 -> Beam -->
-    <g transform="translate(14, 114)">
-      <rect x="0" y="0" width="314" height="72" rx="8" fill="#f5f3ff" stroke="#c4b5fd"/>
-      <text x="12" y="22" font-size="13" font-weight="800" fill="#5b21b6">关口 4：解决「跑分输给 x86」</text>
-      <text x="12" y="42" font-size="12" fill="#475569">BoostKit 在 PoC 压测拉平/反超 x86 赢技术分；</text>
-      <text x="12" y="60" font-size="12" fill="#6d28d9" font-weight="650">DonauKit 收费并绑定百/千节点高毛利大单</text>
+    <g transform="translate(14, 112)">
+      <rect x="0" y="0" width="314" height="74" rx="10" fill="#f0f7ff" stroke="#cce2fa"/>
+      <text x="14" y="23" font-size="12.8" font-weight="700" fill="#0071e3">关口 4：解决「跑分输给 x86」</text>
+      <text x="14" y="43" font-size="11.8" fill="#424245">BoostKit 在 PoC 压测反超 x86 赢技术分；</text>
+      <text x="14" y="61" font-size="11.8" font-weight="600" fill="#1d1d1f">DonauKit 收费并绑定百/千节点高毛利大单</text>
     </g>
 
-    <!-- Map 3 -> Pillars -->
-    <g transform="translate(14, 200)">
-      <rect x="0" y="0" width="314" height="184" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
-      <text x="12" y="24" font-size="13" font-weight="800" fill="#1d4ed8">关口 2 &amp; 3：解决「造不出 · 迁不动 · 没人推」</text>
-      <text x="12" y="49" font-size="12" fill="#1e3a8a" font-weight="700">1. 供给放大（openUBMC）</text>
-      <text x="12" y="67" font-size="11.8" fill="#475569">→ 压缩伙伴新品 TTM，放大华为主板出货</text>
-      <text x="12" y="92" font-size="12" fill="#1e3a8a" font-weight="700">2. 消除抗拒（DevKit 同辕）</text>
-      <text x="12" y="110" font-size="11.8" fill="#475569">→ 1 套代码多芯跑，客户敢立项进招投标名单</text>
-      <text x="12" y="135" font-size="12" fill="#1e3a8a" font-weight="700">3. 渠道倍增（社区 &amp; 方案市场）</text>
-      <text x="12" y="153" font-size="11.8" fill="#475569">→ 客户买行业方案而非裸机，ISV 帮卖整机</text>
-      <text x="12" y="173" font-size="11.5" fill="#2563eb" font-weight="650">+ 文档 MCP 锁定 2026 AI 编程选型入口</text>
+    <g transform="translate(14, 198)">
+      <rect x="0" y="0" width="314" height="186" rx="10" fill="#ffffff" stroke="#d2d2d7"/>
+      <text x="14" y="24" font-size="12.8" font-weight="700" fill="#1d1d1f">关口 2 &amp; 3：造不出 · 迁不动 · 没人推</text>
+      <text x="14" y="49" font-size="12" font-weight="650" fill="#0071e3">1. 供给放大（openUBMC）</text>
+      <text x="14" y="67" font-size="11.5" fill="#6e6e73">→ 压缩伙伴新品 TTM，放大华为主板出货</text>
+      <text x="14" y="92" font-size="12" font-weight="650" fill="#0071e3">2. 消除抗拒（DevKit 同辕）</text>
+      <text x="14" y="110" font-size="11.5" fill="#6e6e73">→ 1 套代码多芯跑，客户敢立项进招投标名单</text>
+      <text x="14" y="135" font-size="12" font-weight="650" fill="#0071e3">3. 渠道倍增（社区 &amp; 方案市场）</text>
+      <text x="14" y="153" font-size="11.5" fill="#6e6e73">→ 客户买行业方案而非裸机，ISV 帮卖整机</text>
+      <text x="14" y="174" font-size="11.2" font-weight="600" fill="#1d1d1f">+ 文档 MCP 锁定 2026 AI 编程选型入口</text>
     </g>
 
-    <!-- Map 4 -> Foundation -->
-    <g transform="translate(14, 400)">
-      <rect x="0" y="0" width="314" height="72" rx="8" fill="#e0f2fe" stroke="#7dd3fc"/>
-      <text x="12" y="22" font-size="13" font-weight="800" fill="#0369a1">关口 1：解决「怕 OS 断供 · 去 IOE 难」</text>
-      <text x="12" y="42" font-size="12" fill="#475569">承接 CentOS 停服与金融核心去 Oracle 刚需</text>
-      <text x="12" y="60" font-size="12" fill="#0c4a6e" font-weight="650">→ 每套核心库改造刚性拉动高配四路/950 超节点</text>
+    <g transform="translate(14, 396)">
+      <rect x="0" y="0" width="314" height="74" rx="10" fill="#ffffff" stroke="#d2d2d7"/>
+      <text x="14" y="23" font-size="12.8" font-weight="700" fill="#1d1d1f">关口 1：解决「怕 OS 断供 · 去 IOE 难」</text>
+      <text x="14" y="43" font-size="11.8" fill="#6e6e73">承接 CentOS 停服与金融核心去 Oracle 刚需</text>
+      <text x="14" y="61" font-size="11.8" font-weight="600" fill="#0071e3">→ 每套核心库改造刚性拉动高配四路/950 超节点</text>
     </g>
 
-    <!-- Map 5 -> Bedrock -->
-    <g transform="translate(14, 484)">
-      <rect x="0" y="0" width="314" height="54" rx="8" fill="#0f172a"/>
-      <text x="12" y="22" font-size="12.8" font-weight="800" fill="#34d399">现金流落点：上游器件 &amp; 架构收费</text>
-      <text x="12" y="42" font-size="11.8" fill="#cbd5e1">卖芯片 / 天池主板 / 模组 / TaiShan 950 超节点</text>
+    <g transform="translate(14, 482)">
+      <rect x="0" y="0" width="314" height="54" rx="10" fill="#1d1d1f"/>
+      <text x="14" y="23" font-size="12.5" font-weight="700" fill="#ffffff">现金流落点：上游器件 &amp; 架构收费</text>
+      <text x="14" y="42" font-size="11.5" fill="#a1a1a6">卖芯片 / 天池主板 / 模组 / TaiShan 950 超节点</text>
     </g>
   </g>
 
-  <!-- Mapping Arrows from House to Right Panel -->
-  <path d="M 946 184 L 992 184" fill="none" stroke="#059669" stroke-width="2.4" marker-end="url(#arrG)"/>
-  <path d="M 928 252 L 992 252" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="4,3" marker-end="url(#arrB)"/>
-  <path d="M 928 400 L 992 400" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="4,3" marker-end="url(#arrB)"/>
-  <path d="M 942 544 L 992 544" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="4,3" marker-end="url(#arrB)"/>
-  <path d="M 952 624 L 992 624" fill="none" stroke="#059669" stroke-width="2.4" marker-end="url(#arrG)"/>
+  <!-- Mapping Arrows -->
+  <path d="M 946 184 L 992 184" fill="none" stroke="#1d1d1f" stroke-width="2" marker-end="url(#arrD)"/>
+  <path d="M 928 252 L 992 252" fill="none" stroke="#0071e3" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arrB)"/>
+  <path d="M 928 400 L 992 400" fill="none" stroke="#0071e3" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arrB)"/>
+  <path d="M 942 544 L 992 544" fill="none" stroke="#0071e3" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arrB)"/>
+  <path d="M 952 624 L 992 624" fill="none" stroke="#1d1d1f" stroke-width="2" marker-end="url(#arrD)"/>
 </svg>
