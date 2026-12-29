@@ -35,16 +35,16 @@ window.KUNPENG_CATALOG = {
           view: 'doc',
           date: '2026-12-28',
           title: '鲲鹏商业逻辑全景拆解',
-          desc: '以 8 张高清矢量图解 + 2 张官网实拍为核心，拆解鲲鹏收费货架与 920→950 跃迁、三大运营商集采与伙伴实盘、四类伙伴利益相关者地图、五层工具链商业价值屋、B2D2B 开发者漏斗，以及与昇腾智算的通智融合架构。',
+          desc: '以 10 张 Apple 极简矢量图解 + 2 张官网实拍为核心，拆解鲲鹏收费货架与 920→950 跃迁、三大运营商集采与伙伴实盘、利益相关者地图、五层工具商业价值屋、鲲鹏×昇腾通智融合，以及重点工具迭代路径、灵衢工具盘点与体验 Leader 战略。',
           href: 'kunpeng-business-logic/index.html',
           thumb: { type: 'image', src: 'site/thumbs/kunpeng-business-logic.jpg' },
           links: [
             { label: '阅读完整报告 →', href: 'kunpeng-business-logic/index.html' },
             { label: '商业全景飞轮', href: 'kunpeng-business-logic/index.html#scope-map' },
-            { label: '卖什么与实盘', href: 'kunpeng-business-logic/index.html#sales-revenue' },
             { label: '伙伴利益地图', href: 'kunpeng-business-logic/index.html#partner-logic' },
-            { label: '工具怎么帮卖钱', href: 'kunpeng-business-logic/index.html#software-leverage' },
-            { label: '鲲鹏×昇腾智算', href: 'kunpeng-business-logic/index.html#kunpeng-ascend-synergy' }
+            { label: '商业价值屋', href: 'kunpeng-business-logic/index.html#software-leverage' },
+            { label: '工具演进与灵衢', href: 'kunpeng-business-logic/index.html#tools-ub-evolution' },
+            { label: '体验 Leader 战略', href: 'kunpeng-business-logic/index.html#ux-leader-strategy' }
           ],
           tags: ['鲲鹏920', '鲲鹏950', 'TaiShan 950', '天池主板', 'BoostKit', 'DevKit', 'openUBMC', 'openEuler', 'openGauss', '多瑙套件', '昇腾', '灵衢', 'UnifiedBus', '运营商集采', '商业模式']
         }

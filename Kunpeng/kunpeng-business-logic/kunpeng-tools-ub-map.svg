@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1380 760" width="1380" height="760" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="ar-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#86868b"/>
+    </marker>
+    <marker id="ar-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0071e3"/>
+    </marker>
+    <filter id="sh" x="-4%" y="-5%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#000000" flood-opacity="0.045"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="1380" height="760" rx="20" fill="#f5f5f7"/>
+  <rect x="14" y="14" width="1352" height="732" rx="16" fill="#ffffff" stroke="#e5e5ea" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="42" y="52" font-size="22" font-weight="700" letter-spacing="-0.3" fill="#1d1d1f">鲲鹏重点工具 2024–2026 迭代路径 × 灵衢（UnifiedBus）现有工具盘点</text>
+  <text x="42" y="75" font-size="13" fill="#6e6e73">上半看四套主力工具如何统一迈向「Agent Native + 通智融合」 · 下半看灵衢已有底层软件栈与最大体验空白</text>
+
+  <!-- TOP SECTION: 4 TOOLS EVOLUTION MATRIX (y=96..414) -->
+  <g transform="translate(42, 96)">
+    <rect x="0" y="0" width="1296" height="318" rx="16" fill="#f5f5f7" stroke="#e5e5ea"/>
+    <text x="20" y="30" font-size="14" font-weight="700" fill="#1d1d1f">一、鲲鹏四大重点工具迭代路径（一条共同主轴：单点辅助 → 开源/同辕 → 2026 Agent Native）</text>
+
+    <!-- Column Headers -->
+    <text x="24" y="58" font-size="11.5" font-weight="650" fill="#86868b">重点工具</text>
+    <text x="206" y="58" font-size="11.5" font-weight="650" fill="#86868b">2024 · 单点迁移与开源起步</text>
+    <text x="556" y="58" font-size="11.5" font-weight="650" fill="#86868b">2025 · 标准化、同辕与生态共建</text>
+    <text x="908" y="58" font-size="11.5" font-weight="700" fill="#0071e3">2026 · AI Agent 原生与超节点演进</text>
+
+    <!-- Row 1: DevKit -->
+    <g transform="translate(18, 68)" filter="url(#sh)">
+      <rect x="0" y="0" width="168" height="52" rx="10" fill="#1d1d1f"/>
+      <text x="14" y="23" font-size="13.5" font-weight="700" fill="#ffffff">鲲鹏 DevKit</text>
+      <text x="14" y="41" font-size="11" fill="#a1a1a6">开发迁移与调优套件</text>
+
+      <rect x="186" y="0" width="322" height="52" rx="10" fill="#ffffff" stroke="#e5e5ea"/>
+      <text x="200" y="22" font-size="12" font-weight="650" fill="#1d1d1f">跨平台扫描 + 一键转换</text>
+      <text x="200" y="40" font-size="11.2" fill="#6e6e73">x86 迁鲲鹏周期从月级压缩到天级，IDE 亲和检查</text>
+      <path d="M 514 26 L 532 26" stroke="#86868b" stroke-width="1.6" marker-end="url(#ar-g)"/>
+
+      <rect x="538" y="0" width="322" height="52" rx="10" fill="#ffffff" stroke="#e5e5ea"/>
+      <text x="552" y="22" font-size="12" font-weight="650" fill="#1d1d1f">「一码多芯 · 同辕开发」流水线</text>
+      <text x="552" y="40" font-size="11.2" fill="#6e6e73">1 套代码多平台版本发布，配知识库 RAG 与同辕认证</text>
+      <path d="M 866 26 L 884 26" stroke="#0071e3" stroke-width="1.8" marker-end="url(#ar-b)"/>
+
+      <rect x="890" y="0" width="370" height="52" rx="10" fill="#f0f7ff" stroke="#0071e3" stroke-width="1.2"/>
+      <text x="904" y="22" font-size="12" font-weight="700" fill="#0071e3">升级为 DevKit AI + 鲲鹏文档 MCP</text>
+      <text x="904" y="40" font-size="11.2" fill="#1d1d1f">自然语言一站式迁移调优，接入 AI Coding Agent</text>
+    </g>
+
+    <!-- Row 2: BoostKit -->
+    <g transform="translate(18, 128)" filter="url(#sh)">
+      <rect x="0" y="0" width="168" height="52" rx="10" fill="#1d1d1f"/>
+      <text x="14" y="23" font-size="13.5" font-weight="700" fill="#ffffff">鲲鹏 BoostKit</text>
+      <text x="14" y="41" font-size="11" fill="#a1a1a6">应用全栈加速套件</text>
+
+      <rect x="186" y="0" width="322" height="52" rx="10" fill="#ffffff" stroke="#e5e5ea"/>
+      <text x="200" y="22" font-size="12" font-weight="650" fill="#1d1d1f">十大基础场景亲和加速库</text>
+      <text x="200" y="40" font-size="11.2" fill="#6e6e73">KML 数学库 / KAE 加解密 / KLZ 压缩 / 数据库与存储</text>
+      <path d="M 514 26 L 532 26" stroke="#86868b" stroke-width="1.6" marker-end="url(#ar-g)"/>
+
+      <rect x="538" y="0" width="322" height="52" rx="10" fill="#ffffff" stroke="#e5e5ea"/>
+      <text x="552" y="22" font-size="12" font-weight="650" fill="#1d1d1f">BoostKit + KUPL + 编译器全面开源</text>
+      <text x="552" y="40" font-size="11.2" fill="#6e6e73">2025 底走向开源开放，与 openEuler 镜像源深度集成</text>
+      <path d="M 866 26 L 884 26" stroke="#0071e3" stroke-width="1.8" marker-end="url(#ar-b)"/>
+
+      <rect x="890" y="0" width="370" height="52" rx="10" fill="#f0f7ff" stroke="#0071e3" stroke-width="1.2"/>
+      <text x="904" y="22" font-size="12" font-weight="700" fill="#0071e3">26.1/26.2 BoostAI Infra 爆发</text>
+      <text x="904" y="40" font-size="11.2" fill="#1d1d1f">KAIL AI 算子 / RAG SVE2 加速 / KV Cache / 机密计算</text>
+    </g>
+
+    <!-- Row 3: openUBMC -->
+    <g transform="translate(18, 188)" filter="url(#sh)">
+      <rect x="0" y="0" width="168" height="52" rx="10" fill="#1d1d1f"/>
+      <text x="14" y="23" font-size="13.5" font-weight="700" fill="#ffffff">openUBMC</text>
+      <text x="14" y="41" font-size="11" fill="#a1a1a6">开源设备带外管理</text>
+
+      <rect x="186" y="0" width="322" height="52" rx="10" fill="#ffffff" stroke="#e5e5ea"/>
+      <text x="200" y="22" font-size="12" font-weight="650" fill="#1d1d1f">正式开源起步</text>
+      <text x="200" y="40" font-size="11.2" fill="#6e6e73">开放 BMC 固件架构，打破伙伴重复开发带外管理壁垒</text>
+      <path d="M 514 26 L 532 26" stroke="#86868b" stroke-width="1.6" marker-end="url(#ar-g)"/>
+
+      <rect x="538" y="0" width="322" height="52" rx="10" fill="#ffffff" stroke="#e5e5ea"/>
+      <text x="552" y="22" font-size="12" font-weight="650" fill="#1d1d1f">微组件解耦 + BMC Studio 登场</text>
+      <text x="552" y="40" font-size="11.2" fill="#6e6e73">成立开源发展委员会，推进南向硬件与北向网管自适配</text>
+      <path d="M 866 26 L 884 26" stroke="#0071e3" stroke-width="1.8" marker-end="url(#ar-b)"/>
+
+      <rect x="890" y="0" width="370" height="52" rx="10" fill="#f0f7ff" stroke="#0071e3" stroke-width="1.2"/>
+      <text x="904" y="22" font-size="12" font-weight="700" fill="#0071e3">部署破 200 万套 · 迈向 Agent Native</text>
+      <text x="904" y="40" font-size="11.2" fill="#1d1d1f">120+ 机型 / 400+ 部件，AI 自动审上电日志与固件调优</text>
+    </g>
+
+    <!-- Row 4: DonauKit -->
+    <g transform="translate(18, 248)" filter="url(#sh)">
+      <rect x="0" y="0" width="168" height="52" rx="10" fill="#424245"/>
+      <text x="14" y="23" font-size="13.5" font-weight="700" fill="#ffffff">多瑙 DonauKit</text>
+      <text x="14" y="41" font-size="11" fill="#d2d2d7">商业 HPC 集群调度</text>
+
+      <rect x="186" y="0" width="322" height="52" rx="10" fill="#ffffff" stroke="#e5e5ea"/>
+      <text x="200" y="22" font-size="12" font-weight="650" fill="#1d1d1f">传统 HPC 调度底座（Portal + Scheduler）</text>
+      <text x="200" y="40" font-size="11.2" fill="#6e6e73">配 Hyper MPI / KML 服务高校科研、气象与制造仿真</text>
+      <path d="M 514 26 L 532 26" stroke="#86868b" stroke-width="1.6" marker-end="url(#ar-g)"/>
+
+      <rect x="538" y="0" width="322" height="52" rx="10" fill="#ffffff" stroke="#e5e5ea"/>
+      <text x="552" y="22" font-size="12" font-weight="650" fill="#1d1d1f">大规模并行与高吞吐集群升级</text>
+      <text x="552" y="40" font-size="11.2" fill="#6e6e73">承接百/千节点科研超算中心与行业商业化大单交付</text>
+      <path d="M 866 26 L 884 26" stroke="#0071e3" stroke-width="1.8" marker-end="url(#ar-b)"/>
+
+      <rect x="890" y="0" width="370" height="52" rx="10" fill="#ffffff" stroke="#d2d2d7"/>
+      <text x="904" y="22" font-size="12" font-weight="700" fill="#1d1d1f">HPC + AI 异构混合集群统一调度</text>
+      <text x="904" y="40" font-size="11.2" fill="#6e6e73">打破通算与智算集群割裂，支撑 AI4Science 融合算力池</text>
+    </g>
+  </g>
+
+  <!-- BOTTOM SECTION: UNIFIEDBUS (UB) TOOLS INVENTORY & EXPERIENCE GAP (y=434..726) -->
+  <g transform="translate(42, 434)">
+    <rect x="0" y="0" width="1296" height="292" rx="16" fill="#f5f5f7" stroke="#e5e5ea"/>
+    <text x="20" y="30" font-size="14" font-weight="700" fill="#1d1d1f">二、灵衢（UnifiedBus）现在有没有工具？—— 底层组件已开源落地，但“统一开发/调优/可观测体验层”仍是最大空白</text>
+
+    <!-- 5 Existing UB Layers (Top Row inside Bottom Section) -->
+    <g transform="translate(18, 48)" filter="url(#sh)">
+      <!-- Card 1 -->
+      <rect x="0" y="0" width="242" height="142" rx="12" fill="#ffffff" stroke="#d2d2d7"/>
+      <text x="14" y="24" font-size="11" font-weight="650" fill="#86868b">已有 · 规范与协议仿真</text>
+      <text x="14" y="45" font-size="13.5" font-weight="700" fill="#1d1d1f">灵衢社区 &amp; 仿真平台</text>
+      <text x="14" y="68" font-size="11.5" fill="#424245">• 基础规范 2.1 / 固件 / 测试规范</text>
+      <text x="14" y="88" font-size="11.5" fill="#424245">• 灵衢协议仿真平台（无硬件模拟</text>
+      <text x="14" y="105" font-size="11.5" fill="#424245">  多路径通信时延与训推性能）</text>
+      <text x="14" y="128" font-size="11" font-weight="600" fill="#6e6e73">归属：unifiedbus.com</text>
+
+      <!-- Card 2 -->
+      <rect x="254" y="0" width="242" height="142" rx="12" fill="#ffffff" stroke="#d2d2d7"/>
+      <text x="268" y="24" font-size="11" font-weight="650" fill="#86868b">已有 · OS 内核与互连管理</text>
+      <text x="268" y="45" font-size="13.5" font-weight="700" fill="#1d1d1f">UBFM + UBnative</text>
+      <text x="268" y="68" font-size="11.5" fill="#424245">• UBFM：互连结构配置与 SLA</text>
+      <text x="268" y="88" font-size="11.5" fill="#424245">• UB OS Component 内核组件</text>
+      <text x="268" y="105" font-size="11.5" fill="#424245">• UBnative：VM 硬件直通池化</text>
+      <text x="268" y="128" font-size="11" font-weight="600" fill="#6e6e73">归属：openEuler 24.03 SP3/SP4</text>
+
+      <!-- Card 3 -->
+      <rect x="508" y="0" width="242" height="142" rx="12" fill="#ffffff" stroke="#d2d2d7"/>
+      <text x="522" y="24" font-size="11" font-weight="650" fill="#86868b">已有 · 集群高阶服务栈</text>
+      <text x="522" y="45" font-size="13.5" font-weight="700" fill="#1d1d1f">UBSE / UBTurbo</text>
+      <text x="522" y="68" font-size="11.5" fill="#424245">• 5 大服务：Engine / Memory /</text>
+      <text x="522" y="85" font-size="11.5" fill="#424245">  Comm / IO / Virt（已开源）</text>
+      <text x="522" y="105" font-size="11.5" fill="#424245">• UBTurbo：上层应用加速引擎</text>
+      <text x="522" y="128" font-size="11" font-weight="600" fill="#6e6e73">归属：gitee.com/openeuler/ubs-core</text>
+
+      <!-- Card 4 -->
+      <rect x="762" y="0" width="242" height="142" rx="12" fill="#ffffff" stroke="#d2d2d7"/>
+      <text x="776" y="24" font-size="11" font-weight="650" fill="#86868b">已有 · 云原生容器控制面</text>
+      <text x="776" y="45" font-size="13.5" font-weight="700" fill="#1d1d1f">openFuyao UB 组件</text>
+      <text x="776" y="68" font-size="11.5" fill="#424245">• ub-controller 接入 K8s 生态</text>
+      <text x="776" y="88" font-size="11.5" fill="#424245">• 无硬件模拟灵衢架构集群仿真</text>
+      <text x="776" y="105" font-size="11.5" fill="#424245">• 支持 UB 资源池化与热迁移</text>
+      <text x="776" y="128" font-size="11" font-weight="600" fill="#6e6e73">归属：openFuyao 开源社区</text>
+
+      <!-- Card 5 -->
+      <rect x="1016" y="0" width="244" height="142" rx="12" fill="#ffffff" stroke="#d2d2d7"/>
+      <text x="1030" y="24" font-size="11" font-weight="650" fill="#86868b">已有 · 协议栈与链路剖析</text>
+      <text x="1030" y="45" font-size="13.5" font-weight="700" fill="#1d1d1f">URMA / UTP / CANN</text>
+      <text x="1030" y="68" font-size="11.5" fill="#424245">• URMA 用户态可靠消息 + UTP</text>
+      <text x="1030" y="88" font-size="11.5" fill="#424245">• 对接 HCCL / hcomm 通信库</text>
+      <text x="1030" y="105" font-size="11.5" fill="#424245">• CANN 引入总线事务/链路剖析</text>
+      <text x="1030" y="128" font-size="11" font-weight="600" fill="#6e6e73">归属：昇腾 CANN &amp; 鲲鹏社区</text>
+    </g>
+
+    <!-- Bottom Gap Callout (Dark Charcoal + Apple Blue Highlight) -->
+    <g transform="translate(18, 204)">
+      <rect x="0" y="0" width="1260" height="72" rx="12" fill="#1d1d1f"/>
+      <rect x="14" y="14" width="176" height="44" rx="8" fill="#0071e3"/>
+      <text x="102" y="33" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">最大体验空白与机会</text>
+      <text x="102" y="49" text-anchor="middle" font-size="10.8" fill="#dceafb">体验团队 2026–2027 胜负手</text>
+
+      <text x="208" y="31" font-size="13" font-weight="700" fill="#ffffff">灵衢现状：底层组件全、散落 4 个开源社区，极度偏向内核/协议专家（CLI / YAML / 协议层指标）</text>
+      <text x="208" y="53" font-size="12" fill="#a1a1a6">缺口：极度缺乏面向应用开发者与超节点运维的「统一图形化可观测、KV Cache 借用热点可视、跨机百 ns 拥塞定界与 Agent 联调工作台」</text>
+    </g>
+  </g>
+</svg>
