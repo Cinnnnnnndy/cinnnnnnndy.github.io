@@ -16,7 +16,7 @@
      thumb    {type:'image', src:'...'} 1280×640 缩略图
    ===================================================================== */
 window.KUNPENG_CATALOG = {
-  updated: '2026-12-29',
+  updated: '2026-12-30',
   title: '鲲鹏计算 · 商业分析与工具体验',
   sections: [
     { id: 'strategy', title: '商业与生态研究' },
@@ -96,6 +96,69 @@ window.KUNPENG_CATALOG = {
       items: [
         {
           no: '04',
+          key: true,
+          view: 'doc',
+          date: '2026-12-30',
+          title: '灵衢 UnifiedBus 参考手册',
+          desc: '面向超节点交付工具链的灵衢（UB）19 节全景底稿：报文与协议栈分层、UB×昇腾×鲲鹏×超节点三层关系（含 TaiShan 950 鲲鹏通算超节点与 Atlas 900 A3 192×鲲鹏 920）、资源池化及 23 步交付旅程与工具链草案。',
+          href: '../hpc-topology-viewer/ub-reference/',
+          thumb: { type: 'image', src: 'site/thumbs/ub-reference.jpg' },
+          links: [
+            { label: '打开参考手册 →', href: '../hpc-topology-viewer/ub-reference/' },
+            { label: '§01 报文与分层', href: '../hpc-topology-viewer/ub-reference/#s01' },
+            { label: '§02 灵衢与鲲鹏超节点', href: '../hpc-topology-viewer/ub-reference/#s02' },
+            { label: '§09 资源池化', href: '../hpc-topology-viewer/ub-reference/#s09' },
+            { label: '§14 交付 23 步', href: '../hpc-topology-viewer/ub-reference/#s14' }
+          ],
+          tags: ['灵衢', 'UnifiedBus', 'UB', 'TaiShan 950', '鲲鹏950', '鲲鹏920', 'Atlas 900 A3', '超节点', 'SuperPoD', 'Jetty', 'URMA', '内存池化', '交付工具链']
+        },
+        {
+          no: '05',
+          key: true,
+          view: 'ready',
+          date: '2026-12-30',
+          title: '硬件图元库（超节点 & 鲲鹏 L7→L1）',
+          desc: '13 个超节点硬件图元按 L7→L1 逐级拆解：SuperPoD → 机柜 → 刀片 → 昇腾 950 NPU → die+HBM → 达芬奇 AI Core → tile，含鲲鹏 CPU、UB Switch、LPO 800G、擎天 NIC 的 3D 模型与 2D 图标，及铜缆 LQC / 光纤 UB / 长距 UBoE 连线样式探索。',
+          href: '../hpc-topology-node/硬件图元库.dc.html',
+          thumb: { type: 'image', src: 'site/thumbs/hw-primitives.jpg' },
+          links: [
+            { label: '打开硬件图元库 →', href: '../hpc-topology-node/硬件图元库.dc.html' },
+            { label: 'GitHub 仓库', href: 'https://github.com/Cinnnnnnndy/hpc-topology-node', ext: true }
+          ],
+          tags: ['硬件图元库', '鲲鹏 CPU', '鲲鹏920', 'UB Switch', '擎天 NIC', 'LPO 800G', 'SuperPoD', '3D 模型', '2D 图标', 'LQC', 'UBoE', '灵衢']
+        },
+        {
+          no: '06',
+          key: false,
+          view: 'doc',
+          date: '2026-12-30',
+          title: '昇腾超节点 3D 可视化报告',
+          desc: '机柜（12 计算柜 + 4 总线柜）→ 计算节点（192 颗鲲鹏 920 CPU + 384 NPU 刀片 + L1 交换芯片）→ 灵衢 UB 各级互联 → 进程/线程映射的交互式 3D 视图报告，数据源自 HC2025、昇腾社区与 UB-Mesh 公开资料。',
+          href: '../hpc-topology-viewer/research/昇腾超节点-3D可视化报告.html',
+          thumb: { type: 'image', src: 'site/thumbs/ascend-superpod-3d.jpg' },
+          links: [
+            { label: '打开 3D 可视化报告 →', href: '../hpc-topology-viewer/research/昇腾超节点-3D可视化报告.html' }
+          ],
+          tags: ['灵衢', 'UnifiedBus', '鲲鹏920', '昇腾超节点', 'Atlas 900 A3', '3D 可视化', '计算节点', 'L1 交换', 'LQC']
+        },
+        {
+          no: '07',
+          key: false,
+          view: 'doc',
+          date: '2026-12-30',
+          title: '超节点集群 · 八步',
+          desc: '八步简图讲清一张卡如何长成 8,192 卡超节点集群以及换挡点所在：卡 · 节点 · 超节点（域内 UB 全互联）· 边界（UB vs 跨域 RDMA/UBoE）· 集群 · 盘古 4,000 卡配置 · 四类通信关系 · 八级读数。',
+          href: '../hpc-topology-viewer/supernode-intro/',
+          thumb: { type: 'image', src: 'site/thumbs/supernode-intro.jpg' },
+          links: [
+            { label: '打开八步讲解 →', href: '../hpc-topology-viewer/supernode-intro/' },
+            { label: '换挡点在哪', href: '../hpc-topology-viewer/supernode-intro/?step=4' },
+            { label: '盘古 4,000 卡配置', href: '../hpc-topology-viewer/supernode-intro/?step=6' }
+          ],
+          tags: ['超节点', 'SuperPoD', '灵衢', 'UB 全互联', 'UBoE', 'RDMA', '集群架构', '八步']
+        },
+        {
+          no: '08',
           key: false,
           view: 'ready',
           date: '2026-12-20',
