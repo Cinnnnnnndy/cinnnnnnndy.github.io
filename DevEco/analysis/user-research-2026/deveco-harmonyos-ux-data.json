@@ -1,0 +1,1652 @@
+{
+  "meta": {
+    "project": "鸿蒙开发者 AI 与 IDE 体验深度评估报告",
+    "version": "v2.0",
+    "date": "2026-12-30",
+    "style": "v4",
+    "business_type": "ToD",
+    "scope": "完整报告（两批访谈 + 招募问卷综合快照）",
+    "interview_total": 22,
+    "interview_valid": 21,
+    "interview_low_value": 1,
+    "journey_evidence_total": 608,
+    "journey_evidence_valid": 592,
+    "journey_evidence_low": 16,
+    "journey_evidence_with_r10": 623,
+    "todo_count": 44,
+    "anonymization_note": "已对全部 22 位受访者统一匿名编号为 U01–U22（U03 为低价值参考样本，不计入有效统计）；原始编号与姓名映射仅保留在内部《证据台账》输入侧；引文均逐字提取自台账原声字段。"
+  },
+  "survey": {
+    "source": "鸿蒙开发者问卷答卷-合并.xlsx（2026-11-17 合并）· 证据台账「问卷统计」",
+    "total_collected": 174,
+    "valid_n": 140,
+    "invalid_n": 34,
+    "valid_rate": 80.46,
+    "overall_satisfaction_single": null,
+    "dimension_composite_avg": null,
+    "nps_score": null,
+    "acceptance_rate": null,
+    "key_metrics": [
+      {
+        "id": "M-Q12",
+        "name": "近 4 周用 DevEco Code 做开发任务",
+        "count": 47,
+        "n": 140,
+        "pct": 33.57
+      },
+      {
+        "id": "M-AI",
+        "name": "每周使用 AI 辅助开发 ≥ 3 天",
+        "count": 45,
+        "n": 140,
+        "pct": 32.14
+      },
+      {
+        "id": "M-Q15",
+        "name": "明确愿意参与深度访谈",
+        "count": 61,
+        "n": 140,
+        "pct": 43.57
+      }
+    ],
+    "deveco_code_usage": [
+      {
+        "label": "最近 4 周用于开发任务",
+        "count": 47,
+        "pct": 33.57
+      },
+      {
+        "label": "以前用过，近 4 周未用",
+        "count": 37,
+        "pct": 26.43
+      },
+      {
+        "label": "仅安装/试用，未用于任务",
+        "count": 22,
+        "pct": 15.71
+      },
+      {
+        "label": "听说过但没用过",
+        "count": 25,
+        "pct": 17.86
+      },
+      {
+        "label": "没听说过",
+        "count": 8,
+        "pct": 5.71
+      },
+      {
+        "label": "其它",
+        "count": 1,
+        "pct": 0.71
+      }
+    ],
+    "ai_tools_top8": [
+      {
+        "label": "DeepSeek",
+        "count": 74,
+        "pct": 52.86
+      },
+      {
+        "label": "DevEco Studio AI / CodeGenie",
+        "count": 51,
+        "pct": 36.43
+      },
+      {
+        "label": "DevEco Code",
+        "count": 42,
+        "pct": 30.0
+      },
+      {
+        "label": "Codex / ChatGPT",
+        "count": 37,
+        "pct": 26.43
+      },
+      {
+        "label": "GitHub Copilot",
+        "count": 28,
+        "pct": 20.0
+      },
+      {
+        "label": "Claude Code",
+        "count": 26,
+        "pct": 18.57
+      },
+      {
+        "label": "通义灵码",
+        "count": 22,
+        "pct": 15.71
+      },
+      {
+        "label": "TRAE",
+        "count": 19,
+        "pct": 13.57
+      }
+    ]
+  },
+  "role_dist": [
+    {
+      "role_id": "R3",
+      "name": "个人／小团队开发者",
+      "count": 13,
+      "pct": 61.9
+    },
+    {
+      "role_id": "R8",
+      "name": "中厂／政企定开应用团队",
+      "count": 3,
+      "pct": 14.29
+    },
+    {
+      "role_id": "R1",
+      "name": "系统底层开发者",
+      "count": 2,
+      "pct": 9.52
+    },
+    {
+      "role_id": "R2",
+      "name": "AI 托管型多端应用开发者",
+      "count": 1,
+      "pct": 4.76
+    },
+    {
+      "role_id": "R4",
+      "name": "学习者",
+      "count": 1,
+      "pct": 4.76
+    },
+    {
+      "role_id": "R9",
+      "name": "鸿蒙培训讲师",
+      "count": 1,
+      "pct": 4.76
+    }
+  ],
+  "stage_stats": [
+    {
+      "stage_id": "A",
+      "stage_name": "A 进入项目",
+      "evidence_count": 98,
+      "user_count": 20,
+      "user_pct": 95.24,
+      "pain_count": 51,
+      "pain_user_count": 18,
+      "pain_rate": 52.04,
+      "neg_count": 44,
+      "neg_rate": 44.9,
+      "pos_count": 20
+    },
+    {
+      "stage_id": "B",
+      "stage_name": "B 理解与对齐需求",
+      "evidence_count": 53,
+      "user_count": 17,
+      "user_pct": 80.95,
+      "pain_count": 18,
+      "pain_user_count": 10,
+      "pain_rate": 33.96,
+      "neg_count": 13,
+      "neg_rate": 24.53,
+      "pos_count": 17
+    },
+    {
+      "stage_id": "C",
+      "stage_name": "C 把任务交给 AI",
+      "evidence_count": 165,
+      "user_count": 21,
+      "user_pct": 100.0,
+      "pain_count": 72,
+      "pain_user_count": 21,
+      "pain_rate": 43.64,
+      "neg_count": 53,
+      "neg_rate": 32.12,
+      "pos_count": 65
+    },
+    {
+      "stage_id": "D",
+      "stage_name": "D 编码与迭代",
+      "evidence_count": 81,
+      "user_count": 21,
+      "user_pct": 100.0,
+      "pain_count": 45,
+      "pain_user_count": 19,
+      "pain_rate": 55.56,
+      "neg_count": 36,
+      "neg_rate": 44.44,
+      "pos_count": 27
+    },
+    {
+      "stage_id": "E",
+      "stage_name": "E 构建与调试",
+      "evidence_count": 78,
+      "user_count": 21,
+      "user_pct": 100.0,
+      "pain_count": 45,
+      "pain_user_count": 18,
+      "pain_rate": 57.69,
+      "neg_count": 33,
+      "neg_rate": 42.31,
+      "pos_count": 31
+    },
+    {
+      "stage_id": "F",
+      "stage_name": "F 测试与验收",
+      "evidence_count": 48,
+      "user_count": 21,
+      "user_pct": 100.0,
+      "pain_count": 31,
+      "pain_user_count": 16,
+      "pain_rate": 64.58,
+      "neg_count": 26,
+      "neg_rate": 54.17,
+      "pos_count": 12
+    },
+    {
+      "stage_id": "G",
+      "stage_name": "G 评审与门禁",
+      "evidence_count": 20,
+      "user_count": 11,
+      "user_pct": 52.38,
+      "pain_count": 10,
+      "pain_user_count": 6,
+      "pain_rate": 50.0,
+      "neg_count": 6,
+      "neg_rate": 30.0,
+      "pos_count": 4
+    },
+    {
+      "stage_id": "H",
+      "stage_name": "H 交付与后续",
+      "evidence_count": 49,
+      "user_count": 18,
+      "user_pct": 85.71,
+      "pain_count": 32,
+      "pain_user_count": 15,
+      "pain_rate": 65.31,
+      "neg_count": 26,
+      "neg_rate": 53.06,
+      "pos_count": 9
+    }
+  ],
+  "issues": [
+    {
+      "id": "P-001",
+      "title": "DevEco Studio 退化为编译打包壳，工具矩阵割裂且存在厂商魔改信任赤字",
+      "severity": "致命",
+      "type": "产品功能类",
+      "module": "IDE 定位 / 品牌矩阵 / 开放生态",
+      "stages": [
+        "A2",
+        "C2",
+        "E1",
+        "H2"
+      ],
+      "affected_users": [
+        "U01",
+        "U02",
+        "U04",
+        "U05",
+        "U07",
+        "U08",
+        "U09",
+        "U12",
+        "U13",
+        "U14",
+        "U15",
+        "U16",
+        "U18",
+        "U19",
+        "U22"
+      ],
+      "affected_count": 15,
+      "affected_pct": 71.43,
+      "phenomenon": "15/21 有效开发者将主力编码迁至外部 Agent（Claude Code、Codex、华为云码道、Trae、DSHM 等），DevEco Studio 退化为运行、签名、一键上传 AGC 或双击 Shift 秒搜/单步调试的壳；同时产品线分化引发两极摩擦——极客直言不信任厂商基于开源魔改的特化 Agent，而政企团队已把 DevEco Code 与 Studio 叫混，强烈呼吁把码道、Code 与 Studio 整合成单一入口。",
+      "root_cause": "可能原因（推断）：底层能力（CLI/MCP）尚未彻底解耦开放给通用 Agent，同时上层产品（码道、DevEco Code、Studio）命名与入口边界重叠，既留不住极客又增加了政企学习切换成本。",
+      "recommendations": {
+        "P0": "底层构建、日志、调试与设备能力全面 CLI/MCP 化开放给第三方通用 Agent；上层梳理并收口码道 / DevEco Code / Studio 入口与品牌心智。",
+        "P1": "围绕「Agent 主驾 + 按需唤醒 IDE 能力（双击 Shift 零 Token 秒搜、单步调试、实时预览、一键传 AGC）」重构 DevEco 体验定位。",
+        "P2": "面向政企/国央企提供一体化本地安装包与私有化独享 Agent（数据不出域）方案。"
+      },
+      "acceptance": "外部主流 Agent 无需打开 Studio 即可完成构建/运行/抓日志；新用户访谈中不再出现 DevEco Code 与 Studio 品牌混淆。",
+      "owner": "待业务方认领",
+      "status": "待业务方反馈",
+      "quotes": [
+        {
+          "user_id": "U12",
+          "stage_id": "H2",
+          "timestamp": "",
+          "text": "我们就我现在的话真的 IDE，就是用来打包。",
+          "verbatim": "我们就我现在的话真的 IDE，就是用来打包。"
+        },
+        {
+          "user_id": "U08",
+          "stage_id": "C2",
+          "timestamp": "44:23",
+          "text": "我不是非常信任各个厂商基于 OpenCode 改出来的自家 Agent",
+          "verbatim": "我不是非常信任各个厂商，基于open code改出来的自家agent."
+        },
+        {
+          "user_id": "U09",
+          "stage_id": "A2",
+          "timestamp": "01:33:55",
+          "text": "能不能把码道〔、DevEco Code、DevEco Studio〕都整合成一个，就不要搞太多",
+          "verbatim": "能不能就是把比如说马到，相当于大家都整合成一个，就不要搞太多。"
+        }
+      ],
+      "img_slot": "img-p01",
+      "img_desc": "DevEco Studio / DevEco Code / 华为云码道三工具切换与入口对比示意",
+      "needs_so_what": true
+    },
+    {
+      "id": "P-002",
+      "title": "构建、签名、上架与沙箱权限未对 AI 和跨平台 CI 全面开放",
+      "severity": "致命",
+      "type": "业务流程类",
+      "module": "CLI 工具链 / 沙箱权限 / AGC 发布流",
+      "stages": [
+        "A2",
+        "G4",
+        "H2",
+        "H3"
+      ],
+      "affected_users": [
+        "U01",
+        "U02",
+        "U04",
+        "U05",
+        "U07",
+        "U08",
+        "U09",
+        "U11",
+        "U12",
+        "U14",
+        "U19",
+        "U20",
+        "U21"
+      ],
+      "affected_count": 13,
+      "affected_pct": 61.9,
+      "phenomenon": "13/21 有效开发者在编码之后的交付链路遇阻：command-line tools 不支持 Linux/Docker 导致头部 CI 门禁落不了地；鸿蒙 PC 第三方沙箱 Agent 读不到宿主 Git/SSH 且 hdc server 隔离（被迫自写转发插件与中继 server），鸿蒙 PC 版 CLI 缺失 Win/Mac 已有的 sqlite3/file/docs update；正式签名与批量建应用缺命令行/API，弱模型易混淆手动签名与 --mode debug；浏览器 Agent 去 AGC 填表传图能力差，而政企因内外网与授权红线拒绝自动部署、需用客户证书手签且担忧外部打包体积偏大。",
+      "root_cause": "可能原因（推断）：工具链仍以桌面 GUI 人工操作为默认假设，缺少面向 CI 服务端、鸿蒙 PC 沙箱授权及多客户证书安全出包的标准化接口。",
+      "recommendations": {
+        "P0": "交付 Linux/Docker 版 command-line tools；打通鸿蒙 PC 沙箱 hdc 与 Git/SSH 权限；拉齐鸿蒙 PC 版 CLI 与 Win/Mac 命令及单步调试。",
+        "P1": "完善官方 AGC Connect Skill（内置手动签名与 --mode debug 防混淆保护）及应用创建/上传/状态查询开放 API；保留并强化 Studio 一键传 AGC 与政企低权限本地出包模式。",
+        "P2": "在外部 CLI 构建产物中提供包体构成诊断与上架前自动化预检清单。"
+      },
+      "acceptance": "Linux Docker 容器可无头完成编译/签名/门禁；鸿蒙 PC 三方 Agent 无需中继脚本即可直连 hdc 与执行完整 CLI 子命令。",
+      "owner": "待业务方认领",
+      "status": "待业务方反馈",
+      "quotes": [
+        {
+          "user_id": "U02",
+          "stage_id": "G4",
+          "timestamp": "",
+          "text": "在 Linux 好像也跑不了",
+          "verbatim": "在 Linos好像也跑不了"
+        },
+        {
+          "user_id": "U08",
+          "stage_id": "A2",
+          "timestamp": "08:22",
+          "text": "这个〔deveco-cli〕init 我还没用过，我都是自己配的",
+          "verbatim": "这个unt我还没用过，我都是自己配的。"
+        },
+        {
+          "user_id": "U09",
+          "stage_id": "H3",
+          "timestamp": "00:54:44",
+          "text": "要让他做一键部署肯定要给工具或平台授一定权限，这一块是我们政企项目不太允许的",
+          "verbatim": "你要让他做一件部署，那我肯定要给他。给工具或者平台本身授一定的权限。那么这一块的话，其实也是我们那些项目可能不太允许的一个点了。"
+        }
+      ],
+      "img_slot": "img-p02",
+      "img_desc": "鸿蒙构建、沙箱 hdc 隔离与 AGC 签名上架断点链路示意",
+      "needs_so_what": true
+    },
+    {
+      "id": "P-003",
+      "title": "鸿蒙新特性缺完整可运行工程 Demo，且知识补丁型 Skill 跑不赢强模型",
+      "severity": "致命",
+      "type": "信息设计类",
+      "module": "官方文档 / 示例工程 / 知识基建",
+      "stages": [
+        "A1",
+        "A3",
+        "C1",
+        "D1"
+      ],
+      "affected_users": [
+        "U04",
+        "U05",
+        "U07",
+        "U08",
+        "U09",
+        "U10",
+        "U12",
+        "U13",
+        "U15",
+        "U16",
+        "U17",
+        "U19"
+      ],
+      "affected_count": 12,
+      "affected_pct": 57.14,
+      "phenomenon": "12/21 有效开发者反馈鸿蒙知识供给与 AI 消费错配：API 变更快且新旧写法混杂导致首次编译常不过；7.0 端侧 3DGS 等新特性只有零散代码片段没有完整工程，AI 初版假成功，开发者被迫跨工具扒官方 5 节视频转文字+PPT 合成文档；同时 Skill 出现明显二元分化——知识补丁型 Skill 1–2 周即落后于强模型迭代，但鸿蒙 PC 仍急需标准 AGENTS.md 环境防踩坑红线（禁误走沙箱、禁 Node 检 ets 等）。",
+      "root_cause": "可能原因（推断）：官方资料仍按人阅读的网页碎片方式组织，新特性发布未同步配套可跑工程与版本化 AI 知识源，而社区/官方又过度把精力投入易过时的补丁型 Skill。",
+      "recommendations": {
+        "P0": "为每个重点新特性配套「完整可运行工程 Demo（人能跑、AI 可读）」与带 SDK 版本号标注的权威知识源（MCP / Markdown）。",
+        "P1": "提供鸿蒙 PC 官方标准 AGENTS.md 防踩坑红线模板与确定性发布工作流 Skill（发邀测/上架/Commit），减少短命 API 补丁型 Skill。",
+        "P2": "将官方视频教程与 PPT 发布时同步沉淀为结构化本地文档并纳入 CLI docs update。"
+      },
+      "acceptance": "开发者将新特性官方工程路径或版本化 MCP 交给主流 Agent 后，首次编译通过率与核心功能可用率显著提升，不再需要人工扒视频转写。",
+      "owner": "待业务方认领",
+      "status": "待业务方反馈",
+      "quotes": [
+        {
+          "user_id": "U10",
+          "stage_id": "C1",
+          "timestamp": "",
+          "text": "把这种最佳实践给 AI 去学习，而不是把一个整个 API 清单告诉他。",
+          "verbatim": "把这种最佳实践给 AI 去学习，而不是把一个整个 AI 清单告诉他。"
+        },
+        {
+          "user_id": "U07",
+          "stage_id": "A3",
+          "timestamp": "00:40:48",
+          "text": "过 1~2 个星期换了个模型，这些以前定义的 skill 其实是落后了，反而感觉会影响到它的效率",
+          "verbatim": "1~2个星期换了个模型，它这些以前定义的skill其实是落后了，到以前定义的。一些东西可能做不改了。反而感觉会影响到它的效率"
+        },
+        {
+          "user_id": "U07",
+          "stage_id": "C1",
+          "timestamp": "00:23:08",
+          "text": "我直接是用 Trae 把官方的视频拿下来，把里面全部录音转成文字，再结合官方的 PPT，重新整理了一大份关于端侧的教程",
+          "verbatim": "我直接是用煊e.把广传的视频拿下来，然后把它的里面全部录音转成文字。再结合官方的ppt,重新整理了一大份关于端侧的"
+        }
+      ],
+      "img_slot": "img-p03",
+      "img_desc": "鸿蒙新特性官方文档片段与完整可运行 Demo 缺口对照示意",
+      "needs_so_what": true
+    },
+    {
+      "id": "P-004",
+      "title": "DevEco Code 缺识图、外链参考、BYOM 与长上下文，难以承担主力开发",
+      "severity": "致命",
+      "type": "产品功能类",
+      "module": "DevEco Code 多模态与模型底座",
+      "stages": [
+        "C1",
+        "C2",
+        "D3"
+      ],
+      "affected_users": [
+        "U04",
+        "U06",
+        "U07",
+        "U11",
+        "U12",
+        "U16",
+        "U18",
+        "U22"
+      ],
+      "affected_count": 8,
+      "affected_pct": 38.1,
+      "phenomenon": "8/21 有效开发者指出 DevEco Code 关键能力缺失：不能识别 UI 截图、不能 @ 文件、不能贴外链参考网页文档，导致涉及 UI 调整和查文档时被迫切走或大段打字描述（U07 因此把 Code 降级为兜底修工程日志 Bug 工具）；同时内置模型存在 170K 上下文易撞墙压缩（U06）、速度慢与版本旧问题，免费算力缩水后用户亟需 BYOM 接入自有强通用模型。",
+      "root_cause": "可能原因（推断）：DevEco Code 早期偏重纯文本工程内补全/修错，对现代多模态 UI 迭代、外部资料读取与开发者自带顶级模型诉求支持滞后。",
+      "recommendations": {
+        "P0": "DevEco Code 全面补齐视觉多模态识图、@ 文件引用与外链网页/文档抓取能力。",
+        "P1": "开放 BYOM（自定义接入第三方强模型 Token）与 ≥1M 长上下文窗口，并设计合理的免费入门算力梯度。",
+        "P2": "语音输入统一采用「语音转文字进输入框 → 人工核对可改 → 确认发送」交互范式，杜绝纯音频直发返工风险。"
+      },
+      "acceptance": "在 DevEco Code 对话框可直接粘贴 UI 截图、外链 URL 并切换自有模型 Token，大工程多轮对话不再在 170K 频繁触发压缩失忆。",
+      "owner": "待业务方认领",
+      "status": "待业务方反馈",
+      "quotes": [
+        {
+          "user_id": "U07",
+          "stage_id": "C2",
+          "timestamp": "00:34:42",
+          "text": "〔DevEco Code〕对一些图片输入跟一些外链的东西不太友好",
+          "verbatim": "就是它是黑屏的各种对一些图片输入跟一些。外链的东西它是不太友好"
+        },
+        {
+          "user_id": "U06",
+          "stage_id": "C2",
+          "timestamp": "",
+          "text": "看起来好像就这边只有170k的一个上下文容量，就是挺容易撞墙压缩的",
+          "verbatim": "看起来好像就这边只有170k的一个上下文容量，就是挺容易撞墙压缩的"
+        },
+        {
+          "user_id": "U12",
+          "stage_id": "C1",
+          "timestamp": "",
+          "text": "然后第一是它是好像不是多模态的吧，不能不能识别图片啊？",
+          "verbatim": "然后第一是它是好像不是多模态的吧，不能不能识别图片啊？"
+        }
+      ],
+      "img_slot": "img-p04",
+      "img_desc": "DevEco Code 缺少图片上传、外链读取与 170K 上下文压缩提示场景示意",
+      "needs_so_what": false
+    },
+    {
+      "id": "P-005",
+      "title": "多任务并行缺乏隔离与提醒，中途提问静默卡死且缺 Checkpoint 一键回退",
+      "severity": "严重",
+      "type": "交互操作类",
+      "module": "会话管理 / 并行编排 / 回退机制",
+      "stages": [
+        "C3",
+        "C4",
+        "D2",
+        "D3"
+      ],
+      "affected_users": [
+        "U02",
+        "U05",
+        "U06",
+        "U07",
+        "U09",
+        "U10",
+        "U11",
+        "U12",
+        "U13",
+        "U16",
+        "U20",
+        "U22"
+      ],
+      "affected_count": 12,
+      "affected_pct": 57.14,
+      "phenomenon": "12/21 有效开发者已形成多窗口/多工具并行与移动端远程接续日常（5 人明确使用手机/飞书远程派任务），但工具交互存在四大断裂：① 同工程多任务互改文件冲突，或怕单工具多开吃内存宕机被迫双屏开 3+ 工具物理隔离；② AI 跑完有通知，但中途弹 3–5 个选项问人确认时无提醒导致切屏空等半天；③ 缺少对话级 Checkpoint 一键回退，改坏只能再对话让 AI 删代码费算力；④ 历史会话难找、码道切 Space 丢旧对话、多模拟器窗口名称对不上会话。",
+      "root_cause": "可能原因（推断）：交互设计仍停留在单线程同步聊天范式，未针对异步长程、多屏并行与低成本试错建立完整状态机与通知体系。",
+      "recommendations": {
+        "P0": "在 DevEco Code 对话气泡上线检查点（Checkpoint）一键回退；区分「低风险默认执行」与「高风险确认强提醒（响铃/系统通知）」，杜绝静默挂起。",
+        "P1": "内置 git worktree 低内存任务隔离与跨模式会话延续；打通手机端远程查进度与睡前长程任务派发；DeviceBox 模拟器自动绑定会话名。",
+        "P2": "支持定时会话摘要自动存档，解决关窗后上下文找不回问题。"
+      },
+      "acceptance": "开发者双屏并行 3+ 任务时，AI 需人工确认能在 1 秒内触发桌面/移动端提醒；任意一轮误改可在 1 次点击内无算力损耗回滚。",
+      "owner": "待业务方认领",
+      "status": "待业务方反馈",
+      "quotes": [
+        {
+          "user_id": "U07",
+          "stage_id": "C4",
+          "timestamp": "00:55:54",
+          "text": "他跑完了有提示，但是他在〔弹出〕选择的时候经常是没提示，所以我就没有去选，就变成干等",
+          "verbatim": "他跑完了有提示，但是他在选择的时候经常是。没提示，所以我就没有去选，我就变成根腾"
+        },
+        {
+          "user_id": "U06",
+          "stage_id": "D3",
+          "timestamp": "",
+          "text": "那么我想撤掉这个修改，当前只能去跟他再对话，让他去删掉。这其实非常麻烦，也挺耗费我们的这个算力的",
+          "verbatim": "那么我想撤掉这个修改，当前只能去跟他再对话，让他去删掉。这其实非常麻烦，也挺耗费我们的这个算力的"
+        },
+        {
+          "user_id": "U09",
+          "stage_id": "C4",
+          "timestamp": "01:28:28",
+          "text": "有时候在外面想起某个事情就用手机给他讲，账号相通，电脑上就会继续跑",
+          "verbatim": "有的时候在外面可能想起某个事情。那就给他讲，然后他的账号是相通的嘛，那么就是电脑上就会继续在这个跑"
+        }
+      ],
+      "img_slot": "img-p05",
+      "img_desc": "多任务并行中途提问静默挂起与对话检查点一键回退交互示意",
+      "needs_so_what": true
+    },
+    {
+      "id": "P-006",
+      "title": "AI 自主测 UI 抢全局鼠标存在隐私截屏风险，且多设备预览器对分包与手机特性失真",
+      "severity": "严重",
+      "type": "系统性能类",
+      "module": "虚拟设备 / 多设备预览器 / 模拟器",
+      "stages": [
+        "E2",
+        "F1",
+        "F3"
+      ],
+      "affected_users": [
+        "U02",
+        "U04",
+        "U06",
+        "U07",
+        "U08",
+        "U15",
+        "U16",
+        "U18",
+        "U20"
+      ],
+      "affected_count": 9,
+      "affected_pct": 42.86,
+      "phenomenon": "9/21 有效开发者在设备运行与 UI 验收环节遇阻，其中鸿蒙 PC 与端侧新特性暴露两类高危缺口：① deveco-cli 自主测 UI 操控整个鸿蒙 PC 屏幕，与人抢鼠标夺焦点并存在把用户私人浏览内容截屏上传的风险，开发者被迫在 AGENTS.md 禁用自主 UI 测试；② 鸿蒙 PC 多设备预览器本质是套壳跑 PC 包，多端分包应用直接报错 require device type phone, current 2in1，单包也存在 PC 标题栏、缺底部小白条避让、方形按钮、无手机动效、触控板滚不动、平板 DPI 错位与文件管理器/账号/支付 API 失真；③ 端侧 GPU/NPU 算力应用模拟器彻底跑不了，物理扫描场景 AI 模拟点击无法代测。",
+      "root_cause": "可能原因（推断）：鸿蒙 PC 轻量化预览复用 PC 镜像存在天然系统能力边界，且自动化 UI 驱动尚未与宿主桌面焦点/隐私屏幕做窗口级隔离。",
+      "recommendations": {
+        "P0": "优先交付虚拟设备「后台窗口级 UI 操作（基于控件树）+ 窗口级截图」，彻底消除抢鼠标与宿主隐私截屏风险。",
+        "P1": "鸿蒙 PC 评估「轻量多设备预览器 + 真实手机/平板模拟器」双轨策略，并优先修补分包运行、小白条避让、触控板滚动与平板 DPI 失真。",
+        "P2": "面向端侧 NPU/GPU 与户外调试场景提供云真机直连及华为通信共享双机互联调试，支持一键开关 AI 模拟点击。"
+      },
+      "acceptance": "AI 在后台虚拟设备执行 UI 回归与截图时，不抢占用户前台键鼠焦点且截图严格限定在应用窗口内；分包工程可在鸿蒙 PC 正常拉起手机环境验证。",
+      "owner": "待业务方认领",
+      "status": "待业务方反馈",
+      "quotes": [
+        {
+          "user_id": "U08",
+          "stage_id": "F1",
+          "timestamp": "02:10",
+          "text": "他如果自己去测试 UI 了，那就和我抢鼠标，甚至是对我自己的浏览内容进行截屏上传",
+          "verbatim": "他如果自己去测试ui了，那就和我抢鼠标，甚至是对我自己的浏览内容进行截屏上传。"
+        },
+        {
+          "user_id": "U08",
+          "stage_id": "E2",
+          "timestamp": "21:08",
+          "text": "报设备不能运行：require device type phone, current 2in1",
+          "verbatim": "说设备不能运行，require device type phone current二一。"
+        },
+        {
+          "user_id": "U07",
+          "stage_id": "E2",
+          "timestamp": "00:39:09",
+          "text": "我这个应用比较特别，模拟器跑不了，因为它会调用 GPU、NPU 的能力",
+          "verbatim": "而且我这个应用比较特别，它模拟器跑不了，因为它会调用GBU npu的能力"
+        }
+      ],
+      "img_slot": "img-p06",
+      "img_desc": "鸿蒙 PC 多设备预览器分包报错及 PC 标题栏/无小白条失真界面示意",
+      "needs_so_what": false
+    },
+    {
+      "id": "P-007",
+      "title": "新能力可发现性差、黄区内网不可用且 CLI 关键交互违背开发者习惯",
+      "severity": "严重",
+      "type": "交互操作类",
+      "module": "入口引导 / 内网部署 / CLI 日志",
+      "stages": [
+        "A1",
+        "A2",
+        "E3"
+      ],
+      "affected_users": [
+        "U01",
+        "U04",
+        "U05",
+        "U08",
+        "U11",
+        "U12",
+        "U19",
+        "U20"
+      ],
+      "affected_count": 8,
+      "affected_pct": 38.1,
+      "phenomenon": "8/21 有效开发者反映“能力做了但找不到、装不上或不好用”：不知 DevEco Code、不知自动签名、不知 DevEco Testing、未发现历史日志与 Profiler、不知装完 DevEco CLI 需跑第二步 deveco-cli init 自动装 Skill 且没注意本地 docs 知识库；华为内部黄区装不上新版 DevEco Code；deveco-cli log 非流式输出无法配合 grep 管道且 keyword 匹配逻辑不清。",
+      "root_cause": "可能原因（推断）：功能迭代未配套场景化引导与迁移提示，内网隔离环境适配滞后，部分 CLI 子命令未对齐 Unix 管道习惯。",
+      "recommendations": {
+        "P0": "CLI 安装完成自动提示并引导执行 deveco-cli init；推动新版 DevEco Code 黄区内网可用与旧版 CodeGenie 入口平滑迁移。",
+        "P1": "改造 deveco-cli log 支持流式输出兼容 grep 管道并明确修缮 keyword 匹配规则；提升历史日志、Profiler 与本地 docs 入口可见性。",
+        "P2": "在首次新建工程与报错处提供情境化能力发现提示（如一键启用自动签名/测试工具）。"
+      },
+      "acceptance": "新装 CLI 开发者 100% 感知并完成 init 关联；终端可直接执行 deveco-cli log | grep 过滤日志；黄区可一键安装新版 DevEco Code。",
+      "owner": "待业务方认领",
+      "status": "待业务方反馈",
+      "quotes": [
+        {
+          "user_id": "U08",
+          "stage_id": "A2",
+          "timestamp": "08:22",
+          "text": "这个〔deveco-cli〕init 我还没用过，我都是自己配的",
+          "verbatim": "这个unt我还没用过，我都是自己配的。"
+        },
+        {
+          "user_id": "U08",
+          "stage_id": "E3",
+          "timestamp": "30:39",
+          "text": "deveco-cli log 用起来不太顺手，需要先 fetch 再打印，对 grep 不太友好",
+          "verbatim": "log这个东西用起来不是太顺手，因为它是需要先。先fetch,然后再打印带来一个问题，就是它对grap貌似不太友好。"
+        },
+        {
+          "user_id": "U05",
+          "stage_id": "A2",
+          "timestamp": "",
+          "text": "我不知道有这个GUI,知道的话，我可能就会用了",
+          "verbatim": "我不知道有这个GUI,知道的话，我可能就会用了"
+        }
+      ],
+      "img_slot": "img-p07",
+      "img_desc": "DevEco CLI init 两步引导盲区与 deveco-cli log 管道过滤失败示意",
+      "needs_so_what": false
+    },
+    {
+      "id": "P-008",
+      "title": "鸿蒙 PC 版 IDE 屏效低、Code 放中间页签切页烦，且缺插件生态与融合容器联动",
+      "severity": "严重",
+      "type": "视觉设计类",
+      "module": "鸿蒙 PC 版 IDE 布局 / 扩展生态",
+      "stages": [
+        "A2",
+        "D2",
+        "E1",
+        "E4"
+      ],
+      "affected_users": [
+        "U01",
+        "U05",
+        "U06",
+        "U08"
+      ],
+      "affected_count": 4,
+      "affected_pct": 19.05,
+      "phenomenon": "在鸿蒙 PC 与重度 IDE 场景下，布局与扩展短板突出：鸿蒙 PC 版默认字号、图标、对话框边框与目录树缩进偏大导致笔记本/平板屏效极低；DevEco Code 放中间页签导致看代码和对话反复切 Tab（U01、U06 一致强烈要求放侧边栏并排）；鸿蒙 PC 版无法装三方插件（「整个 IDE 都是死的」）、缺 Win/Mac 的 3D UI 层级检查与单步调试，且融合开发引擎（Linux 容器）不能被 Agent 操控、无法 SSH 直连、无图形化；Win 版则在大改动索引时占 5–6G 内存卡顿。",
+      "root_cause": "可能原因（推断）：鸿蒙 PC 版 IDE 仍在追齐基础可用性，界面信息密度适配、侧边栏分屏交互、插件机制与 OS 级容器开放尚未完成闭环。",
+      "recommendations": {
+        "P0": "支持 DevEco Code 侧边栏常驻与任意代码文件并排；优化鸿蒙 PC 笔记本/平板自适应缩放、默认字号与边框屏效。",
+        "P1": "补齐鸿蒙 PC 版单步动态调试与三方插件扩展能力；推进 AI 直接联动终端日志过滤与 Git AI 自动生成 Commit Message。",
+        "P2": "联合鸿蒙 PC OS 侧开放融合开发引擎 Agent 操控权限、SSH 直连与图形化；优化 Win 版大工程内存占用。"
+      },
+      "acceptance": "鸿蒙 PC 14 寸笔记本下同屏可清晰并排展示目录树、代码与侧边栏 Code 对话，无需频繁切 Tab 即可手改小样式。",
+      "owner": "待业务方认领",
+      "status": "待业务方反馈",
+      "quotes": [
+        {
+          "user_id": "U06",
+          "stage_id": "D2",
+          "timestamp": "",
+          "text": "这个dialecal code建议是把它放到侧边栏的这么一个位置，而不是放到中间了",
+          "verbatim": "这个dialecal code建议是把它放到侧边栏的这么一个位置，而不是放到中间了"
+        },
+        {
+          "user_id": "U06",
+          "stage_id": "A2",
+          "timestamp": "",
+          "text": "整个id都是死的，他没有办法去加扩展",
+          "verbatim": "整个id都是死的，他没有办法去加扩展"
+        },
+        {
+          "user_id": "U08",
+          "stage_id": "E4",
+          "timestamp": "47:07",
+          "text": "Profiler 我倒是还没怎么用过，但调试这部分目前好像还没有哪个 Agent 能做到单步调试",
+          "verbatim": "那profilor我倒是还没怎么用过，但是关于调试这部分调试目前好像还没有哪个agent能做到单步调试。"
+        }
+      ],
+      "img_slot": "img-p08",
+      "img_desc": "鸿蒙 PC 版 DevEco Code 中间页签切页与侧边栏高屏效布局对比示意",
+      "needs_so_what": false
+    },
+    {
+      "id": "P-009",
+      "title": "AI 产出冗余代码、初版假成功与人工评审负载过重",
+      "severity": "一般",
+      "type": "产品功能类",
+      "module": "代码评审 / 合规自证 / Ask 规划",
+      "stages": [
+        "D4",
+        "F4",
+        "G2"
+      ],
+      "affected_users": [
+        "U01",
+        "U04",
+        "U05",
+        "U07",
+        "U09",
+        "U10",
+        "U16",
+        "U20",
+        "U22"
+      ],
+      "affected_count": 9,
+      "affected_pct": 42.86,
+      "phenomenon": "9/21 有效开发者面临 AI 产出信任核验成本：系统底层不能接受 AI 擅自加保底冗余代码或破坏时序（U01），AI 曾根因分析头头是道但改歪；复杂新特性或打包场景易出现「提示成功但实际未成/假数据」（U04、U07、U22）；中厂团队 AI 代码产出量大导致人工评审跟不上（U20），政企仍严守人工黑盒 + 同事读代码 + SQL 注入安全扫描（U09）。",
+      "root_cause": "可能原因（推断）：AI 输出缺少可机验的改动边界摘要、合规自证卡片与分级风险高亮，迫使高要求团队在全量逐行读代码与盲信之间两难。",
+      "recommendations": {
+        "P0": "在改动总结中提供「按文件—行对照 + 越界改动预警 + 已跑用例/合规自证卡片」。",
+        "P1": "强化只读 Ask 影响分析模式（大改动/SDK 升级前评估间接影响）与按风险分级的 AI-review-AI 预审。",
+        "P2": "在工程评审中无缝挂接传统安全扫描（SQL 注入/性能基线）结果。"
+      },
+      "acceptance": "评审人可先看高风险改动清单与实测验证证据，显著缩短无差别通读 AI 样板代码的时间。",
+      "owner": "待业务方认领",
+      "status": "待业务方反馈",
+      "quotes": [
+        {
+          "user_id": "U01",
+          "stage_id": "F4",
+          "timestamp": "",
+          "text": "看着他说的头头是道，但是他本身的他的一个方向是错的",
+          "verbatim": "看着他说的头头是道，但是他本身的他的一个方向是错的"
+        },
+        {
+          "user_id": "U07",
+          "stage_id": "F4",
+          "timestamp": "00:28:57",
+          "text": "说是成功，实际上没有成功，所以也是调了好几个版",
+          "verbatim": "对，说是成功，实际上没有成功，所以也是调了好几个版"
+        },
+        {
+          "user_id": "U09",
+          "stage_id": "F1",
+          "timestamp": "00:47:57",
+          "text": "AI 做测试只能做单元测试自己先测一把，最终还是以人测的结果为准",
+          "verbatim": "因为ai去做测试，它只能是在微做的一个单元测试。就是说做好了一个功能，让他自己先测一把，但是我们最终以什么为准呢？还是以人测的结果为准。"
+        }
+      ],
+      "img_slot": "img-p09",
+      "img_desc": "AI 改动合规自证卡片与按风险分级评审视图示意",
+      "needs_so_what": false
+    },
+    {
+      "id": "P-010",
+      "title": "设计稿转 ArkTS 链路断裂，跨端 UI 一致性缺少自动化比对",
+      "severity": "一般",
+      "type": "交互操作类",
+      "module": "D2C 设计还原 / 跨端 UI 走查",
+      "stages": [
+        "B4",
+        "F3"
+      ],
+      "affected_users": [
+        "U02",
+        "U09",
+        "U12",
+        "U16",
+        "U17"
+      ],
+      "affected_count": 5,
+      "affected_pct": 23.81,
+      "phenomenon": "5/21 有效开发者反馈 UI 还原与跨端走查摩擦：设计稿转 ArkTS 被迫绕道 React（U02），或 Figma MCP 还原切图类 UI 效果不如直接贴截图（U12）；三端 UI 细节不一致缺少自动检查手段且设计师常缺鸿蒙真机（U02）；手绘草图精度低不适合直接喂 AI（U09 坚持用 Figma/PS 规范原型）。",
+      "root_cause": "可能原因（推断）：设计系统 Token 到 ArkTS 组件的直接映射与跨端视觉 Diff 能力尚未普及。",
+      "recommendations": {
+        "P0": "打通 Figma / Pixso 设计稿与鸿蒙设计系统 Token 直出 ArkTS 组件的规范链路。",
+        "P1": "提供多设备/跨端视觉截图自动比对与差异标注工具，降低设计师无真机走查成本。",
+        "P2": "沉淀高保真切图/系统图标自动映射规范，减少动态布局还原失真。"
+      },
+      "acceptance": "设计稿直出 ArkTS 无需经 React 中转，跨端 UI 走查可自动标出布局与组件差异。",
+      "owner": "待业务方认领",
+      "status": "待业务方反馈",
+      "quotes": [
+        {
+          "user_id": "U12",
+          "stage_id": "C1",
+          "timestamp": "",
+          "text": "还不如把那个截图直接直接粘贴到那个对话框里面",
+          "verbatim": "还不如把那个截图直接直接粘贴到那个对话框里面"
+        },
+        {
+          "user_id": "U09",
+          "stage_id": "B4",
+          "timestamp": "01:18:13",
+          "text": "手绘的没有，因为手绘线条不圆不直还是会有问题，一般用 Figma、原型工具或 PS 生成再给 AI",
+          "verbatim": "手绘的没有，因为我觉得手绘的他可能还是有问题的。"
+        }
+      ],
+      "img_slot": "img-p10",
+      "img_desc": "设计稿直出 ArkTS 与三端 UI 走查差异比对示意",
+      "needs_so_what": false
+    }
+  ],
+  "severity_dist": [
+    {
+      "label": "致命",
+      "count": 4,
+      "pct": 40.0
+    },
+    {
+      "label": "严重",
+      "count": 4,
+      "pct": 40.0
+    },
+    {
+      "label": "一般",
+      "count": 2,
+      "pct": 20.0
+    },
+    {
+      "label": "提示",
+      "count": 0,
+      "pct": 0.0
+    }
+  ],
+  "type_dist": [
+    {
+      "label": "产品功能类",
+      "count": 3,
+      "pct": 30.0
+    },
+    {
+      "label": "信息设计类",
+      "count": 1,
+      "pct": 10.0
+    },
+    {
+      "label": "交互操作类",
+      "count": 3,
+      "pct": 30.0
+    },
+    {
+      "label": "系统性能类",
+      "count": 1,
+      "pct": 10.0
+    },
+    {
+      "label": "业务流程类",
+      "count": 1,
+      "pct": 10.0
+    },
+    {
+      "label": "视觉设计类",
+      "count": 1,
+      "pct": 10.0
+    }
+  ],
+  "needs": [
+    {
+      "id": "R-001",
+      "source_issues": [
+        "P-001",
+        "P-002"
+      ],
+      "title": "鸿蒙全栈能力开放（Linux/PC CLI 拉齐 + 沙箱权限）与产品矩阵收口并轨",
+      "value_tag": "高价值（战略级）",
+      "category": "CLI/API 设计 · 产品架构",
+      "background": "极客要求将构建、调试、设备与知识能力彻底开放给通用 Agent，政企团队则要求收口码道/DevEco Code/Studio 减少命名与切换割裂。",
+      "desire": "「底层彻底开放、上层入口收口」——既能用任意通用 Agent + CLI 无障碍跑完端到端，也能让政企/新手用一个统一工具搞定开发到出包。",
+      "opportunity": "以标准 CLI/MCP 作为唯一底层契约，上层整合统一 AI IDE 入口，实现双客群兼得。",
+      "quotes": [
+        {
+          "user_id": "U09",
+          "stage_id": "A2",
+          "timestamp": "01:33:55",
+          "text": "能不能把码道〔、DevEco Code、DevEco Studio〕都整合成一个，就不要搞太多",
+          "verbatim": "能不能就是把比如说马到，相当于大家都整合成一个，就不要搞太多。"
+        },
+        {
+          "user_id": "U08",
+          "stage_id": "C1",
+          "timestamp": "16:11",
+          "text": "经常很多 Agent 用 hdc 用不利索，但 DevEco CLI 可以，相当于多把 hdc 的一些功能透传出来",
+          "verbatim": "经常很多isn't它用HDC用不利索，但是带mico CLI就可以。就相当于多把这个多把hdc的一些功能透传出来。"
+        }
+      ],
+      "img_slot": "img-r01",
+      "img_desc": "底层 CLI/MCP 开放与上层一体化入口双轨架构示意",
+      "affected_users": [
+        "U02",
+        "U05",
+        "U08",
+        "U09",
+        "U12",
+        "U14"
+      ],
+      "affected_count": 6,
+      "affected_pct": 28.57
+    },
+    {
+      "id": "R-002",
+      "source_issues": [
+        "P-003"
+      ],
+      "title": "新特性「完整可运行工程 Demo（人机可读）」+ 标准 AGENTS.md 模板",
+      "value_tag": "高价值",
+      "category": "文档/示例",
+      "background": "鸿蒙 7.0 端侧 3DGS 等新特性仅给零散片段导致 AI 初版假成功；鸿蒙 PC 缺标准环境约束导致 AI 频繁钻牛角尖打转。",
+      "desire": "每个新特性配套人能跑、AI 能直接读的完整工程 Demo 与版本标注知识源，同时提供鸿蒙 PC 标准 AGENTS.md 防踩坑模板。",
+      "opportunity": "用权威可跑工程 + 环境红线替代短命的 API 补丁型 Skill，大幅降低首次编译失败率。",
+      "quotes": [
+        {
+          "user_id": "U07",
+          "stage_id": "C1",
+          "timestamp": "00:23:08",
+          "text": "我直接是用 Trae 把官方的视频拿下来，把里面全部录音转成文字，再结合官方的 PPT，重新整理了一大份关于端侧的教程",
+          "verbatim": "我直接是用煊e.把广传的视频拿下来，然后把它的里面全部录音转成文字。再结合官方的ppt,重新整理了一大份关于端侧的"
+        },
+        {
+          "user_id": "U08",
+          "stage_id": "A3",
+          "timestamp": "00:08",
+          "text": "本机的环境是 PC 系统，在绝大部分情况下，你需要把它当作一个正常的 Linux 系统，然后使用 bash 执行 Linux 命令",
+          "verbatim": "本机的环境是PC系统，在绝大部分情况下，你需要把它设为一个正常的linux系统，然后使用bash进行这个linux命令。"
+        }
+      ],
+      "img_slot": "img-r02",
+      "img_desc": "人机双可读官方工程 Demo 与 AGENTS.md 模板结构示意",
+      "affected_users": [
+        "U07",
+        "U08",
+        "U10",
+        "U13",
+        "U15"
+      ],
+      "affected_count": 5,
+      "affected_pct": 23.81
+    },
+    {
+      "id": "R-003",
+      "source_issues": [
+        "P-004",
+        "P-005",
+        "P-008"
+      ],
+      "title": "DevEco Code 补齐识图/外链/BYOM、侧边栏高屏效、Checkpoint 回退与确认强提醒",
+      "value_tag": "高价值",
+      "category": "交互操作 · 模型底座",
+      "background": "内置 Code 因不能识图/外链、170K 上下文撞墙、中间页签切页烦、缺 Checkpoint 回退及中途提问无提醒，导致重度用户外流。",
+      "desire": "保留侧边栏高屏效并排手改，支持识图/外链/BYOM 接自有强模型、对话级 Checkpoint 一键回退、确认强提醒与语音转文字落框核对。",
+      "opportunity": "一次性补齐内置 Code 留存四大硬门槛，同时承接高频人机协同与异步并行流。",
+      "quotes": [
+        {
+          "user_id": "U07",
+          "stage_id": "C4",
+          "timestamp": "00:55:54",
+          "text": "他跑完了有提示，但是他在〔弹出〕选择的时候经常是没提示，所以我就没有去选，就变成干等",
+          "verbatim": "他跑完了有提示，但是他在选择的时候经常是。没提示，所以我就没有去选，我就变成根腾"
+        },
+        {
+          "user_id": "U09",
+          "stage_id": "C1",
+          "timestamp": "00:40:09",
+          "text": "不纯粹丢个语音音频给他，我担心他理解出差导致前面生成的东西返工〔应该转文字进框人核对后再发〕",
+          "verbatim": "不纯粹的丢个语音音频给他，那我就相当于有一个担心，就是他的理解出差了，是不是我以前生成的东西可能就会有一些。返工的情况。"
+        }
+      ],
+      "img_slot": "img-r03",
+      "img_desc": "侧边栏 Code + Checkpoint 回退 + 语音转文字落框确认交互示意",
+      "affected_users": [
+        "U01",
+        "U06",
+        "U07",
+        "U09",
+        "U11",
+        "U12",
+        "U16"
+      ],
+      "affected_count": 7,
+      "affected_pct": 33.33
+    },
+    {
+      "id": "R-004",
+      "source_issues": [
+        "P-006"
+      ],
+      "title": "后台窗口级安全 UI 测试/截图与「轻量预览 + 真实模拟器」双轨验证",
+      "value_tag": "高价值",
+      "category": "调试体验 · 安全隐私",
+      "background": "AI 测 UI 抢全局鼠标存在隐私截屏上传风险；鸿蒙 PC 多设备预览器跑不了分包且手机特性失真；端侧算力模拟器跑不了。",
+      "desire": "虚拟设备支持后台控件树操作与窗口级截图；提供单包轻量预览与硬分包真实手机模拟器双轨，并打通通信共享双机调试。",
+      "opportunity": "建立鸿蒙 PC 独有的安全、高保真、多形态端到端调试验证护城河。",
+      "quotes": [
+        {
+          "user_id": "U08",
+          "stage_id": "F1",
+          "timestamp": "02:10",
+          "text": "他如果自己去测试 UI 了，那就和我抢鼠标，甚至是对我自己的浏览内容进行截屏上传",
+          "verbatim": "他如果自己去测试ui了，那就和我抢鼠标，甚至是对我自己的浏览内容进行截屏上传。"
+        },
+        {
+          "user_id": "U08",
+          "stage_id": "F3",
+          "timestamp": "32:31",
+          "text": "PC 有它专属的设计，比如底部没有小白条，你测不了导航避让〔且按钮变方形、缺手机动效、触控板滚不动〕",
+          "verbatim": "Pc有一些它专属的设计，比如说底部没有小白条，你测不了这个导航避让。"
+        }
+      ],
+      "img_slot": "img-r04",
+      "img_desc": "后台虚拟设备窗口级隔离测试与双轨模拟示意",
+      "affected_users": [
+        "U06",
+        "U07",
+        "U08",
+        "U15",
+        "U16"
+      ],
+      "affected_count": 5,
+      "affected_pct": 23.81
+    },
+    {
+      "id": "R-005",
+      "source_issues": [
+        "P-002"
+      ],
+      "title": "双轨交付：开放生态一键上架 API/Skill + 政企低权限本地多证书安全出包",
+      "value_tag": "中高价值",
+      "category": "配置/环境 · 业务流程",
+      "background": "独立与中厂团队渴求创建应用、重签名、预检与上架全自动化（替代脆弱浏览器模拟），而政企团队受内外网和合规红线约束拒绝自动部署权限。",
+      "desire": "开放生态巩固 Studio 一键传 AGC 并开放 AGC API/Skill（防混淆手动签名）；政企提供低权限本地多证书签名与包体体积构成诊断。",
+      "opportunity": "用同一构建底座支持两种合规交付模式，覆盖从独立开发者到政企信创全场景。",
+      "quotes": [
+        {
+          "user_id": "U07",
+          "stage_id": "H2",
+          "timestamp": "00:20:10",
+          "text": "〔DevEco Studio〕现在有一个上传到 AGC 直接上传包的功能，上传完就不用再选本地地址传 .app 文件，挺方便的",
+          "verbatim": "里面有，现在他有一个上传到。agc直接上架的功能就直接上传包的功能上传完，我就不用再。选择本地地址上传点app这个文件。这个还是挺方便的"
+        },
+        {
+          "user_id": "U09",
+          "stage_id": "H2",
+          "timestamp": "00:53:29",
+          "text": "尝试过让外部 AI 工具打包，但打出来的包有时体积比较大又搞不清原因，还是用原生 IDE 编译签名",
+          "verbatim": "其实有的时候也尝试过，让他们去做一些打包。但是感觉那个打出来的包，有的时候它体积会比较大，又搞不清是个是咋回事"
+        }
+      ],
+      "img_slot": "img-r05",
+      "img_desc": "开放生态自动化上架与政企本地多证书安全出包双轨流程示意",
+      "affected_users": [
+        "U02",
+        "U04",
+        "U07",
+        "U08",
+        "U09",
+        "U11",
+        "U12",
+        "U20"
+      ],
+      "affected_count": 8,
+      "affected_pct": 38.1
+    },
+    {
+      "id": "R-006",
+      "source_issues": [
+        "P-001",
+        "P-005"
+      ],
+      "title": "政企「私有化 / 独享 Agent（数据不出域）」与移动端跨设备接续",
+      "value_tag": "中高价值",
+      "category": "集成/兼容 · 安全合规",
+      "background": "政府与国央企因数据不出域全面禁用国外模型；同时越来越多开发者在通勤、居家、睡前用手机远程查看电脑端长程任务进度。",
+      "desire": "提供数据不出域、底层知识不共享的私有化独享 Agent 部署方案，并打通桌面与移动端同账号任务状态续跑（切换模式保留历史对话）。",
+      "opportunity": "抢占政企信创增量窗口，同时满足个人与头部团队的异步长程研发节奏。",
+      "quotes": [
+        {
+          "user_id": "U09",
+          "stage_id": "C2",
+          "timestamp": "00:35:59",
+          "text": "项目涉及政府和国央企数据安全要求，选型时国外工具和模型基本没用",
+          "verbatim": "它涉及到一个政府和国央企这种，它有一些数据安全的要求。那么我们选型的时候。像国外的那些模那些工具和模型基本上没用"
+        },
+        {
+          "user_id": "U07",
+          "stage_id": "C4",
+          "timestamp": "00:55:54",
+          "text": "他跑完了有提示，但是他在〔弹出〕选择的时候经常是没提示，所以我就没有去选，就变成干等",
+          "verbatim": "他跑完了有提示，但是他在选择的时候经常是。没提示，所以我就没有去选，我就变成根腾"
+        }
+      ],
+      "img_slot": "img-r06",
+      "img_desc": "政企数据不出域私有化部署与桌面-手机异步续跑架构示意",
+      "affected_users": [
+        "U02",
+        "U07",
+        "U09",
+        "U12",
+        "U14"
+      ],
+      "affected_count": 5,
+      "affected_pct": 23.81
+    }
+  ],
+  "participants": [
+    {
+      "user_id": "U01",
+      "role_id": "R1",
+      "role_name": "系统底层开发者",
+      "batch": "第二批（2026-11–12）",
+      "source_type": "内部",
+      "evidence_count": 29,
+      "pain_count": 22,
+      "stages_covered": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "stages_count": 8,
+      "valid_status": "有效样本",
+      "observation_record": "未采集（深度访谈）"
+    },
+    {
+      "user_id": "U02",
+      "role_id": "R2",
+      "role_name": "AI 托管型多端应用开发者",
+      "batch": "第二批（2026-11–12）",
+      "source_type": "外部",
+      "evidence_count": 31,
+      "pain_count": 18,
+      "stages_covered": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "stages_count": 8,
+      "valid_status": "有效样本",
+      "observation_record": "未采集（深度访谈）"
+    },
+    {
+      "user_id": "U03",
+      "role_id": "R4",
+      "role_name": "学习者",
+      "batch": "第二批（2026-11–12）",
+      "source_type": "外部",
+      "evidence_count": 16,
+      "pain_count": 7,
+      "stages_covered": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "H"
+      ],
+      "stages_count": 7,
+      "valid_status": "低价值参考（不计入有效统计）",
+      "observation_record": "未采集（深度访谈）"
+    },
+    {
+      "user_id": "U04",
+      "role_id": "R3",
+      "role_name": "个人／小团队开发者",
+      "batch": "第二批（2026-11–12）",
+      "source_type": "外部",
+      "evidence_count": 22,
+      "pain_count": 11,
+      "stages_covered": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "H"
+      ],
+      "stages_count": 7,
+      "valid_status": "有效样本",
+      "observation_record": "未采集（深度访谈）"
+    },
+    {
+      "user_id": "U05",
+      "role_id": "R1",
+      "role_name": "系统底层开发者",
+      "batch": "第二批（2026-11–12）",
+      "source_type": "内部",
+      "evidence_count": 20,
+      "pain_count": 20,
+      "stages_covered": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "stages_count": 8,
+      "valid_status": "有效样本",
+      "observation_record": "未采集（深度访谈）"
+    },
+    {
+      "user_id": "U06",
+      "role_id": "R3",
+      "role_name": "个人／小团队开发者",
+      "batch": "第二批（2026-11–12）",
+      "source_type": "外部",
+      "evidence_count": 13,
+      "pain_count": 10,
+      "stages_covered": [
+        "A",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "stages_count": 7,
+      "valid_status": "有效样本",
+      "observation_record": "未采集（深度访谈）"
+    },
+    {
+      "user_id": "U07",
+      "role_id": "R3",
+      "role_name": "个人／小团队开发者",
+      "batch": "第二批（2026-11–12）",
+      "source_type": "外部",
+      "evidence_count": 20,
+      "pain_count": 17,
+      "stages_covered": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "H"
+      ],
+      "stages_count": 7,
+      "valid_status": "有效样本",
+      "observation_record": "未采集（深度访谈）"
+    },
+    {
+      "user_id": "U08",
+      "role_id": "R3",
+      "role_name": "个人／小团队开发者",
+      "batch": "第二批（2026-11–12）",
+      "source_type": "外部",
+      "evidence_count": 17,
+      "pain_count": 16,
+      "stages_covered": [
+        "A",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "stages_count": 7,
+      "valid_status": "有效样本",
+      "observation_record": "未采集（深度访谈）"
+    },
+    {
+      "user_id": "U09",
+      "role_id": "R8",
+      "role_name": "中厂／政企定开应用团队",
+      "batch": "第二批（2026-11–12）",
+      "source_type": "外部",
+      "evidence_count": 14,
+      "pain_count": 8,
+      "stages_covered": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "stages_count": 8,
+      "valid_status": "有效样本",
+      "observation_record": "未采集（深度访谈）"
+    },
+    {
+      "user_id": "U10",
+      "role_id": "R3",
+      "role_name": "个人／小团队开发者",
+      "batch": "第一批（2026-06）",
+      "source_type": "外部",
+      "evidence_count": 30,
+      "pain_count": 11,
+      "stages_covered": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "stages_count": 6,
+      "valid_status": "有效样本",
+      "observation_record": "未采集（深度访谈）"
+    },
+    {
+      "user_id": "U11",
+      "role_id": "R3",
+      "role_name": "个人／小团队开发者",
+      "batch": "第一批（2026-06）",
+      "source_type": "外部",
+      "evidence_count": 29,
+      "pain_count": 15,
+      "stages_covered": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "stages_count": 8,
+      "valid_status": "有效样本",
+      "observation_record": "未采集（深度访谈）"
+    },
+    {
+      "user_id": "U12",
+      "role_id": "R3",
+      "role_name": "个人／小团队开发者",
+      "batch": "第一批（2026-06）",
+      "source_type": "外部",
+      "evidence_count": 37,
+      "pain_count": 19,
+      "stages_covered": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "stages_count": 8,
+      "valid_status": "有效样本",
+      "observation_record": "未采集（深度访谈）"
+    },
+    {
+      "user_id": "U13",
+      "role_id": "R3",
+      "role_name": "个人／小团队开发者",
+      "batch": "第一批（2026-06）",
+      "source_type": "外部",
+      "evidence_count": 25,
+      "pain_count": 10,
+      "stages_covered": [
+        "A",
+        "C",
+        "D",
+        "E",
+        "F",
+        "H"
+      ],
+      "stages_count": 6,
+      "valid_status": "有效样本",
+      "observation_record": "未采集（深度访谈）"
+    },
+    {
+      "user_id": "U14",
+      "role_id": "R3",
+      "role_name": "个人／小团队开发者",
+      "batch": "第一批（2026-06）",
+      "source_type": "外部",
+      "evidence_count": 34,
+      "pain_count": 15,
+      "stages_covered": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "H"
+      ],
+      "stages_count": 7,
+      "valid_status": "有效样本",
+      "observation_record": "未采集（深度访谈）"
+    },
+    {
+      "user_id": "U15",
+      "role_id": "R9",
+      "role_name": "鸿蒙培训讲师",
+      "batch": "第一批（2026-06）",
+      "source_type": "外部",
+      "evidence_count": 32,
+      "pain_count": 18,
+      "stages_covered": [
+        "A",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "stages_count": 5,
+      "valid_status": "有效样本",
+      "observation_record": "未采集（深度访谈）"
+    },
+    {
+      "user_id": "U16",
+      "role_id": "R3",
+      "role_name": "个人／小团队开发者",
+      "batch": "第一批（2026-06）",
+      "source_type": "外部",
+      "evidence_count": 42,
+      "pain_count": 18,
+      "stages_covered": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "stages_count": 8,
+      "valid_status": "有效样本",
+      "observation_record": "未采集（深度访谈）"
+    },
+    {
+      "user_id": "U17",
+      "role_id": "R3",
+      "role_name": "个人／小团队开发者",
+      "batch": "第一批（2026-06）",
+      "source_type": "外部",
+      "evidence_count": 25,
+      "pain_count": 11,
+      "stages_covered": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "H"
+      ],
+      "stages_count": 7,
+      "valid_status": "有效样本",
+      "observation_record": "未采集（深度访谈）"
+    },
+    {
+      "user_id": "U18",
+      "role_id": "R3",
+      "role_name": "个人／小团队开发者",
+      "batch": "第一批（2026-06）",
+      "source_type": "外部",
+      "evidence_count": 36,
+      "pain_count": 14,
+      "stages_covered": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "stages_count": 8,
+      "valid_status": "有效样本",
+      "observation_record": "未采集（深度访谈）"
+    },
+    {
+      "user_id": "U19",
+      "role_id": "R4",
+      "role_name": "学习者",
+      "batch": "第一批（2026-06）",
+      "source_type": "外部",
+      "evidence_count": 41,
+      "pain_count": 15,
+      "stages_covered": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "H"
+      ],
+      "stages_count": 7,
+      "valid_status": "有效样本",
+      "observation_record": "未采集（深度访谈）"
+    },
+    {
+      "user_id": "U20",
+      "role_id": "R8",
+      "role_name": "中厂／政企定开应用团队",
+      "batch": "第一批（2026-06）",
+      "source_type": "外部",
+      "evidence_count": 33,
+      "pain_count": 17,
+      "stages_covered": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "stages_count": 8,
+      "valid_status": "有效样本",
+      "observation_record": "未采集（深度访谈）"
+    },
+    {
+      "user_id": "U21",
+      "role_id": "R3",
+      "role_name": "个人／小团队开发者",
+      "batch": "第一批（2026-06）",
+      "source_type": "外部",
+      "evidence_count": 28,
+      "pain_count": 7,
+      "stages_covered": [
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "H"
+      ],
+      "stages_count": 6,
+      "valid_status": "有效样本",
+      "observation_record": "未采集（深度访谈）"
+    },
+    {
+      "user_id": "U22",
+      "role_id": "R8",
+      "role_name": "中厂／政企定开应用团队",
+      "batch": "第一批（2026-06）",
+      "source_type": "外部",
+      "evidence_count": 34,
+      "pain_count": 12,
+      "stages_covered": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "stages_count": 6,
+      "valid_status": "有效样本",
+      "observation_record": "未采集（深度访谈）"
+    }
+  ]
+}

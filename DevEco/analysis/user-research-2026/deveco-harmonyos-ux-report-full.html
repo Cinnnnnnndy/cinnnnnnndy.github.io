@@ -1,0 +1,1701 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>鸿蒙开发者 AI 与 IDE 体验深度评估报告 · v4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAFAFB;--card:#FFFFFF;--soft:#F2F2F4;--tag:#EEEEF0;
+  --ink:#0A0A0A;--ink-2:#1F1F23;--ink-soft:#525258;--muted:#8B8B91;
+  --line:#E5E5E8;--line-strong:#0A0A0A;
+  --mint:#00C896;--coral:#FF6B6B;--blue:#3B82F6;--amber:#FFB800;--violet:#8B5CF6;--pink:#EC4899;
+  --callout-bg:#FFFBEC;--callout-border:#F5E6B8;--callout-hl:#FFE19E;
+  --sev-fatal:#DC2626;--sev-fatal-soft:#FEE2E2;
+  --sev-serious:#EA580C;--sev-serious-soft:#FFEDD5;
+  --sev-normal:#3B82F6;--sev-normal-soft:#DBEAFE;
+  --sev-hint:#8B8B91;--sev-hint-soft:#F2F2F4;
+  --success:#16A34A;--success-soft:#DCFCE7;
+  --font:'Geist','Inter',-apple-system,BlinkMacSystemFont,'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif;
+  --mono:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:78px}
+body{background:var(--bg);color:var(--ink);font:14px/1.65 var(--font);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,select{font:inherit}
+button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--violet);outline-offset:3px}
+#reading-progress{position:fixed;top:0;left:0;height:2px;background:var(--amber);width:0;z-index:40}
+.topnav{height:64px;position:sticky;top:0;z-index:30;background:rgba(250,250,251,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px;gap:20px}
+.brand{font-weight:600;white-space:nowrap;display:flex;align-items:center;gap:10px;font-size:14px;letter-spacing:-.01em}
+.brand i{display:inline-block;width:8px;height:8px;background:var(--mint);border-radius:50%}
+.brand .badge{background:var(--ink);color:#fff;padding:2px 6px;border-radius:3px;font:500 10px var(--mono)}
+.nav-links{display:flex;gap:4px;overflow:auto;white-space:nowrap}
+.nav-links a{padding:6px 12px;color:var(--ink-soft);font:500 12px var(--mono);border-radius:5px;transition:.15s}
+.nav-links a:hover{color:var(--ink);background:var(--soft)}
+.nav-links a.active{background:var(--ink);color:#fff}
+.nav-meta{font:11px var(--mono);color:var(--muted);white-space:nowrap}
+.screen{max-width:1360px;margin:0 auto;min-height:calc(100vh - 64px);padding:52px 44px 28px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:20px;scroll-margin-top:64px}
+.eyebrow{font:500 11px var(--mono);letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+h1,h2,h3{letter-spacing:-.02em}
+h2{font-size:28px;line-height:1.3;font-weight:600;margin:8px 0 6px}
+h3{font-size:16px;line-height:1.45;font-weight:600;margin-bottom:12px}
+.screen-heading>p{color:var(--ink-soft);max-width:920px;font-size:14.5px}
+.grid{display:grid;gap:16px}
+.two{grid-template-columns:1fr 1fr}
+.three{grid-template-columns:repeat(3,1fr)}
+.four{grid-template-columns:repeat(4,1fr)}
+.issue-cols{grid-template-columns:1.15fr 1fr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px 24px;min-width:0}
+.card p{color:var(--ink-soft)}
+.card p+p{margin-top:10px}
+.card ul{padding-left:18px;color:var(--ink-soft);margin-top:6px}
+.card li{margin:4px 0}
+.stack{display:flex;flex-direction:column;gap:16px;min-width:0}
+.soft-card{background:var(--soft);border-color:var(--line)}
+.source{font:11px/1.6 var(--mono);color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:14px}
+.screen-foot{display:flex;justify-content:space-between;font:10.5px var(--mono);color:var(--muted);padding-top:18px;margin-top:auto}
+.hero-grid{display:grid;grid-template-columns:1.18fr .82fr;gap:32px;align-items:center}
+.hero h1{font-size:clamp(34px,4vw,54px);line-height:1.12;font-weight:600;margin:16px 0 14px}
+.hero h1 span{color:var(--blue)}
+.hero-deck{font-size:16px;color:var(--ink-soft);max-width:660px;line-height:1.6}
+.hero-meta{border-left:2px solid var(--amber);padding-left:14px;font:12px/1.7 var(--mono);color:var(--muted);margin-top:20px}
+.stat-strip{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line-strong);margin-top:6px}
+.stat-strip>div{padding:20px 22px;border-right:1px solid var(--line)}
+.stat-strip>div:last-child{border-right:0}
+.stat-strip span{display:block;font:11px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.stat-strip strong{display:block;font-size:40px;line-height:1.15;font-weight:500;letter-spacing:-.03em;margin:6px 0}
+.stat-strip small{display:block;font-size:12px;color:var(--ink-soft)}
+.stat-strip>div:nth-child(1) strong{color:var(--sev-fatal)}
+.stat-strip>div:nth-child(2) strong{color:var(--blue)}
+.stat-strip>div:nth-child(3) strong{color:#009e76}
+.stat-strip>div:nth-child(4) strong{color:var(--ink)}
+.tldr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:20px 24px;border:1px solid var(--callout-border);background:var(--callout-bg);border-radius:8px}
+.tldr-grid .mono{color:#a87200;font:600 10.5px var(--mono);letter-spacing:.05em}
+.tldr-grid p{margin-top:6px;font-size:13.5px;color:var(--ink-2)}
+.tldr-grid mark{background:var(--callout-hl);color:var(--ink);padding:0 3px;border-radius:2px}
+.chapter{min-height:42vh;justify-content:center;padding-top:60px;padding-bottom:60px}
+.chapter-number{font:600 62px/1 var(--mono);color:#d8d8de;letter-spacing:-.05em}
+.chapter h2{font-size:40px;margin:8px 0 6px}
+.chapter>p{color:var(--ink-soft);font-size:16px;max-width:760px}
+.so{display:flex;gap:20px;align-items:center;background:var(--callout-bg);border:1px solid var(--callout-border);border-radius:8px;padding:18px 22px}
+.so>span{font:600 11px var(--mono);color:#a87200;white-space:nowrap;letter-spacing:.06em}
+.so p{font-size:15.5px;font-weight:500;color:var(--ink)}
+.bar-row{display:grid;grid-template-columns:160px minmax(0,1fr) 92px;gap:14px;align-items:center;margin:12px 0;font-size:12.5px}
+.bar-name{color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track{width:100%;height:10px;background:#ececf0;border-radius:4px;overflow:hidden}
+.fill{height:100%;display:block;border-radius:4px;transition:width .3s}
+.bar-val{font:500 12px var(--mono);text-align:right;color:var(--ink)}
+.donut-layout{display:flex;gap:32px;align-items:center;justify-content:center;padding:16px 0;flex-wrap:wrap}
+.donut{width:170px;height:170px;border-radius:50%;display:grid;place-items:center;flex-shrink:0}
+.donut>div{width:118px;height:118px;background:#fff;border-radius:50%;display:grid;align-content:center;justify-items:center;font-size:34px;font-weight:600}
+.donut small{font:11px var(--mono);color:var(--muted)}
+.legend-list{display:flex;flex-direction:column;gap:10px;font-size:13px}
+.legend-item{display:flex;align-items:center;gap:10px}
+.legend-item i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.legend-item b{margin-left:auto;font-family:var(--mono);font-size:12.5px;padding-left:18px}
+.task-card{display:flex;flex-direction:column;gap:8px;transition:.15s}
+.task-card:hover{border-color:var(--blue);transform:translateY(-2px)}
+.task-top{display:flex;justify-content:space-between;align-items:center}
+.task-num{font:600 11px var(--mono);color:var(--blue)}
+.missing-pill{color:var(--muted);font-style:italic;font-size:12px}
+.missing-line{border-top:1px solid var(--line);padding-top:8px;font:11px var(--mono);color:var(--muted);font-style:italic}
+.problem-tabs{display:flex;gap:6px;overflow:auto;padding:2px 0}
+.problem-tabs a{padding:6px 12px;font:500 11.5px var(--mono);border:1px solid var(--line);border-radius:5px;background:#fff;white-space:nowrap;color:var(--ink-soft)}
+.problem-tabs a:hover{border-color:var(--ink);color:var(--ink)}
+.problem-tabs a.selected{background:var(--ink);color:#fff;border-color:var(--ink)}
+.issue-meta{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);border-radius:8px;background:#fff;overflow:hidden}
+.issue-meta>div{padding:12px 16px;border-right:1px solid var(--line)}
+.issue-meta>div:last-child{border-right:0}
+.issue-meta small{display:block;font:10.5px var(--mono);color:var(--muted);margin-bottom:4px;text-transform:uppercase}
+.issue-meta b{font-size:13px;font-weight:600}
+.sev-chip{display:inline-flex;align-items:center;font:600 11.5px var(--mono);padding:2px 9px;border-radius:4px}
+.is-fatal{background:var(--sev-fatal-soft);color:var(--sev-fatal)}
+.is-serious{background:var(--sev-serious-soft);color:var(--sev-serious)}
+.is-normal{background:var(--sev-normal-soft);color:var(--sev-normal)}
+.is-hint{background:var(--sev-hint-soft);color:var(--sev-hint)}
+.type-chip{display:inline-flex;font:500 11px var(--mono);padding:2px 8px;border-radius:4px;background:var(--tag);color:var(--ink-soft)}
+.val-chip{display:inline-flex;font:600 11px var(--mono);padding:2px 8px;border-radius:4px;background:var(--success-soft);color:var(--success)}
+.rec-row{display:flex;gap:12px;font-size:13px;margin-top:10px;align-items:flex-start}
+.rec-tag{font:600 11px var(--mono);min-width:34px;padding:2px 6px;border-radius:4px;text-align:center}
+.rec-p0{background:var(--sev-fatal-soft);color:var(--sev-fatal)}
+.rec-p1{background:var(--sev-serious-soft);color:var(--sev-serious)}
+.rec-p2{background:var(--sev-normal-soft);color:var(--sev-normal)}
+blockquote.quote-card{margin:0 0 12px;padding:12px 14px;background:#faf8ff;border-left:3px solid #b794f6;border-radius:0 6px 6px 0}
+blockquote.quote-card p{font-size:13px;color:#3b3746}
+blockquote.quote-card footer{font:11px var(--mono);color:var(--violet);margin-top:6px}
+blockquote.quote-card footer span{color:var(--muted);margin-left:8px}
+details.raw-toggle{margin-top:6px;font-size:11.5px;color:var(--muted)}
+details.raw-toggle summary{cursor:pointer;color:#6d57a8}
+.placeholder{background:var(--soft);border:1.5px dashed #c8c8d0;border-radius:8px;min-height:160px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px;color:var(--muted)}
+.placeholder .slot-id{font:600 11px var(--mono);color:var(--ink-soft);background:#fff;border:1px solid var(--line);padding:2px 8px;border-radius:4px;margin-bottom:8px}
+.placeholder p{font-size:12.5px;color:var(--muted);max-width:420px;font-style:italic}
+.table-wrap{overflow:auto;max-height:62vh;border:1px solid var(--line);border-radius:8px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:12.5px;line-height:1.55}
+th{position:sticky;top:0;background:var(--soft);text-align:left;font-weight:600;white-space:nowrap;z-index:2;color:var(--ink)}
+th,td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+td{color:var(--ink-soft)}
+td strong{color:var(--ink);font-weight:600}
+tr:last-child td{border-bottom:0}
+.mono{font-family:var(--mono)}
+.filters{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:12.5px}
+.filters select,.filters button{padding:6px 10px;border:1px solid var(--line);border-radius:5px;background:#fff;color:var(--ink);cursor:pointer}
+.filters button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.filters output{margin-left:auto;font:12px var(--mono);color:var(--muted)}
+@media(max-width:1050px){
+  .screen{padding:34px 20px 22px}
+  .hero-grid,.two,.three,.four,.issue-cols{grid-template-columns:1fr}
+  .stat-strip,.issue-meta{grid-template-columns:1fr 1fr}
+  .tldr-grid{grid-template-columns:1fr}
+  .nav-meta{display:none}
+}
+@media print{
+  .topnav,#reading-progress,.filters,.problem-tabs{display:none}
+  .screen{min-height:0;break-before:page;padding:20px 0;border:0}
+  .table-wrap{max-height:none;overflow:visible}
+}
+</style>
+</head>
+<body>
+<div id="reading-progress"></div>
+<nav class="topnav">
+  <a href="#s0-0" class="brand"><i></i>DEVECO / UX <span class="badge">ToD · v4</span></a>
+  <div class="nav-links">
+    <a href="#s0-0" data-chapter="0" class="active">00 封面</a>
+    <a href="#s1-0" data-chapter="1">01 研究设计</a>
+    <a href="#s2-0" data-chapter="2">02 整体结果</a>
+    <a href="#s3-0" data-chapter="3">03 问题深挖</a>
+    <a href="#s4-0" data-chapter="4">04 需求深挖</a>
+    <a href="#s5-0" data-chapter="5">05 附录</a>
+  </div>
+  <span class="nav-meta">v2.0 · 2026-12-30</span>
+</nav>
+<main>
+<section class="screen hero" id="s0-0" data-chapter="0">
+  <div class="hero-grid">
+    <div>
+      <span class="eyebrow">UX EVALUATION REPORT · ToD · v4 · FULL SNAPSHOT</span>
+      <h1>鸿蒙开发者 AI 与 IDE<br><span>体验深度评估报告</span></h1>
+      <p class="hero-deck">写代码本身已不再是鸿蒙开发最大阻力；工具矩阵割裂、CLI/沙箱与交付断点、新特性缺完整工程 Demo 及 DevEco Code 多模态短板，正在主导开发者去留。</p>
+      <div class="hero-meta">
+        报告版本：v2.0 · 更新日期：2026-12-30<br>
+        深度访谈：有效 n=21（另低价值参考 1，总 22，已匿名 U01–U22）<br>
+        招募问卷：有效 n=140（回收 174，无效 34；未采集单题满意度与 NPS）
+      </div>
+    </div>
+    <div class="placeholder">
+      <span class="slot-id">图槽：img-cover · 待补充</span>
+      <p>建议配图：鸿蒙开发者双端（DevEco Studio / DevEco Code / CLI）核心工作流与体验评估封面示意</p>
+    </div>
+  </div>
+
+  <div class="stat-strip">
+    <div>
+      <span>致命 / 严重问题</span>
+      <strong>4 / 4</strong>
+      <small>共 10 条聚类问题，高危占 80.00%</small>
+    </div>
+    <div>
+      <span>近 4 周 Code 开发占比</span>
+      <strong>33.57%</strong>
+      <small>问卷有效 n=140 中 47 人用于任务（另有 26.43% 流失）</small>
+    </div>
+    <div>
+      <span>有效旅程证据</span>
+      <strong>592</strong>
+      <small>覆盖 21 位有效开发者 · 8 大阶段 · 32 小阶段</small>
+    </div>
+    <div>
+      <span>整体满意度 / NPS</span>
+      <strong style="font-size:28px;color:var(--muted);font-style:italic">未采集</strong>
+      <small>本期无 10 点满意度单题与推荐意愿题，严守红线不估算</small>
+    </div>
+  </div>
+
+  <div class="tldr-grid">
+    <div>
+      <div class="mono">TL;DR 01 · 矩阵与定位</div>
+      <p><mark>15/21（71.43%）</mark>开发者主力编码在外部 Agent；极客拒厂商魔改要通用 CLI，政企混淆 Code/Studio 求整合为一。</p>
+    </div>
+    <div>
+      <div class="mono">TL;DR 02 · 知识与 Skill 分化</div>
+      <p><mark>知识补丁型 Skill</mark> 1–2 周即落后于强模型，真正稀缺的是<mark>新特性完整可跑工程 Demo</mark> 与鸿蒙 PC 标准 <code>AGENTS.md</code> 红线。</p>
+    </div>
+    <div>
+      <div class="mono">TL;DR 03 · 编码后核心断崖</div>
+      <p>Linux/鸿蒙 PC CLI 滞后、沙箱 <code>hdc</code> 隔离、<mark>AI 测 UI 抢鼠标与隐私截屏风险</mark>、多设备预览分包失真与上架断点最痛。</p>
+    </div>
+  </div>
+  <div class="screen-foot"><span>0.0 · 封面与核心概览</span><span>数据源：deveco-harmonyos-ux-data.json · 全部已匿名脱敏</span></div>
+</section>
+
+<section class="screen chapter" id="s1-0" data-chapter="1">
+  <div class="chapter-number">01</div>
+  <h2>研究设计</h2>
+  <p>说明两批深度访谈与招募问卷的研究目的、8 大开发旅程阶段覆盖、22 位匿名被试角色分布与证据适用边界。</p>
+  <div class="screen-foot"><span>1.0 · 章节扉页</span><span>RESEARCH DESIGN</span></div>
+</section>
+
+<section class="screen" id="s1-1" data-chapter="1">
+  <div class="screen-heading">
+    <span class="eyebrow">1.1 · BACKGROUND &amp; MATERIALS</span>
+    <h2>研究目的与材料范围</h2>
+    <p>整合两批鸿蒙开发者深度访谈与 174 份招募问卷，定位 AI 编程时代鸿蒙开发的特有差异、输入范式、验收门槛与工具链断点。</p>
+  </div>
+  <div class="grid two">
+    <div class="card">
+      <h3>研究架构与两批演进</h3>
+      <ul>
+        <li><b>第一批（2026-06 · 13 位，U10–U22）</b>：以 HDC 黑客松与活动现场为主，覆盖个人/小团队 9 人、中厂 2 人、培训讲师 1 人、学习者 1 人；聚焦 IDE、文档、模型选择、多任务、调试与上架。</li>
+        <li><b>第二批（2026-11 至 12 · 9 位，U01–U09）</b>：按最近一次本人真实鸿蒙任务走完 8 阶段全链路，深挖①鸿蒙与通用差异、②给 AI 的输入、③Spec 与验收；其中 U03 因任务距今 14 个月标为低价值参考，不计入强弱统计。</li>
+        <li><b>招募问卷基线（2026-11-17 合并）</b>：回收 174 份，有效 140 份（80.46%），无效 34 份（未作答正式题）；单独统计行为渗透率与工具格局，绝不与访谈分母混用。</li>
+      </ul>
+      <div class="source">另附内部设计协作流程（R10）15 条流程对照证据，不计入 21 位有效开发者统计。</div>
+    </div>
+    <div class="stack">
+      <div class="card">
+        <h3>已采集与未采集材料边界</h3>
+        <ul>
+          <li><b>已采集</b>：22 份深度访谈逐字稿/整理稿、592 条有效开发者旅程证据（含逐字原声、情绪与卡点标注）、140 份有效招募问卷统计。</li>
+          <li><b>未采集（严格标注不估算）</b>：10 点量表整体满意度单题、11 维 ToD 体验量表得分、0–10 NPS 推荐意愿题、逐任务观察完成率/出错次数/耗时、业务方需求接纳率。</li>
+        </ul>
+      </div>
+      <div class="placeholder" style="min-height:140px">
+        <span class="slot-id">图槽：img-bg1 · 待补充</span>
+        <p>建议配图：两批深度访谈与招募问卷研究路径概览图</p>
+      </div>
+    </div>
+  </div>
+  <div class="screen-foot"><span>1.1 · 研究目的与材料范围</span><span>严格区分定性访谈 n=21 与问卷 n=140</span></div>
+</section>
+
+<section class="screen" id="s1-2" data-chapter="1">
+  <div class="screen-heading">
+    <span class="eyebrow">1.2 · JOURNEY COVERAGE</span>
+    <h2>8 大开发旅程阶段测量覆盖</h2>
+    <p>全部 592 条有效开发者证据映射到统一的 8 大阶段、32 小阶段全链路骨架；本轮为深度访谈，任务观察类定量指标均如实标注未采集。</p>
+  </div>
+  <div class="grid four">
+    <div class="card task-card">
+      <div class="task-top"><span class="task-num">STAGE A</span><span class="type-chip">20/21 人覆盖</span></div>
+      <h3 style="margin:0">A 进入项目</h3>
+      <p style="font-size:13px">有效证据 <strong>98</strong> 条 · 含卡点 <strong>51</strong> 条（<strong>52.04%</strong>）· 受阻情绪 <strong>44.90%</strong></p>
+      <div class="missing-line">完成率：未采集 · 出错次数：未采集 · 耗时：未采集（深度访谈）</div>
+    </div>
+    
+    <div class="card task-card">
+      <div class="task-top"><span class="task-num">STAGE B</span><span class="type-chip">17/21 人覆盖</span></div>
+      <h3 style="margin:0">B 理解与对齐需求</h3>
+      <p style="font-size:13px">有效证据 <strong>53</strong> 条 · 含卡点 <strong>18</strong> 条（<strong>33.96%</strong>）· 受阻情绪 <strong>24.53%</strong></p>
+      <div class="missing-line">完成率：未采集 · 出错次数：未采集 · 耗时：未采集（深度访谈）</div>
+    </div>
+    
+    <div class="card task-card">
+      <div class="task-top"><span class="task-num">STAGE C</span><span class="type-chip">21/21 人覆盖</span></div>
+      <h3 style="margin:0">C 把任务交给 AI</h3>
+      <p style="font-size:13px">有效证据 <strong>165</strong> 条 · 含卡点 <strong>72</strong> 条（<strong>43.64%</strong>）· 受阻情绪 <strong>32.12%</strong></p>
+      <div class="missing-line">完成率：未采集 · 出错次数：未采集 · 耗时：未采集（深度访谈）</div>
+    </div>
+    
+    <div class="card task-card">
+      <div class="task-top"><span class="task-num">STAGE D</span><span class="type-chip">21/21 人覆盖</span></div>
+      <h3 style="margin:0">D 编码与迭代</h3>
+      <p style="font-size:13px">有效证据 <strong>81</strong> 条 · 含卡点 <strong>45</strong> 条（<strong>55.56%</strong>）· 受阻情绪 <strong>44.44%</strong></p>
+      <div class="missing-line">完成率：未采集 · 出错次数：未采集 · 耗时：未采集（深度访谈）</div>
+    </div>
+    
+    <div class="card task-card">
+      <div class="task-top"><span class="task-num">STAGE E</span><span class="type-chip">21/21 人覆盖</span></div>
+      <h3 style="margin:0">E 构建与调试</h3>
+      <p style="font-size:13px">有效证据 <strong>78</strong> 条 · 含卡点 <strong>45</strong> 条（<strong>57.69%</strong>）· 受阻情绪 <strong>42.31%</strong></p>
+      <div class="missing-line">完成率：未采集 · 出错次数：未采集 · 耗时：未采集（深度访谈）</div>
+    </div>
+    
+    <div class="card task-card">
+      <div class="task-top"><span class="task-num">STAGE F</span><span class="type-chip">21/21 人覆盖</span></div>
+      <h3 style="margin:0">F 测试与验收</h3>
+      <p style="font-size:13px">有效证据 <strong>48</strong> 条 · 含卡点 <strong>31</strong> 条（<strong>64.58%</strong>）· 受阻情绪 <strong>54.17%</strong></p>
+      <div class="missing-line">完成率：未采集 · 出错次数：未采集 · 耗时：未采集（深度访谈）</div>
+    </div>
+    
+    <div class="card task-card">
+      <div class="task-top"><span class="task-num">STAGE G</span><span class="type-chip">11/21 人覆盖</span></div>
+      <h3 style="margin:0">G 评审与门禁</h3>
+      <p style="font-size:13px">有效证据 <strong>20</strong> 条 · 含卡点 <strong>10</strong> 条（<strong>50.00%</strong>）· 受阻情绪 <strong>30.00%</strong></p>
+      <div class="missing-line">完成率：未采集 · 出错次数：未采集 · 耗时：未采集（深度访谈）</div>
+    </div>
+    
+    <div class="card task-card">
+      <div class="task-top"><span class="task-num">STAGE H</span><span class="type-chip">18/21 人覆盖</span></div>
+      <h3 style="margin:0">H 交付与后续</h3>
+      <p style="font-size:13px">有效证据 <strong>49</strong> 条 · 含卡点 <strong>32</strong> 条（<strong>65.31%</strong>）· 受阻情绪 <strong>53.06%</strong></p>
+      <div class="missing-line">完成率：未采集 · 出错次数：未采集 · 耗时：未采集（深度访谈）</div>
+    </div>
+    </div>
+  <div class="source">数据来源：deveco-harmonyos-ux-data.json · 仅统计 21 位有效开发者（不含 U03 低价值样本与 R10 设计流程）。</div>
+  <div class="screen-foot"><span>1.2 · 8 大开发旅程阶段覆盖</span><span>8 大阶段 · 32 小阶段</span></div>
+</section>
+
+<section class="screen" id="s1-3" data-chapter="1">
+  <div class="screen-heading">
+    <span class="eyebrow">1.3 · PARTICIPANTS &amp; BOUNDARIES</span>
+    <h2>样本结构与适用边界</h2>
+    <p>21 位有效受访者覆盖 6 类鸿蒙开发者角色（匿名编号 U01–U22，其中 U03 为低价值参考），R3 个人/小团队样本最充分，R5/R6/R7 仍待下一轮补齐。</p>
+  </div>
+  <div class="grid two">
+    <div class="card">
+      <h3>有效访谈角色分布（n = 21，零基线）</h3>
+      
+    <div class="bar-row" title="个人／小团队开发者：13/21（61.90%）">
+      <span class="bar-name">R3 个人／小团队开发者</span>
+      <span class="track"><span class="fill" style="width:61.9048%;background:var(--blue)"></span></span>
+      <span class="bar-val">13 人 (61.90%)</span>
+    </div>
+    
+    <div class="bar-row" title="中厂／政企定开应用团队：3/21（14.29%）">
+      <span class="bar-name">R8 中厂／政企定开应用团队</span>
+      <span class="track"><span class="fill" style="width:14.2857%;background:var(--blue)"></span></span>
+      <span class="bar-val">3 人 (14.29%)</span>
+    </div>
+    
+    <div class="bar-row" title="系统底层开发者：2/21（9.52%）">
+      <span class="bar-name">R1 系统底层开发者</span>
+      <span class="track"><span class="fill" style="width:9.5238%;background:var(--blue)"></span></span>
+      <span class="bar-val">2 人 (9.52%)</span>
+    </div>
+    
+    <div class="bar-row" title="AI 托管型多端应用开发者：1/21（4.76%）">
+      <span class="bar-name">R2 AI 托管型多端应用开发者</span>
+      <span class="track"><span class="fill" style="width:4.7619%;background:var(--blue)"></span></span>
+      <span class="bar-val">1 人 (4.76%)</span>
+    </div>
+    
+    <div class="bar-row" title="学习者：1/21（4.76%）">
+      <span class="bar-name">R4 学习者</span>
+      <span class="track"><span class="fill" style="width:4.7619%;background:var(--blue)"></span></span>
+      <span class="bar-val">1 人 (4.76%)</span>
+    </div>
+    
+    <div class="bar-row" title="鸿蒙培训讲师：1/21（4.76%）">
+      <span class="bar-name">R9 鸿蒙培训讲师</span>
+      <span class="track"><span class="fill" style="width:4.7619%;background:var(--blue)"></span></span>
+      <span class="bar-val">1 人 (4.76%)</span>
+    </div>
+    
+      <div class="source">注：U03 属 R4 学习者低价值参考样本，不计入上表 n=21；内部设计协作流程（R10）单独对照，不计入开发者人数。</div>
+    </div>
+    <div class="stack">
+      <div class="card">
+        <h3>关键角色光谱亮点</h3>
+        <ul>
+          <li><b>R3 个人/小团队（13 人，61.90%）</b>：第二批形成「鸿蒙 PC 内置 Code 派（U06）vs 鸿蒙 PC 第三方 Agent+CLI 派（U08）vs 码道+BYOM 双线派（U07）vs 领域专家单干派（U04）」完整对照。</li>
+          <li><b>R8 中厂/政企定开（3 人，14.29%）</b>：涵盖大型自研多产品线团队（U20、U22）与政企信创定开团队（U09），揭示开放生态与数据不出域合规红线的显著分叉。</li>
+          <li><b>R1 底层（2 人）与 R2 头部三端（1 人）</b>：分别代表极严人工 Review 与服务端门禁全托管两极。</li>
+        </ul>
+      </div>
+      <div class="card soft-card">
+        <h3>样本局限与适用边界（严谨声明）</h3>
+        <ul>
+          <li>尚缺 <b>R7 华为内部 ArkTS 应用团队</b>、<b>R5 工具链/平台人员</b>、<b>R6 停用或未用 AI 开发者</b>，存在一定幸存者偏差。</li>
+          <li>U09 在访谈中存在 DevEco Code 与 Studio 名称混淆，已单列标注；U04 具布道师背景；不使用缺发现概率参数的尼尔森公式宣称样本已充分。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="screen-foot"><span>1.3 · 样本结构与适用边界</span><span>有效访谈 n=21 · 零个人身份信息</span></div>
+</section>
+
+<section class="screen chapter" id="s2-0" data-chapter="2">
+  <div class="chapter-number">02</div>
+  <h2>整体测试结果</h2>
+  <p>先看 140 份有效招募问卷的工具格局与留存基线，再看 8 大旅程阶段卡点分布、10 条聚类问题结构与 6 项需求视图。</p>
+  <div class="screen-foot"><span>2.0 · 章节扉页</span><span>OVERALL FINDINGS</span></div>
+</section>
+
+<section class="screen" id="s2-1" data-chapter="2">
+  <div class="screen-heading">
+    <span class="eyebrow">2.1 · OVERALL BASELINE</span>
+    <h2>整体结论与招募问卷行为基线</h2>
+    <p>在 140 份有效招募问卷中，DevEco Code 近 4 周真实开发使用率为 33.57%，而「曾用过但近 4 周未用」达 26.43%，流失与外部工具分流信号显著。</p>
+  </div>
+  <div class="grid two">
+    <div class="card">
+      <h3>Q12 · DevEco Code 使用现状（单选，有效 n = 140）</h3>
+      
+    <div class="bar-row" title="最近 4 周用于开发任务：47/140（33.57%）">
+      <span class="bar-name">最近 4 周用于开发任务</span>
+      <span class="track"><span class="fill" style="width:33.5714%;background:#00C896"></span></span>
+      <span class="bar-val">47 (33.57%)</span>
+    </div>
+    
+    <div class="bar-row" title="以前用过，近 4 周未用：37/140（26.43%）">
+      <span class="bar-name">以前用过，近 4 周未用</span>
+      <span class="track"><span class="fill" style="width:26.4286%;background:#EA580C"></span></span>
+      <span class="bar-val">37 (26.43%)</span>
+    </div>
+    
+    <div class="bar-row" title="仅安装/试用，未用于任务：22/140（15.71%）">
+      <span class="bar-name">仅安装/试用，未用于任务</span>
+      <span class="track"><span class="fill" style="width:15.7143%;background:#3B82F6"></span></span>
+      <span class="bar-val">22 (15.71%)</span>
+    </div>
+    
+    <div class="bar-row" title="听说过但没用过：25/140（17.86%）">
+      <span class="bar-name">听说过但没用过</span>
+      <span class="track"><span class="fill" style="width:17.8571%;background:#3B82F6"></span></span>
+      <span class="bar-val">25 (17.86%)</span>
+    </div>
+    
+    <div class="bar-row" title="没听说过：8/140（5.71%）">
+      <span class="bar-name">没听说过</span>
+      <span class="track"><span class="fill" style="width:5.7143%;background:#3B82F6"></span></span>
+      <span class="bar-val">8 (5.71%)</span>
+    </div>
+    
+    <div class="bar-row" title="其它：1/140（0.71%）">
+      <span class="bar-name">其它</span>
+      <span class="track"><span class="fill" style="width:0.7143%;background:#3B82F6"></span></span>
+      <span class="bar-val">1 (0.71%)</span>
+    </div>
+    
+      <div class="source">数据来源：鸿蒙开发者问卷答卷-合并.xlsx（2026-11-17 合并）· 证据台账「问卷统计」 · 零基线，统一分母 n=140。</div>
+    </div>
+    <div class="card">
+      <h3>Q14 · 常用 AI 开发工具 Top 8（多选，有效 n = 140）</h3>
+      
+    <div class="bar-row" title="DeepSeek：74/140（52.86%）">
+      <span class="bar-name">DeepSeek</span>
+      <span class="track"><span class="fill" style="width:52.8571%;background:#8B5CF6"></span></span>
+      <span class="bar-val">74 (52.86%)</span>
+    </div>
+    
+    <div class="bar-row" title="DevEco Studio AI / CodeGenie：51/140（36.43%）">
+      <span class="bar-name">DevEco Studio AI / CodeGenie</span>
+      <span class="track"><span class="fill" style="width:36.4286%;background:#00C896"></span></span>
+      <span class="bar-val">51 (36.43%)</span>
+    </div>
+    
+    <div class="bar-row" title="DevEco Code：42/140（30.00%）">
+      <span class="bar-name">DevEco Code</span>
+      <span class="track"><span class="fill" style="width:30.0000%;background:#00C896"></span></span>
+      <span class="bar-val">42 (30.00%)</span>
+    </div>
+    
+    <div class="bar-row" title="Codex / ChatGPT：37/140（26.43%）">
+      <span class="bar-name">Codex / ChatGPT</span>
+      <span class="track"><span class="fill" style="width:26.4286%;background:#8B5CF6"></span></span>
+      <span class="bar-val">37 (26.43%)</span>
+    </div>
+    
+    <div class="bar-row" title="GitHub Copilot：28/140（20.00%）">
+      <span class="bar-name">GitHub Copilot</span>
+      <span class="track"><span class="fill" style="width:20.0000%;background:#8B5CF6"></span></span>
+      <span class="bar-val">28 (20.00%)</span>
+    </div>
+    
+    <div class="bar-row" title="Claude Code：26/140（18.57%）">
+      <span class="bar-name">Claude Code</span>
+      <span class="track"><span class="fill" style="width:18.5714%;background:#8B5CF6"></span></span>
+      <span class="bar-val">26 (18.57%)</span>
+    </div>
+    
+    <div class="bar-row" title="通义灵码：22/140（15.71%）">
+      <span class="bar-name">通义灵码</span>
+      <span class="track"><span class="fill" style="width:15.7143%;background:#8B5CF6"></span></span>
+      <span class="bar-val">22 (15.71%)</span>
+    </div>
+    
+    <div class="bar-row" title="TRAE：19/140（13.57%）">
+      <span class="bar-name">TRAE</span>
+      <span class="track"><span class="fill" style="width:13.5714%;background:#8B5CF6"></span></span>
+      <span class="bar-val">19 (13.57%)</span>
+    </div>
+    
+      <div class="source">多选题各选项独立除以有效样本 n=140；整体满意度单题 / 体验维度均分 / NPS：未采集；接纳率：待业务方反馈。</div>
+    </div>
+  </div>
+  <div class="so">
+    <span>SO WHAT</span>
+    <p>近 4 周仅 33.57% 问卷开发者使用 DevEco Code 做任务且 26.43% 已流失 → 补齐开放 CLI/沙箱、识图与 BYOM 强模型、收口产品矩阵是挽回主力的首要抓手。</p>
+  </div>
+  <div class="screen-foot"><span>2.1 · 整体结论与问卷基线</span><span>问卷有效 n=140（回收 174，无效 34）</span></div>
+</section>
+
+<section class="screen" id="s2-2" data-chapter="2">
+  <div class="screen-heading">
+    <span class="eyebrow">2.2 · JOURNEY FRICTION PROFILE</span>
+    <h2>8 阶段旅程卡点率与受阻情绪分布</h2>
+    <p>从 592 条有效开发者旅程证据看，交付上架（H）、测试验收（F）、构建调试（E）与任务委派（C）呈现最高卡点与受阻密度。</p>
+  </div>
+  <div class="grid two">
+    <div class="card">
+      <h3>各阶段「含明确卡点」证据占比（零基线 · 100% 上限）</h3>
+      
+    <div class="bar-row" title="A 进入项目：含卡点 51/98（52.04%）">
+      <span class="bar-name">A 进入项目</span>
+      <span class="track"><span class="fill" style="width:52.0400%;background:#EA580C"></span></span>
+      <span class="bar-val">52.04% (51)</span>
+    </div>
+    
+    <div class="bar-row" title="B 理解与对齐需求：含卡点 18/53（33.96%）">
+      <span class="bar-name">B 理解与对齐需求</span>
+      <span class="track"><span class="fill" style="width:33.9600%;background:#3B82F6"></span></span>
+      <span class="bar-val">33.96% (18)</span>
+    </div>
+    
+    <div class="bar-row" title="C 把任务交给 AI：含卡点 72/165（43.64%）">
+      <span class="bar-name">C 把任务交给 AI</span>
+      <span class="track"><span class="fill" style="width:43.6400%;background:#3B82F6"></span></span>
+      <span class="bar-val">43.64% (72)</span>
+    </div>
+    
+    <div class="bar-row" title="D 编码与迭代：含卡点 45/81（55.56%）">
+      <span class="bar-name">D 编码与迭代</span>
+      <span class="track"><span class="fill" style="width:55.5600%;background:#DC2626"></span></span>
+      <span class="bar-val">55.56% (45)</span>
+    </div>
+    
+    <div class="bar-row" title="E 构建与调试：含卡点 45/78（57.69%）">
+      <span class="bar-name">E 构建与调试</span>
+      <span class="track"><span class="fill" style="width:57.6900%;background:#DC2626"></span></span>
+      <span class="bar-val">57.69% (45)</span>
+    </div>
+    
+    <div class="bar-row" title="F 测试与验收：含卡点 31/48（64.58%）">
+      <span class="bar-name">F 测试与验收</span>
+      <span class="track"><span class="fill" style="width:64.5800%;background:#DC2626"></span></span>
+      <span class="bar-val">64.58% (31)</span>
+    </div>
+    
+    <div class="bar-row" title="G 评审与门禁：含卡点 10/20（50.00%）">
+      <span class="bar-name">G 评审与门禁</span>
+      <span class="track"><span class="fill" style="width:50.0000%;background:#EA580C"></span></span>
+      <span class="bar-val">50.00% (10)</span>
+    </div>
+    
+    <div class="bar-row" title="H 交付与后续：含卡点 32/49（65.31%）">
+      <span class="bar-name">H 交付与后续</span>
+      <span class="track"><span class="fill" style="width:65.3100%;background:#DC2626"></span></span>
+      <span class="bar-val">65.31% (32)</span>
+    </div>
+    
+      <div class="source">计算方式：该阶段含卡点条数 ÷ 该阶段有效证据总数（非用户发生率）。</div>
+    </div>
+    <div class="card">
+      <h3>各阶段「受阻情绪（-2 / -1）」证据占比（零基线 · 100% 上限）</h3>
+      
+    <div class="bar-row" title="A 进入项目：受阻(-2/-1) 44/98（44.90%）">
+      <span class="bar-name">A 进入项目</span>
+      <span class="track"><span class="fill" style="width:44.9000%;background:#EA580C"></span></span>
+      <span class="bar-val">44.90% (44)</span>
+    </div>
+    
+    <div class="bar-row" title="B 理解与对齐需求：受阻(-2/-1) 13/53（24.53%）">
+      <span class="bar-name">B 理解与对齐需求</span>
+      <span class="track"><span class="fill" style="width:24.5300%;background:#8B5CF6"></span></span>
+      <span class="bar-val">24.53% (13)</span>
+    </div>
+    
+    <div class="bar-row" title="C 把任务交给 AI：受阻(-2/-1) 53/165（32.12%）">
+      <span class="bar-name">C 把任务交给 AI</span>
+      <span class="track"><span class="fill" style="width:32.1200%;background:#8B5CF6"></span></span>
+      <span class="bar-val">32.12% (53)</span>
+    </div>
+    
+    <div class="bar-row" title="D 编码与迭代：受阻(-2/-1) 36/81（44.44%）">
+      <span class="bar-name">D 编码与迭代</span>
+      <span class="track"><span class="fill" style="width:44.4400%;background:#EA580C"></span></span>
+      <span class="bar-val">44.44% (36)</span>
+    </div>
+    
+    <div class="bar-row" title="E 构建与调试：受阻(-2/-1) 33/78（42.31%）">
+      <span class="bar-name">E 构建与调试</span>
+      <span class="track"><span class="fill" style="width:42.3100%;background:#EA580C"></span></span>
+      <span class="bar-val">42.31% (33)</span>
+    </div>
+    
+    <div class="bar-row" title="F 测试与验收：受阻(-2/-1) 26/48（54.17%）">
+      <span class="bar-name">F 测试与验收</span>
+      <span class="track"><span class="fill" style="width:54.1700%;background:#DC2626"></span></span>
+      <span class="bar-val">54.17% (26)</span>
+    </div>
+    
+    <div class="bar-row" title="G 评审与门禁：受阻(-2/-1) 6/20（30.00%）">
+      <span class="bar-name">G 评审与门禁</span>
+      <span class="track"><span class="fill" style="width:30.0000%;background:#8B5CF6"></span></span>
+      <span class="bar-val">30.00% (6)</span>
+    </div>
+    
+    <div class="bar-row" title="H 交付与后续：受阻(-2/-1) 26/49（53.06%）">
+      <span class="bar-name">H 交付与后续</span>
+      <span class="track"><span class="fill" style="width:53.0600%;background:#DC2626"></span></span>
+      <span class="bar-val">53.06% (26)</span>
+    </div>
+    
+      <div class="source">情绪为研究员依据转写描述判定；各阶段观察完成率 / 出错次数 / 耗时均未采集。</div>
+    </div>
+  </div>
+  <div class="screen-foot"><span>2.2 · 8 阶段卡点与受阻分布</span><span>592 条有效开发者证据</span></div>
+</section>
+
+<section class="screen" id="s2-3" data-chapter="2">
+  <div class="screen-heading">
+    <span class="eyebrow">2.3 · ISSUE DISTRIBUTION</span>
+    <h2>问题维度分析：致命与严重问题占 80.00%</h2>
+    <p>全量 10 条跨样本聚类问题严格按 4 档严重度与 7 类标准问题类型归类；百分比反映问题条数构成，不代表单次测试用户发生率。</p>
+  </div>
+  <div class="grid two">
+    <div class="card">
+      <h3>严重程度分布（n = 10 条问题）</h3>
+      <div class="donut-layout">
+        <div class="donut" style="background:conic-gradient(#DC2626 0.0000deg 144.0000deg, #EA580C 144.0000deg 288.0000deg, #3B82F6 288.0000deg 360.0000deg)">
+          <div>10<small>总问题数</small></div>
+        </div>
+        <div class="legend-list"><div class="legend-item"><i style="background:#DC2626"></i><span>致命</span><b>4 条 (40.00%)</b></div><div class="legend-item"><i style="background:#EA580C"></i><span>严重</span><b>4 条 (40.00%)</b></div><div class="legend-item"><i style="background:#3B82F6"></i><span>一般</span><b>2 条 (20.00%)</b></div><div class="legend-item"><i style="background:#8B8B91"></i><span>提示</span><b>0 条 (0.00%)</b></div></div>
+      </div>
+      <div class="source">严格保留标准 4 档字面值：致命 / 严重 / 一般 / 提示。</div>
+    </div>
+    <div class="card">
+      <h3>问题类型分布（标准 7 类枚举 · 零基线）</h3>
+      
+    <div class="bar-row" title="产品功能类：3/10（30.00%）">
+      <span class="bar-name">产品功能类</span>
+      <span class="track"><span class="fill" style="width:30.0000%;background:#3B82F6"></span></span>
+      <span class="bar-val">3 条 (30.00%)</span>
+    </div>
+    
+    <div class="bar-row" title="信息设计类：1/10（10.00%）">
+      <span class="bar-name">信息设计类</span>
+      <span class="track"><span class="fill" style="width:10.0000%;background:#3B82F6"></span></span>
+      <span class="bar-val">1 条 (10.00%)</span>
+    </div>
+    
+    <div class="bar-row" title="交互操作类：3/10（30.00%）">
+      <span class="bar-name">交互操作类</span>
+      <span class="track"><span class="fill" style="width:30.0000%;background:#3B82F6"></span></span>
+      <span class="bar-val">3 条 (30.00%)</span>
+    </div>
+    
+    <div class="bar-row" title="系统性能类：1/10（10.00%）">
+      <span class="bar-name">系统性能类</span>
+      <span class="track"><span class="fill" style="width:10.0000%;background:#3B82F6"></span></span>
+      <span class="bar-val">1 条 (10.00%)</span>
+    </div>
+    
+    <div class="bar-row" title="业务流程类：1/10（10.00%）">
+      <span class="bar-name">业务流程类</span>
+      <span class="track"><span class="fill" style="width:10.0000%;background:#3B82F6"></span></span>
+      <span class="bar-val">1 条 (10.00%)</span>
+    </div>
+    
+    <div class="bar-row" title="视觉设计类：1/10（10.00%）">
+      <span class="bar-name">视觉设计类</span>
+      <span class="track"><span class="fill" style="width:10.0000%;background:#3B82F6"></span></span>
+      <span class="bar-val">1 条 (10.00%)</span>
+    </div>
+    
+      <div class="source">注：客户服务类在本期 10 条核心聚类问题中为 0 条（官方拉群人工支持反而被 U07 评价为正向鸿蒙差异）。</div>
+    </div>
+  </div>
+  <div class="so">
+    <span>SO WHAT</span>
+    <p>致命 4 条 + 严重 4 条合计占 80.00%，高度聚集在产品功能、交互操作与业务流程类 → 下一迭代须优先攻克工具开放、多模态底座与安全调试交付闭环。</p>
+  </div>
+  <div class="screen-foot"><span>2.3 · 问题维度分析</span><span>第 2 章章末 SO WHAT</span></div>
+</section>
+
+<section class="screen" id="s2-4" data-chapter="2">
+  <div class="screen-heading">
+    <span class="eyebrow">2.4 · REQUIREMENT VIEW</span>
+    <h2>六项高价值体验需求视图</h2>
+    <p>以下 6 项需求视图提炼自既有 10 条聚类问题（同源重组，不与 10 条问题重复累计），点击卡片可跳转至第 4 章查看详情与原声。</p>
+  </div>
+  <div class="grid three">
+    <a class="card task-card" href="#s4-r-001">
+      <div class="task-top"><span class="task-num">R-001</span><span class="val-chip">高价值（战略级）</span></div>
+      <h3 style="margin:0">鸿蒙全栈能力开放（Linux/PC CLI 拉齐 + 沙箱权限）与产品矩阵收口并轨</h3>
+      <p style="font-size:13px">「底层彻底开放、上层入口收口」——既能用任意通用 Agent + CLI 无障碍跑完端到端，也能让政企/新手用一个统一工具搞定开发到出包。</p>
+      <div class="missing-line">提出人数：6/21（28.57%） · 来源：P-001, P-002 · 接纳状态：待业务方反馈</div>
+    </a>
+    
+    <a class="card task-card" href="#s4-r-002">
+      <div class="task-top"><span class="task-num">R-002</span><span class="val-chip">高价值</span></div>
+      <h3 style="margin:0">新特性「完整可运行工程 Demo（人机可读）」+ 标准 AGENTS.md 模板</h3>
+      <p style="font-size:13px">每个新特性配套人能跑、AI 能直接读的完整工程 Demo 与版本标注知识源，同时提供鸿蒙 PC 标准 AGENTS.md 防踩坑模板。</p>
+      <div class="missing-line">提出人数：5/21（23.81%） · 来源：P-003 · 接纳状态：待业务方反馈</div>
+    </a>
+    
+    <a class="card task-card" href="#s4-r-003">
+      <div class="task-top"><span class="task-num">R-003</span><span class="val-chip">高价值</span></div>
+      <h3 style="margin:0">DevEco Code 补齐识图/外链/BYOM、侧边栏高屏效、Checkpoint 回退与确认强提醒</h3>
+      <p style="font-size:13px">保留侧边栏高屏效并排手改，支持识图/外链/BYOM 接自有强模型、对话级 Checkpoint 一键回退、确认强提醒与语音转文字落框核对。</p>
+      <div class="missing-line">提出人数：7/21（33.33%） · 来源：P-004, P-005, P-008 · 接纳状态：待业务方反馈</div>
+    </a>
+    
+    <a class="card task-card" href="#s4-r-004">
+      <div class="task-top"><span class="task-num">R-004</span><span class="val-chip">高价值</span></div>
+      <h3 style="margin:0">后台窗口级安全 UI 测试/截图与「轻量预览 + 真实模拟器」双轨验证</h3>
+      <p style="font-size:13px">虚拟设备支持后台控件树操作与窗口级截图；提供单包轻量预览与硬分包真实手机模拟器双轨，并打通通信共享双机调试。</p>
+      <div class="missing-line">提出人数：5/21（23.81%） · 来源：P-006 · 接纳状态：待业务方反馈</div>
+    </a>
+    
+    <a class="card task-card" href="#s4-r-005">
+      <div class="task-top"><span class="task-num">R-005</span><span class="val-chip">中高价值</span></div>
+      <h3 style="margin:0">双轨交付：开放生态一键上架 API/Skill + 政企低权限本地多证书安全出包</h3>
+      <p style="font-size:13px">开放生态巩固 Studio 一键传 AGC 并开放 AGC API/Skill（防混淆手动签名）；政企提供低权限本地多证书签名与包体体积构成诊断。</p>
+      <div class="missing-line">提出人数：8/21（38.10%） · 来源：P-002 · 接纳状态：待业务方反馈</div>
+    </a>
+    
+    <a class="card task-card" href="#s4-r-006">
+      <div class="task-top"><span class="task-num">R-006</span><span class="val-chip">中高价值</span></div>
+      <h3 style="margin:0">政企「私有化 / 独享 Agent（数据不出域）」与移动端跨设备接续</h3>
+      <p style="font-size:13px">提供数据不出域、底层知识不共享的私有化独享 Agent 部署方案，并打通桌面与移动端同账号任务状态续跑（切换模式保留历史对话）。</p>
+      <div class="missing-line">提出人数：5/21（23.81%） · 来源：P-001, P-005 · 接纳状态：待业务方反馈</div>
+    </a>
+    </div>
+  <div class="so">
+    <span>SO WHAT</span>
+    <p>6 项高价值需求指向「底层 CLI/沙箱开放 + 上层矩阵收口 + Code 多模态/回退 + 后台窗口级安全调试 + 政企私有化」→ 建议按客群双轨规划而非单一形态覆盖。</p>
+  </div>
+  <div class="screen-foot"><span>2.4 · 需求视图索引</span><span>与 10 条问题同源，不重复累计</span></div>
+</section>
+
+<section class="screen chapter" id="s3-0" data-chapter="3">
+  <div class="chapter-number">03</div>
+  <h2>易用性问题深挖</h2>
+  <p>严格按规范仅独立展开 <b>8 条致命与严重问题</b>（P-001 至 P-008）；其余 2 条一般级问题（P-009、P-010）完整收录于第 5 章附录问题总表。</p>
+  <div class="screen-foot"><span>3.0 · 章节扉页</span><span>USABILITY ISSUES DEEP DIVE</span></div>
+</section>
+
+    <section class="screen" id="s3-p-001" data-chapter="3">
+      <div class="problem-tabs"><a href="#s3-p-001" class="selected">P-001 · 致命</a><a href="#s3-p-002" class="">P-002 · 致命</a><a href="#s3-p-003" class="">P-003 · 致命</a><a href="#s3-p-004" class="">P-004 · 致命</a><a href="#s3-p-005" class="">P-005 · 严重</a><a href="#s3-p-006" class="">P-006 · 严重</a><a href="#s3-p-007" class="">P-007 · 严重</a><a href="#s3-p-008" class="">P-008 · 严重</a></div>
+      <div class="screen-heading">
+        <span class="eyebrow">3.1 · P-001 · 产品功能类</span>
+        <h2><span class="mono" style="font-size:.72em;color:var(--muted);margin-right:8px">P-001</span>DevEco Studio 退化为编译打包壳，工具矩阵割裂且存在厂商魔改信任赤字</h2>
+      </div>
+      <div class="issue-meta">
+        <div><small>严重等级</small><span class="sev-chip is-fatal">致命</span></div>
+        <div><small>影响有效人数</small><b>15 / 21 (71.43%)</b></div>
+        <div><small>问题类型</small><span class="type-chip">产品功能类</span></div>
+        <div><small>归属模块 / 阶段</small><b>IDE 定位 / 品牌矩阵 / 开放生态</b></div>
+        <div><small>主责 / 接纳状态</small><b class="missing-pill">待业务方认领 · 待业务方反馈</b></div>
+      </div>
+      <div class="grid issue-cols">
+        <div class="stack">
+          <div class="card">
+            <h3>问题现象与根因分析</h3>
+            <p><b>现象（有据事实）：</b>15/21 有效开发者将主力编码迁至外部 Agent（Claude Code、Codex、华为云码道、Trae、DSHM 等），DevEco Studio 退化为运行、签名、一键上传 AGC 或双击 Shift 秒搜/单步调试的壳；同时产品线分化引发两极摩擦——极客直言不信任厂商基于开源魔改的特化 Agent，而政企团队已把 DevEco Code 与 Studio 叫混，强烈呼吁把码道、Code 与 Studio 整合成单一入口。</p>
+            <p><b>可能原因（推断）：底层能力（CLI/MCP）尚未彻底解耦开放给通用 Agent，同时上层产品（码道、DevEco Code、Studio）命名与入口边界重叠，既留不住极客又增加了政企学习切换成本。</b></p>
+            <div class="source">涉及匿名被试：U01, U02, U04, U05, U07, U08, U09, U12, U13, U14, U15, U16, U18, U19, U22 · 旅程阶段：A2, C2, E1, H2</div>
+          </div>
+          <div class="card">
+            <h3>优化建议（执行优先级 P0 / P1 / P2）与建议验收</h3>
+            <div class="rec-row"><span class="rec-tag rec-p0">P0</span><span>底层构建、日志、调试与设备能力全面 CLI/MCP 化开放给第三方通用 Agent；上层梳理并收口码道 / DevEco Code / Studio 入口与品牌心智。</span></div>
+            <div class="rec-row"><span class="rec-tag rec-p1">P1</span><span>围绕「Agent 主驾 + 按需唤醒 IDE 能力（双击 Shift 零 Token 秒搜、单步调试、实时预览、一键传 AGC）」重构 DevEco 体验定位。</span></div>
+            <div class="rec-row"><span class="rec-tag rec-p2">P2</span><span>面向政企/国央企提供一体化本地安装包与私有化独享 Agent（数据不出域）方案。</span></div>
+            <div class="source"><b>建议验收标准：</b>外部主流 Agent 无需打开 Studio 即可完成构建/运行/抓日志；新用户访谈中不再出现 DevEco Code 与 Studio 品牌混淆。</div>
+          </div>
+        </div>
+        <div class="stack">
+          <div class="card">
+            <h3>代表性用户原声（匿名脱敏 · 逐字引用）</h3>
+            
+        <blockquote class="quote-card">
+          <p>“我们就我现在的话真的 IDE，就是用来打包。”</p>
+          <footer>U12<span>阶段 H2 · 台账逐字提取</span></footer>
+          
+        </blockquote>
+        
+        <blockquote class="quote-card">
+          <p>“我不是非常信任各个厂商基于 OpenCode 改出来的自家 Agent”</p>
+          <footer>U08 · 44:23<span>阶段 C2 · 台账逐字提取</span></footer>
+          <details class="raw-toggle"><summary>查看原始转写逐字稿</summary><p style="margin-top:4px">我不是非常信任各个厂商，基于open code改出来的自家agent.</p></details>
+        </blockquote>
+        
+        <blockquote class="quote-card">
+          <p>“能不能把码道〔、DevEco Code、DevEco Studio〕都整合成一个，就不要搞太多”</p>
+          <footer>U09 · 01:33:55<span>阶段 A2 · 台账逐字提取</span></footer>
+          <details class="raw-toggle"><summary>查看原始转写逐字稿</summary><p style="margin-top:4px">能不能就是把比如说马到，相当于大家都整合成一个，就不要搞太多。</p></details>
+        </blockquote>
+        
+          </div>
+          <div class="placeholder">
+            <span class="slot-id">图槽：img-p01 · 待补充</span>
+            <p>建议配图：DevEco Studio / DevEco Code / 华为云码道三工具切换与入口对比示意</p>
+          </div>
+        </div>
+      </div>
+      
+        <div class="so">
+          <span>SO WHAT</span>
+          <p>15/21 位有效开发者（71.43%）受该致命问题影响 → 建议作为 P0 优先交付「底层构建、日志、调试与设备能力全面 CLI/MCP 化开放给第三方通用 Agent；上层梳理并收口码道 / DevEco Code / Studio 入口与品牌心智。」。</p>
+        </div>
+      <div class="screen-foot"><span>3.1 · P-001 问题深挖</span><span>执行优先级 P0/P1/P2 不替代上游严重等级</span></div>
+    </section>
+    
+    <section class="screen" id="s3-p-002" data-chapter="3">
+      <div class="problem-tabs"><a href="#s3-p-001" class="">P-001 · 致命</a><a href="#s3-p-002" class="selected">P-002 · 致命</a><a href="#s3-p-003" class="">P-003 · 致命</a><a href="#s3-p-004" class="">P-004 · 致命</a><a href="#s3-p-005" class="">P-005 · 严重</a><a href="#s3-p-006" class="">P-006 · 严重</a><a href="#s3-p-007" class="">P-007 · 严重</a><a href="#s3-p-008" class="">P-008 · 严重</a></div>
+      <div class="screen-heading">
+        <span class="eyebrow">3.2 · P-002 · 业务流程类</span>
+        <h2><span class="mono" style="font-size:.72em;color:var(--muted);margin-right:8px">P-002</span>构建、签名、上架与沙箱权限未对 AI 和跨平台 CI 全面开放</h2>
+      </div>
+      <div class="issue-meta">
+        <div><small>严重等级</small><span class="sev-chip is-fatal">致命</span></div>
+        <div><small>影响有效人数</small><b>13 / 21 (61.90%)</b></div>
+        <div><small>问题类型</small><span class="type-chip">业务流程类</span></div>
+        <div><small>归属模块 / 阶段</small><b>CLI 工具链 / 沙箱权限 / AGC 发布流</b></div>
+        <div><small>主责 / 接纳状态</small><b class="missing-pill">待业务方认领 · 待业务方反馈</b></div>
+      </div>
+      <div class="grid issue-cols">
+        <div class="stack">
+          <div class="card">
+            <h3>问题现象与根因分析</h3>
+            <p><b>现象（有据事实）：</b>13/21 有效开发者在编码之后的交付链路遇阻：command-line tools 不支持 Linux/Docker 导致头部 CI 门禁落不了地；鸿蒙 PC 第三方沙箱 Agent 读不到宿主 Git/SSH 且 hdc server 隔离（被迫自写转发插件与中继 server），鸿蒙 PC 版 CLI 缺失 Win/Mac 已有的 sqlite3/file/docs update；正式签名与批量建应用缺命令行/API，弱模型易混淆手动签名与 --mode debug；浏览器 Agent 去 AGC 填表传图能力差，而政企因内外网与授权红线拒绝自动部署、需用客户证书手签且担忧外部打包体积偏大。</p>
+            <p><b>可能原因（推断）：工具链仍以桌面 GUI 人工操作为默认假设，缺少面向 CI 服务端、鸿蒙 PC 沙箱授权及多客户证书安全出包的标准化接口。</b></p>
+            <div class="source">涉及匿名被试：U01, U02, U04, U05, U07, U08, U09, U11, U12, U14, U19, U20, U21 · 旅程阶段：A2, G4, H2, H3</div>
+          </div>
+          <div class="card">
+            <h3>优化建议（执行优先级 P0 / P1 / P2）与建议验收</h3>
+            <div class="rec-row"><span class="rec-tag rec-p0">P0</span><span>交付 Linux/Docker 版 command-line tools；打通鸿蒙 PC 沙箱 hdc 与 Git/SSH 权限；拉齐鸿蒙 PC 版 CLI 与 Win/Mac 命令及单步调试。</span></div>
+            <div class="rec-row"><span class="rec-tag rec-p1">P1</span><span>完善官方 AGC Connect Skill（内置手动签名与 --mode debug 防混淆保护）及应用创建/上传/状态查询开放 API；保留并强化 Studio 一键传 AGC 与政企低权限本地出包模式。</span></div>
+            <div class="rec-row"><span class="rec-tag rec-p2">P2</span><span>在外部 CLI 构建产物中提供包体构成诊断与上架前自动化预检清单。</span></div>
+            <div class="source"><b>建议验收标准：</b>Linux Docker 容器可无头完成编译/签名/门禁；鸿蒙 PC 三方 Agent 无需中继脚本即可直连 hdc 与执行完整 CLI 子命令。</div>
+          </div>
+        </div>
+        <div class="stack">
+          <div class="card">
+            <h3>代表性用户原声（匿名脱敏 · 逐字引用）</h3>
+            
+        <blockquote class="quote-card">
+          <p>“在 Linux 好像也跑不了”</p>
+          <footer>U02<span>阶段 G4 · 台账逐字提取</span></footer>
+          <details class="raw-toggle"><summary>查看原始转写逐字稿</summary><p style="margin-top:4px">在 Linos好像也跑不了</p></details>
+        </blockquote>
+        
+        <blockquote class="quote-card">
+          <p>“这个〔deveco-cli〕init 我还没用过，我都是自己配的”</p>
+          <footer>U08 · 08:22<span>阶段 A2 · 台账逐字提取</span></footer>
+          <details class="raw-toggle"><summary>查看原始转写逐字稿</summary><p style="margin-top:4px">这个unt我还没用过，我都是自己配的。</p></details>
+        </blockquote>
+        
+        <blockquote class="quote-card">
+          <p>“要让他做一键部署肯定要给工具或平台授一定权限，这一块是我们政企项目不太允许的”</p>
+          <footer>U09 · 00:54:44<span>阶段 H3 · 台账逐字提取</span></footer>
+          <details class="raw-toggle"><summary>查看原始转写逐字稿</summary><p style="margin-top:4px">你要让他做一件部署，那我肯定要给他。给工具或者平台本身授一定的权限。那么这一块的话，其实也是我们那些项目可能不太允许的一个点了。</p></details>
+        </blockquote>
+        
+          </div>
+          <div class="placeholder">
+            <span class="slot-id">图槽：img-p02 · 待补充</span>
+            <p>建议配图：鸿蒙构建、沙箱 hdc 隔离与 AGC 签名上架断点链路示意</p>
+          </div>
+        </div>
+      </div>
+      
+        <div class="so">
+          <span>SO WHAT</span>
+          <p>13/21 位有效开发者（61.90%）受该致命问题影响 → 建议作为 P0 优先交付「交付 Linux/Docker 版 command-line tools；打通鸿蒙 PC 沙箱 hdc 与 Git/SSH 权限；拉齐鸿蒙 PC 版 CLI 与 Win/Mac 命令及单步调试。」。</p>
+        </div>
+      <div class="screen-foot"><span>3.2 · P-002 问题深挖</span><span>执行优先级 P0/P1/P2 不替代上游严重等级</span></div>
+    </section>
+    
+    <section class="screen" id="s3-p-003" data-chapter="3">
+      <div class="problem-tabs"><a href="#s3-p-001" class="">P-001 · 致命</a><a href="#s3-p-002" class="">P-002 · 致命</a><a href="#s3-p-003" class="selected">P-003 · 致命</a><a href="#s3-p-004" class="">P-004 · 致命</a><a href="#s3-p-005" class="">P-005 · 严重</a><a href="#s3-p-006" class="">P-006 · 严重</a><a href="#s3-p-007" class="">P-007 · 严重</a><a href="#s3-p-008" class="">P-008 · 严重</a></div>
+      <div class="screen-heading">
+        <span class="eyebrow">3.3 · P-003 · 信息设计类</span>
+        <h2><span class="mono" style="font-size:.72em;color:var(--muted);margin-right:8px">P-003</span>鸿蒙新特性缺完整可运行工程 Demo，且知识补丁型 Skill 跑不赢强模型</h2>
+      </div>
+      <div class="issue-meta">
+        <div><small>严重等级</small><span class="sev-chip is-fatal">致命</span></div>
+        <div><small>影响有效人数</small><b>12 / 21 (57.14%)</b></div>
+        <div><small>问题类型</small><span class="type-chip">信息设计类</span></div>
+        <div><small>归属模块 / 阶段</small><b>官方文档 / 示例工程 / 知识基建</b></div>
+        <div><small>主责 / 接纳状态</small><b class="missing-pill">待业务方认领 · 待业务方反馈</b></div>
+      </div>
+      <div class="grid issue-cols">
+        <div class="stack">
+          <div class="card">
+            <h3>问题现象与根因分析</h3>
+            <p><b>现象（有据事实）：</b>12/21 有效开发者反馈鸿蒙知识供给与 AI 消费错配：API 变更快且新旧写法混杂导致首次编译常不过；7.0 端侧 3DGS 等新特性只有零散代码片段没有完整工程，AI 初版假成功，开发者被迫跨工具扒官方 5 节视频转文字+PPT 合成文档；同时 Skill 出现明显二元分化——知识补丁型 Skill 1–2 周即落后于强模型迭代，但鸿蒙 PC 仍急需标准 AGENTS.md 环境防踩坑红线（禁误走沙箱、禁 Node 检 ets 等）。</p>
+            <p><b>可能原因（推断）：官方资料仍按人阅读的网页碎片方式组织，新特性发布未同步配套可跑工程与版本化 AI 知识源，而社区/官方又过度把精力投入易过时的补丁型 Skill。</b></p>
+            <div class="source">涉及匿名被试：U04, U05, U07, U08, U09, U10, U12, U13, U15, U16, U17, U19 · 旅程阶段：A1, A3, C1, D1</div>
+          </div>
+          <div class="card">
+            <h3>优化建议（执行优先级 P0 / P1 / P2）与建议验收</h3>
+            <div class="rec-row"><span class="rec-tag rec-p0">P0</span><span>为每个重点新特性配套「完整可运行工程 Demo（人能跑、AI 可读）」与带 SDK 版本号标注的权威知识源（MCP / Markdown）。</span></div>
+            <div class="rec-row"><span class="rec-tag rec-p1">P1</span><span>提供鸿蒙 PC 官方标准 AGENTS.md 防踩坑红线模板与确定性发布工作流 Skill（发邀测/上架/Commit），减少短命 API 补丁型 Skill。</span></div>
+            <div class="rec-row"><span class="rec-tag rec-p2">P2</span><span>将官方视频教程与 PPT 发布时同步沉淀为结构化本地文档并纳入 CLI docs update。</span></div>
+            <div class="source"><b>建议验收标准：</b>开发者将新特性官方工程路径或版本化 MCP 交给主流 Agent 后，首次编译通过率与核心功能可用率显著提升，不再需要人工扒视频转写。</div>
+          </div>
+        </div>
+        <div class="stack">
+          <div class="card">
+            <h3>代表性用户原声（匿名脱敏 · 逐字引用）</h3>
+            
+        <blockquote class="quote-card">
+          <p>“把这种最佳实践给 AI 去学习，而不是把一个整个 API 清单告诉他。”</p>
+          <footer>U10<span>阶段 C1 · 台账逐字提取</span></footer>
+          <details class="raw-toggle"><summary>查看原始转写逐字稿</summary><p style="margin-top:4px">把这种最佳实践给 AI 去学习，而不是把一个整个 AI 清单告诉他。</p></details>
+        </blockquote>
+        
+        <blockquote class="quote-card">
+          <p>“过 1~2 个星期换了个模型，这些以前定义的 skill 其实是落后了，反而感觉会影响到它的效率”</p>
+          <footer>U07 · 00:40:48<span>阶段 A3 · 台账逐字提取</span></footer>
+          <details class="raw-toggle"><summary>查看原始转写逐字稿</summary><p style="margin-top:4px">1~2个星期换了个模型，它这些以前定义的skill其实是落后了，到以前定义的。一些东西可能做不改了。反而感觉会影响到它的效率</p></details>
+        </blockquote>
+        
+        <blockquote class="quote-card">
+          <p>“我直接是用 Trae 把官方的视频拿下来，把里面全部录音转成文字，再结合官方的 PPT，重新整理了一大份关于端侧的教程”</p>
+          <footer>U07 · 00:23:08<span>阶段 C1 · 台账逐字提取</span></footer>
+          <details class="raw-toggle"><summary>查看原始转写逐字稿</summary><p style="margin-top:4px">我直接是用煊e.把广传的视频拿下来，然后把它的里面全部录音转成文字。再结合官方的ppt,重新整理了一大份关于端侧的</p></details>
+        </blockquote>
+        
+          </div>
+          <div class="placeholder">
+            <span class="slot-id">图槽：img-p03 · 待补充</span>
+            <p>建议配图：鸿蒙新特性官方文档片段与完整可运行 Demo 缺口对照示意</p>
+          </div>
+        </div>
+      </div>
+      
+        <div class="so">
+          <span>SO WHAT</span>
+          <p>12/21 位有效开发者（57.14%）受该致命问题影响 → 建议作为 P0 优先交付「为每个重点新特性配套「完整可运行工程 Demo（人能跑、AI 可读）」与带 SDK 版本号标注的权威知识源（MCP / Markdown）。」。</p>
+        </div>
+      <div class="screen-foot"><span>3.3 · P-003 问题深挖</span><span>执行优先级 P0/P1/P2 不替代上游严重等级</span></div>
+    </section>
+    
+    <section class="screen" id="s3-p-004" data-chapter="3">
+      <div class="problem-tabs"><a href="#s3-p-001" class="">P-001 · 致命</a><a href="#s3-p-002" class="">P-002 · 致命</a><a href="#s3-p-003" class="">P-003 · 致命</a><a href="#s3-p-004" class="selected">P-004 · 致命</a><a href="#s3-p-005" class="">P-005 · 严重</a><a href="#s3-p-006" class="">P-006 · 严重</a><a href="#s3-p-007" class="">P-007 · 严重</a><a href="#s3-p-008" class="">P-008 · 严重</a></div>
+      <div class="screen-heading">
+        <span class="eyebrow">3.4 · P-004 · 产品功能类</span>
+        <h2><span class="mono" style="font-size:.72em;color:var(--muted);margin-right:8px">P-004</span>DevEco Code 缺识图、外链参考、BYOM 与长上下文，难以承担主力开发</h2>
+      </div>
+      <div class="issue-meta">
+        <div><small>严重等级</small><span class="sev-chip is-fatal">致命</span></div>
+        <div><small>影响有效人数</small><b>8 / 21 (38.10%)</b></div>
+        <div><small>问题类型</small><span class="type-chip">产品功能类</span></div>
+        <div><small>归属模块 / 阶段</small><b>DevEco Code 多模态与模型底座</b></div>
+        <div><small>主责 / 接纳状态</small><b class="missing-pill">待业务方认领 · 待业务方反馈</b></div>
+      </div>
+      <div class="grid issue-cols">
+        <div class="stack">
+          <div class="card">
+            <h3>问题现象与根因分析</h3>
+            <p><b>现象（有据事实）：</b>8/21 有效开发者指出 DevEco Code 关键能力缺失：不能识别 UI 截图、不能 @ 文件、不能贴外链参考网页文档，导致涉及 UI 调整和查文档时被迫切走或大段打字描述（U07 因此把 Code 降级为兜底修工程日志 Bug 工具）；同时内置模型存在 170K 上下文易撞墙压缩（U06）、速度慢与版本旧问题，免费算力缩水后用户亟需 BYOM 接入自有强通用模型。</p>
+            <p><b>可能原因（推断）：DevEco Code 早期偏重纯文本工程内补全/修错，对现代多模态 UI 迭代、外部资料读取与开发者自带顶级模型诉求支持滞后。</b></p>
+            <div class="source">涉及匿名被试：U04, U06, U07, U11, U12, U16, U18, U22 · 旅程阶段：C1, C2, D3</div>
+          </div>
+          <div class="card">
+            <h3>优化建议（执行优先级 P0 / P1 / P2）与建议验收</h3>
+            <div class="rec-row"><span class="rec-tag rec-p0">P0</span><span>DevEco Code 全面补齐视觉多模态识图、@ 文件引用与外链网页/文档抓取能力。</span></div>
+            <div class="rec-row"><span class="rec-tag rec-p1">P1</span><span>开放 BYOM（自定义接入第三方强模型 Token）与 ≥1M 长上下文窗口，并设计合理的免费入门算力梯度。</span></div>
+            <div class="rec-row"><span class="rec-tag rec-p2">P2</span><span>语音输入统一采用「语音转文字进输入框 → 人工核对可改 → 确认发送」交互范式，杜绝纯音频直发返工风险。</span></div>
+            <div class="source"><b>建议验收标准：</b>在 DevEco Code 对话框可直接粘贴 UI 截图、外链 URL 并切换自有模型 Token，大工程多轮对话不再在 170K 频繁触发压缩失忆。</div>
+          </div>
+        </div>
+        <div class="stack">
+          <div class="card">
+            <h3>代表性用户原声（匿名脱敏 · 逐字引用）</h3>
+            
+        <blockquote class="quote-card">
+          <p>“〔DevEco Code〕对一些图片输入跟一些外链的东西不太友好”</p>
+          <footer>U07 · 00:34:42<span>阶段 C2 · 台账逐字提取</span></footer>
+          <details class="raw-toggle"><summary>查看原始转写逐字稿</summary><p style="margin-top:4px">就是它是黑屏的各种对一些图片输入跟一些。外链的东西它是不太友好</p></details>
+        </blockquote>
+        
+        <blockquote class="quote-card">
+          <p>“看起来好像就这边只有170k的一个上下文容量，就是挺容易撞墙压缩的”</p>
+          <footer>U06<span>阶段 C2 · 台账逐字提取</span></footer>
+          
+        </blockquote>
+        
+        <blockquote class="quote-card">
+          <p>“然后第一是它是好像不是多模态的吧，不能不能识别图片啊？”</p>
+          <footer>U12<span>阶段 C1 · 台账逐字提取</span></footer>
+          
+        </blockquote>
+        
+          </div>
+          <div class="placeholder">
+            <span class="slot-id">图槽：img-p04 · 待补充</span>
+            <p>建议配图：DevEco Code 缺少图片上传、外链读取与 170K 上下文压缩提示场景示意</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="screen-foot"><span>3.4 · P-004 问题深挖</span><span>执行优先级 P0/P1/P2 不替代上游严重等级</span></div>
+    </section>
+    
+    <section class="screen" id="s3-p-005" data-chapter="3">
+      <div class="problem-tabs"><a href="#s3-p-001" class="">P-001 · 致命</a><a href="#s3-p-002" class="">P-002 · 致命</a><a href="#s3-p-003" class="">P-003 · 致命</a><a href="#s3-p-004" class="">P-004 · 致命</a><a href="#s3-p-005" class="selected">P-005 · 严重</a><a href="#s3-p-006" class="">P-006 · 严重</a><a href="#s3-p-007" class="">P-007 · 严重</a><a href="#s3-p-008" class="">P-008 · 严重</a></div>
+      <div class="screen-heading">
+        <span class="eyebrow">3.5 · P-005 · 交互操作类</span>
+        <h2><span class="mono" style="font-size:.72em;color:var(--muted);margin-right:8px">P-005</span>多任务并行缺乏隔离与提醒，中途提问静默卡死且缺 Checkpoint 一键回退</h2>
+      </div>
+      <div class="issue-meta">
+        <div><small>严重等级</small><span class="sev-chip is-serious">严重</span></div>
+        <div><small>影响有效人数</small><b>12 / 21 (57.14%)</b></div>
+        <div><small>问题类型</small><span class="type-chip">交互操作类</span></div>
+        <div><small>归属模块 / 阶段</small><b>会话管理 / 并行编排 / 回退机制</b></div>
+        <div><small>主责 / 接纳状态</small><b class="missing-pill">待业务方认领 · 待业务方反馈</b></div>
+      </div>
+      <div class="grid issue-cols">
+        <div class="stack">
+          <div class="card">
+            <h3>问题现象与根因分析</h3>
+            <p><b>现象（有据事实）：</b>12/21 有效开发者已形成多窗口/多工具并行与移动端远程接续日常（5 人明确使用手机/飞书远程派任务），但工具交互存在四大断裂：① 同工程多任务互改文件冲突，或怕单工具多开吃内存宕机被迫双屏开 3+ 工具物理隔离；② AI 跑完有通知，但中途弹 3–5 个选项问人确认时无提醒导致切屏空等半天；③ 缺少对话级 Checkpoint 一键回退，改坏只能再对话让 AI 删代码费算力；④ 历史会话难找、码道切 Space 丢旧对话、多模拟器窗口名称对不上会话。</p>
+            <p><b>可能原因（推断）：交互设计仍停留在单线程同步聊天范式，未针对异步长程、多屏并行与低成本试错建立完整状态机与通知体系。</b></p>
+            <div class="source">涉及匿名被试：U02, U05, U06, U07, U09, U10, U11, U12, U13, U16, U20, U22 · 旅程阶段：C3, C4, D2, D3</div>
+          </div>
+          <div class="card">
+            <h3>优化建议（执行优先级 P0 / P1 / P2）与建议验收</h3>
+            <div class="rec-row"><span class="rec-tag rec-p0">P0</span><span>在 DevEco Code 对话气泡上线检查点（Checkpoint）一键回退；区分「低风险默认执行」与「高风险确认强提醒（响铃/系统通知）」，杜绝静默挂起。</span></div>
+            <div class="rec-row"><span class="rec-tag rec-p1">P1</span><span>内置 git worktree 低内存任务隔离与跨模式会话延续；打通手机端远程查进度与睡前长程任务派发；DeviceBox 模拟器自动绑定会话名。</span></div>
+            <div class="rec-row"><span class="rec-tag rec-p2">P2</span><span>支持定时会话摘要自动存档，解决关窗后上下文找不回问题。</span></div>
+            <div class="source"><b>建议验收标准：</b>开发者双屏并行 3+ 任务时，AI 需人工确认能在 1 秒内触发桌面/移动端提醒；任意一轮误改可在 1 次点击内无算力损耗回滚。</div>
+          </div>
+        </div>
+        <div class="stack">
+          <div class="card">
+            <h3>代表性用户原声（匿名脱敏 · 逐字引用）</h3>
+            
+        <blockquote class="quote-card">
+          <p>“他跑完了有提示，但是他在〔弹出〕选择的时候经常是没提示，所以我就没有去选，就变成干等”</p>
+          <footer>U07 · 00:55:54<span>阶段 C4 · 台账逐字提取</span></footer>
+          <details class="raw-toggle"><summary>查看原始转写逐字稿</summary><p style="margin-top:4px">他跑完了有提示，但是他在选择的时候经常是。没提示，所以我就没有去选，我就变成根腾</p></details>
+        </blockquote>
+        
+        <blockquote class="quote-card">
+          <p>“那么我想撤掉这个修改，当前只能去跟他再对话，让他去删掉。这其实非常麻烦，也挺耗费我们的这个算力的”</p>
+          <footer>U06<span>阶段 D3 · 台账逐字提取</span></footer>
+          
+        </blockquote>
+        
+        <blockquote class="quote-card">
+          <p>“有时候在外面想起某个事情就用手机给他讲，账号相通，电脑上就会继续跑”</p>
+          <footer>U09 · 01:28:28<span>阶段 C4 · 台账逐字提取</span></footer>
+          <details class="raw-toggle"><summary>查看原始转写逐字稿</summary><p style="margin-top:4px">有的时候在外面可能想起某个事情。那就给他讲，然后他的账号是相通的嘛，那么就是电脑上就会继续在这个跑</p></details>
+        </blockquote>
+        
+          </div>
+          <div class="placeholder">
+            <span class="slot-id">图槽：img-p05 · 待补充</span>
+            <p>建议配图：多任务并行中途提问静默挂起与对话检查点一键回退交互示意</p>
+          </div>
+        </div>
+      </div>
+      
+        <div class="so">
+          <span>SO WHAT</span>
+          <p>12/21 位有效开发者（57.14%）受该严重问题影响 → 建议作为 P0 优先交付「在 DevEco Code 对话气泡上线检查点（Checkpoint）一键回退；区分「低风险默认执行」与「高风险确认强提醒（响铃/系统通知）」，杜绝静默挂起。」。</p>
+        </div>
+      <div class="screen-foot"><span>3.5 · P-005 问题深挖</span><span>执行优先级 P0/P1/P2 不替代上游严重等级</span></div>
+    </section>
+    
+    <section class="screen" id="s3-p-006" data-chapter="3">
+      <div class="problem-tabs"><a href="#s3-p-001" class="">P-001 · 致命</a><a href="#s3-p-002" class="">P-002 · 致命</a><a href="#s3-p-003" class="">P-003 · 致命</a><a href="#s3-p-004" class="">P-004 · 致命</a><a href="#s3-p-005" class="">P-005 · 严重</a><a href="#s3-p-006" class="selected">P-006 · 严重</a><a href="#s3-p-007" class="">P-007 · 严重</a><a href="#s3-p-008" class="">P-008 · 严重</a></div>
+      <div class="screen-heading">
+        <span class="eyebrow">3.6 · P-006 · 系统性能类</span>
+        <h2><span class="mono" style="font-size:.72em;color:var(--muted);margin-right:8px">P-006</span>AI 自主测 UI 抢全局鼠标存在隐私截屏风险，且多设备预览器对分包与手机特性失真</h2>
+      </div>
+      <div class="issue-meta">
+        <div><small>严重等级</small><span class="sev-chip is-serious">严重</span></div>
+        <div><small>影响有效人数</small><b>9 / 21 (42.86%)</b></div>
+        <div><small>问题类型</small><span class="type-chip">系统性能类</span></div>
+        <div><small>归属模块 / 阶段</small><b>虚拟设备 / 多设备预览器 / 模拟器</b></div>
+        <div><small>主责 / 接纳状态</small><b class="missing-pill">待业务方认领 · 待业务方反馈</b></div>
+      </div>
+      <div class="grid issue-cols">
+        <div class="stack">
+          <div class="card">
+            <h3>问题现象与根因分析</h3>
+            <p><b>现象（有据事实）：</b>9/21 有效开发者在设备运行与 UI 验收环节遇阻，其中鸿蒙 PC 与端侧新特性暴露两类高危缺口：① deveco-cli 自主测 UI 操控整个鸿蒙 PC 屏幕，与人抢鼠标夺焦点并存在把用户私人浏览内容截屏上传的风险，开发者被迫在 AGENTS.md 禁用自主 UI 测试；② 鸿蒙 PC 多设备预览器本质是套壳跑 PC 包，多端分包应用直接报错 require device type phone, current 2in1，单包也存在 PC 标题栏、缺底部小白条避让、方形按钮、无手机动效、触控板滚不动、平板 DPI 错位与文件管理器/账号/支付 API 失真；③ 端侧 GPU/NPU 算力应用模拟器彻底跑不了，物理扫描场景 AI 模拟点击无法代测。</p>
+            <p><b>可能原因（推断）：鸿蒙 PC 轻量化预览复用 PC 镜像存在天然系统能力边界，且自动化 UI 驱动尚未与宿主桌面焦点/隐私屏幕做窗口级隔离。</b></p>
+            <div class="source">涉及匿名被试：U02, U04, U06, U07, U08, U15, U16, U18, U20 · 旅程阶段：E2, F1, F3</div>
+          </div>
+          <div class="card">
+            <h3>优化建议（执行优先级 P0 / P1 / P2）与建议验收</h3>
+            <div class="rec-row"><span class="rec-tag rec-p0">P0</span><span>优先交付虚拟设备「后台窗口级 UI 操作（基于控件树）+ 窗口级截图」，彻底消除抢鼠标与宿主隐私截屏风险。</span></div>
+            <div class="rec-row"><span class="rec-tag rec-p1">P1</span><span>鸿蒙 PC 评估「轻量多设备预览器 + 真实手机/平板模拟器」双轨策略，并优先修补分包运行、小白条避让、触控板滚动与平板 DPI 失真。</span></div>
+            <div class="rec-row"><span class="rec-tag rec-p2">P2</span><span>面向端侧 NPU/GPU 与户外调试场景提供云真机直连及华为通信共享双机互联调试，支持一键开关 AI 模拟点击。</span></div>
+            <div class="source"><b>建议验收标准：</b>AI 在后台虚拟设备执行 UI 回归与截图时，不抢占用户前台键鼠焦点且截图严格限定在应用窗口内；分包工程可在鸿蒙 PC 正常拉起手机环境验证。</div>
+          </div>
+        </div>
+        <div class="stack">
+          <div class="card">
+            <h3>代表性用户原声（匿名脱敏 · 逐字引用）</h3>
+            
+        <blockquote class="quote-card">
+          <p>“他如果自己去测试 UI 了，那就和我抢鼠标，甚至是对我自己的浏览内容进行截屏上传”</p>
+          <footer>U08 · 02:10<span>阶段 F1 · 台账逐字提取</span></footer>
+          <details class="raw-toggle"><summary>查看原始转写逐字稿</summary><p style="margin-top:4px">他如果自己去测试ui了，那就和我抢鼠标，甚至是对我自己的浏览内容进行截屏上传。</p></details>
+        </blockquote>
+        
+        <blockquote class="quote-card">
+          <p>“报设备不能运行：require device type phone, current 2in1”</p>
+          <footer>U08 · 21:08<span>阶段 E2 · 台账逐字提取</span></footer>
+          <details class="raw-toggle"><summary>查看原始转写逐字稿</summary><p style="margin-top:4px">说设备不能运行，require device type phone current二一。</p></details>
+        </blockquote>
+        
+        <blockquote class="quote-card">
+          <p>“我这个应用比较特别，模拟器跑不了，因为它会调用 GPU、NPU 的能力”</p>
+          <footer>U07 · 00:39:09<span>阶段 E2 · 台账逐字提取</span></footer>
+          <details class="raw-toggle"><summary>查看原始转写逐字稿</summary><p style="margin-top:4px">而且我这个应用比较特别，它模拟器跑不了，因为它会调用GBU npu的能力</p></details>
+        </blockquote>
+        
+          </div>
+          <div class="placeholder">
+            <span class="slot-id">图槽：img-p06 · 待补充</span>
+            <p>建议配图：鸿蒙 PC 多设备预览器分包报错及 PC 标题栏/无小白条失真界面示意</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="screen-foot"><span>3.6 · P-006 问题深挖</span><span>执行优先级 P0/P1/P2 不替代上游严重等级</span></div>
+    </section>
+    
+    <section class="screen" id="s3-p-007" data-chapter="3">
+      <div class="problem-tabs"><a href="#s3-p-001" class="">P-001 · 致命</a><a href="#s3-p-002" class="">P-002 · 致命</a><a href="#s3-p-003" class="">P-003 · 致命</a><a href="#s3-p-004" class="">P-004 · 致命</a><a href="#s3-p-005" class="">P-005 · 严重</a><a href="#s3-p-006" class="">P-006 · 严重</a><a href="#s3-p-007" class="selected">P-007 · 严重</a><a href="#s3-p-008" class="">P-008 · 严重</a></div>
+      <div class="screen-heading">
+        <span class="eyebrow">3.7 · P-007 · 交互操作类</span>
+        <h2><span class="mono" style="font-size:.72em;color:var(--muted);margin-right:8px">P-007</span>新能力可发现性差、黄区内网不可用且 CLI 关键交互违背开发者习惯</h2>
+      </div>
+      <div class="issue-meta">
+        <div><small>严重等级</small><span class="sev-chip is-serious">严重</span></div>
+        <div><small>影响有效人数</small><b>8 / 21 (38.10%)</b></div>
+        <div><small>问题类型</small><span class="type-chip">交互操作类</span></div>
+        <div><small>归属模块 / 阶段</small><b>入口引导 / 内网部署 / CLI 日志</b></div>
+        <div><small>主责 / 接纳状态</small><b class="missing-pill">待业务方认领 · 待业务方反馈</b></div>
+      </div>
+      <div class="grid issue-cols">
+        <div class="stack">
+          <div class="card">
+            <h3>问题现象与根因分析</h3>
+            <p><b>现象（有据事实）：</b>8/21 有效开发者反映“能力做了但找不到、装不上或不好用”：不知 DevEco Code、不知自动签名、不知 DevEco Testing、未发现历史日志与 Profiler、不知装完 DevEco CLI 需跑第二步 deveco-cli init 自动装 Skill 且没注意本地 docs 知识库；华为内部黄区装不上新版 DevEco Code；deveco-cli log 非流式输出无法配合 grep 管道且 keyword 匹配逻辑不清。</p>
+            <p><b>可能原因（推断）：功能迭代未配套场景化引导与迁移提示，内网隔离环境适配滞后，部分 CLI 子命令未对齐 Unix 管道习惯。</b></p>
+            <div class="source">涉及匿名被试：U01, U04, U05, U08, U11, U12, U19, U20 · 旅程阶段：A1, A2, E3</div>
+          </div>
+          <div class="card">
+            <h3>优化建议（执行优先级 P0 / P1 / P2）与建议验收</h3>
+            <div class="rec-row"><span class="rec-tag rec-p0">P0</span><span>CLI 安装完成自动提示并引导执行 deveco-cli init；推动新版 DevEco Code 黄区内网可用与旧版 CodeGenie 入口平滑迁移。</span></div>
+            <div class="rec-row"><span class="rec-tag rec-p1">P1</span><span>改造 deveco-cli log 支持流式输出兼容 grep 管道并明确修缮 keyword 匹配规则；提升历史日志、Profiler 与本地 docs 入口可见性。</span></div>
+            <div class="rec-row"><span class="rec-tag rec-p2">P2</span><span>在首次新建工程与报错处提供情境化能力发现提示（如一键启用自动签名/测试工具）。</span></div>
+            <div class="source"><b>建议验收标准：</b>新装 CLI 开发者 100% 感知并完成 init 关联；终端可直接执行 deveco-cli log | grep 过滤日志；黄区可一键安装新版 DevEco Code。</div>
+          </div>
+        </div>
+        <div class="stack">
+          <div class="card">
+            <h3>代表性用户原声（匿名脱敏 · 逐字引用）</h3>
+            
+        <blockquote class="quote-card">
+          <p>“这个〔deveco-cli〕init 我还没用过，我都是自己配的”</p>
+          <footer>U08 · 08:22<span>阶段 A2 · 台账逐字提取</span></footer>
+          <details class="raw-toggle"><summary>查看原始转写逐字稿</summary><p style="margin-top:4px">这个unt我还没用过，我都是自己配的。</p></details>
+        </blockquote>
+        
+        <blockquote class="quote-card">
+          <p>“deveco-cli log 用起来不太顺手，需要先 fetch 再打印，对 grep 不太友好”</p>
+          <footer>U08 · 30:39<span>阶段 E3 · 台账逐字提取</span></footer>
+          <details class="raw-toggle"><summary>查看原始转写逐字稿</summary><p style="margin-top:4px">log这个东西用起来不是太顺手，因为它是需要先。先fetch,然后再打印带来一个问题，就是它对grap貌似不太友好。</p></details>
+        </blockquote>
+        
+        <blockquote class="quote-card">
+          <p>“我不知道有这个GUI,知道的话，我可能就会用了”</p>
+          <footer>U05<span>阶段 A2 · 台账逐字提取</span></footer>
+          
+        </blockquote>
+        
+          </div>
+          <div class="placeholder">
+            <span class="slot-id">图槽：img-p07 · 待补充</span>
+            <p>建议配图：DevEco CLI init 两步引导盲区与 deveco-cli log 管道过滤失败示意</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="screen-foot"><span>3.7 · P-007 问题深挖</span><span>执行优先级 P0/P1/P2 不替代上游严重等级</span></div>
+    </section>
+    
+    <section class="screen" id="s3-p-008" data-chapter="3">
+      <div class="problem-tabs"><a href="#s3-p-001" class="">P-001 · 致命</a><a href="#s3-p-002" class="">P-002 · 致命</a><a href="#s3-p-003" class="">P-003 · 致命</a><a href="#s3-p-004" class="">P-004 · 致命</a><a href="#s3-p-005" class="">P-005 · 严重</a><a href="#s3-p-006" class="">P-006 · 严重</a><a href="#s3-p-007" class="">P-007 · 严重</a><a href="#s3-p-008" class="selected">P-008 · 严重</a></div>
+      <div class="screen-heading">
+        <span class="eyebrow">3.8 · P-008 · 视觉设计类</span>
+        <h2><span class="mono" style="font-size:.72em;color:var(--muted);margin-right:8px">P-008</span>鸿蒙 PC 版 IDE 屏效低、Code 放中间页签切页烦，且缺插件生态与融合容器联动</h2>
+      </div>
+      <div class="issue-meta">
+        <div><small>严重等级</small><span class="sev-chip is-serious">严重</span></div>
+        <div><small>影响有效人数</small><b>4 / 21 (19.05%)</b></div>
+        <div><small>问题类型</small><span class="type-chip">视觉设计类</span></div>
+        <div><small>归属模块 / 阶段</small><b>鸿蒙 PC 版 IDE 布局 / 扩展生态</b></div>
+        <div><small>主责 / 接纳状态</small><b class="missing-pill">待业务方认领 · 待业务方反馈</b></div>
+      </div>
+      <div class="grid issue-cols">
+        <div class="stack">
+          <div class="card">
+            <h3>问题现象与根因分析</h3>
+            <p><b>现象（有据事实）：</b>在鸿蒙 PC 与重度 IDE 场景下，布局与扩展短板突出：鸿蒙 PC 版默认字号、图标、对话框边框与目录树缩进偏大导致笔记本/平板屏效极低；DevEco Code 放中间页签导致看代码和对话反复切 Tab（U01、U06 一致强烈要求放侧边栏并排）；鸿蒙 PC 版无法装三方插件（「整个 IDE 都是死的」）、缺 Win/Mac 的 3D UI 层级检查与单步调试，且融合开发引擎（Linux 容器）不能被 Agent 操控、无法 SSH 直连、无图形化；Win 版则在大改动索引时占 5–6G 内存卡顿。</p>
+            <p><b>可能原因（推断）：鸿蒙 PC 版 IDE 仍在追齐基础可用性，界面信息密度适配、侧边栏分屏交互、插件机制与 OS 级容器开放尚未完成闭环。</b></p>
+            <div class="source">涉及匿名被试：U01, U05, U06, U08 · 旅程阶段：A2, D2, E1, E4</div>
+          </div>
+          <div class="card">
+            <h3>优化建议（执行优先级 P0 / P1 / P2）与建议验收</h3>
+            <div class="rec-row"><span class="rec-tag rec-p0">P0</span><span>支持 DevEco Code 侧边栏常驻与任意代码文件并排；优化鸿蒙 PC 笔记本/平板自适应缩放、默认字号与边框屏效。</span></div>
+            <div class="rec-row"><span class="rec-tag rec-p1">P1</span><span>补齐鸿蒙 PC 版单步动态调试与三方插件扩展能力；推进 AI 直接联动终端日志过滤与 Git AI 自动生成 Commit Message。</span></div>
+            <div class="rec-row"><span class="rec-tag rec-p2">P2</span><span>联合鸿蒙 PC OS 侧开放融合开发引擎 Agent 操控权限、SSH 直连与图形化；优化 Win 版大工程内存占用。</span></div>
+            <div class="source"><b>建议验收标准：</b>鸿蒙 PC 14 寸笔记本下同屏可清晰并排展示目录树、代码与侧边栏 Code 对话，无需频繁切 Tab 即可手改小样式。</div>
+          </div>
+        </div>
+        <div class="stack">
+          <div class="card">
+            <h3>代表性用户原声（匿名脱敏 · 逐字引用）</h3>
+            
+        <blockquote class="quote-card">
+          <p>“这个dialecal code建议是把它放到侧边栏的这么一个位置，而不是放到中间了”</p>
+          <footer>U06<span>阶段 D2 · 台账逐字提取</span></footer>
+          
+        </blockquote>
+        
+        <blockquote class="quote-card">
+          <p>“整个id都是死的，他没有办法去加扩展”</p>
+          <footer>U06<span>阶段 A2 · 台账逐字提取</span></footer>
+          
+        </blockquote>
+        
+        <blockquote class="quote-card">
+          <p>“Profiler 我倒是还没怎么用过，但调试这部分目前好像还没有哪个 Agent 能做到单步调试”</p>
+          <footer>U08 · 47:07<span>阶段 E4 · 台账逐字提取</span></footer>
+          <details class="raw-toggle"><summary>查看原始转写逐字稿</summary><p style="margin-top:4px">那profilor我倒是还没怎么用过，但是关于调试这部分调试目前好像还没有哪个agent能做到单步调试。</p></details>
+        </blockquote>
+        
+          </div>
+          <div class="placeholder">
+            <span class="slot-id">图槽：img-p08 · 待补充</span>
+            <p>建议配图：鸿蒙 PC 版 DevEco Code 中间页签切页与侧边栏高屏效布局对比示意</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="screen-foot"><span>3.8 · P-008 问题深挖</span><span>执行优先级 P0/P1/P2 不替代上游严重等级</span></div>
+    </section>
+    
+<section class="screen chapter" id="s4-0" data-chapter="4">
+  <div class="chapter-number">04</div>
+  <h2>体验需求深挖</h2>
+  <p>围绕 6 项高价值需求视图，还原开发者背后的业务场景、核心诉求与产品化机会点。</p>
+  <div class="screen-foot"><span>4.0 · 章节扉页</span><span>EXPERIENCE REQUIREMENTS</span></div>
+</section>
+
+    <section class="screen" id="s4-r-001" data-chapter="4">
+      <div class="problem-tabs"><a href="#s4-r-001" class="selected">R-001</a><a href="#s4-r-002" class="">R-002</a><a href="#s4-r-003" class="">R-003</a><a href="#s4-r-004" class="">R-004</a><a href="#s4-r-005" class="">R-005</a><a href="#s4-r-006" class="">R-006</a></div>
+      <div class="screen-heading">
+        <span class="eyebrow">4.1 · R-001 · CLI/API 设计 · 产品架构</span>
+        <h2><span class="mono" style="font-size:.72em;color:var(--muted);margin-right:8px">R-001</span>鸿蒙全栈能力开放（Linux/PC CLI 拉齐 + 沙箱权限）与产品矩阵收口并轨</h2>
+      </div>
+      <div class="issue-meta" style="grid-template-columns:repeat(4,1fr)">
+        <div><small>价值标签</small><span class="val-chip">高价值（战略级）</span></div>
+        <div><small>提出有效人数</small><b>6 / 21 (28.57%)</b></div>
+        <div><small>关联来源问题</small><b class="mono">P-001, P-002</b></div>
+        <div><small>需求类别</small><b>CLI/API 设计 · 产品架构</b></div>
+      </div>
+      <div class="grid three">
+        <div class="card"><h3>需求背景</h3><p>极客要求将构建、调试、设备与知识能力彻底开放给通用 Agent，政企团队则要求收口码道/DevEco Code/Studio 减少命名与切换割裂。</p></div>
+        <div class="card"><h3>用户核心诉求</h3><p>「底层彻底开放、上层入口收口」——既能用任意通用 Agent + CLI 无障碍跑完端到端，也能让政企/新手用一个统一工具搞定开发到出包。</p></div>
+        <div class="card"><h3>产品机会点</h3><p>以标准 CLI/MCP 作为唯一底层契约，上层整合统一 AI IDE 入口，实现双客群兼得。</p><div class="source">涉及被试：U02, U05, U08, U09, U12, U14</div></div>
+      </div>
+      <div class="grid two">
+        <div class="card"><h3>代表性原声</h3><blockquote class="quote-card"><p>“能不能把码道〔、DevEco Code、DevEco Studio〕都整合成一个，就不要搞太多”</p><footer>U09 · 01:33:55<span>阶段 A2</span></footer></blockquote><blockquote class="quote-card"><p>“经常很多 Agent 用 hdc 用不利索，但 DevEco CLI 可以，相当于多把 hdc 的一些功能透传出来”</p><footer>U08 · 16:11<span>阶段 C1</span></footer></blockquote></div>
+        <div class="placeholder">
+          <span class="slot-id">图槽：img-r01 · 待补充</span>
+          <p>建议配图：底层 CLI/MCP 开放与上层一体化入口双轨架构示意</p>
+        </div>
+      </div>
+      
+      <div class="screen-foot"><span>4.1 · R-001 体验需求</span><span>同源需求视图，不与问题数重复累计</span></div>
+    </section>
+    
+    <section class="screen" id="s4-r-002" data-chapter="4">
+      <div class="problem-tabs"><a href="#s4-r-001" class="">R-001</a><a href="#s4-r-002" class="selected">R-002</a><a href="#s4-r-003" class="">R-003</a><a href="#s4-r-004" class="">R-004</a><a href="#s4-r-005" class="">R-005</a><a href="#s4-r-006" class="">R-006</a></div>
+      <div class="screen-heading">
+        <span class="eyebrow">4.2 · R-002 · 文档/示例</span>
+        <h2><span class="mono" style="font-size:.72em;color:var(--muted);margin-right:8px">R-002</span>新特性「完整可运行工程 Demo（人机可读）」+ 标准 AGENTS.md 模板</h2>
+      </div>
+      <div class="issue-meta" style="grid-template-columns:repeat(4,1fr)">
+        <div><small>价值标签</small><span class="val-chip">高价值</span></div>
+        <div><small>提出有效人数</small><b>5 / 21 (23.81%)</b></div>
+        <div><small>关联来源问题</small><b class="mono">P-003</b></div>
+        <div><small>需求类别</small><b>文档/示例</b></div>
+      </div>
+      <div class="grid three">
+        <div class="card"><h3>需求背景</h3><p>鸿蒙 7.0 端侧 3DGS 等新特性仅给零散片段导致 AI 初版假成功；鸿蒙 PC 缺标准环境约束导致 AI 频繁钻牛角尖打转。</p></div>
+        <div class="card"><h3>用户核心诉求</h3><p>每个新特性配套人能跑、AI 能直接读的完整工程 Demo 与版本标注知识源，同时提供鸿蒙 PC 标准 AGENTS.md 防踩坑模板。</p></div>
+        <div class="card"><h3>产品机会点</h3><p>用权威可跑工程 + 环境红线替代短命的 API 补丁型 Skill，大幅降低首次编译失败率。</p><div class="source">涉及被试：U07, U08, U10, U13, U15</div></div>
+      </div>
+      <div class="grid two">
+        <div class="card"><h3>代表性原声</h3><blockquote class="quote-card"><p>“我直接是用 Trae 把官方的视频拿下来，把里面全部录音转成文字，再结合官方的 PPT，重新整理了一大份关于端侧的教程”</p><footer>U07 · 00:23:08<span>阶段 C1</span></footer></blockquote><blockquote class="quote-card"><p>“本机的环境是 PC 系统，在绝大部分情况下，你需要把它当作一个正常的 Linux 系统，然后使用 bash 执行 Linux 命令”</p><footer>U08 · 00:08<span>阶段 A3</span></footer></blockquote></div>
+        <div class="placeholder">
+          <span class="slot-id">图槽：img-r02 · 待补充</span>
+          <p>建议配图：人机双可读官方工程 Demo 与 AGENTS.md 模板结构示意</p>
+        </div>
+      </div>
+      
+      <div class="screen-foot"><span>4.2 · R-002 体验需求</span><span>同源需求视图，不与问题数重复累计</span></div>
+    </section>
+    
+    <section class="screen" id="s4-r-003" data-chapter="4">
+      <div class="problem-tabs"><a href="#s4-r-001" class="">R-001</a><a href="#s4-r-002" class="">R-002</a><a href="#s4-r-003" class="selected">R-003</a><a href="#s4-r-004" class="">R-004</a><a href="#s4-r-005" class="">R-005</a><a href="#s4-r-006" class="">R-006</a></div>
+      <div class="screen-heading">
+        <span class="eyebrow">4.3 · R-003 · 交互操作 · 模型底座</span>
+        <h2><span class="mono" style="font-size:.72em;color:var(--muted);margin-right:8px">R-003</span>DevEco Code 补齐识图/外链/BYOM、侧边栏高屏效、Checkpoint 回退与确认强提醒</h2>
+      </div>
+      <div class="issue-meta" style="grid-template-columns:repeat(4,1fr)">
+        <div><small>价值标签</small><span class="val-chip">高价值</span></div>
+        <div><small>提出有效人数</small><b>7 / 21 (33.33%)</b></div>
+        <div><small>关联来源问题</small><b class="mono">P-004, P-005, P-008</b></div>
+        <div><small>需求类别</small><b>交互操作 · 模型底座</b></div>
+      </div>
+      <div class="grid three">
+        <div class="card"><h3>需求背景</h3><p>内置 Code 因不能识图/外链、170K 上下文撞墙、中间页签切页烦、缺 Checkpoint 回退及中途提问无提醒，导致重度用户外流。</p></div>
+        <div class="card"><h3>用户核心诉求</h3><p>保留侧边栏高屏效并排手改，支持识图/外链/BYOM 接自有强模型、对话级 Checkpoint 一键回退、确认强提醒与语音转文字落框核对。</p></div>
+        <div class="card"><h3>产品机会点</h3><p>一次性补齐内置 Code 留存四大硬门槛，同时承接高频人机协同与异步并行流。</p><div class="source">涉及被试：U01, U06, U07, U09, U11, U12, U16</div></div>
+      </div>
+      <div class="grid two">
+        <div class="card"><h3>代表性原声</h3><blockquote class="quote-card"><p>“他跑完了有提示，但是他在〔弹出〕选择的时候经常是没提示，所以我就没有去选，就变成干等”</p><footer>U07 · 00:55:54<span>阶段 C4</span></footer></blockquote><blockquote class="quote-card"><p>“不纯粹丢个语音音频给他，我担心他理解出差导致前面生成的东西返工〔应该转文字进框人核对后再发〕”</p><footer>U09 · 00:40:09<span>阶段 C1</span></footer></blockquote></div>
+        <div class="placeholder">
+          <span class="slot-id">图槽：img-r03 · 待补充</span>
+          <p>建议配图：侧边栏 Code + Checkpoint 回退 + 语音转文字落框确认交互示意</p>
+        </div>
+      </div>
+      
+      <div class="screen-foot"><span>4.3 · R-003 体验需求</span><span>同源需求视图，不与问题数重复累计</span></div>
+    </section>
+    
+    <section class="screen" id="s4-r-004" data-chapter="4">
+      <div class="problem-tabs"><a href="#s4-r-001" class="">R-001</a><a href="#s4-r-002" class="">R-002</a><a href="#s4-r-003" class="">R-003</a><a href="#s4-r-004" class="selected">R-004</a><a href="#s4-r-005" class="">R-005</a><a href="#s4-r-006" class="">R-006</a></div>
+      <div class="screen-heading">
+        <span class="eyebrow">4.4 · R-004 · 调试体验 · 安全隐私</span>
+        <h2><span class="mono" style="font-size:.72em;color:var(--muted);margin-right:8px">R-004</span>后台窗口级安全 UI 测试/截图与「轻量预览 + 真实模拟器」双轨验证</h2>
+      </div>
+      <div class="issue-meta" style="grid-template-columns:repeat(4,1fr)">
+        <div><small>价值标签</small><span class="val-chip">高价值</span></div>
+        <div><small>提出有效人数</small><b>5 / 21 (23.81%)</b></div>
+        <div><small>关联来源问题</small><b class="mono">P-006</b></div>
+        <div><small>需求类别</small><b>调试体验 · 安全隐私</b></div>
+      </div>
+      <div class="grid three">
+        <div class="card"><h3>需求背景</h3><p>AI 测 UI 抢全局鼠标存在隐私截屏上传风险；鸿蒙 PC 多设备预览器跑不了分包且手机特性失真；端侧算力模拟器跑不了。</p></div>
+        <div class="card"><h3>用户核心诉求</h3><p>虚拟设备支持后台控件树操作与窗口级截图；提供单包轻量预览与硬分包真实手机模拟器双轨，并打通通信共享双机调试。</p></div>
+        <div class="card"><h3>产品机会点</h3><p>建立鸿蒙 PC 独有的安全、高保真、多形态端到端调试验证护城河。</p><div class="source">涉及被试：U06, U07, U08, U15, U16</div></div>
+      </div>
+      <div class="grid two">
+        <div class="card"><h3>代表性原声</h3><blockquote class="quote-card"><p>“他如果自己去测试 UI 了，那就和我抢鼠标，甚至是对我自己的浏览内容进行截屏上传”</p><footer>U08 · 02:10<span>阶段 F1</span></footer></blockquote><blockquote class="quote-card"><p>“PC 有它专属的设计，比如底部没有小白条，你测不了导航避让〔且按钮变方形、缺手机动效、触控板滚不动〕”</p><footer>U08 · 32:31<span>阶段 F3</span></footer></blockquote></div>
+        <div class="placeholder">
+          <span class="slot-id">图槽：img-r04 · 待补充</span>
+          <p>建议配图：后台虚拟设备窗口级隔离测试与双轨模拟示意</p>
+        </div>
+      </div>
+      
+      <div class="screen-foot"><span>4.4 · R-004 体验需求</span><span>同源需求视图，不与问题数重复累计</span></div>
+    </section>
+    
+    <section class="screen" id="s4-r-005" data-chapter="4">
+      <div class="problem-tabs"><a href="#s4-r-001" class="">R-001</a><a href="#s4-r-002" class="">R-002</a><a href="#s4-r-003" class="">R-003</a><a href="#s4-r-004" class="">R-004</a><a href="#s4-r-005" class="selected">R-005</a><a href="#s4-r-006" class="">R-006</a></div>
+      <div class="screen-heading">
+        <span class="eyebrow">4.5 · R-005 · 配置/环境 · 业务流程</span>
+        <h2><span class="mono" style="font-size:.72em;color:var(--muted);margin-right:8px">R-005</span>双轨交付：开放生态一键上架 API/Skill + 政企低权限本地多证书安全出包</h2>
+      </div>
+      <div class="issue-meta" style="grid-template-columns:repeat(4,1fr)">
+        <div><small>价值标签</small><span class="val-chip">中高价值</span></div>
+        <div><small>提出有效人数</small><b>8 / 21 (38.10%)</b></div>
+        <div><small>关联来源问题</small><b class="mono">P-002</b></div>
+        <div><small>需求类别</small><b>配置/环境 · 业务流程</b></div>
+      </div>
+      <div class="grid three">
+        <div class="card"><h3>需求背景</h3><p>独立与中厂团队渴求创建应用、重签名、预检与上架全自动化（替代脆弱浏览器模拟），而政企团队受内外网和合规红线约束拒绝自动部署权限。</p></div>
+        <div class="card"><h3>用户核心诉求</h3><p>开放生态巩固 Studio 一键传 AGC 并开放 AGC API/Skill（防混淆手动签名）；政企提供低权限本地多证书签名与包体体积构成诊断。</p></div>
+        <div class="card"><h3>产品机会点</h3><p>用同一构建底座支持两种合规交付模式，覆盖从独立开发者到政企信创全场景。</p><div class="source">涉及被试：U02, U04, U07, U08, U09, U11, U12, U20</div></div>
+      </div>
+      <div class="grid two">
+        <div class="card"><h3>代表性原声</h3><blockquote class="quote-card"><p>“〔DevEco Studio〕现在有一个上传到 AGC 直接上传包的功能，上传完就不用再选本地地址传 .app 文件，挺方便的”</p><footer>U07 · 00:20:10<span>阶段 H2</span></footer></blockquote><blockquote class="quote-card"><p>“尝试过让外部 AI 工具打包，但打出来的包有时体积比较大又搞不清原因，还是用原生 IDE 编译签名”</p><footer>U09 · 00:53:29<span>阶段 H2</span></footer></blockquote></div>
+        <div class="placeholder">
+          <span class="slot-id">图槽：img-r05 · 待补充</span>
+          <p>建议配图：开放生态自动化上架与政企本地多证书安全出包双轨流程示意</p>
+        </div>
+      </div>
+      
+      <div class="screen-foot"><span>4.5 · R-005 体验需求</span><span>同源需求视图，不与问题数重复累计</span></div>
+    </section>
+    
+    <section class="screen" id="s4-r-006" data-chapter="4">
+      <div class="problem-tabs"><a href="#s4-r-001" class="">R-001</a><a href="#s4-r-002" class="">R-002</a><a href="#s4-r-003" class="">R-003</a><a href="#s4-r-004" class="">R-004</a><a href="#s4-r-005" class="">R-005</a><a href="#s4-r-006" class="selected">R-006</a></div>
+      <div class="screen-heading">
+        <span class="eyebrow">4.6 · R-006 · 集成/兼容 · 安全合规</span>
+        <h2><span class="mono" style="font-size:.72em;color:var(--muted);margin-right:8px">R-006</span>政企「私有化 / 独享 Agent（数据不出域）」与移动端跨设备接续</h2>
+      </div>
+      <div class="issue-meta" style="grid-template-columns:repeat(4,1fr)">
+        <div><small>价值标签</small><span class="val-chip">中高价值</span></div>
+        <div><small>提出有效人数</small><b>5 / 21 (23.81%)</b></div>
+        <div><small>关联来源问题</small><b class="mono">P-001, P-005</b></div>
+        <div><small>需求类别</small><b>集成/兼容 · 安全合规</b></div>
+      </div>
+      <div class="grid three">
+        <div class="card"><h3>需求背景</h3><p>政府与国央企因数据不出域全面禁用国外模型；同时越来越多开发者在通勤、居家、睡前用手机远程查看电脑端长程任务进度。</p></div>
+        <div class="card"><h3>用户核心诉求</h3><p>提供数据不出域、底层知识不共享的私有化独享 Agent 部署方案，并打通桌面与移动端同账号任务状态续跑（切换模式保留历史对话）。</p></div>
+        <div class="card"><h3>产品机会点</h3><p>抢占政企信创增量窗口，同时满足个人与头部团队的异步长程研发节奏。</p><div class="source">涉及被试：U02, U07, U09, U12, U14</div></div>
+      </div>
+      <div class="grid two">
+        <div class="card"><h3>代表性原声</h3><blockquote class="quote-card"><p>“项目涉及政府和国央企数据安全要求，选型时国外工具和模型基本没用”</p><footer>U09 · 00:35:59<span>阶段 C2</span></footer></blockquote><blockquote class="quote-card"><p>“他跑完了有提示，但是他在〔弹出〕选择的时候经常是没提示，所以我就没有去选，就变成干等”</p><footer>U07 · 00:55:54<span>阶段 C4</span></footer></blockquote></div>
+        <div class="placeholder">
+          <span class="slot-id">图槽：img-r06 · 待补充</span>
+          <p>建议配图：政企数据不出域私有化部署与桌面-手机异步续跑架构示意</p>
+        </div>
+      </div>
+      
+        <div class="so">
+          <span>SO WHAT</span>
+          <p>6 项高价值需求覆盖从极客通用 CLI 开放到政企私有化整合的完整光谱 → 建议底层统一 CLI/MCP 契约，上层按客群提供一体化整合与私有化部署选项。</p>
+        </div>
+      <div class="screen-foot"><span>4.6 · R-006 体验需求</span><span>同源需求视图，不与问题数重复累计</span></div>
+    </section>
+    
+<section class="screen chapter" id="s5-0" data-chapter="5">
+  <div class="chapter-number">05</div>
+  <h2>附录与数据溯源</h2>
+  <p>包含全量 10 条问题可筛选总表、6 项需求总表、22 位匿名被试材料覆盖度登记表，以及严重度分级与数据口径说明。</p>
+  <div class="screen-foot"><span>5.0 · 章节扉页</span><span>APPENDIX &amp; TRACEABILITY</span></div>
+</section>
+
+<section class="screen" id="s5-1" data-chapter="5">
+  <div class="screen-heading">
+    <span class="eyebrow">5.1 · FULL ISSUE REGISTER</span>
+    <h2>全量问题清单总表（共 10 条）</h2>
+    <p>包含第 3 章展开的 8 条致命/严重问题，以及 2 条一般级问题（P-009、P-010）；支持按严重等级与问题类型实时筛选。</p>
+  </div>
+  <div class="filters">
+    <button class="active" data-fsev="ALL">全部 (10)</button>
+    <button data-fsev="致命">致命 (4)</button>
+    <button data-fsev="严重">严重 (4)</button>
+    <button data-fsev="一般">一般 (2)</button>
+    <label style="margin-left:8px">问题类型：
+      <select id="typeFilter">
+        <option value="ALL">全部类型</option>
+        <option value="产品功能类">产品功能类 (3)</option><option value="信息设计类">信息设计类 (1)</option><option value="交互操作类">交互操作类 (3)</option><option value="系统性能类">系统性能类 (1)</option><option value="业务流程类">业务流程类 (1)</option><option value="视觉设计类">视觉设计类 (1)</option>
+      </select>
+    </label>
+    <output id="issueCountOut">显示 10 / 10 条</output>
+  </div>
+  <div class="table-wrap">
+    <table id="issueTable">
+      <thead><tr><th>ID</th><th>严重等级</th><th>问题类型</th><th>问题描述与现象</th><th>影响人数</th><th>P0 核心建议</th><th>接纳状态</th></tr></thead>
+      <tbody>
+    <tr data-sev="致命" data-type="产品功能类">
+      <td class="mono"><strong>P-001</strong></td>
+      <td><span class="sev-chip is-fatal">致命</span></td>
+      <td><span class="type-chip">产品功能类</span></td>
+      <td><strong>DevEco Studio 退化为编译打包壳，工具矩阵割裂且存在厂商魔改信任赤字</strong><p style="margin-top:4px;font-size:12px">15/21 有效开发者将主力编码迁至外部 Agent（Claude Code、Codex、华为云码道、Trae、DSHM 等），DevEco Studio 退化为运行、签名、一键上传 AGC 或双击 Shift 秒搜/单步调试的壳；同时产品线分化引发两极摩擦——极客直言不信任厂商基于开源魔改的特化 Agent，而政企团队已把 DevEco Code 与 Studio 叫混，强烈呼吁把码道、Code 与 Studio 整合成单一入口。</p></td>
+      <td class="mono">15/21 (71.43%)</td>
+      <td>底层构建、日志、调试与设备能力全面 CLI/MCP 化开放给第三方通用 Agent；上层梳理并收口码道 / DevEco Code / Studio 入口与品牌心智。</td>
+      <td class="missing-pill">待业务方反馈</td>
+    </tr>
+    
+    <tr data-sev="致命" data-type="业务流程类">
+      <td class="mono"><strong>P-002</strong></td>
+      <td><span class="sev-chip is-fatal">致命</span></td>
+      <td><span class="type-chip">业务流程类</span></td>
+      <td><strong>构建、签名、上架与沙箱权限未对 AI 和跨平台 CI 全面开放</strong><p style="margin-top:4px;font-size:12px">13/21 有效开发者在编码之后的交付链路遇阻：command-line tools 不支持 Linux/Docker 导致头部 CI 门禁落不了地；鸿蒙 PC 第三方沙箱 Agent 读不到宿主 Git/SSH 且 hdc server 隔离（被迫自写转发插件与中继 server），鸿蒙 PC 版 CLI 缺失 Win/Mac 已有的 sqlite3/file/docs update；正式签名与批量建应用缺命令行/API，弱模型易混淆手动签名与 --mode debug；浏览器 Agent 去 AGC 填表传图能力差，而政企因内外网与授权红线拒绝自动部署、需用客户证书手签且担忧外部打包体积偏大。</p></td>
+      <td class="mono">13/21 (61.90%)</td>
+      <td>交付 Linux/Docker 版 command-line tools；打通鸿蒙 PC 沙箱 hdc 与 Git/SSH 权限；拉齐鸿蒙 PC 版 CLI 与 Win/Mac 命令及单步调试。</td>
+      <td class="missing-pill">待业务方反馈</td>
+    </tr>
+    
+    <tr data-sev="致命" data-type="信息设计类">
+      <td class="mono"><strong>P-003</strong></td>
+      <td><span class="sev-chip is-fatal">致命</span></td>
+      <td><span class="type-chip">信息设计类</span></td>
+      <td><strong>鸿蒙新特性缺完整可运行工程 Demo，且知识补丁型 Skill 跑不赢强模型</strong><p style="margin-top:4px;font-size:12px">12/21 有效开发者反馈鸿蒙知识供给与 AI 消费错配：API 变更快且新旧写法混杂导致首次编译常不过；7.0 端侧 3DGS 等新特性只有零散代码片段没有完整工程，AI 初版假成功，开发者被迫跨工具扒官方 5 节视频转文字+PPT 合成文档；同时 Skill 出现明显二元分化——知识补丁型 Skill 1–2 周即落后于强模型迭代，但鸿蒙 PC 仍急需标准 AGENTS.md 环境防踩坑红线（禁误走沙箱、禁 Node 检 ets 等）。</p></td>
+      <td class="mono">12/21 (57.14%)</td>
+      <td>为每个重点新特性配套「完整可运行工程 Demo（人能跑、AI 可读）」与带 SDK 版本号标注的权威知识源（MCP / Markdown）。</td>
+      <td class="missing-pill">待业务方反馈</td>
+    </tr>
+    
+    <tr data-sev="致命" data-type="产品功能类">
+      <td class="mono"><strong>P-004</strong></td>
+      <td><span class="sev-chip is-fatal">致命</span></td>
+      <td><span class="type-chip">产品功能类</span></td>
+      <td><strong>DevEco Code 缺识图、外链参考、BYOM 与长上下文，难以承担主力开发</strong><p style="margin-top:4px;font-size:12px">8/21 有效开发者指出 DevEco Code 关键能力缺失：不能识别 UI 截图、不能 @ 文件、不能贴外链参考网页文档，导致涉及 UI 调整和查文档时被迫切走或大段打字描述（U07 因此把 Code 降级为兜底修工程日志 Bug 工具）；同时内置模型存在 170K 上下文易撞墙压缩（U06）、速度慢与版本旧问题，免费算力缩水后用户亟需 BYOM 接入自有强通用模型。</p></td>
+      <td class="mono">8/21 (38.10%)</td>
+      <td>DevEco Code 全面补齐视觉多模态识图、@ 文件引用与外链网页/文档抓取能力。</td>
+      <td class="missing-pill">待业务方反馈</td>
+    </tr>
+    
+    <tr data-sev="严重" data-type="交互操作类">
+      <td class="mono"><strong>P-005</strong></td>
+      <td><span class="sev-chip is-serious">严重</span></td>
+      <td><span class="type-chip">交互操作类</span></td>
+      <td><strong>多任务并行缺乏隔离与提醒，中途提问静默卡死且缺 Checkpoint 一键回退</strong><p style="margin-top:4px;font-size:12px">12/21 有效开发者已形成多窗口/多工具并行与移动端远程接续日常（5 人明确使用手机/飞书远程派任务），但工具交互存在四大断裂：① 同工程多任务互改文件冲突，或怕单工具多开吃内存宕机被迫双屏开 3+ 工具物理隔离；② AI 跑完有通知，但中途弹 3–5 个选项问人确认时无提醒导致切屏空等半天；③ 缺少对话级 Checkpoint 一键回退，改坏只能再对话让 AI 删代码费算力；④ 历史会话难找、码道切 Space 丢旧对话、多模拟器窗口名称对不上会话。</p></td>
+      <td class="mono">12/21 (57.14%)</td>
+      <td>在 DevEco Code 对话气泡上线检查点（Checkpoint）一键回退；区分「低风险默认执行」与「高风险确认强提醒（响铃/系统通知）」，杜绝静默挂起。</td>
+      <td class="missing-pill">待业务方反馈</td>
+    </tr>
+    
+    <tr data-sev="严重" data-type="系统性能类">
+      <td class="mono"><strong>P-006</strong></td>
+      <td><span class="sev-chip is-serious">严重</span></td>
+      <td><span class="type-chip">系统性能类</span></td>
+      <td><strong>AI 自主测 UI 抢全局鼠标存在隐私截屏风险，且多设备预览器对分包与手机特性失真</strong><p style="margin-top:4px;font-size:12px">9/21 有效开发者在设备运行与 UI 验收环节遇阻，其中鸿蒙 PC 与端侧新特性暴露两类高危缺口：① deveco-cli 自主测 UI 操控整个鸿蒙 PC 屏幕，与人抢鼠标夺焦点并存在把用户私人浏览内容截屏上传的风险，开发者被迫在 AGENTS.md 禁用自主 UI 测试；② 鸿蒙 PC 多设备预览器本质是套壳跑 PC 包，多端分包应用直接报错 require device type phone, current 2in1，单包也存在 PC 标题栏、缺底部小白条避让、方形按钮、无手机动效、触控板滚不动、平板 DPI 错位与文件管理器/账号/支付 API 失真；③ 端侧 GPU/NPU 算力应用模拟器彻底跑不了，物理扫描场景 AI 模拟点击无法代测。</p></td>
+      <td class="mono">9/21 (42.86%)</td>
+      <td>优先交付虚拟设备「后台窗口级 UI 操作（基于控件树）+ 窗口级截图」，彻底消除抢鼠标与宿主隐私截屏风险。</td>
+      <td class="missing-pill">待业务方反馈</td>
+    </tr>
+    
+    <tr data-sev="严重" data-type="交互操作类">
+      <td class="mono"><strong>P-007</strong></td>
+      <td><span class="sev-chip is-serious">严重</span></td>
+      <td><span class="type-chip">交互操作类</span></td>
+      <td><strong>新能力可发现性差、黄区内网不可用且 CLI 关键交互违背开发者习惯</strong><p style="margin-top:4px;font-size:12px">8/21 有效开发者反映“能力做了但找不到、装不上或不好用”：不知 DevEco Code、不知自动签名、不知 DevEco Testing、未发现历史日志与 Profiler、不知装完 DevEco CLI 需跑第二步 deveco-cli init 自动装 Skill 且没注意本地 docs 知识库；华为内部黄区装不上新版 DevEco Code；deveco-cli log 非流式输出无法配合 grep 管道且 keyword 匹配逻辑不清。</p></td>
+      <td class="mono">8/21 (38.10%)</td>
+      <td>CLI 安装完成自动提示并引导执行 deveco-cli init；推动新版 DevEco Code 黄区内网可用与旧版 CodeGenie 入口平滑迁移。</td>
+      <td class="missing-pill">待业务方反馈</td>
+    </tr>
+    
+    <tr data-sev="严重" data-type="视觉设计类">
+      <td class="mono"><strong>P-008</strong></td>
+      <td><span class="sev-chip is-serious">严重</span></td>
+      <td><span class="type-chip">视觉设计类</span></td>
+      <td><strong>鸿蒙 PC 版 IDE 屏效低、Code 放中间页签切页烦，且缺插件生态与融合容器联动</strong><p style="margin-top:4px;font-size:12px">在鸿蒙 PC 与重度 IDE 场景下，布局与扩展短板突出：鸿蒙 PC 版默认字号、图标、对话框边框与目录树缩进偏大导致笔记本/平板屏效极低；DevEco Code 放中间页签导致看代码和对话反复切 Tab（U01、U06 一致强烈要求放侧边栏并排）；鸿蒙 PC 版无法装三方插件（「整个 IDE 都是死的」）、缺 Win/Mac 的 3D UI 层级检查与单步调试，且融合开发引擎（Linux 容器）不能被 Agent 操控、无法 SSH 直连、无图形化；Win 版则在大改动索引时占 5–6G 内存卡顿。</p></td>
+      <td class="mono">4/21 (19.05%)</td>
+      <td>支持 DevEco Code 侧边栏常驻与任意代码文件并排；优化鸿蒙 PC 笔记本/平板自适应缩放、默认字号与边框屏效。</td>
+      <td class="missing-pill">待业务方反馈</td>
+    </tr>
+    
+    <tr data-sev="一般" data-type="产品功能类">
+      <td class="mono"><strong>P-009</strong></td>
+      <td><span class="sev-chip is-normal">一般</span></td>
+      <td><span class="type-chip">产品功能类</span></td>
+      <td><strong>AI 产出冗余代码、初版假成功与人工评审负载过重</strong><p style="margin-top:4px;font-size:12px">9/21 有效开发者面临 AI 产出信任核验成本：系统底层不能接受 AI 擅自加保底冗余代码或破坏时序（U01），AI 曾根因分析头头是道但改歪；复杂新特性或打包场景易出现「提示成功但实际未成/假数据」（U04、U07、U22）；中厂团队 AI 代码产出量大导致人工评审跟不上（U20），政企仍严守人工黑盒 + 同事读代码 + SQL 注入安全扫描（U09）。</p></td>
+      <td class="mono">9/21 (42.86%)</td>
+      <td>在改动总结中提供「按文件—行对照 + 越界改动预警 + 已跑用例/合规自证卡片」。</td>
+      <td class="missing-pill">待业务方反馈</td>
+    </tr>
+    
+    <tr data-sev="一般" data-type="交互操作类">
+      <td class="mono"><strong>P-010</strong></td>
+      <td><span class="sev-chip is-normal">一般</span></td>
+      <td><span class="type-chip">交互操作类</span></td>
+      <td><strong>设计稿转 ArkTS 链路断裂，跨端 UI 一致性缺少自动化比对</strong><p style="margin-top:4px;font-size:12px">5/21 有效开发者反馈 UI 还原与跨端走查摩擦：设计稿转 ArkTS 被迫绕道 React（U02），或 Figma MCP 还原切图类 UI 效果不如直接贴截图（U12）；三端 UI 细节不一致缺少自动检查手段且设计师常缺鸿蒙真机（U02）；手绘草图精度低不适合直接喂 AI（U09 坚持用 Figma/PS 规范原型）。</p></td>
+      <td class="mono">5/21 (23.81%)</td>
+      <td>打通 Figma / Pixso 设计稿与鸿蒙设计系统 Token 直出 ArkTS 组件的规范链路。</td>
+      <td class="missing-pill">待业务方反馈</td>
+    </tr>
+    </tbody>
+    </table>
+  </div>
+  <div class="screen-foot"><span>5.1 · 全量问题清单</span><span>跨章节总数严格一致：10 条</span></div>
+</section>
+
+<section class="screen" id="s5-2" data-chapter="5">
+  <div class="screen-heading">
+    <span class="eyebrow">5.2 · FULL REQUIREMENT VIEW</span>
+    <h2>全量体验需求清单表（共 6 条）</h2>
+    <p>6 项需求视图与 10 条问题同源重组，用于研发与规划团队按主题排期。</p>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>ID</th><th>价值标签</th><th>需求主题与核心诉求</th><th>来源问题</th><th>提出人数</th><th>接纳状态</th></tr></thead>
+      <tbody><tr><td class="mono"><a href="#s4-r-001" style="color:var(--blue);font-weight:600">R-001</a></td><td><span class="val-chip">高价值（战略级）</span></td><td><strong>鸿蒙全栈能力开放（Linux/PC CLI 拉齐 + 沙箱权限）与产品矩阵收口并轨</strong><p style="margin-top:4px;font-size:12px">「底层彻底开放、上层入口收口」——既能用任意通用 Agent + CLI 无障碍跑完端到端，也能让政企/新手用一个统一工具搞定开发到出包。</p></td><td class="mono">P-001, P-002</td><td class="mono">6/21 (28.57%)</td><td class="missing-pill">待业务方反馈</td></tr><tr><td class="mono"><a href="#s4-r-002" style="color:var(--blue);font-weight:600">R-002</a></td><td><span class="val-chip">高价值</span></td><td><strong>新特性「完整可运行工程 Demo（人机可读）」+ 标准 AGENTS.md 模板</strong><p style="margin-top:4px;font-size:12px">每个新特性配套人能跑、AI 能直接读的完整工程 Demo 与版本标注知识源，同时提供鸿蒙 PC 标准 AGENTS.md 防踩坑模板。</p></td><td class="mono">P-003</td><td class="mono">5/21 (23.81%)</td><td class="missing-pill">待业务方反馈</td></tr><tr><td class="mono"><a href="#s4-r-003" style="color:var(--blue);font-weight:600">R-003</a></td><td><span class="val-chip">高价值</span></td><td><strong>DevEco Code 补齐识图/外链/BYOM、侧边栏高屏效、Checkpoint 回退与确认强提醒</strong><p style="margin-top:4px;font-size:12px">保留侧边栏高屏效并排手改，支持识图/外链/BYOM 接自有强模型、对话级 Checkpoint 一键回退、确认强提醒与语音转文字落框核对。</p></td><td class="mono">P-004, P-005, P-008</td><td class="mono">7/21 (33.33%)</td><td class="missing-pill">待业务方反馈</td></tr><tr><td class="mono"><a href="#s4-r-004" style="color:var(--blue);font-weight:600">R-004</a></td><td><span class="val-chip">高价值</span></td><td><strong>后台窗口级安全 UI 测试/截图与「轻量预览 + 真实模拟器」双轨验证</strong><p style="margin-top:4px;font-size:12px">虚拟设备支持后台控件树操作与窗口级截图；提供单包轻量预览与硬分包真实手机模拟器双轨，并打通通信共享双机调试。</p></td><td class="mono">P-006</td><td class="mono">5/21 (23.81%)</td><td class="missing-pill">待业务方反馈</td></tr><tr><td class="mono"><a href="#s4-r-005" style="color:var(--blue);font-weight:600">R-005</a></td><td><span class="val-chip">中高价值</span></td><td><strong>双轨交付：开放生态一键上架 API/Skill + 政企低权限本地多证书安全出包</strong><p style="margin-top:4px;font-size:12px">开放生态巩固 Studio 一键传 AGC 并开放 AGC API/Skill（防混淆手动签名）；政企提供低权限本地多证书签名与包体体积构成诊断。</p></td><td class="mono">P-002</td><td class="mono">8/21 (38.10%)</td><td class="missing-pill">待业务方反馈</td></tr><tr><td class="mono"><a href="#s4-r-006" style="color:var(--blue);font-weight:600">R-006</a></td><td><span class="val-chip">中高价值</span></td><td><strong>政企「私有化 / 独享 Agent（数据不出域）」与移动端跨设备接续</strong><p style="margin-top:4px;font-size:12px">提供数据不出域、底层知识不共享的私有化独享 Agent 部署方案，并打通桌面与移动端同账号任务状态续跑（切换模式保留历史对话）。</p></td><td class="mono">P-001, P-005</td><td class="mono">5/21 (23.81%)</td><td class="missing-pill">待业务方反馈</td></tr></tbody>
+    </table>
+  </div>
+  <div class="screen-foot"><span>5.2 · 体验需求总表</span><span>共 6 项</span></div>
+</section>
+
+<section class="screen" id="s5-3" data-chapter="5">
+  <div class="screen-heading">
+    <span class="eyebrow">5.3 · PARTICIPANT COVERAGE REGISTER</span>
+    <h2>被试材料覆盖度登记表（匿名 U01–U22）</h2>
+    <p>完整登记全部 22 位受访者的证据条数、卡点条数与旅程阶段覆盖情况；真实姓名与原始内部代号仅保留在输入台账，绝不进入报告交付物。</p>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>匿名 ID</th><th>开发者角色</th><th>访谈批次</th><th>内外部</th><th>证据条数</th><th>含卡点条数</th><th>覆盖大阶段</th><th>纳入状态</th><th>观察记录</th></tr></thead>
+      <tbody><tr><td class="mono"><strong>U01</strong></td><td>R1 系统底层开发者</td><td>第二批（2026-11–12）</td><td>内部</td><td class="mono">29</td><td class="mono">22</td><td class="mono">A, B, C, D, E, F, G, H (8/8)</td><td>有效样本</td><td class="missing-pill">未采集（深度访谈）</td></tr><tr><td class="mono"><strong>U02</strong></td><td>R2 AI 托管型多端应用开发者</td><td>第二批（2026-11–12）</td><td>外部</td><td class="mono">31</td><td class="mono">18</td><td class="mono">A, B, C, D, E, F, G, H (8/8)</td><td>有效样本</td><td class="missing-pill">未采集（深度访谈）</td></tr><tr><td class="mono"><strong>U03</strong></td><td>R4 学习者</td><td>第二批（2026-11–12）</td><td>外部</td><td class="mono">16</td><td class="mono">7</td><td class="mono">A, B, C, D, E, F, H (7/8)</td><td>低价值参考（不计入有效统计）</td><td class="missing-pill">未采集（深度访谈）</td></tr><tr><td class="mono"><strong>U04</strong></td><td>R3 个人／小团队开发者</td><td>第二批（2026-11–12）</td><td>外部</td><td class="mono">22</td><td class="mono">11</td><td class="mono">A, B, C, D, E, F, H (7/8)</td><td>有效样本</td><td class="missing-pill">未采集（深度访谈）</td></tr><tr><td class="mono"><strong>U05</strong></td><td>R1 系统底层开发者</td><td>第二批（2026-11–12）</td><td>内部</td><td class="mono">20</td><td class="mono">20</td><td class="mono">A, B, C, D, E, F, G, H (8/8)</td><td>有效样本</td><td class="missing-pill">未采集（深度访谈）</td></tr><tr><td class="mono"><strong>U06</strong></td><td>R3 个人／小团队开发者</td><td>第二批（2026-11–12）</td><td>外部</td><td class="mono">13</td><td class="mono">10</td><td class="mono">A, C, D, E, F, G, H (7/8)</td><td>有效样本</td><td class="missing-pill">未采集（深度访谈）</td></tr><tr><td class="mono"><strong>U07</strong></td><td>R3 个人／小团队开发者</td><td>第二批（2026-11–12）</td><td>外部</td><td class="mono">20</td><td class="mono">17</td><td class="mono">A, B, C, D, E, F, H (7/8)</td><td>有效样本</td><td class="missing-pill">未采集（深度访谈）</td></tr><tr><td class="mono"><strong>U08</strong></td><td>R3 个人／小团队开发者</td><td>第二批（2026-11–12）</td><td>外部</td><td class="mono">17</td><td class="mono">16</td><td class="mono">A, C, D, E, F, G, H (7/8)</td><td>有效样本</td><td class="missing-pill">未采集（深度访谈）</td></tr><tr><td class="mono"><strong>U09</strong></td><td>R8 中厂／政企定开应用团队</td><td>第二批（2026-11–12）</td><td>外部</td><td class="mono">14</td><td class="mono">8</td><td class="mono">A, B, C, D, E, F, G, H (8/8)</td><td>有效样本</td><td class="missing-pill">未采集（深度访谈）</td></tr><tr><td class="mono"><strong>U10</strong></td><td>R3 个人／小团队开发者</td><td>第一批（2026-06）</td><td>外部</td><td class="mono">30</td><td class="mono">11</td><td class="mono">A, B, C, D, E, F (6/8)</td><td>有效样本</td><td class="missing-pill">未采集（深度访谈）</td></tr><tr><td class="mono"><strong>U11</strong></td><td>R3 个人／小团队开发者</td><td>第一批（2026-06）</td><td>外部</td><td class="mono">29</td><td class="mono">15</td><td class="mono">A, B, C, D, E, F, G, H (8/8)</td><td>有效样本</td><td class="missing-pill">未采集（深度访谈）</td></tr><tr><td class="mono"><strong>U12</strong></td><td>R3 个人／小团队开发者</td><td>第一批（2026-06）</td><td>外部</td><td class="mono">37</td><td class="mono">19</td><td class="mono">A, B, C, D, E, F, G, H (8/8)</td><td>有效样本</td><td class="missing-pill">未采集（深度访谈）</td></tr><tr><td class="mono"><strong>U13</strong></td><td>R3 个人／小团队开发者</td><td>第一批（2026-06）</td><td>外部</td><td class="mono">25</td><td class="mono">10</td><td class="mono">A, C, D, E, F, H (6/8)</td><td>有效样本</td><td class="missing-pill">未采集（深度访谈）</td></tr><tr><td class="mono"><strong>U14</strong></td><td>R3 个人／小团队开发者</td><td>第一批（2026-06）</td><td>外部</td><td class="mono">34</td><td class="mono">15</td><td class="mono">A, B, C, D, E, F, H (7/8)</td><td>有效样本</td><td class="missing-pill">未采集（深度访谈）</td></tr><tr><td class="mono"><strong>U15</strong></td><td>R9 鸿蒙培训讲师</td><td>第一批（2026-06）</td><td>外部</td><td class="mono">32</td><td class="mono">18</td><td class="mono">A, C, D, E, F (5/8)</td><td>有效样本</td><td class="missing-pill">未采集（深度访谈）</td></tr><tr><td class="mono"><strong>U16</strong></td><td>R3 个人／小团队开发者</td><td>第一批（2026-06）</td><td>外部</td><td class="mono">42</td><td class="mono">18</td><td class="mono">A, B, C, D, E, F, G, H (8/8)</td><td>有效样本</td><td class="missing-pill">未采集（深度访谈）</td></tr><tr><td class="mono"><strong>U17</strong></td><td>R3 个人／小团队开发者</td><td>第一批（2026-06）</td><td>外部</td><td class="mono">25</td><td class="mono">11</td><td class="mono">A, B, C, D, E, F, H (7/8)</td><td>有效样本</td><td class="missing-pill">未采集（深度访谈）</td></tr><tr><td class="mono"><strong>U18</strong></td><td>R3 个人／小团队开发者</td><td>第一批（2026-06）</td><td>外部</td><td class="mono">36</td><td class="mono">14</td><td class="mono">A, B, C, D, E, F, G, H (8/8)</td><td>有效样本</td><td class="missing-pill">未采集（深度访谈）</td></tr><tr><td class="mono"><strong>U19</strong></td><td>R4 学习者</td><td>第一批（2026-06）</td><td>外部</td><td class="mono">41</td><td class="mono">15</td><td class="mono">A, B, C, D, E, F, H (7/8)</td><td>有效样本</td><td class="missing-pill">未采集（深度访谈）</td></tr><tr><td class="mono"><strong>U20</strong></td><td>R8 中厂／政企定开应用团队</td><td>第一批（2026-06）</td><td>外部</td><td class="mono">33</td><td class="mono">17</td><td class="mono">A, B, C, D, E, F, G, H (8/8)</td><td>有效样本</td><td class="missing-pill">未采集（深度访谈）</td></tr><tr><td class="mono"><strong>U21</strong></td><td>R3 个人／小团队开发者</td><td>第一批（2026-06）</td><td>外部</td><td class="mono">28</td><td class="mono">7</td><td class="mono">B, C, D, E, F, H (6/8)</td><td>有效样本</td><td class="missing-pill">未采集（深度访谈）</td></tr><tr><td class="mono"><strong>U22</strong></td><td>R8 中厂／政企定开应用团队</td><td>第一批（2026-06）</td><td>外部</td><td class="mono">34</td><td class="mono">12</td><td class="mono">A, B, C, D, E, F (6/8)</td><td>有效样本</td><td class="missing-pill">未采集（深度访谈）</td></tr></tbody>
+    </table>
+  </div>
+  <div class="screen-foot"><span>5.3 · 被试材料覆盖度登记表</span><span>21 位有效 + 1 位低价值参考（U03）</span></div>
+</section>
+
+<section class="screen" id="s5-4" data-chapter="5">
+  <div class="screen-heading">
+    <span class="eyebrow">5.4 · METHODOLOGY &amp; DATA DEFINITIONS</span>
+    <h2>严重度分级与数据口径说明</h2>
+    <p>遵循 <code>usability-evaluation-report</code> 防幻觉与脱敏规范，确保所有数字可复算、所有缺口显式透明。</p>
+  </div>
+  <div class="grid two">
+    <div class="card">
+      <h3>四档严重度分级定义（严格保留原字面值）</h3>
+      <ul>
+        <li><span class="sev-chip is-fatal">致命</span> 阻断主开发/构建/交付链路、导致工具放弃或触发严重安全/隐私隐患，影响 ≥8 人或关键客群无法推进。</li>
+        <li><span class="sev-chip is-serious">严重</span> 造成高频返工、长时间空等、能力不可发现或明显失真，显著降低开发效率与信心。</li>
+        <li><span class="sev-chip is-normal">一般</span> 局部效率摩擦或可绕行体验缺陷，需通过规范工具与评审辅助缓解。</li>
+        <li><span class="sev-chip is-hint">提示</span> 轻度体验优化建议（本期核心聚类列表为 0 条）。</li>
+      </ul>
+      <div class="source">注：优化建议中的 P0 / P1 / P2 为执行排期建议，不替代上游严重等级。</div>
+    </div>
+    <div class="card">
+      <h3>数据口径、脱敏与未采集清单</h3>
+      <ul>
+        <li><b>分母严格分离</b>：定性访谈有效分母 <b>n = 21</b>（排除 U03 低价值参考与 R10 内部设计流程）；招募问卷有效分母 <b>n = 140</b>（回收 174 份，剔除 34 份未作答正式题的无效卷）。</li>
+        <li><b>匿名脱敏</b>：全部受访者统一映射为 U01–U22；引文逐字取自台账原声字段，不含个人姓名、邮箱、电话或本地路径。</li>
+        <li><b>显式未采集项</b>：整体满意度单题、11 维 ToD 体验均分、0–10 NPS、逐任务观察完成率/出错次数/耗时、业务方问题接纳率、16 处真实界面截图（均渲染为待补充图槽）。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="screen-foot"><span>5.4 · 严重度分级与数据口径</span><span>Generated by usability-evaluation-report (v4 · ToD)</span></div>
+</section>
+</main>
+
+<script>
+// 阅读进度条 + 顶部导航章节高亮
+const bar = document.getElementById('reading-progress');
+const navLinks = document.querySelectorAll('.nav-links a');
+const screens = document.querySelectorAll('section.screen[data-chapter]');
+function updateScroll(){
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  if(h > 0) bar.style.width = (window.scrollY / h * 100) + '%';
+  let cur = '0';
+  screens.forEach(s => {
+    const rect = s.getBoundingClientRect();
+    if(rect.top <= 120) cur = s.dataset.chapter;
+  });
+  navLinks.forEach(a => a.classList.toggle('active', a.dataset.chapter === cur));
+}
+window.addEventListener('scroll', updateScroll, {passive:true});
+updateScroll();
+
+// 附录 5.1 问题总表交互筛选
+let curSev = 'ALL', curType = 'ALL';
+const fBtns = document.querySelectorAll('[data-fsev]');
+const typeSel = document.getElementById('typeFilter');
+const rows = document.querySelectorAll('#issueTable tbody tr');
+const out = document.getElementById('issueCountOut');
+function applyFilter(){
+  let shown = 0;
+  rows.forEach(r => {
+    const ok = (curSev === 'ALL' || r.dataset.sev === curSev) && (curType === 'ALL' || r.dataset.type === curType);
+    r.style.display = ok ? '' : 'none';
+    if(ok) shown++;
+  });
+  if(out) out.textContent = `显示 ${shown} / ${rows.length} 条`;
+}
+fBtns.forEach(b => b.addEventListener('click', () => {
+  curSev = b.dataset.fsev;
+  fBtns.forEach(x => x.classList.toggle('active', x === b));
+  applyFilter();
+}));
+if(typeSel) typeSel.addEventListener('change', () => { curType = typeSel.value; applyFilter(); });
+</script>
+
+</body>
+</html>

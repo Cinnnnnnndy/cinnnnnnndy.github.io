@@ -398,21 +398,6 @@ window.DEVECO_CATALOG = {
           thumb: { type: 'image', src: 'site/thumbs/41-contemporary-ide-fusion.jpg?v=20261223b' },
         },
         {
-          title: 'DevEco 8.0 当代版 · 右侧工具页签',
-          subtitle: 'Contemporary Desktop Edition · Right-side Tool Tabs · Uncluttered Topbar',
-          desc: '基于当代版 Demo 41 新增的独立布局版本：移除顶部 IDE / Code 模式切换与左侧收起按钮；左侧页签组仅保留 DevEco Code，「预览与真机 / 性能分析 / 验证与上架」迁入右侧页签组，与源码页签共享同一工作区。保留原有对话、编辑、工具轨、页签关闭回退与 URL 深链交互。',
-          view: 'ready', date: '2026-12-29', href: 'demos/44-contemporary-ide-right-tabs/standalone.html',
-          links: [
-            { label: '默认工作台', href: 'demos/44-contemporary-ide-right-tabs/standalone.html' },
-            { label: '预览与真机', href: 'demos/44-contemporary-ide-right-tabs/standalone.html?right=preview' },
-            { label: '性能分析', href: 'demos/44-contemporary-ide-right-tabs/standalone.html?right=perf' },
-            { label: '验证与上架', href: 'demos/44-contemporary-ide-right-tabs/standalone.html?right=verify' },
-          ],
-          tags: ['8.0', '当代版', '右侧工具页签', 'IntelliJ NewUI'],
-          note: '左侧仅 DevEco Code；右侧源码与三个工具共享页签；移除 IDE / Code 切换和左侧收起按钮',
-          thumb: { type: 'image', src: 'site/thumbs/44-contemporary-ide-right-tabs.jpg?v=20261229' },
-        },
-        {
           title: 'DevEco 8.0 双版本用户旅程无限画布（Next × 当代）',
           subtitle: 'Dual-Edition User Journey Infinite Canvas · 16 Scenarios × 96 Interactive Screens',
           desc: '把 Next 版（Demo 39 · Next-Gen V4「浸屿」 · HDesign 2.0）与当代版（Demo 41 · IntelliJ NewUI）放进同一张可拖拽缩放的无限画布中对照查看。1 行 = 1 个真实开发场景与用户操作（A0–H1 覆盖 8 大阶段、16 个场景），横向展开「操作 1 → 操作 2 → 操作 3」共 96 屏实拍图；新增 A0 Code 对话从零创建工程，无需预先手动建项目，在聊天中完成需求描述、配置确认与脚手架生成；新增 A2 生成式意图确认，以功能模块选卡、应用类型选卡与界面线框简图逐步明确生成目标；新增 E3 3D 组件层级山地，逐层拉开展示页面边界，并支持组件树与 3D 图层双向定位；新增 E4 Running Flow 业务解析，把六步业务运行流、页面反馈与代码调用链同屏回放；支持按版本筛选、浅色/深色画布切换、左侧目录一键定位、卡片放大双版对照以及直达对应状态的可交互原型，并附最新界面同步、深链校正与缺口补全记录。',
