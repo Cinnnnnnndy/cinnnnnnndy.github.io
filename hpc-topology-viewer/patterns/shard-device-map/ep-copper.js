@@ -55,7 +55,6 @@ function applyEPCopper(root, selector) {
 
     var isFanLine = source.matches('.b-fan') && source.tagName.toLowerCase() === 'line';
     var isRel = !!source.closest('.rel');
-    var scaleW = isRel ? 0.35 : 1;
 
     function trimPath(d, inset) {
       if (!d) return d;
@@ -73,7 +72,9 @@ function applyEPCopper(root, selector) {
       return d;
     }
 
-    function make(width, stroke, opacity) {
+    /* 10.43：线宽同时约束「缩放放大时不膨大成管子」与「缩小时（板视图默认 --zk2≈0.66）不反向变粗
+       超过车道间距（BP=2.2 / BQ=0.5）导致多根铜线糊成橙色色块」——用 min(本地上限, 屏幕px / --zk2)。 */
+    function make(width, maxLocal, stroke, opacity) {
       var n = document.createElementNS(NS, isFanLine ? 'path' : source.tagName);
       ['d', 'x1', 'y1', 'x2', 'y2'].forEach(function (name) {
         if (source.hasAttribute(name)) n.setAttribute(name, source.getAttribute(name));
@@ -87,9 +88,7 @@ function applyEPCopper(root, selector) {
       }
       n.style.setProperty('fill', 'none');
       n.style.setProperty('stroke', stroke, 'important');
-      /* 除以画布缩放（--zk2，由宿主的 apply() 写）：这两层是「再叠一根更粗的线」，宽度必须是屏幕像素，
-         不然放大后它按本地单位一起变粗——4× 时是 4 倍粗，10× 就是一根管子 */
-      n.style.setProperty('stroke-width', 'calc(' + (width * scaleW) + 'px / var(--zk2, 1))', 'important');
+      n.style.setProperty('stroke-width', 'min(' + maxLocal + 'px, calc(' + width + 'px / var(--zk2, 1)))', 'important');
       n.style.setProperty('stroke-opacity', String(opacity), 'important');
       n.style.setProperty('vector-effect', 'none', 'important');
       n.style.setProperty('stroke-linecap', 'butt');
@@ -99,12 +98,18 @@ function applyEPCopper(root, selector) {
       return n;
     }
 
-    overlay.appendChild(make(1.5, '#A96C47', 1));
-    overlay.appendChild(make(1.1, 'url(#' + id + ')', 1));
-    overlay.appendChild(make(0.2, '#D8A381', 0.25));
+    if (isRel) {
+      overlay.appendChild(make(1.35, 0.42, '#A96C47', 1));
+      overlay.appendChild(make(0.98, 0.30, 'url(#' + id + ')', 1));
+      overlay.appendChild(make(0.22, 0.08, '#D8A381', 0.28));
+    } else {
+      overlay.appendChild(make(1.45, 1.35, '#A96C47', 1));
+      overlay.appendChild(make(1.05, 0.98, 'url(#' + id + ')', 1));
+      overlay.appendChild(make(0.22, 0.20, '#D8A381', 0.28));
+    }
 
     if (!isRel) {
-      var ports = make(1.5, 'none', 0);
+      var ports = make(1.45, 1.35, 'none', 0);
       markers.forEach(function (end) {
         ports.style.setProperty('marker-' + end, 'url(#' + uid + '-port)', 'important');
       });

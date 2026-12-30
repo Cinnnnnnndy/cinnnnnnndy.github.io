@@ -166,7 +166,7 @@
       + '<g class="mte-node' + pk('mem', 'Cube') + '" data-mte="mem" data-id="Cube"><rect x="' + CU.x + '" y="' + CU.y + '" width="' + CU.w + '" height="' + CU.h + '" rx="5"/>'
       + lbl(CU.x + 12, CU.y + 24, 'Cube') + lbl(CU.x + 12, CU.y + 44, 'MMAD') + lbl(CU.x + 12, CU.y + 62, 'L0A × L0B', 'mte-sub') + lbl(CU.x + 12, CU.y + 80, '→ L0C', 'mte-sub') + '</g>'
       + '<g class="mte-node' + pk('mem', 'L0C') + '" data-mte="mem" data-id="L0C"><rect x="' + L0C.x + '" y="' + L0C.y + '" width="' + L0C.w + '" height="' + L0C.h + '" rx="5"/>'
-      + lbl(L0C.x + 12, L0C.y + 24, 'L0C · 128 KB') + lbl(L0C.x + 12, L0C.y + 44, 'fp32 累加', 'mte-sub') + lbl(L0C.x + 12, L0C.y + 64, '→ FixPipe', 'mte-sub') + '</g>'
+      + lbl(L0C.x + 12, L0C.y + 24, 'L0C · ' + (t.mte.l0c_kb || 256) + ' KB') + lbl(L0C.x + 12, L0C.y + 44, 'fp32 累加', 'mte-sub') + lbl(L0C.x + 12, L0C.y + 64, '→ FixPipe', 'mte-sub') + '</g>'
       + '<g class="mte-node mte-fixpie' + pk('engine', 'FixPipe') + '" data-mte="engine" data-id="FixPipe" role="button" tabindex="0"><rect x="' + FP.x + '" y="' + FP.y + '" width="' + FP.w + '" height="' + FP.h + '" rx="4"/>'
       + lbl(FP.x + 12, FP.y + 21, 'FixPipe') + lbl(FP.x + FP.w - 12, FP.y + 21, 'L0C → UB', 'mte-sub', 'end') + '<title>FixPipe：把 L0C 的累加结果搬到 UB / L1</title></g>'
       + '<g class="mte-node' + pk('mem', 'Vector') + '" data-mte="mem" data-id="Vector"><rect x="' + VE.x + '" y="' + VE.y + '" width="' + VE.w + '" height="' + VE.h + '" rx="5"/>'
@@ -238,8 +238,8 @@
       /* GM（右侧）。10.39（任务书 P1-9）：跨卡这一节按代际取名字——950 是 URMA 的 EID / Jetty / Doorbell /
          Port / UMMU；910 / A2-A3 没有 URMA，换成 profile.endpoints 的 HCCL Rank / QP（HCCS / RoCE） */
       + '<g class="mte-gm' + pk('mem', 'GM') + '" data-mte="mem" data-id="GM"><rect x="' + GM.x + '" y="' + GM.y + '" width="' + GM.w + '" height="' + GM.h + '" rx="8"/>'
-      + lbl(GM.x + 16, GM.y + 28, 'GM · HBM')
-      + lbl(GM.x + 16, GM.y + 48, '128 GB · dispatch tokens', 'mte-sub')
+      + lbl(GM.x + 16, GM.y + 28, esc((prof.mem && prof.mem.gm) || 'GM · HBM'))
+      + lbl(GM.x + 16, GM.y + 48, esc((t.mte.gm_gb || 96) + ' GB' + (t.mte.gm_max_gb > t.mte.gm_gb ? ' (最高 ' + t.mte.gm_max_gb + ' GB)' : '') + (t.mte.gm_bw ? ' · ' + t.mte.gm_bw : '')), 'mte-sub')
       + '<line x1="' + (GM.x + 16) + '" y1="' + (GM.y + 62) + '" x2="' + (GM.x + GM.w - 16) + '" y2="' + (GM.y + 62) + '"/>'
       + lbl(GM.x + 16, GM.y + 88, '远端写入（' + esc(prof.cross) + '）', 'mte-sub')
       + lbl(GM.x + 16, GM.y + 110, fmtB(t.urma.bytes) + ' · ' + t.urma.peers + ' 个 peer')

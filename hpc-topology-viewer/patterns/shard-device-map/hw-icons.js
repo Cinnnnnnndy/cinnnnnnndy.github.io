@@ -2,15 +2,13 @@
 /* 硬件图元 2D 图标（v2 高保真器件 SVG，合入自 training-graph/deployment-pattern）
    直接挂入 #hw-cpu / #hw-npu / #hw-dpu / #hw-nic / #hw-sw 供全页 <use> 引用，
    内置独立深色 / 浅色资产（[data-asset-theme="dark" | "light"]）。
-   ── 10.39 性能（任务书 P0-1：4096 卡画布的 SVG 高斯模糊滤镜开销）──────────────
-   集群 4096 卡画布有 3,968–8,064 个 <use href="#hw-*">，而高保真图元每个内嵌 1–5 个
-   <filter><feGaussianBlur> + <mask> + 深/浅双主题 <svg> 子树——每次重栅格化都按
-   图元×滤镜 逐项执行。本页是深色单主题，所以：
-     · #hw-*（高保真）只挂暗色分支（去掉浅色那一份 shadow 树），只给板视图（~26 个器件）用；
-     · 新增 #hw-*-lite：零 <filter>、零 <mask>、零渐变的极简几何（hw-glyphs-v2.js 的
-       originals 数据集），给集群画布 #physStage 的所有 <use> 引用。
-   轻量图元与高保真图元同骨架（160×160 画框、居中 meet），尺寸档位逐像素一致，
-   换引用不改任何画布坐标。 */
+   ── 10.43 视觉恢复 + 万卡性能兼得 ─────────────────────────────────────────────
+   10.39 曾把 #hw-*-lite 换成旧版 originals 几何，导致集群视图节点样式退回旧图标。
+   高保真 v2 图元在 4096 卡画布上卡顿的唯一原因是每个图元内嵌 1–5 个 <filter><feGaussianBlur>
+   高斯模糊滤镜；去掉滤镜后纯向量几何与渐变开销极低。因此：
+     · #hw-*（完整高保真，含投影滤镜）：给板视图（~26 个器件）用；
+     · #hw-*-lite（同款 v2 深色图元、剥离 <filter> / filter 属性、独立 ID 前缀）：给集群画布
+       #physStage 的所有 <use> 引用——与板视图及 approved v2 图元外观完全一致，且零高斯模糊开销。 */
 (function () {
   var NS = 'http://www.w3.org/2000/svg';
   var root = document.createElementNS(NS, 'svg');
@@ -38,15 +36,17 @@
       var light = symbol.querySelector('[data-asset-theme="light"]');
       if (light) light.remove();
       defs.appendChild(symbol);
-      /* 轻量符号（集群画布用）：originals 原始几何——纯 rect/circle，没有滤镜、mask、渐变。
-         同一个 160×160 画框（draw(type,{original:true}) 自带的 translate/scale 包装），
-         与上面高保真符号的 meet 居中结果一致，画布换引用不用改坐标 */
+      /* 轻量高保真符号（集群画布用）：同款 v2 深色几何与渐变，仅剥离 <filter> 高斯模糊并隔离 ID，
+         保留 100% 一致的 v2 芯片/开关外观（3+3 HBM NPU、4 螺丝 CPU、DPU/NIC、2×10 口 SW），
+         同时避免 4096 卡缩放时的滤镜重栅格化开销。 */
       var lite = document.createElementNS(NS, 'symbol');
       lite.id = 'hw-' + type + '-lite';
       lite.setAttribute('viewBox', '0 0 48 ' + height);
-      lite.innerHTML = '<svg data-user-glyph="' + type + '" xmlns="' + NS + '" x="0" y="0" width="48" height="' + height
-        + '" viewBox="0 0 160 160" fill="none" preserveAspectRatio="xMidYMid meet">'
-        + LingquDeviceGlyphsV2.draw(type, { original: true }) + '</svg>';
+      var liteHtml = symbol.innerHTML
+        .replace(/<filter[\s\S]*?<\/filter>/g, '')
+        .replace(/\s+filter="url\([^"]*\)"/g, '')
+        .replace(/provided-/g, 'provided-lite-');
+      lite.innerHTML = liteHtml;
       defs.appendChild(lite);
     });
   }

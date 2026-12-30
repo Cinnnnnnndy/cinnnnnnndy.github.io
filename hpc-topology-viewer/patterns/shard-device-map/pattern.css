@@ -1621,8 +1621,12 @@ body.is-compact #leftCard > * + .gcard { margin-top: 6px; }
 
 /* 透明中性连线：移除黑底挖空衬边，交叉处自然通透叠加；端点圆点同步半透白。
    10.41：集群 .rel 不再一刀切 40% 白（原来把 64 根出板 Clos 和 28 根 fullmesh 刷成同一亮度，密束叠成粗白带），
-   改回跟板视图一致的「密线淡、器件线中等、选中/hover 纯白」，且不再误伤 .lk-hits 里的白色高亮线 */
+   改回跟板视图一致的「密线淡、器件线中等、选中/hover 纯白」，且不再误伤 .lk-hits 里的白色高亮线。
+   10.43：对齐 training-graph（lingqu-physical.css）——板视图中性结构线保持 34%–40% 清晰可见（不再被压到 16%），
+   线宽恢复清晰 0.9–1.2px 屏幕像素，H2D / NIC 选中保持中性亮白、不借铜色；NPU 选中改纯柔白底卡、去掉冗余白框/灰框/底条。 */
 .phys-stage .lkc, .phys-stage .lkd { display: none !important; }
+svg.near .b-links :is(line, path) { stroke-width: calc(.9px / var(--zk, 1)); }
+svg.near .b-links :is(.b-h2d, .b-nicl).is-hot { stroke-width: calc(1.2px / var(--zk, 1)); }
 .board-stage svg.near .b-links :is(line, path) { stroke: rgba(255, 255, 255, .4) !important; stroke-opacity: 1 !important; }
 .phys-stage .rel > :is(line, path) { stroke: rgba(255, 255, 255, .4) !important; stroke-opacity: 1 !important; }
 .phys-stage .rel > .rel-mesh { stroke: rgba(255, 255, 255, .42) !important; }
@@ -1630,6 +1634,7 @@ body.is-compact #leftCard > * + .gcard { margin-top: 6px; }
 .phys-stage .rel > .rel-l12 { stroke: rgba(255, 255, 255, .28) !important; }
 .phys-stage .rel > :is(.rel-h2d, .rel-nic, .rel-ub, .rel-nsw, .rel-inf, .rel-roce, .rel-pcie) { stroke: rgba(255, 255, 255, .48) !important; }
 .phys-stage .rel > .rel-cpu { stroke: rgba(255, 255, 255, .6) !important; }
+.phys-stage .rel > :is(.rel-h2d, .rel-nic).is-hot { stroke: rgba(255, 255, 255, .82) !important; marker-start: url(#p-lkp); marker-end: url(#p-lkp); }
 .phys-stage .rel > .rel-mesh.is-hot.is-tp { stroke: #FFFFFF !important; }
 .phys-stage .rel > .rel-mesh.is-hot:not(.is-tp) { stroke: #A8A8A8 !important; }
 /* 10.42：中景合并干线 / 近景逐根车道；选中某颗卡时无关背景密线退到 10%（markHot 标的 is-cold），只亮选中卡的线 */
@@ -1642,9 +1647,9 @@ body.is-compact #leftCard > * + .gcard { margin-top: 6px; }
 .phys-stage svg.st-ep .rel .rel-x1 > .rel-clos.is-hot { stroke: #FAB219 !important; }
 .phys-stage svg.lod2 .rel > .rel-clos { stroke: rgba(255, 255, 255, .28) !important; }
 .phys-stage .rel :is(line, path).is-cold { stroke-opacity: .1 !important; }
-.board-stage svg.near.has-sel .b-links :is(line, path):not(.is-hot) { stroke: rgba(255, 255, 255, .16) !important; }
-.board-stage svg.near .b-links :is(.b-h2d, .b-nicl).is-hot { stroke: rgba(255, 255, 255, .75) !important; marker-start: url(#b-lkp); marker-end: url(#b-lkp); }
-.phys-stage :is(#b-lkp, #p-lkp, #b-lkj, #p-lkj) circle { fill: rgba(255, 255, 255, .4); fill-opacity: 1; }
+.board-stage svg.near.has-sel .b-links :is(line, path):not(.is-hot) { stroke: rgba(255, 255, 255, .34) !important; }
+.board-stage svg.near .b-links :is(.b-h2d, .b-nicl).is-hot { stroke: rgba(255, 255, 255, .82) !important; marker-start: url(#b-lkp); marker-end: url(#b-lkp); }
+.phys-stage :is(#b-lkp, #p-lkp, #b-lkj, #p-lkj) circle { fill: rgba(255, 255, 255, .45); fill-opacity: 1; }
 .board-stage svg.near .b-rdma { fill: #999999; stroke: none; }
 
 /* 板视图五层语义分区（Host 接入 / 计算互联 / 交换网络 / 框内互联 / 扩展互联） */
@@ -1658,27 +1663,45 @@ body.is-compact #leftCard > * + .gcard { margin-top: 6px; }
 .board-stage .physical-aggregate { pointer-events: none; }
 .board-stage .physical-aggregate .aggregate-region { fill: #242424; stroke: none; }
 .board-stage .physical-aggregate text { fill: #B8B8B8; stroke: none; font-size: 9.5px; }
-.board-stage .physical-aggregate line { fill: none; stroke: rgba(255, 255, 255, .36); stroke-width: calc(1px / var(--zk, 1)); }
+svg.physical-composition .physical-aggregate line { fill: none; stroke: rgba(255, 255, 255, .38); stroke-width: calc(1px / var(--zk, 1)); }
 .board-stage .physical-aggregate .aggregate-logical { stroke-dasharray: 6 4; }
 .board-stage svg.physical-composition:not(.has-sel) .b-links :is(.b-mesh, .b-fan, .b-h2d, .b-nicl, .b-swbl) { display: none; }
+.board-stage svg.physical-composition:not(.has-sel) .b-dlbl { display: none; }
 .board-stage svg.physical-composition.has-sel .physical-aggregate { display: none; }
 .board-stage svg.physical-composition.has-sel .b-links :is(.b-mesh, .b-fan, .b-h2d, .b-nicl, .b-swbl):not(.is-hot) { display: none; }
-.board-stage svg.physical-composition .b-links :is(.b-swbl, .b-swbx) { stroke-dasharray: 8 6; }
-.board-stage svg.physical-composition .b-links .b-l12 { stroke-dasharray: none; }
-.board-stage svg.physical-composition .b-links :is(.b-pcie, .b-h2d, .b-nicl, .b-roce:not(.b-bus), .b-ub:not(.b-bus):not(.b-out)) { stroke-dasharray: none; }
+.lk-hit.is-off,
+svg.lod2 .lk-hit[data-rel-tier="x1"],
+svg:not(.lod2) .lk-hit[data-rel-tier="x8"] { display: none; pointer-events: none; }
+svg.physical-composition .b-links :is(.b-roce.b-bus, .b-out, .b-swbl, .b-swbx) { --zdash: 8 5; stroke-linecap: butt; }
+.board-stage svg.physical-composition .b-links .b-l12 { stroke-dasharray: none !important; }
+.board-stage svg.physical-composition .b-links :is(.b-pcie, .b-h2d, .b-nicl, .b-roce:not(.b-bus), .b-ub:not(.b-bus):not(.b-out), .b-cpul, .b-nsw-l) { stroke-dasharray: none !important; }
 
 /* 扩展互联目的地槽位（Unified Bus → POD / UBoE → SuperPOD） */
 .board-stage .physical-expansion { pointer-events: none; }
 .board-stage .physical-expansion rect { fill: rgba(255, 255, 255, .035); stroke: none; }
 .board-stage .physical-expansion text { fill: #B8B8B8; stroke: none; font-size: 10px; }
 
-/* 器件选中态（5% 柔和白底 + 亮白加粗文字）与关联 Host 器件高亮 / 非活跃降透明 */
+/* 10.43 器件样式对齐 approved v2（training-graph）：常态隐去 NPU 下沿灰条与非告警灰框，仅告警/超容态显露；
+   板视图与集群近景选中态统一采用柔白填充底卡 + 亮白加粗标签 + 非活跃 0.48 退淡（不再用粗白框切在芯片图元上） */
+.b-npustrip, .p-npustrip { display: none; }
+.p-npu.c3 + .p-npunum + .p-npupkg + .p-npustrip,
+.p-bnpu.c3 + .b-npuicon + .b-npustrip,
+.p-npu.al-warn + .p-npunum + .p-npupkg + .p-npustrip,
+.p-bnpu.al-warn + .b-npuicon + .b-npustrip,
+.p-npu.al-crit + .p-npunum + .p-npupkg + .p-npustrip,
+.p-bnpu.al-crit + .b-npuicon + .b-npustrip { display: inline; }
+.p-bnpu.g-tp ~ .b-relf { display: none; }
+.rel .rel-relf { display: none; }
+svg.lod1 .p-npu.is-sel:not(.p-bnpu) { fill: rgba(255, 255, 255, .09) !important; fill-opacity: 1 !important; rx: 1px; }
+svg.lod1 .p-npu.is-sel + .p-npunum { fill: #FFFFFF !important; font-weight: 600; }
+
+/* 器件选中态（柔和白底 + 亮白加粗文字）与关联 Host 器件高亮 / 非活跃降透明 */
 .board-stage .b-npug.is-selected > .p-bnpu,
-.board-stage .device-active > rect { fill: rgba(255, 255, 255, .05) !important; fill-opacity: 1 !important; stroke: none !important; rx: 6px; }
+.board-stage .device-active > rect { fill: rgba(255, 255, 255, .06) !important; fill-opacity: 1 !important; stroke: none !important; rx: 6px; }
 .board-stage .b-npug.is-selected .b-npul,
 .board-stage .device-active > text { fill: #FFFFFF !important; font-weight: 600; stroke: none; }
-.board-stage .b-npug.is-dim { opacity: .5; transition: opacity .15s ease; }
-.board-stage .device-inactive { opacity: .5; transition: opacity .15s ease; }
+.board-stage .b-npug.is-dim { opacity: .48; transition: opacity .15s ease; }
+.board-stage .device-inactive { opacity: .48; transition: opacity .15s ease; }
 .board-stage .b-npug.is-selected,
 .board-stage .device-active { opacity: 1; }
 /* 路由失衡等告警场景保留状态色优先 */

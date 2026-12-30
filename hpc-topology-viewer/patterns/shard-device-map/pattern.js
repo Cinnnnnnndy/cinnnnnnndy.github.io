@@ -1070,7 +1070,7 @@
           var pBase = gBase + pd * PHYS.pod; if (pBase >= world) break;
           var pdx = gx + pd * (PODW + GAPP), pdy = gy + SW1H + 8, podIdx = Math.floor(pBase / PHYS.pod);
           panels.push('<rect class="p-pod" data-pod="' + podIdx + '" data-sp="' + s + '" x="' + pdx + '" y="' + pdy + '" width="' + PODW + '" height="' + PODH + '">'
-            + '<title>Rack ' + podIdx + ' · 机柜 · 8 Board · 64 NPU · 16 CPU · 每板 1 DPU · 4 NIC · 点一下取景，再点某一行进那块板</title></rect>');
+            + '<title>Rack ' + podIdx + ' · 机柜 · 8 Board · 64 颗 950DT（96 GB HiZQ 2.0/颗 · 6,144 GB/柜 · 最高 64×1.68 TB/s 双向）· 16 CPU · 每板 1 DPU · 4 NIC · 点一下取景，再点某一行进那块板</title></rect>');
           // 上联：CPU 列、NPU 列、DPU 列各一条 UB 到 L1 SW；NIC 列一条 RoCE 穿过 SW1 行出去
           [pdx + 11, pdx + 58, pdx + 101].forEach(function (ux) {
             links.push('<line class="p-l1" x1="' + ux + '" y1="' + (gy + SW1H) + '" x2="' + ux + '" y2="' + pdy + '"/>');
@@ -1190,12 +1190,15 @@
       /* 10.42：中景（3–6×，无 lod2）8 根出板 Clos 挤在 0.5 格车道里会糊成一片，合并成「每卡 1 根汇总干线 + 8 平面汇流排」；
          近景（≥6×，lod2）展开逐根车道（.rel-x8）。汇总干线带 data-n，markHot 与悬停热区自动跟上 */
       out.push('<g class="rel-x8">');
+      LK_TIER = 'x8';
       for (i = 0; i < 8; i++) up('rel-clos', NX(i), NT, BQ, i);
       out.push('</g><g class="rel-x1">');
+      LK_TIER = 'x1';
       var yBus = TY(0) - 0.9;
       for (i = 0; i < 8; i++) pt('rel-clos', [[NX(i), NT], [NX(i), yBus]], i);
       pt('rel-l12', [[L1[0].x, yBus], [L1[7].x, yBus]]);
       for (k = 0; k < 8; k++) pt('rel-clos', [[L1[k].x, yBus], [L1[k].x, L1[k].bot]]);
+      LK_TIER = '';
       out.push('</g>');
       CPU.forEach(function (cx) { up('rel-ub', cx, ry - 2.6, BQ); });
       up('rel-ub', DPU - 0.8, ry - 3, BQ, null, [7]);
@@ -1314,10 +1317,10 @@
       podDetailDone[i] = true;
       physStage.querySelectorAll('.p-npu[data-pod="' + i + '"]').forEach(function (el) {
         var ex = +el.getAttribute('x'), ey = +el.getAttribute('y');
-        // 图标收一号（7→6 宽）让出一截：rank 号完整落在图标与占用条的**下方**居中，不再贴着占用条
-        el.insertAdjacentHTML('afterend', '<text class="p-npunum lod2" x="' + (ex + 3.5) + '" y="' + (ey + 7.35) + '" text-anchor="middle">' + el.getAttribute('data-rank') + '</text>'
-          + '<use class="p-npupkg lod1" href="#hw-npu-lite" x="' + (ex + 0.5) + '" y="' + ey + '" width="6" height="4.5"/>'
-          + '<rect class="p-npustrip lod1" x="' + (ex + 1.25) + '" y="' + (ey + 4.75) + '" width="4.5" height="0.4"/>');
+        // 图标与 rank 号共同落在 7×7 格内，选中态柔白底卡完整托住图元与编号
+        el.insertAdjacentHTML('afterend', '<text class="p-npunum lod2" x="' + (ex + 3.5) + '" y="' + (ey + 6.45) + '" text-anchor="middle">' + el.getAttribute('data-rank') + '</text>'
+          + '<use class="p-npupkg lod1" href="#hw-npu-lite" x="' + (ex + 0.5) + '" y="' + (ey + 0.35) + '" width="6" height="4.5"/>'
+          + '<rect class="p-npustrip lod1" x="' + (ex + 1.25) + '" y="' + (ey + 5.05) + '" width="4.5" height="0.4"/>');
       });
     });
   }
@@ -1484,13 +1487,23 @@
     var tpSlots = {};
     if (slot != null) commGroups(curSel).tp.forEach(function (r9) { var q9 = physOf(r9); if (q9.board === curBoard && r9 !== curSel) tpSlots[q9.slot] = 1; });
     boardStage.querySelectorAll('.b-mesh').forEach(function (el) { var ab = el.getAttribute('data-m').split(','); el.classList.toggle('is-tp', !!(slot != null && ((+ab[0] === slot && tpSlots[+ab[1]]) || (+ab[1] === slot && tpSlots[+ab[0]])))); });
+    // 10.43：同步板视图热区（.lk-hit）可见性——隐藏被聚合/非热收起的密线热区，避免悬停空白处弹出幽灵线或点错取消选中
+    boardStage.querySelectorAll('.lk-hit[data-src-cls]').forEach(function (h) {
+      var sc = h.getAttribute('data-src-cls') || '';
+      var isBundled = /\b(b-mesh|b-fan|b-h2d|b-nicl|b-swbl)\b/.test(sc);
+      if (!isBundled) { h.classList.remove('is-off'); return; }
+      if (slot == null || /\bb-swbl\b/.test(sc)) { h.classList.add('is-off'); return; }
+      var sn = h.getAttribute('data-src-n'), sm = h.getAttribute('data-src-m');
+      var hot = sn != null ? +sn === slot : (sm != null ? sm.split(',').some(function (v) { return +v === slot; }) : false);
+      h.classList.toggle('is-off', !hot);
+    });
     markHot(physStage, here != null ? here.slot : null);
     /* 10.39：黄铜覆盖层只铺看得见的那一台——原来两台都调一遍，藏起来的那台也逐个设样式；
        URMA 层在台上时两台都关掉（铜覆盖层与 URMA 的铜弧同色，两层叠着分不清「哪根在传」） */
     if (typeof applyEPCopper === 'function') {
       if (LAYER === 'urma') { applyEPCopper(boardStage, null); applyEPCopper(physStage, null); }
       else if (level === 'board') applyEPCopper(boardStage, slot != null ? '.b-mesh.is-hot,.b-fan.is-hot' : null);
-      else applyEPCopper(physStage, here != null ? '.rel .is-hot' : null);
+      else applyEPCopper(physStage, here != null ? '.rel .rel-mesh.is-hot,.rel .rel-clos.is-hot' : null);
     }
     flowDots(slot);
     /* 段告警：这一段的 Rack 外缘一起描状态色（10.29 调整：ZeRO 0 下 3959 张超容、整片都是红，点 Amax / Routing Imbalance 后格子的琥珀几乎看不出是哪一段） */
@@ -1517,6 +1530,8 @@
     boardStage.querySelectorAll('.b-mesh[data-d0]').forEach(function (el) {
       el.setAttribute('d', el.getAttribute('data-d0')); el.removeAttribute('data-d0');
       var cs = el.previousElementSibling; if (cs && cs.classList.contains('lkc')) cs.setAttribute('d', el.getAttribute('d'));
+      var hm = boardStage.querySelector('.lk-hit[data-src-m="' + el.getAttribute('data-m') + '"]');
+      if (hm) hm.setAttribute('d', el.getAttribute('d'));
     });
     if (slot == null) return;
     boardStage.querySelectorAll('.b-mesh.is-hot').forEach(function (el) {
@@ -1525,6 +1540,8 @@
       el.setAttribute('data-d0', el.getAttribute('d'));
       el.setAttribute('d', rp([[xs[0], AT0], [xs[0], y], [xs[1], y], [xs[1], AT0]], 2));
       var cs = el.previousElementSibling; if (cs && cs.classList.contains('lkc')) cs.setAttribute('d', el.getAttribute('d'));
+      var hm = boardStage.querySelector('.lk-hit[data-src-m="' + el.getAttribute('data-m') + '"]');
+      if (hm) hm.setAttribute('d', el.getAttribute('d'));
     });
   }
   function markHot(root, slot) {
@@ -1762,7 +1779,7 @@
     for (var i = 0; i < ks.length; i++) { e = LK_TIP[ks[i]]; if (e) return e; }
     return null;
   }
-  var LK_HITS = [];
+  var LK_HITS = [], LK_TIER = '';
   function lkHit(el) {
     var i9 = el.indexOf('>'); if (el.charAt(0) !== '<' || i9 < 0) return;
     var head = el.slice(0, i9), tag = (/^<(\w+)/.exec(head) || [])[1], cls = (/ class="([^"]*)"/.exec(head) || [])[1];
@@ -1773,8 +1790,10 @@
        不丢信息，也不会因为没文案就不给热区 */
     var tip = e9 ? lkTip3(e9.lv, t9 ? t9[1] : e9.conn, e9.who) : (t9 ? t9[1] : null);
     if (!tip) return;
-    var geo = head.replace(/ class="[^"]*"/, '').replace(/ data-[\w-]+="[^"]*"/g, '').replace(/ style="[^"]*"/g, '').replace(/\s*\/$/, '');
-    LK_HITS.push('<' + tag + ' class="lk-hit"' + geo + '><title>' + esc(tip) + '</title></' + tag + '>');
+    var dn = (/ data-n="([^"]*)"/.exec(head) || [])[1], dm = (/ data-m="([^"]*)"/.exec(head) || [])[1];
+    var meta = ' data-src-cls="' + cls + '"' + (dn != null ? ' data-src-n="' + dn + '"' : '') + (dm != null ? ' data-src-m="' + dm + '"' : '') + (LK_TIER ? ' data-rel-tier="' + LK_TIER + '"' : '');
+    var geo = head.replace(/^<\w+/, '').replace(/ class="[^"]*"/, '').replace(/ data-[\w-]+="[^"]*"/g, '').replace(/ style="[^"]*"/g, '').replace(/\s*\/$/, '');
+    LK_HITS.push('<' + tag + ' class="lk-hit"' + meta + geo + '><title>' + esc(tip) + '</title></' + tag + '>');
   }
   /* 连线悬停的「点亮」（反馈「hover 线要有 hover 状态」）：每个舞台一个共用元素，指针压住哪根就把哪根的
      几何抄过来、画成一条白线，离开就清空（d 置空 = 不画）。
@@ -1802,7 +1821,7 @@
     /* 端点只落在图元上（反馈「算中点的时候不要带上文字」「文字统一放在图标下方居中」）：
        每个器件图标居中、名字在图标正下方居中；从上面来的线接图标**顶边中点**，侧向的线接图标**左右边中点**
        （名字挪到下面之后两侧是空的），往下走的线从**名字下沿中点**出——不穿过字 */
-    var AT = NPUY + 4, NB = NPUY + 57;   // NPU：图标顶边 / 名字下沿
+    var AT = NPUY + 5, NB = NPUY + 57;   // NPU：图标顶边 / 名字下沿
     /* 上方三层走线轨道（由上到下）：H2D 分叉 · NIC 分叉 · fullmesh 7 层（跨距 d 的那一对走第 d 层）；
        NPU 顶边三个口：H2D 在左 −9、fullmesh 居中、NIC 在右 +9，互不共线 */
     /* 线束（参考 BMC bus-wiring：每根线一条自己的车道、平行不合并，线心间距约 1.8× 线宽，外包一圈底色描边）：
@@ -1827,17 +1846,19 @@
     var BOX_ICON = { 'b-cpu': 'hw-cpu', 'b-dpu': 'hw-dpu', 'b-nic': 'hw-nic', 'b-l1': 'hw-sw', 'b-nsw': 'hw-sw', 'b-swb': 'hw-sw' };
     // 图元在 viewBox 里实际画到哪（适配 v2 高保真器件 SVG：sw 保持 4:1 横向比例）
     var ICV = { 'hw-cpu': [1, 1, 47, 35], 'hw-nic': [1, 1, 47, 35], 'hw-dpu': [1, 1, 47, 35], 'hw-sw': [0, 0, 48, 12] };
-    /* 部件：图标居中 + 名字在下。返回端口：x 图标中线，t / b 图标顶 / 底边，m 竖向中线，l / r 左右边，lb 名字下沿 */
+    /* 部件：图标居中 + 名字在下。10.43 对齐 training-graph 节点卡片比例：CPU/NIC/DPU 底卡紧贴图标与标签，上下留白对称 */
     function box(cls, cx, y, w, h, label, title, attrs) {
       var ic = BOX_ICON[cls], isSw = ic === 'hw-sw';
-      var ih = isSw ? Math.min(h - 6, (w - 8) / 4) : h - 6;
+      var ih = isSw ? Math.min(h - 6, (w - 8) / 4) : (cls === 'b-cpu' ? Math.max(h - 4, 30) : Math.max(h - 2, 22));
       var iw = isSw ? ih * 4 : ih * 4 / 3;
-      var ix = cx - iw / 2, iy = isSw ? y + (h - ih) / 2 : y + 3, v = ICV[ic], vh = isSw ? 12 : 36;
-      nodes.push('<g class="' + cls + '"' + (attrs || '') + '><rect x="' + (cx - w / 2) + '" y="' + y + '" width="' + w + '" height="' + (h + 15) + '" rx="6"/>'
+      var ix = cx - iw / 2, iy = y + (h - ih) / 2, v = ICV[ic], vh = isSw ? 12 : 36;
+      var ty = isSw ? (y + h + 11) : (iy + ih + 13);
+      var cw = isSw ? w : Math.max(iw + 18, 52), cy = isSw ? y : (iy - 6), ch = isSw ? (h + 15) : (ty + 7 - cy);
+      nodes.push('<g class="' + cls + '"' + (attrs || '') + '><rect x="' + (cx - cw / 2) + '" y="' + cy + '" width="' + cw + '" height="' + ch + '" rx="6"/>'
         + '<use href="#' + ic + '" x="' + ix + '" y="' + iy + '" width="' + iw + '" height="' + ih + '"/>'
-        + '<text x="' + cx + '" y="' + (y + h + 11) + '" text-anchor="middle">' + label + '</text>' + (title ? '<title>' + title + '</title>' : '') + '</g>');
+        + '<text x="' + cx + '" y="' + ty + '" text-anchor="middle">' + label + '</text>' + (title ? '<title>' + title + '</title>' : '') + '</g>');
       var t = iy + v[1] * ih / vh, b = iy + v[3] * ih / vh;
-      return { x: cx, t: t, b: b, m: (t + b) / 2, l: ix + v[0] * iw / 48, r: ix + v[2] * iw / 48, lb: y + h + 15, ix: ix, iy: iy, iw: iw, ih: ih };   // 图标与名字之间留 5 左右
+      return { x: cx, t: t, b: b, m: (t + b) / 2, l: ix + v[0] * iw / 48, r: ix + v[2] * iw / 48, lb: isSw ? (y + h + 15) : (cy + ch), ix: ix, iy: iy, iw: iw, ih: ih };
     }
     // 参数面 RoCE 总线（顶）：NIC 与 DPU 都从这儿出框
     links.push(cased('<line class="b-roce b-bus" x1="60" y1="22" x2="900" y2="22"/>'));
@@ -1905,11 +1926,11 @@
     for (var i = 0; i < 8; i++) {
       var r = base + i; if (r >= world) break;
       BGEO.npu[r] = { x: NX(i) - 32, y: NPUY, w: 64, h: NPUH };   // 10.39：板视图那份 rank → 矩形（GEO.npu 是集群那份）
-      nodes.push('<g class="b-npug"><rect class="p-npu p-bnpu" data-rank="' + r + '" data-slot="' + i + '" data-pp="' + coordOfRank(r).pp + '" x="' + (NX(i) - 32) + '" y="' + NPUY + '" width="64" height="' + NPUH + '"><title>格子　NPU' + i + ' · rank ' + r + ' · ' + coordLine(r) + '</title></rect>'
-        + '<use class="b-npuicon" href="#hw-npu" x="' + (NX(i) - 18) + '" y="' + (NPUY + 4) + '" width="36" height="27"/>'
-        + '<rect class="b-npustrip" x="' + (NX(i) - 14) + '" y="' + (NPUY + 34) + '" width="28" height="3"/>'
-        + '<rect class="b-relf" x="' + (NX(i) - 21) + '" y="' + (NPUY + 1) + '" width="42" height="33" rx="7.5"/>'   // 连带选中框：同组成员
-        + '<text class="b-npul" x="' + NX(i) + '" y="' + (NPUY + 53) + '" text-anchor="middle">' + r + '</text></g>');   // 只写全局 rank 号；板内槽号（npuN）只进悬停
+      nodes.push('<g class="b-npug"><rect class="p-npu p-bnpu" data-rank="' + r + '" data-slot="' + i + '" data-pp="' + coordOfRank(r).pp + '" x="' + (NX(i) - 32) + '" y="' + NPUY + '" width="64" height="' + NPUH + '" rx="6"><title>格子　NPU' + i + ' · rank ' + r + ' · ' + coordLine(r) + '</title></rect>'
+        + '<use class="b-npuicon" href="#hw-npu" x="' + (NX(i) - 21) + '" y="' + (NPUY + 5) + '" width="42" height="31.5"/>'
+        + '<rect class="b-npustrip" x="' + (NX(i) - 16) + '" y="' + (NPUY + 38.5) + '" width="32" height="2.6" rx="1"/>'
+        + '<rect class="b-relf" x="' + (NX(i) - 24) + '" y="' + (NPUY + 2) + '" width="48" height="37" rx="7.5"/>'   // 告警定位框
+        + '<text class="b-npul" x="' + NX(i) + '" y="' + (NPUY + 51) + '" text-anchor="middle">' + r + '</text></g>');   // 只写全局 rank 号；板内槽号（npuN）只进悬停
       for (var j = i + 1; j < 8; j++) {
         var ly = MY(MLV[i + ',' + j]);
         links.push(cased('<path class="b-mesh" data-m="' + i + ',' + j + '" data-x="' + ML(i, j).toFixed(1) + ',' + ML(j, i).toFixed(1) + '" d="' + rp([[ML(i, j), AT], [ML(i, j), ly], [ML(j, i), ly], [ML(j, i), AT]], 2) + '"/>', 'lkc lkd'));
@@ -4870,11 +4891,11 @@
     L2: ['L2 Cache', 'GM 与 MTE2 之间：命中则旁路 HBM 直读，未命中走 GM→L2→MTE2', '样例口径 · 命中率 / 旁路由算子形态决定'],
     L0A: ['L0A · 64 KB', 'Cube 的左矩阵输入，MTE1 从 L1 搬进来', '只被 Cube 读'],
     L0B: ['L0B · 64 KB', 'Cube 的右矩阵输入，MTE1 从 L1 搬进来', '只被 Cube 读'],
-    L0C: ['L0C · 128 KB', 'Cube 的累加结果，fp32 驻留', 'FixPipe 取走后写回 UB / L1'],
-    UB: ['UB', 'Vector 直接读写；MTE2 的落点、MTE3 的起点', '容量与占用决定 DataCopy 能不能一趟搬完'],
+    L0C: ['L0C · 256 KB', 'Cube 的累加结果，fp32 驻留', 'Ascend 950DT 单核 256 KB（910B 为 128 KB）· FixPipe 取走后写回 UB / L1'],
+    UB: ['UB', 'Vector 直接读写；MTE2 的落点、MTE3 的起点', '950DT 单核合计 512 KB（2×256 KB）· 容量与占用决定 DataCopy 能不能一趟搬完'],
     Vector: ['Vector', 'SwiGLU / token 归一这类逐元素算子，直读 UB', '不与 Cube 抢 L0'],
     Cube: ['Cube', 'MMAD：L0A × L0B → L0C', 'MTE1 供数，FixPipe 取结果'],
-    GM: ['GM · HBM', '跨卡访问的落点：远端经 URMA 写进来，本卡结果经 MTE3 写回', '容量 128 GB · 与 URMA 共用']
+    GM: ['GM · HiZQ 2.0', '跨卡访问的落点：远端经 URMA 写进来，本卡结果经 MTE3 写回', '950DT 整机 96 GB HiZQ 2.0（最高 144 GB · 4 TB/s）· 与 URMA 共用']
   };
   /* 跨卡对象的显示名按代际换（10.39）：数据模型里统一叫 URMA，界面按 profile.cross 显示
      （950 URMA / 910 HCCS / A2-A3 RoCE）；端点名也是 950 的 EID/Jetty/Doorbell 与
@@ -4930,8 +4951,13 @@
           + '</div></section>');
       } else if (pick.kind === 'mem') {
         var doc = MTE_MEM_DOC[pick.id];
-        /* GM 那一条也按代际换（10.39）：静态文案里写的是 URMA，显示时换成 profile.cross */
-        if (pick.id === 'GM') doc = ['GM · HBM', '跨卡访问的落点：远端经 ' + T.profile.cross + ' 写进来，本卡结果经 MTE3 写回', '容量 128 GB · 与 ' + T.profile.cross + ' 共用'];
+        /* 按代际校准 GM / L0C 口径（10.43 对齐 950DT 架构白皮书 & atlas-950-explorer-v2） */
+        if (pick.id === 'L0C') doc = ['L0C · ' + (T.mte.l0c_kb || 256) + ' KB', 'Cube 的累加结果，fp32 驻留', 'FixPipe 取走后写回 UB / L1'];
+        if (pick.id === 'GM') doc = [
+          (T.profile.mem && T.profile.mem.gm) || 'GM · HBM',
+          '跨卡访问的落点：远端经 ' + T.profile.cross + ' 写进来，本卡结果经 MTE3 写回',
+          '整机 ' + (T.mte.gm_gb || 96) + ' GB ' + (T.mte.gm_type || 'HBM') + (T.mte.gm_max_gb > T.mte.gm_gb ? '（最高 ' + T.mte.gm_max_gb + ' GB）' : '') + (T.mte.gm_bw ? ' · ' + T.mte.gm_bw : '') + ' · 与 ' + T.profile.cross + ' 共用'
+        ];
         if (doc) out.push('<section class="dcard is-open"><div class="dc-h"><span class="dc-t">' + esc(doc[0]) + '</span></div><div class="dc-open">'
           + dcRow('作用', esc(doc[1])) + dcRow('口径', esc(doc[2]))
           + (pick.id === 'UB' ? dcRow('占用', T.mte.ub_used_kb + ' / ' + T.mte.ub_kb + ' KB', T.mte.ub_used_kb / T.mte.ub_kb > .9 ? 'dc-warn' : '') : '')
@@ -5144,6 +5170,11 @@
     var tt = el && el.querySelector('desc');
     if (tt) { if (!tt.hasAttribute('data-t0')) tt.setAttribute('data-t0', tt.textContent); var s9 = tt.getAttribute('data-t0') + (stage === boardStage || selNear(curSel) ? ' · 再点进 NPU 页' : ' · 再点放大到 Rack'); if (tt.textContent !== s9) tt.textContent = s9; }
     if (!el) { if (fr) fr.remove(); return; }
+    var isAlertSel = el.classList.contains('al-crit') || el.classList.contains('al-warn');
+    /* 10.43 对齐 training-graph（Host selection uses fill, never selection outlines）：
+       板视图与集群近景（lod1 图标可见后）改用柔白底卡 + 亮白加粗文字标识选中，不再在 v2 芯片图元上叠加生硬白框；
+       仅在集群总览缩略热力块（!lod1）或告警定位态（al-warn / al-crit）保留 .sel-frame 定位框。 */
+    if (!isAlertSel && (stage === boardStage || svgEl.classList.contains('lod1'))) { if (fr) fr.remove(); return; }
     if (!fr) fr = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
     // 选中的这张是告警定位的对象：框换成那条告警的状态色（超容红 / 告警琥珀），远看一格也认得出（反馈「这里点击告警的高亮不明显」）
     // 超容的那张本来就是红的（四周的超容卡也是红）：红框认不出，换成加粗的白框

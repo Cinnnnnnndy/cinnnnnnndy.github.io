@@ -33,17 +33,21 @@
 
   var HW_PROFILE = {
     ascend950: {
-      id: 'ascend950', label: 'Ascend 950', gen: '950',
+      id: 'ascend950', label: 'Ascend 950DT', gen: '950',
       cross: 'URMA', crossFull: 'URMA over UB_MEM',
       transport: ['RTP', 'CTP'],
       endpoints: { eid: 'EID', jetty: 'Jetty', doorbell: 'Doorbell', port: 'Port', iommu: 'UMMU', remoteMem: 'Remote GM (UB_MEM)' },
       /* 只有 950 才有这套逻辑对象；910 / A2-A3 用 HCCS/RoCE，页面上不给 URMA 层，改给 HCCL rank / QP */
       hasUrma: true,
       intraEngines: ['MTE1', 'MTE2', 'MTE3', 'FixPipe'],
-      mem: { gm: 'GM · HBM', l2: 'L2', l1: 'L1', ub: 'UB', l0a: 'L0A', l0b: 'L0B', l0c: 'L0C' },
+      mem: { gm: 'GM · HiZQ 2.0', l2: 'L2', l1: 'L1', ub: 'UB', l0a: 'L0A', l0b: 'L0B', l0c: 'L0C' },
+      /* 10.43：按 Atlas 950 SuperPoD / 950DT 架构白皮书第 3 章 & atlas-950-explorer-v2（ascend-lab-3d 校验版）校准：
+         整机 96 GB HiZQ 2.0（最高 144 GB，4 模块，带宽最高 4 TB/s）；单核局部存储 L1 512 KB · L0A/L0B 各 64 KB · L0C 256 KB · UB 合计 512 KB（2×256 KB） */
+      gmGb: 96, gmMaxGb: 144, gmType: 'HiZQ 2.0', gmBw: '4 TB/s',
+      l0cKb: 256, ubKb: 512,
+      rackSpecs: { npusPerRack: 64, nodesPerRack: 8, npusPerNode: 8, rackMemGb: 6144, rackBw: '64 × 1.68 TB/s 双向', planes: 8, a5L2PerPlane: 2, specL2PerPlane: 4 },
       /* 板内 / Rack 内 / 跨 SuperPoD 的有效带宽量级（GB/s），样例模型用；页面上标 derived */
-      bw: { board: 160, rack: 150, sp: 96, cross: 48 },
-      ubKb: 256
+      bw: { board: 160, rack: 150, sp: 96, cross: 48 }
     },
     ascend910: {
       id: 'ascend910', label: 'Ascend 910B', gen: '910',
@@ -53,8 +57,9 @@
       hasUrma: false,
       intraEngines: ['MTE1', 'MTE2', 'MTE3', 'FixPipe'],
       mem: { gm: 'GM · HBM', l2: 'L2', l1: 'L1', ub: 'UB', l0a: 'L0A', l0b: 'L0B', l0c: 'L0C' },
-      bw: { board: 96, rack: 56, sp: 28, cross: 14 },
-      ubKb: 192
+      gmGb: 64, gmMaxGb: 64, gmType: 'HBM', gmBw: '1.6 TB/s',
+      l0cKb: 128, ubKb: 192,
+      bw: { board: 96, rack: 56, sp: 28, cross: 14 }
     },
     a2a3: {
       id: 'a2a3', label: 'Atlas A2 / A3', gen: '910',
@@ -64,8 +69,9 @@
       hasUrma: false,
       intraEngines: ['MTE1', 'MTE2', 'MTE3', 'FixPipe'],
       mem: { gm: 'GM · HBM', l2: 'L2', l1: 'L1', ub: 'UB', l0a: 'L0A', l0b: 'L0B', l0c: 'L0C' },
-      bw: { board: 64, rack: 32, sp: 20, cross: 12.5 },
-      ubKb: 192
+      gmGb: 64, gmMaxGb: 64, gmType: 'HBM', gmBw: '1.6 TB/s',
+      l0cKb: 128, ubKb: 192,
+      bw: { board: 64, rack: 32, sp: 20, cross: 12.5 }
     }
   };
 
@@ -319,7 +325,9 @@
         mr: local.mr, port_type: local.port_type
       },
       mte: {
-        ub_kb: ubKb, ub_used_kb: ubUsed, engines: engines, tensors: tensors, align: align,
+        ub_kb: ubKb, ub_used_kb: ubUsed, l0c_kb: prof.l0cKb || 128,
+        gm_gb: prof.gmGb || 64, gm_max_gb: prof.gmMaxGb || prof.gmGb || 64, gm_type: prof.gmType || 'HBM', gm_bw: prof.gmBw || '',
+        engines: engines, tensors: tensors, align: align,
         pto_pass: ['Memory Planning', 'Tiling', 'DataCopy', 'Pipeline', 'Sync'],
         l2: { hit_rate: opMode.id === 'rmsnorm' ? 0.82 : 0.61, bypass: opMode.id === 'remote-kv' }
       },
