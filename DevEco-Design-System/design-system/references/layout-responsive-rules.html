@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-CN" data-system="harmony" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DevEco Studio 8.0 · 布局响应、时间格式与交互红线规范</title>
+<link rel="stylesheet" href="../tokens/index.css?v=20261209f">
+<style>
+:root {
+  --bg: #111317;
+  --panel: #1b1d22;
+  --card: #22252b;
+  --field: rgba(255,255,255,0.06);
+  --line: rgba(255,255,255,0.10);
+  --fg: #f0f2f5;
+  --fg-muted: #9da4b2;
+  --fg-dim: #737a87;
+  --accent: #3b82f6;
+  --accent-soft: rgba(59,130,246,0.14);
+  --ok: #34d399;
+  --warn: #f59e0b;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: "HarmonyOS Sans SC", "HarmonyOS Sans", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+html[data-theme="light"] {
+  --bg: #eef1f5;
+  --panel: #ffffff;
+  --card: #f5f7fa;
+  --field: rgba(0,0,0,0.045);
+  --line: rgba(0,0,0,0.09);
+  --fg: #181b20;
+  --fg-muted: #4b5563;
+  --fg-dim: #6b7280;
+  --accent: #0a59f7;
+  --accent-soft: rgba(10,89,247,0.10);
+  --ok: #15803d;
+  --warn: #b45309;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 14px; line-height: 1.65; }
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--panel); border-bottom: 1px solid var(--line);
+  padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+.topbar__title { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+.badge { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.navlinks { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.navbtn {
+  display: inline-flex; align-items: center; height: 28px; padding: 0 11px; border-radius: 7px;
+  background: var(--field); color: var(--fg); text-decoration: none; font-size: 12.5px; font-weight: 500;
+  border: 1px solid var(--line); cursor: pointer; font-family: inherit;
+}
+.navbtn:hover { border-color: var(--accent); color: var(--accent); }
+.navbtn--primary { background: var(--accent); border-color: transparent; color: #fff; }
+.navbtn--primary:hover { color: #fff; filter: brightness(1.08); }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 28px 24px 72px; }
+.hero {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; margin-bottom: 24px;
+}
+.hero h1 { margin: 0 0 8px; font-size: 22px; line-height: 1.3; }
+.hero p { margin: 0; color: var(--fg-muted); }
+.section {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; margin-bottom: 20px;
+}
+.section h2 { margin: 0 0 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line); font-size: 17px; }
+.section h3 { margin: 18px 0 8px; font-size: 14.5px; color: var(--fg); }
+table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 13px; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--fg-muted); font-weight: 600; background: var(--field); }
+tr:last-child td { border-bottom: 0; }
+code {
+  font-family: var(--mono); font-size: 12px; padding: 1px 6px; border-radius: 5px;
+  background: var(--field); color: var(--fg);
+}
+pre {
+  background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
+  padding: 12px 14px; overflow-x: auto; font-family: var(--mono); font-size: 12.5px; line-height: 1.5; margin: 10px 0;
+}
+.swatches { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+.swatch {
+  width: 132px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line);
+  background: var(--panel);
+}
+.swatch i {
+  display: block; height: 48px;
+}
+.swatch span, .swatch b {
+  display: block; padding: 6px 8px 0; font-size: 11px; line-height: 1.35; color: var(--fg);
+}
+.swatch span { padding-bottom: 8px; color: var(--fg-muted); font-family: var(--mono); }
+ul { margin: 8px 0; padding-left: 20px; }
+li { margin-bottom: 6px; color: var(--fg-muted); }
+li strong { color: var(--fg); }
+.callout {
+  background: var(--card); border-radius: 10px; padding: 12px 14px; margin: 12px 0; color: var(--fg-muted); font-size: 13px;
+}
+.callout strong { color: var(--fg); }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar__title">
+    <span>DevEco Studio 8.0 · 布局响应、时间格式与交互红线规范</span>
+    <span class="badge">HDesign 2.0</span>
+  </div>
+  <nav class="navlinks">
+    <a class="navbtn navbtn--primary" href="https://cinnnnnnndy.github.io/DevEco/demos/37-next-ide-surface/standalone.html">V3 · 双卡面性版</a>
+    <a class="navbtn" href="https://cinnnnnnndy.github.io/DevEco/demos/36-next-ide-cards/standalone.html">V2 · 双卡浮岛版</a>
+    <a class="navbtn" href="https://cinnnnnnndy.github.io/DevEco/demos/38-next-ide-harmony-surface/standalone.html">V1-Surface · 四栏面性版</a>
+    <a class="navbtn" href="https://cinnnnnnndy.github.io/DevEco/demos/35-next-ide-harmony/standalone.html">V1 · 经典四栏版</a>
+    <a class="navbtn" href="../../index.html#framework-8">返回启动页</a>
+    <button type="button" class="navbtn" id="theme-toggle">切换浅色</button>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>DevEco Studio 8.0 · 布局响应、时间格式与交互红线规范</h1>
+    <p>适用范围：基于 HDesign 2.0（<code>data-system="harmony"</code>）的 Next IDE 架构（V1 经典四栏、V1-Surface 四栏面性、V2 双卡浮岛、V3 双卡面性），涵盖左栏宽度、五档视口、单行 Tab、相对时间，以及第 7 节的面性色彩阶梯。</p>
+  </section>
+
+  <section class="section">
+    <h2>一、左侧 Sessions 栏宽度规范与竞品基准</h2>
+    <table>
+      <thead>
+        <tr><th>产品 / 场景</th><th>默认左栏宽</th><th>最小可拖拽宽</th><th>收起 / 紧凑降级行为</th><th>对 DevEco 8.0 的参考结论</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Claude Desktop</strong></td><td><code>260px</code></td><td><code>200px</code></td><td>单行标题截断，无多行 meta</td><td>极简列表可读底线在 <code>180px–200px</code></td></tr>
+        <tr><td><strong>ChatGPT Desktop</strong></td><td><code>260px</code></td><td><code>220px</code></td><td>窄屏切换 overlay drawer</td><td><code>≤1199px</code> 必须由推挤改为浮层覆盖</td></tr>
+        <tr><td><strong>Codex App</strong></td><td><code>240px–280px</code></td><td><code>200px</code></td><td>窄态优先保障右区代码/Diff</td><td>AI 主区必须保底 <code>≥340px</code></td></tr>
+        <tr><td><strong>Cursor IDE (Agent Sidebar)</strong></td><td><code>240px–260px</code></td><td><code>180px–200px</code></td><td><code>&lt;160px</code> 触发磁吸折叠</td><td>拖拽小于 <code>150px</code> 自动收起最自然</td></tr>
+        <tr><td><strong>VS Code Explorer</strong></td><td><code>240px</code></td><td><code>170px</code></td><td>单行缩进树，极紧凑</td><td>纯单行行高 <code>32px</code> 在 <code>180px</code> 仍清晰</td></tr>
+        <tr><td><strong>IntelliJ NewUI</strong></td><td><code>250px</code></td><td><code>200px</code></td><td>右侧操作图标按宽度降级</td><td>窄态优先隐藏次要信息（时间戳）</td></tr>
+        <tr><td><strong>Linear Sidebar</strong></td><td><code>220px–244px</code></td><td><code>180px</code></td><td><code>&lt;210px</code> 隐藏计数徽标</td><td>为 <code>&lt;216px</code> 隐藏时间戳提供依据</td></tr>
+        <tr><td><strong>DevEco 8.0 (本规范)</strong></td><td><code>248px</code></td><td><code>180px</code></td><td><code>&lt;216px</code> 隐藏时间；<code>&lt;150px</code> 磁吸收起</td><td>兼顾三栏同开余量与双系统 Token 对齐</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li><strong>拖拽下限（Hard Min）</strong>：<code>180px</code>（<code>min-width: 180px</code>），可稳定容纳 8–9 个中文字符；含 <code>.de-segmented--full</code> 筛选条的经典侧栏仍维持 <code>280px</code> 下限。</li>
+      <li><strong>磁吸收起阈值</strong>：鼠标拖拽宽度 <code>&lt; 150px</code> 自动折叠左栏；拖拽上限 <code>340px</code>。</li>
+      <li><strong>自动隐藏时间阈值</strong>：借助容器查询（<code>container-type: inline-size</code>），当侧栏宽度 <code>≤ 215px</code>（即 <code>&lt; 216px</code>）时自动隐藏 <code>.nx-sess-row__time</code>：</li>
+    </ul>
+    <pre>@container (max-width: 215px) {
+  .nx-sess-row__time { display: none; }
+}</pre>
+  </section>
+
+  <section class="section">
+    <h2>二、五档视口响应式矩阵与三栏展开容器降级</h2>
+    <table>
+      <thead>
+        <tr><th>视口宽度区间</th><th>设备典型态</th><th>左 Sessions 栏</th><th>中 AI 主对话区</th><th>右多态工作区（IDE 卡 / 画布）</th><th>工具条</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>≥ 1680px</code></td><td>27 寸 / 超宽屏</td><td>常驻 <code>260px</code></td><td><code>flex: 1 1 auto</code>（<code>min 400px</code>）</td><td><code>min-width: 420px</code> 并排常驻</td><td><code>44px</code></td></tr>
+        <tr><td><code>1400px–1679px</code></td><td>标准桌面 / 16 寸</td><td>常驻 <code>248px</code></td><td><code>flex: 1 1 auto</code>（<code>min 390px</code>）</td><td><code>flex: 0.96</code>（<code>min 380px</code> / 双卡 <code>384px</code>）</td><td><code>44px</code></td></tr>
+        <tr><td><code>1200px–1399px</code></td><td>13–14 寸笔记本</td><td>常驻 <code>224px</code></td><td><code>flex: 1 1 auto</code>（<code>min 340px</code>）</td><td><code>min-width: 340px</code>（双卡 <code>384px</code>）并排</td><td><code>44px</code></td></tr>
+        <tr><td><code>960px–1199px</code></td><td>半屏 / 三栏降级</td><td>右栏展开时切为<strong>浮层抽屉</strong>（点选会话自动收起）</td><td><code>flex: 1 1 auto</code>（<code>min 320px</code>）</td><td>与中主区并排</td><td><code>44px</code></td></tr>
+        <tr><td><code>&lt; 960px</code>（底线 <code>700–720px</code>）</td><td>极窄分屏</td><td><strong>互斥浮层抽屉</strong>（开启时自动收起右区）</td><td><strong>独占 100% 剩余宽</strong></td><td><strong>互斥浮层抽屉</strong>（<code>right</code> 侧浮层，打开时收起左栏）</td><td><code>44px</code></td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li><strong>AI Welcome 模式卡容器降级</strong>：当主对话区宽 <code>≤ 470px</code> 时，<code>Goal Mode</code> / <code>Vibe mode</code> 进入紧凑态并隐藏右侧 <code>.nx-mode-art</code> 线框插画。</li>
+      <li><strong>Code 顶栏状态徽标降级</strong>：当工作区宽 <code>≤ 480px</code> 时，<code>LSP 实时检查 · 0 错误</code> 自动收紧为 <code>LSP · 0</code>，避免挤压单行文件页签。</li>
+      <li><strong>右栏收起铁律</strong>：拖拽主分割柄时只设置右侧面板或 IDE 卡片的 <code>flex-basis</code>，严禁锁死主对话区（或左 Code 卡片）的内联 <code>flex</code>；收起时必须重置内联 <code>flex</code> 并配合右工具条居中/靠右停靠，杜绝半屏空白。</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>三、代码编辑区单行 Tab 栏与动态溢出收起规则</h2>
+    <ul>
+      <li><strong>单行铁律</strong>：代码文件页签栏（<code>.nx-tabbar</code> / <code>.nx-code-tabs</code>）严禁折成多行；固定 <code>height: 30px; flex-wrap: nowrap; overflow: hidden;</code>。</li>
+      <li><strong>动态隐藏与 <code>+N ▾</code> 浮层</strong>：通过 <code>ResizeObserver</code>（带重入锁与 <code>requestAnimationFrame</code> 防抖）测量可用宽度，优先保留激活页签，从右侧依次隐藏溢出页签，显示 <code>#btn-tabs-overflow</code>（<code>+N ▾</code>）并在点击后于 <code>#code-tabs-popover</code> 切换隐藏页签。</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>四、Sessions 相对时间展示规则（严禁读秒）</h2>
+    <div class="callout"><strong>门禁要求（Rule 25）</strong>：<code>.nx-sess-row__time</code> 与 <code>.de-nav__meta</code> 中严禁出现 <code>\d+s</code> 或 <code>\d+m\d+s</code> 秒级跳动。</div>
+    <table>
+      <thead>
+        <tr><th>时间范围</th><th>极简行尾版</th><th>Hover Tooltip（<code>title</code>）</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1 分钟内（<code>Δ &lt; 60s</code>）</td><td><code>now</code></td><td><code>YYYY-MM-DD HH:mm</code></td></tr>
+        <tr><td>1–59 分钟（<code>1m ≤ Δ &lt; 60m</code>）</td><td><code>Xm</code>（如 <code>8m</code>、<code>25m</code>）</td><td><code>YYYY-MM-DD HH:mm</code></td></tr>
+        <tr><td>1–23 小时（<code>1h ≤ Δ &lt; 24h</code>）</td><td><code>Xh</code>（如 <code>1h</code>、<code>3h</code>）</td><td><code>YYYY-MM-DD HH:mm</code></td></tr>
+        <tr><td>1–29 天（<code>1d ≤ Δ &lt; 30d</code>）</td><td><code>Xd</code>（如 <code>1d</code>、<code>8d</code>、<code>17d</code>）</td><td><code>YYYY-MM-DD HH:mm</code></td></tr>
+        <tr><td>30 天及以上 · 同年</td><td><code>MM/DD</code>（如 <code>10/15</code>）</td><td><code>YYYY-MM-DD HH:mm</code></td></tr>
+        <tr><td>30 天及以上 · 跨年</td><td><code>YYYY/MM</code>（如 <code>2025/07</code>）</td><td><code>YYYY-MM-DD HH:mm</code></td></tr>
+        <tr><td>异常 / 未来时间（<code>Δ &lt; 0</code>）</td><td><code>now</code></td><td>原始 <code>YYYY-MM-DD HH:mm</code></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section">
+    <h2>五、Composer 单层焦点框与图标槽位红线</h2>
+    <ul>
+      <li><strong>Composer 单层焦点框</strong>：外框 <code>.de-composer:focus-within</code> 承担 <code>1px solid var(--border-focus)</code>，内部 <code>.de-composer__input:focus-visible</code> 必须声明 <code>outline: none; box-shadow: none;</code>，避免双层蓝框叠影。</li>
+      <li><strong>模型入口图标红线</strong>：左侧栏「模型」固定映射 <code>sidebar.models</code>（Harmony 用 <code>#hm-ic-ide-ai填充</code> / NewUI 用 <code>#nu-toolwindow-spark</code>），严禁误用字面带 3D 的 <code>#hm-ic-ide-3d</code>。</li>
+    </ul>
+  </section>
+
+  <section class="section" id="tonal-surface">
+    <h2>七、五视觉方向：色阶与玻璃材质策略</h2>
+    <p>五个 8.0 框架都坐在带边框的设备大卡片里。视口展示底 Dark <code>#050608</code>、Light <code>#D6DBE3</code>，和设备壳分开。Dark 阶：S0 <code>#0A0B0E</code>，S1 <code>#121418</code>，S2 <code>#1B1D23</code>，S3 <code>#252830</code>，S4 <code>#313540</code>。Light：S0 <code>#E5E8EE</code>，S1 <code>#F0F2F6</code>，S2 <code>#FFFFFF</code>，S3 <code>#F6F8FB</code>，S4 <code>#E7EBF0</code>。顶栏在 S0，不画通栏底边。工具顶栏单行 40px；&lt; 1200px 初始化自动收起左栏。同心圆角 <code>--radius-inner: calc(var(--radius-outer) - var(--nx-inset))</code>。</p>
+    <h3>V1 · Zenith · 极序（<code>precision-dark</code>）</h3>
+    <p>关键词：<code>理性秩序</code> · <code>1px 发丝线</code> · <code>高信噪比</code> · <code>精密工程</code>。以精密仪器的刻度致敬经典四栏 IDE，外圆角 16px、默认浅色，顶底栏 S0、左栏 S1、主画布 S2、子卡 S3，零冗余装饰。</p>
+    <h3>V1-Surface · Nature · 素境（<code>tactile-minimal</code>）</h3>
+    <p>关键词：<code>去线化</code> · <code>复古人文</code> · <code>素纸浅石</code> · <code>沉静专注</code>。消融机械分割线，Light 采用素纸浅石（S0 <code>#EDEBE6</code>、主画布 <code>#FAF9F6</code>、子卡纯白），Dark 采用温润石墨，主标题配人文衬线字体。</p>
+    <h3>V2 · Prism · 棱镜（<code>smoked-console</code>）</h3>
+    <p>关键词：<code>双核隔离</code> · <code>同心几何</code> · <code>冷静分界</code> · <code>职责明晰</code>。外框 S0 圆角 20px、顶栏去底线，左 Code 卡与右 IDE 卡圆角 10px、沟槽 10px，AI 编排与工程画布各据一域。</p>
+    <h3>V3 · Aura · 光韵（<code>liquid-spatial</code>）</h3>
+    <p>关键词：<code>毛玻璃侧栏</code> · <code>环境透光</code> · <code>实心画布</code> · <code>空间纵深</code>。三点冷银/微青/柔紫微光背板之上，侧栏与工具轨半透毛玻璃（<code>blur(32px) saturate(180%)</code>），对话与工程画布维持 94%–95% 高不透明实心面。</p>
+    <h3>V4 · Immerse · 浸屿（<code>task-island</code>）</h3>
+    <p>关键词：<code>任务沉浸</code> · <code>调度归底</code> · <code>主岛直切</code> · <code>焦点抬升</code>。历史会话沉入 S0 调度底，当前任务主浮岛圆角 16px、无边距直切右侧工程画布（1px 竖线分割），并在对话区右上角就近收展右侧视域。</p>
+    <h3>极简顶栏、项目首页、精简 6+更多工具轨与输入区鸿蒙特征</h3>
+    <p>顶栏在品牌 Logo 后仅显示 <code>DevEco</code>，对话列表首行采用精简图标栏（在 V1–V3 与 Nature 中为侧栏开关、搜索与上下会话切换，收起时展开键位于对话页左上角；V4 · Immerse 在顶栏左侧依次保留左栏开关与搜索/上下会话切换图标），<code>[设备 · 运行]</code> 运行胶囊在五套方案的外部框架顶栏正中居中常驻；工程切换胶囊与快捷建议在对话框上方单行左对齐并精简移除 <code>Goal模式</code> 标签；输入区背景融入参考 <code>iCSS#137</code> 的慢速朦胧鸿蒙破晓星环与水波涟漪倒影（<code>12s–22s</code> 慢速呼吸与 SVG 湍流倒影，按 5 套主题浅/深和谐调色）；右侧精简为搜索/铃铛/单设设置/圆形用户头像（V1–V3 右侧开关在顶栏，Immerse 在对话区右上角）；「打开 IDE」下沉至右侧 44px 工具轨最底部，分支管理位于底部状态栏左侧，各卡片/分栏之间均支持拖拽调整宽度；左栏按 Projects 组织并支持进入项目首页；右侧 44px 轨外露 6 个 8.0 规划核心视角与「更多」收纳按钮（内收产物、终端、日志及 Problems、Git、服务与 TODO 共 6 项），所有按钮悬停即时显示左侧功能名 Tooltip。</p>
+  </section>
+</main>
+
+<script>
+(function(){
+  var btn = document.getElementById('theme-toggle');
+  var root = document.documentElement;
+  btn.addEventListener('click', function(){
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    btn.textContent = next === 'dark' ? '切换浅色' : '切换深色';
+  });
+})();
+</script>
+</body>
+</html>

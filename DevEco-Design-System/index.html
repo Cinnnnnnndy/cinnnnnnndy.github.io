@@ -6,9 +6,9 @@
 <title>DevEco 设计系统 · Pixso 矢量 AST 双系统规范与组件库</title>
 <meta name="description" content="从 7 份本地 Pixso 源文件（inner.pix 133,622 矢量节点）提取构建的 DevEco 双设计系统：鸿蒙原生端（HarmonyOS NEXT HDesign 2.0）与 PC/Mac 当代桌面端（IntelliJ NewUI），含 Token、双系统实时工作台、21 个组件文档、6 组原稿对照与 2 套整窗 Pattern。">
 <link rel="icon" type="image/svg+xml" href="./deveco-intui-kit/icons/deveco-code-logo.svg">
-<link rel="stylesheet" href="./deveco-intui-kit/src/tokens.css?v=20261201a">
-<link rel="stylesheet" href="./site/launcher.css?v=20261201a">
-<link rel="stylesheet" href="./design-system/tokens/index.css?v=20261201a">
+<link rel="stylesheet" href="./deveco-intui-kit/src/tokens.css?v=20261231a">
+<link rel="stylesheet" href="./site/launcher.css?v=20261231a">
+<link rel="stylesheet" href="./design-system/tokens/index.css?v=20261231a">
 <style>
 /* ---------- 框架：对齐仓库内其他规范卡片（复用 site/launcher.css 的 .page / .mast / .tbtn / .layout / .sidebar / .cat / section.grp / .card）。
    页面自身支持浅色 / 深色切换；样张画布（[data-system]）内的组件样式 100% 来自 ./design-system/tokens/index.css。 ---------- */
@@ -392,9 +392,10 @@ html,body{overflow-x:clip}
       <nav id="toc">
         <a class="cat on" data-domain="harmony" href="#tokens"><span class="lbl">鸿蒙 HDesign 2.0 Token</span><span class="cnt">TOKEN</span></a>
         <a class="cat" data-domain="pcmac" href="#official-names"><span class="lbl">PC/Mac NewUI 色阶</span><span class="cnt">TOKEN</span></a>
-        <a class="cat" data-domain="harmony pcmac" href="#icons"><span class="lbl">Pixso 图标库 (1003)</span><span class="cnt">SVG</span></a>
+        <a class="cat" data-domain="harmony pcmac" href="#extended-palettes"><span class="lbl">StarCode &amp; 泳道色板</span><span class="cnt">57</span></a>
+        <a class="cat" data-domain="harmony pcmac" href="#icons"><span class="lbl">Pixso 图标库 (1008)</span><span class="cnt">SVG</span></a>
 
-        <a class="cat" data-domain="harmony pcmac" href="#components"><span class="lbl">基础组件文档 (21)</span><span class="cnt">UI</span></a>
+        <a class="cat" data-domain="harmony pcmac" href="#components"><span class="lbl">基础组件文档 (27)</span><span class="cnt">UI</span></a>
         <a class="cat sub-item" data-domain="harmony pcmac" href="#component-button"><span class="lbl">Button</span></a>
         <a class="cat sub-item" data-domain="harmony pcmac" href="#component-icon-button"><span class="lbl">IconButton</span></a>
         <a class="cat sub-item" data-domain="harmony pcmac" href="#component-search-field"><span class="lbl">SearchField</span></a>
@@ -416,8 +417,9 @@ html,body{overflow-x:clip}
         <a class="cat sub-item" data-domain="harmony pcmac" href="#component-message-bar"><span class="lbl">MessageBar</span></a>
         <a class="cat sub-item" data-domain="harmony pcmac" href="#component-tool-menu"><span class="lbl">ToolMenu</span></a>
         <a class="cat sub-item" data-domain="harmony pcmac" href="#component-tool-stripe"><span class="lbl">ToolStripe</span></a>
+        <a class="cat sub-item" data-domain="harmony pcmac" href="#component-ide-extended"><span class="lbl">IDE 高频扩展组件集 (6)</span></a>
 
-        <a class="cat" data-domain="harmony pcmac" href="#scaffolds"><span class="lbl">页面脚手架 (12)</span><span class="cnt">S1–12</span></a>
+        <a class="cat" data-domain="harmony pcmac" href="#scaffolds"><span class="lbl">页面脚手架 (18)</span><span class="cnt">S1–18</span></a>
         <a class="cat sub-item" data-domain="harmony pcmac" href="#scaffold-ide-workbench"><span class="lbl">S1 IDE 主工作台脚手架 (Main IDE Workbench)</span></a>
         <a class="cat sub-item" data-domain="harmony pcmac" href="#scaffold-ai-chat-workbench"><span class="lbl">S2 AI Agent / 会话工作台脚手架 (AI Session Workbench)</span></a>
         <a class="cat sub-item" data-domain="harmony pcmac" href="#scaffold-split-settings-dialog"><span class="lbl">S3 双栏设置 / 新建工程弹窗脚手架 (Settings & Wizard Split Dialog)</span></a>
@@ -430,6 +432,12 @@ html,body{overflow-x:clip}
         <a class="cat sub-item" data-domain="harmony pcmac" href="#scaffold-editor-preview-split"><span class="lbl">S10 左右分屏：代码编辑 + ArkUI 实时预览 (Editor + Preview Split)</span></a>
         <a class="cat sub-item" data-domain="harmony pcmac" href="#scaffold-diff-review-split"><span class="lbl">S11 左右对比分屏：代码 Diff / AI 补丁审查 (Side-by-Side Diff Split)</span></a>
         <a class="cat sub-item" data-domain="harmony pcmac" href="#scaffold-top-bottom-split"><span class="lbl">S12 上下分屏：代码主区 + 底部多标签诊断/日志面板 (Top-Bottom Split)</span></a>
+        <a class="cat sub-item" data-domain="harmony pcmac" href="#scaffold-find-in-files"><span class="lbl">S13 全局搜索与编辑器搜索替换条 (Find in Files & Editor Find)</span></a>
+        <a class="cat sub-item" data-domain="harmony pcmac" href="#scaffold-git-commit-diff"><span class="lbl">S14 Git Commit 面板与 AI Diff 变更审阅 (Git Commit & Diff)</span></a>
+        <a class="cat sub-item" data-domain="harmony pcmac" href="#scaffold-plugin-mcp-market"><span class="lbl">S15 插件 / MCP / Skill 市场与开关列表 (Marketplace & Skills)</span></a>
+        <a class="cat sub-item" data-domain="harmony pcmac" href="#scaffold-profiler-lanes"><span class="lbl">S16 Profiler 性能调优多泳道工作台 (Profiler Lanes & Heatmap)</span></a>
+        <a class="cat sub-item" data-domain="harmony pcmac" href="#scaffold-arkui-inspector"><span class="lbl">S17 ArkUI Inspector 三栏布局检视器 (Tree + 2D/3D + Attributes)</span></a>
+        <a class="cat sub-item" data-domain="harmony pcmac" href="#scaffold-hilog-inline-debug"><span class="lbl">S18 调试行内值 + HiLog 6 级日志诊断底栏 (Inline Value & HiLog)</span></a>
         <a class="cat" data-domain="harmony pcmac" href="#specimens"><span class="lbl">整窗实时工作台</span><span class="cnt">IDE</span></a>
         <a class="cat" data-domain="harmony" href="#file-window"><span class="lbl">HarmonyIdeWindow</span><span class="cnt">HM</span></a>
         <a class="cat" data-domain="pcmac" href="#studio-tool-window"><span class="lbl">StudioToolWindow</span><span class="cnt">PC</span></a>
@@ -442,6 +450,7 @@ html,body{overflow-x:clip}
         <a class="cat sub-item" data-domain="agent" href="#agent-session-sidebar"><span class="lbl">Session 侧栏树（复合组件）</span></a>
         <a class="cat sub-item" data-domain="agent" href="#agent-turn"><span class="lbl">完整一轮 SessionTurn</span></a>
         <a class="cat sub-item" data-domain="agent" href="#agent-structure"><span class="lbl">AI 输出结构化 1.0 vs 2.0</span></a>
+        <a class="cat sub-item" data-domain="agent" href="#agent-tui"><span class="lbl">TUI 终端与 MCP/Skill 生态</span></a>
 
         <a class="cat" data-domain="guide" href="#systems"><span class="lbl">两套系统归属</span><span class="cnt">MAP</span></a>
         <a class="cat" data-domain="guide" href="#compare"><span class="lbl">Pixso 设计稿对照</span><span class="cnt">6 组</span></a>
@@ -906,6 +915,354 @@ html,body{overflow-x:clip}
         </div>
       </section>
 
+      
+      <section class="grp" id="extended-palettes" data-domain="harmony pcmac">
+        <div class="ghead"><h3>StarCode 语法色板 &amp; Profiler 调优泳道色（源自新增 69 份鸿蒙版 Pixso 资产）</h3><span class="cnt">EXTENDED · 57 TOKENS</span></div>
+        <p class="note">无损提取自 <code>StarCode星辰代码语义化配色规范.pix</code> 与 <code>【色彩】甬道取色.pix</code>（新版色板），已全量注册至 <code>tokens/semantic.css</code> 与 <code>tokens/extended-palettes.json</code>。点击任意色块即可复制 Hex 色值。</p>
+
+        <div class="card">
+          <div class="palette-head">
+            <h4>StarCode 星辰代码语义化语法色（11 阶 · 全量 WCAG AA+/AAA+ 实测）</h4>
+            <span class="sys-badge">--starcode-text-* / --starcode-code-1..9</span>
+          </div>
+          <div class="sw-grid">
+            <div class="swc">
+              <div class="swc-bar">
+                <i style="background:#393939"><span>L #393939</span></i>
+                <i style="background:#D1D1D1"><span>D #D1D1D1</span></i>
+              </div>
+              <b>color_text_code_primary</b>
+              <code>--starcode-text-primary</code>
+              <em>编辑区默认文本（变量名/参数/括号/数字） · 浅 11.06 AAA+ / 深 13.83 AAA+</em>
+            </div>
+<div class="swc">
+              <div class="swc-bar">
+                <i style="background:#939393"><span>L #939393</span></i>
+                <i style="background:#777777"><span>D #777777</span></i>
+              </div>
+              <b>color_text_code_gray</b>
+              <code>--starcode-text-gray</code>
+              <em>注释文案与未使用标识符 · 浅 4.29 AA+ / 深 4.11 AA+</em>
+            </div>
+<div class="swc">
+              <div class="swc-bar">
+                <i style="background:#0067D1"><span>L #0067D1</span></i>
+                <i style="background:#5CA2E9"><span>D #5CA2E9</span></i>
+              </div>
+              <b>color_text_code_1</b>
+              <code>--starcode-code-1</code>
+              <em>HDesign 品牌色 · 标签/内置函数/类名/方法名 · 浅 5.31 AA+ / 深 6.84 AA+</em>
+            </div>
+<div class="swc">
+              <div class="swc-bar">
+                <i style="background:#2E86DE"><span>L #2E86DE</span></i>
+                <i style="background:#2E86DE"><span>D #2E86DE</span></i>
+              </div>
+              <b>color_text_code_2</b>
+              <code>--starcode-code-2</code>
+              <em>链接文本或 URL 地址 · 浅 3.60 AA+ / 深 4.89 AAA+</em>
+            </div>
+<div class="swc">
+              <div class="swc-bar">
+                <i style="background:#058358"><span>L #058358</span></i>
+                <i style="background:#36C18D"><span>D #36C18D</span></i>
+              </div>
+              <b>color_text_code_3</b>
+              <code>--starcode-code-3</code>
+              <em>数学公式、表达式、正则表达式字面量 · 浅 4.57 AA+ / 深 8.04 AAA+</em>
+            </div>
+<div class="swc">
+              <div class="swc-bar">
+                <i style="background:#127180"><span>L #127180</span></i>
+                <i style="background:#55CCD9"><span>D #55CCD9</span></i>
+              </div>
+              <b>color_text_code_4</b>
+              <code>--starcode-code-4</code>
+              <em>运算符、箭头函数 · 浅 5.43 AA+ / 深 9.67 AAA+</em>
+            </div>
+<div class="swc">
+              <div class="swc-bar">
+                <i style="background:#5531EB"><span>L #5531EB</span></i>
+                <i style="background:#A89FF9"><span>D #A89FF9</span></i>
+              </div>
+              <b>color_text_code_5</b>
+              <code>--starcode-code-5</code>
+              <em>字符串字面量、模板字符串替换 · 浅 6.65 AA+ / 深 7.89 AAA+</em>
+            </div>
+<div class="swc">
+              <div class="swc-bar">
+                <i style="background:#D41DBC"><span>L #D41DBC</span></i>
+                <i style="background:#EB74DF"><span>D #EB74DF</span></i>
+              </div>
+              <b>color_text_code_6</b>
+              <code>--starcode-code-6</code>
+              <em>类选择器、新类选择器 · 浅 4.27 AA+ / 深 7.10 AAA+</em>
+            </div>
+<div class="swc">
+              <div class="swc-bar">
+                <i style="background:#C98208"><span>L #C98208</span></i>
+                <i style="background:#F8CD75"><span>D #F8CD75</span></i>
+              </div>
+              <b>color_text_code_7</b>
+              <code>--starcode-code-7</code>
+              <em>关键字（struct/class/return/const）与字面量 · 浅 3.01 AA+ / 深 12.27 AAA+</em>
+            </div>
+<div class="swc">
+              <div class="swc-bar">
+                <i style="background:#C76207"><span>L #C76207</span></i>
+                <i style="background:#C76207"><span>D #C76207</span></i>
+              </div>
+              <b>color_text_code_8</b>
+              <code>--starcode-code-8</code>
+              <em>装饰器（@Entry / @Component / @State） · 浅 3.88 AA+ / 深 4.54 AA+</em>
+            </div>
+<div class="swc">
+              <div class="swc-bar">
+                <i style="background:#E02128"><span>L #E02128</span></i>
+                <i style="background:#EE696F"><span>D #EE696F</span></i>
+              </div>
+              <b>color_text_code_9</b>
+              <code>--starcode-code-9</code>
+              <em>Bad character / 非法语法字符 · 浅 4.55 AA+ / 深 6.04 AA+</em>
+            </div>
+          </div>
+        </div>
+
+        <div class="card palette-card">
+          <div class="palette-head">
+            <h4>StarCode 编辑区状态、搜索高亮与 AI Diff 背景（12 项）</h4>
+            <span class="sys-badge">搜索选中 60%/70% · 未选中 30%/35%</span>
+          </div>
+          <div class="tbl">
+            <div class="tr th">
+              <span>Token 与 CSS 变量</span>
+              <span>深色精确值 (Dark)</span>
+              <span>浅色精确值 (Light)</span>
+              <span>场景用途</span>
+            </div>
+            <div class="tr">
+              <div><b>color_bg_code_edit</b><div><code>--starcode-bg-edit</code></div></div>
+              <span><code>#131416</code></span>
+              <span><code>#FAFAFA</code></span>
+              <span>代码编辑区通用背景色</span>
+            </div>
+<div class="tr">
+              <div><b>color_bg_code_blue40</b><div><code>--starcode-bg-select-focus</code></div></div>
+              <span><code>rgba(49, 122, 247, 0.40)</code></span>
+              <span><code>rgba(10, 89, 247, 0.40)</code></span>
+              <span>选中文本背景（聚焦）</span>
+            </div>
+<div class="tr">
+              <div><b>color_bg_code_gray20</b><div><code>--starcode-bg-select-blur</code></div></div>
+              <span><code>rgba(255, 255, 255, 0.20)</code></span>
+              <span><code>rgba(0, 0, 0, 0.10)</code></span>
+              <span>选中文本失焦 / InlineChat 框选背景</span>
+            </div>
+<div class="tr">
+              <div><b>color_bg_code_blue10</b><div><code>--starcode-bg-line-focus</code></div></div>
+              <span><code>rgba(49, 122, 247, 0.10)</code></span>
+              <span><code>rgba(10, 89, 247, 0.10)</code></span>
+              <span>当前选中行背景（聚焦）</span>
+            </div>
+<div class="tr">
+              <div><b>color_bg_code_gray5</b><div><code>--starcode-bg-line-blur</code></div></div>
+              <span><code>rgba(255, 255, 255, 0.05)</code></span>
+              <span><code>rgba(0, 0, 0, 0.05)</code></span>
+              <span>当前行失焦 / AI 已优化代码行背景</span>
+            </div>
+<div class="tr">
+              <div><b>color_bg_search_text</b><div><code>--starcode-bg-search-active</code></div></div>
+              <span><code>rgba(153, 126, 57, 0.60)</code></span>
+              <span><code>rgba(255, 222, 97, 0.70)</code></span>
+              <span>搜索命中高亮（当前选中项）</span>
+            </div>
+<div class="tr">
+              <div><b>color_bg_search_text40</b><div><code>--starcode-bg-search-match</code></div></div>
+              <span><code>rgba(153, 126, 57, 0.30)</code></span>
+              <span><code>rgba(255, 222, 97, 0.35)</code></span>
+              <span>搜索命中高亮（其余未选中项）</span>
+            </div>
+<div class="tr">
+              <div><b>color_bg_code_tag_gray20</b><div><code>--starcode-bg-fold</code></div></div>
+              <span><code>rgba(255, 255, 255, 0.20)</code></span>
+              <span><code>rgba(0, 0, 0, 0.20)</code></span>
+              <span>折叠代码「…」占位芯片背景</span>
+            </div>
+<div class="tr">
+              <div><b>color_bg_code_red60</b><div><code>--starcode-bg-diff-del-gutter</code></div></div>
+              <span><code>rgba(217, 72, 56, 0.60)</code></span>
+              <span><code>rgba(232, 64, 38, 0.60)</code></span>
+              <span>原代码删除行号背景（60%）</span>
+            </div>
+<div class="tr">
+              <div><b>color_bg_code_red40</b><div><code>--starcode-bg-diff-del</code></div></div>
+              <span><code>rgba(217, 72, 56, 0.40)</code></span>
+              <span><code>rgba(232, 64, 38, 0.20)</code></span>
+              <span>原代码删除代码行背景</span>
+            </div>
+<div class="tr">
+              <div><b>color_bg_code_green60</b><div><code>--starcode-bg-diff-add-gutter</code></div></div>
+              <span><code>rgba(91, 168, 84, 0.60)</code></span>
+              <span><code>rgba(55, 153, 46, 0.60)</code></span>
+              <span>AI 生成代码行号背景（60%）</span>
+            </div>
+<div class="tr">
+              <div><b>color_bg_code_green40</b><div><code>--starcode-bg-diff-add</code></div></div>
+              <span><code>rgba(91, 168, 84, 0.40)</code></span>
+              <span><code>rgba(55, 153, 46, 0.20)</code></span>
+              <span>AI 生成代码行背景</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card palette-card">
+          <div class="palette-head">
+            <h4>Profiler 调优多泳道色板（18 通用泳道色 + 8 级负载热力梯阶）</h4>
+            <span class="sys-badge">--lane-* / --heat-cool → --heat-escape</span>
+          </div>
+          <div class="ramp">
+            <div class="ramp-h"><b>8 级负载热力梯阶（Cool → Escape · 深色/浅色自动适配）</b><span>用于帧耗时、CPU/内存负载与掉帧预警</span></div>
+            <div class="ramp-g" style="--cols:8">
+              <button type="button" class="sw" data-hex="#3D998B" title="cool (低负载) · 浅 #92D6CC / 深 #3D998B">
+                <span class="sw-c" style="background:linear-gradient(135deg,#92D6CC 50%,#3D998B 50%)"></span>
+                <span class="sw-n">低负载 (cool)</span>
+                <span class="sw-h">--heat-cool</span>
+              </button>
+<button type="button" class="sw" data-hex="#367499" title="normal (正常) · 浅 #86C5E3 / 深 #367499">
+                <span class="sw-c" style="background:linear-gradient(135deg,#86C5E3 50%,#367499 50%)"></span>
+                <span class="sw-n">正常 (normal)</span>
+                <span class="sw-h">--heat-normal</span>
+              </button>
+<button type="button" class="sw" data-hex="#6642A6" title="warm (偏高) · 浅 #C386F0 / 深 #6642A6">
+                <span class="sw-c" style="background:linear-gradient(135deg,#C386F0 50%,#6642A6 50%)"></span>
+                <span class="sw-n">偏高 (warm)</span>
+                <span class="sw-h">--heat-warm</span>
+              </button>
+<button type="button" class="sw" data-hex="#D1A738" title="hot (高热) · 浅 #F7CE00 / 深 #D1A738">
+                <span class="sw-c" style="background:linear-gradient(135deg,#F7CE00 50%,#D1A738 50%)"></span>
+                <span class="sw-n">高热 (hot)</span>
+                <span class="sw-h">--heat-hot</span>
+              </button>
+<button type="button" class="sw" data-hex="#E08C3A" title="overheated (过热) · 浅 #F9A01E / 深 #E08C3A">
+                <span class="sw-c" style="background:linear-gradient(135deg,#F9A01E 50%,#E08C3A 50%)"></span>
+                <span class="sw-n">过热 (overheated)</span>
+                <span class="sw-h">--heat-overheated</span>
+              </button>
+<button type="button" class="sw" data-hex="#ED6F21" title="warning (告警) · 浅 #ED6F21 / 深 #ED6F21">
+                <span class="sw-c" style="background:linear-gradient(135deg,#ED6F21 50%,#ED6F21 50%)"></span>
+                <span class="sw-n">告警 (warning)</span>
+                <span class="sw-h">--heat-warning</span>
+              </button>
+<button type="button" class="sw" data-hex="#D64966" title="emergency (严重) · 浅 #E64566 / 深 #D64966">
+                <span class="sw-c" style="background:linear-gradient(135deg,#E64566 50%,#D64966 50%)"></span>
+                <span class="sw-n">严重 (emergency)</span>
+                <span class="sw-h">--heat-emergency</span>
+              </button>
+<button type="button" class="sw" data-hex="#D94838" title="escape (失控/掉帧) · 浅 #E84026 / 深 #D94838">
+                <span class="sw-c" style="background:linear-gradient(135deg,#E84026 50%,#D94838 50%)"></span>
+                <span class="sw-n">失控/掉帧 (escape)</span>
+                <span class="sw-h">--heat-escape</span>
+              </button>
+            </div>
+          </div>
+          <div class="ramp" style="margin-top:18px">
+            <div class="ramp-h"><b>18 组通用泳道色（新版浅色 / 深色双端校准）</b><span>点击复制深色色值</span></div>
+            <div class="ramp-g" style="--cols:9">
+              <button type="button" class="sw" data-hex="#5F58C7" title="slateblue · 浅 #564AF7 / 深 #5F58C7">
+                <span class="sw-c" style="background:linear-gradient(135deg,#564AF7 50%,#5F58C7 50%)"></span>
+                <span class="sw-n">slateblue</span>
+                <span class="sw-h">#564AF7 / #5F58C7</span>
+              </button>
+<button type="button" class="sw" data-hex="#317AF7" title="royalblue · 浅 #0A59F7 / 深 #317AF7">
+                <span class="sw-c" style="background:linear-gradient(135deg,#0A59F7 50%,#317AF7 50%)"></span>
+                <span class="sw-n">royalblue</span>
+                <span class="sw-h">#0A59F7 / #317AF7</span>
+              </button>
+<button type="button" class="sw" data-hex="#4796C4" title="skyblue · 浅 #46B1E3 / 深 #4796C4">
+                <span class="sw-c" style="background:linear-gradient(135deg,#46B1E3 50%,#4796C4 50%)"></span>
+                <span class="sw-n">skyblue</span>
+                <span class="sw-h">#46B1E3 / #4796C4</span>
+              </button>
+<button type="button" class="sw" data-hex="#5AADA0" title="turquoise · 浅 #61CFBE / 深 #5AADA0">
+                <span class="sw-c" style="background:linear-gradient(135deg,#61CFBE 50%,#5AADA0 50%)"></span>
+                <span class="sw-n">turquoise</span>
+                <span class="sw-h">#61CFBE / #5AADA0</span>
+              </button>
+<button type="button" class="sw" data-hex="#5BA854" title="olivedrab · 浅 #64BB5C / 深 #5BA854">
+                <span class="sw-c" style="background:linear-gradient(135deg,#64BB5C 50%,#5BA854 50%)"></span>
+                <span class="sw-n">olivedrab</span>
+                <span class="sw-h">#64BB5C / #5BA854</span>
+              </button>
+<button type="button" class="sw" data-hex="#86AD53" title="yellowgreen · 浅 #A5D61D / 深 #86AD53">
+                <span class="sw-c" style="background:linear-gradient(135deg,#A5D61D 50%,#86AD53 50%)"></span>
+                <span class="sw-n">yellowgreen</span>
+                <span class="sw-h">#A5D61D / #86AD53</span>
+              </button>
+<button type="button" class="sw" data-hex="#6C8312" title="lightGreen · 浅 #7EAB00 / 深 #6C8312">
+                <span class="sw-c" style="background:linear-gradient(135deg,#7EAB00 50%,#6C8312 50%)"></span>
+                <span class="sw-n">lightGreen</span>
+                <span class="sw-h">#7EAB00 / #6C8312</span>
+              </button>
+<button type="button" class="sw" data-hex="#246E1D" title="normalGreen · 浅 #409E37 / 深 #246E1D">
+                <span class="sw-c" style="background:linear-gradient(135deg,#409E37 50%,#246E1D 50%)"></span>
+                <span class="sw-n">normalGreen</span>
+                <span class="sw-h">#409E37 / #246E1D</span>
+              </button>
+<button type="button" class="sw" data-hex="#CCA541" title="gold · 浅 #F5DC62 / 深 #CCA541">
+                <span class="sw-c" style="background:linear-gradient(135deg,#F5DC62 50%,#CCA541 50%)"></span>
+                <span class="sw-n">gold</span>
+                <span class="sw-h">#F5DC62 / #CCA541</span>
+              </button>
+<button type="button" class="sw" data-hex="#D19254" title="orange · 浅 #E69900 / 深 #D19254">
+                <span class="sw-c" style="background:linear-gradient(135deg,#E69900 50%,#D19254 50%)"></span>
+                <span class="sw-n">orange</span>
+                <span class="sw-h">#E69900 / #D19254</span>
+              </button>
+<button type="button" class="sw" data-hex="#D17554" title="coral · 浅 #ED955F / 深 #D17554">
+                <span class="sw-c" style="background:linear-gradient(135deg,#ED955F 50%,#D17554 50%)"></span>
+                <span class="sw-n">coral</span>
+                <span class="sw-h">#ED955F / #D17554</span>
+              </button>
+<button type="button" class="sw" data-hex="#D1513F" title="orangered · 浅 #E87361 / 深 #D1513F">
+                <span class="sw-c" style="background:linear-gradient(135deg,#E87361 50%,#D1513F 50%)"></span>
+                <span class="sw-n">orangered</span>
+                <span class="sw-h">#E87361 / #D1513F</span>
+              </button>
+<button type="button" class="sw" data-hex="#D4556F" title="palevioletred · 浅 #E67C92 / 深 #D4556F">
+                <span class="sw-c" style="background:linear-gradient(135deg,#E67C92 50%,#D4556F 50%)"></span>
+                <span class="sw-n">palevioletred</span>
+                <span class="sw-h">#E67C92 / #D4556F</span>
+              </button>
+<button type="button" class="sw" data-hex="#8C55C2" title="mediumorchid · 浅 #AC49F5 / 深 #8C55C2">
+                <span class="sw-c" style="background:linear-gradient(135deg,#AC49F5 50%,#8C55C2 50%)"></span>
+                <span class="sw-n">mediumorchid</span>
+                <span class="sw-h">#AC49F5 / #8C55C2</span>
+              </button>
+<button type="button" class="sw" data-hex="#E67C92" title="pink · 浅 #FF7692 / 深 #E67C92">
+                <span class="sw-c" style="background:linear-gradient(135deg,#FF7692 50%,#E67C92 50%)"></span>
+                <span class="sw-n">pink</span>
+                <span class="sw-h">#FF7692 / #E67C92</span>
+              </button>
+<button type="button" class="sw" data-hex="#D6A30D" title="yellow · 浅 #E0D100 / 深 #D6A30D">
+                <span class="sw-c" style="background:linear-gradient(135deg,#E0D100 50%,#D6A30D 50%)"></span>
+                <span class="sw-n">yellow</span>
+                <span class="sw-h">#E0D100 / #D6A30D</span>
+              </button>
+<button type="button" class="sw" data-hex="#5A5A5A" title="transparentMask · 浅 #CCCCCC / 深 #5A5A5A">
+                <span class="sw-c" style="background:linear-gradient(135deg,#CCCCCC 50%,#5A5A5A 50%)"></span>
+                <span class="sw-n">transparentMask</span>
+                <span class="sw-h">#CCCCCC / #5A5A5A</span>
+              </button>
+<button type="button" class="sw" data-hex="#747474" title="otherColor · 浅 #DCDCDC / 深 #747474">
+                <span class="sw-c" style="background:linear-gradient(135deg,#DCDCDC 50%,#747474 50%)"></span>
+                <span class="sw-n">otherColor</span>
+                <span class="sw-h">#DCDCDC / #747474</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- ================= Pixso 原生图标库 (995 SVG + Token) ================= -->
       <section class="grp" id="icons" data-domain="harmony pcmac">
         <div class="ghead"><h3>Pixso 原生图标库（SVG + Token）</h3><span class="cnt">ICONS · 995 PIXSO VECTORS</span></div>
@@ -931,6 +1288,32 @@ html,body{overflow-x:clip}
                 <div class="slot-group__title">顶栏与运行工具栏</div>
                 <div class="slot-grid">
                   
+                    <div class="slot-item" title="顶栏真机/模拟器选择器、Device Box 入口（严禁用带 OH 徽标的 hm-ic-ide-设备）">
+                      <div class="slot-item__name">设备选择器 / Device Box</div>
+                      <div class="slot-item__pair">
+                        <button type="button" class="slot-chip" data-copy-icon="hm-ic-ide-设备运行" title="鸿蒙原生：#hm-ic-ide-设备运行（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-ic-ide-设备运行"/></svg>
+                          <span>HM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-copy-icon="hm-ic-ide-设备运行" title="PC/Mac：#hm-ic-ide-设备运行（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-ic-ide-设备运行"/></svg>
+                          <span>PC</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="slot-item" title="顶栏 Entry / HAP 运行目标选择">
+                      <div class="slot-item__name">运行模块 / Entry</div>
+                      <div class="slot-item__pair">
+                        <button type="button" class="slot-chip" data-copy-icon="hm-工具栏-ic-ide-application" title="鸿蒙原生：#hm-工具栏-ic-ide-application（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-工具栏-ic-ide-application"/></svg>
+                          <span>HM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-copy-icon="nu-nodes-module" title="PC/Mac：#nu-nodes-module（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#nu-nodes-module"/></svg>
+                          <span>PC</span>
+                        </button>
+                      </div>
+                    </div>
                     <div class="slot-item" title="顶部工具栏 Run 按钮、运行配置">
                       <div class="slot-item__name">运行 / 启动</div>
                       <div class="slot-item__pair">
@@ -1541,16 +1924,16 @@ html,body{overflow-x:clip}
         </div>
       </section>
 
-      <!-- ================= Pixso 页面级脚手架 (12 套标准骨架) ================= -->
+      <!-- ================= Pixso 页面级脚手架 (18 套标准骨架) ================= -->
       <section class="grp" id="scaffolds" data-domain="harmony pcmac">
-        <div class="ghead"><h3>页面脚手架（整窗、分屏、设置弹窗、抽屉与命令面板）</h3><span class="cnt">SCAFFOLDS · 12 OFFICIAL LAYOUTS</span></div>
-        <p class="note">12 套标准页面与弹层骨架（<code>scaffolds.json</code>），覆盖工作台、分屏、弹窗、抽屉与命令面板。</p>
+        <div class="ghead"><h3>页面脚手架（整窗、分屏、调优、检视器、市场与弹层）</h3><span class="cnt">SCAFFOLDS · 18 OFFICIAL LAYOUTS</span></div>
+        <p class="note">18 套标准页面与弹层骨架（<code>scaffolds.json</code>），含本次从新增 69 份鸿蒙版 Pixso 资产抽取的 <b>S13–S18</b>（全局搜索、Git Commit/Diff、插件/MCP 市场、Profiler 泳道、ArkUI Inspector、HiLog 与调试 Inline Value）。</p>
         <div class="palette-filter" role="group" aria-label="脚手架场景筛选" style="margin-bottom:16px">
-          <button type="button" class="pill-btn" data-scaffold-filter="all" aria-pressed="true">全部 (12)</button>
-          <button type="button" class="pill-btn" data-scaffold-filter="workbench" aria-pressed="false">整窗工作台 (3)</button>
-          <button type="button" class="pill-btn" data-scaffold-filter="split" aria-pressed="false">分屏场景 (3)</button>
+          <button type="button" class="pill-btn" data-scaffold-filter="all" aria-pressed="true">全部 (18)</button>
+          <button type="button" class="pill-btn" data-scaffold-filter="workbench" aria-pressed="false">整窗工作台 (5)</button>
+          <button type="button" class="pill-btn" data-scaffold-filter="split" aria-pressed="false">分屏场景 (6)</button>
           <button type="button" class="pill-btn" data-scaffold-filter="dialog" aria-pressed="false">设置与弹窗 (3)</button>
-          <button type="button" class="pill-btn" data-scaffold-filter="drawer" aria-pressed="false">抽屉与面板 (3)</button>
+          <button type="button" class="pill-btn" data-scaffold-filter="drawer" aria-pressed="false">抽屉与面板 (4)</button>
         </div>
         
         <article class="card spec-card" id="scaffold-ide-workbench" data-scaffold-group="workbench" data-demo>
@@ -2652,6 +3035,576 @@ html,body{overflow-x:clip}
             </details>
           </div>
         </article>
+
+        <article class="card spec-card" id="scaffold-find-in-files" data-scaffold-group="workbench" data-demo>
+          <div class="spec-top">
+            <div>
+              <div class="badge-row">
+                <span class="sys-badge">S13 · SCAFFOLD</span>
+                <code>find-in-files</code>
+              </div>
+              <h4>全局搜索与编辑器搜索替换条 (Find in Files & Editor Find)<small>源自 【交付】搜索.pix (20250403 编辑器内搜索更新 & Find in Files)</small></h4>
+              <p style="margin-top:4px">代码库跨文件全文检索、正则替换、编辑器内实时查找高亮（StarCode 搜索高亮色）</p>
+            </div>
+            <div class="spec-controls" role="group" aria-label="全局搜索与编辑器搜索替换条 (Find in Files & Editor Find) 预览切换">
+              <button type="button" class="pill-btn" data-set-system="harmony">鸿蒙 2.0</button>
+              <button type="button" class="pill-btn" data-set-system="pc-mac">PC/Mac</button>
+              <span class="pill-sep"></span>
+              <button type="button" class="pill-btn" data-set-theme="dark">深色</button>
+              <button type="button" class="pill-btn" data-set-theme="light">浅色</button>
+              <button type="button" class="pill-btn" data-set-theme="light-contrast">高对比</button>
+              <span class="pill-sep"></span>
+              <button type="button" class="pill-btn" data-copy-target="scaffold-code-find-in-files">复制 HTML 脚手架</button>
+            </div>
+          </div>
+          <div data-live="" class="stage comp-stage" data-system="harmony" data-theme="dark" style="padding:16px;flex-direction:column;align-items:stretch">
+            <section class="de-window" style="min-height:280px">
+  <div style="padding:10px 12px;border-bottom:1px solid var(--line);background:var(--surface-toolbar)">
+    <div class="de-find-bar">
+      <div class="de-find-bar__input-wrap">
+        <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-工具栏-ic-ide-search"/></svg>
+        <input class="de-find-bar__input" type="text" value="TaskPool" aria-label="查找关键词">
+        <button type="button" class="de-find-bar__flag" aria-pressed="true" title="区分大小写">Aa</button>
+        <button type="button" class="de-find-bar__flag" aria-pressed="false" title="全词匹配">W</button>
+        <button type="button" class="de-find-bar__flag" aria-pressed="false" title="正则表达式">.*</button>
+      </div>
+      <span class="de-find-bar__count">2 / 14</span>
+      <button type="button" class="de-button de-button--secondary de-button--s">全部替换</button>
+    </div>
+  </div>
+  <div class="de-split-pane">
+    <div class="de-split-pane__col" style="flex:0.85;padding:8px">
+      <div class="de-tree">
+        <div class="de-tree__row" data-selected="true"><span class="de-tree__badge">A</span><span class="de-tree__name">EntryAbility.ets</span><span class="de-tag">4</span></div>
+        <div class="de-tree__row"><span class="de-tree__badge">A</span><span class="de-tree__name">RdbHelper.ets</span><span class="de-tag">6</span></div>
+        <div class="de-tree__row"><span class="de-tree__badge">A</span><span class="de-tree__name">ImageDecoder.ets</span><span class="de-tag">4</span></div>
+      </div>
+    </div>
+    <div class="de-splitter" role="separator" aria-orientation="vertical" aria-label="调整搜索结果分栏"></div>
+    <div class="de-split-pane__col" style="padding:8px 0;background:var(--starcode-bg-edit)">
+      <div class="de-code-diff-row"><span class="de-code-diff-row__num">12</span><span class="de-code-diff-row__code"><span class="sc-kw">import</span> taskpool <span class="sc-kw">from</span> <span class="sc-str">&apos;@ohos.taskpool&apos;</span>;</span></div>
+      <div class="de-code-diff-row" style="background:var(--starcode-bg-line-focus)"><span class="de-code-diff-row__num">13</span><span class="de-code-diff-row__code"><span class="sc-kw">const</span> task = <span class="sc-kw">new</span> <span class="de-match de-match--active">TaskPool</span>.<span class="sc-fn">Task</span>(initRdb);</span></div>
+      <div class="de-code-diff-row"><span class="de-code-diff-row__num">14</span><span class="de-code-diff-row__code"><span class="sc-kw">await</span> <span class="de-match">TaskPool</span>.<span class="sc-fn">execute</span>(task);</span></div>
+    </div>
+  </div>
+</section>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--pg-fg2)">
+            <span><b>骨架结构：</b><code>.de-window > .de-find-bar + .de-split-pane(.de-tree[Matches] + .de-code-editor[.de-match/.de-match--active])</code></span>
+            <details style="width:100%">
+              <summary style="cursor:pointer;color:var(--ui-link);font-size:12px">展开查看 / 复制脚手架源码</summary>
+              <div class="codebox" style="margin-top:8px"><pre id="scaffold-code-find-in-files" style="margin:0;white-space:pre-wrap;word-break:break-word">&lt;section class="de-window" style="min-height:280px"&gt;
+  &lt;div style="padding:10px 12px;border-bottom:1px solid var(--line);background:var(--surface-toolbar)"&gt;
+    &lt;div class="de-find-bar"&gt;
+      &lt;div class="de-find-bar__input-wrap"&gt;
+        &lt;svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"&gt;&lt;use href="./design-system/icons/sprite.svg#hm-工具栏-ic-ide-search"/&gt;&lt;/svg&gt;
+        &lt;input class="de-find-bar__input" type="text" value="TaskPool" aria-label="查找关键词"&gt;
+        &lt;button type="button" class="de-find-bar__flag" aria-pressed="true" title="区分大小写"&gt;Aa&lt;/button&gt;
+        &lt;button type="button" class="de-find-bar__flag" aria-pressed="false" title="全词匹配"&gt;W&lt;/button&gt;
+        &lt;button type="button" class="de-find-bar__flag" aria-pressed="false" title="正则表达式"&gt;.*&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;span class="de-find-bar__count"&gt;2 / 14&lt;/span&gt;
+      &lt;button type="button" class="de-button de-button--secondary de-button--s"&gt;全部替换&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="de-split-pane"&gt;
+    &lt;div class="de-split-pane__col" style="flex:0.85;padding:8px"&gt;
+      &lt;div class="de-tree"&gt;
+        &lt;div class="de-tree__row" data-selected="true"&gt;&lt;span class="de-tree__badge"&gt;A&lt;/span&gt;&lt;span class="de-tree__name"&gt;EntryAbility.ets&lt;/span&gt;&lt;span class="de-tag"&gt;4&lt;/span&gt;&lt;/div&gt;
+        &lt;div class="de-tree__row"&gt;&lt;span class="de-tree__badge"&gt;A&lt;/span&gt;&lt;span class="de-tree__name"&gt;RdbHelper.ets&lt;/span&gt;&lt;span class="de-tag"&gt;6&lt;/span&gt;&lt;/div&gt;
+        &lt;div class="de-tree__row"&gt;&lt;span class="de-tree__badge"&gt;A&lt;/span&gt;&lt;span class="de-tree__name"&gt;ImageDecoder.ets&lt;/span&gt;&lt;span class="de-tag"&gt;4&lt;/span&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="de-splitter" role="separator" aria-orientation="vertical" aria-label="调整搜索结果分栏"&gt;&lt;/div&gt;
+    &lt;div class="de-split-pane__col" style="padding:8px 0;background:var(--starcode-bg-edit)"&gt;
+      &lt;div class="de-code-diff-row"&gt;&lt;span class="de-code-diff-row__num"&gt;12&lt;/span&gt;&lt;span class="de-code-diff-row__code"&gt;&lt;span class="sc-kw"&gt;import&lt;/span&gt; taskpool &lt;span class="sc-kw"&gt;from&lt;/span&gt; &lt;span class="sc-str"&gt;&amp;apos;@ohos.taskpool&amp;apos;&lt;/span&gt;;&lt;/span&gt;&lt;/div&gt;
+      &lt;div class="de-code-diff-row" style="background:var(--starcode-bg-line-focus)"&gt;&lt;span class="de-code-diff-row__num"&gt;13&lt;/span&gt;&lt;span class="de-code-diff-row__code"&gt;&lt;span class="sc-kw"&gt;const&lt;/span&gt; task = &lt;span class="sc-kw"&gt;new&lt;/span&gt; &lt;span class="de-match de-match--active"&gt;TaskPool&lt;/span&gt;.&lt;span class="sc-fn"&gt;Task&lt;/span&gt;(initRdb);&lt;/span&gt;&lt;/div&gt;
+      &lt;div class="de-code-diff-row"&gt;&lt;span class="de-code-diff-row__num"&gt;14&lt;/span&gt;&lt;span class="de-code-diff-row__code"&gt;&lt;span class="sc-kw"&gt;await&lt;/span&gt; &lt;span class="de-match"&gt;TaskPool&lt;/span&gt;.&lt;span class="sc-fn"&gt;execute&lt;/span&gt;(task);&lt;/span&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</pre></div>
+            </details>
+          </div>
+        </article>
+
+        <article class="card spec-card" id="scaffold-git-commit-diff" data-scaffold-group="split" data-demo>
+          <div class="spec-top">
+            <div>
+              <div class="badge-row">
+                <span class="sys-badge">S14 · SCAFFOLD</span>
+                <code>git-commit-diff</code>
+              </div>
+              <h4>Git Commit 面板与 AI Diff 变更审阅 (Git Commit & Diff)<small>源自 【交付】Git.pix (Commit 高保真 2025/09/26 & Diff)</small></h4>
+              <p style="margin-top:4px">版本控制待提交文件勾选、AI 生成 Commit Message、修正提交（Amend）与行级只读 Diff 对比</p>
+            </div>
+            <div class="spec-controls" role="group" aria-label="Git Commit 面板与 AI Diff 变更审阅 (Git Commit & Diff) 预览切换">
+              <button type="button" class="pill-btn" data-set-system="harmony">鸿蒙 2.0</button>
+              <button type="button" class="pill-btn" data-set-system="pc-mac">PC/Mac</button>
+              <span class="pill-sep"></span>
+              <button type="button" class="pill-btn" data-set-theme="dark">深色</button>
+              <button type="button" class="pill-btn" data-set-theme="light">浅色</button>
+              <button type="button" class="pill-btn" data-set-theme="light-contrast">高对比</button>
+              <span class="pill-sep"></span>
+              <button type="button" class="pill-btn" data-copy-target="scaffold-code-git-commit-diff">复制 HTML 脚手架</button>
+            </div>
+          </div>
+          <div data-live="" class="stage comp-stage" data-system="harmony" data-theme="dark" style="padding:16px;flex-direction:column;align-items:stretch">
+            <section class="de-window" style="min-height:290px">
+  <div class="de-split-pane">
+    <div class="de-split-pane__col" style="flex:0.85;padding:10px;display:flex;flex-direction:column;gap:8px">
+      <div class="de-row" style="justify-content:space-between">
+        <strong style="font-size:13px;display:inline-flex;align-items:center;gap:6px"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-工具栏-ic-ide-git"/></svg>Changes (3)</strong>
+        <span class="de-tag">main</span>
+      </div>
+      <div class="de-tree">
+        <div class="de-tree__row" data-selected="true"><span class="de-tree__badge">A</span><span class="de-tree__name">EntryAbility.ets</span><span style="font-size:11px;color:var(--color-success)">M</span></div>
+        <div class="de-tree__row"><span class="de-tree__badge">A</span><span class="de-tree__name">RdbHelper.ets</span><span style="font-size:11px;color:var(--color-info)">A</span></div>
+      </div>
+      <div class="de-grow"></div>
+      <input class="de-input" type="text" value="perf(startup): offload RDB table creation to TaskPool" aria-label="Commit 描述">
+      <div class="de-row" style="justify-content:space-between">
+        <button type="button" class="de-button de-button--secondary de-button--s"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-ic-ide-ai填充"/></svg>AI 填充</button>
+        <div class="de-row" style="gap:6px">
+          <button type="button" class="de-button de-button--secondary de-button--s">提交</button>
+          <button type="button" class="de-button de-button--primary de-button--s">提交并推送</button>
+        </div>
+      </div>
+    </div>
+    <div class="de-splitter" role="separator" aria-orientation="vertical" aria-label="调整 Git Diff 分屏"></div>
+    <div class="de-split-pane__col" style="background:var(--starcode-bg-edit)">
+      <div class="de-diff-head"><span>EntryAbility.ets · 2 difference(s)</span><span class="de-tag">只读对比</span></div>
+      <div style="padding:6px 0">
+        <div class="de-code-diff-row"><span class="de-code-diff-row__num">12</span><span class="de-code-diff-row__code"><span class="sc-kw">async</span> <span class="sc-fn">onCreate</span>(want: Want) {</span></div>
+        <div class="de-code-diff-row de-code-diff-row--del"><span class="de-code-diff-row__num">13</span><span class="de-code-diff-row__code">  RdbHelper.<span class="sc-fn">createTableSync</span>(); <span class="sc-cm">// 142ms</span></span></div>
+        <div class="de-code-diff-row de-code-diff-row--add"><span class="de-code-diff-row__num">13</span><span class="de-code-diff-row__code">  <span class="sc-kw">await</span> taskpool.<span class="sc-fn">execute</span>(initRdb);</span></div>
+        <div class="de-code-diff-row"><span class="de-code-diff-row__num">14</span><span class="de-code-diff-row__code">}</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--pg-fg2)">
+            <span><b>骨架结构：</b><code>.de-window > .de-split-pane(.de-split-pane__col[Changes Tree + Commit Box] + .de-split-pane__col[StarCode Diff Viewer])</code></span>
+            <details style="width:100%">
+              <summary style="cursor:pointer;color:var(--ui-link);font-size:12px">展开查看 / 复制脚手架源码</summary>
+              <div class="codebox" style="margin-top:8px"><pre id="scaffold-code-git-commit-diff" style="margin:0;white-space:pre-wrap;word-break:break-word">&lt;section class="de-window" style="min-height:290px"&gt;
+  &lt;div class="de-split-pane"&gt;
+    &lt;div class="de-split-pane__col" style="flex:0.85;padding:10px;display:flex;flex-direction:column;gap:8px"&gt;
+      &lt;div class="de-row" style="justify-content:space-between"&gt;
+        &lt;strong style="font-size:13px;display:inline-flex;align-items:center;gap:6px"&gt;&lt;svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"&gt;&lt;use href="./design-system/icons/sprite.svg#hm-工具栏-ic-ide-git"/&gt;&lt;/svg&gt;Changes (3)&lt;/strong&gt;
+        &lt;span class="de-tag"&gt;main&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class="de-tree"&gt;
+        &lt;div class="de-tree__row" data-selected="true"&gt;&lt;span class="de-tree__badge"&gt;A&lt;/span&gt;&lt;span class="de-tree__name"&gt;EntryAbility.ets&lt;/span&gt;&lt;span style="font-size:11px;color:var(--color-success)"&gt;M&lt;/span&gt;&lt;/div&gt;
+        &lt;div class="de-tree__row"&gt;&lt;span class="de-tree__badge"&gt;A&lt;/span&gt;&lt;span class="de-tree__name"&gt;RdbHelper.ets&lt;/span&gt;&lt;span style="font-size:11px;color:var(--color-info)"&gt;A&lt;/span&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class="de-grow"&gt;&lt;/div&gt;
+      &lt;input class="de-input" type="text" value="perf(startup): offload RDB table creation to TaskPool" aria-label="Commit 描述"&gt;
+      &lt;div class="de-row" style="justify-content:space-between"&gt;
+        &lt;button type="button" class="de-button de-button--secondary de-button--s"&gt;&lt;svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"&gt;&lt;use href="./design-system/icons/sprite.svg#hm-ic-ide-ai填充"/&gt;&lt;/svg&gt;AI 填充&lt;/button&gt;
+        &lt;div class="de-row" style="gap:6px"&gt;
+          &lt;button type="button" class="de-button de-button--secondary de-button--s"&gt;提交&lt;/button&gt;
+          &lt;button type="button" class="de-button de-button--primary de-button--s"&gt;提交并推送&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="de-splitter" role="separator" aria-orientation="vertical" aria-label="调整 Git Diff 分屏"&gt;&lt;/div&gt;
+    &lt;div class="de-split-pane__col" style="background:var(--starcode-bg-edit)"&gt;
+      &lt;div class="de-diff-head"&gt;&lt;span&gt;EntryAbility.ets · 2 difference(s)&lt;/span&gt;&lt;span class="de-tag"&gt;只读对比&lt;/span&gt;&lt;/div&gt;
+      &lt;div style="padding:6px 0"&gt;
+        &lt;div class="de-code-diff-row"&gt;&lt;span class="de-code-diff-row__num"&gt;12&lt;/span&gt;&lt;span class="de-code-diff-row__code"&gt;&lt;span class="sc-kw"&gt;async&lt;/span&gt; &lt;span class="sc-fn"&gt;onCreate&lt;/span&gt;(want: Want) {&lt;/span&gt;&lt;/div&gt;
+        &lt;div class="de-code-diff-row de-code-diff-row--del"&gt;&lt;span class="de-code-diff-row__num"&gt;13&lt;/span&gt;&lt;span class="de-code-diff-row__code"&gt;  RdbHelper.&lt;span class="sc-fn"&gt;createTableSync&lt;/span&gt;(); &lt;span class="sc-cm"&gt;// 142ms&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;
+        &lt;div class="de-code-diff-row de-code-diff-row--add"&gt;&lt;span class="de-code-diff-row__num"&gt;13&lt;/span&gt;&lt;span class="de-code-diff-row__code"&gt;  &lt;span class="sc-kw"&gt;await&lt;/span&gt; taskpool.&lt;span class="sc-fn"&gt;execute&lt;/span&gt;(initRdb);&lt;/span&gt;&lt;/div&gt;
+        &lt;div class="de-code-diff-row"&gt;&lt;span class="de-code-diff-row__num"&gt;14&lt;/span&gt;&lt;span class="de-code-diff-row__code"&gt;}&lt;/span&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</pre></div>
+            </details>
+          </div>
+        </article>
+
+        <article class="card spec-card" id="scaffold-plugin-mcp-market" data-scaffold-group="drawer" data-demo>
+          <div class="spec-top">
+            <div>
+              <div class="badge-row">
+                <span class="sys-badge">S15 · SCAFFOLD</span>
+                <code>plugin-mcp-market</code>
+              </div>
+              <h4>插件 / MCP / Skill 市场与开关列表 (Marketplace & Skills)<small>源自 【交付】插件_MCP市场.pix & MCP集成&模型自定义.pix</small></h4>
+              <p style="margin-top:4px">IDE 插件市场、MCP Server 接入认证、全局/工程 Skill 启用开关与本地知识库管理</p>
+            </div>
+            <div class="spec-controls" role="group" aria-label="插件 / MCP / Skill 市场与开关列表 (Marketplace & Skills) 预览切换">
+              <button type="button" class="pill-btn" data-set-system="harmony">鸿蒙 2.0</button>
+              <button type="button" class="pill-btn" data-set-system="pc-mac">PC/Mac</button>
+              <span class="pill-sep"></span>
+              <button type="button" class="pill-btn" data-set-theme="dark">深色</button>
+              <button type="button" class="pill-btn" data-set-theme="light">浅色</button>
+              <button type="button" class="pill-btn" data-set-theme="light-contrast">高对比</button>
+              <span class="pill-sep"></span>
+              <button type="button" class="pill-btn" data-copy-target="scaffold-code-plugin-mcp-market">复制 HTML 脚手架</button>
+            </div>
+          </div>
+          <div data-live="" class="stage comp-stage" data-system="harmony" data-theme="dark" style="padding:16px;flex-direction:column;align-items:stretch">
+            <section class="de-window" style="padding:12px;display:flex;flex-direction:column;gap:10px">
+  <div class="de-row" style="justify-content:space-between;flex-wrap:wrap;gap:8px">
+    <div class="de-segmented" role="tablist" aria-label="扩展分类">
+      <button type="button" class="de-segmented__item" aria-selected="true">MCP 市场</button>
+      <button type="button" class="de-segmented__item" aria-selected="false">全局 Skill</button>
+      <button type="button" class="de-segmented__item" aria-selected="false">工程 Skill</button>
+    </div>
+    <input class="de-search" type="search" placeholder="搜索 MCP / Skill 名称..." aria-label="搜索扩展" style="max-width:220px">
+  </div>
+  <div class="de-market-card">
+    <span class="de-market-card__icon"><svg class="de-svg-icon" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-ic-ide-skill"/></svg></span>
+    <div class="de-market-card__body">
+      <div class="de-market-card__head"><span class="de-market-card__title">HarmonyOS ArkUI Design System</span><span class="de-tag">全局 Skill</span></div>
+      <div class="de-market-card__desc">组合 HDesign 2.0 双系统 Token 与组件规范，快速生成高保真鸿蒙页面。</div>
+      <div class="de-market-card__meta"><span>SKILL.md · 已校验</span><span>v2.0.0</span></div>
+    </div>
+    <div class="de-market-card__actions">
+      <button type="button" class="de-button de-button--primary de-button--s">已启用</button>
+    </div>
+  </div>
+  <div class="de-market-card" data-disabled="true">
+    <span class="de-market-card__icon"><svg class="de-svg-icon" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-工具栏-ic-ide-插件"/></svg></span>
+    <div class="de-market-card__body">
+      <div class="de-market-card__head"><span class="de-market-card__title">Pixso Vector Bridge MCP</span><span class="de-tag">需认证</span></div>
+      <div class="de-market-card__desc">远程读取团队 Pixso 画板与变量；关闭态图标与标题置灰不参与模型调用。</div>
+      <div class="de-market-card__meta"><span>Streamable HTTP</span><span>已关闭</span></div>
+    </div>
+    <div class="de-market-card__actions">
+      <button type="button" class="de-button de-button--secondary de-button--s">配置认证</button>
+    </div>
+  </div>
+</section>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--pg-fg2)">
+            <span><b>骨架结构：</b><code>.de-window > .de-toolbar(Search + Segmented) + .de-market-card list</code></span>
+            <details style="width:100%">
+              <summary style="cursor:pointer;color:var(--ui-link);font-size:12px">展开查看 / 复制脚手架源码</summary>
+              <div class="codebox" style="margin-top:8px"><pre id="scaffold-code-plugin-mcp-market" style="margin:0;white-space:pre-wrap;word-break:break-word">&lt;section class="de-window" style="padding:12px;display:flex;flex-direction:column;gap:10px"&gt;
+  &lt;div class="de-row" style="justify-content:space-between;flex-wrap:wrap;gap:8px"&gt;
+    &lt;div class="de-segmented" role="tablist" aria-label="扩展分类"&gt;
+      &lt;button type="button" class="de-segmented__item" aria-selected="true"&gt;MCP 市场&lt;/button&gt;
+      &lt;button type="button" class="de-segmented__item" aria-selected="false"&gt;全局 Skill&lt;/button&gt;
+      &lt;button type="button" class="de-segmented__item" aria-selected="false"&gt;工程 Skill&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;input class="de-search" type="search" placeholder="搜索 MCP / Skill 名称..." aria-label="搜索扩展" style="max-width:220px"&gt;
+  &lt;/div&gt;
+  &lt;div class="de-market-card"&gt;
+    &lt;span class="de-market-card__icon"&gt;&lt;svg class="de-svg-icon" aria-hidden="true"&gt;&lt;use href="./design-system/icons/sprite.svg#hm-ic-ide-skill"/&gt;&lt;/svg&gt;&lt;/span&gt;
+    &lt;div class="de-market-card__body"&gt;
+      &lt;div class="de-market-card__head"&gt;&lt;span class="de-market-card__title"&gt;HarmonyOS ArkUI Design System&lt;/span&gt;&lt;span class="de-tag"&gt;全局 Skill&lt;/span&gt;&lt;/div&gt;
+      &lt;div class="de-market-card__desc"&gt;组合 HDesign 2.0 双系统 Token 与组件规范，快速生成高保真鸿蒙页面。&lt;/div&gt;
+      &lt;div class="de-market-card__meta"&gt;&lt;span&gt;SKILL.md · 已校验&lt;/span&gt;&lt;span&gt;v2.0.0&lt;/span&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="de-market-card__actions"&gt;
+      &lt;button type="button" class="de-button de-button--primary de-button--s"&gt;已启用&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="de-market-card" data-disabled="true"&gt;
+    &lt;span class="de-market-card__icon"&gt;&lt;svg class="de-svg-icon" aria-hidden="true"&gt;&lt;use href="./design-system/icons/sprite.svg#hm-工具栏-ic-ide-插件"/&gt;&lt;/svg&gt;&lt;/span&gt;
+    &lt;div class="de-market-card__body"&gt;
+      &lt;div class="de-market-card__head"&gt;&lt;span class="de-market-card__title"&gt;Pixso Vector Bridge MCP&lt;/span&gt;&lt;span class="de-tag"&gt;需认证&lt;/span&gt;&lt;/div&gt;
+      &lt;div class="de-market-card__desc"&gt;远程读取团队 Pixso 画板与变量；关闭态图标与标题置灰不参与模型调用。&lt;/div&gt;
+      &lt;div class="de-market-card__meta"&gt;&lt;span&gt;Streamable HTTP&lt;/span&gt;&lt;span&gt;已关闭&lt;/span&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="de-market-card__actions"&gt;
+      &lt;button type="button" class="de-button de-button--secondary de-button--s"&gt;配置认证&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</pre></div>
+            </details>
+          </div>
+        </article>
+
+        <article class="card spec-card" id="scaffold-profiler-lanes" data-scaffold-group="workbench" data-demo>
+          <div class="spec-top">
+            <div>
+              <div class="badge-row">
+                <span class="sys-badge">S16 · SCAFFOLD</span>
+                <code>profiler-lanes</code>
+              </div>
+              <h4>Profiler 性能调优多泳道工作台 (Profiler Lanes & Heatmap)<small>源自 【色彩】甬道取色.pix & 【交付】调优-最新.pix</small></h4>
+              <p style="margin-top:4px">CPU / Frame / ArkUI 渲染 / 内存分配时间轴泳道分析与负载热力可视化</p>
+            </div>
+            <div class="spec-controls" role="group" aria-label="Profiler 性能调优多泳道工作台 (Profiler Lanes & Heatmap) 预览切换">
+              <button type="button" class="pill-btn" data-set-system="harmony">鸿蒙 2.0</button>
+              <button type="button" class="pill-btn" data-set-system="pc-mac">PC/Mac</button>
+              <span class="pill-sep"></span>
+              <button type="button" class="pill-btn" data-set-theme="dark">深色</button>
+              <button type="button" class="pill-btn" data-set-theme="light">浅色</button>
+              <button type="button" class="pill-btn" data-set-theme="light-contrast">高对比</button>
+              <span class="pill-sep"></span>
+              <button type="button" class="pill-btn" data-copy-target="scaffold-code-profiler-lanes">复制 HTML 脚手架</button>
+            </div>
+          </div>
+          <div data-live="" class="stage comp-stage" data-system="harmony" data-theme="dark" style="padding:16px;flex-direction:column;align-items:stretch">
+            <section class="de-window">
+  <div class="de-toolbar" style="justify-content:space-between;padding:0 12px">
+    <div class="de-row" style="gap:8px">
+      <strong style="font-size:13px">Profiler · Frame &amp; Time</strong>
+      <span class="de-tag">Mate 70 Pro · 120Hz</span>
+    </div>
+    <div class="de-row" style="gap:6px">
+      <span class="de-tag">00:04.210</span>
+      <button type="button" class="de-button de-button--secondary de-button--s"><svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-工具栏-ic-ide-play"/></svg>开始录制</button>
+    </div>
+  </div>
+  <div>
+    <div class="de-lane-row">
+      <span class="de-lane-row__label">ArkUI Main</span>
+      <div class="de-lane-row__track">
+        <span class="de-lane-slice" style="width:26%;background:var(--lane-royalblue)">Build 2.1ms</span>
+        <span class="de-lane-slice" style="width:18%;background:var(--lane-turquoise)">Layout 1.4ms</span>
+        <span class="de-lane-slice" style="width:34%;background:var(--heat-escape)">RdbSync 14.8ms (掉帧)</span>
+      </div>
+    </div>
+    <div class="de-lane-row">
+      <span class="de-lane-row__label">RenderService</span>
+      <div class="de-lane-row__track">
+        <span class="de-lane-slice" style="width:22%;background:var(--lane-slateblue)">Flush 1.8ms</span>
+        <span class="de-lane-slice" style="width:28%;background:var(--lane-olivedrab)">GPU Draw 2.3ms</span>
+        <span class="de-lane-slice" style="width:16%;background:var(--heat-cool)">VSync OK</span>
+      </div>
+    </div>
+    <div class="de-lane-row" style="border-bottom:0">
+      <span class="de-lane-row__label">TaskPool Worker</span>
+      <div class="de-lane-row__track">
+        <span class="de-lane-slice" style="width:30%;background:var(--lane-mediumorchid)">DecodeWebP 3.2ms</span>
+        <span class="de-lane-slice" style="width:24%;background:var(--heat-overheated)">JSON Parse 5.4ms</span>
+      </div>
+    </div>
+  </div>
+</section>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--pg-fg2)">
+            <span><b>骨架结构：</b><code>.de-window > .de-toolbar(Record/Device) + .de-lane-row list(using --lane-* & --heat-* tokens)</code></span>
+            <details style="width:100%">
+              <summary style="cursor:pointer;color:var(--ui-link);font-size:12px">展开查看 / 复制脚手架源码</summary>
+              <div class="codebox" style="margin-top:8px"><pre id="scaffold-code-profiler-lanes" style="margin:0;white-space:pre-wrap;word-break:break-word">&lt;section class="de-window"&gt;
+  &lt;div class="de-toolbar" style="justify-content:space-between;padding:0 12px"&gt;
+    &lt;div class="de-row" style="gap:8px"&gt;
+      &lt;strong style="font-size:13px"&gt;Profiler · Frame &amp;amp; Time&lt;/strong&gt;
+      &lt;span class="de-tag"&gt;Mate 70 Pro · 120Hz&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class="de-row" style="gap:6px"&gt;
+      &lt;span class="de-tag"&gt;00:04.210&lt;/span&gt;
+      &lt;button type="button" class="de-button de-button--secondary de-button--s"&gt;&lt;svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"&gt;&lt;use href="./design-system/icons/sprite.svg#hm-工具栏-ic-ide-play"/&gt;&lt;/svg&gt;开始录制&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div&gt;
+    &lt;div class="de-lane-row"&gt;
+      &lt;span class="de-lane-row__label"&gt;ArkUI Main&lt;/span&gt;
+      &lt;div class="de-lane-row__track"&gt;
+        &lt;span class="de-lane-slice" style="width:26%;background:var(--lane-royalblue)"&gt;Build 2.1ms&lt;/span&gt;
+        &lt;span class="de-lane-slice" style="width:18%;background:var(--lane-turquoise)"&gt;Layout 1.4ms&lt;/span&gt;
+        &lt;span class="de-lane-slice" style="width:34%;background:var(--heat-escape)"&gt;RdbSync 14.8ms (掉帧)&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="de-lane-row"&gt;
+      &lt;span class="de-lane-row__label"&gt;RenderService&lt;/span&gt;
+      &lt;div class="de-lane-row__track"&gt;
+        &lt;span class="de-lane-slice" style="width:22%;background:var(--lane-slateblue)"&gt;Flush 1.8ms&lt;/span&gt;
+        &lt;span class="de-lane-slice" style="width:28%;background:var(--lane-olivedrab)"&gt;GPU Draw 2.3ms&lt;/span&gt;
+        &lt;span class="de-lane-slice" style="width:16%;background:var(--heat-cool)"&gt;VSync OK&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="de-lane-row" style="border-bottom:0"&gt;
+      &lt;span class="de-lane-row__label"&gt;TaskPool Worker&lt;/span&gt;
+      &lt;div class="de-lane-row__track"&gt;
+        &lt;span class="de-lane-slice" style="width:30%;background:var(--lane-mediumorchid)"&gt;DecodeWebP 3.2ms&lt;/span&gt;
+        &lt;span class="de-lane-slice" style="width:24%;background:var(--heat-overheated)"&gt;JSON Parse 5.4ms&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</pre></div>
+            </details>
+          </div>
+        </article>
+
+        <article class="card spec-card" id="scaffold-arkui-inspector" data-scaffold-group="split" data-demo>
+          <div class="spec-top">
+            <div>
+              <div class="badge-row">
+                <span class="sys-badge">S17 · SCAFFOLD</span>
+                <code>arkui-inspector</code>
+              </div>
+              <h4>ArkUI Inspector 三栏布局检视器 (Tree + 2D/3D + Attributes)<small>源自 【交付】inspector.pix (1-Inspector 整体功能 & 适配规则)</small></h4>
+              <p style="margin-top:4px">真机/预览器组件树检查、2D/3D 视图层间距检视、点击映射源码行框选与属性面板</p>
+            </div>
+            <div class="spec-controls" role="group" aria-label="ArkUI Inspector 三栏布局检视器 (Tree + 2D/3D + Attributes) 预览切换">
+              <button type="button" class="pill-btn" data-set-system="harmony">鸿蒙 2.0</button>
+              <button type="button" class="pill-btn" data-set-system="pc-mac">PC/Mac</button>
+              <span class="pill-sep"></span>
+              <button type="button" class="pill-btn" data-set-theme="dark">深色</button>
+              <button type="button" class="pill-btn" data-set-theme="light">浅色</button>
+              <button type="button" class="pill-btn" data-set-theme="light-contrast">高对比</button>
+              <span class="pill-sep"></span>
+              <button type="button" class="pill-btn" data-copy-target="scaffold-code-arkui-inspector">复制 HTML 脚手架</button>
+            </div>
+          </div>
+          <div data-live="" class="stage comp-stage" data-system="harmony" data-theme="dark" style="padding:16px;flex-direction:column;align-items:stretch">
+            <section class="de-window">
+  <div class="de-toolbar" style="justify-content:space-between;padding:0 12px">
+    <div class="de-row" style="gap:6px">
+      <strong style="font-size:13px">ArkUI Inspector</strong>
+      <span class="de-tag">MyPhone · com.demo.app</span>
+    </div>
+    <div class="de-segmented" role="tablist" aria-label="视图模式">
+      <button type="button" class="de-segmented__item" aria-selected="true">2D 视图</button>
+      <button type="button" class="de-segmented__item" aria-selected="false">3D 层级</button>
+    </div>
+  </div>
+  <div class="de-split-pane">
+    <div class="de-split-pane__col" style="flex:0.9;padding:8px">
+      <div style="font-size:11.5px;color:var(--text-tertiary);padding:2px 6px 6px">Component Tree</div>
+      <div class="de-tree">
+        <div class="de-tree__row"><span class="de-tree__name">Column (root)</span></div>
+        <div class="de-tree__row" data-selected="true" style="padding-left:18px"><span class="de-tree__name">Text(&apos;Hello World&apos;)</span><span class="de-tag">index.ets:17</span></div>
+        <div class="de-tree__row" style="padding-left:18px;opacity:0.5"><span class="de-tree__name">Badge (hidden)</span></div>
+      </div>
+    </div>
+    <div class="de-splitter" role="separator" aria-orientation="vertical" aria-label="分隔组件树与画布"></div>
+    <div class="de-split-pane__col" style="flex:0.85;padding:12px;display:flex;align-items:center;justify-content:center;background:var(--surface-canvas)">
+      <div style="width:140px;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--surface-window);display:flex;flex-direction:column;gap:8px">
+        <div style="padding:6px 8px;border-radius:4px;border:1px solid var(--color-info);background:var(--surface-selected);font-size:12px;font-weight:600">Hello World</div>
+        <div style="font-size:11px;color:var(--text-tertiary)">280.5vp × 58.46vp</div>
+      </div>
+    </div>
+    <div class="de-splitter" role="separator" aria-orientation="vertical" aria-label="分隔画布与属性"></div>
+    <div class="de-split-pane__col" style="flex:0.9;padding:8px 10px;display:flex;flex-direction:column;gap:6px;font-size:12px">
+      <div style="font-size:11.5px;color:var(--text-tertiary)">Attributes</div>
+      <div class="de-row" style="justify-content:space-between"><span style="color:var(--text-secondary)">Layout Width</span><code>280.5vp</code></div>
+      <div class="de-row" style="justify-content:space-between"><span style="color:var(--text-secondary)">Layout Height</span><code>58.46vp</code></div>
+      <div class="de-row" style="justify-content:space-between"><span style="color:var(--text-secondary)">Source</span><code>index.ets:17:17</code></div>
+    </div>
+  </div>
+</section>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--pg-fg2)">
+            <span><b>骨架结构：</b><code>.de-window > .de-toolbar(Device/Process/2D-3D) + 3-col split(Component Tree + Preview Canvas + Attributes)</code></span>
+            <details style="width:100%">
+              <summary style="cursor:pointer;color:var(--ui-link);font-size:12px">展开查看 / 复制脚手架源码</summary>
+              <div class="codebox" style="margin-top:8px"><pre id="scaffold-code-arkui-inspector" style="margin:0;white-space:pre-wrap;word-break:break-word">&lt;section class="de-window"&gt;
+  &lt;div class="de-toolbar" style="justify-content:space-between;padding:0 12px"&gt;
+    &lt;div class="de-row" style="gap:6px"&gt;
+      &lt;strong style="font-size:13px"&gt;ArkUI Inspector&lt;/strong&gt;
+      &lt;span class="de-tag"&gt;MyPhone · com.demo.app&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class="de-segmented" role="tablist" aria-label="视图模式"&gt;
+      &lt;button type="button" class="de-segmented__item" aria-selected="true"&gt;2D 视图&lt;/button&gt;
+      &lt;button type="button" class="de-segmented__item" aria-selected="false"&gt;3D 层级&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="de-split-pane"&gt;
+    &lt;div class="de-split-pane__col" style="flex:0.9;padding:8px"&gt;
+      &lt;div style="font-size:11.5px;color:var(--text-tertiary);padding:2px 6px 6px"&gt;Component Tree&lt;/div&gt;
+      &lt;div class="de-tree"&gt;
+        &lt;div class="de-tree__row"&gt;&lt;span class="de-tree__name"&gt;Column (root)&lt;/span&gt;&lt;/div&gt;
+        &lt;div class="de-tree__row" data-selected="true" style="padding-left:18px"&gt;&lt;span class="de-tree__name"&gt;Text(&amp;apos;Hello World&amp;apos;)&lt;/span&gt;&lt;span class="de-tag"&gt;index.ets:17&lt;/span&gt;&lt;/div&gt;
+        &lt;div class="de-tree__row" style="padding-left:18px;opacity:0.5"&gt;&lt;span class="de-tree__name"&gt;Badge (hidden)&lt;/span&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="de-splitter" role="separator" aria-orientation="vertical" aria-label="分隔组件树与画布"&gt;&lt;/div&gt;
+    &lt;div class="de-split-pane__col" style="flex:0.85;padding:12px;display:flex;align-items:center;justify-content:center;background:var(--surface-canvas)"&gt;
+      &lt;div style="width:140px;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--surface-window);display:flex;flex-direction:column;gap:8px"&gt;
+        &lt;div style="padding:6px 8px;border-radius:4px;border:1px solid var(--color-info);background:var(--surface-selected);font-size:12px;font-weight:600"&gt;Hello World&lt;/div&gt;
+        &lt;div style="font-size:11px;color:var(--text-tertiary)"&gt;280.5vp × 58.46vp&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="de-splitter" role="separator" aria-orientation="vertical" aria-label="分隔画布与属性"&gt;&lt;/div&gt;
+    &lt;div class="de-split-pane__col" style="flex:0.9;padding:8px 10px;display:flex;flex-direction:column;gap:6px;font-size:12px"&gt;
+      &lt;div style="font-size:11.5px;color:var(--text-tertiary)"&gt;Attributes&lt;/div&gt;
+      &lt;div class="de-row" style="justify-content:space-between"&gt;&lt;span style="color:var(--text-secondary)"&gt;Layout Width&lt;/span&gt;&lt;code&gt;280.5vp&lt;/code&gt;&lt;/div&gt;
+      &lt;div class="de-row" style="justify-content:space-between"&gt;&lt;span style="color:var(--text-secondary)"&gt;Layout Height&lt;/span&gt;&lt;code&gt;58.46vp&lt;/code&gt;&lt;/div&gt;
+      &lt;div class="de-row" style="justify-content:space-between"&gt;&lt;span style="color:var(--text-secondary)"&gt;Source&lt;/span&gt;&lt;code&gt;index.ets:17:17&lt;/code&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</pre></div>
+            </details>
+          </div>
+        </article>
+
+        <article class="card spec-card" id="scaffold-hilog-inline-debug" data-scaffold-group="split" data-demo>
+          <div class="spec-top">
+            <div>
+              <div class="badge-row">
+                <span class="sys-badge">S18 · SCAFFOLD</span>
+                <code>hilog-inline-debug</code>
+              </div>
+              <h4>调试行内值 + HiLog 6 级日志诊断底栏 (Inline Value & HiLog)<small>源自 【交付】调试 inline value 的展示.pix & 相关需求整合【Hilog / Output】.pix</small></h4>
+              <p style="margin-top:4px">断点调试行内变量值（固定 20px 间距）叠加底部 HiLog V/D/I/W/E/F 首字母平铺过滤控制台</p>
+            </div>
+            <div class="spec-controls" role="group" aria-label="调试行内值 + HiLog 6 级日志诊断底栏 (Inline Value & HiLog) 预览切换">
+              <button type="button" class="pill-btn" data-set-system="harmony">鸿蒙 2.0</button>
+              <button type="button" class="pill-btn" data-set-system="pc-mac">PC/Mac</button>
+              <span class="pill-sep"></span>
+              <button type="button" class="pill-btn" data-set-theme="dark">深色</button>
+              <button type="button" class="pill-btn" data-set-theme="light">浅色</button>
+              <button type="button" class="pill-btn" data-set-theme="light-contrast">高对比</button>
+              <span class="pill-sep"></span>
+              <button type="button" class="pill-btn" data-copy-target="scaffold-code-hilog-inline-debug">复制 HTML 脚手架</button>
+            </div>
+          </div>
+          <div data-live="" class="stage comp-stage" data-system="harmony" data-theme="dark" style="padding:16px;flex-direction:column;align-items:stretch">
+            <section class="de-window">
+  <div style="padding:8px 0;background:var(--starcode-bg-edit);border-bottom:1px solid var(--line)">
+    <div class="de-code-diff-row"><span class="de-code-diff-row__num">24</span><span class="de-code-diff-row__code"><span class="sc-kw">let</span> studentA = <span class="sc-fn">loadStudent</span>(id);<span class="de-inline-val">studentA: student@123456</span></span></div>
+    <div class="de-code-diff-row" style="background:var(--starcode-bg-line-focus)"><span class="de-code-diff-row__num">25</span><span class="de-code-diff-row__code">studentA.age = <span class="sc-re">20</span>;<span class="de-inline-val de-inline-val--changed">age: 20 (changed)</span></span></div>
+  </div>
+  <div class="de-log-bar">
+    <strong style="font-size:12px">HiLog</strong>
+    <div class="de-log-levels" role="group" aria-label="日志级别过滤">
+      <button type="button" class="de-log-level" data-level="V" aria-pressed="false" title="Verbose">V</button>
+      <button type="button" class="de-log-level" data-level="D" aria-pressed="true" title="Debug">D</button>
+      <button type="button" class="de-log-level" data-level="I" aria-pressed="true" title="Info">I</button>
+      <button type="button" class="de-log-level" data-level="W" aria-pressed="true" title="Warn">W</button>
+      <button type="button" class="de-log-level" data-level="E" aria-pressed="true" title="Error">E</button>
+      <button type="button" class="de-log-level" data-level="F" aria-pressed="true" title="Fatal">F</button>
+    </div>
+    <span class="de-grow"></span>
+    <span class="de-tag">Mate 70 Pro</span>
+  </div>
+  <div style="padding:6px 0">
+    <div class="de-log-row" data-level="I"><span class="de-log-row__ts">14:19:20.567</span><span class="de-log-row__lv">I</span><span>AbilityStage onCreate finished in 18ms</span></div>
+    <div class="de-log-row" data-level="W"><span class="de-log-row__ts">14:19:20.612</span><span class="de-log-row__lv">W</span><span>Will skip sign hos_hap: no signingConfigs configured</span></div>
+    <div class="de-log-row" data-level="E"><span class="de-log-row__ts">14:19:20.890</span><span class="de-log-row__lv">E</span><span>RdbHelper failed to open store: errno=14800011</span></div>
+  </div>
+</section>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--pg-fg2)">
+            <span><b>骨架结构：</b><code>.de-window > Editor(.de-inline-val) + .de-log-bar(.de-log-level[V..F]) + .de-log-row list</code></span>
+            <details style="width:100%">
+              <summary style="cursor:pointer;color:var(--ui-link);font-size:12px">展开查看 / 复制脚手架源码</summary>
+              <div class="codebox" style="margin-top:8px"><pre id="scaffold-code-hilog-inline-debug" style="margin:0;white-space:pre-wrap;word-break:break-word">&lt;section class="de-window"&gt;
+  &lt;div style="padding:8px 0;background:var(--starcode-bg-edit);border-bottom:1px solid var(--line)"&gt;
+    &lt;div class="de-code-diff-row"&gt;&lt;span class="de-code-diff-row__num"&gt;24&lt;/span&gt;&lt;span class="de-code-diff-row__code"&gt;&lt;span class="sc-kw"&gt;let&lt;/span&gt; studentA = &lt;span class="sc-fn"&gt;loadStudent&lt;/span&gt;(id);&lt;span class="de-inline-val"&gt;studentA: student@123456&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;
+    &lt;div class="de-code-diff-row" style="background:var(--starcode-bg-line-focus)"&gt;&lt;span class="de-code-diff-row__num"&gt;25&lt;/span&gt;&lt;span class="de-code-diff-row__code"&gt;studentA.age = &lt;span class="sc-re"&gt;20&lt;/span&gt;;&lt;span class="de-inline-val de-inline-val--changed"&gt;age: 20 (changed)&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="de-log-bar"&gt;
+    &lt;strong style="font-size:12px"&gt;HiLog&lt;/strong&gt;
+    &lt;div class="de-log-levels" role="group" aria-label="日志级别过滤"&gt;
+      &lt;button type="button" class="de-log-level" data-level="V" aria-pressed="false" title="Verbose"&gt;V&lt;/button&gt;
+      &lt;button type="button" class="de-log-level" data-level="D" aria-pressed="true" title="Debug"&gt;D&lt;/button&gt;
+      &lt;button type="button" class="de-log-level" data-level="I" aria-pressed="true" title="Info"&gt;I&lt;/button&gt;
+      &lt;button type="button" class="de-log-level" data-level="W" aria-pressed="true" title="Warn"&gt;W&lt;/button&gt;
+      &lt;button type="button" class="de-log-level" data-level="E" aria-pressed="true" title="Error"&gt;E&lt;/button&gt;
+      &lt;button type="button" class="de-log-level" data-level="F" aria-pressed="true" title="Fatal"&gt;F&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;span class="de-grow"&gt;&lt;/span&gt;
+    &lt;span class="de-tag"&gt;Mate 70 Pro&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div style="padding:6px 0"&gt;
+    &lt;div class="de-log-row" data-level="I"&gt;&lt;span class="de-log-row__ts"&gt;14:19:20.567&lt;/span&gt;&lt;span class="de-log-row__lv"&gt;I&lt;/span&gt;&lt;span&gt;AbilityStage onCreate finished in 18ms&lt;/span&gt;&lt;/div&gt;
+    &lt;div class="de-log-row" data-level="W"&gt;&lt;span class="de-log-row__ts"&gt;14:19:20.612&lt;/span&gt;&lt;span class="de-log-row__lv"&gt;W&lt;/span&gt;&lt;span&gt;Will skip sign hos_hap: no signingConfigs configured&lt;/span&gt;&lt;/div&gt;
+    &lt;div class="de-log-row" data-level="E"&gt;&lt;span class="de-log-row__ts"&gt;14:19:20.890&lt;/span&gt;&lt;span class="de-log-row__lv"&gt;E&lt;/span&gt;&lt;span&gt;RdbHelper failed to open store: errno=14800011&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</pre></div>
+            </details>
+          </div>
+        </article>
       </section>
 
       <!-- ================= Agent 对话基本单元与四层 GUI 元件体系 (48 类，含 10 项 NEW 补全) ================= -->
@@ -2668,6 +3621,7 @@ html,body{overflow-x:clip}
           <button type="button" class="pill-btn" data-agent-filter="sidebar" aria-pressed="false">Session 侧栏树 NEW</button>
           <button type="button" class="pill-btn" data-agent-filter="turn" aria-pressed="false">完整一轮实景组装</button>
           <button type="button" class="pill-btn" data-agent-filter="structure" aria-pressed="false">AI 正文结构化处理 NEW</button>
+          <button type="button" class="pill-btn" data-agent-filter="tui" aria-pressed="false">TUI 与扩展生态 NEW</button>
         </div>
 
         <!-- 组 1：对话流基元（20 类） -->
@@ -3274,6 +4228,74 @@ html,body{overflow-x:clip}
                   </div>
                   <div class="de-setting-row" style="font-size:12px;color:var(--text-secondary)">
                     <span><strong>2.0 优化机制</strong>：① 结论先行 + H3/H4 标题封顶；② 文件路径自动转可点击芯片；③ 代码块 5/10 行受限、超长转 Artifact 卡；④ 未闭合代码块/表格流式预占位防抖；⑤ 结尾收敛为可点选下一步。</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 组 7：DevEco Code TUI（终端 CLI）规范与 MCP/Skill/知识库扩展生态 -->
+        <article class="card spec-card" id="agent-tui" data-agent-group="tui" data-demo>
+          <div class="spec-top">
+            <div>
+              <div class="badge-row">
+                <span class="sys-badge">GROUP 07 · TUI &amp; EXTENSIONS</span>
+                <code>.de-tui / .de-market-card</code>
+                <span class="de-tag--new">NEW</span>
+              </div>
+              <h4>DevEco Code TUI（终端 CLI）基础规范与 MCP / Skill / 本地知识库<small>源自 【TUI】DevEco Code 基础UI规范.pix &amp; MCP集成&amp;模型自定义.pix</small></h4>
+              <p style="margin-top:4px">统一终端 CLI 语义色（Thinking <code>#F8CD75</code>、Exploration <code>#53CFFF</code>、快捷键 <code>#55CCD9</code>、Goal 选中 <code>#36C18D</code>）与全局/工程 Skill、本地知识库会话绑定交互边界。</p>
+            </div>
+            <div class="spec-controls" role="group" aria-label="TUI 与扩展预览切换">
+              <button type="button" class="pill-btn" data-set-system="harmony">鸿蒙 2.0</button>
+              <button type="button" class="pill-btn" data-set-system="pc-mac">PC/Mac</button>
+              <span class="pill-sep"></span>
+              <button type="button" class="pill-btn" data-set-theme="dark">深色</button>
+              <button type="button" class="pill-btn" data-set-theme="light">浅色</button>
+            </div>
+          </div>
+          <div data-live="" class="stage comp-stage" data-system="harmony" data-theme="dark" style="padding:16px">
+            <div class="expui-grid">
+              <div class="expui-cell expui-cell--7" style="grid-column:span 6">
+                <span class="expui-cell__k"><span>01 · DevEco Code TUI 终端实景</span><span>.de-tui · 规范语义色</span></span>
+                <div class="expui-cell__body" style="align-items:stretch">
+                  <div class="de-tui">
+                    <div><span class="de-tui__thinking-head">Thinking 1.9s</span></div>
+                    <div class="de-tui__thinking-body">规划 ArkTS 工程结构，加载 page-zero-to-one 与 arkts 技能校验编译配置…</div>
+                    <div><span class="de-tui__explore-head">Exploration:</span> <span class="de-tui__muted">→ Read → Skill "arkts" → entry/src/CustomTabBar.ets</span></div>
+                    <div class="de-tui__menu">
+                      <div style="font-size:12px">请选择 AI 自动化运行授权等级：</div>
+                      <div class="de-tui__selected">▸ 全程人工决策，AI 无任何操作决策权</div>
+                      <div class="de-tui__muted">&nbsp;&nbsp;关键节点人工决策，过程 AI 自主思考</div>
+                      <div class="de-tui__muted">&nbsp;&nbsp;AI 自行决策、自动执行，无需人工确认</div>
+                    </div>
+                    <div class="de-tui__footer">
+                      <span><span class="de-tui__selected">Goal</span> · <span class="de-tui__key">glm-5</span> · Local</span>
+                      <span><span class="de-tui__key">Enter</span> confirm · <span class="de-tui__key">↑↓</span> select · <span class="de-tui__key">Ctrl+f</span> fullscreen</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="expui-cell expui-cell--6">
+                <span class="expui-cell__k"><span>02 · MCP / Skill / 本地知识库规则</span><span>全局与工程分离</span></span>
+                <div class="expui-cell__body" style="flex-direction:column;align-items:stretch;gap:8px">
+                  <div class="de-market-card">
+                    <span class="de-market-card__icon"><svg class="de-svg-icon" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-ic-ide-skill"/></svg></span>
+                    <div class="de-market-card__body">
+                      <div class="de-market-card__head"><span class="de-market-card__title">前端代码生成（工程 Skill）</span><span class="de-tag">已开启</span></div>
+                      <div class="de-market-card__desc">组合组件规范自动生成页面；单行省略，悬浮查看详情，重名导入拦截。</div>
+                    </div>
+                  </div>
+                  <div class="de-market-card" data-disabled="true">
+                    <span class="de-market-card__icon"><svg class="de-svg-icon" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-工具栏-ic-ide-插件"/></svg></span>
+                    <div class="de-market-card__body">
+                      <div class="de-market-card__head"><span class="de-market-card__title">ArkTS 迁移指令（关闭态）</span><span class="de-tag">已停用</span></div>
+                      <div class="de-market-card__desc">关闭态图标与标题置灰，不可被模型调用且不在 Chat 留痕。</div>
+                    </div>
+                  </div>
+                  <div class="de-setting-row" style="font-size:12px;color:var(--text-secondary)">
+                    <span><strong>本地知识库 &amp; 模型提醒</strong>：知识库按会话绑定紧邻上下文顶部单行显示（弹窗最多 7 项滚动、上传通知 3s 消失）；切换三方模型时顶部提示生成效果差异。</span>
                   </div>
                 </div>
               </div>
@@ -4715,6 +5737,123 @@ import { LspPill } from &quot;./code-editor&quot;;</div>
               </div>
             </div>
           </article>
+
+          <!-- 24 · 新增鸿蒙版高频 IDE 扩展组件集（源自 69 份新 Pixso 交付稿） -->
+          <article class="card comp-card wide" id="component-ide-extended" data-demo>
+            <div class="comp-head">
+              <div>
+                <span class="comp-no">24 · ide-extended-suite</span>
+                <h4>鸿蒙版 IDE 高频专业扩展组件集（6 大组件）<small>源自搜索 / 调试 Inline Value / HiLog / 快捷键 / 市场 / 泳道 Pixso 交付稿</small></h4>
+              </div>
+              <div class="demo-pills" role="group" aria-label="IDE 扩展组件切换">
+                <button type="button" class="pill-btn" data-set-system="harmony">鸿蒙 2.0</button>
+                <button type="button" class="pill-btn" data-set-system="pc-mac">PC/Mac</button>
+                <span class="pill-sep"></span>
+                <button type="button" class="pill-btn" data-set-theme="dark">深色</button>
+                <button type="button" class="pill-btn" data-set-theme="light">浅色</button>
+                <button type="button" class="pill-btn" data-set-theme="light-contrast">高对比</button>
+              </div>
+            </div>
+            <p class="comp-desc">从本次新增的 69 份鸿蒙版高保真设计稿中无损抽取并组件化：编辑器搜索替换条（<code>.de-find-bar</code> + StarCode 双级高亮）、调试行内值（<code>.de-inline-val</code> 固定 <code>20px</code> 间距）与红绿 AI Diff 行号槽、HiLog 6 级筛选条（<code>.de-log-bar</code>）、<code>4.8 微调器</code>（<code>.de-stepper</code>）与快捷键冲突行（<code>.de-keymap-row</code>）、插件/MCP 市场卡片（<code>.de-market-card</code>）及 Profiler 泳道条（<code>.de-lane-row</code>）。</p>
+            <div data-live="" class="stage comp-stage" data-system="harmony" data-theme="dark" style="padding:16px">
+              <div class="expui-grid">
+                <div class="expui-cell expui-cell--6">
+                  <span class="expui-cell__k"><span>01 · Editor FindBar &amp; Highlight</span><span>.de-find-bar · .de-match</span></span>
+                  <div class="expui-cell__body" style="flex-direction:column;align-items:stretch;gap:8px">
+                    <div class="de-find-bar">
+                      <div class="de-find-bar__input-wrap">
+                        <svg class="de-svg-icon de-svg-icon--s" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-工具栏-ic-ide-search"/></svg>
+                        <input class="de-find-bar__input" type="text" value="import" aria-label="查找示例">
+                        <button type="button" class="de-find-bar__flag" aria-pressed="true">Aa</button>
+                        <button type="button" class="de-find-bar__flag" aria-pressed="false">.*</button>
+                      </div>
+                      <span class="de-find-bar__count">1 / 6</span>
+                    </div>
+                    <div style="padding:6px 10px;border-radius:6px;background:var(--starcode-bg-edit);font-family:var(--font-mono);font-size:12px">
+                      <span class="de-match de-match--active">import</span> hilog <span class="sc-kw">from</span> <span class="sc-str">'@ohos.hilog'</span>; · <span class="de-match">import</span> taskpool;
+                    </div>
+                  </div>
+                </div>
+                <div class="expui-cell expui-cell--6">
+                  <span class="expui-cell__k"><span>02 · Inline Debug Value &amp; AI Diff</span><span>间距 20px · StarCode 语法</span></span>
+                  <div class="expui-cell__body" style="flex-direction:column;align-items:stretch;gap:2px;background:var(--starcode-bg-edit);border-radius:6px;padding:6px 0">
+                    <div class="de-code-diff-row de-code-diff-row--del"><span class="de-code-diff-row__num">18</span><span class="de-code-diff-row__code">let age = 19;</span></div>
+                    <div class="de-code-diff-row de-code-diff-row--add"><span class="de-code-diff-row__num">18</span><span class="de-code-diff-row__code"><span class="sc-kw">const</span> age = <span class="sc-re">20</span>;<span class="de-inline-val de-inline-val--changed">age: 20</span></span></div>
+                  </div>
+                </div>
+                <div class="expui-cell expui-cell--6">
+                  <span class="expui-cell__k"><span>03 · HiLog 6 级平铺筛选</span><span>.de-log-bar · V/D/I/W/E/F</span></span>
+                  <div class="expui-cell__body" style="flex-direction:column;align-items:stretch;gap:0;border:1px solid var(--line);border-radius:6px;overflow:hidden">
+                    <div class="de-log-bar">
+                      <div class="de-log-levels">
+                        <button type="button" class="de-log-level" data-level="V" aria-pressed="false">V</button>
+                        <button type="button" class="de-log-level" data-level="D" aria-pressed="true">D</button>
+                        <button type="button" class="de-log-level" data-level="I" aria-pressed="true">I</button>
+                        <button type="button" class="de-log-level" data-level="W" aria-pressed="true">W</button>
+                        <button type="button" class="de-log-level" data-level="E" aria-pressed="true">E</button>
+                        <button type="button" class="de-log-level" data-level="F" aria-pressed="true">F</button>
+                      </div>
+                      <span class="de-grow"></span>
+                      <span class="de-tag">HiLog</span>
+                    </div>
+                    <div class="de-log-row" data-level="W"><span class="de-log-row__ts">14:19:20.61</span><span class="de-log-row__lv">W</span><span>Skip sign hos_hap</span></div>
+                    <div class="de-log-row" data-level="E"><span class="de-log-row__ts">14:19:20.89</span><span class="de-log-row__lv">E</span><span>Rdb store locked</span></div>
+                  </div>
+                </div>
+                <div class="expui-cell expui-cell--6">
+                  <span class="expui-cell__k"><span>04 · Stepper 微调器 &amp; 快捷键冲突</span><span>.de-stepper · .de-keymap-row</span></span>
+                  <div class="expui-cell__body" style="flex-direction:column;align-items:stretch;gap:8px">
+                    <div class="de-row" style="justify-content:space-between">
+                      <span style="font-size:12px;color:var(--text-secondary)">Cache Stack Trace Number</span>
+                      <div class="de-stepper">
+                        <input class="de-stepper__input" type="text" value="128" aria-label="微调器数值">
+                        <div class="de-stepper__btns">
+                          <button type="button" class="de-stepper__btn" aria-label="增加">▲</button>
+                          <button type="button" class="de-stepper__btn" aria-label="减少">▼</button>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="de-keymap-row" data-conflict="true">
+                      <span>Find in Files（冲突：已绑定至全局搜索）</span>
+                      <span class="de-keymap-row__keys"><kbd class="de-kbd">⌘</kbd><kbd class="de-kbd">⇧</kbd><kbd class="de-kbd">F</kbd></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="expui-cell expui-cell--6">
+                  <span class="expui-cell__k"><span>05 · 插件 / MCP 市场卡片</span><span>.de-market-card</span></span>
+                  <div class="expui-cell__body" style="align-items:stretch">
+                    <div class="de-market-card" style="width:100%">
+                      <span class="de-market-card__icon"><svg class="de-svg-icon" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-工具栏-ic-ide-插件"/></svg></span>
+                      <div class="de-market-card__body">
+                        <div class="de-market-card__head"><span class="de-market-card__title">DevEco ArkTS Linter</span><span class="de-tag">官方</span></div>
+                        <div class="de-market-card__desc">实时扫描 ArkTS 性能与并发隐患，提供一键自动修复。</div>
+                      </div>
+                      <div class="de-market-card__actions"><button type="button" class="de-button de-button--primary de-button--s">安装</button></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="expui-cell expui-cell--6">
+                  <span class="expui-cell__k"><span>06 · Profiler 泳道条</span><span>.de-lane-row · --lane-* / --heat-*</span></span>
+                  <div class="expui-cell__body" style="flex-direction:column;align-items:stretch;gap:0;border:1px solid var(--line);border-radius:6px;overflow:hidden">
+                    <div class="de-lane-row">
+                      <span class="de-lane-row__label">UI Thread</span>
+                      <div class="de-lane-row__track">
+                        <span class="de-lane-slice" style="width:34%;background:var(--lane-royalblue)">Build 2.1ms</span>
+                        <span class="de-lane-slice" style="width:48%;background:var(--heat-escape)">Jank 14.8ms</span>
+                      </div>
+                    </div>
+                    <div class="de-lane-row" style="border-bottom:0">
+                      <span class="de-lane-row__label">TaskPool</span>
+                      <div class="de-lane-row__track">
+                        <span class="de-lane-slice" style="width:42%;background:var(--lane-turquoise)">Decode 3.2ms</span>
+                        <span class="de-lane-slice" style="width:32%;background:var(--heat-cool)">Idle</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -5263,11 +6402,15 @@ description: 使用 DevEco 双设计系统（鸿蒙原生端 HarmonyOS NEXT HDes
 
 ## 必读顺序（AI 建模前必须先读）
 
-1. **本文件 (`design-system/SKILL.md`)**：两套系统归属、铁律、标准页面脚手架与自动化门禁脚本。
-2. **[scaffolds/scaffolds.json](scaffolds/scaffolds.json)**：12 套源自 Pixso 原稿的页面级脚手架（整窗：`S1` IDE 主工作台 / `S2` AI Agent 会话工作台 / `S5` 欢迎页；分屏：`S10` 代码+预览左右分屏 / `S11` Diff 对比分屏 / `S12` 上下诊断分屏；弹窗：`S3` 双栏设置弹窗 / `S6` 标准表单弹窗 / `S7` 危险告警弹窗；抽屉与面板：`S4` 无顶栏工具窗 / `S8` 右侧滑出抽屉 / `S9` 全局命令面板）——**写任何页面、分屏或弹层前必须先选脚手架，严禁从零手拼布局**。
-3. **[icons/manifest.json](icons/manifest.json)** &amp; **[icons/sprite.svg](icons/sprite.svg)**：995 个 `icon.pix` 原生 SVG 图标（零重绘 + CSS Token 绑定）。
-4. **[references/quick-reference.md](references/quick-reference.md)**：`data-system`、`data-theme`、22 个核心组件 `.de-*` class 与 Token 速查。
-5. **[preview/index.html](preview/index.html)**：一页总览（含全量色卡、995 图标库 `#icons`、5 套页面脚手架 `#scaffolds`、双系统工作台 `#specimens`、组件文档 `#components` 与 6 组 Pixso 原稿对照 `#compare`）。
+&gt; **推荐轻量入口（总上下文 ≤ 45 KB）**：无需全量吞读本手册（38KB）与 `scaffolds.json`（36KB）。优先读取 **[AGENTS.md](AGENTS.md)** → **[ai/rules.compact.md](ai/rules.compact.md)** → 对应的 **1 个 [ai/bundles/\&lt;task\&gt;.md](ai/bundles)**（含脚手架、组件白名单、图标槽位、专属排坑与 Gold Example）；仅当遇到任务包未覆盖的特殊边界时，再查阅本全量深度参考手册。
+&gt;
+&gt; **源码同步**：若改动 `tokens/*.css`、`scaffolds/scaffolds.json`、`icons/semantic-map.json`、`ai/gotchas.json` 或 `ai/tasks.json`，完成后必须运行 `node design-system/scripts/build-ai-harness.js` 同步刷新生成产物。
+
+1. **[AGENTS.md](AGENTS.md) &amp; [ai/rules.compact.md](ai/rules.compact.md)**：意图路由表、全局紧凑铁律与高频排坑速查（也可直接查阅本文件 `design-system/SKILL.md` 全量参考）。
+2. **[scaffolds/scaffolds.json](scaffolds/scaffolds.json)**（已按场景切分进 `ai/bundles/*.md`）：12 套源自 Pixso 原稿的页面级脚手架（整窗：`S1` IDE 主工作台 / `S2` AI Agent 会话工作台 / `S5` 欢迎页；分屏：`S10` 代码+预览左右分屏 / `S11` Diff 对比分屏 / `S12` 上下诊断分屏；弹窗：`S3` 双栏设置弹窗 / `S6` 标准表单弹窗 / `S7` 危险告警弹窗；抽屉与面板：`S4` 无顶栏工具窗 / `S8` 右侧滑出抽屉 / `S9` 全局命令面板）——**写任何页面、分屏或弹层前必须先选脚手架，严禁从零手拼布局**。
+3. **[icons/semantic-map.json](icons/semantic-map.json)** &amp; **[icons/manifest.json](icons/manifest.json)** &amp; **[icons/sprite.svg](icons/sprite.svg)**：1007 个 `icon.pix` 原生 SVG 图标（零重绘 + CSS Token 绑定，按槽位精确取用）。
+4. **[ai/catalog.json](ai/catalog.json) &amp; [references/quick-reference.md](references/quick-reference.md)**：`data-system`、`data-theme`、全部 `.de-*` 类名与状态属性字典、Token 速查。
+5. **[preview/index.html](preview/index.html)**：一页总览（含全量色卡、图标库 `#icons`、页面脚手架 `#scaffolds`、双系统工作台 `#specimens`、组件文档 `#components` 与 6 组 Pixso 原稿对照 `#compare`）。
 
 ---
 
@@ -5452,7 +6595,7 @@ description: 使用 DevEco 双设计系统（鸿蒙原生端 HarmonyOS NEXT HDes
 ```bash
 node design-system/scripts/verify-fidelity.js &lt;你的页面路径.html&gt;
 ```
-该脚本会自动拦截（14 项硬门禁）：
+该脚本会自动拦截（26 项硬门禁）：
 1. 未引入 `tokens/index.css` 或缺失 `data-system` / `data-theme` 声明；
 2. 误用 `Inter` 字体或引用了不存在的 `--*` CSS 变量；
 3. `.de-*` 组件上硬编码了私有 HEX 颜色，或误把鸿蒙 8 位 `AARRGGBB` 当 CSS 颜色；
@@ -5462,7 +6605,21 @@ node design-system/scripts/verify-fidelity.js &lt;你的页面路径.html&gt;
 7. 系统切换按钮顺序颠倒（必须左鸿蒙、右 PC/Mac）；
 8. `&lt;style&gt;` 中出现未限域的裸 `footer`/`header`/`hr` 穿透规则，或 `inline-grid` 缺少 `line-height: 1` 导致小徽标下溢错位；
 9. `.de-svg-icon` 写死 `color: var(--icon)` 导致反色按钮内图标变灰；
-10. 带 `.de-titlebar` 的标准窗口误加 `.de-studio` 导致顶栏被挤到左侧，或将 `.de-nav__label` 错用于会话条目内。
+10. 带 `.de-titlebar` 的标准窗口误加 `.de-studio` 导致顶栏被挤到左侧，或将 `.de-nav__label` 错用于会话条目内；
+11. 卡片/提示块/Callout 使用禁止的左侧加粗彩色竖条（`border-left: &gt;=3px solid ...`）；
+12. `components.css` 内 `inline-grid` 缺 `line-height: 1`、`.de-svg-icon` 破坏继承、或 `.de-stripe__group` 缺少 `align-items: center`；
+13. 语义图标槽位违规（`sa-grad-*` 外溢到文件芯片、`nu-nodes-homefolder` 误用于 MCP/Skill/Patch、`add` 误用于复制）；
+14. **未定义 `.de-*` 伪造类名拦截（Rule 16）**：所有 `class="de-*"` 必须真实存在于 `tokens/components.css` / `tokens/ai.css` / `chrome.css` 或页内 `&lt;style&gt;`，严禁凭记忆编造类名（如 `.de-diff-row`）；
+15. **`.de-dot-status` 属性校验（Rule 17）**：必须使用 `data-tone="warn|success|error"`，严禁误用 `data-state=`；
+16. **同色系蓝底蓝字低对比度拦截（Rule 18）**：禁止同一规则同时写 `var(--surface-selected)` 背景与 `color: var(--color-info)` 蓝字；
+17. **鸿蒙版 `--border-control` 透明边框预警（Rule 19）**：`data-system="harmony"` 下 `--border-control` 为 `transparent`，自定义卡片/设备外框严禁依赖 `--border-control` 描边，必须改用 `var(--line)` 或 `var(--text-tertiary)`；
+18. **`.de-stripe__group` 居中审计（Rule 20）**：保障 44px 侧边工具条内按钮严格水平居中，禁止贴左错位；
+19. **Session 新建入口规范拦截（Rule 21）**：侧栏「新建会话 / New Conversation」严禁用 `.de-button--secondary`，必须使用 `.de-session-sidebar__new`；
+20. **侧栏多筛选器单行与宽度规范拦截（Rule 22）**：侧栏内 ≥ 4 项筛选器严禁用 `.de-chip-row` 折行，必须改用单行等宽 `.de-segmented.de-segmented--full`；鸿蒙侧栏宽建议 `300px`；
+21. **`.de-splitter` 1px 细线分割线规范拦截（Rule 23）**：`.de-splitter` / `.de-splitter--h` 视觉实线厚度必须 ≤ `2px`（推荐 `1px` 配 `::after` 7px 透明拖拽热区），禁止直接使用 `width: 4px` / `height: 4px` 实色粗灰条；
+22. **`.de-composer__ctx` 内置与工具条防折行拦截（Rule 24）**：使用 `.de-composer` 时上下文芯片栏（`.de-composer__ctx`）必须内置于输入框顶部，严禁在外部堆叠 `.nx-ctx-bar`，底部栏按单行不折行排布。
+23. **Session 相对时间禁秒与单层焦点框拦截（Rule 25）**：Session 列表（`.nx-sess-row__time` / `.de-nav__meta`）严禁出现 `\d+s` 读秒（须使用 7 档梯度：`now` / `Xm` / `Xh` / `Xd` / `MM/DD` / `YYYY/MM`）；`.de-composer__input:focus-visible` 严禁残留 `box-shadow` 引发双层蓝框；模型入口禁错用 `#hm-ic-ide-3d`。
+24. **`semantic.css` 未定义 Token 引用防复发拦截（Rule 80c）**：每次运行都会扫描 `tokens/semantic.css` 内所有无 fallback 的 `var(--*)` 引用，必须在 `tokens/foundation.css` 或 `tokens/semantic.css` 中真实定义（例如 `pc-mac dark` 的 `--color-error` 必须指向已定义的 `--ij-dark-red-6` `#db5c5c`，严禁引用不存在的 `--ij-dark-red-7` 导致错误色回退为普通文字色）。
 
 ### 第二步：浏览器实测与深浅双主题走查
 1. 在浏览器中打开页面，分别切换 `data-theme="dark"` 与 `data-theme="light"`（以及 `data-system="harmony"` 与 `data-system="pc-mac"`）。
@@ -5521,6 +6678,7 @@ node design-system/scripts/verify-fidelity.js &lt;你的页面路径.html&gt;
 | :--- | :--- | :--- | :--- | :--- |
 | 顶栏工具 | 运行 / 调试 / 停止 | `hm-工具栏-ic-ide-play` / `hm-工具栏-ic-ide-debug` / `hm-工具栏-stop` | `nu-general-actions-playback` / `nu-toolwindow-debug` / `nu-run-stop` | 勿用普通箭头替代 Run |
 | 顶栏工具 | 构建 / 搜索 / 设置 / 分支 | `hm-工具栏-ic-ide-build` / `hm-工具栏-ic-ide-search` / `hm-工具栏-ic-ide-set` / `hm-工具栏-ic-ide-git` | `nu-toolwindow-build` / `nu-general-search` / `nu-general-settings` / `nu-vcs-branch` | 设置必用齿轮 |
+| 顶栏与设备 | 设备选择器 / 运行模块 Entry | `hm-ic-ide-设备运行` / `hm-工具栏-ic-ide-application` | `hm-ic-ide-设备运行` / `nu-nodes-module` | **严禁用 `hm-ic-ide-设备`（OH 绿点徽标）充当真机或 Device Box 图标** |
 | 左侧边栏 | AI 入口 / 文件树 / Git / 终端 | `hm-工具栏-ic-ide-chat` / `hm-工具栏-ic-ide-folder` / `hm-工具栏-ic-ide-git` / `hm-工具栏-ic-ide-terminal` | `nu-general-tool-windows-aiassistanttoolwindow` / `nu-toolwindow-project` / `nu-toolwindow-vcs` / `nu-toolwindow-terminal` | 保持单栏风格一致 |
 | 左侧边栏 | Models / MCP &amp; Skills / 历史 | `hm-ic-ide-ai填充` / `hm-ic-ide-skill` / `hm-ic-ide-history` | `nu-toolwindow-spark` / `nu-nodes-plugin` / `nu-general-history` | **严禁用 `nu-nodes-homefolder`（房子）充当 MCP/Skills** |
 | 文件类型 | `.ets` / `.md` / `.ts` / `.json` | `hm-文件类型-树结构-arkts` / `nu-filetypes-markdown` / `nu-filetypes-javascript` / `hm-文件类型-树结构-json` | `hm-文件类型-树结构-arkts` / `nu-filetypes-markdown` / `nu-filetypes-javascript` / `nu-filetypes-json` | **同页同后缀必须唯一，严禁用 `sa-grad-*` 充当文件图标** |
@@ -5529,11 +6687,77 @@ node design-system/scripts/verify-fidelity.js &lt;你的页面路径.html&gt;
 | 状态与时间 | 完成 / 警告 / 失败 / 耗时 | `hm-ic-ide-ok` / `hm-ic-ide-warning` / `hm-ic-ide-fail` / `hm-调优-ic-ide-time` | `nu-general-actions-checked` / `nu-nodes-warningintroduction` / `nu-nodes-errorintroduction` / `nu-general-tool-windows-toolwindowclock` | 耗时用时钟，勿混用 Token 进度环 |
 | 多智能体 | Subagent 角色与子任务 | `sa-grad-1` ~ `sa-grad-8` | `sa-grad-1` ~ `sa-grad-8` | **严禁外溢到普通文件芯片或非 Subagent 按钮** |
 
-**图标防错 4 条硬红线（已接入 `verify-fidelity.js` 自动拦截）**：
+**图标防错 5 条硬红线（已接入 `verify-fidelity.js` 自动拦截）**：
 1. `sa-grad-1..8` 仅允许用于 Subagent 角色菜单、子任务监控卡与编排条，禁止贴在 `.md`/`.ts`/`.json` 文件芯片旁；
 2. 同一页面内相同扩展名文件（如多个 `.md` 页签）必须使用同一个图标 ID，禁止同后缀混色；
 3. `nu-nodes-homefolder`（小房子）禁止出现在 `MCP`、`Skills`、`补丁`、`Patch`、`插件` 等非首页/非用户目录按钮中；
-4. 「复制」按钮禁止使用 `add`/`plus` 类图标，必须使用 `hm-ic-ide-copy` 或 `nu-general-copy`。
+4. 「复制」按钮禁止使用 `add`/`plus` 类图标，必须使用 `hm-ic-ide-copy` 或 `nu-general-copy`；
+5. 设备选择器 / 真机 / Device Box 禁止使用 `hm-ic-ide-设备`（OH 绿点徽标），必须使用 `hm-ic-ide-设备运行`，运行模块 Entry 使用 `hm-工具栏-ic-ide-application`。
+
+---
+
+## 十二、鸿蒙版（HDesign 2.0）实测防错与迭代式 Harness 规范
+
+基于真实浏览器渲染走查与 `design-system/compare/frames/harmony-ide-light.jpg` / `tabs.jpg` 原稿对照，将以下 5 类高频渲染陷阱固化为可自动校验的工程 Harness：
+
+1. **`.de-stripe`（44px）与 `.de-stripe__group` 居中铁律**：
+   - 鸿蒙侧边活动条宽 `44px`，内含 `32×32px` 图标按钮（`.de-icon-button--m`）。包裹分组容器 `.de-stripe__group` 必须 `width: 100%; display: flex; flex-direction: column; align-items: center;`，禁止未定义 `.de-stripe__group` 直接套用导致默认块级左对齐贴边。
+2. **鸿蒙 `--border-control: transparent` 透明边框陷阱**：
+   - HDesign 2.0 语义中 `--border-control` 为 `transparent`（输入框靠 5%/10% 叠灰底区分）。因此自定义卡片、真机外壳、代码批注框、泳道 Slice 及 `.de-composer` 在 `data-system="harmony"` 下**严禁依赖 `var(--border-control)` 充当可见外框**，必须显式使用 `var(--line)`（10% 分割线）或 `var(--text-tertiary)`。
+3. **杜绝蓝底蓝字低对比度（`--surface-selected` × `--color-info`）**：
+   - `--surface-selected` 在鸿蒙下是 40% 透明品牌蓝。自定义上下文芯片（如 `.nx-ctx-chip`）、激活卡片或选中组件节点**严禁**同时写 `background: var(--surface-selected)` 与 `color: var(--color-info)`；普通引用芯片走 `var(--surface-chip)` + `1px solid var(--line)` + `var(--text-primary)`，选中态走 `var(--surface-banner-info)` + `var(--border-focus)` + `var(--text-primary)`（或 `--surface-selected` + `var(--text-on-selected)`）。
+4. **严禁伪造 `.de-*` 类名与错用状态属性**：
+   - 任何设计系统组件必须核对 `tokens/components.css` 真实定义（如状态点 `.de-dot-status` 使用 `data-tone="warn|success|error"`，而非 `data-state=`）；自定义业务布局类名一律使用 demo 专属前缀（如 `.nx-*`），绝不用 `.de-*` 编造未定义类。
+5. **鸿蒙 16vp/14vp 字阶空间与原稿对齐基准**：
+   - 鸿蒙正文 `16vp`、次级 `14vp` 比 NewUI `13px` 更舒展：左侧 `.de-nav` 推荐宽度 `300px`；顶部标题栏 `.de-titlebar`（`44px`）中部设备与运行胶囊需置于柔和底框内；右侧多页签栏（`28px` 胶囊 `r=6px`）控制页签短标题，确保常规视口下完整可见不截断。
+6. **Session 侧栏复合组件规范（严禁手拼 `.de-button--secondary` 与折行芯片）**：
+   - 侧栏新建会话入口必须使用 `.de-session-sidebar__new`（中性 `--surface-field` 底色 + `--text-primary` + `r=4px` + 右侧 `&lt;kbd class="de-kbd"&gt;⌘N&lt;/kbd&gt;`），严禁用鸿蒙蓝字次按钮 `.de-button--secondary`；
+   - 4 项及以上的会话状态筛选器（`全部 / 待确认 / 运行中 / 已完成`）必须使用 `.de-segmented.de-segmented--full` 单行均分，严禁用 `.de-chip-row` 折成两行；分组头用 `.de-session-sidebar__label`。
+7. **`.de-splitter` 1px 细线 + 透明拖拽热区，与样式缓存刷新约定**：
+   - `.de-splitter` / `.de-splitter--h` 视觉必须为 `1px` `var(--line)` 细线，并通过 `::after { inset: 0 -3px }`（横向 `-3px 0`）扩展 `7px` 拖拽热区，禁止把分隔线本体设为 `4px` 实色粗条；
+   - 每次改动 `design-system/tokens/*.css` 后，必须同步递增 `tokens/index.css`（及引用页 `&lt;link&gt;`）的 `?v=YYYYMMDDx` 版本号，并在本地预览服务附加 `Cache-Control: no-store`，防止浏览器磁盘缓存导致修复未生效。
+8. **`.de-composer` 上下文芯片内置与底部栏单行护栏**：
+   - 上下文芯片区必须使用 `.de-composer__ctx` 放在 `.de-composer` **内部首行**（位于 `&lt;textarea&gt;` 上方），严禁在 `.de-composer` 外部上方拼 `.nx-ctx-bar`；
+   - 芯片文本设 `max-width` + 单行省略，`.de-composer__bar` 设为 `flex-wrap: nowrap`，窄列下左侧紧凑容纳模式/模型/Token 环，防止底部栏折成两行或截断。
+9. **四栏响应式、时间去秒与单行 Tab 规范（[`references/layout-responsive-rules.md`](references/layout-responsive-rules.md)）**：
+   - 精简 Sessions 侧栏默认 `248px`（拖拽下限 `180px`，`&lt;216px` 隐藏时间，`&lt;150px` 磁吸收起），`≤1199px` 右栏展开时左栏切浮层抽屉、`&lt;960px` 左右互为互斥浮层；
+   - 右栏收起时必须重置 `.nx-center` 内联 `flex` 并配合 `.nx-right-stripe { margin-left: auto; }`；代码区 Tab 必须单行配 `+N ▾` 溢出弹窗；Session 行尾时间严禁读秒（`\d+s`）；`.de-composer__input:focus-visible` 须 `box-shadow: none`。
+10. **共享 Token 色阶完整性（`pc-mac` 深浅色 `--ij-*` 引用）**：
+   - 修改 `tokens/semantic.css` 或 `tokens/foundation.css` 时，严禁引用未定义的底层 `--ij-*` 色阶（如历史缺陷 `pc-mac dark` 引用不存在的 `--ij-dark-red-7` 导致 `--color-error` 失效回退为文字色，现已修正为 `--ij-dark-red-6` 并补齐 20 个官方 JetBrains 色阶）；已由 `verify-fidelity.js` 的 `R80c` 自动守卫，无需在单个 demo 中写局部覆写兜底。
+
+### 四步迭代式 Harness 闭环（每次交付必跑）
+```text
+Write（按 scaffolds.json + semantic-map.json 编写）
+  → Gate（node design-system/scripts/verify-fidelity.js 0 Error 0 Warning）
+  → Bundle（python3 site/tools/inline.py 打包且 missing []）
+  → Visual Feedback &amp; Harness Update（浏览器深浅双主题走查发现新坑 → 先补 components.css + verify-fidelity.js + SKILL.md，再修页面）
+```
+
+
+---
+
+## 十三、全场景 IDE 扩展规范（源自新增 69 份鸿蒙版 Pixso 交付稿）
+
+以下规范全部无损抽取自 `deveco studio 鸿蒙版 设计稿/`（`StarCode星辰代码语义化配色规范`、`【色彩】甬道取色`、`【交付】搜索`、`【交付】Git`、`【交付】插件_MCP市场`、`【交付】inspector`、`【交付】调试 inline value`、`相关需求整合【Hilog/Output】`、`MCP集成&amp;模型自定义`、`【TUI】DevEco Code 基础UI规范`），全量色板数据源见 [`tokens/extended-palettes.json`](tokens/extended-palettes.json)：
+
+1. **StarCode 星辰代码语义化配色与编辑区状态色（`--starcode-*`）**：
+   - 语法 11 阶全量达 WCAG AA+/AAA+ 对比度：默认文本 `--starcode-text-primary`（浅 `#393939` / 深 `#D1D1D1`）、注释 `--starcode-text-gray`（`#939393` / `#777777`）、函数/类名 `--starcode-code-1`（`#0067D1` / `#5CA2E9`）、正则/公式 `--starcode-code-3`（`#058358` / `#36C18D`）、运算符 `--starcode-code-4`（`#127180` / `#55CCD9`）、字符串 `--starcode-code-5`（`#5531EB` / `#A89FF9`）、关键字 `--starcode-code-7`（`#C98208` / `#F8CD75`）、装饰器 `--starcode-code-8`（`#C76207`）、语法错 `--starcode-code-9`（`#E02128` / `#EE696F`）。
+   - 编辑区搜索命中高亮严格分两级：当前选中 `--starcode-bg-search-active`（深 `rgba(153,126,57,.60)` / 浅 `rgba(255,222,97,.70)`），其余未选中 `--starcode-bg-search-match`（深 `30%` / 浅 `35%`）；AI 代码变更行号槽使用 `60%` 红/绿（`--starcode-bg-diff-del-gutter` / `--starcode-bg-diff-add-gutter`），代码行底使用 `40%`（深）/`20%`（浅）。
+2. **Profiler 性能调优泳道色板（`--lane-*` 18 色 + `--heat-*` 8 级热力）**：
+   - 性能时间轴与火焰图泳道严禁随意手挑高饱和杂色，统一使用 `【色彩】甬道取色.pix` 新版色板（`--lane-slateblue` 至 `--lane-other`）以及 8 级负载热力梯阶（`--heat-cool` 低负载 → `normal` → `warm` → `hot` → `overheated` → `warning` → `emergency` → `--heat-escape` 掉帧失控），脚手架见 **S16 (`profiler-lanes`)**。
+3. **调试行内值（`.de-inline-val`）与 HiLog 6 级筛选（`.de-log-bar`）**：
+   - 调试态变量值紧跟代码行尾，**与行尾代码固定间隔 `20px`**（`--inline-val-gap: 20px`），默认灰态 `--inline-val-fg`，变更值高亮 `--inline-val-changed`；
+   - HiLog 日志类型（`V / D / I / W / E / F`）采用首字母平铺一键显隐（默认全选，悬浮提示全称），分栏拉伸热区 `5px`，低频项（Layout / Format / Console Settings）收纳至更多菜单，脚手架见 **S18 (`hilog-inline-debug`)**。
+4. **插件 / MCP / Skill 市场与本地知识库（`.de-market-card` &amp; S15）**：
+   - Skill 分**全局 Skill**与**工程 Skill**（仅支持导入、重名弹窗校验），开关关闭态**图标与标题置灰**且不可被模型调用，卡片简介严格单行省略悬浮看详情；
+   - 本地知识库按**会话维度绑定**，添加后紧邻上下文区顶部单行显示（多条折叠），弹窗最多显 7 项整体滚动，上传成功通知 **3s 自动消失**；
+   - 切换三方自定义模型时需在输入框上方/Agent 设置上方提示「自定义模型生成效果可能存在差异」。
+5. **ArkUI Inspector、Git Commit 与快捷键/微调器表单（S14 / S17 / `.de-stepper` / `.de-keymap-row`）**：
+   - Inspector 固定三栏（Component Tree + 2D/3D 预览画布 + Attributes），点击对象映射源码行框选色，顶部 Tips 最大宽 `615vp`、最多 2 行、新提示压旧提示；
+   - Git Commit 未勾选文件或未填描述时提交按钮禁用并悬浮报错 Tips，勾选修正后按钮文案切为「修正 / 修正并推送」，双击 Diff 只读对比不支持编辑；
+   - 表单微调器用 `.de-stepper`，快捷键录入冲突态使用 `.de-keymap-row[data-conflict="true"]` 配 `Keep / Remove / Cancel`。
+6. **DevEco Code TUI（终端 CLI）交互与配色规范（`.de-tui`）**：
+   - 终端深色画布固定语义色：`Thinking` 标题 `--tui-thinking` (`#F8CD75`)、`Exploration` `--tui-explore` (`#53CFFF`)、快捷键与模型名 `--tui-shortcut` (`#55CCD9`)、Goal/选中项 `--tui-selected` (`#36C18D`)、一级辅助 `60%` 白、Thinking 正文与底栏说明 `40%` 白；底部统一提供 `Enter confirm · ↑↓ select · Ctrl+f fullscreen` 键位提示。
 </pre>
         </article>
       </section>

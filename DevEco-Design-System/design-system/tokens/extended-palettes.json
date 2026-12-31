@@ -1,0 +1,87 @@
+{
+  "version": "2.0.0",
+  "sources": [
+    "StarCode星辰代码语义化配色规范【0827分享版】(1)-分享可编辑版本.pix",
+    "StarCode星辰代码配色规范文档.pix",
+    "【色彩】甬道取色.pix",
+    "【交付】搜索.pix",
+    "【交付】调试 inline value 的展示.pix",
+    "相关需求整合【Output _ Debug _ Attach _ Configuration _ Hilog _ Faultlog】.pix",
+    "【TUI】DevEco Code 基础UI规范.pix"
+  ],
+  "starcodeSyntax": [
+    { "token": "color_text_code_primary", "cssVar": "--starcode-text-primary", "desc": "编辑区默认文本（变量名/参数/括号/数字）", "hljs": ".hljs-variable, .hljs-params, .hljs-attr", "dark": "#D1D1D1", "darkContrast": "13.83 AAA+", "light": "#393939", "lightContrast": "11.06 AAA+" },
+    { "token": "color_text_code_gray", "cssVar": "--starcode-text-gray", "desc": "注释文案与未使用标识符", "hljs": ".hljs-comment, .hljs-quote, .hljs-doctag", "dark": "#777777", "darkContrast": "4.11 AA+", "light": "#939393", "lightContrast": "4.29 AA+" },
+    { "token": "color_text_code_1", "cssVar": "--starcode-code-1", "desc": "HDesign 品牌色 · 标签/内置函数/类名/方法名", "hljs": ".hljs-title, .hljs-built_in, .hljs-selector-tag", "dark": "#5CA2E9", "darkContrast": "6.84 AA+", "light": "#0067D1", "lightContrast": "5.31 AA+" },
+    { "token": "color_text_code_2", "cssVar": "--starcode-code-2", "desc": "链接文本或 URL 地址", "hljs": ".hljs-link", "dark": "#2E86DE", "darkContrast": "4.89 AAA+", "light": "#2E86DE", "lightContrast": "3.60 AA+" },
+    { "token": "color_text_code_3", "cssVar": "--starcode-code-3", "desc": "数学公式、表达式、正则表达式字面量", "hljs": ".hljs-formula, .hljs-regexp", "dark": "#36C18D", "darkContrast": "8.04 AAA+", "light": "#058358", "lightContrast": "4.57 AA+" },
+    { "token": "color_text_code_4", "cssVar": "--starcode-code-4", "desc": "运算符、箭头函数", "hljs": ".hljs-operator, .hljs-arrow-function", "dark": "#55CCD9", "darkContrast": "9.67 AAA+", "light": "#127180", "lightContrast": "5.43 AA+" },
+    { "token": "color_text_code_5", "cssVar": "--starcode-code-5", "desc": "字符串字面量、模板字符串替换", "hljs": ".hljs-string, .hljs-subst", "dark": "#A89FF9", "darkContrast": "7.89 AAA+", "light": "#5531EB", "lightContrast": "6.65 AA+" },
+    { "token": "color_text_code_6", "cssVar": "--starcode-code-6", "desc": "类选择器、新类选择器", "hljs": ".hljs-selector-class", "dark": "#EB74DF", "darkContrast": "7.10 AAA+", "light": "#D41DBC", "lightContrast": "4.27 AA+" },
+    { "token": "color_text_code_7", "cssVar": "--starcode-code-7", "desc": "关键字（struct/class/return/const）与字面量", "hljs": ".hljs-keyword, .hljs-literal, .hljs-symbol", "dark": "#F8CD75", "darkContrast": "12.27 AAA+", "light": "#C98208", "lightContrast": "3.01 AA+" },
+    { "token": "color_text_code_8", "cssVar": "--starcode-code-8", "desc": "装饰器（@Entry / @Component / @State）", "hljs": ".hljs-decorator", "dark": "#C76207", "darkContrast": "4.54 AA+", "light": "#C76207", "lightContrast": "3.88 AA+" },
+    { "token": "color_text_code_9", "cssVar": "--starcode-code-9", "desc": "Bad character / 非法语法字符", "hljs": "syntax error", "dark": "#EE696F", "darkContrast": "6.04 AA+", "light": "#E02128", "lightContrast": "4.55 AA+" }
+  ],
+  "starcodeEditorBg": [
+    { "token": "color_bg_code_edit", "cssVar": "--starcode-bg-edit", "desc": "代码编辑区通用背景色", "dark": "#131416", "light": "#FAFAFA" },
+    { "token": "color_bg_code_blue40", "cssVar": "--starcode-bg-select-focus", "desc": "选中文本背景（聚焦）", "dark": "rgba(49, 122, 247, 0.40)", "light": "rgba(10, 89, 247, 0.40)" },
+    { "token": "color_bg_code_gray20", "cssVar": "--starcode-bg-select-blur", "desc": "选中文本失焦 / InlineChat 框选背景", "dark": "rgba(255, 255, 255, 0.20)", "light": "rgba(0, 0, 0, 0.10)" },
+    { "token": "color_bg_code_blue10", "cssVar": "--starcode-bg-line-focus", "desc": "当前选中行背景（聚焦）", "dark": "rgba(49, 122, 247, 0.10)", "light": "rgba(10, 89, 247, 0.10)" },
+    { "token": "color_bg_code_gray5", "cssVar": "--starcode-bg-line-blur", "desc": "当前行失焦 / AI 已优化代码行背景", "dark": "rgba(255, 255, 255, 0.05)", "light": "rgba(0, 0, 0, 0.05)" },
+    { "token": "color_bg_search_text", "cssVar": "--starcode-bg-search-active", "desc": "搜索命中高亮（当前选中项）", "dark": "rgba(153, 126, 57, 0.60)", "light": "rgba(255, 222, 97, 0.70)" },
+    { "token": "color_bg_search_text40", "cssVar": "--starcode-bg-search-match", "desc": "搜索命中高亮（其余未选中项）", "dark": "rgba(153, 126, 57, 0.30)", "light": "rgba(255, 222, 97, 0.35)" },
+    { "token": "color_bg_code_tag_gray20", "cssVar": "--starcode-bg-fold", "desc": "折叠代码「…」占位芯片背景", "dark": "rgba(255, 255, 255, 0.20)", "light": "rgba(0, 0, 0, 0.20)" },
+    { "token": "color_bg_code_red60", "cssVar": "--starcode-bg-diff-del-gutter", "desc": "原代码删除行号背景（60%）", "dark": "rgba(217, 72, 56, 0.60)", "light": "rgba(232, 64, 38, 0.60)" },
+    { "token": "color_bg_code_red40", "cssVar": "--starcode-bg-diff-del", "desc": "原代码删除代码行背景", "dark": "rgba(217, 72, 56, 0.40)", "light": "rgba(232, 64, 38, 0.20)" },
+    { "token": "color_bg_code_green60", "cssVar": "--starcode-bg-diff-add-gutter", "desc": "AI 生成代码行号背景（60%）", "dark": "rgba(91, 168, 84, 0.60)", "light": "rgba(55, 153, 46, 0.60)" },
+    { "token": "color_bg_code_green40", "cssVar": "--starcode-bg-diff-add", "desc": "AI 生成代码行背景", "dark": "rgba(91, 168, 84, 0.40)", "light": "rgba(55, 153, 46, 0.20)" }
+  ],
+  "profilerLanes": [
+    { "name": "slateblue", "cssVar": "--lane-slateblue", "light": "#564AF7", "dark": "#5F58C7" },
+    { "name": "royalblue", "cssVar": "--lane-royalblue", "light": "#0A59F7", "dark": "#317AF7" },
+    { "name": "skyblue", "cssVar": "--lane-skyblue", "light": "#46B1E3", "dark": "#4796C4" },
+    { "name": "turquoise", "cssVar": "--lane-turquoise", "light": "#61CFBE", "dark": "#5AADA0" },
+    { "name": "olivedrab", "cssVar": "--lane-olivedrab", "light": "#64BB5C", "dark": "#5BA854" },
+    { "name": "yellowgreen", "cssVar": "--lane-yellowgreen", "light": "#A5D61D", "dark": "#86AD53" },
+    { "name": "lightGreen", "cssVar": "--lane-lightgreen", "light": "#7EAB00", "dark": "#6C8312" },
+    { "name": "normalGreen", "cssVar": "--lane-normalgreen", "light": "#409E37", "dark": "#246E1D" },
+    { "name": "gold", "cssVar": "--lane-gold", "light": "#F5DC62", "dark": "#CCA541" },
+    { "name": "orange", "cssVar": "--lane-orange", "light": "#E69900", "dark": "#D19254" },
+    { "name": "coral", "cssVar": "--lane-coral", "light": "#ED955F", "dark": "#D17554" },
+    { "name": "orangered", "cssVar": "--lane-orangered", "light": "#E87361", "dark": "#D1513F" },
+    { "name": "palevioletred", "cssVar": "--lane-palevioletred", "light": "#E67C92", "dark": "#D4556F" },
+    { "name": "mediumorchid", "cssVar": "--lane-mediumorchid", "light": "#AC49F5", "dark": "#8C55C2" },
+    { "name": "pink", "cssVar": "--lane-pink", "light": "#FF7692", "dark": "#E67C92" },
+    { "name": "yellow", "cssVar": "--lane-yellow", "light": "#E0D100", "dark": "#D6A30D" },
+    { "name": "transparentMask", "cssVar": "--lane-mask", "light": "#CCCCCC", "dark": "#5A5A5A" },
+    { "name": "otherColor", "cssVar": "--lane-other", "light": "#DCDCDC", "dark": "#747474" }
+  ],
+  "profilerHeat": [
+    { "name": "cool", "label": "低负载", "cssVar": "--heat-cool", "light": "#92D6CC", "dark": "#3D998B" },
+    { "name": "normal", "label": "正常", "cssVar": "--heat-normal", "light": "#86C5E3", "dark": "#367499" },
+    { "name": "warm", "label": "偏高", "cssVar": "--heat-warm", "light": "#C386F0", "dark": "#6642A6" },
+    { "name": "hot", "label": "高热", "cssVar": "--heat-hot", "light": "#F7CE00", "dark": "#D1A738" },
+    { "name": "overheated", "label": "过热", "cssVar": "--heat-overheated", "light": "#F9A01E", "dark": "#E08C3A" },
+    { "name": "warning", "label": "告警", "cssVar": "--heat-warning", "light": "#ED6F21", "dark": "#ED6F21" },
+    { "name": "emergency", "label": "严重", "cssVar": "--heat-emergency", "light": "#E64566", "dark": "#D64966" },
+    { "name": "escape", "label": "失控/掉帧", "cssVar": "--heat-escape", "light": "#E84026", "dark": "#D94838" }
+  ],
+  "hilogLevels": [
+    { "code": "V", "name": "Verbose", "cssVar": "--log-verbose", "light": "#7C7C7C", "dark": "#8C8C8C" },
+    { "code": "D", "name": "Debug", "cssVar": "--log-debug", "light": "#0A59F7", "dark": "#5291FF" },
+    { "code": "I", "name": "Info", "cssVar": "--log-info", "light": "#37992E", "dark": "#5BA854" },
+    { "code": "W", "name": "Warn", "cssVar": "--log-warn", "light": "#C98208", "dark": "#E08C3A" },
+    { "code": "E", "name": "Error", "cssVar": "--log-error", "light": "#E84026", "dark": "#D94838" },
+    { "code": "F", "name": "Fatal", "cssVar": "--log-fatal", "light": "#D41DBC", "dark": "#FF3862" }
+  ],
+  "tuiPalette": [
+    { "name": "Thinking 标题", "cssVar": "--tui-thinking", "value": "#F8CD75", "usage": "Thinking 状态头与耗时" },
+    { "name": "Exploration 标题", "cssVar": "--tui-explore", "value": "#53CFFF", "usage": "探索/检索阶段标题" },
+    { "name": "快捷键与模型名", "cssVar": "--tui-shortcut", "value": "#55CCD9", "usage": "Enter / ↑↓ / Ctrl+f / glm-5" },
+    { "name": "选中与 Goal 激活", "cssVar": "--tui-selected", "value": "#36C18D", "usage": "Goal 模式、选中授权项、通过状态" },
+    { "name": "报错文案", "cssVar": "--tui-error", "value": "#D94838", "usage": "CLI 错误输出" },
+    { "name": "警示文案", "cssVar": "--tui-warn", "value": "#E08C3A", "usage": "CLI 警告提示" },
+    { "name": "一级辅助文本", "cssVar": "--tui-muted-1", "value": "rgba(255, 255, 255, 0.60)", "usage": "提示类/文件跳转路径" },
+    { "name": "二级辅助文本", "cssVar": "--tui-muted-2", "value": "rgba(255, 255, 255, 0.40)", "usage": "Thinking 正文与底部键位说明" }
+  ]
+}
