@@ -13,11 +13,11 @@
 
 | 任务包 ID | 适用场景 | 覆盖脚手架 | 必读路径 | 单包大小 | 总上下文（含本路由+铁律） |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `ide-workbench` | 代码编辑、工程文件树、编译调试、底部 Terminal/Hvigor 输出、IDE 冷启动欢迎页（S1 / S5） | `ide-workbench, welcome-screen` | `ai/bundles/ide-workbench.md` | 19.8 KB | 28.1 KB |
-| `ai-chat-agent` | DevEco Code / Studio AI 对话工作台、Deep Thinking、工具调用流、Composer 输入区、Subagent 协作、Session 侧栏（S2） | `ai-chat-workbench` | `ai/bundles/ai-chat-agent.md` | 22.0 KB | 30.2 KB |
-| `dialog-settings` | 双栏 IDE 设置与新建工程向导弹窗、标准居中表单弹窗、不可逆危险操作二次确认弹窗、AI 设置面板（S3 / S6 / S7） | `split-settings-dialog, standard-form-dialog, alert-confirm-dialog` | `ai/bundles/dialog-settings.md` | 15.5 KB | 23.8 KB |
-| `split-diff` | 代码+ArkUI 多端实时预览左右分屏、Git/AI 补丁 Side-by-Side Diff 对比、代码+Problems/HiLog/Terminal 上下分屏（S10 / S11 / S12） | `editor-preview-split, diff-review-split, top-bottom-split` | `ai/bundles/split-diff.md` | 18.6 KB | 26.9 KB |
-| `tool-drawer` | 无顶栏纯侧边工具窗 (.de-studio)、右侧滑出详情抽屉 (Inspector)、Search Everywhere 全局命令面板、右键菜单与通知引导气泡（S4 / S8 / S9） | `studio-tool-panel, side-drawer, command-palette` | `ai/bundles/tool-drawer.md` | 18.9 KB | 27.2 KB |
+| `ide-workbench` | 代码编辑、工程文件树、全局搜索替换、性能调优泳道、编译调试、底部 Terminal/Hvigor/HiLog 输出、IDE 冷启动欢迎页（S1 / S5 / S13 / S16） | `ide-workbench, welcome-screen, find-in-files, profiler-lanes` | `ai/bundles/ide-workbench.md` | 26.2 KB | 34.7 KB |
+| `ai-chat-agent` | DevEco Code / Studio AI 对话工作台、Deep Thinking、工具调用流、Composer 输入区、Subagent 协作、Session 侧栏（S2） | `ai-chat-workbench` | `ai/bundles/ai-chat-agent.md` | 22.4 KB | 30.9 KB |
+| `dialog-settings` | 双栏 IDE 设置与新建工程向导弹窗、标准居中表单弹窗、不可逆危险操作二次确认弹窗、AI 设置面板（S3 / S6 / S7） | `split-settings-dialog, standard-form-dialog, alert-confirm-dialog` | `ai/bundles/dialog-settings.md` | 15.8 KB | 24.3 KB |
+| `split-diff` | 代码+ArkUI 多端实时预览左右分屏、Git Commit & Diff 审查、ArkUI Inspector 三栏布局检视、调试行内值与 HiLog 诊断底栏（S10 / S11 / S12 / S14 / S17 / S18） | `editor-preview-split, diff-review-split, top-bottom-split, git-commit-diff, arkui-inspector, hilog-inline-debug` | `ai/bundles/split-diff.md` | 28.8 KB | 37.4 KB |
+| `tool-drawer` | 无顶栏纯侧边工具窗 (.de-studio)、右侧滑出详情抽屉、插件/MCP/Skill 市场管理、Search Everywhere 全局命令面板、右键菜单与通知引导气泡（S4 / S8 / S9 / S15） | `studio-tool-panel, side-drawer, command-palette, plugin-mcp-market` | `ai/bundles/tool-drawer.md` | 22.0 KB | 30.5 KB |
 
 ## 按需检索字典（不要预先全量读入）
 

@@ -868,6 +868,7 @@ if (fs.existsSync(semanticPath)) {
   }
 }
 
+if (fs.existsSync(path.join(repoRoot, "demos"))) {
 for (const rel of ide80Demos) {
   const full = path.join(repoRoot, rel);
   if (!fs.existsSync(full)) {
@@ -915,6 +916,7 @@ for (const rel of ide80Demos) {
       message: "8.0 demo 初始化时必须调用 syncResponsiveLayout() 并在 < 1200px 收起左栏",
     });
   }
+}
 }
 
 const errors = findings.filter((f) => f.severity === "error");

@@ -1032,3 +1032,175 @@
   --icon: #5e5e66;
   --icon-on-titlebar: #5e5e66;
 }
+
+/* --------------------------------------------------------------------------
+   6. 扩展规范色板：StarCode 星辰代码语法色 + Profiler 调优泳道色 + HiLog + TUI
+   来源：StarCode星辰代码语义化配色规范.pix / 【色彩】甬道取色.pix / 【交付】搜索.pix /
+         【交付】调试 inline value 的展示.pix / 【TUI】DevEco Code 基础UI规范.pix
+   -------------------------------------------------------------------------- */
+[data-system][data-theme="light"],
+[data-system][data-theme="light-contrast"] {
+  /* StarCode 星辰语法文本色（11 阶，浅色） */
+  --starcode-text-primary: #393939;
+  --starcode-text-gray: #939393;
+  --starcode-code-1: #0067d1;
+  --starcode-code-2: #2e86de;
+  --starcode-code-3: #058358;
+  --starcode-code-4: #127180;
+  --starcode-code-5: #5531eb;
+  --starcode-code-6: #d41dbc;
+  --starcode-code-7: #c98208;
+  --starcode-code-8: #c76207;
+  --starcode-code-9: #e02128;
+
+  /* StarCode 编辑区状态 / 搜索高亮 / AI Diff 背景（浅色） */
+  --starcode-bg-edit: #fafafa;
+  --starcode-bg-select-focus: rgb(10 89 247 / 40%);
+  --starcode-bg-select-blur: rgb(0 0 0 / 10%);
+  --starcode-bg-line-focus: rgb(10 89 247 / 10%);
+  --starcode-bg-line-blur: rgb(0 0 0 / 5%);
+  --starcode-bg-search-active: rgb(255 222 97 / 70%);
+  --starcode-bg-search-match: rgb(255 222 97 / 35%);
+  --starcode-bg-fold: rgb(0 0 0 / 20%);
+  --starcode-bg-diff-del-gutter: rgb(232 64 38 / 60%);
+  --starcode-bg-diff-del: rgb(232 64 38 / 20%);
+  --starcode-bg-diff-add-gutter: rgb(55 153 46 / 60%);
+  --starcode-bg-diff-add: rgb(55 153 46 / 20%);
+
+  /* 调试行内值 Inline Value（固定间距 20px） */
+  --inline-val-fg: #929292;
+  --inline-val-changed: #e54465;
+  --inline-val-bg: rgb(0 0 0 / 4%);
+  --inline-val-gap: 20px;
+
+  /* Profiler 调优泳道色板（18 通用色 + 8 热力梯阶，浅色新版） */
+  --lane-slateblue: #564af7;
+  --lane-royalblue: #0a59f7;
+  --lane-skyblue: #46b1e3;
+  --lane-turquoise: #61cfbe;
+  --lane-olivedrab: #64bb5c;
+  --lane-yellowgreen: #a5d61d;
+  --lane-lightgreen: #7eab00;
+  --lane-normalgreen: #409e37;
+  --lane-gold: #f5dc62;
+  --lane-orange: #e69900;
+  --lane-coral: #ed955f;
+  --lane-orangered: #e87361;
+  --lane-palevioletred: #e67c92;
+  --lane-mediumorchid: #ac49f5;
+  --lane-pink: #ff7692;
+  --lane-yellow: #e0d100;
+  --lane-mask: #cccccc;
+  --lane-other: #dcdcdc;
+
+  --heat-cool: #92d6cc;
+  --heat-normal: #86c5e3;
+  --heat-warm: #c386f0;
+  --heat-hot: #f7ce00;
+  --heat-overheated: #f9a01e;
+  --heat-warning: #ed6f21;
+  --heat-emergency: #e64566;
+  --heat-escape: #e84026;
+
+  /* HiLog 日志 6 级色（浅色） */
+  --log-verbose: #7c7c7c;
+  --log-debug: #0a59f7;
+  --log-info: #37992e;
+  --log-warn: #c98208;
+  --log-error: #e84026;
+  --log-fatal: #d41dbc;
+
+  /* DevEco Code TUI 终端色（固定深色终端画布语义） */
+  --tui-bg: #131416;
+  --tui-thinking: #f8cd75;
+  --tui-explore: #53cfff;
+  --tui-shortcut: #55ccd9;
+  --tui-selected: #36c18d;
+  --tui-error: #d94838;
+  --tui-warn: #e08c3a;
+  --tui-muted-1: rgb(255 255 255 / 60%);
+  --tui-muted-2: rgb(255 255 255 / 40%);
+}
+
+[data-system][data-theme="dark"] {
+  /* StarCode 星辰语法文本色（11 阶，深色） */
+  --starcode-text-primary: #d1d1d1;
+  --starcode-text-gray: #777777;
+  --starcode-code-1: #5ca2e9;
+  --starcode-code-2: #2e86de;
+  --starcode-code-3: #36c18d;
+  --starcode-code-4: #55ccd9;
+  --starcode-code-5: #a89ff9;
+  --starcode-code-6: #eb74df;
+  --starcode-code-7: #f8cd75;
+  --starcode-code-8: #c76207;
+  --starcode-code-9: #ee696f;
+
+  /* StarCode 编辑区状态 / 搜索高亮 / AI Diff 背景（深色） */
+  --starcode-bg-edit: #131416;
+  --starcode-bg-select-focus: rgb(49 122 247 / 40%);
+  --starcode-bg-select-blur: rgb(255 255 255 / 20%);
+  --starcode-bg-line-focus: rgb(49 122 247 / 10%);
+  --starcode-bg-line-blur: rgb(255 255 255 / 5%);
+  --starcode-bg-search-active: rgb(153 126 57 / 60%);
+  --starcode-bg-search-match: rgb(153 126 57 / 30%);
+  --starcode-bg-fold: rgb(255 255 255 / 20%);
+  --starcode-bg-diff-del-gutter: rgb(217 72 56 / 60%);
+  --starcode-bg-diff-del: rgb(217 72 56 / 40%);
+  --starcode-bg-diff-add-gutter: rgb(91 168 84 / 60%);
+  --starcode-bg-diff-add: rgb(91 168 84 / 40%);
+
+  /* 调试行内值 Inline Value（固定间距 20px） */
+  --inline-val-fg: #767676;
+  --inline-val-changed: #d54865;
+  --inline-val-bg: rgb(255 255 255 / 5%);
+  --inline-val-gap: 20px;
+
+  /* Profiler 调优泳道色板（18 通用色 + 8 热力梯阶，深色新版） */
+  --lane-slateblue: #5f58c7;
+  --lane-royalblue: #317af7;
+  --lane-skyblue: #4796c4;
+  --lane-turquoise: #5aada0;
+  --lane-olivedrab: #5ba854;
+  --lane-yellowgreen: #86ad53;
+  --lane-lightgreen: #6c8312;
+  --lane-normalgreen: #246e1d;
+  --lane-gold: #cca541;
+  --lane-orange: #d19254;
+  --lane-coral: #d17554;
+  --lane-orangered: #d1513f;
+  --lane-palevioletred: #d4556f;
+  --lane-mediumorchid: #8c55c2;
+  --lane-pink: #e67c92;
+  --lane-yellow: #d6a30d;
+  --lane-mask: #5a5a5a;
+  --lane-other: #747474;
+
+  --heat-cool: #3d998b;
+  --heat-normal: #367499;
+  --heat-warm: #6642a6;
+  --heat-hot: #d1a738;
+  --heat-overheated: #e08c3a;
+  --heat-warning: #ed6f21;
+  --heat-emergency: #d64966;
+  --heat-escape: #d94838;
+
+  /* HiLog 日志 6 级色（深色） */
+  --log-verbose: #8c8c8c;
+  --log-debug: #5291ff;
+  --log-info: #5ba854;
+  --log-warn: #e08c3a;
+  --log-error: #d94838;
+  --log-fatal: #ff3862;
+
+  /* DevEco Code TUI 终端色 */
+  --tui-bg: #131416;
+  --tui-thinking: #f8cd75;
+  --tui-explore: #53cfff;
+  --tui-shortcut: #55ccd9;
+  --tui-selected: #36c18d;
+  --tui-error: #d94838;
+  --tui-warn: #e08c3a;
+  --tui-muted-1: rgb(255 255 255 / 60%);
+  --tui-muted-2: rgb(255 255 255 / 40%);
+}

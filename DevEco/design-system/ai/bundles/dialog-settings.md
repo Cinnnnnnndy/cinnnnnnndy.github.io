@@ -139,6 +139,8 @@
 | `de-icon` | `.de-icon` | — |
 | `de-icon-button` | `.de-icon-button` `.de-icon-button--m` `.de-icon-button--s` | `.de-icon-button`: `aria-pressed="true"` |
 | `de-input` | `.de-input` | `.de-input`: `data-disabled="true"`, `data-invalid="true"`, `data-state="active"`, `data-state="error"` |
+| `de-kbd` | `.de-kbd` | — |
+| `de-keymap-row` | `.de-keymap-row` `.de-keymap-row__keys` | `.de-keymap-row`: `data-conflict="true"` |
 | `de-nav` | `.de-nav` `.de-nav__item` `.de-nav__label` `.de-nav__meta` `.de-nav__text` | `.de-nav__item`: `aria-current="page"` |
 | `de-overlay` | `.de-overlay` | — |
 | `de-radio` | `.de-radio` | — |
@@ -149,6 +151,7 @@
 | `de-setting-row` | `.de-setting-row` | — |
 | `de-spinner` | `.de-spinner` | — |
 | `de-split-dialog` | `.de-split-dialog` `.de-split-dialog__body` `.de-split-dialog__content` `.de-split-dialog__footer` `.de-split-dialog__header` | — |
+| `de-stepper` | `.de-stepper` `.de-stepper__btn` `.de-stepper__btns` `.de-stepper__input` | — |
 | `de-svg-icon` | `.de-svg-icon` `.de-svg-icon--l` `.de-svg-icon--m` `.de-svg-icon--s` `.de-svg-icon--xl` | — |
 | `de-switch` | `.de-switch` | `.de-switch`: `aria-checked="true"` |
 | `de-tag` | `.de-tag` `.de-tag--brand` `.de-tag--danger` `.de-tag--new` `.de-tag--success` `.de-tag--warning` | — |

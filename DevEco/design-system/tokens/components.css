@@ -3592,6 +3592,494 @@ button.de-tree__row {
   color: var(--text-tertiary);
 }
 
+/* ==========================================================================
+   新增高频 IDE / 调测 / 市场 / TUI 规范组件（源自 69 份鸿蒙版新增 Pixso 资产）
+   ========================================================================== */
+
+/* 22. 编辑器搜索替换条 (.de-find-bar) & 搜索高亮 (.de-match) — 源自【交付】搜索.pix */
+.de-find-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: var(--radius-menu);
+  border: 1px solid var(--border-popup);
+  background: var(--surface-dialog);
+  box-shadow: var(--shadow-float);
+  color: var(--text-primary);
+  font-size: 12.5px;
+}
+
+.de-find-bar__input-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1 1 200px;
+  min-width: 160px;
+  height: var(--size-input-h);
+  padding: 0 6px 0 8px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-control);
+  background: var(--surface-field);
+}
+
+.de-find-bar__input-wrap:focus-within {
+  border-color: var(--border-focus);
+}
+
+.de-find-bar__input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text-primary);
+  font: 400 12.5px/1 var(--font-ui);
+}
+
+.de-find-bar__flag {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  min-width: 22px;
+  height: 20px;
+  padding: 0 4px;
+  border-radius: var(--radius-control);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  font: 600 11px/1 var(--font-mono);
+  cursor: pointer;
+}
+
+.de-find-bar__flag:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+.de-find-bar__flag[aria-pressed="true"] {
+  background: var(--surface-selected);
+  color: var(--text-on-selected);
+}
+
+.de-find-bar__count {
+  font: 500 11.5px/1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-tertiary);
+  padding: 0 4px;
+  white-space: nowrap;
+}
+
+.de-match {
+  background: var(--starcode-bg-search-match);
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+.de-match--active {
+  background: var(--starcode-bg-search-active);
+  box-shadow: inset 0 0 0 1px var(--color-warning);
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+/* 23. 调试行内值 (.de-inline-val) & StarCode AI Diff 代码行 — 源自【交付】调试 inline value / StarCode.pix */
+.de-inline-val {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: var(--inline-val-gap, 20px);
+  padding: 0 6px;
+  height: 19px;
+  border-radius: 4px;
+  background: var(--inline-val-bg);
+  color: var(--inline-val-fg);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1;
+  vertical-align: baseline;
+  white-space: nowrap;
+}
+
+.de-inline-val--changed {
+  color: var(--inline-val-changed);
+  background: color-mix(in srgb, var(--inline-val-changed) 12%, transparent);
+}
+
+.de-code-diff-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 22px;
+  color: var(--starcode-text-primary);
+}
+
+.de-code-diff-row__num {
+  text-align: right;
+  padding: 0 8px;
+  color: var(--ed-linenum);
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+.de-code-diff-row__code {
+  padding: 0 12px;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+.de-code-diff-row--del .de-code-diff-row__num {
+  background: var(--starcode-bg-diff-del-gutter);
+  color: var(--text-on-solid);
+}
+
+.de-code-diff-row--del .de-code-diff-row__code {
+  background: var(--starcode-bg-diff-del);
+}
+
+.de-code-diff-row--add .de-code-diff-row__num {
+  background: var(--starcode-bg-diff-add-gutter);
+  color: var(--text-on-solid);
+}
+
+.de-code-diff-row--add .de-code-diff-row__code {
+  background: var(--starcode-bg-diff-add);
+}
+
+/* StarCode 语法语义类（便于在任何代码块/样张复用） */
+.sc-kw { color: var(--starcode-code-7); }
+.sc-fn { color: var(--starcode-code-1); }
+.sc-str { color: var(--starcode-code-5); }
+.sc-op { color: var(--starcode-code-4); }
+.sc-re { color: var(--starcode-code-3); }
+.sc-dec { color: var(--starcode-code-8); }
+.sc-cls { color: var(--starcode-code-6); }
+.sc-cm { color: var(--starcode-text-gray); }
+.sc-err { color: var(--starcode-code-9); text-decoration: wavy underline var(--starcode-code-9); }
+
+/* 24. HiLog 日志级别筛选条 (.de-log-bar / .de-log-level) — 源自 Hilog 交互规范 */
+.de-log-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-toolbar);
+}
+
+.de-log-levels {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.de-log-level {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text-tertiary);
+  font: 700 11px/1 var(--font-mono);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.14s, color 0.14s, border-color 0.14s;
+}
+
+.de-log-level[data-level="V"][aria-pressed="true"] { background: color-mix(in srgb, var(--log-verbose) 16%, transparent); border-color: color-mix(in srgb, var(--log-verbose) 45%, transparent); color: var(--log-verbose); }
+.de-log-level[data-level="D"][aria-pressed="true"] { background: color-mix(in srgb, var(--log-debug) 16%, transparent); border-color: color-mix(in srgb, var(--log-debug) 45%, transparent); color: var(--log-debug); }
+.de-log-level[data-level="I"][aria-pressed="true"] { background: color-mix(in srgb, var(--log-info) 16%, transparent); border-color: color-mix(in srgb, var(--log-info) 45%, transparent); color: var(--log-info); }
+.de-log-level[data-level="W"][aria-pressed="true"] { background: color-mix(in srgb, var(--log-warn) 16%, transparent); border-color: color-mix(in srgb, var(--log-warn) 45%, transparent); color: var(--log-warn); }
+.de-log-level[data-level="E"][aria-pressed="true"] { background: color-mix(in srgb, var(--log-error) 16%, transparent); border-color: color-mix(in srgb, var(--log-error) 45%, transparent); color: var(--log-error); }
+.de-log-level[data-level="F"][aria-pressed="true"] { background: color-mix(in srgb, var(--log-fatal) 16%, transparent); border-color: color-mix(in srgb, var(--log-fatal) 45%, transparent); color: var(--log-fatal); }
+
+.de-log-row {
+  display: grid;
+  grid-template-columns: 92px 20px minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
+  padding: 2px 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.de-log-row:hover {
+  background: var(--surface-hover);
+}
+
+.de-log-row__ts { color: var(--text-tertiary); white-space: nowrap; }
+.de-log-row__lv { font-weight: 700; text-align: center; }
+.de-log-row[data-level="V"] { color: var(--log-verbose); }
+.de-log-row[data-level="D"] { color: var(--log-debug); }
+.de-log-row[data-level="I"] { color: var(--log-info); }
+.de-log-row[data-level="W"] { color: var(--log-warn); }
+.de-log-row[data-level="E"] { color: var(--log-error); }
+.de-log-row[data-level="F"] { color: var(--log-fatal); }
+
+/* 25. 4.8 微调器 (.de-stepper) & 快捷键冲突行 (.de-keymap-row) — 源自 Setting / 快捷键 / 代理.pix */
+.de-stepper {
+  display: inline-flex;
+  align-items: stretch;
+  height: var(--size-input-h);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-control);
+  background: var(--surface-field);
+  overflow: hidden;
+}
+
+.de-stepper:focus-within {
+  border-color: var(--border-focus);
+}
+
+.de-stepper__input {
+  width: 64px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text-primary);
+  padding: 0 8px;
+  font: 500 12.5px/1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.de-stepper__btns {
+  display: flex;
+  flex-direction: column;
+  width: 20px;
+  border-left: 1px solid var(--line);
+}
+
+.de-stepper__btn {
+  appearance: none;
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: var(--icon);
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  font-size: 9px;
+  cursor: pointer;
+}
+
+.de-stepper__btn:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+.de-keymap-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 34px;
+  padding: 5px 10px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--line);
+  background: var(--surface-window);
+  font-size: 12.5px;
+}
+
+.de-keymap-row[data-conflict="true"] {
+  border-color: var(--color-warning);
+  background: var(--surface-banner-warn);
+}
+
+.de-keymap-row__keys {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+
+/* 26. 插件 / MCP / Skill 市场卡片 (.de-market-card) — 源自【交付】插件_MCP市场.pix & MCP集成.pix */
+.de-market-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-menu);
+  border: 1px solid var(--line);
+  background: var(--surface-window);
+  min-width: 0;
+  transition: border-color 0.14s, background 0.14s;
+}
+
+.de-market-card:hover {
+  background: var(--surface-hover);
+}
+
+.de-market-card[data-disabled="true"] .de-market-card__icon,
+.de-market-card[data-disabled="true"] .de-market-card__title {
+  opacity: 0.45;
+}
+
+.de-market-card__icon {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-button);
+  background: var(--surface-field);
+  border: 1px solid var(--line);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  flex: none;
+  color: var(--icon);
+}
+
+.de-market-card__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.de-market-card__head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.de-market-card__title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.de-market-card__desc {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.de-market-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+.de-market-card__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  align-self: center;
+}
+
+/* 27. DevEco Code TUI 终端交互容器 (.de-tui) — 源自【TUI】DevEco Code 基础UI规范.pix */
+.de-tui {
+  width: 100%;
+  border-radius: var(--radius-menu);
+  border: 1px solid var(--line);
+  background: var(--tui-bg);
+  color: rgb(255 255 255 / 90%);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.6;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.de-tui__thinking-head { color: var(--tui-thinking); font-weight: 600; }
+.de-tui__thinking-body { color: var(--tui-muted-2); font-size: 12px; }
+.de-tui__explore-head { color: var(--tui-explore); font-weight: 600; }
+.de-tui__muted { color: var(--tui-muted-1); }
+.de-tui__key { color: var(--tui-shortcut); font-weight: 600; }
+.de-tui__selected { color: var(--tui-selected); font-weight: 600; }
+.de-tui__err { color: var(--tui-error); }
+.de-tui__warn { color: var(--tui-warn); }
+
+.de-tui__menu {
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 6px;
+  padding: 8px 10px;
+  background: rgb(255 255 255 / 3%);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.de-tui__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed rgb(255 255 255 / 12%);
+  font-size: 11.5px;
+  color: var(--tui-muted-2);
+}
+
+/* 28. Profiler 调优泳道行 (.de-lane-row / .de-lane-slice) — 源自【色彩】甬道取色.pix */
+.de-lane-row {
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr);
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  min-height: 30px;
+  font-size: 12px;
+}
+
+.de-lane-row__label {
+  padding: 4px 10px;
+  color: var(--text-secondary);
+  border-right: 1px solid var(--line);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.de-lane-row__track {
+  position: relative;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 8px;
+  overflow: hidden;
+}
+
+.de-lane-slice {
+  height: 18px;
+  border-radius: 3px;
+  padding: 0 6px;
+  display: inline-flex;
+  align-items: center;
+  font: 500 10.5px/1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 
 
 

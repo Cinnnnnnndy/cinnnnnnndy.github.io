@@ -102,6 +102,7 @@
 | `de-icon` | `.de-icon` | — |
 | `de-icon-button` | `.de-icon-button` `.de-icon-button--m` `.de-icon-button--s` | `.de-icon-button`: `aria-pressed="true"` |
 | `de-kbd` | `.de-kbd` | — |
+| `de-market-card` | `.de-market-card` `.de-market-card__actions` `.de-market-card__body` `.de-market-card__desc` `.de-market-card__head` `.de-market-card__icon` `.de-market-card__meta` `.de-market-card__title` | `.de-market-card`: `data-disabled="true"` |
 | `de-nav` | `.de-nav` `.de-nav__item` `.de-nav__label` `.de-nav__meta` `.de-nav__text` | `.de-nav__item`: `aria-current="page"` |
 | `de-next-action` | `.de-next-action` | — |
 | `de-phase-bar` | `.de-phase-bar` | — |
@@ -126,6 +127,7 @@
 | `de-toast-inline` | `.de-toast-inline` | — |
 | `de-tool-call` | `.de-tool-call` `.de-tool-call__body` `.de-tool-call__dur` `.de-tool-call__sub` `.de-tool-call__title` `.de-tool-call__trigger` | — |
 | `de-tool-error` | `.de-tool-error` `.de-tool-error__msg` | — |
+| `de-tui` | `.de-tui` `.de-tui__err` `.de-tui__explore-head` `.de-tui__footer` `.de-tui__key` `.de-tui__menu` `.de-tui__muted` `.de-tui__selected` `.de-tui__thinking-body` `.de-tui__thinking-head` `.de-tui__warn` | — |
 | `de-turn` | `.de-turn` | — |
 | `de-unit-action` | `.de-unit-action` `.de-unit-action__meta` `.de-unit-action__target` `.de-unit-action__verb` | — |
 | `de-unit-alert` | `.de-unit-alert` `.de-unit-alert__link` `.de-unit-alert__links` | `.de-unit-alert`: `data-tone="error"`, `data-tone="notice"` |

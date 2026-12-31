@@ -18,10 +18,10 @@
     ]
   },
   "stats": {
-    "componentBlocks": 122,
-    "classes": 283,
-    "semanticTokens": 193,
-    "scaffolds": 12,
+    "componentBlocks": 136,
+    "classes": 332,
+    "semanticTokens": 261,
+    "scaffolds": 18,
     "gotchas": 20,
     "bundles": 5
   },
@@ -29,6 +29,42 @@
     "other": [
       "--accent-highlight",
       "--component-regular",
+      "--heat-cool",
+      "--heat-emergency",
+      "--heat-escape",
+      "--heat-hot",
+      "--heat-normal",
+      "--heat-overheated",
+      "--heat-warm",
+      "--heat-warning",
+      "--inline-val-bg",
+      "--inline-val-changed",
+      "--inline-val-fg",
+      "--inline-val-gap",
+      "--lane-coral",
+      "--lane-gold",
+      "--lane-lightgreen",
+      "--lane-mask",
+      "--lane-mediumorchid",
+      "--lane-normalgreen",
+      "--lane-olivedrab",
+      "--lane-orange",
+      "--lane-orangered",
+      "--lane-other",
+      "--lane-palevioletred",
+      "--lane-pink",
+      "--lane-royalblue",
+      "--lane-skyblue",
+      "--lane-slateblue",
+      "--lane-turquoise",
+      "--lane-yellow",
+      "--lane-yellowgreen",
+      "--log-debug",
+      "--log-error",
+      "--log-fatal",
+      "--log-info",
+      "--log-verbose",
+      "--log-warn",
       "--nx-ambient",
       "--nx-blur",
       "--nx-card-shadow",
@@ -67,9 +103,41 @@
       "--nx-slab-shadow",
       "--nx-slab-solid",
       "--nx-stage",
+      "--starcode-bg-diff-add",
+      "--starcode-bg-diff-add-gutter",
+      "--starcode-bg-diff-del",
+      "--starcode-bg-diff-del-gutter",
+      "--starcode-bg-edit",
+      "--starcode-bg-fold",
+      "--starcode-bg-line-blur",
+      "--starcode-bg-line-focus",
+      "--starcode-bg-search-active",
+      "--starcode-bg-search-match",
+      "--starcode-bg-select-blur",
+      "--starcode-bg-select-focus",
+      "--starcode-code-1",
+      "--starcode-code-2",
+      "--starcode-code-3",
+      "--starcode-code-4",
+      "--starcode-code-5",
+      "--starcode-code-6",
+      "--starcode-code-7",
+      "--starcode-code-8",
+      "--starcode-code-9",
+      "--starcode-text-gray",
+      "--starcode-text-primary",
       "--status-active",
       "--status-error",
-      "--status-warn"
+      "--status-warn",
+      "--tui-bg",
+      "--tui-error",
+      "--tui-explore",
+      "--tui-muted-1",
+      "--tui-muted-2",
+      "--tui-selected",
+      "--tui-shortcut",
+      "--tui-thinking",
+      "--tui-warn"
     ],
     "border": [
       "--border-banner-error",
@@ -360,6 +428,66 @@
       "defaultTheme": "light",
       "whenToUse": "代码编辑与底部 Problems / HiLog / Terminal / Profiler 多标签面板联动调试",
       "structure": ".de-window > .de-split-pane.de-split-pane--vertical(.de-split-pane__col[Editor] + .de-splitter--h + .de-bottom-pane[Tabs + Output])"
+    },
+    {
+      "id": "find-in-files",
+      "no": "S13",
+      "name": "全局搜索与编辑器搜索替换条 (Find in Files & Editor Find)",
+      "group": "workbench",
+      "defaultSystem": "harmony",
+      "defaultTheme": "dark",
+      "whenToUse": "代码库跨文件全文检索、正则替换、编辑器内实时查找高亮（StarCode 搜索高亮色）",
+      "structure": ".de-window > .de-find-bar + .de-split-pane(.de-tree[Matches] + .de-code-editor[.de-match/.de-match--active])"
+    },
+    {
+      "id": "git-commit-diff",
+      "no": "S14",
+      "name": "Git Commit 面板与 AI Diff 变更审阅 (Git Commit & Diff)",
+      "group": "split",
+      "defaultSystem": "harmony",
+      "defaultTheme": "dark",
+      "whenToUse": "版本控制待提交文件勾选、AI 生成 Commit Message、修正提交（Amend）与行级只读 Diff 对比",
+      "structure": ".de-window > .de-split-pane(.de-split-pane__col[Changes Tree + Commit Box] + .de-split-pane__col[StarCode Diff Viewer])"
+    },
+    {
+      "id": "plugin-mcp-market",
+      "no": "S15",
+      "name": "插件 / MCP / Skill 市场与开关列表 (Marketplace & Skills)",
+      "group": "drawer",
+      "defaultSystem": "harmony",
+      "defaultTheme": "dark",
+      "whenToUse": "IDE 插件市场、MCP Server 接入认证、全局/工程 Skill 启用开关与本地知识库管理",
+      "structure": ".de-window > .de-toolbar(Search + Segmented) + .de-market-card list"
+    },
+    {
+      "id": "profiler-lanes",
+      "no": "S16",
+      "name": "Profiler 性能调优多泳道工作台 (Profiler Lanes & Heatmap)",
+      "group": "workbench",
+      "defaultSystem": "harmony",
+      "defaultTheme": "dark",
+      "whenToUse": "CPU / Frame / ArkUI 渲染 / 内存分配时间轴泳道分析与负载热力可视化",
+      "structure": ".de-window > .de-toolbar(Record/Device) + .de-lane-row list(using --lane-* & --heat-* tokens)"
+    },
+    {
+      "id": "arkui-inspector",
+      "no": "S17",
+      "name": "ArkUI Inspector 三栏布局检视器 (Tree + 2D/3D + Attributes)",
+      "group": "split",
+      "defaultSystem": "harmony",
+      "defaultTheme": "dark",
+      "whenToUse": "真机/预览器组件树检查、2D/3D 视图层间距检视、点击映射源码行框选与属性面板",
+      "structure": ".de-window > .de-toolbar(Device/Process/2D-3D) + 3-col split(Component Tree + Preview Canvas + Attributes)"
+    },
+    {
+      "id": "hilog-inline-debug",
+      "no": "S18",
+      "name": "调试行内值 + HiLog 6 级日志诊断底栏 (Inline Value & HiLog)",
+      "group": "split",
+      "defaultSystem": "harmony",
+      "defaultTheme": "dark",
+      "whenToUse": "断点调试行内变量值（固定 20px 间距）叠加底部 HiLog V/D/I/W/E/F 首字母平铺过滤控制台",
+      "structure": ".de-window > Editor(.de-inline-val) + .de-log-bar(.de-log-level[V..F]) + .de-log-row list"
     }
   ],
   "iconGroups": [
@@ -689,6 +817,20 @@
       "attributes": {}
     },
     {
+      "block": "de-code-diff-row",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-code-diff-row",
+        "de-code-diff-row--add",
+        "de-code-diff-row--del",
+        "de-code-diff-row__code",
+        "de-code-diff-row__num"
+      ],
+      "attributes": {}
+    },
+    {
       "block": "de-code-editor",
       "sources": [
         "tokens/components.css"
@@ -922,6 +1064,24 @@
       "attributes": {}
     },
     {
+      "block": "de-find-bar",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-find-bar",
+        "de-find-bar__count",
+        "de-find-bar__flag",
+        "de-find-bar__input",
+        "de-find-bar__input-wrap"
+      ],
+      "attributes": {
+        "de-find-bar__flag": [
+          "aria-pressed=\"true\""
+        ]
+      }
+    },
+    {
       "block": "de-gap",
       "sources": [
         "tokens/components.css"
@@ -984,6 +1144,17 @@
       }
     },
     {
+      "block": "de-inline-val",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-inline-val",
+        "de-inline-val--changed"
+      ],
+      "attributes": {}
+    },
+    {
       "block": "de-input",
       "sources": [
         "tokens/components.css"
@@ -1011,6 +1182,104 @@
       "attributes": {}
     },
     {
+      "block": "de-keymap-row",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-keymap-row",
+        "de-keymap-row__keys"
+      ],
+      "attributes": {
+        "de-keymap-row": [
+          "data-conflict=\"true\""
+        ]
+      }
+    },
+    {
+      "block": "de-lane-row",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-lane-row",
+        "de-lane-row__label",
+        "de-lane-row__track"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-lane-slice",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-lane-slice"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-log-bar",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-log-bar"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-log-level",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-log-level"
+      ],
+      "attributes": {
+        "de-log-level": [
+          "aria-pressed=\"true\"",
+          "data-level=\"D\"",
+          "data-level=\"E\"",
+          "data-level=\"F\"",
+          "data-level=\"I\"",
+          "data-level=\"V\"",
+          "data-level=\"W\""
+        ]
+      }
+    },
+    {
+      "block": "de-log-levels",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-log-levels"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-log-row",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-log-row",
+        "de-log-row__lv",
+        "de-log-row__ts"
+      ],
+      "attributes": {
+        "de-log-row": [
+          "data-level=\"D\"",
+          "data-level=\"E\"",
+          "data-level=\"F\"",
+          "data-level=\"I\"",
+          "data-level=\"V\"",
+          "data-level=\"W\""
+        ]
+      }
+    },
+    {
       "block": "de-lsp-pill",
       "sources": [
         "tokens/components.css"
@@ -1028,6 +1297,38 @@
       ],
       "classes": [
         "de-main"
+      ],
+      "attributes": {}
+    },
+    {
+      "block": "de-market-card",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-market-card",
+        "de-market-card__actions",
+        "de-market-card__body",
+        "de-market-card__desc",
+        "de-market-card__head",
+        "de-market-card__icon",
+        "de-market-card__meta",
+        "de-market-card__title"
+      ],
+      "attributes": {
+        "de-market-card": [
+          "data-disabled=\"true\""
+        ]
+      }
+    },
+    {
+      "block": "de-match",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-match",
+        "de-match--active"
       ],
       "attributes": {}
     },
@@ -1482,6 +1783,19 @@
       "attributes": {}
     },
     {
+      "block": "de-stepper",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-stepper",
+        "de-stepper__btn",
+        "de-stepper__btns",
+        "de-stepper__input"
+      ],
+      "attributes": {}
+    },
+    {
       "block": "de-stripe",
       "sources": [
         "tokens/components.css"
@@ -1740,6 +2054,26 @@
           "data-ext=\"yml\""
         ]
       }
+    },
+    {
+      "block": "de-tui",
+      "sources": [
+        "tokens/components.css"
+      ],
+      "classes": [
+        "de-tui",
+        "de-tui__err",
+        "de-tui__explore-head",
+        "de-tui__footer",
+        "de-tui__key",
+        "de-tui__menu",
+        "de-tui__muted",
+        "de-tui__selected",
+        "de-tui__thinking-body",
+        "de-tui__thinking-head",
+        "de-tui__warn"
+      ],
+      "attributes": {}
     },
     {
       "block": "de-turn",
